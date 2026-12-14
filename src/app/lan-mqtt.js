@@ -395,6 +395,15 @@
   // {"state":"online"|"offline"}. Cihaz listesi: zigbee2mqtt/bridge/devices (retained JSON dizisi).
   // Parlaklık ham değeri `brightness` özelliğinin value_min..value_max aralığındadır (belgedeki örnek 0..254).
   var Z2M_DEFAULT_BRIGHTNESS_MAX = 254;
+  var Z2M_DEFAULT_CT_MIN = 153;
+  var Z2M_DEFAULT_CT_MAX = 500;
+  var Z2M_SENSOR_NAMES = {
+    temperature: "climatesensor",
+    humidity: "climatesensor",
+    contact: "contact",
+    occupancy: "motion",
+    battery: null,
+  };
 
   function parseJson(text) {
     try {
@@ -413,6 +422,66 @@
   }
   function unsupported(proto, cap) {
     return err("unsupported", proto + ": '" + cap + "' desteklenmiyor.");
+  }
+  function addCap(caps, cap) {
+    if (caps.indexOf(cap) === -1) caps.push(cap);
+  }
+  function hexToRgb(hex) {
+    var s = String(hex || "").trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(s)) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    if (!/^[0-9a-f]{6}$/i.test(s)) throw err("bad-arg", "Renk geçersiz hex biçiminde.");
+    var n = parseInt(s, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHs(rgb) {
+    var r = rgb[0] / 255,
+      g = rgb[1] / 255,
+      b = rgb[2] / 255;
+    var max = Math.max(r, g, b),
+      min = Math.min(r, g, b),
+      d = max - min,
+      h = 0;
+    if (d !== 0) {
+      if (max === r) h = ((g - b) / d) % 6;
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h = Math.round(h * 60);
+      if (h < 0) h += 360;
+    }
+    var s = max === 0 ? 0 : Math.round((d / max) * 100);
+    return { hue: h, saturation: s };
+  }
+  function rgbToXy(rgb) {
+    var c = rgb.map(function (v) {
+      v = v / 255;
+      return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92;
+    });
+    var X = c[0] * 0.664511 + c[1] * 0.154324 + c[2] * 0.162028;
+    var Y = c[0] * 0.283881 + c[1] * 0.668433 + c[2] * 0.047685;
+    var Z = c[0] * 0.000088 + c[1] * 0.07231 + c[2] * 0.986039;
+    var sum = X + Y + Z;
+    if (!sum) return { x: 0.3227, y: 0.329 };
+    return {
+      x: Math.round((X / sum) * 10000) / 10000,
+      y: Math.round((Y / sum) * 10000) / 10000,
+    };
+  }
+  function z2mColorTempMired(value, opts) {
+    var min = (opts && typeof opts.colorTempMin === "number" && opts.colorTempMin) || Z2M_DEFAULT_CT_MIN;
+    var max = (opts && typeof opts.colorTempMax === "number" && opts.colorTempMax) || Z2M_DEFAULT_CT_MAX;
+    var mired;
+    if (typeof value === "number" && isFinite(value)) {
+      mired = value >= 1000 ? Math.round(1000000 / Math.max(2000, Math.min(6500, value))) : Math.round(value);
+    } else if (value === "warm") {
+      mired = Math.round(1000000 / 2700);
+    } else if (value === "cool") {
+      mired = Math.round(1000000 / 6500);
+    } else if (value === "neutral") {
+      mired = Math.round(1000000 / 4000);
+    } else {
+      throw err("bad-arg", "Renk sıcaklığı sayı veya warm/neutral/cool olmalı.");
+    }
+    return Math.max(min, Math.min(max, mired));
   }
 
   function z2mCheckName(name) {
@@ -450,29 +519,62 @@
       }
       var caps = [],
         kind = null,
-        max = Z2M_DEFAULT_BRIGHTNESS_MAX;
+        max = Z2M_DEFAULT_BRIGHTNESS_MAX,
+        colorFormat = null,
+        ctMin = null,
+        ctMax = null;
       (Array.isArray(d.definition.exposes) ? d.definition.exposes : []).forEach(function (ex) {
+        if (!isObj(ex)) return;
         if (
-          !isObj(ex) ||
-          (ex.type !== "light" && ex.type !== "switch") ||
-          !Array.isArray(ex.features)
-        )
-          return;
-        ex.features.forEach(function (f) {
-          if (!isObj(f)) return;
-          if (f.name === "state" && caps.indexOf("switch") === -1) caps.push("switch");
-          if (f.name === "brightness" && caps.indexOf("brightness") === -1) {
-            caps.push("brightness");
-            if (typeof f.value_max === "number" && f.value_max > 0) max = f.value_max;
+          (ex.type === "light" || ex.type === "switch" || ex.type === "cover" || ex.type === "climate") &&
+          Array.isArray(ex.features)
+        ) {
+          ex.features.forEach(function (f) {
+            if (!isObj(f)) return;
+            if (f.name === "state") addCap(caps, "switch");
+            if (f.name === "brightness") {
+              addCap(caps, "brightness");
+              if (typeof f.value_max === "number" && f.value_max > 0) max = f.value_max;
+            }
+            if (f.name === "color_temp") {
+              addCap(caps, "colorTemp");
+              if (typeof f.value_min === "number" && f.value_min > 0) ctMin = f.value_min;
+              if (typeof f.value_max === "number" && f.value_max > 0) ctMax = f.value_max;
+            }
+            if (f.name === "color_hs") {
+              addCap(caps, "color");
+              colorFormat = "hs";
+            }
+            if (f.name === "color_xy") {
+              addCap(caps, "color");
+              if (!colorFormat) colorFormat = "xy";
+            }
+            if (ex.type === "cover" && f.name === "position") addCap(caps, "position");
+            if (ex.type === "climate" && f.name === "current_heating_setpoint") addCap(caps, "target");
+            if (ex.type === "climate" && f.name === "system_mode") addCap(caps, "hvacMode");
+            if (ex.type === "climate" && f.name === "local_temperature") addCap(caps, "temperature");
+          });
+          if (ex.type === "light") kind = "light";
+          else if (ex.type === "cover") {
+            addCap(caps, "coverStop");
+            if (!kind) kind = "cover";
+          } else if (ex.type === "climate") {
+            if (!kind) kind = "ac";
+          } else if (!kind) {
+            kind = "plug";
           }
-        });
-        kind = ex.type === "light" ? "light" : kind || "plug";
+          return;
+        }
+        if (typeof ex.name === "string" && Object.prototype.hasOwnProperty.call(Z2M_SENSOR_NAMES, ex.name)) {
+          addCap(caps, ex.name);
+          if (!kind && Z2M_SENSOR_NAMES[ex.name]) kind = Z2M_SENSOR_NAMES[ex.name];
+        }
       });
-      if (!caps.length) {
+      if (!caps.length || !kind) {
         skipped++;
         return;
       }
-      devices.push({
+      var dev = {
         id: d.ieee_address || d.friendly_name,
         name: d.friendly_name,
         model: d.definition.model || null,
@@ -480,7 +582,11 @@
         kind: kind,
         caps: caps,
         brightnessMax: max,
-      });
+      };
+      if (colorFormat) dev.colorFormat = colorFormat;
+      if (ctMin !== null) dev.colorTempMin = ctMin;
+      if (ctMax !== null) dev.colorTempMax = ctMax;
+      devices.push(dev);
     });
     return { devices: devices, skipped: skipped };
   }
@@ -489,10 +595,39 @@
     var s = parseJson(text),
       max = (opts && opts.brightnessMax) || Z2M_DEFAULT_BRIGHTNESS_MAX;
     if (!isObj(s)) return null;
-    return {
-      switch: s.state === "ON" ? true : s.state === "OFF" ? false : null,
+    var out = {
+      switch:
+        s.state === "ON" || s.state === "OPEN"
+          ? true
+          : s.state === "OFF" || s.state === "CLOSE"
+            ? false
+            : null,
       brightness: typeof s.brightness === "number" ? clampPct((s.brightness / max) * 100) : null,
     };
+    if (isObj(s.color)) {
+      if (typeof s.color.x === "number" && typeof s.color.y === "number") {
+        out.color = { x: s.color.x, y: s.color.y };
+      } else if (
+        (typeof s.color.hue === "number" || typeof s.color.h === "number") &&
+        (typeof s.color.saturation === "number" || typeof s.color.s === "number")
+      ) {
+        out.color = {
+          hue: s.color.hue != null ? s.color.hue : s.color.h,
+          saturation: s.color.saturation != null ? s.color.saturation : s.color.s,
+        };
+      }
+    }
+    if (typeof s.color_temp === "number") out.colorTemp = s.color_temp;
+    if (typeof s.position === "number") out.position = clampPct(s.position);
+    if (typeof s.current_heating_setpoint === "number") out.target = s.current_heating_setpoint;
+    if (typeof s.system_mode === "string") out.hvacMode = s.system_mode;
+    if (typeof s.temperature === "number") out.temperature = s.temperature;
+    else if (typeof s.local_temperature === "number") out.temperature = s.local_temperature;
+    if (typeof s.humidity === "number") out.humidity = s.humidity;
+    if (typeof s.contact === "boolean") out.contact = s.contact;
+    if (typeof s.occupancy === "boolean") out.occupancy = s.occupancy;
+    if (typeof s.battery === "number") out.battery = clampPct(s.battery);
+    return out;
   }
   function z2mParseAvailability(text) {
     var s = parseJson(text);
@@ -502,13 +637,68 @@
   function z2mCommand(name, capability, value, opts, base) {
     var t = z2mTopics(name, base),
       max = (opts && opts.brightnessMax) || Z2M_DEFAULT_BRIGHTNESS_MAX;
-    if (capability === "switch")
-      return { topic: t.set, payload: JSON.stringify({ state: value ? "ON" : "OFF" }) };
+    if (capability === "switch") {
+      var isCover = opts && opts.kind === "cover";
+      return {
+        topic: t.set,
+        payload: JSON.stringify({ state: isCover ? (value ? "OPEN" : "CLOSE") : value ? "ON" : "OFF" }),
+      };
+    }
+    if (capability === "cover") {
+      var cmd =
+        typeof value === "boolean"
+          ? value
+            ? "OPEN"
+            : "CLOSE"
+          : String(value || "")
+              .trim()
+              .toUpperCase();
+      if (cmd !== "OPEN" && cmd !== "CLOSE" && cmd !== "STOP")
+        throw err("bad-arg", "Perde komutu OPEN, CLOSE veya STOP olmalı.");
+      return { topic: t.set, payload: JSON.stringify({ state: cmd }) };
+    }
+    if (capability === "coverStop")
+      return { topic: t.set, payload: JSON.stringify({ state: "STOP" }) };
+    if (capability === "position")
+      return { topic: t.set, payload: JSON.stringify({ position: clampPct(value) }) };
     if (capability === "brightness")
       return {
         topic: t.set,
         payload: JSON.stringify({ brightness: Math.round((clampPct(value) / 100) * max) }),
       };
+    if (capability === "color") {
+      var colorPayload;
+      if (isObj(value) && typeof value.x === "number" && typeof value.y === "number") {
+        colorPayload = { x: value.x, y: value.y };
+      } else if (
+        isObj(value) &&
+        (typeof value.hue === "number" || typeof value.h === "number") &&
+        (typeof value.saturation === "number" || typeof value.s === "number")
+      ) {
+        colorPayload = {
+          hue: value.hue != null ? value.hue : value.h,
+          saturation: value.saturation != null ? value.saturation : value.s,
+        };
+      } else if (typeof value === "string") {
+        var rgb = hexToRgb(value);
+        colorPayload = opts && opts.colorFormat === "xy" ? rgbToXy(rgb) : rgbToHs(rgb);
+      } else {
+        throw err("bad-arg", "Renk hex metin veya hs/xy nesnesi olmalı.");
+      }
+      return { topic: t.set, payload: JSON.stringify({ color: colorPayload }) };
+    }
+    if (capability === "colorTemp")
+      return { topic: t.set, payload: JSON.stringify({ color_temp: z2mColorTempMired(value, opts) }) };
+    if (capability === "target") {
+      var temp = Number(value);
+      if (!isFinite(temp)) throw err("bad-arg", "Hedef sıcaklık sayı olmalı.");
+      return { topic: t.set, payload: JSON.stringify({ current_heating_setpoint: temp }) };
+    }
+    if (capability === "hvacMode") {
+      if (typeof value !== "string" || !value.trim())
+        throw err("bad-arg", "Klima modu metin olmalı.");
+      return { topic: t.set, payload: JSON.stringify({ system_mode: value.trim().toLowerCase() }) };
+    }
     throw unsupported("zigbee2mqtt", capability);
   }
   function z2mQuery(name, base) {

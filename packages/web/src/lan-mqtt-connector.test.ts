@@ -224,6 +224,6 @@ describe("MQTT / Zigbee2MQTT bağlayıcısı", () => {
 
   it("desteklenmeyen yetenek reddedilir", async () => {
     const { lan } = setup({});
-    await expect(lan.write(DEVICE, "color", "#ff0000")).rejects.toThrow();
+    await expect(lan.write(DEVICE, "lock", true)).rejects.toThrow();
   });
 });

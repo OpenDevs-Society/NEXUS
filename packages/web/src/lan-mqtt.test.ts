@@ -286,9 +286,9 @@ describe("Zigbee2MQTT mapping", () => {
     expect(() => z2m.command("l", "brightness", "x")).toThrow();
   });
   it("refuses capabilities it does not implement", () => {
-    expect(() => z2m.command("l", "color", "#fff")).toThrow(/desteklenmiyor/);
+    expect(() => z2m.command("l", "lock", true)).toThrow(/desteklenmiyor/);
     try {
-      z2m.command("l", "color", 1);
+      z2m.command("l", "lock", 1);
     } catch (e: any) {
       expect(e.code).toBe("unsupported");
     }
@@ -303,6 +303,7 @@ describe("Zigbee2MQTT mapping", () => {
     expect(z2m.parseState('{"state":"ON","brightness":215,"color_temp":325}')).toEqual({
       switch: true,
       brightness: 85,
+      colorTemp: 325,
     });
     expect(z2m.parseState('{"state":"OFF"}')).toEqual({ switch: false, brightness: null });
     expect(z2m.parseState('{"state":"TOGGLE"}')).toEqual({ switch: null, brightness: null });
@@ -391,9 +392,161 @@ describe("Zigbee2MQTT mapping", () => {
         caps: ["switch"],
         brightnessMax: 254,
       },
+      {
+        id: "0x03",
+        name: "motion",
+        model: "M",
+        vendor: "V",
+        kind: "motion",
+        caps: ["occupancy"],
+        brightnessMax: 254,
+      },
     ]);
-    expect(r.skipped).toBe(3); // coordinator, sensor without a light/switch expose, unsupported device
+    expect(r.skipped).toBe(2); // coordinator and unsupported device
     expect(z2m.parseDevices("garbage")).toEqual({ devices: [], skipped: 0 });
+  });
+  it("supports color (hs/xy), color_temp, cover, climate, and common sensors", () => {
+    // Color (hs & xy) and color_temp commands
+    expect(JSON.parse(z2m.command("bulb", "color", "#ff0000").payload)).toEqual({
+      color: { hue: 0, saturation: 100 },
+    });
+    expect(JSON.parse(z2m.command("bulb", "color", "#ff0000", { colorFormat: "xy" }).payload)).toEqual({
+      color: { x: 0.7006, y: 0.2993 },
+    });
+    expect(JSON.parse(z2m.command("bulb", "color", { x: 0.3, y: 0.4 }).payload)).toEqual({
+      color: { x: 0.3, y: 0.4 },
+    });
+    expect(JSON.parse(z2m.command("bulb", "colorTemp", "warm").payload)).toEqual({
+      color_temp: 370,
+    });
+    expect(JSON.parse(z2m.command("bulb", "colorTemp", 4000).payload)).toEqual({
+      color_temp: 250,
+    });
+    expect(
+      JSON.parse(z2m.command("bulb", "colorTemp", 320, { colorTempMin: 153, colorTempMax: 454 }).payload),
+    ).toEqual({ color_temp: 320 });
+
+    // Cover commands (OPEN/CLOSE/STOP/position)
+    expect(JSON.parse(z2m.command("blind", "cover", "open").payload)).toEqual({ state: "OPEN" });
+    expect(JSON.parse(z2m.command("blind", "cover", "close").payload)).toEqual({ state: "CLOSE" });
+    expect(JSON.parse(z2m.command("blind", "coverStop").payload)).toEqual({ state: "STOP" });
+    expect(JSON.parse(z2m.command("blind", "switch", true, { kind: "cover" }).payload)).toEqual({
+      state: "OPEN",
+    });
+    expect(JSON.parse(z2m.command("blind", "position", 45).payload)).toEqual({ position: 45 });
+
+    // Climate commands (current_heating_setpoint, system_mode)
+    expect(JSON.parse(z2m.command("thermostat", "target", 22.5).payload)).toEqual({
+      current_heating_setpoint: 22.5,
+    });
+    expect(JSON.parse(z2m.command("thermostat", "hvacMode", "heat").payload)).toEqual({
+      system_mode: "heat",
+    });
+
+    // State parsing for cover, climate, color, and sensors
+    expect(
+      z2m.parseState(
+        JSON.stringify({
+          state: "OPEN",
+          position: 75,
+          color: { x: 0.31, y: 0.32 },
+          current_heating_setpoint: 21,
+          system_mode: "auto",
+          temperature: 20.4,
+          humidity: 55,
+          contact: false,
+          occupancy: true,
+          battery: 92,
+        }),
+      ),
+    ).toEqual({
+      switch: true,
+      brightness: null,
+      position: 75,
+      color: { x: 0.31, y: 0.32 },
+      target: 21,
+      hvacMode: "auto",
+      temperature: 20.4,
+      humidity: 55,
+      contact: false,
+      occupancy: true,
+      battery: 92,
+    });
+
+    // parseDevices for RGB+CT light, cover, climate, and climate/contact sensor
+    const devs = z2m.parseDevices(
+      JSON.stringify([
+        {
+          ieee_address: "0x10",
+          type: "Router",
+          supported: true,
+          friendly_name: "rgb_ct",
+          definition: {
+            model: "L1",
+            vendor: "V",
+            exposes: [
+              {
+                type: "light",
+                features: [
+                  { name: "state" },
+                  { name: "brightness", value_max: 254 },
+                  { name: "color_temp", value_min: 153, value_max: 500 },
+                  { name: "color_xy" },
+                ],
+              },
+            ],
+          },
+        },
+        {
+          ieee_address: "0x11",
+          type: "Router",
+          supported: true,
+          friendly_name: "curtain",
+          definition: {
+            model: "C1",
+            vendor: "V",
+            exposes: [{ type: "cover", features: [{ name: "state" }, { name: "position" }] }],
+          },
+        },
+        {
+          ieee_address: "0x12",
+          type: "Router",
+          supported: true,
+          friendly_name: "trv",
+          definition: {
+            model: "T1",
+            vendor: "V",
+            exposes: [
+              {
+                type: "climate",
+                features: [
+                  { name: "current_heating_setpoint" },
+                  { name: "system_mode" },
+                  { name: "local_temperature" },
+                ],
+              },
+            ],
+          },
+        },
+        {
+          ieee_address: "0x13",
+          type: "EndDevice",
+          supported: true,
+          friendly_name: "env",
+          definition: {
+            model: "S1",
+            vendor: "V",
+            exposes: [{ name: "temperature" }, { name: "humidity" }, { name: "battery" }],
+          },
+        },
+      ]),
+    );
+    expect(devs.devices.map((d: any) => ({ name: d.name, kind: d.kind, caps: d.caps }))).toEqual([
+      { name: "rgb_ct", kind: "light", caps: ["switch", "brightness", "colorTemp", "color"] },
+      { name: "curtain", kind: "cover", caps: ["switch", "position", "coverStop"] },
+      { name: "trv", kind: "ac", caps: ["target", "hvacMode", "temperature"] },
+      { name: "env", kind: "climatesensor", caps: ["temperature", "humidity", "battery"] },
+    ]);
   });
 });
 
