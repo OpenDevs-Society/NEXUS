@@ -292,6 +292,102 @@ describe("Tuya 3.3", () => {
     expect(found.caps).toEqual(["switch"]);
   });
 
+  it("tip B ampul colorTemp (DP 23) okur ve yazar", async () => {
+    let state: Record<string, unknown> = { "20": true, "21": "white", "22": 800, "23": 500 };
+    const fake = fakeTuya("3.3", KEY, (cmd, json) => {
+      if (cmd === 10) return { json: { dps: state } };
+      if (cmd === 7) {
+        state = { ...state, ...json.dps };
+        return { cmd: 7 };
+      }
+      return null;
+    });
+    const { lan } = load({ binaryHttp: true, tcpSession: fake.bridge });
+    const found = await lan.tuya.verify("192.168.1.66", { id: "ctB", key: KEY, version: "3.3" });
+    expect(found.kind).toBe("light");
+    expect(found.caps).toEqual(["switch", "brightness", "colorTemp"]);
+    lan.secrets.set(tuyaDev.id, found.secret);
+    expect(await lan.protocolFor("tuya-local").read(tuyaDev)).toEqual({
+      switch: true,
+      brightness: 80,
+      colorTemp: 4250,
+    });
+    await lan.write(tuyaDev, "colorTemp", "cool");
+    expect(fake.seen.at(-1)!.json.dps).toEqual({ "21": "white", "23": 1000 });
+  });
+
+  it("enerji izlemeli priz (DP 18/19/20): akim, guc ve gerilim okunur", async () => {
+    const fake = fakeTuya("3.3", KEY, () => ({
+      json: { dps: { "1": true, "18": 1250, "19": 2875, "20": 2301 } },
+    }));
+    const { lan } = load({ binaryHttp: true, tcpSession: fake.bridge });
+    const found = await lan.tuya.verify("192.168.1.67", { id: "plugE", key: KEY, version: "3.3" });
+    expect(found.kind).toBe("plug");
+    expect(found.caps).toEqual(["switch", "power", "current", "voltage"]);
+    lan.secrets.set(tuyaDev.id, found.secret);
+    expect(await lan.protocolFor("tuya-local").read(tuyaDev)).toEqual({
+      switch: true,
+      brightness: null,
+      power: 287.5,
+      current: 1250,
+      voltage: 230.1,
+    });
+  });
+
+  it("perde/panjur (DP 1/2/3): open/close/stop ve position", async () => {
+    let state: Record<string, unknown> = { "1": "open", "2": 60, "3": 60 };
+    const fake = fakeTuya("3.3", KEY, (cmd, json) => {
+      if (cmd === 10) return { json: { dps: state } };
+      if (cmd === 7) {
+        state = { ...state, ...json.dps };
+        return { cmd: 7 };
+      }
+      return null;
+    });
+    const { lan } = load({ binaryHttp: true, tcpSession: fake.bridge });
+    const found = await lan.tuya.verify("192.168.1.68", { id: "curt", key: KEY, version: "3.3" });
+    expect(found.kind).toBe("cover");
+    expect(found.caps).toEqual(["switch", "position", "coverStop"]);
+    lan.secrets.set(tuyaDev.id, found.secret);
+    expect(await lan.protocolFor("tuya-local").read(tuyaDev)).toEqual({
+      switch: true,
+      brightness: null,
+      position: 60,
+    });
+    await lan.write(tuyaDev, "position", 25);
+    expect(fake.seen.at(-1)!.json.dps).toEqual({ "2": 25 });
+    await lan.write(tuyaDev, "coverStop", true);
+    expect(fake.seen.at(-1)!.json.dps).toEqual({ "1": "stop" });
+  });
+
+  it("klima/termostat (DP 1/2/3/4): hedef sicaklik ve mod", async () => {
+    let state: Record<string, unknown> = { "1": true, "2": 235, "3": 210, "4": "heat" };
+    const fake = fakeTuya("3.3", KEY, (cmd, json) => {
+      if (cmd === 10) return { json: { dps: state } };
+      if (cmd === 7) {
+        state = { ...state, ...json.dps };
+        return { cmd: 7 };
+      }
+      return null;
+    });
+    const { lan } = load({ binaryHttp: true, tcpSession: fake.bridge });
+    const found = await lan.tuya.verify("192.168.1.69", { id: "ac1", key: KEY, version: "3.3" });
+    expect(found.kind).toBe("ac");
+    expect(found.caps).toEqual(["switch", "target", "hvacMode", "temperature"]);
+    lan.secrets.set(tuyaDev.id, found.secret);
+    expect(await lan.protocolFor("tuya-local").read(tuyaDev)).toEqual({
+      switch: true,
+      brightness: null,
+      target: 23.5,
+      temperature: 21,
+      hvacMode: "heat",
+    });
+    await lan.write(tuyaDev, "target", 24.5);
+    expect(fake.seen.at(-1)!.json.dps).toEqual({ "2": 245 });
+    await lan.write(tuyaDev, "hvacMode", "cool");
+    expect(fake.seen.at(-1)!.json.dps).toEqual({ "4": "cool" });
+  });
+
   it("yanlis yerel anahtar sahte basari vermez", async () => {
     const fake = fakeTuya("3.3", KEY, () => ({ json: { dps: { "1": true } } }));
     const { lan } = load({ binaryHttp: true, tcpSession: fake.bridge });
