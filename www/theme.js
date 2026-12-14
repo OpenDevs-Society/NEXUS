@@ -1238,7 +1238,7 @@ window.nexusCopy = function (text) {
 (function () {
   if (window.__nexusHdrAuto) return;
   window.__nexusHdrAuto = true;
-  var STEP = 8; // bu kadar piksellik aynı yönde kaydırma birikmeden durum değişmez
+  var STEP = 28; // bu kadar piksellik aynı yönde kaydırma birikmeden durum değişmez (titreme önlenir)
 
   function rgbList(s) {
     var out = [], re = /rgba?\(([^)]+)\)/g, m;
@@ -1294,7 +1294,7 @@ window.nexusCopy = function (text) {
     if (!h || h.__nxHdrAuto) return;
     h.__nxHdrAuto = true;
     h.classList.add('nx-hdr-auto');
-    var hidden = false, acc = 0, lastWin = window.scrollY || 0, raf = 0, bd = backdropOf(h);
+    var hidden = false, acc = 0, lastWin = window.scrollY || 0, raf = 0, lockUntil = 0, bd = backdropOf(h);
     var winScroll = getComputedStyle(h).position !== 'fixed';
     function paint() {
       raf = 0;
@@ -1311,6 +1311,8 @@ window.nexusCopy = function (text) {
       if (hide && h.contains(document.activeElement) && document.activeElement !== document.body) hide = false;
       if (hide === hidden) return;
       hidden = hide;
+      lockUntil = Date.now() + 260;
+      acc = 0;
       h.classList.toggle('nx-hdr-hidden', hide && !inner);
       // İç alan kayan sayfada başlık akıştan katlanır (yer kaplamaya devam etmesin)
       h.style.marginTop = hide && inner ? -h.offsetHeight + 'px' : '';
@@ -1322,6 +1324,7 @@ window.nexusCopy = function (text) {
       if (!hide) schedulePaint();
     }
     function step(y, last, limit, inner) {
+      if (Date.now() < lockUntil) return;
       var dy = y - last;
       if (y <= limit) { acc = 0; set(false, inner); return; }
       if ((dy > 0 && acc < 0) || (dy < 0 && acc > 0)) acc = 0;
