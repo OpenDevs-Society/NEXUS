@@ -196,7 +196,7 @@ function scanLanHost() {
         "ok",
       );
       window.__nexusScannedDevice = found;
-      if (plusBlocked(resultHost, found.protocol)) return;
+      if (plusBlocked(resultHost, found.protocol, found.tier)) return;
       if (found.protocol === "hue") {
         renderHuePairing(resultHost, host);
         return;
@@ -973,13 +973,37 @@ function renderSubnetFindings() {
   if (typeof lucide !== "undefined") lucide.createIcons();
 }
 
-// NEXUS+: gelişmiş bağlantılarla (Home Assistant, MQTT, Tuya, Tapo) YENİ cihaz eklemek Plus'a özeldir.
-// Zaten eklenmiş cihazlar çalışmaya devam eder. Plus bilgisi sunucudan gelen abonelik kaydıdır (nexusPlusPlan).
-var PLUS_PROTOCOLS = {
-  homeassistant: "Home Assistant",
-  mqtt: "MQTT / Zigbee2MQTT",
-  "tuya-local": "Tuya",
-  tapo: "Tapo",
+// Hibrit model: yerel ağ (LAN) ve BYOK protokolleri (Home Assistant, MQTT/Zigbee2MQTT,
+// Tuya Local, Tapo vb.) Free planda tamamen açıktır. Yalnızca bulut tabanlı bağlantılar
+// (cloud tier) NEXUS+ (Whop) aboneliği gerektirir; mevcut cihazlar her zaman çalışır.
+var LOCAL_BYOK_PROTOCOLS = {
+  shelly: 1,
+  "shelly-rpc": 1,
+  tasmota: 1,
+  wled: 1,
+  esphome: 1,
+  hue: 1,
+  homeassistant: 1,
+  kasa: 1,
+  yeelight: 1,
+  wiz: 1,
+  lifx: 1,
+  govee: 1,
+  sonoff: 1,
+  "tuya-local": 1,
+  tapo: 1,
+  wol: 1,
+  nanoleaf: 1,
+  mqtt: 1,
+};
+var CLOUD_PROTOCOLS = {
+  "tuya-cloud": "Tuya Cloud",
+  smartthings: "SmartThings Cloud",
+  "google-home": "Google Home Cloud",
+  alexa: "Amazon Alexa Cloud",
+  nest: "Google Nest Cloud",
+  ring: "Ring Cloud",
+  cloud: "Bulut Bağlantısı",
 };
 function hasPlus() {
   try {
@@ -988,15 +1012,17 @@ function hasPlus() {
     return false;
   }
 }
-function plusBlocked(target, protocol) {
-  if (!PLUS_PROTOCOLS[protocol] || hasPlus()) return false;
+function plusBlocked(target, protocol, tier) {
+  if (LOCAL_BYOK_PROTOCOLS[protocol] && tier !== "cloud") return false;
+  var cloudLabel = CLOUD_PROTOCOLS[protocol] || (tier === "cloud" ? String(protocol || "Bulut") : "");
+  if (!cloudLabel || hasPlus()) return false;
   target.innerHTML =
     '<div class="plain-card rounded-2xl border border-slate-100 bg-white p-4 dark:border-slate-800">' +
     '<p class="text-sm font-bold">' +
-    escapeHtml(PLUS_PROTOCOLS[protocol]) +
-    " cihazı eklemek NEXUS+ ile açılır</p>" +
-    '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Gelişmiş bağlantılar NEXUS+ aboneliğine dahildir. Zaten eklediğin cihazlar çalışmaya devam eder.</p>' +
-    '<a href="nexus-plus.html" class="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">NEXUS+ planlarını gör</a></div>';
+    escapeHtml(cloudLabel) +
+    " bulut bağlantısı NEXUS+ ile açılır</p>" +
+    '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Yerel ağ ve BYOK (Home Assistant, MQTT, Tuya Local, Tapo) protokolleri Free planda ücretsizdir. Bulut entegrasyonları için Whop üzerinden NEXUS+’a geçebilirsin.</p>' +
+    '<a href="nexus-plus.html" class="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Whop ile NEXUS+’a geç</a></div>';
   return true;
 }
 

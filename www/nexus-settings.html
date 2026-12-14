@@ -136,6 +136,33 @@
     </div>
   </section>
 
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="ai-byok-settings">
+    <div class="px-5 py-4 border-b border-gray-100">
+      <h2 class="text-base font-bold text-slate-900">AI &amp; BYOK</h2>
+      <p class="text-sm text-slate-500 mt-1">Kendi API anahtarınla (Groq, Gemini veya OpenRouter) sınırsız sohbet et. Anahtar yalnızca bu cihazda saklanır, buluta gönderilmez.</p>
+    </div>
+    <div class="px-5 py-4 space-y-3">
+      <div>
+        <label for="byok-provider" class="block text-sm font-medium text-gray-800 mb-1.5">Sağlayıcı</label>
+        <select id="byok-provider" class="w-full h-11 rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]">
+          <option value="">NEXUS AI (Varsayılan)</option>
+          <option value="groq">Groq</option>
+          <option value="gemini">Gemini</option>
+          <option value="openrouter">OpenRouter</option>
+        </select>
+      </div>
+      <div>
+        <label for="byok-api-key" class="block text-sm font-medium text-gray-800 mb-1.5">API Anahtarı</label>
+        <input id="byok-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="API anahtarını yapıştır" class="w-full h-11 rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]"/>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" id="byok-save-btn" class="flex-1 h-10 rounded-xl bg-[#4C7DFF] text-white text-sm font-semibold active:scale-[0.98] transition-transform">Kaydet</button>
+        <button type="button" id="byok-clear-btn" class="h-10 px-4 rounded-xl border border-gray-200 text-sm font-semibold text-slate-600 active:scale-[0.98] transition-transform">Temizle</button>
+      </div>
+      <p id="byok-status" class="text-xs text-slate-500" role="status"></p>
+    </div>
+  </section>
+
   <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card">
     <div class="px-5 py-4 border-b border-gray-100" id="sound-motion-settings">
       <h2 class="text-base font-bold text-slate-900">Ses ve Hareket</h2>
@@ -578,6 +605,73 @@
     aiHistory.addEventListener('change', function () {
       nexusSetItem('nexusAiHistory', aiHistory.checked ? 'true' : 'false');
     });
+
+    // AI & BYOK: anahtar ve sağlayıcı yalnızca bu cihazda (localStorage) saklanır; buluta veya günlüğe yazılmaz.
+    var byokProvider = document.getElementById('byok-provider');
+    var byokKey = document.getElementById('byok-api-key');
+    var byokSave = document.getElementById('byok-save-btn');
+    var byokClear = document.getElementById('byok-clear-btn');
+    var byokStatus = document.getElementById('byok-status');
+    var VALID_BYOK = { groq: 1, gemini: 1, openrouter: 1 };
+    function setByokStatus(msg, isError) {
+      if (!byokStatus) return;
+      byokStatus.textContent = msg || '';
+      byokStatus.style.color = isError ? '#e11d48' : '';
+    }
+    if (byokProvider && byokKey) {
+      try {
+        if (!window.nexusPreview) {
+          var savedProv = (localStorage.getItem('nexusByokProvider') || '').trim().toLowerCase();
+          var savedKey = localStorage.getItem('nexusByokKey') || '';
+          if (VALID_BYOK[savedProv]) byokProvider.value = savedProv;
+          if (savedKey) {
+            byokKey.value = savedKey;
+            setByokStatus('Yerel anahtar kayıtlı.');
+          }
+        }
+      } catch (e) {}
+      if (byokSave) {
+        byokSave.addEventListener('click', function () {
+          if (window.nexusPreview) return;
+          var prov = (byokProvider.value || '').trim().toLowerCase();
+          var key = (byokKey.value || '').trim();
+          try {
+            if (!prov) {
+              localStorage.removeItem('nexusByokProvider');
+              localStorage.removeItem('nexusByokKey');
+              byokKey.value = '';
+              setByokStatus('NEXUS AI varsayılanına dönüldü.');
+              return;
+            }
+            if (!VALID_BYOK[prov]) {
+              setByokStatus('Geçerli bir sağlayıcı seç.', true);
+              return;
+            }
+            if (!key) {
+              setByokStatus('API anahtarını gir.', true);
+              return;
+            }
+            localStorage.setItem('nexusByokProvider', prov);
+            localStorage.setItem('nexusByokKey', key);
+            setByokStatus('Bu cihaza yerel olarak kaydedildi.');
+          } catch (e) {
+            setByokStatus('Yerel depolamaya kaydedilemedi.', true);
+          }
+        });
+      }
+      if (byokClear) {
+        byokClear.addEventListener('click', function () {
+          if (window.nexusPreview) return;
+          try {
+            localStorage.removeItem('nexusByokProvider');
+            localStorage.removeItem('nexusByokKey');
+          } catch (e) {}
+          byokProvider.value = '';
+          byokKey.value = '';
+          setByokStatus('BYOK ayarları temizlendi.');
+        });
+      }
+    }
 
     // Arka Plan Otomasyonu: yalnızca Android yerel uygulamada görünür; anahtar
     // NexusKeepAlivePlugin üzerinden ön plan servisini başlatır/durdurur.
