@@ -99,6 +99,22 @@ var FALLBACKS = [
   { env: "OPENROUTER", url: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct:free" },
 ];
 
+const VALID_PLANS = new Set(["free", "premium", "family"]);
+
+function parsePlanHeader(req) {
+  const raw = (req.headers.get("X-Nexus-Plan") || "").trim().toLowerCase();
+  return VALID_PLANS.has(raw) ? raw : null;
+}
+
+function parseByokHeaders(req) {
+  const provider = (req.headers.get("X-Nexus-Byok-Provider") || "").trim().toLowerCase();
+  const key = (req.headers.get("X-Nexus-Byok-Key") || "").trim();
+  if (!provider || !key) return null;
+  const cfg = FALLBACKS.find((f) => f.env.toLowerCase() === provider);
+  if (!cfg) return { provider, key: "", cfg: null, invalidProvider: true };
+  return { provider, key, cfg, invalidProvider: false };
+}
+
 function cleanReply(text) {
   return String(text || "")
     .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
@@ -128,19 +144,28 @@ export default {
     const o = req.headers.get("Origin") || "";
     const h = {
       "Access-Control-Allow-Origin": originAllowed(o) ? (o === "null" ? "*" : o) : ORIGINS[0],
-      "Access-Control-Allow-Headers": "content-type",
+      "Access-Control-Allow-Headers": "content-type, X-Nexus-Byok-Provider, X-Nexus-Byok-Key, X-Nexus-Plan",
       "Vary": "Origin",
     };
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     if (req.method !== "POST" || !originAllowed(o)) return new Response("forbidden", { status: 403, headers: h });
+    const path = new URL(req.url).pathname;
+    const isStt = path === "/stt" || path === "/stt/";
+    const plan = parsePlanHeader(req);
+    const byok = !isStt ? parseByokHeaders(req) : null;
+    if (byok && byok.invalidProvider) {
+      return jsonResponse({ error: "invalid_byok_provider" }, 400, h);
+    }
+    const isByok = Boolean(byok && byok.cfg && byok.key);
     // Kötü niyetli spam koruması: IP başına dakikada 15 istek. Normal sohbet bunun çok altındadır; yerel komutlar zaten Worker'a gelmez.
-    if (env.RL) {
-      const rl = await env.RL.limit({ key: req.headers.get("cf-connecting-ip") || "unknown" });
-      if (!rl.success) return new Response(JSON.stringify({ reply: "" }), { status: 429, headers: { ...h, "content-type": "application/json" } });
+    // BYOK istekleri NEXUS kotasından düşülmez.
+    if (!isByok && env.RL) {
+      const rlKey = (req.headers.get("cf-connecting-ip") || "unknown") + (plan ? `:${plan}` : "");
+      const rl = await env.RL.limit({ key: rlKey });
+      if (!rl.success) return jsonResponse({ reply: "", ...(plan ? { plan } : {}) }, 429, h);
     }
     // Ses → metin: ses kaydı burada işlenir, saklanmaz; yalnızca metin döner.
-    const path = new URL(req.url).pathname;
-    if (path === "/stt" || path === "/stt/") return transcribeRequest(req, env, h);
+    if (isStt) return transcribeRequest(req, env, h);
     let b;
     try {
       b = await req.json();
@@ -156,6 +181,22 @@ export default {
     const langDirective = targetLang === "Turkish" ? FACTS.tr : (FACTS.en + (targetLang && targetLang !== "English" ? `\nCRITICAL LANGUAGE INSTRUCTION: The user selected ${targetLang}. You must strictly and fluently reply in ${targetLang} only. All greetings, advice and explanations must be in ${targetLang}.` : "\nReply in English."));
     const full = [{ role: "system", content: langDirective + "\n" + KNOW + ctx }, ...msgs];
     let reply = "", via = "";
+    if (isByok) {
+      try {
+        reply = await chatWithFallback(
+          {
+            name: byok.cfg.env,
+            url: byok.cfg.url,
+            apiKey: byok.key,
+            model: env[byok.cfg.env + "_MODEL"] || byok.cfg.model,
+          },
+          full
+        );
+        if (reply) via = byok.provider;
+      } catch (e) { reply = ""; }
+      if (!reply) return jsonResponse({ reply: "", byok: true, ...(plan ? { plan } : {}) }, 502, h);
+      return jsonResponse({ reply: cleanReply(reply), via, byok: true, ...(plan ? { plan } : {}) }, 200, h);
+    }
     // 1) Workers AI (anahtarsız, hesabın içinde) — her zaman ilk sırada.
     try {
       const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: full, max_tokens: 380, temperature: 0.6 });
@@ -172,7 +213,7 @@ export default {
         if (reply) via = f.env.toLowerCase();
       } catch (e) { reply = ""; }
     }
-    if (!reply) return new Response(JSON.stringify({ reply: "" }), { status: 503, headers: { ...h, "content-type": "application/json" } });
-    return new Response(JSON.stringify({ reply: cleanReply(reply), via }), { headers: { ...h, "content-type": "application/json" } });
+    if (!reply) return jsonResponse({ reply: "", ...(plan ? { plan } : {}) }, 503, h);
+    return jsonResponse({ reply: cleanReply(reply), via, ...(plan ? { plan } : {}) }, 200, h);
   },
 };
