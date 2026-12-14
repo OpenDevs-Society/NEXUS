@@ -1215,17 +1215,29 @@ function startGoogleAuth(customUrl) {
 </head>
 <body>
   <div class="card">
-    <div class="icon">
+    <div class="icon" id="oauth-icon">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
-    <h1>Giriş Başarılı!</h1>
-    <p>NEXUS masaüstü uygulamasına aktarılıyor. Bu sekmeyi kapatabilirsin.</p>
+    <h1 id="oauth-title">Giriş Başarılı!</h1>
+    <p id="oauth-msg">NEXUS masaüstü uygulamasına aktarılıyor. Bu sekmeyi kapatabilirsin.</p>
   </div>
   <script>
     (function() {
-      var hash = location.hash || "";
-      if (hash) {
-        fetch("/__oauth_token?" + hash.replace(/^#/, "")).then(function() {
+      var raw = (location.hash || "").replace(/^#/, "") || (location.search || "").replace(/^\?/, "");
+      if (raw) {
+        var hasError = /(?:^|&)error=/.test(raw) && !/(?:^|&)access_token=/.test(raw);
+        if (hasError) {
+          var h = document.getElementById("oauth-title");
+          var p = document.getElementById("oauth-msg");
+          var ic = document.getElementById("oauth-icon");
+          if (h) h.textContent = "Giriş Tamamlanamadı";
+          if (p) p.textContent = "NEXUS masaüstü uygulamasına dönüp yeniden deneyebilirsiniz.";
+          if (ic) {
+            ic.style.background = "rgba(239, 68, 68, 0.15)";
+            ic.style.color = "#ef4444";
+          }
+        }
+        fetch("/__oauth_token?" + raw).then(function() {
           setTimeout(function() { window.close(); }, 1200);
         }).catch(function() {});
       }
@@ -1754,9 +1766,25 @@ function setupUpdates() {
   });
 }
 
+function handleDeepLinkUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.startsWith(`${SCHEME}://auth`)) return false;
+  const token = oauthTokenFrom(rawUrl);
+  if (token) {
+    showMainWindow();
+    deliverOAuth(token);
+  }
+  return true;
+}
+
+app.on("open-url", (event, url) => {
+  if (handleDeepLinkUrl(url)) event.preventDefault();
+});
+
 app.on("second-instance", (_e, argv) => {
   // Uygulama zaten açıksa (tepside gizli bile olsa) pencereyi öne getir.
   showMainWindow();
+  const authArg = (argv || []).find((x) => typeof x === "string" && x.startsWith(`${SCHEME}://auth`));
+  if (authArg && handleDeepLinkUrl(authArg)) return;
   const page = pageFromArgv(argv); // görev çubuğu hızlı görevleri (--go=sayfa)
   if (page && win && !win.isDestroyed()) win.loadURL(`${SCHEME}://app/${page}`);
 });
