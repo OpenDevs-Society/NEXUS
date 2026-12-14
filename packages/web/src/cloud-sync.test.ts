@@ -824,16 +824,17 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     expect(cloud.googleAvailable()).toBe(false);
   });
 
-  it("nexus://auth dönüşü belirteçleri giriş ekranına aktarır", () => {
+  it("nexus://auth dönüşü belirteçleri giriş ekranına aktarır ve tarayıcıyı kapatır", () => {
     const listeners: Record<string, (event: { url: string }) => void> = {};
     const replace = vi.fn();
+    const close = vi.fn().mockResolvedValue(undefined);
     (globalThis as Record<string, unknown>).location = { replace, pathname: "/index.html" };
     try {
       load({
         config: CONFIG,
         native: true,
         plugins: {
-          Browser: { open: vi.fn() },
+          Browser: { open: vi.fn(), close },
           App: {
             addListener: (name: string, fn: (event: { url: string }) => void) => {
               listeners[name] = fn;
@@ -844,12 +845,42 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
         },
       });
       listeners.appUrlOpen({ url: "nexus://auth#access_token=tok&refresh_token=ref" });
+      expect(close).toHaveBeenCalledTimes(1);
       expect(replace).toHaveBeenCalledWith(
         "nexus-login.html?oauth=1#access_token=tok&refresh_token=ref",
       );
     } finally {
       delete (globalThis as Record<string, unknown>).location;
     }
+  });
+
+  it("hashError açıkça verilen OAuth hata parçasını okur", () => {
+    const { cloud } = load({ config: CONFIG });
+    expect(cloud.hashError("#error=access_denied&error_description=User+cancelled")).toBe(
+      "User cancelled",
+    );
+    expect(cloud.hashError("?error=server_error")).toBe("server_error");
+    expect(cloud.hashError("access_token=tok&expires_in=3600")).toBe("");
+  });
+
+  it("masaüstü uygulamasında Google girişi nexusDesktop.googleLogin ile açılır", () => {
+    const googleLogin = vi.fn();
+    const storage = makeStorage();
+    const win: Record<string, unknown> = {
+      localStorage: storage,
+      NEXUS_CLOUD: CONFIG,
+      nexusDesktop: { isDesktopApp: true, googleLogin },
+    };
+    (globalThis as Record<string, unknown>).localStorage = storage;
+    new Function("window", "fetch", CLOUD_SYNC)(win, vi.fn());
+    const cloud = (win as { nexusCloud: any }).nexusCloud;
+    expect(cloud.googleAvailable()).toBe(true);
+    cloud.signInWithGoogle();
+    expect(googleLogin).toHaveBeenCalledTimes(1);
+    const auth = new URL(String(googleLogin.mock.calls[0][0]));
+    expect(auth.hostname).toBe("example.supabase.co");
+    expect(auth.pathname).toBe("/auth/v1/authorize");
+    expect(auth.searchParams.get("provider")).toBe("google");
   });
 
   it("Siri kestirmesi: nexus://run/<kimlik> senaryoyu ana ekranda çalıştırmaya yönlendirir", () => {

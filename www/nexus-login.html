@@ -135,34 +135,43 @@
       }
       if (!cloudOn) return;
 
+      function showOAuthError(msg) {
+        var box = document.getElementById('login-error');
+        if (!box || !msg) return;
+        box.textContent = /expired|invalid/i.test(msg) ? 'Bağlantının süresi dolmuş ya da geçersiz. Lütfen yeniden dene.' : msg;
+        box.classList.remove('hidden');
+      }
+
       // Masaüstü uygulamasında Google OAuth penceresinden dönüş
       if (window.nexusDesktop && typeof window.nexusDesktop.onOAuthCallback === 'function') {
         window.nexusDesktop.onOAuthCallback(function (hash) {
           if (!hash) return;
+          var cbError = cloud.hashError(hash);
+          if (cbError) {
+            showOAuthError(cbError);
+            return;
+          }
           cloud.completeOAuthFromHash(hash).then(function (session) {
             if (!session) return;
             return afterCloudSession(session);
           }).catch(function (err) {
-            var box = document.getElementById('login-error');
-            if (box) {
-              box.textContent = 'Giriş yapılamadı: ' + (err.message || err);
-              box.classList.remove('hidden');
-            }
+            showOAuthError('Giriş yapılamadı: ' + ((err && err.message) || err));
           });
         });
       }
 
-      var linkError = cloud.hashError();
-      if (linkError) {
-        var box = document.getElementById('login-error');
-        box.textContent = /expired|invalid/i.test(linkError) ? 'Bağlantının süresi dolmuş ya da geçersiz. Lütfen yeniden dene.' : linkError;
-        box.classList.remove('hidden');
+      function processCurrentHash() {
+        var linkError = cloud.hashError();
+        if (linkError) showOAuthError(linkError);
+        // Google ya da e-posta doğrulama bağlantısından dönüş: oturum kurulur, hesap verisi geri yüklenir.
+        cloud.completeOAuthFromHash().then(function (session) {
+          if (!session) return;
+          return afterCloudSession(session);
+        }).catch(function () {});
       }
-      // Google ya da e-posta doğrulama bağlantısından dönüş: oturum kurulur, hesap verisi geri yüklenir.
-      cloud.completeOAuthFromHash().then(function (session) {
-        if (!session) return;
-        return afterCloudSession(session);
-      }).catch(function () {});
+
+      processCurrentHash();
+      window.addEventListener('hashchange', processCurrentHash);
     })();
   </script>
 </div>

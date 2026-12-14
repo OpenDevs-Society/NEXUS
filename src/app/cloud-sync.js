@@ -1573,11 +1573,13 @@
   }
 
   // Bağlantıdaki hata (süresi dolmuş şifre sıfırlama bağlantısı gibi); varsa metin döner.
-  function hashError() {
-    var p = hashParams();
+  function hashError(explicitHash) {
+    var p = explicitHash ? new URLSearchParams(String(explicitHash).replace(/^[#?]/, "")) : hashParams();
     if (!p || !p.get("error")) return "";
     var text = p.get("error_description") || p.get("error") || "";
-    history.replaceState(null, "", location.pathname + location.search);
+    if (!explicitHash && typeof history !== "undefined" && history.replaceState) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
     return text.replace(/\+/g, " ");
   }
 
@@ -1673,6 +1675,10 @@
       var hash = nativeAuthHash(url);
       if (!hash || window.__nexusNativeAuthForwarded) return;
       window.__nexusNativeAuthForwarded = true;
+      var Browser = nativeBrowser();
+      if (Browser && typeof Browser.close === "function") {
+        try { Browser.close().catch(function () {}); } catch (e) {}
+      }
       // Aynı giriş sayfasındaysak yalnız hash değişimi sayfayı yeniden çalıştırmaz.
       // ?oauth=1 sorgusu tam yüklemeyi garanti eder; hash'i giriş ekranı işler.
       location.replace("nexus-login.html?oauth=1" + hash);
