@@ -636,5 +636,45 @@ describe("local sync server", () => {
         await custom.close();
       }
     });
+
+    it("GET /api/cloud/connectors/status and /api/cloud/tuya/devices gate by NEXUS+ and config", async () => {
+      let allowCloud = false;
+      const custom = await bootCustom({
+        billing: {
+          getEntitlements: () => ({ cloudConnectors: allowCloud }),
+        } as unknown as import("@nexus/billing").BillingService,
+      });
+      try {
+        const statusRes = await fetch(`${custom.base}/api/cloud/connectors/status`);
+        expect(statusRes.status).toBe(200);
+        expect(await statusRes.json()).toEqual({
+          tuyaCloud: { configured: false },
+          smartThings: { configured: false },
+        });
+
+        const unauth = await fetch(`${custom.base}/api/cloud/tuya/devices`);
+        expect(unauth.status).toBe(401);
+
+        const guest = await fetch(`${custom.base}/api/guest`, { method: "POST" });
+        const { token } = (await guest.json()) as { token: string };
+
+        const freeRes = await fetch(`${custom.base}/api/cloud/tuya/devices`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        expect(freeRes.status).toBe(403);
+        expect(await freeRes.json()).toEqual({ error: "requires_nexus_plus" });
+
+        allowCloud = true;
+        const plusRes = await fetch(`${custom.base}/api/cloud/tuya/devices`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        expect(plusRes.status).toBe(503);
+        expect((await plusRes.json()) as { error: string }).toMatchObject({
+          error: "tuya_cloud_not_configured",
+        });
+      } finally {
+        await custom.close();
+      }
+    });
   });
 });

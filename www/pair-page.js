@@ -1021,7 +1021,7 @@ function plusBlocked(target, protocol, tier) {
     '<p class="text-sm font-bold">' +
     escapeHtml(cloudLabel) +
     " bulut bağlantısı NEXUS+ ile açılır</p>" +
-    '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Yerel ağ ve BYOK (Home Assistant, MQTT, Tuya Local, Tapo) protokolleri Free planda ücretsizdir. Bulut entegrasyonları için Whop üzerinden NEXUS+’a geçebilirsin.</p>' +
+    '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Yerel ağ protokolleri (Home Assistant, MQTT, Tuya Local, Tapo) Free planda ücretsizdir. Bulut entegrasyonları için anahtar girmeden tek tıkla NEXUS+’a geçebilirsin.</p>' +
     '<a href="nexus-plus.html" class="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Whop ile NEXUS+’a geç</a></div>';
   return true;
 }

@@ -56,6 +56,10 @@ export interface AppDeps {
   readonly support?: SupportService;
   readonly billing?: import("@nexus/billing").BillingService;
   readonly whopWebhookSecret?: string;
+  readonly tuyaClientId?: string;
+  readonly tuyaClientSecret?: string;
+  readonly smartThingsClientId?: string;
+  readonly smartThingsClientSecret?: string;
   readonly legal?: import("@nexus/legal").LegalService;
   readonly platform?: PlatformService;
 }
@@ -636,6 +640,35 @@ export function createRequestHandler(
           familySeats: 1,
         },
       });
+    }
+
+    if (path === "/api/cloud/connectors/status" && method === "GET") {
+      return sendJson(res, 200, {
+        tuyaCloud: { configured: Boolean(deps.tuyaClientId && deps.tuyaClientSecret) },
+        smartThings: { configured: Boolean(deps.smartThingsClientId && deps.smartThingsClientSecret) },
+      });
+    }
+
+    if (path === "/api/cloud/tuya/devices" && method === "GET") {
+      if (!account) return sendJson(res, 401, { error: "Not signed in" });
+      const billing = deps.billing as
+        | (import("@nexus/billing").BillingService & {
+            getEntitlements?: (customerId: string) => { cloudConnectors?: boolean };
+          })
+        | undefined;
+      const ent = billing && typeof billing.getEntitlements === "function"
+        ? billing.getEntitlements(account.id)
+        : { cloudConnectors: false };
+      if (!ent?.cloudConnectors) {
+        return sendJson(res, 403, { error: "requires_nexus_plus" });
+      }
+      if (!deps.tuyaClientId || !deps.tuyaClientSecret) {
+        return sendJson(res, 503, {
+          error: "tuya_cloud_not_configured",
+          message: "Tuya Cloud henüz aktif değil; Tuya Local ile bağlanabilirsin.",
+        });
+      }
+      return sendJson(res, 200, { ok: true, devices: [] });
     }
 
     if (path === "/api/billing/webhook/whop" && method === "POST") {
