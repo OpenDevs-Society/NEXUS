@@ -112,7 +112,7 @@ describe("Empirical Challenger — UI Components & Cross-Platform Layout Verific
   });
 
   describe("4. Enriched Billing View Comparison Tables", () => {
-    it("renders plan comparison matrix cards and payment history invoice table (English)", () => {
+    it("renders hybrid plan comparison matrix cards and Whop billing portal notice (English)", () => {
       setLocale("en");
       const model = buildBillingModel("family" as any);
       const html = renderBilling(model);
@@ -121,41 +121,32 @@ describe("Empirical Challenger — UI Components & Cross-Platform Layout Verific
       expect(html).toContain("Plan Comparison Matrix");
       expect(html).toContain("Free");
       expect(html).toContain("$0");
-      expect(html).toContain("Premium");
-      expect(html).toContain("$5");
+      expect(html).toContain("NEXUS+");
+      expect(html).toContain("$11.99");
+      expect(html).toContain("499.99 TRY/mo");
       expect(html).toContain("Family");
-      expect(html).toContain("$10");
-      expect(html).toContain("✓ Unlimited Devices");
-      expect(html).toContain("✓ Multi-User Family Sharing");
+      expect(html).toContain("$17.99");
+      expect(html).toContain("✓ Unlimited local devices");
+      expect(html).toContain("✓ 6 seats");
 
-      // Payment History & Invoices Table
+      // Payment History & Invoices (managed via Whop, no hardcoded fake invoices)
       expect(html).toContain("Payment History & Invoices");
-      expect(html).toContain(
-        '<table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;" class="payment-table">',
-      );
-      expect(html).toContain(">Date</th>");
-      expect(html).toContain(">Description</th>");
-      expect(html).toContain(">Amount</th>");
-      expect(html).toContain(">Status / Invoice</th>");
-      expect(html).toContain("INV-2026-007");
-      expect(html).toContain("INV-2026-006");
-      expect(html).toContain("INV-2026-005");
-      expect(html).toContain("Paid (INV-2026-007)");
+      expect(html).toContain("Whop billing portal");
+      expect(html).not.toContain("INV-2026-007");
     });
 
-    it("renders plan comparison matrix cards and payment history invoice table (Turkish)", () => {
+    it("renders hybrid plan comparison matrix cards and Whop billing portal notice (Turkish)", () => {
       setLocale("tr");
       const model = buildBillingModel("family" as any);
       const html = renderBilling(model);
 
       expect(html).toContain("Plan Karşılaştırma Matrisi");
       expect(html).toContain("/ay");
-      expect(html).toContain("✓ Sınırsız Cihaz");
+      expect(html).toContain("NEXUS+");
+      expect(html).toContain("$11.99");
+      expect(html).toContain("✓ Sınırsız Yerel Cihaz");
       expect(html).toContain("Ödeme Geçmişi & Faturalar");
-      expect(html).toContain(">Tarih</th>");
-      expect(html).toContain(">Açıklama</th>");
-      expect(html).toContain(">Tutar</th>");
-      expect(html).toContain(">Durum / Fatura</th>");
+      expect(html).toContain("Whop fatura portalı");
       setLocale("en"); // reset
     });
   });
