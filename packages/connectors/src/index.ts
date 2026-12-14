@@ -13,12 +13,18 @@
 
 import type { PlanId } from "@nexus/billing";
 import type { DeviceManager } from "@nexus/devices";
-import type { ConnectorManifest, PluginRegistry } from "@nexus/plugins";
+import type { ConnectorManifest, ConnectorTier, PluginRegistry } from "@nexus/plugins";
 
 export class StoreError extends Error {}
 
-/** Plans that unlock premium connectors. Free is explicitly excluded. */
+/** Plans that unlock cloud/premium connectors. Free is explicitly excluded. */
 const PAID_PLANS: ReadonlySet<PlanId> = new Set<PlanId>(["premium", "family"]);
+
+/** Resolve a manifest's effective tier, falling back to legacy `premium`. */
+export function resolveConnectorTier(manifest: ConnectorManifest): ConnectorTier {
+  if (manifest.tier !== undefined) return manifest.tier;
+  return manifest.premium ? "cloud" : "local";
+}
 
 export interface CatalogEntry {
   readonly manifest: ConnectorManifest;
@@ -50,7 +56,7 @@ export class ConnectorStore {
 
   /** Whether a connector requires a plan the user does not have. */
   isLocked(manifest: ConnectorManifest, plan: PlanId): boolean {
-    return manifest.premium && !PAID_PLANS.has(plan);
+    return resolveConnectorTier(manifest) === "cloud" && !PAID_PLANS.has(plan);
   }
 
   isInstalled(id: string): boolean {
