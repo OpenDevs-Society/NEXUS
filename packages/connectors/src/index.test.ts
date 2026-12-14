@@ -105,6 +105,90 @@ describe("premium entitlement gating (FAZ 15 x 16)", () => {
   });
 });
 
+describe("connector tier gating (local / byok / cloud)", () => {
+  function tieredStore() {
+    const registry = new PluginRegistry();
+    registry.register(
+      definePlugin(
+        {
+          id: "local-zigbee",
+          name: "Local Zigbee",
+          vendor: "zigbee",
+          version: "1.0.0",
+          protocol: "zigbee",
+          capabilities: ["switch"],
+          premium: false,
+          tier: "local",
+        },
+        [freeDevice],
+      ),
+    );
+    registry.register(
+      definePlugin(
+        {
+          id: "byok-tuya",
+          name: "BYOK Tuya",
+          vendor: "tuya",
+          version: "1.0.0",
+          protocol: "wifi",
+          capabilities: ["switch"],
+          premium: true,
+          tier: "byok",
+        },
+        [freeDevice],
+      ),
+    );
+    registry.register(
+      definePlugin(
+        {
+          id: "cloud-nest",
+          name: "Cloud Nest",
+          vendor: "nest",
+          version: "1.0.0",
+          protocol: "wifi",
+          capabilities: ["brightness"],
+          premium: false,
+          tier: "cloud",
+        },
+        [premiumDevice],
+      ),
+    );
+    const devices = new DeviceManager();
+    return new ConnectorStore(registry, devices);
+  }
+
+  it("installs local and byok connectors on the free plan", () => {
+    const store = tieredStore();
+    store.install("local-zigbee", "free");
+    store.install("byok-tuya", "free");
+    expect(store.isInstalled("local-zigbee")).toBe(true);
+    expect(store.isInstalled("byok-tuya")).toBe(true);
+
+    const freeCatalog = store.catalog("free");
+    expect(freeCatalog.find((e) => e.manifest.id === "local-zigbee")!.locked).toBe(false);
+    expect(freeCatalog.find((e) => e.manifest.id === "byok-tuya")!.locked).toBe(false);
+  });
+
+  it("locks cloud connectors on free and unlocks them on premium and family", () => {
+    const store = tieredStore();
+    expect(() => store.install("cloud-nest", "free")).toThrow(StoreError);
+    expect(store.isInstalled("cloud-nest")).toBe(false);
+    expect(store.catalog("free").find((e) => e.manifest.id === "cloud-nest")!.locked).toBe(true);
+
+    expect(store.catalog("premium").find((e) => e.manifest.id === "cloud-nest")!.locked).toBe(
+      false,
+    );
+    expect(store.catalog("family").find((e) => e.manifest.id === "cloud-nest")!.locked).toBe(false);
+
+    store.install("cloud-nest", "premium");
+    expect(store.isInstalled("cloud-nest")).toBe(true);
+
+    const familyStore = tieredStore();
+    familyStore.install("cloud-nest", "family");
+    expect(familyStore.isInstalled("cloud-nest")).toBe(true);
+  });
+});
+
 describe("@nexus/connectors module identity", () => {
   it("reports itself implemented", () => {
     expect(moduleName).toBe("connectors");

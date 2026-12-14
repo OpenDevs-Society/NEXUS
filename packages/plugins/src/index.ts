@@ -14,6 +14,9 @@
 import type { CapabilityKind, Connector, UniversalDevice, ProtocolType } from "@nexus/devices";
 import { InMemoryConnector } from "@nexus/devices";
 
+/** Execution/entitlement tier for a connector plugin. */
+export type ConnectorTier = "local" | "byok" | "cloud";
+
 /** Self-describing metadata a plugin publishes to the store catalog. */
 export interface ConnectorManifest {
   readonly id: string;
@@ -27,6 +30,12 @@ export interface ConnectorManifest {
   readonly capabilities: readonly CapabilityKind[];
   /** When true, installation requires a paid plan (gated by the store, FAZ 15). */
   readonly premium: boolean;
+  /**
+   * Optional entitlement tier. "local" and "byok" are unlocked on "free";
+   * "cloud" requires a paid plan. When omitted, defaults to "cloud" if
+   * `premium` is true, otherwise "local".
+   */
+  readonly tier?: ConnectorTier;
 }
 
 /** An installable connector plugin: metadata plus a factory for its Connector. */
