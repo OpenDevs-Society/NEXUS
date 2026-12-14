@@ -766,28 +766,8 @@ export function renderAddDevice(plan: "free" | "premium" | "family" = "free"): s
   );
 }
 
-/** AI & BYOK settings card (provider selector + local API key input). */
 export function renderSettings(): string {
-  const isTr = CURRENT_LOCALE === "tr";
-  return (
-    `<div class="byok-settings-card" style="grid-column: 1 / -1; margin-top: 12px; padding: 18px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border);">` +
-    `<h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700;">AI &amp; BYOK</h3>` +
-    `<p style="margin: 0 0 14px 0; font-size: 12.5px; color: var(--muted);">${isTr ? "Kendi yapay zeka API anahtarınızı kullanın. Anahtar yalnızca tarayıcınızda yerel olarak saklanır." : "Use your own AI provider API key. Your key is stored locally in your browser only."}</p>` +
-    `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end;">` +
-    `<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted);">` +
-    `<span>${isTr ? "Sağlayıcı" : "Provider"}</span>` +
-    `<select id="byok-provider" name="byokProvider" data-byok-provider style="padding:9px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--text);">` +
-    `<option value="groq">Groq</option>` +
-    `<option value="gemini">Gemini</option>` +
-    `<option value="openrouter">OpenRouter</option>` +
-    `</select></label>` +
-    `<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted);">` +
-    `<span>${isTr ? "Yerel API Anahtarı" : "Local API Key"}</span>` +
-    `<input id="byok-api-key" type="password" name="byokApiKey" data-byok-key autocomplete="off" placeholder="${isTr ? "API anahtarınızı yapıştırın" : "Paste your API key"}" style="padding:9px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--text);" />` +
-    `</label>` +
-    `<div><button class="btn primary" type="button" data-action="save-byok">${isTr ? "Yerel Olarak Kaydet" : "Save Locally"}</button></div>` +
-    `</div></div>`
-  );
+  return "";
 }
 
 export function renderPersonalization(model: PersonalizationModel): string {
@@ -809,7 +789,6 @@ export function renderPersonalization(model: PersonalizationModel): string {
     `<div class="field-row" style="${rowStyle}" ${hoverScript} ${clickScript("theme", isTr ? "Koyu" : "Dark")}><span class="label">${isTr ? "Tema" : "Theme"}</span><span class="value" style="font-weight:600; color:var(--text);">${isTr ? "Koyu" : "Dark"}</span></div>` +
     `<div class="field-row" style="${rowStyle}" ${hoverScript} ${clickScript("location", isTr ? "İstanbul" : "Istanbul")}><span class="label">${isTr ? "Konum" : "Location"}</span><span class="value" style="font-weight:600; color:var(--text);">${isTr ? "İstanbul, TR" : "Istanbul, TR"}</span></div>` +
     `<div class="field-row" style="${rowStyle} border-bottom: none;" ${hoverScript} ${clickScript("privacy", isTr ? "Maksimum" : "Maximum")}><span class="label">${isTr ? "Güvenlik Hassasiyeti" : "Security Sensitivity"}</span><span class="value" style="font-weight:600; color:var(--text);">${isTr ? "Maksimum (Sadece Yerel)" : "Maximum (Local Only)"}</span></div>` +
-    renderSettings() +
     `</div>`
   );
 }

@@ -238,19 +238,6 @@ function whopCheckoutUrl(plan) {
   if (plan === "family") return "https://whop.com/checkout/plan_family";
   return isTr ? "https://whop.com/checkout/plan_fAMBHwTVE0hR2" : "https://whop.com/checkout/plan_HIySYESquBqlg";
 }
-function syncByokInputs() {
-  var prov = document.getElementById("byok-provider");
-  var keyInput = document.getElementById("byok-api-key");
-  if (prov) {
-    var savedProv = localStorage.getItem("nexus_byok_provider");
-    if (savedProv) prov.value = savedProv;
-  }
-  if (keyInput) {
-    var savedKey = localStorage.getItem("nexus_byok_key");
-    if (savedKey) keyInput.value = savedKey;
-  }
-}
-syncByokInputs();
 fetch("/api/billing/entitlements").then(function(r) {
   return r.ok ? r.json() : null;
 }).then(function(payload) {
@@ -280,12 +267,6 @@ document.body.addEventListener("click", function(e) {
     if (!opened) { location.href = url; }
   } else if (action === "billing-cancel") {
     fetch("/api/billing/cancel", { method: "POST" }).then(function() { location.reload(); });
-  } else if (action === "save-byok") {
-    var prov = document.getElementById("byok-provider");
-    var keyInput = document.getElementById("byok-api-key");
-    if (prov) localStorage.setItem("nexus_byok_provider", prov.value);
-    if (keyInput) localStorage.setItem("nexus_byok_key", keyInput.value.trim());
-    btn.textContent = "Saved";
   }
 });
 `.trim();

@@ -306,7 +306,6 @@ describe("bento layout screen renderers (Section E)", () => {
     expect(html).toContain('class="plan-card');
     expect(html).toContain("Family");
     expect(html).toContain("Unlimited local devices");
-    expect(html).toContain("BYOK");
     expect(html).toContain("900 AI credits/mo");
     expect(html).toContain("NEXUS+");
     expect(html).toContain("$11.99");
@@ -352,16 +351,10 @@ describe("bento layout screen renderers (Section E)", () => {
     expect(plusHtml).not.toContain("Upgrade to NEXUS+");
   });
 
-  it("renderSettings renders AI & BYOK card with provider selector and local API key input", () => {
+  it("renderSettings omits AI API key prompt (AI credits are covered by plans)", () => {
     const html = renderSettings();
-    expect(html).toContain("AI &amp; BYOK");
-    expect(html).toContain('id="byok-provider"');
-    expect(html).toContain('value="groq"');
-    expect(html).toContain('value="gemini"');
-    expect(html).toContain('value="openrouter"');
-    expect(html).toContain('id="byok-api-key"');
-    expect(html).toContain('type="password"');
-    expect(html).toContain('data-action="save-byok"');
+    expect(html).not.toContain("AI &amp; BYOK");
+    expect(html).not.toContain('id="byok-api-key"');
   });
 
   it("renderTodayPanel renders 4 user analytics cards (R5.4)", () => {
@@ -401,7 +394,7 @@ describe("bento layout screen renderers (Section E)", () => {
     expect(html).toContain("HDMI 1 (PlayStation 5)");
   });
 
-  it("renderPersonalization renders field-row and AI & BYOK card inside bento grid", () => {
+  it("renderPersonalization renders field-row inside bento grid without AI key input", () => {
     const model = buildPersonalizationModel({
       assistantName: "NEXUS AI",
       language: "en-US",
@@ -410,6 +403,6 @@ describe("bento layout screen renderers (Section E)", () => {
     const html = renderPersonalization(model);
     expect(html).toContain('class="field-row"');
     expect(html).toContain("NEXUS AI");
-    expect(html).toContain("AI &amp; BYOK");
+    expect(html).not.toContain("AI &amp; BYOK");
   });
 });

@@ -666,14 +666,6 @@
       if (planNorm === "family" || planNorm === "aile") headers["X-Nexus-Plan"] = "family";
       else if (planNorm && planNorm !== "free" && planNorm !== "none") headers["X-Nexus-Plan"] = "premium";
     } catch (e) {}
-    try {
-      var byokProv = String(localStorage.getItem("nexusByokProvider") || "").trim().toLowerCase();
-      var byokKey = String(localStorage.getItem("nexusByokKey") || "").trim();
-      if ((byokProv === "groq" || byokProv === "gemini" || byokProv === "openrouter") && byokKey) {
-        headers["X-Nexus-Byok-Provider"] = byokProv;
-        headers["X-Nexus-Byok-Key"] = byokKey;
-      }
-    } catch (e) {}
     return fetch(AI_URL, { method: "POST", headers: headers, body: JSON.stringify({ lang: lang, targetLang: targetLang, messages: [sysMsg].concat(hist), devices: devs }), signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { clearTimeout(timer); var t = j && j.reply ? String(j.reply).trim() : ""; if (t) { hist.push({ role: "assistant", content: t }); hist = hist.slice(-8); return t; } return null; })
