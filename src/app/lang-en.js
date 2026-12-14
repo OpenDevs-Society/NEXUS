@@ -3776,6 +3776,8 @@ window.NEXUS_EN = {
     "NEXUS AI (Varsayılan)": "NEXUS AI (Default)",
     "API Anahtarı": "API Key",
     "API anahtarını yapıştır": "Paste your API key",
+    "Google ile giriş şu anda kullanılamıyor. E-posta ve şifreyle kayıt olabilirsin.":
+      "Google sign-in is currently unavailable. You can register with email and password.",
   },
   html: {},
   /* YALNIZCA {0}/{1} yer tutuculu ve satır içi etiket taşıyan cümleler buraya yazılır.
