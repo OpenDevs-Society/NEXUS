@@ -5,13 +5,16 @@
  * survives a full server restart (no data loss).
  */
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createHmac } from "node:crypto";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Server } from "node:http";
-import { SqliteKeyValueStore } from "@nexus/database";
-import { createNexusApp, startServer } from "./index.js";
+import { AccountService } from "@nexus/accounts";
+import { InMemoryKeyValueStore, SqliteKeyValueStore } from "@nexus/database";
+import { LoginLockout, RateLimiter } from "@nexus/security";
+import { createNexusApp, createRequestHandler, startServer, UserDataStore } from "./index.js";
 
 interface Running {
   server: Server;
@@ -447,5 +450,191 @@ describe("local sync server", () => {
     expect(res.headers.get("x-frame-options")).toBe("DENY");
     expect(res.headers.get("referrer-policy")).toBe("strict-origin-when-cross-origin");
     expect(res.headers.get("permissions-policy")).toContain("camera=()");
+  });
+
+  describe("billing entitlements & whop webhook", () => {
+    async function bootCustom(opts: { billing?: any; whopWebhookSecret?: string }) {
+      const store = new InMemoryKeyValueStore();
+      const accounts = new AccountService({
+        store,
+        rateLimiter: new RateLimiter({ maxRequests: 100, windowMs: 60_000 }),
+        lockout: new LoginLockout(),
+      });
+      const userData = new UserDataStore(store);
+      const handler = createRequestHandler({
+        accounts,
+        userData,
+        core: {} as any,
+        billing: opts.billing,
+        whopWebhookSecret: opts.whopWebhookSecret,
+      });
+      const { server, port } = await startServer({ handler } as any, 0);
+      const base = `http://127.0.0.1:${port}`;
+      return {
+        base,
+        close: () => new Promise<void>((resolve) => server.close(() => resolve())),
+      };
+    }
+
+    it("rejects unauthenticated GET /api/billing/entitlements with 401", async () => {
+      const { base } = await boot(join(tmp, "entitlements-unauth.db"));
+      const res = await fetch(`${base}/api/billing/entitlements`);
+      expect(res.status).toBe(401);
+    });
+
+    it("returns default free entitlements via cookie session when getEntitlements is unavailable", async () => {
+      const { base } = await boot(join(tmp, "entitlements-free.db"));
+      const reg = await fetch(`${base}/api/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: "free.user@example.com", password: "supersecret" }),
+      });
+      const cookie = sessionCookie(reg);
+      const res = await fetch(`${base}/api/billing/entitlements`, {
+        headers: { cookie },
+      });
+      expect(res.status).toBe(200);
+      const body = (await res.json()) as { entitlements: Record<string, unknown> };
+      expect(body.entitlements).toMatchObject({
+        plan: "free",
+        status: "active",
+        maxDevices: null,
+        cloudConnectors: false,
+        remoteRelay: false,
+        monthlyAiCredits: 900,
+        allSkills: false,
+        familySeats: 1,
+      });
+    });
+
+    it("returns billing.getEntitlements via Bearer token when available", async () => {
+      const getEntitlements = vi.fn((customerId: string) => ({
+        plan: "premium",
+        status: "active",
+        maxDevices: Infinity,
+        cloudConnectors: true,
+        remoteRelay: true,
+        monthlyAiCredits: 2000,
+        allSkills: true,
+        familySeats: 1,
+        customerId,
+      }));
+      const custom = await bootCustom({ billing: { getEntitlements } });
+      try {
+        const guest = await fetch(`${custom.base}/api/guest`, { method: "POST" });
+        const { token, user } = (await guest.json()) as {
+          token: string;
+          user: { id: string };
+        };
+        const res = await fetch(`${custom.base}/api/billing/entitlements`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        expect(res.status).toBe(200);
+        expect(getEntitlements).toHaveBeenCalledWith(user.id);
+        const body = (await res.json()) as { entitlements: Record<string, unknown> };
+        expect(body.entitlements).toMatchObject({
+          plan: "premium",
+          maxDevices: null,
+          cloudConnectors: true,
+          remoteRelay: true,
+          monthlyAiCredits: 2000,
+        });
+      } finally {
+        await custom.close();
+      }
+    });
+
+    it("returns 501 on POST /api/billing/webhook/whop when billing is not configured", async () => {
+      const custom = await bootCustom({});
+      try {
+        const res = await fetch(`${custom.base}/api/billing/webhook/whop`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "membership.went_valid",
+            membershipId: "mem_1",
+            userId: "usr_1",
+            planId: "plan_premium",
+            valid: true,
+          }),
+        });
+        expect(res.status).toBe(501);
+      } finally {
+        await custom.close();
+      }
+    });
+
+    it("verifies HMAC-SHA256 x-whop-signature and calls handleWhopWebhook", async () => {
+      const secret = "whop_test_secret_123";
+      const handleWhopWebhook = vi.fn((event, customerId: string) => ({
+        customerId,
+        plan: "premium",
+        status: event.valid ? "active" : "canceled",
+      }));
+      const custom = await bootCustom({
+        billing: { handleWhopWebhook },
+        whopWebhookSecret: secret,
+      });
+      try {
+        const payload = JSON.stringify({
+          type: "membership.went_valid",
+          membershipId: "mem_abc",
+          userId: "usr_123",
+          customerId: "acct_123",
+          planId: "plan_premium",
+          valid: true,
+        });
+
+        // Missing signature -> 401
+        const noSig = await fetch(`${custom.base}/api/billing/webhook/whop`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+        });
+        expect(noSig.status).toBe(401);
+
+        // Invalid signature -> 401
+        const badSig = await fetch(`${custom.base}/api/billing/webhook/whop`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-whop-signature": "deadbeef",
+          },
+          body: payload,
+        });
+        expect(badSig.status).toBe(401);
+
+        // Valid signature -> 200
+        const sig = createHmac("sha256", secret).update(payload).digest("hex");
+        const ok = await fetch(`${custom.base}/api/billing/webhook/whop`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-whop-signature": sig,
+          },
+          body: payload,
+        });
+        expect(ok.status).toBe(200);
+        expect(handleWhopWebhook).toHaveBeenCalledWith(
+          {
+            type: "membership.went_valid",
+            membershipId: "mem_abc",
+            userId: "usr_123",
+            planId: "plan_premium",
+            valid: true,
+          },
+          "acct_123",
+        );
+        const body = (await ok.json()) as { ok: boolean; sub: Record<string, unknown> };
+        expect(body.ok).toBe(true);
+        expect(body.sub).toMatchObject({
+          customerId: "acct_123",
+          plan: "premium",
+          status: "active",
+        });
+      } finally {
+        await custom.close();
+      }
+    });
   });
 });

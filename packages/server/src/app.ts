@@ -12,6 +12,7 @@
  * without opening a socket.
  */
 
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -54,6 +55,7 @@ export interface AppDeps {
   readonly telemetry?: TelemetryService;
   readonly support?: SupportService;
   readonly billing?: import("@nexus/billing").BillingService;
+  readonly whopWebhookSecret?: string;
   readonly legal?: import("@nexus/legal").LegalService;
   readonly platform?: PlatformService;
 }
@@ -167,6 +169,41 @@ function sendHtml(res: ServerResponse, status: number, html: string): void {
 function redirect(res: ServerResponse, location: string): void {
   res.writeHead(302, { Location: location });
   res.end();
+}
+
+async function readRawBody(req: IncomingMessage): Promise<Buffer> {
+  return await new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => {
+      size += c.length;
+      if (size > MAX_BODY) {
+        reject(new Error("Payload too large"));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on("end", () => {
+      resolve(Buffer.concat(chunks));
+    });
+    req.on("error", reject);
+  });
+}
+
+function verifyWhopSignature(
+  rawBody: Buffer,
+  signatureHeader: string | string[] | undefined,
+  secret: string,
+): boolean {
+  const rawSig = Array.isArray(signatureHeader) ? signatureHeader[0] : signatureHeader;
+  if (!rawSig) return false;
+  const providedHex = rawSig.startsWith("sha256=") ? rawSig.slice(7) : rawSig;
+  const expectedHex = createHmac("sha256", secret).update(rawBody).digest("hex");
+  const providedBuf = Buffer.from(providedHex, "utf8");
+  const expectedBuf = Buffer.from(expectedHex, "utf8");
+  if (providedBuf.length !== expectedBuf.length) return false;
+  return timingSafeEqual(providedBuf, expectedBuf);
 }
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
@@ -574,6 +611,100 @@ export function createRequestHandler(
         return sendJson(res, 200, { ok: true });
       } catch (err: any) {
         return sendJson(res, 400, { error: err.message });
+      }
+    }
+
+    if (path === "/api/billing/entitlements" && method === "GET") {
+      if (!account) return sendJson(res, 401, { error: "Not signed in" });
+      const billing = deps.billing as
+        | (import("@nexus/billing").BillingService & {
+            getEntitlements?: (customerId: string) => unknown;
+          })
+        | undefined;
+      if (billing && typeof billing.getEntitlements === "function") {
+        return sendJson(res, 200, { entitlements: billing.getEntitlements(account.id) });
+      }
+      return sendJson(res, 200, {
+        entitlements: {
+          plan: "free",
+          status: "active",
+          maxDevices: null,
+          cloudConnectors: false,
+          remoteRelay: false,
+          monthlyAiCredits: 900,
+          allSkills: false,
+          familySeats: 1,
+        },
+      });
+    }
+
+    if (path === "/api/billing/webhook/whop" && method === "POST") {
+      const rawBody = await readRawBody(req);
+      if (
+        deps.whopWebhookSecret &&
+        !verifyWhopSignature(rawBody, req.headers["x-whop-signature"], deps.whopWebhookSecret)
+      ) {
+        return sendJson(res, 401, { error: "Invalid webhook signature" });
+      }
+
+      let body: Record<string, unknown>;
+      try {
+        body =
+          rawBody.length === 0
+            ? {}
+            : (JSON.parse(rawBody.toString("utf8")) as Record<string, unknown>);
+      } catch {
+        return sendJson(res, 400, { error: "Invalid JSON body" });
+      }
+
+      const billing = deps.billing as
+        | (import("@nexus/billing").BillingService & {
+            handleWhopWebhook?: (
+              event: {
+                type: string;
+                membershipId: string;
+                userId: string;
+                email?: string;
+                planId: string;
+                valid: boolean;
+              },
+              customerId: string,
+            ) => unknown;
+          })
+        | undefined;
+
+      if (!billing || typeof billing.handleWhopWebhook !== "function") {
+        return sendJson(res, 501, { error: "Billing not enabled" });
+      }
+
+      const membershipId = typeof body.membershipId === "string" ? body.membershipId : "";
+      const userId = typeof body.userId === "string" ? body.userId : "";
+      const customerId = typeof body.customerId === "string" ? body.customerId : userId;
+      const planId = typeof body.planId === "string" ? body.planId : "";
+      const type = typeof body.type === "string" ? body.type : "";
+      const valid =
+        typeof body.valid === "boolean" ? body.valid : type === "membership.went_valid";
+      const email = typeof body.email === "string" ? body.email : undefined;
+
+      if (!membershipId || !customerId || !planId || !type) {
+        return sendJson(res, 400, { error: "Missing required webhook fields" });
+      }
+
+      try {
+        const sub = billing.handleWhopWebhook(
+          {
+            type,
+            membershipId,
+            userId: userId || customerId,
+            ...(email ? { email } : {}),
+            planId,
+            valid,
+          },
+          customerId,
+        );
+        return sendJson(res, 200, { ok: true, sub });
+      } catch (err: any) {
+        return sendJson(res, 400, { error: err?.message ?? "Webhook processing failed" });
       }
     }
 
