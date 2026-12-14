@@ -231,7 +231,7 @@
 <svg class="mb-2 w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
 <h3 class="font-bold text-base leading-tight">AI Koruma</h3>
 </div>
-<p class="text-slate-500 text-sm font-medium leading-5 min-h-[2.5rem]" id="ai-protect-state">Önce bir cihaz ekle</p>
+<p class="text-slate-500 text-sm font-medium leading-5 min-h-[2.5rem]" id="ai-protect-state">Henüz açılmadı</p>
 </a>
 <!-- Extra Smart Home Kartları (varsa 2'li akar) -->
 <div id="extra-smart-home-grid" class="contents" style="display: contents;"></div>
@@ -242,7 +242,7 @@
 <div class="flex items-center justify-between mb-6" data-purpose="devices-section-title">
 <h2 class="text-2xl font-bold tracking-tight">Cihazlar</h2>
 <div class="flex items-center gap-3">
-  <a href="nexus-pair.html" class="nx-tap text-sm font-semibold text-[#4C7DFF] flex items-center gap-1 active:scale-95 transition-transform" aria-label="Cihaz Ekle">
+  <a id="home-devices-add-link" href="nexus-pair.html" class="nx-tap text-sm font-semibold text-[#4C7DFF] flex items-center gap-1 active:scale-95 transition-transform" aria-label="Cihaz Ekle">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path></svg>
     Cihaz Ekle
   </a>
@@ -476,11 +476,7 @@
         } else {
           aiProtectEl.classList.add('nx-fav-empty');
           // Kaydedilmiş bir koruma durumu yoksa "güvenli" demek gerçeği yansıtmaz.
-          var aiPaired = [];
-          try { aiPaired = typeof getPairedDevicesForCards === 'function' ? getPairedDevicesForCards() : []; } catch(e){}
-          aiProtectEl.textContent = aiPaired && aiPaired.length
-            ? aiTr('Henüz açılmadı', 'Not turned on yet')
-            : aiTr('Önce bir cihaz ekle', 'Add a device first');
+          aiProtectEl.textContent = aiTr('Henüz açılmadı', 'Not turned on yet');
         }
       }
 

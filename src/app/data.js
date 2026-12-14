@@ -1029,7 +1029,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
             break;
         case 'multi-video':
             if (!multiVideo && cameraCount === 0) {
-                content = emptyCardState('KAMERALAR', 'Canlı görüntü için kamera ekle.', svg, 'text-sky-500');
+                content = emptyCardState('KAMERALAR', 'Kamera bağlı değil.', svg, 'text-sky-500');
             } else {
                 const live = multiVideo ? !!multiVideo.live : cameraCount > 0;
                 const shownCameras = Math.max(1, Math.min(cameraCount || 1, 2));
@@ -1068,7 +1068,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
         }
         case 'air-quality': {
             if (!airQuality || typeof airQuality.aqi !== 'number') {
-                content = emptyCardState('HAVA', 'Hava sensörü bağlanınca ölçüm görünecek.', svg, 'text-emerald-500');
+                content = emptyCardState('HAVA', 'Ölçüm verisi yok.', svg, 'text-emerald-500');
                 break;
             }
             let textColor = 'text-emerald-500', badgeText = 'text-emerald-600', badgeBg = 'bg-emerald-50', barBg = 'bg-emerald-500';
@@ -1169,7 +1169,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
             break;
         case 'security-summary':
             if (lockCount === 0 && cameraCount === 0) {
-                content = emptyCardState('GÜVENLİK', 'Kilit, sensör veya kamera ekleyince özet oluşur.', svg);
+                content = emptyCardState('GÜVENLİK', 'Güvenlik verisi yok.', svg);
             } else {
                 content = `
                 <div class="flex items-center justify-between mb-2 text-slate-700">
@@ -1190,7 +1190,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
             break;
         case 'cleaning-routine':
             if (robotCount === 0) {
-                content = emptyCardState('TEMİZLİK', 'Robot süpürge eklenince rutin hazır olur.', svg, 'text-emerald-500');
+                content = emptyCardState('TEMİZLİK', 'Süpürge bağlı değil.', svg, 'text-emerald-500');
             } else {
                 content = `
                 <div class="flex items-center justify-between mb-2 text-emerald-500">
@@ -1212,7 +1212,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
             break;
         case 'leave-home-summary':
             if (pairedDevices.length === 0) {
-                content = emptyCardState('ÇIKIŞ', 'Çıkış kontrolü için cihaz ekle.', svg, 'text-amber-500');
+                content = emptyCardState('ÇIKIŞ', 'Çıkış rutini ayarlanmadı.', svg, 'text-amber-500');
             } else {
                 content = `
                 <div class="flex items-center justify-between mb-2 text-amber-500">
@@ -1247,7 +1247,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
         }
         case 'comfort-room':
             if (!airQuality && climateCount === 0) {
-                content = emptyCardState('KONFOR', 'Termostat veya hava sensörü bağlanınca görünür.', svg, 'text-emerald-500');
+                content = emptyCardState('KONFOR', 'Sensör verisi yok.', svg, 'text-emerald-500');
             } else {
                 const temp = airQuality && typeof airQuality.temp !== 'undefined' ? airQuality.temp : '--';
                 content = `
@@ -1268,7 +1268,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
             break;
         case 'home-health':
             if (!airQuality && pairedDevices.length === 0) {
-                content = emptyCardState('SAĞLIK', 'Ev sağlığı için cihaz veya sensör verisi gerekli.', svg, 'text-sky-500');
+                content = emptyCardState('SAĞLIK', 'Ölçüm verisi yok.', svg, 'text-sky-500');
             } else {
                 const healthScore = airQuality && typeof airQuality.aqi === 'number'
                     ? Math.max(0, Math.min(100, 100 - Math.round(airQuality.aqi / 2)))
@@ -1411,6 +1411,9 @@ function renderDevices() {
     
     const grids = document.querySelectorAll('[data-purpose="devices-grid"]');
     if (grids.length === 0) return;
+
+    const addLink = document.getElementById('home-devices-add-link');
+    if (addLink) addLink.classList.toggle('hidden', devices.length === 0);
     
     let html = '';
     
