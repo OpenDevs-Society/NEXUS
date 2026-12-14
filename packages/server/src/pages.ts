@@ -233,6 +233,36 @@ window.nexusCommand = function(utterance, confirm) {
   }).then(function(r) { return r.json(); });
 };
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
+function whopCheckoutUrl(plan) {
+  var isTr = (document.documentElement.lang || "").toLowerCase() === "tr";
+  if (plan === "family") return "https://whop.com/checkout/plan_family";
+  return isTr ? "https://whop.com/checkout/plan_fAMBHwTVE0hR2" : "https://whop.com/checkout/plan_HIySYESquBqlg";
+}
+function syncByokInputs() {
+  var prov = document.getElementById("byok-provider");
+  var keyInput = document.getElementById("byok-api-key");
+  if (prov) {
+    var savedProv = localStorage.getItem("nexus_byok_provider");
+    if (savedProv) prov.value = savedProv;
+  }
+  if (keyInput) {
+    var savedKey = localStorage.getItem("nexus_byok_key");
+    if (savedKey) keyInput.value = savedKey;
+  }
+}
+syncByokInputs();
+fetch("/api/billing/entitlements").then(function(r) {
+  return r.ok ? r.json() : null;
+}).then(function(payload) {
+  if (!payload || !payload.entitlements) return;
+  var ent = payload.entitlements;
+  var summary = document.getElementById("billing-entitlements-summary");
+  if (summary) {
+    var planName = ent.plan === "premium" ? "NEXUS+" : ent.plan === "family" ? "Family" : "Free";
+    var credits = typeof ent.monthlyAiCredits === "number" ? ent.monthlyAiCredits + " AI credits/mo" : "";
+    summary.textContent = planName + " (" + (ent.status || "active") + ")" + (credits ? " · " + credits : "");
+  }
+}).catch(function(){});
 document.body.addEventListener("click", function(e) {
   var btn = e.target.closest("button[data-action]");
   if (!btn) return;
@@ -245,9 +275,17 @@ document.body.addEventListener("click", function(e) {
     fetch("/api/suggestions/" + encodeURIComponent(id) + "/dismiss", { method: "POST" }).then(function() { location.reload(); });
   } else if (action === "billing-subscribe") {
     var plan = btn.getAttribute("data-plan") || "premium";
-    fetch("/api/billing/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: plan }) }).then(function() { location.reload(); });
+    var url = btn.getAttribute("data-checkout-url") || whopCheckoutUrl(plan);
+    var opened = window.open(url, "_blank", "noopener");
+    if (!opened) { location.href = url; }
   } else if (action === "billing-cancel") {
     fetch("/api/billing/cancel", { method: "POST" }).then(function() { location.reload(); });
+  } else if (action === "save-byok") {
+    var prov = document.getElementById("byok-provider");
+    var keyInput = document.getElementById("byok-api-key");
+    if (prov) localStorage.setItem("nexus_byok_provider", prov.value);
+    if (keyInput) localStorage.setItem("nexus_byok_key", keyInput.value.trim());
+    btn.textContent = "Saved";
   }
 });
 `.trim();

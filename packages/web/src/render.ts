@@ -438,17 +438,51 @@ export function renderBilling(model: BillingModel): string {
   const isTr = CURRENT_LOCALE === "tr";
   const planLabel = label(model.planLabelKey);
 
-  const activeChecklist = [
-    isTr ? "✓ %100 Yerel Yapay Zeka Motoru" : "✓ 100% Local AI Engine",
-    isTr ? "✓ Sınırsız Cihaz & Oda" : "✓ Unlimited Devices & Rooms",
-    isTr ? "✓ Çapraz Oda Senaryoları" : "✓ Multi-room Routines",
-    isTr ? "✓ Şifrelenmiş Bulut Yedeği Senkronizasyonu" : "✓ Encrypted Cloud Backup Sync",
-  ]
+  const checklistByPlan: Record<BillingModel["plan"], readonly string[]> = {
+    free: [
+      isTr ? "✓ Sınırsız Yerel Cihaz" : "✓ Unlimited Local Devices",
+      isTr ? "✓ BYOK (Kendi API Anahtarını Getir)" : "✓ BYOK (Bring Your Own Key)",
+      isTr ? "✓ Aylık 900 Yapay Zeka Kredisi" : "✓ 900 AI credits/mo",
+      isTr ? "✓ %100 Yerel Ses & Otomasyon" : "✓ 100% Local Voice & Routines",
+    ],
+    premium: [
+      isTr ? "✓ Sınırsız Yerel Cihaz" : "✓ Unlimited Local Devices",
+      isTr ? "✓ Bulut Bağlayıcılar (Cloud Connectors)" : "✓ Cloud Connectors",
+      isTr ? "✓ Güvenli Uzaktan Erişim (Remote Relay)" : "✓ Remote Relay",
+      isTr ? "✓ Aylık 2000 Yapay Zeka Kredisi" : "✓ 2000 AI credits/mo",
+    ],
+    family: [
+      isTr ? "✓ NEXUS+ İçindeki Her Şey" : "✓ Everything in NEXUS+",
+      isTr ? "✓ 6 Aile Üyesi Koltuğu" : "✓ 6 Seats (Family Sharing)",
+      isTr ? "✓ Bulut Bağlayıcılar & Remote Relay" : "✓ Cloud Connectors & Remote Relay",
+      isTr ? "✓ Aylık 5000 Yapay Zeka Kredisi" : "✓ 5000 AI credits/mo",
+    ],
+  };
+
+  const activeChecklist = checklistByPlan[model.plan]
     .map(
       (item) =>
         `<div style="font-size:12px;color:var(--text);display:flex;align-items:center;gap:6px;">${item}</div>`,
     )
     .join("");
+
+  const activePrice =
+    model.plan === "free"
+      ? "$0"
+      : model.plan === "premium"
+        ? isTr
+          ? "499.99 TRY"
+          : "$11.99"
+        : "$17.99";
+
+  const activeStatusLine =
+    model.plan === "free"
+      ? isTr
+        ? "Ücretsiz plan — yenileme yok"
+        : "Free tier — no renewal"
+      : isTr
+        ? "Whop üzerinden yönetilir"
+        : "Managed via Whop";
 
   const activePlanCard =
     `<div class="plan-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, var(--surface)), var(--surface)); border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border)); padding: 20px; border-radius: var(--radius-lg);">` +
@@ -456,13 +490,13 @@ export function renderBilling(model: BillingModel): string {
     `<div>` +
     `<span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--primary);color:#fff;text-transform:uppercase;letter-spacing:0.05em;">${isTr ? "Aktif Abonelik" : "Active Subscription"}</span>` +
     `<h3 style="margin:8px 0 2px 0;font-size:20px;font-weight:700;">${escapeHtml(planLabel)}</h3>` +
-    `<div style="font-size:12px;color:var(--muted);">${isTr ? "Yenilenme: 24 Ağu 2026" : "Renews Aug 24, 2026"}</div>` +
+    `<div id="billing-entitlements-summary" style="font-size:12px;color:var(--muted);">${activeStatusLine}</div>` +
     `</div>` +
-    `<div class="price" style="font-size:24px;font-weight:800;">${model.plan === "free" ? "$0" : model.plan === "premium" ? "$5" : "$10"} <span style="font-size:12px;color:var(--muted);font-weight:400;">/ ${isTr ? "ay" : "mo"}</span></div>` +
+    `<div class="price" style="font-size:24px;font-weight:800;">${activePrice} <span style="font-size:12px;color:var(--muted);font-weight:400;">/ ${isTr ? "ay" : "mo"}</span></div>` +
     `</div>` +
     `<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">${activeChecklist}</div>` +
     `<div style="margin-top:16px;display:flex;gap:10px;">` +
-    `${model.canUpgrade ? `<button class="btn primary" data-action="billing-subscribe" data-plan="premium">${isTr ? "Planı Yükselt" : "Upgrade Plan"}</button>` : `<button class="btn" data-action="billing-cancel" style="color:var(--muted);">${isTr ? "Aboneliği Yönet / İptal Et" : "Manage / Cancel Subscription"}</button>`}` +
+    `${model.canUpgrade ? `<button class="btn primary" data-action="billing-subscribe" data-plan="premium">${isTr ? "NEXUS+'a Yükselt" : "Upgrade to NEXUS+"}</button>` : `<button class="btn" data-action="billing-cancel" style="color:var(--muted);">${isTr ? "Aboneliği Yönet / İptal Et" : "Manage / Cancel Subscription"}</button>`}` +
     `</div></div>`;
 
   const comparisonTiers =
@@ -473,46 +507,41 @@ export function renderBilling(model: BillingModel): string {
     `<div style="font-weight:700;font-size:15px;">Free</div>` +
     `<div style="font-size:20px;font-weight:800;margin:6px 0;">$0 <span style="font-size:11px;color:var(--muted);">${isTr ? "/ay" : "/mo"}</span></div>` +
     `<ul style="list-style:none;padding:0;margin:12px 0;font-size:12px;display:grid;gap:6px;color:var(--muted);">` +
-    `<li>✓ 1 ${isTr ? "Cihaz" : "Device"}</li>` +
-    `<li>✓ ${isTr ? "Yerel Sesli Kontrol" : "Local Voice Control"}</li>` +
-    `<li>✓ ${isTr ? "Temel Senaryolar" : "Basic Routines"}</li>` +
-    `</ul></div>` +
-    `<div class="bento-tile" style="padding:16px; min-width: 180px; flex: 0 0 75%; scroll-snap-align: center;">` +
-    `<div style="font-weight:700;font-size:15px;">Premium</div>` +
-    `<div style="font-size:20px;font-weight:800;margin:6px 0;">$5 <span style="font-size:11px;color:var(--muted);">${isTr ? "/ay" : "/mo"}</span></div>` +
-    `<ul style="list-style:none;padding:0;margin:12px 0;font-size:12px;display:grid;gap:6px;color:var(--muted);">` +
-    `<li>✓ ${isTr ? "Sınırsız Cihaz" : "Unlimited Devices"}</li>` +
-    `<li>✓ ${isTr ? "Gelişmiş Otomasyonlar" : "Advanced Routines"}</li>` +
-    `<li>✓ ${isTr ? "Öncelikli Yerel Yapay Zeka" : "Priority Local AI"}</li>` +
-    `<li>✓ ${isTr ? "Bulut Senkronizasyon" : "Cloud Sync"}</li>` +
+    `<li>✓ ${isTr ? "Sınırsız Yerel Cihaz" : "Unlimited local devices"}</li>` +
+    `<li>✓ ${isTr ? "BYOK (Kendi API Anahtarın)" : "BYOK (Bring Your Own Key)"}</li>` +
+    `<li>✓ ${isTr ? "900 Yapay Zeka Kredisi/ay" : "900 AI credits/mo"}</li>` +
+    `<li>✓ ${isTr ? "Yerel Ses & Senaryolar" : "Local Voice & Routines"}</li>` +
     `</ul></div>` +
     `<div class="bento-tile" style="padding:16px;border:1px solid var(--primary); min-width: 180px; flex: 0 0 75%; scroll-snap-align: center;">` +
-    `<div style="font-weight:700;font-size:15px;color:var(--primary);">Family</div>` +
-    `<div style="font-size:20px;font-weight:800;margin:6px 0;">$10 <span style="font-size:11px;color:var(--muted);">${isTr ? "/ay" : "/mo"}</span></div>` +
+    `<div style="font-weight:700;font-size:15px;color:var(--primary);">NEXUS+</div>` +
+    `<div style="font-size:20px;font-weight:800;margin:6px 0;">$11.99 <span style="font-size:11px;color:var(--muted);">${isTr ? "/ay" : "/mo"} (499.99 TRY/mo)</span></div>` +
     `<ul style="list-style:none;padding:0;margin:12px 0;font-size:12px;display:grid;gap:6px;color:var(--muted);">` +
-    `<li>✓ ${isTr ? "Premium'daki Her Şey" : "Everything in Premium"}</li>` +
-    `<li>✓ ${isTr ? "Çoklu Kullanıcı Aile Paylaşımı" : "Multi-User Family Sharing"}</li>` +
-    `<li>✓ ${isTr ? "Yönetici Kontrolleri" : "Admin Controls"}</li>` +
-    `<li>✓ ${isTr ? "Öncelikli Destek" : "Priority Support"}</li>` +
-    `</ul></div>` +
+    `<li>✓ ${isTr ? "Sınırsız Yerel Cihaz" : "Unlimited local devices"}</li>` +
+    `<li>✓ ${isTr ? "Bulut Bağlayıcılar (cloudConnectors)" : "Cloud Connectors"}</li>` +
+    `<li>✓ ${isTr ? "Uzaktan Erişim (remoteRelay)" : "Remote Relay"}</li>` +
+    `<li>✓ ${isTr ? "2000 Yapay Zeka Kredisi/ay" : "2000 AI credits/mo"}</li>` +
+    `</ul>` +
+    `<button class="btn primary" type="button" data-action="billing-subscribe" data-plan="premium" style="margin-top:8px;width:100%;">${isTr ? "NEXUS+'a Yükselt" : "Upgrade to NEXUS+"}</button>` +
+    `</div>` +
+    `<div class="bento-tile" style="padding:16px; min-width: 180px; flex: 0 0 75%; scroll-snap-align: center;">` +
+    `<div style="font-weight:700;font-size:15px;">Family</div>` +
+    `<div style="font-size:20px;font-weight:800;margin:6px 0;">$17.99 <span style="font-size:11px;color:var(--muted);">${isTr ? "/ay" : "/mo"}</span></div>` +
+    `<ul style="list-style:none;padding:0;margin:12px 0;font-size:12px;display:grid;gap:6px;color:var(--muted);">` +
+    `<li>✓ ${isTr ? "NEXUS+'taki Her Şey" : "Everything in NEXUS+"}</li>` +
+    `<li>✓ ${isTr ? "6 Koltuk (Aile Paylaşımı)" : "6 seats"}</li>` +
+    `<li>✓ ${isTr ? "5000 Yapay Zeka Kredisi/ay" : "5000 AI credits/mo"}</li>` +
+    `<li>✓ ${isTr ? "Yönetici & Ebeveyn Kontrolleri" : "Admin & Parental Controls"}</li>` +
+    `</ul>` +
+    `<button class="btn" type="button" data-action="billing-subscribe" data-plan="family" style="margin-top:8px;width:100%;">${isTr ? "Family'ye Yükselt" : "Upgrade to Family"}</button>` +
+    `</div>` +
     `</div></div>`;
 
   const paymentHistory =
     `<div style="grid-column: 1 / -1; margin-top: 16px;">` +
     `<h3 style="font-size:16px;font-weight:700;margin-bottom:12px;">${isTr ? "Ödeme Geçmişi & Faturalar" : "Payment History & Invoices"}</h3>` +
-    `<div style="overflow-x:auto; width:100%;">` +
-    `<table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;" class="payment-table">` +
-    `<thead><tr style="border-bottom:1px solid var(--border);color:var(--muted);">` +
-    `<th style="padding:8px 12px; white-space:nowrap;">${isTr ? "Tarih" : "Date"}</th>` +
-    `<th style="padding:8px 12px; min-width:180px;">${isTr ? "Açıklama" : "Description"}</th>` +
-    `<th style="padding:8px 12px; white-space:nowrap;">${isTr ? "Tutar" : "Amount"}</th>` +
-    `<th style="padding:8px 12px; white-space:nowrap;">${isTr ? "Durum / Fatura" : "Status / Invoice"}</th>` +
-    `</tr></thead>` +
-    `<tbody>` +
-    `<tr style="border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent);"><td style="padding:10px 12px; white-space:nowrap;">2026-07-01</td><td style="padding:10px 12px;">NEXUS Family Plan (Monthly)</td><td style="padding:10px 12px;">$10.00</td><td style="padding:10px 12px; white-space:nowrap;"><span style="color:#10b981;font-weight:600;">Paid (INV-2026-007)</span></td></tr>` +
-    `<tr style="border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent);"><td style="padding:10px 12px; white-space:nowrap;">2026-06-01</td><td style="padding:10px 12px;">NEXUS Family Plan (Monthly)</td><td style="padding:10px 12px;">$10.00</td><td style="padding:10px 12px; white-space:nowrap;"><span style="color:#10b981;font-weight:600;">Paid (INV-2026-006)</span></td></tr>` +
-    `<tr><td style="padding:10px 12px; white-space:nowrap;">2026-05-01</td><td style="padding:10px 12px;">NEXUS Family Plan (Monthly)</td><td style="padding:10px 12px;">$10.00</td><td style="padding:10px 12px; white-space:nowrap;"><span style="color:#10b981;font-weight:600;">Paid (INV-2026-005)</span></td></tr>` +
-    `</tbody></table></div></div>`;
+    `<div class="bento-tile" style="padding:14px 16px;font-size:12.5px;color:var(--muted);">` +
+    `${isTr ? "Faturalar ve abonelik ödemeleri Whop fatura portalı üzerinden yönetilir." : "Invoices and subscription receipts are managed in your Whop billing portal."}` +
+    `</div></div>`;
 
   return `<h2>${escapeHtml(label(model.titleKey))}</h2><div class="bento-grid wide">${activePlanCard}${comparisonTiers}${paymentHistory}</div>`;
 }
@@ -584,6 +613,8 @@ export function renderBillingManage(model: BillingManageModel): string {
 
 // ── Device pairing (add-device) ─────────────────────────────────────────────
 
+export type ConnectorTier = "local" | "byok" | "cloud";
+
 export interface AddDeviceBrand {
   readonly id: string;
   readonly name: string;
@@ -591,7 +622,9 @@ export interface AddDeviceBrand {
   readonly slug: string;
   readonly protocol: string;
   readonly installed: boolean;
-  /** Premium connector — badge only; demo plan is paid. */
+  /** Connector tier: local and byok are unlocked on Free; cloud requires NEXUS+. */
+  readonly tier: ConnectorTier;
+  /** Legacy flag mirroring `tier === "cloud"`. */
   readonly premium: boolean;
 }
 
@@ -603,14 +636,16 @@ export const ADD_DEVICE_BRANDS: readonly AddDeviceBrand[] = [
     slug: "philipshue",
     protocol: "Zigbee",
     installed: true,
-    premium: true,
+    tier: "local",
+    premium: false,
   },
   {
     id: "tuya",
     name: "Tuya Smart",
     slug: "tuya",
     protocol: "Wi-Fi",
-    installed: true,
+    installed: false,
+    tier: "cloud",
     premium: true,
   },
   {
@@ -619,6 +654,7 @@ export const ADD_DEVICE_BRANDS: readonly AddDeviceBrand[] = [
     slug: "ikea",
     protocol: "Zigbee",
     installed: false,
+    tier: "local",
     premium: false,
   },
   {
@@ -627,6 +663,7 @@ export const ADD_DEVICE_BRANDS: readonly AddDeviceBrand[] = [
     slug: "xiaomi",
     protocol: "Wi-Fi",
     installed: false,
+    tier: "byok",
     premium: false,
   },
   {
@@ -635,6 +672,7 @@ export const ADD_DEVICE_BRANDS: readonly AddDeviceBrand[] = [
     slug: "sonoff",
     protocol: "MQTT",
     installed: false,
+    tier: "byok",
     premium: false,
   },
   {
@@ -643,6 +681,7 @@ export const ADD_DEVICE_BRANDS: readonly AddDeviceBrand[] = [
     slug: "samsungsmartthings",
     protocol: "Matter",
     installed: false,
+    tier: "cloud",
     premium: true,
   },
   {
@@ -651,6 +690,7 @@ export const ADD_DEVICE_BRANDS: readonly AddDeviceBrand[] = [
     slug: "aqara",
     protocol: "Zigbee",
     installed: false,
+    tier: "cloud",
     premium: true,
   },
   {
@@ -659,6 +699,7 @@ export const ADD_DEVICE_BRANDS: readonly AddDeviceBrand[] = [
     slug: "shelly",
     protocol: "Wi-Fi",
     installed: false,
+    tier: "local",
     premium: false,
   },
 ];
@@ -671,21 +712,25 @@ export const SCAN_RESULTS: readonly { name: string; detail: string }[] = [
 ];
 
 /** Device pairing screen: brand catalog + manual protocols + LAN scan. */
-export function renderAddDevice(): string {
+export function renderAddDevice(plan: "free" | "premium" | "family" = "free"): string {
   const isTr = CURRENT_LOCALE === "tr";
+  const isFree = plan === "free";
 
   const brands = ADD_DEVICE_BRANDS.map((b) => {
+    const locked = b.tier === "cloud" && isFree;
+    const tierLabel =
+      b.tier === "local" ? "Local" : b.tier === "byok" ? "BYOK" : "Cloud · NEXUS+";
     const badge = b.installed
       ? `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#10b981 18%,transparent);color:#10b981;">${isTr ? "Kurulu" : "Installed"}</span>`
-      : b.premium
-        ? `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#f59e0b 18%,transparent);color:#f59e0b;">Premium</span>`
-        : `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--primary);">${isTr ? "Ekle" : "Add"}</span>`;
+      : locked
+        ? `<button class="btn primary" type="button" data-action="billing-subscribe" data-plan="premium" style="font-size:11px;padding:4px 10px;">${isTr ? "NEXUS+'a Yükselt" : "Upgrade to NEXUS+"}</button>`
+        : `<button class="btn" type="button" data-action="pair-brand" data-brand="${escapeHtml(b.id)}" data-tier="${b.tier}" style="font-size:11px;padding:4px 10px;">${isTr ? "Ekle" : "Add"}</button>`;
     return (
-      `<div class="brand-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);">` +
+      `<div class="brand-card${locked ? " locked" : ""}" data-tier="${b.tier}" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);${locked ? "opacity:0.88;" : ""}">` +
       `<span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--primary) 12%,transparent);">` +
       `<img src="https://cdn.simpleicons.org/${b.slug}" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"/></span>` +
       `<div><div style="font-weight:700;font-size:13.5px;">${escapeHtml(b.name)}</div>` +
-      `<div style="font-size:11.5px;color:var(--muted);">${escapeHtml(b.protocol)}</div></div>${badge}</div>`
+      `<div style="font-size:11.5px;color:var(--muted);">${escapeHtml(b.protocol)} · ${tierLabel}</div></div>${badge}</div>`
     );
   }).join("");
 
@@ -721,6 +766,30 @@ export function renderAddDevice(): string {
   );
 }
 
+/** AI & BYOK settings card (provider selector + local API key input). */
+export function renderSettings(): string {
+  const isTr = CURRENT_LOCALE === "tr";
+  return (
+    `<div class="byok-settings-card" style="grid-column: 1 / -1; margin-top: 12px; padding: 18px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border);">` +
+    `<h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700;">AI &amp; BYOK</h3>` +
+    `<p style="margin: 0 0 14px 0; font-size: 12.5px; color: var(--muted);">${isTr ? "Kendi yapay zeka API anahtarınızı kullanın. Anahtar yalnızca tarayıcınızda yerel olarak saklanır." : "Use your own AI provider API key. Your key is stored locally in your browser only."}</p>` +
+    `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end;">` +
+    `<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted);">` +
+    `<span>${isTr ? "Sağlayıcı" : "Provider"}</span>` +
+    `<select id="byok-provider" name="byokProvider" data-byok-provider style="padding:9px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--text);">` +
+    `<option value="groq">Groq</option>` +
+    `<option value="gemini">Gemini</option>` +
+    `<option value="openrouter">OpenRouter</option>` +
+    `</select></label>` +
+    `<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted);">` +
+    `<span>${isTr ? "Yerel API Anahtarı" : "Local API Key"}</span>` +
+    `<input id="byok-api-key" type="password" name="byokApiKey" data-byok-key autocomplete="off" placeholder="${isTr ? "API anahtarınızı yapıştırın" : "Paste your API key"}" style="padding:9px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);color:var(--text);" />` +
+    `</label>` +
+    `<div><button class="btn primary" type="button" data-action="save-byok">${isTr ? "Yerel Olarak Kaydet" : "Save Locally"}</button></div>` +
+    `</div></div>`
+  );
+}
+
 export function renderPersonalization(model: PersonalizationModel): string {
   const isTr = CURRENT_LOCALE === "tr";
   const lang = model.language === "tr" ? "Türkçe (TR)" : "English (EN)";
@@ -740,6 +809,7 @@ export function renderPersonalization(model: PersonalizationModel): string {
     `<div class="field-row" style="${rowStyle}" ${hoverScript} ${clickScript("theme", isTr ? "Koyu" : "Dark")}><span class="label">${isTr ? "Tema" : "Theme"}</span><span class="value" style="font-weight:600; color:var(--text);">${isTr ? "Koyu" : "Dark"}</span></div>` +
     `<div class="field-row" style="${rowStyle}" ${hoverScript} ${clickScript("location", isTr ? "İstanbul" : "Istanbul")}><span class="label">${isTr ? "Konum" : "Location"}</span><span class="value" style="font-weight:600; color:var(--text);">${isTr ? "İstanbul, TR" : "Istanbul, TR"}</span></div>` +
     `<div class="field-row" style="${rowStyle} border-bottom: none;" ${hoverScript} ${clickScript("privacy", isTr ? "Maksimum" : "Maximum")}><span class="label">${isTr ? "Güvenlik Hassasiyeti" : "Security Sensitivity"}</span><span class="value" style="font-weight:600; color:var(--text);">${isTr ? "Maksimum (Sadece Yerel)" : "Maximum (Local Only)"}</span></div>` +
+    renderSettings() +
     `</div>`
   );
 }
@@ -1009,40 +1079,41 @@ export function renderPricing(): string {
 <div class="mkt-heading"><h2>${label("mkt.pricing.title")}</h2></div>
 <div class="pricing-grid">
   <div class="pricing-card">
-    <h3>${label("mkt.pricing.free")}</h3>
+    <h3>Free</h3>
     <p>${label("mkt.pricing.freeDesc")}</p>
     <div class="price">$0<span>/${isTr ? "ay" : "mo"}</span></div>
     <ul class="pricing-features">
-      <li>${checkIcon} <span>${isTr ? "5 cihaza kadar bağlantı" : "Up to 5 devices connected"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "Temel sesli komutlar & rutinler" : "Basic voice commands & routines"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "Sınırsız yerel cihaz" : "Unlimited local devices"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "BYOK (Groq / Gemini / OpenRouter)" : "BYOK (Bring Your Own Key)"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "900 Yapay Zeka Kredisi/ay" : "900 AI credits/mo"}</span></li>
       <li>${checkIcon} <span>${isTr ? "%100 yerel işleme" : "100% local processing"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "Topluluk desteği" : "Standard community support"}</span></li>
     </ul>
     <a href="/login" class="btn secondary">${label("mkt.pricing.cta")}</a>
   </div>
   <div class="pricing-card premium">
     <span class="popular-badge">${isTr ? "En Popüler" : "Most Popular"}</span>
-    <h3>${label("mkt.pricing.premium")}</h3>
+    <h3>NEXUS+</h3>
     <p>${label("mkt.pricing.premiumDesc")}</p>
-    <div class="price">$5<span>/${isTr ? "ay" : "mo"}</span></div>
+    <div class="price">$11.99<span>/${isTr ? "ay" : "mo"}</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:-6px;margin-bottom:10px;">499.99 TRY/mo</div>
     <ul class="pricing-features">
-      <li>${checkIcon} <span>${isTr ? "Sınırsız cihaz bağlantısı" : "Unlimited devices connected"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "Gelişmiş YZ otomasyonu & rutinler" : "Advanced AI routines & automation"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "Çoklu oda ses & sahneleri" : "Multi-room audio & scenes"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "7/24 öncelikli destek" : "Priority 24/7 support"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "Güvenli uzaktan erişim" : "Secure remote access"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "Sınırsız yerel cihaz" : "Unlimited local devices"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "Bulut Bağlayıcılar (cloudConnectors)" : "Cloud Connectors"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "Uzaktan Erişim (remoteRelay)" : "Remote Relay"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "2000 Yapay Zeka Kredisi/ay" : "2000 AI credits/mo"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "Öncelikli destek" : "Priority support"}</span></li>
     </ul>
     <a href="/login" class="btn primary">${label("mkt.pricing.cta")}</a>
   </div>
   <div class="pricing-card">
-    <h3>${label("mkt.pricing.family")}</h3>
+    <h3>Family</h3>
     <p>${label("mkt.pricing.familyDesc")}</p>
-    <div class="price">$10<span>/${isTr ? "ay" : "mo"}</span></div>
+    <div class="price">$17.99<span>/${isTr ? "ay" : "mo"}</span></div>
     <ul class="pricing-features">
-      <li>${checkIcon} <span>${isTr ? "Premium'daki tüm özellikler" : "Everything in Premium"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "6 aile üyesi profiline kadar" : "Up to 6 family profiles"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "Gelişmiş ebeveyn kontrolleri" : "Granular parental controls"}</span></li>
-      <li>${checkIcon} <span>${isTr ? "Özel aile paneli" : "Dedicated family dashboard"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "NEXUS+'taki tüm özellikler" : "Everything in NEXUS+"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "6 koltuk (6 aile üyesi profili)" : "6 seats"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "5000 Yapay Zeka Kredisi/ay" : "5000 AI credits/mo"}</span></li>
+      <li>${checkIcon} <span>${isTr ? "Yönetici & ebeveyn kontrolleri" : "Admin & parental controls"}</span></li>
     </ul>
     <a href="/login" class="btn secondary">${label("mkt.pricing.cta")}</a>
   </div>

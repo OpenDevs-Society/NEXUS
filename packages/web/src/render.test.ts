@@ -32,6 +32,8 @@ import {
   renderBillingManage,
   renderAddDevice,
   renderPersonalization,
+  renderPricing,
+  renderSettings,
 } from "./index.js";
 
 describe("@nexus/web renderer", () => {
@@ -297,16 +299,69 @@ describe("bento layout screen renderers (Section E)", () => {
     expect(html).toContain("admin");
   });
 
-  it("renderBilling renders plan-card bento grid with checklists, comparison matrix, and payment history (R5.2)", () => {
+  it("renderBilling renders hybrid model tiers without stale pricing or fake invoices (R5.2)", () => {
     const model = buildBillingModel("family");
     const html = renderBilling(model);
     expect(html).toContain('<div class="bento-grid wide">');
     expect(html).toContain('class="plan-card');
     expect(html).toContain("Family");
-    expect(html).toContain("100% Local AI Engine");
+    expect(html).toContain("Unlimited local devices");
+    expect(html).toContain("BYOK");
+    expect(html).toContain("900 AI credits/mo");
+    expect(html).toContain("NEXUS+");
+    expect(html).toContain("$11.99");
+    expect(html).toContain("499.99 TRY/mo");
+    expect(html).toContain("Cloud Connectors");
+    expect(html).toContain("Remote Relay");
+    expect(html).toContain("2000 AI credits/mo");
+    expect(html).toContain("$17.99");
+    expect(html).toContain("6 seats");
+    expect(html).toContain("5000 AI credits/mo");
     expect(html).toContain("Plan Comparison Matrix");
     expect(html).toContain("Payment History & Invoices");
-    expect(html).toContain("INV-2026-007");
+    expect(html).not.toContain("INV-2026-007");
+    expect(html).not.toContain("Renews Aug 24, 2026");
+  });
+
+  it("renderPricing renders hybrid pricing tiers without stale $5/$10 copy", () => {
+    const html = renderPricing();
+    expect(html).toContain("Unlimited local devices");
+    expect(html).toContain("900 AI credits/mo");
+    expect(html).toContain("NEXUS+");
+    expect(html).toContain("$11.99");
+    expect(html).toContain("499.99 TRY/mo");
+    expect(html).toContain("2000 AI credits/mo");
+    expect(html).toContain("$17.99");
+    expect(html).toContain("6 seats");
+    expect(html).toContain("5000 AI credits/mo");
+    expect(html).not.toContain("Up to 5 devices");
+    expect(html).not.toContain(">$5<");
+    expect(html).not.toContain(">$10<");
+  });
+
+  it("renderAddDevice unlocks local/byok on Free and locks cloud with NEXUS+ upgrade CTA", () => {
+    const freeHtml = renderAddDevice("free");
+    expect(freeHtml).toContain('data-tier="local"');
+    expect(freeHtml).toContain('data-tier="byok"');
+    expect(freeHtml).toContain('data-tier="cloud"');
+    expect(freeHtml).toContain('data-action="pair-brand"');
+    expect(freeHtml).toContain('data-action="billing-subscribe" data-plan="premium"');
+    expect(freeHtml).toContain("Upgrade to NEXUS+");
+
+    const plusHtml = renderAddDevice("premium");
+    expect(plusHtml).not.toContain("Upgrade to NEXUS+");
+  });
+
+  it("renderSettings renders AI & BYOK card with provider selector and local API key input", () => {
+    const html = renderSettings();
+    expect(html).toContain("AI &amp; BYOK");
+    expect(html).toContain('id="byok-provider"');
+    expect(html).toContain('value="groq"');
+    expect(html).toContain('value="gemini"');
+    expect(html).toContain('value="openrouter"');
+    expect(html).toContain('id="byok-api-key"');
+    expect(html).toContain('type="password"');
+    expect(html).toContain('data-action="save-byok"');
   });
 
   it("renderTodayPanel renders 4 user analytics cards (R5.4)", () => {
@@ -346,7 +401,7 @@ describe("bento layout screen renderers (Section E)", () => {
     expect(html).toContain("HDMI 1 (PlayStation 5)");
   });
 
-  it("renderPersonalization renders field-row inside bento grid", () => {
+  it("renderPersonalization renders field-row and AI & BYOK card inside bento grid", () => {
     const model = buildPersonalizationModel({
       assistantName: "NEXUS AI",
       language: "en-US",
@@ -355,5 +410,6 @@ describe("bento layout screen renderers (Section E)", () => {
     const html = renderPersonalization(model);
     expect(html).toContain('class="field-row"');
     expect(html).toContain("NEXUS AI");
+    expect(html).toContain("AI &amp; BYOK");
   });
 });
