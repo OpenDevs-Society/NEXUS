@@ -415,4 +415,27 @@ describe("Whop webhook integration and entitlements", () => {
       familySeats: 1,
     });
   });
+
+  it("maps live TRY/USD Whop checkout plan IDs to premium", () => {
+    const billing = new BillingService(new SandboxPaymentProvider());
+    for (const planId of [
+      "plan_UEXO1F5mjIgWB",
+      "plan_fAMBHwTVE0hR2",
+      "plan_XlA3SacShoiJU",
+      "plan_HIySYESquBqlg",
+    ]) {
+      const sub = billing.handleWhopWebhook(
+        {
+          type: "membership.went_valid",
+          membershipId: `mem_${planId}`,
+          userId: "usr_live",
+          planId,
+          valid: true,
+        },
+        `c_${planId}`,
+      );
+      expect(sub.plan).toBe("premium");
+      expect(sub.status).toBe("active");
+    }
+  });
 });

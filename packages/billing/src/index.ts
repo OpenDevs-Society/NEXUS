@@ -75,6 +75,14 @@ export const PLAN_CATALOG: Record<PlanId, Plan> = {
   },
 };
 
+/** Live Whop checkout plan IDs (TRY/USD monthly & yearly) mapped to NEXUS+ (`premium`). */
+const LIVE_WHOP_PREMIUM_PLANS: ReadonlySet<string> = new Set([
+  "plan_UEXO1F5mjIgWB", // TRY yearly
+  "plan_fAMBHwTVE0hR2", // TRY monthly
+  "plan_XlA3SacShoiJU", // USD yearly
+  "plan_HIySYESquBqlg", // USD monthly
+]);
+
 // ── Subscription status ─────────────────────────────────────────────────────
 
 export type SubStatus = "trialing" | "active" | "past_due" | "canceled";
@@ -557,6 +565,7 @@ export class BillingService {
   }
 
   private resolvePlanFromWhop(whopPlanId: string): PlanId {
+    if (LIVE_WHOP_PREMIUM_PLANS.has(whopPlanId)) return "premium";
     for (const [id, plan] of Object.entries(PLAN_CATALOG)) {
       if (plan.whopPlanId === whopPlanId) return id as PlanId;
     }

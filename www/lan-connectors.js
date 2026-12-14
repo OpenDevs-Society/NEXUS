@@ -2328,21 +2328,53 @@
     var m = {};
     // Ampul tipleri (tinytuya belgesi): tip B = DP 20 anahtar, 21 mod, 22 parlaklık (10–1000), 23 beyaz tonu, 24 renk (hhhhssssvvvv, 12 hane);
     // tip A (eski) = DP 1 anahtar, 2 mod, 3 parlaklık (25–255), 4 beyaz tonu, 5 renk (rrggbbhhhhssvv, 14 hane).
+    // Perde: DP 1 open/close/stop, DP 2 percent_control (0-100), DP 3 percent_state (0-100).
+    // Klima/Termostat: DP 1 anahtar, DP 2 hedef sıcaklık, DP 3 mevcut sıcaklık, DP 4 mod.
+    // Akıllı priz enerji izleme: DP 18 akım (mA), DP 19 güç (dW = W*10), DP 20 gerilim (dV = V*10).
     if (typeof dps["20"] === "boolean") {
       m.switch = "20"; m.kind = "light"; m.scale = 1000; m.min = 10;
       if (typeof dps["22"] === "number") m.brightness = "22";
+      if (typeof dps["23"] === "number") { m.colorTemp = "23"; m.ctScale = 1000; if (typeof dps["21"] === "string") m.mode = "21"; }
       if (typeof dps["24"] === "string" && /^[0-9a-f]{12}$/i.test(dps["24"])) { m.color = "24"; m.mode = "21"; m.format = "hsv"; }
     } else if (typeof dps["1"] === "boolean" && typeof dps["2"] === "string" && /^(white|colour|scene|music)$/.test(dps["2"]) && typeof dps["3"] === "number") {
       m.switch = "1"; m.kind = "light"; m.scale = 255; m.min = 25; m.brightness = "3";
+      if (typeof dps["4"] === "number") { m.colorTemp = "4"; m.ctScale = 255; m.mode = "2"; }
       if (typeof dps["5"] === "string" && /^[0-9a-f]{14}$/i.test(dps["5"])) { m.color = "5"; m.mode = "2"; m.format = "rgbhsv"; }
+    } else if (typeof dps["1"] === "string" && /^(open|close|stop)$/i.test(dps["1"])) {
+      m.kind = "cover"; m.switch = "1"; m.coverControl = "1"; m.coverStop = "1";
+      if (typeof dps["2"] === "number") m.position = "2";
+      if (typeof dps["3"] === "number") m.positionState = "3";
+    } else if (typeof dps["1"] === "boolean" && typeof dps["2"] === "number") {
+      m.kind = "ac"; m.switch = "1"; m.target = "2";
+      m.tempScale = dps["2"] > 100 ? 10 : 1;
+      if (typeof dps["3"] === "number") m.temperature = "3";
+      if (typeof dps["4"] === "string") m.hvacMode = "4";
     } else if (typeof dps["1"] === "boolean") {
       m.switch = "1"; m.kind = "plug";
+      if (typeof dps["19"] === "number") m.power = "19";
+      if (typeof dps["18"] === "number") m.current = "18";
+      if (typeof dps["20"] === "number") m.voltage = "20";
     } else {
       return null;
     }
     return m;
   }
-  function tuyaCapsFromMap(m) { return ["switch"].concat(m.brightness ? ["brightness"] : [], m.color ? ["color"] : []); }
+  function tuyaCapsFromMap(m) {
+    var caps = [];
+    if (m.switch) caps.push("switch");
+    if (m.brightness) caps.push("brightness");
+    if (m.color) caps.push("color");
+    if (m.colorTemp) caps.push("colorTemp");
+    if (m.position) caps.push("position");
+    if (m.coverStop) caps.push("coverStop");
+    if (m.target) caps.push("target");
+    if (m.hvacMode) caps.push("hvacMode");
+    if (m.temperature) caps.push("temperature");
+    if (m.power) caps.push("power");
+    if (m.current) caps.push("current");
+    if (m.voltage) caps.push("voltage");
+    return caps;
+  }
   function tuyaDpsOf(resp) { return (resp && (resp.dps || (resp.data && resp.data.dps))) || null; }
   function tuyaCredsFor(device) {
     var s = secretsFor(device);
@@ -2406,7 +2438,7 @@
   var tuyaLocal = {
     id: "tuya-local",
     label: "Tuya (Yerel)",
-    caps: ["switch", "brightness", "color"],
+    caps: ["switch", "brightness", "color", "colorTemp", "position", "coverStop", "cover", "target", "hvacMode"],
     needsTcpSession: true,
     discoverable: false, // yerel anahtar olmadan tanınamaz; yalnızca anahtar girilerek eklenir
     // Eşleştirme: IP + cihaz kimliği + yerel anahtar + sürüm ile durumu sorar; yanıt çözülemezse eklenmez.
@@ -2415,9 +2447,11 @@
       return tuyaRun(host, creds, "query").then(function (resp) {
         var dps = tuyaDpsOf(resp);
         var m = dps && tuyaMapFromDps(dps);
-        if (!m) throw secureError("Cihaz yanıt verdi ama anahtar ya da ampul veri noktası bulunamadı (desteklenen: priz/anahtar/ampul).", "unsupported-dps");
+        if (!m) throw secureError("Cihaz yanıt verdi ama desteklenen bir Tuya veri noktası bulunamadı (ampul/priz/perde/klima).", "unsupported-dps");
+        var modelLabel = m.kind === "light" ? "Ampul" : m.kind === "cover" ? "Perde / Panjur" : m.kind === "ac" ? "Klima / Termostat" : "Priz / Anahtar";
+        var nameLabel = m.kind === "light" ? "Ampul" : m.kind === "cover" ? "Perde" : m.kind === "ac" ? "Klima" : "Priz";
         return {
-          host: host, protocol: "tuya-local", model: "Tuya " + (m.kind === "light" ? "Ampul" : "Priz / Anahtar"), name: "Tuya " + (m.kind === "light" ? "Ampul" : "Priz"),
+          host: host, protocol: "tuya-local", model: "Tuya " + modelLabel, name: "Tuya " + nameLabel,
           kind: m.kind, caps: tuyaCapsFromMap(m),
           secret: { tuyaId: creds.id, tuyaKey: creds.key, tuyaVersion: creds.version, tuyaMap: m },
         };
@@ -2431,22 +2465,73 @@
         var dps = tuyaDpsOf(resp);
         if (!dps) throw secureError("Tuya cihazı durum bilgisi vermedi.", "no-dps");
         var m = c.map || tuyaMapFromDps(dps) || {};
+        var out = {};
+        if (m.coverControl) {
+          var cv = typeof dps[m.coverControl] === "string" ? dps[m.coverControl].toLowerCase() : null;
+          out.switch = cv === "open" ? true : cv === "close" ? false : null;
+          out.brightness = null;
+          var posDp = m.positionState && typeof dps[m.positionState] === "number" ? m.positionState : m.position;
+          if (posDp && typeof dps[posDp] === "number") out.position = Math.max(0, Math.min(100, Math.round(dps[posDp])));
+          return out;
+        }
         var sw = m.switch ? dps[m.switch] : null, br = m.brightness ? dps[m.brightness] : null;
-        return { switch: typeof sw === "boolean" ? sw : null, brightness: typeof br === "number" ? Math.max(1, Math.min(100, Math.round((br / (m.scale || 1000)) * 100))) : null };
+        out.switch = typeof sw === "boolean" ? sw : null;
+        out.brightness = typeof br === "number" ? Math.max(1, Math.min(100, Math.round((br / (m.scale || 1000)) * 100))) : null;
+        if (m.colorTemp && typeof dps[m.colorTemp] === "number") {
+          out.colorTemp = Math.round(2000 + (dps[m.colorTemp] / (m.ctScale || m.scale || 1000)) * (6500 - 2000));
+        }
+        if (m.target && typeof dps[m.target] === "number") {
+          out.target = dps[m.target] / (m.tempScale || 1);
+        }
+        if (m.temperature && typeof dps[m.temperature] === "number") {
+          out.temperature = dps[m.temperature] / (m.tempScale || 1);
+        }
+        if (m.hvacMode && typeof dps[m.hvacMode] === "string") {
+          out.hvacMode = dps[m.hvacMode];
+        }
+        if (m.power && typeof dps[m.power] === "number") {
+          out.power = Math.round(dps[m.power]) / 10;
+        }
+        if (m.current && typeof dps[m.current] === "number") {
+          out.current = dps[m.current];
+        }
+        if (m.voltage && typeof dps[m.voltage] === "number") {
+          out.voltage = Math.round(dps[m.voltage]) / 10;
+        }
+        return out;
       });
     },
     write: function (device, capability, value) {
       var c = tuyaCredsFor(device);
       if (!c) return tuyaMissing();
       var m = c.map;
-      if (!m || !m[capability]) return unsupported("tuya-local", capability);
+      if (!m || (!m[capability] && !(capability === "cover" && m.coverControl))) return unsupported("tuya-local", capability);
       var dps = {};
-      if (capability === "switch") dps[m.switch] = !!value;
-      else if (capability === "brightness") {
+      if (capability === "switch") {
+        dps[m.switch] = m.coverControl ? (value ? "open" : "close") : !!value;
+      } else if (capability === "cover" && m.coverControl) {
+        var cv = typeof value === "boolean" ? (value ? "open" : "close") : String(value || "").trim().toLowerCase();
+        if (cv !== "open" && cv !== "close" && cv !== "stop") return unsupported("tuya-local", capability);
+        dps[m.coverControl] = cv;
+      } else if (capability === "coverStop") {
+        dps[m.coverStop] = "stop";
+      } else if (capability === "position") {
+        dps[m.position] = Math.max(0, Math.min(100, Math.round(Number(value))));
+      } else if (capability === "brightness") {
         var scale = m.scale || 1000, lo = m.min || 10;
         dps[m.brightness] = Math.max(lo, Math.min(scale, Math.round((Number(value) / 100) * scale)));
-      } else if (capability === "color") { dps[m.mode] = "colour"; dps[m.color] = m.format === "rgbhsv" ? tuyaRgbHsv(value) : tuyaHsv(value); }
-      else return unsupported("tuya-local", capability);
+      } else if (capability === "color") {
+        dps[m.mode] = "colour";
+        dps[m.color] = m.format === "rgbhsv" ? tuyaRgbHsv(value) : tuyaHsv(value);
+      } else if (capability === "colorTemp") {
+        var ctScale = m.ctScale || m.scale || 1000;
+        if (m.mode) dps[m.mode] = "white";
+        dps[m.colorTemp] = Math.max(0, Math.min(ctScale, Math.round(((toneKelvin(value) - 2000) / (6500 - 2000)) * ctScale)));
+      } else if (capability === "target") {
+        dps[m.target] = Math.round(Number(value) * (m.tempScale || 1));
+      } else if (capability === "hvacMode") {
+        dps[m.hvacMode] = String(value).trim().toLowerCase();
+      } else return unsupported("tuya-local", capability);
       return tuyaRun(hostOnly(device), c, "control", dps);
     },
   };
@@ -3035,12 +3120,20 @@
   }
   function mqttDeviceCtx(device) {
     var o = device.options || {};
-    return { name: device.entity, base: o.mqttBase || "zigbee2mqtt", brightnessMax: o.brightnessMax || 254 };
+    return {
+      name: device.entity,
+      base: o.mqttBase || "zigbee2mqtt",
+      brightnessMax: o.brightnessMax || 254,
+      kind: device.kind || o.kind || null,
+      colorFormat: o.colorFormat || null,
+      colorTempMin: o.colorTempMin || null,
+      colorTempMax: o.colorTempMax || null,
+    };
   }
   var mqtt = {
     id: "mqtt",
     label: "MQTT (Zigbee2MQTT)",
-    caps: ["switch", "brightness"],
+    caps: ["switch", "brightness", "color", "colorTemp", "position", "coverStop", "cover", "target", "hvacMode"],
     discoverable: false, // broker adresi ve (varsa) kimlik bilgisiyle eşleştirme formundan eklenir
     needsMqtt: true,
     // Eşleştirme: broker'daki Zigbee2MQTT cihaz listesi (bridge/devices, retained).
@@ -3074,7 +3167,7 @@
     write: function (device, capability, value) {
       var ctx = mqttDeviceCtx(device);
       return mqttSession(mqttAddr(device), secretsFor(device), function (c) {
-        var cmd = c.M.z2m.command(ctx.name, capability, value, { brightnessMax: ctx.brightnessMax }, ctx.base);
+        var cmd = c.M.z2m.command(ctx.name, capability, value, ctx, ctx.base);
         return c.publish(cmd.topic, cmd.payload);
       });
     },
