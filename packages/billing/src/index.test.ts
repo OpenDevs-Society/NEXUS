@@ -7,6 +7,7 @@ import {
   implemented,
   moduleName,
   type PatreonWebhookEvent,
+  type WhopWebhookEvent,
 } from "./index.js";
 
 describe("@nexus/billing module identity", () => {
@@ -18,11 +19,25 @@ describe("@nexus/billing module identity", () => {
 
 describe("pricing tiers (FAZ 15)", () => {
   it("defines free/premium/family limits with Patreon tier IDs", () => {
-    expect(PLAN_CATALOG.free.maxDevices).toBe(3);
+    expect(PLAN_CATALOG.free.maxDevices).toBe(Infinity);
+    expect(PLAN_CATALOG.free.cloudConnectors).toBe(false);
+    expect(PLAN_CATALOG.free.remoteRelay).toBe(false);
+    expect(PLAN_CATALOG.free.monthlyAiCredits).toBe(900);
+    expect(PLAN_CATALOG.free.whopPlanId).toBeUndefined();
+
     expect(PLAN_CATALOG.premium.allSkills).toBe(true);
-    expect(PLAN_CATALOG.family.familySeats).toBe(6);
+    expect(PLAN_CATALOG.premium.cloudConnectors).toBe(true);
+    expect(PLAN_CATALOG.premium.remoteRelay).toBe(true);
+    expect(PLAN_CATALOG.premium.monthlyAiCredits).toBe(2000);
     expect(PLAN_CATALOG.premium.patreonTierId).toBe("tier_premium");
+    expect(PLAN_CATALOG.premium.whopPlanId).toBe("plan_premium");
+
+    expect(PLAN_CATALOG.family.familySeats).toBe(6);
+    expect(PLAN_CATALOG.family.cloudConnectors).toBe(true);
+    expect(PLAN_CATALOG.family.remoteRelay).toBe(true);
+    expect(PLAN_CATALOG.family.monthlyAiCredits).toBe(5000);
     expect(PLAN_CATALOG.family.patreonTierId).toBe("tier_family");
+    expect(PLAN_CATALOG.family.whopPlanId).toBe("plan_family");
     expect(PLAN_CATALOG.free.patreonTierId).toBeUndefined();
   });
 });
@@ -264,5 +279,140 @@ describe("revenue metrics (FAZ 15)", () => {
     expect(billing.getMetrics().churned).toBe(1);
     billing.resetPeriodMetrics();
     expect(billing.getMetrics().churned).toBe(0);
+  });
+});
+
+describe("Whop webhook integration and entitlements", () => {
+  it("activates a paid subscription on membership.went_valid", () => {
+    const billing = new BillingService(new SandboxPaymentProvider());
+    const event: WhopWebhookEvent = {
+      type: "membership.went_valid",
+      membershipId: "mem_123",
+      userId: "usr_456",
+      email: "user@example.com",
+      planId: "plan_premium",
+      valid: true,
+    };
+
+    const sub = billing.handleWhopWebhook(event, "c1");
+    expect(sub.customerId).toBe("c1");
+    expect(sub.plan).toBe("premium");
+    expect(sub.status).toBe("active");
+    expect(sub.whopMembershipId).toBe("mem_123");
+    expect(sub.whopUserId).toBe("usr_456");
+  });
+
+  it("activates family plan for plan_family and falls back to free for unknown planId", () => {
+    const billing = new BillingService(new SandboxPaymentProvider());
+    const familySub = billing.handleWhopWebhook(
+      {
+        type: "membership.went_valid",
+        membershipId: "mem_fam",
+        userId: "usr_fam",
+        planId: "plan_family",
+        valid: true,
+      },
+      "c_fam",
+    );
+    expect(familySub.plan).toBe("family");
+    expect(familySub.status).toBe("active");
+
+    const unknownSub = billing.handleWhopWebhook(
+      {
+        type: "membership.went_valid",
+        membershipId: "mem_unk",
+        userId: "usr_unk",
+        planId: "plan_unknown",
+        valid: true,
+      },
+      "c_unk",
+    );
+    expect(unknownSub.plan).toBe("free");
+    expect(unknownSub.status).toBe("active");
+  });
+
+  it("cancels subscription on membership.went_invalid", () => {
+    const billing = new BillingService(new SandboxPaymentProvider());
+    billing.handleWhopWebhook(
+      {
+        type: "membership.went_valid",
+        membershipId: "mem_123",
+        userId: "usr_456",
+        planId: "plan_premium",
+        valid: true,
+      },
+      "c1",
+    );
+
+    const canceled = billing.handleWhopWebhook(
+      {
+        type: "membership.went_invalid",
+        membershipId: "mem_123",
+        userId: "usr_456",
+        planId: "plan_premium",
+        valid: false,
+      },
+      "c1",
+    );
+    expect(canceled.status).toBe("canceled");
+    expect(billing.get("c1")?.status).toBe("canceled");
+  });
+
+  it("returns free entitlements for unknown customers and active plan entitlements for subscribers", () => {
+    const billing = new BillingService(new SandboxPaymentProvider());
+
+    const freeEnt = billing.getEntitlements("unknown_customer");
+    expect(freeEnt).toEqual({
+      plan: "free",
+      status: "active",
+      maxDevices: Infinity,
+      cloudConnectors: false,
+      remoteRelay: false,
+      monthlyAiCredits: 900,
+      allSkills: false,
+      familySeats: 1,
+    });
+
+    billing.handleWhopWebhook(
+      {
+        type: "membership.went_valid",
+        membershipId: "mem_1",
+        userId: "usr_1",
+        planId: "plan_family",
+        valid: true,
+      },
+      "c_fam",
+    );
+    expect(billing.getEntitlements("c_fam")).toEqual({
+      plan: "family",
+      status: "active",
+      maxDevices: Infinity,
+      cloudConnectors: true,
+      remoteRelay: true,
+      monthlyAiCredits: 5000,
+      allSkills: true,
+      familySeats: 6,
+    });
+
+    billing.handleWhopWebhook(
+      {
+        type: "membership.went_invalid",
+        membershipId: "mem_1",
+        userId: "usr_1",
+        planId: "plan_family",
+        valid: false,
+      },
+      "c_fam",
+    );
+    expect(billing.getEntitlements("c_fam")).toEqual({
+      plan: "free",
+      status: "canceled",
+      maxDevices: Infinity,
+      cloudConnectors: false,
+      remoteRelay: false,
+      monthlyAiCredits: 900,
+      allSkills: false,
+      familySeats: 1,
+    });
   });
 });

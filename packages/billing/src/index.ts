@@ -24,10 +24,15 @@ export interface Plan {
   readonly priceCents: number;
   readonly currency: string;
   readonly maxDevices: number;
+  readonly cloudConnectors: boolean;
+  readonly remoteRelay: boolean;
+  readonly monthlyAiCredits: number;
   readonly allSkills: boolean;
   readonly familySeats: number;
   /** Patreon tier ID (set after campaign creation). */
   readonly patreonTierId?: string;
+  /** Whop plan ID. */
+  readonly whopPlanId?: string;
 }
 
 export const PLAN_CATALOG: Record<PlanId, Plan> = {
@@ -35,7 +40,10 @@ export const PLAN_CATALOG: Record<PlanId, Plan> = {
     id: "free",
     priceCents: 0,
     currency: "USD",
-    maxDevices: 3,
+    maxDevices: Infinity,
+    cloudConnectors: false,
+    remoteRelay: false,
+    monthlyAiCredits: 900,
     allSkills: false,
     familySeats: 1,
   },
@@ -44,18 +52,26 @@ export const PLAN_CATALOG: Record<PlanId, Plan> = {
     priceCents: 999,
     currency: "USD",
     maxDevices: Infinity,
+    cloudConnectors: true,
+    remoteRelay: true,
+    monthlyAiCredits: 2000,
     allSkills: true,
     familySeats: 1,
     patreonTierId: "tier_premium",
+    whopPlanId: "plan_premium",
   },
   family: {
     id: "family",
     priceCents: 1799,
     currency: "USD",
     maxDevices: Infinity,
+    cloudConnectors: true,
+    remoteRelay: true,
+    monthlyAiCredits: 5000,
     allSkills: true,
     familySeats: 6,
     patreonTierId: "tier_family",
+    whopPlanId: "plan_family",
   },
 };
 
@@ -73,6 +89,36 @@ export interface Subscription {
   readonly patreonPatronId?: string;
   /** Patreon pledge ID for tracking. */
   readonly patreonPledgeId?: string;
+  /** Whop membership ID for tracking. */
+  readonly whopMembershipId?: string;
+  /** Whop user ID for tracking. */
+  readonly whopUserId?: string;
+}
+
+// ── Entitlements ────────────────────────────────────────────────────────────
+
+export interface Entitlements {
+  readonly plan: PlanId;
+  readonly status: SubStatus;
+  readonly maxDevices: number;
+  readonly cloudConnectors: boolean;
+  readonly remoteRelay: boolean;
+  readonly monthlyAiCredits: number;
+  readonly allSkills: boolean;
+  readonly familySeats: number;
+}
+
+// ── Whop webhook events ─────────────────────────────────────────────────────
+
+export type WhopWebhookType = "membership.went_valid" | "membership.went_invalid";
+
+export interface WhopWebhookEvent {
+  readonly type: WhopWebhookType;
+  readonly membershipId: string;
+  readonly userId: string;
+  readonly email?: string;
+  readonly planId: string;
+  readonly valid: boolean;
 }
 
 // ── Patreon webhook events ──────────────────────────────────────────────────
@@ -310,6 +356,77 @@ export class BillingService {
     }
   }
 
+  // ── Whop webhook processing ─────────────────────────────────────────────
+
+  /** Process a Whop membership webhook event for a given customer. */
+  handleWhopWebhook(event: WhopWebhookEvent, customerId: string): Subscription {
+    if (event.type === "membership.went_valid" && event.valid) {
+      const plan = this.resolvePlanFromWhop(event.planId);
+      const sub: Subscription = {
+        customerId,
+        plan,
+        status: "active",
+        trialEndsAt: null,
+        failedAttempts: 0,
+        whopMembershipId: event.membershipId,
+        whopUserId: event.userId,
+      };
+      this.subs.set(customerId, sub);
+      return sub;
+    }
+
+    const existing = this.subs.get(customerId);
+    const canceled: Subscription = existing
+      ? {
+          ...existing,
+          status: "canceled",
+          whopMembershipId: event.membershipId,
+          whopUserId: event.userId,
+        }
+      : {
+          customerId,
+          plan: "free",
+          status: "canceled",
+          trialEndsAt: null,
+          failedAttempts: 0,
+          whopMembershipId: event.membershipId,
+          whopUserId: event.userId,
+        };
+    this.subs.set(customerId, canceled);
+    this.canceledThisPeriod++;
+    return canceled;
+  }
+
+  /** Resolve effective entitlements for a customer (defaults to free tier). */
+  getEntitlements(customerId: string): Entitlements {
+    const sub = this.subs.get(customerId);
+    if (!sub) {
+      const free = PLAN_CATALOG.free;
+      return {
+        plan: free.id,
+        status: "active",
+        maxDevices: free.maxDevices,
+        cloudConnectors: free.cloudConnectors,
+        remoteRelay: free.remoteRelay,
+        monthlyAiCredits: free.monthlyAiCredits,
+        allSkills: free.allSkills,
+        familySeats: free.familySeats,
+      };
+    }
+
+    const effectivePlan = sub.status === "canceled" ? PLAN_CATALOG.free : PLAN_CATALOG[sub.plan];
+    return {
+      plan: effectivePlan.id,
+      status: sub.status,
+      maxDevices: effectivePlan.maxDevices,
+      cloudConnectors: effectivePlan.cloudConnectors,
+      remoteRelay: effectivePlan.remoteRelay,
+      monthlyAiCredits: effectivePlan.monthlyAiCredits,
+      allSkills: effectivePlan.allSkills,
+      familySeats: effectivePlan.familySeats,
+    };
+  }
+
   // ── Standard subscription lifecycle ─────────────────────────────────────
 
   /** Start a subscription, optionally with a free trial. */
@@ -435,6 +552,13 @@ export class BillingService {
   private resolvePlanFromTier(tierId: string): PlanId {
     for (const [id, plan] of Object.entries(PLAN_CATALOG)) {
       if (plan.patreonTierId === tierId) return id as PlanId;
+    }
+    return "free";
+  }
+
+  private resolvePlanFromWhop(whopPlanId: string): PlanId {
+    for (const [id, plan] of Object.entries(PLAN_CATALOG)) {
+      if (plan.whopPlanId === whopPlanId) return id as PlanId;
     }
     return "free";
   }
