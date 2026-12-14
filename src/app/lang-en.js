@@ -3770,6 +3770,12 @@ window.NEXUS_EN = {
     "Yerel UDP (Govee Home'da LAN Control açık olmalı) — masaüstü uygulamasında":
       "Local UDP (LAN Control must be enabled in Govee Home) — in the desktop app",
     "Govee H6159 LED Şerit": "Govee H6159 LED Strip",
+    "Kendi API anahtarınla (Groq, Gemini veya OpenRouter) sınırsız sohbet et. Anahtar yalnızca bu cihazda saklanır, buluta gönderilmez.":
+      "Chat without limits using your own API key (Groq, Gemini, or OpenRouter). The key is stored only on this device and never sent to the cloud.",
+    "Sağlayıcı": "Provider",
+    "NEXUS AI (Varsayılan)": "NEXUS AI (Default)",
+    "API Anahtarı": "API Key",
+    "API anahtarını yapıştır": "Paste your API key",
   },
   html: {},
   /* YALNIZCA {0}/{1} yer tutuculu ve satır içi etiket taşıyan cümleler buraya yazılır.
