@@ -3548,6 +3548,19 @@ window.NEXUS_EN = {
     "Ev halkın için tek abonelik (6 kişiye kadar): NEXUS+'taki her şey ve ortak AI kredi havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.":
       "One subscription for your household (up to 6 members): everything in NEXUS+ with a shared AI credit pool. Household members, permissions and family chat are already free.",
     "Aileyi Başlat": "Start Family",
+    "NEXUS yedeği": "NEXUS backup",
+    "Yedekten geri yüklensin mi?": "Restore from backup?",
+    "Aynı adlı ayarların ve otomasyonların üzerine yazılır. Listende olmayan cihazlar eklenir, var olanlara dokunulmaz.":
+      "Settings and automations with the same name will be overwritten. Devices not in your list are added; existing ones are left untouched.",
+    "Geri yükle": "Restore",
+    "Yazı boyutu": "Font size",
+    "Uygulamadaki yazıların boyutunu seç. Erişilebilirlik Modu açıksa onun ölçeği geçerli kalır.":
+      "Choose the size of text in the app. If Accessibility Mode is on, its scale takes precedence.",
+    "Küçük": "Small",
+    "Büyük": "Large",
+    "Uygulama içi bildirim sesi": "In-app notification sound",
+    "Uygulama açıkken çalan bildirim sesi. Telefonun bildirim sesi işletim sistemi ayarlarından değişir.":
+      "The notification sound played while the app is open. Your phone's notification sound is changed in OS settings.",
     "/yıl": "/yr",
     "Home Assistant Köprüsü": "Home Assistant Bridge",
     "Home Assistant köprüsü": "Home Assistant bridge",

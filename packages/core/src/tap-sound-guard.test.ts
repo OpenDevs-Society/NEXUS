@@ -67,7 +67,7 @@ describe("dokunma sesi kontratı (nav/tap)", () => {
   });
 
   it("ayarlar ekranı: tek Ses Efektleri anahtarı dokunma sesi anahtarını da yazar", () => {
-    const html = read(APP, "nexus-settings.html");
+    const html = read(APP, "nexus-settings.html") + read(APP, "settings-page.js");
     expect(html, "ses anahtarı düştü").toContain('id="toggle-sound"');
     expect(html, "anahtar yazım hattı düştü").toContain("nexusSetItem('nexusTapSoundsEnabled'");
     expect(html, "ayrı dokunma sesi satırı geri geldi; tek anahtar kuralı bozuldu").not.toContain(
