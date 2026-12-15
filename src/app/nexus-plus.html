@@ -117,6 +117,15 @@
 <button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Aylık'); ctaAction();">Ücretsiz Dene</button>
 </div>
 </section>
+<!-- BEGIN: Family Plan Card -->
+<section class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-md mb-8" data-purpose="family-card">
+<h3 class="text-xl font-bold text-black dark:text-white">NEXUS Family</h3>
+<p class="text-gray-600 dark:text-gray-300 text-sm mt-1">Ev halkın için tek abonelik (6 kişiye kadar): NEXUS+'taki her şey ve ortak AI kredi havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.</p>
+<div class="flex items-end justify-between mt-4">
+<div><span class="text-2xl font-bold text-black dark:text-white" id="fam-price">₺5.999,99</span><span class="text-gray-400 text-sm" id="fam-sub">/yıl</span></div>
+<button type="button" id="fam-cta" class="nx-plan-cta" onclick="openFamilyCheckout()">Aileyi Başlat</button>
+</div>
+</section>
 <!-- BEGIN: Feature List Card -->
 <section class="w-full max-w-md bg-white dark:bg-slate-800 dark:bg-slate-800 rounded-3xl p-6 shadow-md mb-8" data-purpose="features-card">
 <ul class="space-y-5">
@@ -229,7 +238,7 @@
   // Para birimi: Türkçe arayüz TL, diğer diller USD (Whop'ta ayrı planlar). Fiyat tek kaynaktan gelir (cloud-sync.js).
   function money() {
     var c = window.nexusCloud;
-    return c && c.prices ? c.prices() : { 'Yıllık': '₺3.999,99', 'Aylık': '₺499,99', perYear: '/yıl', perMonth: '/ay', perMonthOfYear: '₺333,33' };
+    return c && c.prices ? c.prices() : { 'Yıllık': '₺3.999,99', 'Aylık': '₺499,99', perYear: '/yıl', perMonth: '/ay', perMonthOfYear: '₺333,33', 'AileYıllık': '₺5.999,99', 'AileAylık': '₺749,99' };
   }
   function planPriceText(plan) { var m = money(); return plan === 'Yıllık' ? m['Yıllık'] + m.perYear : m['Aylık'] + m.perMonth; }
   function applyPrices() {
@@ -238,6 +247,10 @@
     document.getElementById('pa-sub').textContent = m.perMonthOfYear + m.perMonth;
     document.getElementById('pm-price').textContent = m['Aylık'];
     document.getElementById('pm-sub').textContent = m.perMonth;
+    var famPrice = document.getElementById('fam-price');
+    if (famPrice && m['AileYıllık']) famPrice.textContent = m['AileYıllık'];
+    var famSub = document.getElementById('fam-sub');
+    if (famSub) famSub.textContent = m.perYear;
     var legalEl = document.getElementById('legal-line');
     if (legalEl) {
       var tpl = window.nexusT
@@ -297,8 +310,37 @@
     openCheckout();
   }
 
+  // Family akışı: yıllık Aile planı (sunucu env'den çözer; tanımlı değilse kasa dürüstçe hata verir).
+  var checkoutPlan = null;
+  function openFamilyCheckout() {
+    if (nexusGetItem('nexusPlusPlan')) { window.location.href = 'nexus-billing.html'; return; }
+    var cloud = window.nexusCloud;
+    if (!cloud || !cloud.enabled()) {
+      toast('Abonelik için bulut hesabı gerekir. Bu sürümde bulut kapalı.');
+      return;
+    }
+    cloud.session().then(function (s) {
+      if (!s || !s.email) {
+        toast('Abonelik için önce e-posta hesabınla giriş yapmalısın.');
+        return;
+      }
+      checkoutPlan = 'Aile';
+      var m = money();
+      var firstCharge = new Date();
+      firstCharge.setDate(firstCharge.getDate() + 7);
+      document.getElementById('co-plan').textContent = 'NEXUS Family (Yıllık)';
+      document.getElementById('co-trial').textContent = '7 gün';
+      document.getElementById('co-price').textContent = (m['AileYıllık'] || '') + m.perYear;
+      document.getElementById('co-date').textContent = firstCharge.toLocaleDateString((window.nexusLocale || 'tr-TR'), { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('co-email').textContent = s.email;
+      document.getElementById('checkout-sheet').dataset.email = s.email;
+      document.getElementById('checkout-sheet').classList.remove('hidden');
+    });
+  }
+
   // Satın alma, bulut hesabına bağlı olmalı: abonelik hesabın e-postasıyla eşleşir ve her cihazda geçerli olur.
   function openCheckout() {
+    checkoutPlan = null;
     var cloud = window.nexusCloud;
     if (!cloud || !cloud.enabled()) {
       toast('Abonelik için bulut hesabı gerekir. Bu sürümde bulut kapalı.');
@@ -339,15 +381,21 @@
   function confirmCheckout() {
     var email = document.getElementById('checkout-sheet').dataset.email || '';
     var currency = window.nexusCloud.currencyForLang();
-    var planId = window.nexusCloud.checkoutPlanId ? window.nexusCloud.checkoutPlanId(selectedPlan, currency) : '';
-    var url = window.nexusCloud.checkoutUrl(selectedPlan, email, currency);
+    var plan = checkoutPlan || selectedPlan;
+    var planId = window.nexusCloud.checkoutPlanId ? window.nexusCloud.checkoutPlanId(plan, currency) : '';
+    var url = window.nexusCloud.checkoutUrl(plan, email, currency);
     closeCheckout();
-    if (!planId && !url) { toast('Ödeme bağlantısı bulunamadı.'); return; }
+    if (!planId && !url && plan !== 'Aile') { toast('Ödeme bağlantısı bulunamadı.'); return; }
     // Ödeme oturumu hesabın kimliğini Whop'a taşır; açılamazsa plan kimliğiyle (e-posta eşleşmesi) devam edilir.
+    // Aile'de istemci plan kimliği bilmez; oturum sunucudan (env) çözülür. Oturum açılmazsa dürüstçe söylenir.
     var opening = window.nexusCloud.createCheckoutSession
-      ? window.nexusCloud.createCheckoutSession(selectedPlan, currency).catch(function () { return null; })
+      ? window.nexusCloud.createCheckoutSession(plan, currency).catch(function () { return null; })
       : Promise.resolve(null);
     opening.then(function (co) {
+      if (plan === 'Aile' && !(co && (co.session || co.purchaseUrl))) {
+        toast(window.nexusT ? nexusT('Family şu an satışa kapalı.', 'Family is not on sale yet.') : 'Family şu an satışa kapalı.');
+        return;
+      }
       if (co && co.purchaseUrl) url = co.purchaseUrl;
       mountCheckout(planId, co && co.session, email, url);
     });

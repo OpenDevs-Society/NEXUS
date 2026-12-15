@@ -3545,6 +3545,10 @@ window.NEXUS_EN = {
       "Add a camera to see its status and privacy setting here. Cameras that offer snapshots get a slow live view here; RTSP streams stay in the camera's own app.",
     "Bu ekranda kamera cihazlarının gerçek durumu listelenir. Anlık görüntü verebilen kameralarda yavaş canlı görünüm sunulur; RTSP akışı için cihazının kendi uygulamasını kullanabilirsin.":
       "Real status of your camera devices is listed here. Cameras that provide snapshots get a slow live view; for RTSP streams use your camera's own app.",
+    "Ev halkın için tek abonelik (6 kişiye kadar): NEXUS+'taki her şey ve ortak AI kredi havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.":
+      "One subscription for your household (up to 6 members): everything in NEXUS+ with a shared AI credit pool. Household members, permissions and family chat are already free.",
+    "Aileyi Başlat": "Start Family",
+    "/yıl": "/yr",
     "Home Assistant Köprüsü": "Home Assistant Bridge",
     "Home Assistant köprüsü": "Home Assistant bridge",
     "Cihazların Home Assistant'ta görünmesi ve HA'dan kontrol için kayıtlı MQTT broker'ını kullanır (yalnız masaüstü uygulamasında, tepsi çalışırken).":

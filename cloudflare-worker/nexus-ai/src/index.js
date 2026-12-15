@@ -188,28 +188,61 @@ async function sha256hex(s) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(s)));
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+async function rpcBool(env, token, fnName, body) {
+  try {
+    const res = await fetch(String(env.SUPABASE_URL).replace(/\/+$/, "") + "/rest/v1/rpc/" + fnName, {
+      method: "POST",
+      headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) return null; // RPC yoksa/erişilemezse: fail-open (RL hâlâ korur), belgeli
+    return (await res.json()) === true;
+  } catch (e) {
+    return null;
+  }
+}
+// Üyenin ait olduğu evin sahibini bulur (kendi satırları RLS ile okunabilir).
+async function getHouseholdOwnerId(env, token, sub) {
+  try {
+    const base = String(env.SUPABASE_URL).replace(/\/+$/, "");
+    const headers = { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token };
+    const mres = await fetch(base + "/rest/v1/household_members?user_id=eq." + encodeURIComponent(sub) + "&select=household_id&limit=5", { headers });
+    if (!mres.ok) return null;
+    const rows = await mres.json();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!row.household_id) continue;
+      const hres = await fetch(base + "/rest/v1/households?id=eq." + encodeURIComponent(row.household_id) + "&select=created_by&limit=1", { headers });
+      if (!hres.ok) continue;
+      const hrows = await hres.json();
+      const owner = Array.isArray(hrows) && hrows[0] ? String(hrows[0].created_by || "") : "";
+      if (owner && owner !== sub) return owner;
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
 // 1 kredi tüketmeyi dener. Döndürür: { allowed, plan: premium|free }
 async function consumeQuota(env, req, user) {
   if (user && env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
     const token = req.headers.get("Authorization").slice(7).trim();
     const ent = await getEntitlement(env, token, user.email);
-    const monthly = Boolean(ent);
-    try {
-      const res = await fetch(String(env.SUPABASE_URL).replace(/\/+$/, "") + "/rest/v1/rpc/nexus_ai_consume", {
-        method: "POST",
-        headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
-        body: JSON.stringify({ p_plan: ent ? ent.plan : "free", p_monthly: monthly }),
-      });
-      if (res.ok) {
-        const ok = await res.json();
-        return { allowed: ok === true, plan: monthly ? "premium" : "free" };
-      }
-      // RPC yoksa/erişilemezse: hız sınırı (RL) hâlâ korur; kota zorlaması doğrulama
-      // sonrası ilk geçişte migrasyon uygulanınca devreye girer (fail-open, belgeli).
-      return { allowed: true, plan: monthly ? "premium" : "free" };
-    } catch (e) {
-      return { allowed: true, plan: monthly ? "premium" : "free" };
+    if (ent) {
+      const ok = await rpcBool(env, token, "nexus_ai_consume", { p_plan: ent.plan, p_monthly: true });
+      return { allowed: ok !== false, plan: "premium" };
     }
+    // Family havuzu: ev sahibi Aile aboneliğine sahipse sayaç ev sahibinden düşer (RPC doğrular).
+    const ownerId = await getHouseholdOwnerId(env, token, user.sub);
+    if (ownerId) {
+      const famOk = await rpcBool(env, token, "nexus_ai_consume_family", { p_owner: ownerId });
+      if (famOk === true) return { allowed: true, plan: "premium" };
+      if (famOk === false) {
+        // Havuz doldu ya da Aile yetkisi yok: ücretsiz günlük hak hâlâ geçerli.
+      }
+    }
+    const freeOk = await rpcBool(env, token, "nexus_ai_consume", { p_plan: "free", p_monthly: false });
+    return { allowed: freeOk !== false, plan: "free" };
   }
   // Anonim: IP günlük tavanı (KV varsa). KV yazma kotası free planda sınırlı olduğundan
   // hata durumunda RL'ye düşülür; sayaç IP'nin hash'idir, kişisel veri saklanmaz.

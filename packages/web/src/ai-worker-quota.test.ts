@@ -57,6 +57,9 @@ async function loadWorker(opts: {
   jwks?: any;
   entitlement?: any[] | null;
   rpcResult?: boolean;
+  familyRpcResult?: boolean;
+  householdMembers?: any[] | null;
+  householdRow?: any[] | null;
   kv?: ReturnType<typeof fakeKv>;
   supabase?: boolean;
 } = {}): Promise<Harness> {
@@ -69,6 +72,16 @@ async function loadWorker(opts: {
     }
     if (u.includes("/rest/v1/nexus_entitlements")) {
       return { ok: true, json: async () => opts.entitlement ?? [] };
+    }
+    if (u.includes("/rest/v1/household_members")) {
+      return { ok: true, json: async () => opts.householdMembers ?? [] };
+    }
+    if (u.includes("/rest/v1/households")) {
+      return { ok: true, json: async () => opts.householdRow ?? [] };
+    }
+    if (u.includes("/rest/v1/rpc/nexus_ai_consume_family")) {
+      rpcCalls.push({ fn: "family", ...JSON.parse(init.body || "{}") });
+      return { ok: true, json: async () => opts.familyRpcResult ?? true };
     }
     if (u.includes("/rest/v1/rpc/nexus_ai_consume")) {
       rpcCalls.push(JSON.parse(init.body || "{}"));
@@ -192,6 +205,38 @@ describe("AI Worker: sunucu taraflı kota", () => {
     expect(body.byok).toBeUndefined();
     expect(body.plan).toBe("free"); // başlıktaki premium iddiasına güvenilmez
     expect(h.aiCalls).toBeGreaterThan(0);
+  });
+
+  it("Family havuzu: üyenin kendi yetkisi yoksa sayaç ev sahibinden düşer (premium)", async () => {
+    const { token, jwks } = await makeJwt({});
+    const h = await loadWorker({
+      jwks,
+      entitlement: [],
+      householdMembers: [{ household_id: "h1" }],
+      householdRow: [{ created_by: "owner-uuid" }],
+      familyRpcResult: true,
+    });
+    const res = await h.worker.fetch(chatReq(token), h.env);
+    expect(res.status).toBe(200);
+    expect(h.rpcCalls).toEqual([{ fn: "family", p_owner: "owner-uuid" }]);
+    expect((await res.json()).plan).toBe("premium");
+  });
+
+  it("Family havuzu doluysa/ yetkisizse ücretsiz günlük hakka düşülür", async () => {
+    const { token, jwks } = await makeJwt({});
+    const h = await loadWorker({
+      jwks,
+      entitlement: [],
+      householdMembers: [{ household_id: "h1" }],
+      householdRow: [{ created_by: "owner-uuid" }],
+      familyRpcResult: false,
+    });
+    const res = await h.worker.fetch(chatReq(token), h.env);
+    expect(res.status).toBe(200);
+    expect(h.rpcCalls).toEqual([
+      { fn: "family", p_owner: "owner-uuid" },
+      expect.objectContaining({ p_monthly: false }),
+    ]);
   });
 
   it("STT de kota tüketir (RPC çağrılır, kota doluysa ses işlenmez)", async () => {

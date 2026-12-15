@@ -47,6 +47,60 @@ revoke all on function public.nexus_nightly_maintenance() from anon, authenticat
 -- yalnız pg_cron / service_role çağırır
 
 -- ============================================================
+-- D) Family ortak kredi havuzu: ev sahibinin aylık sayacından düşürür.
+--    Çağıran, ev sahibinin evinin üyesi olmalı (üyelik RPC içinde doğrulanır);
+--    üye olmayan havuzu boşaltamaz. Havuz: ev sahibi + üyeler toplam 2.000/ay.
+-- ============================================================
+create or replace function public.nexus_ai_consume_family(p_owner uuid)
+returns boolean
+language plpgsql
+security definer
+as $$
+declare
+  v_caller uuid := auth.uid();
+  v_period text := to_char(now(), 'YYYY-MM');
+  v_limit int := 2000;
+  v_used int;
+begin
+  if v_caller is null or p_owner is null then return false; end if;
+  if v_caller <> p_owner and not exists (
+    select 1
+      from public.household_members hm
+      join public.households h on h.id = hm.household_id
+     where h.created_by = p_owner
+       and hm.user_id = v_caller
+  ) then
+    return false;
+  end if;
+
+  -- Ev sahibinin aktif Aile aboneliği olmalı (üye, sahibin satırını RLS ile okuyamaz;
+  -- yetki denetimi bu yüzden security-definer RPC içinde, e-posta auth.users'tan alınır).
+  if not exists (
+    select 1
+      from public.nexus_entitlements e
+     where e.email = (select email from auth.users where id = p_owner)
+       and e.status = 'active'
+       and e.plan = 'Aile'
+       and (e.period_end is null or e.period_end > now())
+  ) then
+    return false;
+  end if;
+
+  insert into public.nexus_ai_usage (user_id, period, used)
+  values (p_owner, v_period, 1)
+  on conflict (user_id, period)
+  do update set used = public.nexus_ai_usage.used + 1, updated_at = now()
+  where public.nexus_ai_usage.used < v_limit;
+
+  if not found then return false; end if;
+  select used into v_used from public.nexus_ai_usage where user_id = p_owner and period = v_period;
+  return v_used <= v_limit;
+end;
+$$;
+revoke all on function public.nexus_ai_consume_family(uuid) from anon;
+grant execute on function public.nexus_ai_consume_family(uuid) to authenticated;
+
+-- ============================================================
 -- C) Zamanlama (her gün 04:00 UTC)
 -- ============================================================
 create extension if not exists pg_cron;
