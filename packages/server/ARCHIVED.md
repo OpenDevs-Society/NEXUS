@@ -12,6 +12,7 @@ betikleri kaldırıldı. Test dosyaları (bu klasördeki `*.test.ts`) referans o
 durur; vitest hâlâ koşar.
 
 Canlandırmak isterseniz:
+
 1. `pnpm-workspace.yaml` içindeki `!packages/server` satırını kaldırın.
 2. Kök `package.json`'a `dev`/`start`/`build:server` betiklerini geri ekleyin.
 3. `pnpm install` ile workspace'e yeniden alın.

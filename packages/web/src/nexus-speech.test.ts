@@ -39,15 +39,21 @@ function load(opts: FakeOpts = {}) {
   class FakeAudio {
     onended: (() => void) | null = null;
     onerror: (() => void) | null = null;
-    constructor(public src: string) { audios.push(this); }
-    play() { return Promise.resolve(); }
+    constructor(public src: string) {
+      audios.push(this);
+    }
+    play() {
+      return Promise.resolve();
+    }
     pause() {}
   }
 
   const win: Record<string, any> = {
     nexusLocale: opts.locale ?? "tr-TR",
     nexusGetItem: (k: string) => store.get(k) ?? null,
-    nexusSetItem: (k: string, v: string) => { store.set(k, v); },
+    nexusSetItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
     Audio: FakeAudio,
     SpeechSynthesisUtterance: FakeUtterance,
   };
@@ -60,9 +66,14 @@ function load(opts: FakeOpts = {}) {
         utterances.push({ text: u.text, lang: u.lang, voiceLang: u.voice ? u.voice.lang : null });
         if (u.onstart) u.onstart();
       },
-      cancel: () => { cancels += 1; },
-      getVoices: () => (opts.deferVoices ? opts.deferVoices.list : (opts.voices ?? [{ lang: "tr-TR" }])),
-      addEventListener: (_ev: string, fn: () => void) => { if (opts.deferVoices) opts.deferVoices.handler = fn; },
+      cancel: () => {
+        cancels += 1;
+      },
+      getVoices: () =>
+        opts.deferVoices ? opts.deferVoices.list : (opts.voices ?? [{ lang: "tr-TR" }]),
+      addEventListener: (_ev: string, fn: () => void) => {
+        if (opts.deferVoices) opts.deferVoices.handler = fn;
+      },
       removeEventListener: () => {},
     };
   }
@@ -70,8 +81,18 @@ function load(opts: FakeOpts = {}) {
     win.nexusDesktop = { piperSpeak: opts.piper };
   }
   const doc = { documentElement: { lang: "tr" } };
-  new Function("window", "document", readFileSync(resolve(APP, "nexus-speech.js"), "utf8"))(win, doc);
-  return { speech: win.nexusSpeech as any, store, spoken, utterances, audios, cancels: () => cancels };
+  new Function("window", "document", readFileSync(resolve(APP, "nexus-speech.js"), "utf8"))(
+    win,
+    doc,
+  );
+  return {
+    speech: win.nexusSpeech as any,
+    store,
+    spoken,
+    utterances,
+    audios,
+    cancels: () => cancels,
+  };
 }
 
 describe("nexus-speech: sesli yanıt", () => {
@@ -95,7 +116,10 @@ describe("nexus-speech: sesli yanıt", () => {
   it("masaüstü Piper WAV üretirse onu kullanır, tarayıcıya düşmez", async () => {
     const calls: Array<[string, string]> = [];
     const t = load({
-      piper: async (text, lang) => { calls.push([text, lang]); return { ok: true, audio: "UklGRg==" }; },
+      piper: async (text, lang) => {
+        calls.push([text, lang]);
+        return { ok: true, audio: "UklGRg==" };
+      },
     });
     t.speech.setEnabled(true);
     await expect(t.speech.speak("İyi geceler.")).resolves.toBe("piper");
@@ -134,8 +158,9 @@ describe("nexus-speech: sesli yanıt", () => {
 
   it("clean(): eylem etiketlerini ve süslemeleri atar, uzun metni cümlede keser", () => {
     const t = load();
-    expect(t.speech.clean("**Tamamdır.** [ACTION: ENABLE_DND]  Bildirimler   sessizde."))
-      .toBe("Tamamdır. Bildirimler sessizde.");
+    expect(t.speech.clean("**Tamamdır.** [ACTION: ENABLE_DND]  Bildirimler   sessizde.")).toBe(
+      "Tamamdır. Bildirimler sessizde.",
+    );
     const long = "Kısa cümle. " + "Uzun uzun anlatıyorum. ".repeat(60);
     const cleaned = t.speech.clean(long);
     expect(cleaned.length).toBeLessThanOrEqual(700);

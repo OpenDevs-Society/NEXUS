@@ -18,7 +18,9 @@ function load(nx?: any) {
   const win: Record<string, any> = {
     nexusLang: "tr",
     nexusGetItem: (k: string) => store.get(k) ?? null,
-    nexusSetItem: (k: string, v: string) => { store.set(k, v); },
+    nexusSetItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
     addEventListener: () => {},
     location: { href: "https://localhost/nexus-home.html" },
   };
@@ -26,10 +28,19 @@ function load(nx?: any) {
   const doc = { readyState: "loading", addEventListener: () => {}, hidden: false };
   const localStorage = {
     getItem: (k: string) => local.get(k) ?? null,
-    setItem: (k: string, v: string) => { local.set(k, String(v)); },
-    removeItem: (k: string) => { local.delete(k); },
+    setItem: (k: string, v: string) => {
+      local.set(k, String(v));
+    },
+    removeItem: (k: string) => {
+      local.delete(k);
+    },
   };
-  new Function("window", "document", "localStorage", readFileSync(resolve(APP, "notify.js"), "utf8"))(win, doc, localStorage);
+  new Function(
+    "window",
+    "document",
+    "localStorage",
+    readFileSync(resolve(APP, "notify.js"), "utf8"),
+  )(win, doc, localStorage);
   return { notify: win.nexusNotify, store, win };
 }
 
@@ -43,7 +54,9 @@ function nxStub(calls: Call[]) {
     kindOf: (d: any) => d.kind,
     hasPower: (d: any) => d.kind !== "lock",
     statusOf: (d: any) => ({ badge: d.fields.switch ? "on" : "off" }),
-    setField: (i: number, f: string, v: unknown) => { calls.push([i, f, v]); },
+    setField: (i: number, f: string, v: unknown) => {
+      calls.push([i, f, v]);
+    },
   };
 }
 
@@ -83,7 +96,10 @@ describe("Telegram yoklama: yalnızca yapılandırılmış sohbet", () => {
           { update_id: 7, message: { chat: { id: 42 }, text: "/kapat Salon" } },
           { update_id: 8, message: { chat: { id: 999 }, text: "/kapat Salon" } },
         ];
-        return { ok: true, json: async () => ({ ok: true, result: all.filter((x) => x.update_id >= off) }) };
+        return {
+          ok: true,
+          json: async () => ({ ok: true, result: all.filter((x) => x.update_id >= off) }),
+        };
       }
       if (u.includes("/sendMessage")) {
         sent.push(JSON.parse(init.body));
@@ -101,7 +117,9 @@ describe("Telegram yoklama: yalnızca yapılandırılmış sohbet", () => {
 
     // İkinci yoklama offset=9 ile başlar (aynı güncellemeler tekrar işlenmez).
     await notify.telegramPollOnce();
-    const getUrls = fetchMock.mock.calls.map((c: any) => String(c[0])).filter((u: string) => u.includes("/getUpdates"));
+    const getUrls = fetchMock.mock.calls
+      .map((c: any) => String(c[0]))
+      .filter((u: string) => u.includes("/getUpdates"));
     expect(getUrls.at(-1)).toContain("offset=9");
     expect(calls).toHaveLength(1);
   });

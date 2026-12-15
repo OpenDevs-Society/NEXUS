@@ -15,7 +15,10 @@ const APP = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "
 // theme.js kaydından kod→locale çifti çıkar (66 topluluk dili).
 function parseRegistry(): Record<string, string> {
   const src = readFileSync(resolve(APP, "theme.js"), "utf8");
-  const inside = src.slice(src.indexOf("COMMUNITY_LANGS = {"), src.indexOf("window.NEXUS_COMMUNITY_LANGS"));
+  const inside = src.slice(
+    src.indexOf("COMMUNITY_LANGS = {"),
+    src.indexOf("window.NEXUS_COMMUNITY_LANGS"),
+  );
   const out: Record<string, string> = {};
   const re = /(?:'([^']+)'|([a-zA-Z-]+)):\s*\{[^}]*?locale:\s*'([^']+)'/g;
   let m: RegExpExecArray | null;
@@ -31,7 +34,11 @@ const EXPECTED: Record<string, string> = {
 };
 const CODES = Object.keys(EXPECTED);
 
-function load(opts: { uiLang: string; locale: string; voices: Array<{ lang: string; default?: boolean }> }) {
+function load(opts: {
+  uiLang: string;
+  locale: string;
+  voices: Array<{ lang: string; default?: boolean }>;
+}) {
   const store = new Map<string, string>();
   const utterances: Array<{ text: string; lang: string; voiceLang: string | null }> = [];
   let speakCalls = 0;
@@ -50,7 +57,9 @@ function load(opts: { uiLang: string; locale: string; voices: Array<{ lang: stri
     nexusUiLang: opts.uiLang,
     NEXUS_COMMUNITY_LANGS: registry,
     nexusGetItem: (k: string) => store.get(k) ?? null,
-    nexusSetItem: (k: string, v: string) => { store.set(k, v); },
+    nexusSetItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
     SpeechSynthesisUtterance: FakeUtterance,
     speechSynthesis: {
       speak: (u: FakeUtterance) => {
@@ -65,11 +74,16 @@ function load(opts: { uiLang: string; locale: string; voices: Array<{ lang: stri
     },
   };
   const doc = { documentElement: { lang: opts.uiLang } };
-  new Function("window", "document", readFileSync(resolve(APP, "nexus-speech.js"), "utf8"))(win, doc);
+  new Function("window", "document", readFileSync(resolve(APP, "nexus-speech.js"), "utf8"))(
+    win,
+    doc,
+  );
   return { speech: win.nexusSpeech as any, utterances, speakCalls: () => speakCalls };
 }
 
-function norm(tag: string | null) { return String(tag || "").toLowerCase(); }
+function norm(tag: string | null) {
+  return String(tag || "").toLowerCase();
+}
 
 describe("nexus-speech: 68 dilde etiket + ses eşleşmesi", () => {
   it("kayıt 66 topluluk dili + tr/en = 68 dil", () => {
@@ -85,7 +99,10 @@ describe("nexus-speech: 68 dilde etiket + ses eşleşmesi", () => {
     const prefix = expected.split("-")[0];
     // Çeldiriciler önce: başka dil + aynı dilin yanlış bölgesi; doğru ses en sonda.
     const voices: Array<{ lang: string }> = [{ lang: "en-US" }];
-    if (prefix !== "en") voices.push({ lang: prefix === "zh" ? (expected === "zh-CN" ? "zh-TW" : "zh-CN") : prefix + "-XX" });
+    if (prefix !== "en")
+      voices.push({
+        lang: prefix === "zh" ? (expected === "zh-CN" ? "zh-TW" : "zh-CN") : prefix + "-XX",
+      });
     voices.push({ lang: expected });
     const t = load({ uiLang: code, locale: expected, voices });
     expect(t.speech.locale()).toBe(expected);

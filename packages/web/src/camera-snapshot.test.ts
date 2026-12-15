@@ -9,7 +9,15 @@ import { fileURLToPath } from "node:url";
  * yol bulunamazsa dürüst etiket gösterilir (RTSP varmış gibi davranılmaz).
  */
 const PAGE = readFileSync(
-  resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "src", "app", "nexus-multi-video.html"),
+  resolve(
+    dirname(fileURLToPath(import.meta.url)),
+    "..",
+    "..",
+    "..",
+    "src",
+    "app",
+    "nexus-multi-video.html",
+  ),
   "utf8",
 );
 

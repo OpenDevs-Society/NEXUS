@@ -410,7 +410,9 @@ describe("Zigbee2MQTT mapping", () => {
     expect(JSON.parse(z2m.command("bulb", "color", "#ff0000").payload)).toEqual({
       color: { hue: 0, saturation: 100 },
     });
-    expect(JSON.parse(z2m.command("bulb", "color", "#ff0000", { colorFormat: "xy" }).payload)).toEqual({
+    expect(
+      JSON.parse(z2m.command("bulb", "color", "#ff0000", { colorFormat: "xy" }).payload),
+    ).toEqual({
       color: { x: 0.7006, y: 0.2993 },
     });
     expect(JSON.parse(z2m.command("bulb", "color", { x: 0.3, y: 0.4 }).payload)).toEqual({
@@ -423,7 +425,9 @@ describe("Zigbee2MQTT mapping", () => {
       color_temp: 250,
     });
     expect(
-      JSON.parse(z2m.command("bulb", "colorTemp", 320, { colorTempMin: 153, colorTempMax: 454 }).payload),
+      JSON.parse(
+        z2m.command("bulb", "colorTemp", 320, { colorTempMin: 153, colorTempMax: 454 }).payload,
+      ),
     ).toEqual({ color_temp: 320 });
 
     // Cover commands (OPEN/CLOSE/STOP/position)

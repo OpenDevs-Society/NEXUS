@@ -13,7 +13,9 @@ function load() {
   const store = new Map<string, string>();
   const win: Record<string, any> = {
     nexusGetItem: (k: string) => store.get(k) ?? null,
-    nexusSetItem: (k: string, v: string) => { store.set(k, v); },
+    nexusSetItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
   };
   const doc = {
     documentElement: { lang: "tr" },
@@ -21,9 +23,13 @@ function load() {
     getElementById: () => null,
     addEventListener: () => {},
   };
-  new Function("window", "document", "nexusGetItem", "nexusSetItem", readFileSync(resolve(APP, "nexus-energy-plan.js"), "utf8"))(
-    win, doc, win.nexusGetItem, win.nexusSetItem,
-  );
+  new Function(
+    "window",
+    "document",
+    "nexusGetItem",
+    "nexusSetItem",
+    readFileSync(resolve(APP, "nexus-energy-plan.js"), "utf8"),
+  )(win, doc, win.nexusGetItem, win.nexusSetItem);
   return win.nexusEnergyPlan;
 }
 
@@ -32,9 +38,23 @@ describe("enerji CSV dışa aktarımı", () => {
     const plan = load();
     const t0 = Date.UTC(2026, 11, 15, 10, 0, 0);
     const csv = plan.buildCsv([
-      { t: t0, w: 150, d: [["Salon", 100], ["Klima", 50]] },
+      {
+        t: t0,
+        w: 150,
+        d: [
+          ["Salon", 100],
+          ["Klima", 50],
+        ],
+      },
       { t: t0 + 60000, w: 80, d: [["Salon", 80]] },
-      { t: t0 + 120000, w: 200, d: [["Klima", 200], ['A,"B"', 0]] },
+      {
+        t: t0 + 120000,
+        w: 200,
+        d: [
+          ["Klima", 200],
+          ['A,"B"', 0],
+        ],
+      },
     ]);
     const lines = csv.trim().split("\r\n");
     expect(lines[0]).toBe('"time_iso","epoch_ms","total_w","w:Salon","w:Klima","w:A,""B"""');

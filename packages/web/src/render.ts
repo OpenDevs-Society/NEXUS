@@ -718,8 +718,7 @@ export function renderAddDevice(plan: "free" | "premium" | "family" = "free"): s
 
   const brands = ADD_DEVICE_BRANDS.map((b) => {
     const locked = b.tier === "cloud" && isFree;
-    const tierLabel =
-      b.tier === "local" ? "Local" : b.tier === "byok" ? "BYOK" : "Cloud · NEXUS+";
+    const tierLabel = b.tier === "local" ? "Local" : b.tier === "byok" ? "BYOK" : "Cloud · NEXUS+";
     const badge = b.installed
       ? `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#10b981 18%,transparent);color:#10b981;">${isTr ? "Kurulu" : "Installed"}</span>`
       : locked

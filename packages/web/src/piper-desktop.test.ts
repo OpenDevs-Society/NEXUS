@@ -56,7 +56,13 @@ describe("piper.cjs: dil ve dosya adı", () => {
 describe("piper.cjs: çözüm sırası", () => {
   it("paketli kaynaklar kullanıcı verisinin önüne geçer; ortam baypası hepsinden önce", () => {
     const { resources, userData } = plantFakeTree();
-    const opts = { resourcesPath: resources, userDataDir: userData, env: {}, platform: process.platform, devResourcesDir: join(tmp, "no-dev") };
+    const opts = {
+      resourcesPath: resources,
+      userDataDir: userData,
+      env: {},
+      platform: process.platform,
+      devResourcesDir: join(tmp, "no-dev"),
+    };
     const bins = piper.binaryCandidates(opts);
     expect(bins[0]).toContain(join("piper", "bin"));
     expect(bins[0]).toContain("resources");
@@ -69,7 +75,13 @@ describe("piper.cjs: çözüm sırası", () => {
 
   it("ses dosyası + arkadaşı (.onnx.json) birlikte varsa model bulunur", () => {
     const { resources, userData } = plantFakeTree();
-    const opts = { resourcesPath: resources, userDataDir: userData, env: {}, platform: process.platform, devResourcesDir: join(tmp, "no-dev") };
+    const opts = {
+      resourcesPath: resources,
+      userDataDir: userData,
+      env: {},
+      platform: process.platform,
+      devResourcesDir: join(tmp, "no-dev"),
+    };
     const models = piper.modelCandidates("tr", opts);
     expect(models.length).toBeGreaterThan(0);
     expect(models[0]).toContain("tr_TR-dfki-medium.onnx");
@@ -100,8 +112,14 @@ describe("piper.cjs: çözüm sırası", () => {
 
 describe("piper.cjs: konuşma ve indirme (ağsız)", () => {
   it("boş metin ve desteklenmeyen dil, ikili aramadan reddedilir", async () => {
-    await expect(piper.speak("  ", "tr", {})).resolves.toMatchObject({ ok: false, reason: "empty" });
-    await expect(piper.speak("Guten Nacht", "de", {})).resolves.toMatchObject({ ok: false, reason: "unsupported-language" });
+    await expect(piper.speak("  ", "tr", {})).resolves.toMatchObject({
+      ok: false,
+      reason: "empty",
+    });
+    await expect(piper.speak("Guten Nacht", "de", {})).resolves.toMatchObject({
+      ok: false,
+      reason: "unsupported-language",
+    });
   });
 
   it("lisanslı ses yoksa ensureVoice İNDİRMEZ (no-licensed-voice); yerel dosya varsa onu bulur", async () => {
@@ -114,10 +132,20 @@ describe("piper.cjs: konuşma ve indirme (ağsız)", () => {
     const hermetic = { devResourcesDir: join(tmp, "no-dev") };
     // Bilinen sesler ticari lisanslı değildir (lessac: araştırma-only, dfki: CC BY-NC-SA):
     // uygulama ses indirmez, çağıran işletim sistemi sesine düşer.
-    const r1 = await piper.ensureVoice("en", { userDataDir: userData, env: {}, fetchImpl, ...hermetic });
+    const r1 = await piper.ensureVoice("en", {
+      userDataDir: userData,
+      env: {},
+      fetchImpl,
+      ...hermetic,
+    });
     expect(r1).toMatchObject({ ok: false, reason: "no-licensed-voice" });
     expect(fetches).toBe(0);
-    const rTr = await piper.ensureVoice("tr", { userDataDir: userData, env: {}, fetchImpl, ...hermetic });
+    const rTr = await piper.ensureVoice("tr", {
+      userDataDir: userData,
+      env: {},
+      fetchImpl,
+      ...hermetic,
+    });
     expect(rTr).toMatchObject({ ok: false, reason: "no-licensed-voice" });
     expect(fetches).toBe(0);
 
@@ -130,7 +158,9 @@ describe("piper.cjs: konuşma ve indirme (ağsız)", () => {
       userDataDir: userData,
       env: {},
       ...hermetic,
-      fetchImpl: async () => { throw new Error("yerel ses varken indirme olmamalı"); },
+      fetchImpl: async () => {
+        throw new Error("yerel ses varken indirme olmamalı");
+      },
     });
     expect(r2.ok).toBe(true);
     expect(r2.downloaded).toBe(false);

@@ -645,7 +645,9 @@ export function createRequestHandler(
     if (path === "/api/cloud/connectors/status" && method === "GET") {
       return sendJson(res, 200, {
         tuyaCloud: { configured: Boolean(deps.tuyaClientId && deps.tuyaClientSecret) },
-        smartThings: { configured: Boolean(deps.smartThingsClientId && deps.smartThingsClientSecret) },
+        smartThings: {
+          configured: Boolean(deps.smartThingsClientId && deps.smartThingsClientSecret),
+        },
       });
     }
 
@@ -656,9 +658,10 @@ export function createRequestHandler(
             getEntitlements?: (customerId: string) => { cloudConnectors?: boolean };
           })
         | undefined;
-      const ent = billing && typeof billing.getEntitlements === "function"
-        ? billing.getEntitlements(account.id)
-        : { cloudConnectors: false };
+      const ent =
+        billing && typeof billing.getEntitlements === "function"
+          ? billing.getEntitlements(account.id)
+          : { cloudConnectors: false };
       if (!ent?.cloudConnectors) {
         return sendJson(res, 403, { error: "requires_nexus_plus" });
       }
@@ -715,8 +718,7 @@ export function createRequestHandler(
       const customerId = typeof body.customerId === "string" ? body.customerId : userId;
       const planId = typeof body.planId === "string" ? body.planId : "";
       const type = typeof body.type === "string" ? body.type : "";
-      const valid =
-        typeof body.valid === "boolean" ? body.valid : type === "membership.went_valid";
+      const valid = typeof body.valid === "boolean" ? body.valid : type === "membership.went_valid";
       const email = typeof body.email === "string" ? body.email : undefined;
 
       if (!membershipId || !customerId || !planId || !type) {
