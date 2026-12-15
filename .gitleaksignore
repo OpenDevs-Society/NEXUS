@@ -1,0 +1,11 @@
+# Baseline — bilinen, zararsız bulgular (2026-12-15).
+# Yeni bulgu eklemek yerine gerçek sırrı koddan çıkarın; buraya yalnızca
+# herkese açık istemci değeri / test fikstürü girer.
+
+# Supabase anon key (herkese açık istemci anahtarı; canlı sitede de gider, RLS korur).
+# 645eb80 commit'inde wrangler.toml'a yanlışlıkla yazıldı, sonra Worker secret'ına
+# taşındı. Geçmişte kaldığı için baseline'da.
+645eb80a4da6bb7a7948b58983d5b15718fd5e5a:cloudflare-worker/nexus-ai/wrangler.toml:jwt:24
+
+# Test fikstürü: "whop_test_secret_123" (packages/server/src/app.test.ts) — gerçek sır değil.
+be9e00444257a99f6668991901c22f407437f296:packages/server/src/app.test.ts:generic-api-key:568
