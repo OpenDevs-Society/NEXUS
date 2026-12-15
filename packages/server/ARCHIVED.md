@@ -6,16 +6,15 @@ Bu paket **kullanılmıyor ve yayınlanmıyor**. Üretim backend'i Supabase'dir
 hiçbir CI/deploy akışı onu yayınlamaz, `packages/client` istemcisi yoktur,
 `/app` rotası ölüdür.
 
-Karar (sıfır bütçe denetimi): Kod silinmedi; workspace dışına alındı
-(`pnpm-workspace.yaml` içinde `!packages/server`), kök `dev`/`start`/`build:server`
-betikleri kaldırıldı. Test dosyaları (bu klasördeki `*.test.ts`) referans olarak
-durur; vitest hâlâ koşar.
+Karar (sıfır bütçe denetimi): Kod silinmedi. Paket teknik olarak workspace'te
+kalıyor (kök tsconfig + vitest hâlâ ona bakıyor; workspace dışına almak CI tip
+kontrolünü bozdu, denendi ve geri alındı), ancak kök `dev`/`start`/`build:server`
+betikleri kaldırıldı ve hiçbir yayın akışı bu paketi kullanmaz. Test dosyaları
+(bu klasördeki `*.test.ts`) referans olarak durur; vitest hâlâ koşar.
 
 Canlandırmak isterseniz:
 
-1. `pnpm-workspace.yaml` içindeki `!packages/server` satırını kaldırın.
-2. Kök `package.json`'a `dev`/`start`/`build:server` betiklerini geri ekleyin.
-3. `pnpm install` ile workspace'e yeniden alın.
+1. Kök `package.json`'a `dev`/`start`/`build:server` betiklerini geri ekleyin.
 
 Yeni iş buraya yazılmaz; backend değişiklikleri `supabase/` (migrations +
 functions) altına yapılır.

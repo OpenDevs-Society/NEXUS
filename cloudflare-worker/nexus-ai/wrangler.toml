@@ -16,12 +16,13 @@ namespace_id = "1001"
 simple = { limit = 15, period = 60 }
 
 # --- Sunucu taraflı AI kotası (2026-12-15'te dağıtıldı) ---
-# SUPABASE_URL / SUPABASE_ANON_KEY herkese açık istemci değerleridir (sitede de gider);
-# RLS korur. KV: anonim IP günlük sayaçları (free 1.000 yazma/gün; aşılırsa sayaç donar,
+# SUPABASE_URL herkese açık istemci değeridir. SUPABASE_ANON_KEY repo'ya YAZILMAZ:
+# Worker secret'ı olarak tanımlıdır (`wrangler secret put SUPABASE_ANON_KEY`) —
+# gitleaks CI kapısı repodaki JWT biçimli her değeri yakalar.
+# KV: anonim IP günlük sayaçları (free 1.000 yazma/gün; aşılırsa sayaç donar,
 # hız sınırı korumaya devam eder — ücretli kullanıma kendiliğinden geçilmez).
 [vars]
 SUPABASE_URL = "https://flbctyolowzcizwwzbke.supabase.co"
-SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZsYmN0eW9sb3d6Y2l6d3d6YmtlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxNDc5MjMsImV4cCI6MjA5MjcyMzkyM30.iucht087oRSDQgpAGJ09-ruLImZDUCizeMsir1oIltg"
 
 [[kv_namespaces]]
 binding = "QUOTA"
