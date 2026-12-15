@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>NEXUS — Uzak Erişim Adresi</title>
+    <link href="css/tailwind.css" rel="stylesheet" />
+    <link href="css/nexus-ui.css" rel="stylesheet" />
+    <link href="fonts/inter/inter.css" rel="stylesheet" />
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="cloud-config.js"></script>
+    <script src="cloud-sync.js"></script>
+    <script src="data.js"></script>
+    <script src="lan-connectors.js"></script>
+  </head>
+  <body class="bg-dashboard-gradient text-slate-900 min-h-screen flex flex-col">
+    <header class="pt-14 pb-4 px-5 flex items-center relative" data-purpose="page-header">
+      <a href="nexus-settings.html" id="remote-back" aria-label="Geri" class="p-1 -ml-1">
+        <i class="w-7 h-7 text-slate-700" data-lucide="chevron-left"></i>
+      </a>
+      <h1 class="text-lg font-bold tracking-tight whitespace-nowrap absolute left-1/2 -translate-x-1/2">Uzak Erişim Adresi</h1>
+    </header>
+    <main class="flex-1 px-4 pb-10 w-full max-w-3xl mx-auto space-y-4">
+<section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="remote-hosts-settings">
+    <div class="px-5 py-4">
+      <h2 class="text-base font-bold text-slate-900">Uzak Erişim Adresi</h2>
+      <p class="text-sm text-slate-500 mt-1">Evin dışındayken (VPN ya da port yönlendirme) bir cihaza veya hub'a başka bir adresten ulaşıyorsan, yerel adres yanıt vermediğinde bu adres denenir. Yalnız bu cihazda saklanır.</p>
+    </div>
+    <p id="remote-hosts-empty" class="px-5 pb-5 text-sm text-slate-500">Uzak adres, ağ üzerinden HTTP ile konuşan cihazlar (ör. Shelly, Hue) için kullanılır. Şu an böyle bir cihazın yok.</p>
+    <div id="remote-hosts-list"></div>
+    <div class="flex items-center justify-between px-5 py-4 border-t border-slate-100 dark:border-slate-700">
+      <span class="min-w-0"><span class="block text-[16px] text-gray-800 font-medium">Home Assistant Köprüsü</span><span class="block text-sm text-slate-500 mt-0.5">Cihazların Home Assistant'ta görünmesi ve HA'dan kontrol için kayıtlı MQTT broker'ını kullanır (yalnız masaüstü uygulamasında, tepsi çalışırken).</span></span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-ha-bridge" aria-label="Home Assistant köprüsü"/>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <p id="remote-hosts-status" class="px-5 pb-4 text-sm text-slate-500" role="status"></p>
+    
+  </section>
+    </main>
+    <script src="js/lucide.js"></script>
+    <script src="settings-diagnostics.js"></script>
+    <script src="settings-remote-page.js"></script>
+  </body>
+</html>

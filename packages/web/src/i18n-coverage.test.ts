@@ -99,8 +99,8 @@ describe("i18n kapsam kapısı (HTML + öznitelik + JS katalog metinleri sözlü
   it("--json sayfa filtresi gibi davranmıyor (argv[2] gerileme koruması)", () => {
     // Betik eskiden process.argv[2]'yi sayfa adı sanıyordu: "--json" tek başına
     // verilince hiçbir dosya eşleşmiyor, rapor 0/0 çıkıyor ve kapı boş geçiyordu.
-    const filtered = runCoverage(["--json", "nexus-settings"]);
-    expect(filtered.json.filter).toBe("nexus-settings");
+    const filtered = runCoverage(["--json", "nexus-settings.html"]);
+    expect(filtered.json.filter).toBe("nexus-settings.html");
     expect(filtered.json.pages).toBe(1);
     expect(filtered.json.total).toBeGreaterThan(0);
     expect(filtered.json.gaps).toEqual([]);
