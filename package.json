@@ -18,8 +18,7 @@
   },
   "scripts": {
     "prepare": "node scripts/install-hooks.mjs",
-    "dev": "pnpm --filter @nexus/server dev",
-    "start": "pnpm build:static && pnpm --filter @nexus/server start",
+    "dev": "echo 'Yerel sunucu arsivlendi (packages/server/ARCHIVED.md). Gelistirme: pnpm test + pnpm build:static + istedigin statik sunucu.'",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -34,7 +33,6 @@
     "verify:site": "node scripts/verify-site.mjs",
     "verify:site:smoke": "node scripts/verify-site.mjs --smoke",
     "build:static": "pnpm --filter @nexus/web build:site && node scripts/fix-review-avatars.mjs && node scripts/copy-static.mjs",
-    "build:server": "pnpm --filter @nexus/server build",
     "build": "pnpm build:static && pnpm build:server",
     "release:manifest": "node scripts/release-manifest.mjs",
     "release:mobile": "node scripts/publish-mobile-artifact.mjs",

@@ -108,10 +108,11 @@ deciding factors above are quality, automatic availability and voice licences
 
 ## For developers
 
-`npm start` at the repo root is a **developer** command (builds the web app and
-runs the local sync server on `:4181`). End users never run it: they install the
-desktop app (installer creates the shortcut and launches it) or the Android APK.
-The desktop app serves the UI itself (`nexus://`) so nothing else needs starting.
+The local sync server (`@nexus/server`) is archived — see
+`packages/server/ARCHIVED.md`; production backend is Supabase. End users never
+run commands: they install the desktop app (installer creates the shortcut and
+launches it) or the Android APK. The desktop app serves the UI itself
+(`nexus://`) so nothing else needs starting.
 
 Developer overrides (never needed by end users): `NEXUS_PIPER_BIN`,
 `NEXUS_PIPER_MODEL`, `NEXUS_PIPER_MODEL_DIR`, `NEXUS_PIPER_PYTHON` — pointing at
