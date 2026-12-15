@@ -53,6 +53,7 @@ export const APP_JS = [
   "update-check.js",
   "settings-diagnostics.js",
   "settings-page.js",
+  "login-page.js",
   "security-mode.js",
   "location-trigger.js",
   "energy-strategies.js",

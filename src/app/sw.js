@@ -7,14 +7,14 @@
  *  - API/lambilgi (supabase, open-meteo, whop, workers): asla önbelleklenmez
  * Cihaz kontrolü yerel ağa gider; SW bu isteklere dokunmaz (aynı-origin değil).
  */
-var CACHE = 'nexus-shell-7201eea873e3'; // Sürüm elle yazılmaz: scripts/sync-www.mjs SHELL içeriğinin SHA-256'sını buraya damgalar (src/app ile www aynı damgayı taşır; bayat kabuk riski yok).
+var CACHE = 'nexus-shell-9da7e986eb71'; // Sürüm elle yazılmaz: scripts/sync-www.mjs SHELL içeriğinin SHA-256'sını buraya damgalar (src/app ile www aynı damgayı taşır; bayat kabuk riski yok).
 var SHELL = [
   'css/tailwind.css', 'css/nexus-ui.css', 'css/nexus-controls.css', 'css/nexus-desktop.css', 'css/quick-scenes.css', 'quick-scenes.js',
   'fonts/inter/inter.css',
   'js/lucide.js',
   'theme.js', 'auth.js', 'data.js', 'device-controls.js', 'supported-devices.js',
   'lan-connectors.js', 'integrations-page.js', 'pair-page.js', 'skills-page.js', 'household-page.js', 'family-chat-page.js', 'lan-mqtt.js', 'automation-engine.js', 'i18n.js', 'language-picker.js', 'lang-en.js',
-  'ai-fab.js', 'sheet-gestures.js', 'sheet-focus.js', 'nexus-dialog.js', 'nexus-undo.js', 'nexus-select.js', 'nexus-assistant.js', 'nexus-feedback.js', 'nexus-speech.js',
+  'ai-fab.js', 'sheet-gestures.js', 'sheet-focus.js', 'nexus-dialog.js', 'nexus-undo.js', 'nexus-select.js', 'nexus-assistant.js', 'nexus-feedback.js', 'nexus-speech.js', 'login-page.js',
   // theme.js her sayfada bunları da enjekte ediyor; kabukta yoksa ilk çevrimdışı açılışta eksik kalırlar.
   'notify.js', 'command-palette.js', 'push.js', 'household-cloud.js', 'app-version.js', 'update-check.js', 'settings-diagnostics.js', 'settings-page.js', 'security-mode.js', 'location-trigger.js', 'energy-strategies.js',
   'icons/icon-192.webp', 'icons/icon-512.webp',

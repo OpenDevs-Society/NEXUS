@@ -8,7 +8,7 @@ const APP = join(resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", ".
 const read = (f: string) => readFileSync(join(APP, f), "utf8");
 
 describe("login error → reset link", () => {
-  const login = read("nexus-login.html");
+  const login = read("nexus-login.html") + read("login-page.js");
 
   it("links to the forgot-password page carrying the typed email", () => {
     expect(login).toContain("nexus-forgot-password.html?email=' + encodeURIComponent(email)");
