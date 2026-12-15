@@ -3085,13 +3085,23 @@
             if (!ack.granted[0]) throw secureError("Broker bu konuya abone olmaya izin vermedi: " + topic, "denied");
           });
         },
-        publish: function (topic, payload) { return send(P.encodePublish({ topic: topic, payload: payload, qos: 0 })); },
+        publish: function (topic, payload, opts) {
+          return send(P.encodePublish({ topic: topic, payload: payload, qos: 0, retain: !!(opts && opts.retain) }));
+        },
         message: function (topic, timeoutMs) {
           return waitFor(function (p) { return p.type === "publish" && p.topic === topic; }, timeoutMs).then(function (p) {
             if (p.qos === 1 && p.packetId) send(P.encodePuback(p.packetId));
             return P.text(p.payload);
           });
         },
+        // Gelen ilk yayını (konu filtresi olmadan) bekler — uzun köprü oturumları için.
+        nextMessage: function (timeoutMs) {
+          return waitFor(function (p) { return p.type === "publish"; }, timeoutMs).then(function (p) {
+            if (p.qos === 1 && p.packetId) send(P.encodePuback(p.packetId));
+            return { topic: p.topic, text: P.text(p.payload) };
+          });
+        },
+        ping: function () { return send(P.encodePingreq()); },
       };
       return bridge.open({ host: addr.host, port: addr.port, timeoutMs: SECURE_TIMEOUT_MS }).then(function (id) {
         sid = id;
@@ -3118,6 +3128,213 @@
       });
     });
   }
+  // ---- Home Assistant iki-yönlü köprüsü (MQTT keşfi) ----
+  // NEXUS cihazları, kullanıcının kendi MQTT broker'ı üzerinden HA'ya entity olarak görünür;
+  // HA'dan gelen komutlar cihaza uygulanır. Yalnızca masaüstü (kalıcı oturum tepsi çalışanındadır).
+  // Bilinçli sınırlar (v1): light / switch / climate. Perde, kilit, kamera, süpürge HA'ya sunulmaz.
+  function haSlug(name) {
+    return String(name || "cihaz")
+      .replace(/[şŞ]/g, "s").replace(/[ğĞ]/g, "g").replace(/[üÜ]/g, "u")
+      .replace(/[öÖ]/g, "o").replace(/[çÇ]/g, "c").replace(/[ıİ]/g, "i")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "cihaz";
+  }
+  function haKindOf(device, index) {
+    try {
+      var NX = window.NX;
+      if (NX && typeof NX.kindOf === "function") return NX.kindOf(device);
+    } catch (e) {}
+    return device && device.kind ? device.kind : null;
+  }
+  function haFields(device) {
+    return (device && device.fields) || {};
+  }
+  // Keşif kaydı: { topic, payload } ya da null (desteklenmeyen tür).
+  function haDiscoveryFor(device, index) {
+    if (!device || !device.name) return null;
+    var kind = haKindOf(device, index);
+    var slug = haSlug(device.name);
+    var base = "nexus/" + slug;
+    var dev = {
+      identifiers: ["nexus_" + slug],
+      name: String(device.name),
+      manufacturer: "NEXUS",
+      model: String(device.protocol || kind || "LAN"),
+    };
+    if (kind === "light") {
+      return {
+        topic: "homeassistant/light/nexus_" + slug + "/config",
+        payload: {
+          name: String(device.name), unique_id: "nexus_" + slug, schema: "json",
+          state_topic: base + "/state", command_topic: base + "/set",
+          availability_topic: base + "/availability", payload_available: "online", payload_not_available: "offline",
+          brightness: true, brightness_scale: 100, device: dev,
+        },
+      };
+    }
+    if (kind === "ac" || kind === "thermostat") {
+      var f = haFields(device);
+      var cfg = {
+        name: String(device.name), unique_id: "nexus_" + slug,
+        state_topic: base + "/state", command_topic: base + "/set",
+        availability_topic: base + "/availability", payload_available: "online", payload_not_available: "offline",
+        temperature_state_topic: base + "/state", temperature_command_topic: base + "/set",
+        temp_schema: "json", min_temp: 5, max_temp: 35, device: dev,
+      };
+      if (typeof f.temperature === "number") cfg.current_temperature_topic = base + "/state";
+      return { topic: "homeassistant/climate/nexus_" + slug + "/config", payload: cfg };
+    }
+    // Güç anahtarlı türler (priz, medya, hava temizleyici, enerji...): HA switch.
+    var NX = window.NX;
+    var powerable = false;
+    try { powerable = !!(NX && typeof NX.hasPower === "function" && NX.hasPower(device)); } catch (e) {}
+    if (!powerable && ["plug", "media", "purifier", "energy"].indexOf(kind) === -1) return null;
+    return {
+      topic: "homeassistant/switch/nexus_" + slug + "/config",
+      payload: {
+        name: String(device.name), unique_id: "nexus_" + slug,
+        state_topic: base + "/state", command_topic: base + "/set",
+        availability_topic: base + "/availability", payload_on: "ON", payload_off: "OFF",
+        payload_available: "online", payload_not_available: "offline", device: dev,
+      },
+    };
+  }
+  function haStatePayload(device, index) {
+    var kind = haKindOf(device, index);
+    var f = haFields(device);
+    if (kind === "light") {
+      var lj = { state: f.switch ? "ON" : "OFF" };
+      if (typeof f.brightness === "number") lj.brightness = Math.max(0, Math.min(100, Math.round(f.brightness)));
+      return JSON.stringify(lj);
+    }
+    if (kind === "ac" || kind === "thermostat") {
+      var cj = { state: f.switch ? "heat" : "off" };
+      if (typeof f.target === "number") cj.temperature = f.target;
+      if (typeof f.temperature === "number") cj.current_temperature = f.temperature;
+      return JSON.stringify(cj);
+    }
+    return f.switch ? "ON" : "OFF";
+  }
+  // HA JSON şema komutu → uygulanacak alanlar. Anlaşılmayanda null.
+  function haParseCommand(kind, text) {
+    var j = null;
+    try { j = JSON.parse(String(text || "")); } catch (e) { j = null; }
+    if (kind === "light" || kind === "ac" || kind === "thermostat") {
+      if (!j || typeof j !== "object") return null;
+      var out = {};
+      if (j.state != null) {
+        var s = String(j.state).toUpperCase();
+        if (s === "ON" || s === "HEAT" || s === "COOL" || s === "AUTO") out.switch = true;
+        else if (s === "OFF") out.switch = false;
+        else return null;
+      }
+      if (typeof j.brightness === "number" && isFinite(j.brightness)) out.brightness = Math.max(1, Math.min(100, Math.round(j.brightness)));
+      if (typeof j.temperature === "number" && isFinite(j.temperature)) out.target = Math.max(5, Math.min(35, j.temperature));
+      return Object.keys(out).length ? out : null;
+    }
+    var t = String(text || "").trim().toUpperCase();
+    if (t === "ON") return { switch: true };
+    if (t === "OFF") return { switch: false };
+    if (j && (j.state === "ON" || j.state === "OFF")) return { switch: j.state === "ON" };
+    return null;
+  }
+  function haEligibleDevices(devices) {
+    var out = [];
+    (devices || []).forEach(function (d, i) {
+      if (d && d.host && haDiscoveryFor(d, i)) out.push({ device: d, index: i });
+    });
+    return out;
+  }
+  // Kısa oturum: keşif + güncel durumları retained yayımlar (HA otomatik bulur).
+  function haPublishDiscovery(addr, creds, devices) {
+    var eligible = haEligibleDevices(devices);
+    if (!eligible.length) return Promise.resolve(0);
+    return mqttSession(addr, creds, function (c) {
+      var chain = Promise.resolve();
+      eligible.forEach(function (e2) {
+        var slug = haSlug(e2.device.name);
+        var disc = haDiscoveryFor(e2.device, e2.index);
+        chain = chain
+          .then(function () { return c.publish(disc.topic, JSON.stringify(disc.payload), { retain: true }); })
+          .then(function () { return c.publish("nexus/" + slug + "/availability", "online", { retain: true }); })
+          .then(function () { return c.publish("nexus/" + slug + "/state", haStatePayload(e2.device, e2.index), { retain: true }); });
+      });
+      return chain.then(function () { return eligible.length; });
+    });
+  }
+  // Kalıcı oturum: durumu yayımlar, HA komutlarını dinler ve uygular. stop() ile kapanır.
+  function haBridgeStart(addr, creds, devices) {
+    var NX = window.NX;
+    var eligible = haEligibleDevices(devices);
+    var stopped = false;
+    var stopResolve = null;
+    var stopPromise = new Promise(function (r) { stopResolve = r; });
+    function slugOf(topic) {
+      var m = /^nexus\/([^/]+)\/set$/.exec(String(topic || ""));
+      return m ? m[1] : null;
+    }
+    function publishState(c, e2) {
+      var slug = haSlug(e2.device.name);
+      return c.publish("nexus/" + slug + "/state", haStatePayload(e2.device, e2.index), { retain: true }).catch(function () {});
+    }
+    function applyCommand(c, topic, text) {
+      var slug = slugOf(topic);
+      if (!slug) return Promise.resolve();
+      var hit = null;
+      eligible.forEach(function (e2) { if (haSlug(e2.device.name) === slug) hit = e2; });
+      if (!hit || !NX || typeof NX.setField !== "function") return Promise.resolve();
+      var fields = haParseCommand(haKindOf(hit.device, hit.index), text);
+      if (!fields) return Promise.resolve();
+      Object.keys(fields).forEach(function (f) { try { NX.setField(hit.index, f, fields[f]); } catch (e) {} });
+      // taze durumu oku (setField senkron yazıyorsa alanlar güncellenmiştir)
+      try { hit.device.fields = Object.assign({}, hit.device.fields, fields); } catch (e) {}
+      return publishState(c, hit);
+    }
+    var ready = haPublishDiscovery(addr, creds, devices).catch(function () { return 0; }).then(function () {
+      if (stopped) return 0;
+      return mqttSession(addr, creds, function (c) {
+        var chain = Promise.resolve();
+        eligible.forEach(function (e2) {
+          chain = chain.then(function () { return c.publish("nexus/" + haSlug(e2.device.name) + "/availability", "online", { retain: true }); });
+        });
+        return chain
+          .then(function () { return c.subscribe("nexus/+/set"); })
+          .then(function () {
+            var pingTimer = setInterval(function () { if (!stopped) c.ping().catch(function () {}); }, 20000);
+            function loop() {
+              if (stopped) { clearInterval(pingTimer); return null; }
+              return Promise.race([
+                c.nextMessage(30000).then(function (m) { return applyCommand(c, m.topic, m.text); }).catch(function () {}),
+                stopPromise,
+              ]).then(function () { return loop(); });
+            }
+            return loop();
+          })
+          .then(function () {
+            // Temiz kapanış: HA'da çevrimdışı görünsünler.
+            var chain2 = Promise.resolve();
+            eligible.forEach(function (e2) {
+              chain2 = chain2.then(function () { return c.publish("nexus/" + haSlug(e2.device.name) + "/availability", "offline", { retain: true }); });
+            });
+            return chain2.catch(function () {});
+          });
+      });
+    });
+    return {
+      ready: ready,
+      stop: function () {
+        stopped = true;
+        if (stopResolve) stopResolve();
+      },
+    };
+  }
+  // Tepsi çalışanı girişi: kayıtlı MQTT broker'ı bulur, köprüyü başlatır.
+  function haBridgeFromDevices(devices) {
+    var broker = null;
+    (devices || []).forEach(function (d) { if (!broker && d && String(d.protocol || "") === "mqtt") broker = d; });
+    if (!broker) return Promise.resolve(null);
+    return haBridgeStart(mqttAddr(broker), secretsFor(broker), devices);
+  }
+
   function mqttDeviceCtx(device) {
     var o = device.options || {};
     return {
@@ -3299,11 +3516,34 @@
     });
   }
 
-  // SSDP (UPnP) ile ağda kendini duyuran cihazların adresleri; yalnızca masaüstü köprüsünde vardır.
-  // Sonuç yalnızca ADAY adrestir: cihazı gerçekten tanıyan yine protokol probe'udur (identifyFast).
+  // Android: NexusLan native eklentisi (varsa) aynı SSDP keşfini yapar; yoksa boş liste.
+  function capacitorSsdpHosts(timeoutMs) {
+    try {
+      var cap = window.Capacitor;
+      var pl = cap && cap.Plugins && cap.Plugins.NexusLan;
+      if (!pl || typeof pl.discover !== "function") return Promise.resolve([]);
+      return Promise.resolve(pl.discover({ timeoutMs: timeoutMs || 2500 }))
+        .then(function (list) {
+          var seen = {};
+          var out = [];
+          (list || []).forEach(function (r) {
+            var addr = r && (r.address || r.host);
+            if (addr && !seen[addr]) { seen[addr] = 1; out.push(addr); }
+          });
+          return out;
+        })
+        .catch(function () { return []; });
+    } catch (e) {
+      return Promise.resolve([]);
+    }
+  }
+
+  // SSDP (UPnP) ile ağda kendini duyuran cihazların adresleri; masaüstü köprüsü ya da
+  // Android NexusLan eklentisi üzerinden. Sonuç yalnızca ADAY adrestir: cihazı gerçekten
+  // tanıyan yine protokol probe'udur (identifyFast).
   function ssdpHosts(timeoutMs) {
     var d = desktopBridge();
-    if (!d || typeof d.ssdp !== "function") return Promise.resolve([]);
+    if (!d || typeof d.ssdp !== "function") return capacitorSsdpHosts(timeoutMs);
     return d
       .ssdp({ timeoutMs: timeoutMs || 2500 })
       .then(function (list) {
@@ -3673,6 +3913,15 @@
     wol: { lookupMac: wolLookupMac, probe: wol.probe },
     hasSecure: function () { return { tapo: !!binBridge(), tuya: !!tcpSessionBridge(), mqtt: !!mqttBridge() }; },
     mqtt: { listDevices: mqtt.listDevices },
+    ha: {
+      discoveryFor: haDiscoveryFor,
+      statePayload: haStatePayload,
+      parseCommand: haParseCommand,
+      publishDiscovery: haPublishDiscovery,
+      bridgeStart: haBridgeStart,
+      bridgeFromDevices: haBridgeFromDevices,
+      slug: haSlug,
+    },
     secrets: secrets,
     internals: {
       aesEcbEncrypt: aesEcbEncrypt, aesEcbDecrypt: aesEcbDecrypt, crc32: crc32, tuyaEncode: tuyaEncode, tuyaDecode: tuyaDecode, tuyaParseBroadcast: tuyaParseBroadcast,

@@ -6,12 +6,24 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 // Yalnızca bu planlar NEXUS+ sayılır; başka ürün/plan olayları yok sayılır.
-const PLANS: Record<string, { plan: "Aylık" | "Yıllık"; currency: "TRY" | "USD" }> = {
+// Aile planı: NEXUS_FAMILY_PLAN_IDS ortam değişkeninden okunur ("plan_xxx:USD,plan_yyy:TRY").
+// Değişken yoksa Aile satılmaz (uygulama "yakında" demeye devam eder) — fiyat/plansız kod yazılmaz.
+type PlanDef = { plan: "Aylık" | "Yıllık" | "Aile"; currency: "TRY" | "USD" };
+const BASE_PLANS: Record<string, PlanDef> = {
   plan_fAMBHwTVE0hR2: { plan: "Aylık", currency: "TRY" },
   plan_UEXO1F5mjIgWB: { plan: "Yıllık", currency: "TRY" },
   plan_HIySYESquBqlg: { plan: "Aylık", currency: "USD" },
   plan_XlA3SacShoiJU: { plan: "Yıllık", currency: "USD" },
 };
+function familyPlans(): Record<string, PlanDef> {
+  const out: Record<string, PlanDef> = {};
+  for (const part of String(Deno.env.get("NEXUS_FAMILY_PLAN_IDS") || "").split(",")) {
+    const [id, cur] = part.trim().split(":");
+    if (id && (cur === "TRY" || cur === "USD")) out[id] = { plan: "Aile", currency: cur };
+  }
+  return out;
+}
+const PLANS: Record<string, PlanDef> = { ...BASE_PLANS, ...familyPlans() };
 
 const enc = new TextEncoder();
 
@@ -132,14 +144,17 @@ Deno.serve(async (req) => {
   // iade de kapatmadır: ödeme geri alındıysa NEXUS+ yetkisi aynı olay zinciriyle kapanır.
   const deactivates = /(deactivated|went_invalid|payment[._]refunded)/.test(type);
   const cancelChange = /cancel_at_period_end/.test(type);
+  // Ödeme yenileme sorunu: yetkilendirme ANINDA kapanmaz (Whop kartı tekrar dener);
+  // yalnızca past_due_at işaretlenir, uygulama kullanıcıya banner gösterir.
+  const paymentFailed = /(payment[._]failed|went_past_due|past_due)/.test(type);
 
-  if (!activates && !deactivates && !cancelChange) return Response.json({ ok: true, ignored: type });
+  if (!activates && !deactivates && !cancelChange && !paymentFailed) return Response.json({ ok: true, ignored: type });
 
   if (activates) {
     // Önce ödeme oturumundaki hesap kimliği (kasada farklı e-posta yazılsa bile doğru hesap), yoksa kasa e-postası.
     const email = (p.nexusUserId ? await accountEmail(p.nexusUserId) : "") || p.email;
     if (!def || !email) return Response.json({ ok: true, ignored: "unknown plan or email" });
-    const row = { email, whop_user_id: p.whopUserId || null, plan: def.plan, currency: def.currency, status: "active", cancel_at_period_end: p.cancel ?? false, whop_membership_id: p.membershipId || null, whop_plan_id: p.planId, period_end: p.periodEnd, updated_at: new Date().toISOString() };
+    const row = { email, whop_user_id: p.whopUserId || null, plan: def.plan, currency: def.currency, status: "active", cancel_at_period_end: p.cancel ?? false, whop_membership_id: p.membershipId || null, whop_plan_id: p.planId, period_end: p.periodEnd, past_due_at: null, updated_at: new Date().toISOString() };
     const res = await rest("nexus_entitlements?on_conflict=email", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify(row) });
     if (!res.ok) return new Response("db error", { status: 500 });
     await notify(`💳 NEXUS+ ${type.includes("payment") ? "ödeme alındı" : "üyelik başladı"}: ${def.plan} · ${def.currency} · ${mask(email)}`);
@@ -149,6 +164,16 @@ Deno.serve(async (req) => {
   // Kapanış / iptal bilgisi: önce üyelik kimliğiyle, yoksa e-postayla eşleştir.
   const filter = p.membershipId ? `whop_membership_id=eq.${encodeURIComponent(p.membershipId)}` : p.email ? `email=eq.${encodeURIComponent(p.email)}` : "";
   if (!filter) return Response.json({ ok: true, ignored: "no identifier" });
+
+  if (paymentFailed) {
+    const res = await rest(`nexus_entitlements?${filter}&status=eq.active`, {
+      method: "PATCH",
+      body: JSON.stringify({ past_due_at: new Date().toISOString(), updated_at: new Date().toISOString() }),
+    });
+    if (!res.ok) return new Response("db error", { status: 500 });
+    await notify(`⚠️ NEXUS+ ödeme yenileme sorunu (üyelik aktif kaldı): ${p.email ? mask(p.email) : p.membershipId}`);
+    return Response.json({ ok: true, pastDue: p.membershipId || p.email });
+  }
   const patch = deactivates
     ? { status: "inactive", plan: "none", cancel_at_period_end: false, updated_at: new Date().toISOString() }
     : { cancel_at_period_end: p.cancel ?? true, updated_at: new Date().toISOString() };

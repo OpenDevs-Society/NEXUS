@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dni", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7-dnevno brezpla\u010dno preizku\u0161anje", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Preizkusite brezpla\u010dno 7 dni", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Brezpla\u010dno 7 dni, nato le \u20ba3999,99 na leto. Prekli\u010dete lahko kadarkoli.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Brezpla\u010dno 7 dni, nato le \u20ba3999,99 na leto. Prekli\u010dete lahko kadarkoli.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": nepodprta funkcija", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Mojster svetlobe", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI Var\u010devanje z energijo", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Trenutno ga je mogo\u010de dodati prek Home Assistant; neposredni lokalni na\u010din kmalu na voljo", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Zdi se, da je trenutno odprt.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Trenutno ni nobenih \u010dakajo\u010dih povabil.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/mesec", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/mesec", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/leto", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/mesec", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Upravljajte / prekli\u010dite naro\u010dnino", // EN: Manage / Cancel Subscription

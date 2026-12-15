@@ -640,6 +640,7 @@ window.NEXUS_EN = {
     "Enerji tasarruf stratejisi": "Energy saving strategy",
     "Kamera kontrol paneli · durum ve gizlilik": "Camera control panel · status & privacy",
     "Sesle yaz": "Voice input",
+    "Sesli yanıt": "Spoken replies",
     "Sesli giriş bu tarayıcıda desteklenmiyor (Chrome veya Edge kullan).":
       "Voice input isn't supported in this browser (use Chrome or Edge).",
     "Mikrofon izni verilmedi.": "Microphone permission was denied.",
@@ -790,8 +791,8 @@ window.NEXUS_EN = {
     "7 gün": "7 days",
     "7 gün ücretsiz deneme": "7-day free trial",
     "7 gün ücretsiz deneyin": "Try free for 7 days",
-    "7 gün ücretsiz, sonra yılda yalnızca ₺3999.99. İstediğiniz zaman iptal edin.":
-      "Free for 7 days, then only ₺3999.99 per year. Cancel anytime.",
+    "7 gün ücretsiz, sonra yılda yalnızca ₺3.999,99. İstediğiniz zaman iptal edin.":
+      "Free for 7 days, then only ₺3,999.99 per year. Cancel anytime.",
     ": desteklenmeyen işlev": ": unsupported function",
     "AI Aydınlatma Ustası": "AI Lighting Master",
     "AI Enerji Tasarrufu": "AI Energy Saving",
@@ -3376,7 +3377,7 @@ window.NEXUS_EN = {
       "Can be added through Home Assistant for now; direct local mode coming soon",
     "Şu an açık görünüyor.": "Appears to be open right now.",
     "Şu an bekleyen davet yok.": "No pending invites right now.",
-    "₺333.33/ay": "₺333.33/mo",
+    "₺333,33/ay": "₺333.33/mo",
     "₺3999,99/yıl": "₺3999.99/yr",
     "₺{0}/ay": "₺{0}/mo",
     /* --- 2026-10-25 tam ekran taramasında bulunan eksik çeviriler --- */
@@ -3540,6 +3541,14 @@ window.NEXUS_EN = {
     "Konum tetikleyicisi henüz desteklenmiyor, bu yüzden kaydedilemez. Çalışan türler: Zamanlayıcı, Hava Durumu, Cihaz Durumu, Güvenlik Modu ve Alarm Tetiklendiğinde (sensör).":
       "The location trigger is not supported yet, so it cannot be saved. Working types: Timer, Weather, Device State, Security Mode and When Alarm Triggers (sensor).",
     "Uzak Erişim Adresi": "Remote Access Address",
+    "Kamera ekleyince durumunu ve gizlilik ayarını buradan izlersin. Anlık görüntü (snapshot) sunan kameralarda burada canlı görünüm açılır; RTSP akışı cihaz uygulamasında kalır.":
+      "Add a camera to see its status and privacy setting here. Cameras that offer snapshots get a slow live view here; RTSP streams stay in the camera's own app.",
+    "Bu ekranda kamera cihazlarının gerçek durumu listelenir. Anlık görüntü verebilen kameralarda yavaş canlı görünüm sunulur; RTSP akışı için cihazının kendi uygulamasını kullanabilirsin.":
+      "Real status of your camera devices is listed here. Cameras that provide snapshots get a slow live view; for RTSP streams use your camera's own app.",
+    "Home Assistant Köprüsü": "Home Assistant Bridge",
+    "Home Assistant köprüsü": "Home Assistant bridge",
+    "Cihazların Home Assistant'ta görünmesi ve HA'dan kontrol için kayıtlı MQTT broker'ını kullanır (yalnız masaüstü uygulamasında, tepsi çalışırken).":
+      "Lets your devices appear in Home Assistant and be controlled from there via your paired MQTT broker (desktop app only, while the tray is running).",
     "Evin dışındayken (VPN ya da port yönlendirme) bir cihaza veya hub'a başka bir adresten ulaşıyorsan, yerel adres yanıt vermediğinde bu adres denenir. Yalnız bu cihazda saklanır.":
       "If you reach a device or hub from another address while away from home (VPN or port forwarding), that address is tried when the local address does not answer. It is stored only on this device.",
     "Uzak adres, ağ üzerinden HTTP ile konuşan cihazlar (ör. Shelly, Hue) için kullanılır. Şu an böyle bir cihazın yok.":
@@ -3770,12 +3779,6 @@ window.NEXUS_EN = {
     "Yerel UDP (Govee Home'da LAN Control açık olmalı) — masaüstü uygulamasında":
       "Local UDP (LAN Control must be enabled in Govee Home) — in the desktop app",
     "Govee H6159 LED Şerit": "Govee H6159 LED Strip",
-    "Kendi API anahtarınla (Groq, Gemini veya OpenRouter) sınırsız sohbet et. Anahtar yalnızca bu cihazda saklanır, buluta gönderilmez.":
-      "Chat without limits using your own API key (Groq, Gemini, or OpenRouter). The key is stored only on this device and never sent to the cloud.",
-    "Sağlayıcı": "Provider",
-    "NEXUS AI (Varsayılan)": "NEXUS AI (Default)",
-    "API Anahtarı": "API Key",
-    "API anahtarını yapıştır": "Paste your API key",
     "Google ile giriş şu anda kullanılamıyor. E-posta ve şifreyle kayıt olabilirsin.":
       "Google sign-in is currently unavailable. You can register with email and password.",
   },

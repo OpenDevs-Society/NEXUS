@@ -10,6 +10,8 @@ public class MainActivity extends BridgeActivity {
         // içinde kurar; sonradan eklenen eklenti köprüye hiç girmez (Capacitor.Plugins'te görünmez).
         registerPlugin(NexusKeepAlivePlugin.class);
         registerPlugin(NexusWidgetPlugin.class);
+        // SSDP LAN keşfi (window.Capacitor.Plugins.NexusLan.discover) — masaüstüyle aynı protokol.
+        registerPlugin(NexusLanPlugin.class);
         // Durum/gezinme çubukları uygulama içi temaya uyar (theme.js → NexusSystemBars.apply).
         registerPlugin(NexusSystemBarsPlugin.class);
         super.onCreate(savedInstanceState);

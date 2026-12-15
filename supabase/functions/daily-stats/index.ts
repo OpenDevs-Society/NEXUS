@@ -166,6 +166,16 @@ Deno.serve(async (req) => {
   const dbPct = dbMb !== null ? (dbMb / 500) * 100 : null;
   const warnings = dailyWarnings(dbPct, s.active_7d, ciBad);
 
+  // Abonelik mutabakatı (DB içi tutarlılık; Whop API varsayımı yapılmaz):
+  // süresi dolmuş ama hâlâ aktif görünen kayıt / ödemesi yenilenemeyen kayıt sayısı.
+  try {
+    const nowIso = new Date().toISOString();
+    const expiredActive = await count("nexus_entitlements", "&status=eq.active&period_end=lt." + encodeURIComponent(nowIso));
+    if (expiredActive) warnings.push("Süresi dolmuş ama hâlâ aktif abonelik kaydı: " + expiredActive + " (gece süpürmesi çalışmıyor olabilir)");
+    const pastDue = await count("nexus_entitlements", "&past_due_at=not.is.null");
+    if (pastDue) warnings.push("Ödemesi yenilenemeyen abonelik: " + pastDue);
+  } catch { /* ölçülemeyen mutabakat sessiz geçilir */ }
+
   const healthy = !h.failed.length;
   const summary = dailySummary(h.failed.length, h.total);
   const embed = {

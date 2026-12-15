@@ -104,15 +104,15 @@
 <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#4C7DFF] text-white text-xs font-bold px-3 py-1 rounded-full">Popüler</div>
 <h3 class="text-xl font-bold text-black dark:text-white dark:text-white">Yıllık</h3>
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">7 gün ücretsiz deneme</p>
-<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pa-price">₺3999.99</div>
-<div class="text-gray-400 text-sm" id="pa-sub">₺333.33/ay</div>
+<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pa-price">₺3.999,99</div>
+<div class="text-gray-400 text-sm" id="pa-sub">₺333,33/ay</div>
 <button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Yıllık'); ctaAction();">Ücretsiz Dene</button>
 </div>
 <!-- Monthly Plan -->
 <div role="button" tabindex="0" id="plan-monthly" onclick="selectPlan('Aylık')" class="bg-white dark:bg-slate-800 dark:bg-slate-800 border-2 border-gray-100 rounded-3xl p-5 text-center flex flex-col justify-center shadow-sm cursor-pointer transition-all" data-plan="Aylık">
 <h3 class="text-xl font-bold text-black dark:text-white dark:text-white">Aylık</h3>
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">3 gün ücretsiz deneme</p>
-<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pm-price">₺499.99</div>
+<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pm-price">₺499,99</div>
 <div class="text-gray-400 text-sm" id="pm-sub">/ay</div>
 <button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Aylık'); ctaAction();">Ücretsiz Dene</button>
 </div>
@@ -272,6 +272,22 @@
 
   function toast(text) { window.nexusToast(text, { type: 'info', duration: 3200 }); }
 
+  // Ödeme yenileme sorunu: yetki sürer (Whop kartı tekrar dener), kullanıcıya dürüstçe söylenir.
+  (function paintPastDue() {
+    try {
+      if (!nexusGetItem('nexusPlusPastDue')) return;
+      var btn = document.getElementById('cta-btn');
+      if (!btn || !btn.parentNode) return;
+      var box = document.createElement('div');
+      box.className = 'mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-700/40 dark:bg-amber-900/20 dark:text-amber-200';
+      box.setAttribute('role', 'alert');
+      box.textContent = window.nexusT
+        ? nexusT('Aboneliğin aktif kalıyor; ancak son ödemen yenilenemedi. Kartını kontrol et — ödeme sağlayıcın tekrar denemeye devam ediyor.', 'Your subscription stays active, but the last payment could not be renewed. Check your card — the payment provider keeps retrying.')
+        : 'Aboneliğin aktif kalıyor; ancak son ödemen yenilenemedi. Kartını kontrol et.';
+      btn.parentNode.insertBefore(box, btn);
+    } catch (e) {}
+  })();
+
   // CTA: abonelik varsa yönetime, yoksa onay ekranına götürür
   function ctaAction() {
     if (nexusGetItem('nexusPlusPlan')) {
@@ -392,7 +408,7 @@
 <!-- Footer Legal Text -->
 <div class="text-center space-y-1 text-gray-500 dark:text-gray-300 dark:text-gray-300">
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-xs font-medium">
-        <span id="legal-line">7 gün ücretsiz, sonra yılda yalnızca ₺3999.99. İstediğiniz zaman iptal edin.</span>
+        <span id="legal-line">7 gün ücretsiz, sonra yılda yalnızca ₺3.999,99. İstediğiniz zaman iptal edin.</span>
       </p>
 <a class="nx-tap-t nx-tap-b text-gray-600 dark:text-gray-300 dark:text-gray-300 text-xs font-bold block" href="https://nexus-smarthome.pages.dev/terms.html" target="_blank" rel="noopener">Kullanım Koşulları</a>
 </div>

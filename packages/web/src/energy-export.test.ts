@@ -3,95 +3,53 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-const HTML = readFileSync(resolve(REPO_ROOT, "src/app/nexus-energy.html"), "utf8");
-const block = HTML.split("// >>> energy-export")[1]?.split("// <<< energy-export")[0] ?? "";
-const { energyRows, energyCsv, energyHistory, energyExportCsv, energyExportJson } = new Function(
-  `${block}; return { energyRows, energyCsv, energyHistory, energyExportCsv, energyExportJson };`,
-)() as {
-  energyRows: (d: unknown[]) => { device: string; power_w: number; read_at: string }[];
-  energyCsv: (r: unknown[]) => string;
-  energyHistory: (
-    s: unknown[],
-  ) => { at: string; total_w: number; devices: { device: string; power_w: number }[] }[];
-  energyExportCsv: (l: unknown[], h: unknown[]) => string;
-  energyExportJson: (l: unknown[], h: unknown[]) => string;
-};
+/**
+ * Enerji CSV dışa aktarımı (nexus-energy-plan.js buildCsv): gerçek ölçüm örnekleri
+ * (nexusEnergyHistory: {t, w, d:[[name,w]]}) değişmez kaynaktan CSV'ye dökülür.
+ */
+const APP = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "src", "app");
 
-describe("energy export", () => {
-  it("exports only devices with a real numeric power reading", () => {
-    const rows = energyRows([
-      { name: "Plug", fields: { power: 12.5 } },
-      { name: "Lamp", fields: {} },
-      { name: "Broken", fields: { power: "n/a" } },
-      { name: "Inf", fields: { power: Infinity } },
+function load() {
+  const store = new Map<string, string>();
+  const win: Record<string, any> = {
+    nexusGetItem: (k: string) => store.get(k) ?? null,
+    nexusSetItem: (k: string, v: string) => { store.set(k, v); },
+  };
+  const doc = {
+    documentElement: { lang: "tr" },
+    readyState: "loading",
+    getElementById: () => null,
+    addEventListener: () => {},
+  };
+  new Function("window", "document", "nexusGetItem", "nexusSetItem", readFileSync(resolve(APP, "nexus-energy-plan.js"), "utf8"))(
+    win, doc, win.nexusGetItem, win.nexusSetItem,
+  );
+  return win.nexusEnergyPlan;
+}
+
+describe("enerji CSV dışa aktarımı", () => {
+  it("örnekleri başlık + cihaz sütunlarıyla CSV'ye döker; virgül/tırnak kaçışlıdır", () => {
+    const plan = load();
+    const t0 = Date.UTC(2026, 11, 15, 10, 0, 0);
+    const csv = plan.buildCsv([
+      { t: t0, w: 150, d: [["Salon", 100], ["Klima", 50]] },
+      { t: t0 + 60000, w: 80, d: [["Salon", 80]] },
+      { t: t0 + 120000, w: 200, d: [["Klima", 200], ['A,"B"', 0]] },
     ]);
-    expect(rows.map((r) => r.device)).toEqual(["Plug"]);
-    expect(rows[0].power_w).toBe(12.5);
+    const lines = csv.trim().split("\r\n");
+    expect(lines[0]).toBe('"time_iso","epoch_ms","total_w","w:Salon","w:Klima","w:A,""B"""');
+    expect(lines[1]).toContain('"150"');
+    expect(lines[1]).toContain('"100"');
+    expect(lines[1]).toContain('"50"');
+    // İkinci örnekte Klima ölçümü yok → boş hücre (uydurma sıfır YOK).
+    const cells2 = lines[2].split(",");
+    expect(cells2[4]).toBe('""');
+    expect(csv.endsWith("\r\n")).toBe(true);
   });
 
-  it("returns no rows when nothing is measured (no invented data)", () => {
-    expect(energyRows([])).toEqual([]);
-    expect(energyRows([{ name: "x" }])).toEqual([]);
-  });
-
-  it("builds CSV with a header and escapes quotes, commas and newlines", () => {
-    const csv = energyCsv([{ device: 'Kitchen, "main"\nplug', power_w: 3, read_at: "t" }]);
-    expect(csv).toBe('device,power_w,read_at\r\n"Kitchen, ""main""\nplug",3,t\r\n');
-  });
-});
-
-describe("energy history export", () => {
-  const samples = [
-    {
-      t: 1700000000000,
-      w: 15,
-      d: [
-        ["Plug", 10],
-        ['Lamp, "x"', 5],
-      ],
-    },
-    { t: "bad", w: 1, d: [] },
-    { t: 1700000300000, w: NaN, d: [] },
-    { t: 1700000600000, w: 7, d: [["Plug", 7], ["Junk", "n/a"], "oops"] },
-  ];
-
-  it("keeps only valid stored samples and valid per-device entries", () => {
-    const h = energyHistory(samples);
-    expect(h.map((x) => x.total_w)).toEqual([15, 7]);
-    expect(h[0].at).toBe(new Date(1700000000000).toISOString());
-    expect(h[1].devices).toEqual([{ device: "Plug", power_w: 7 }]);
-  });
-
-  it("is empty for no/garbage history", () => {
-    expect(energyHistory([])).toEqual([]);
-    expect(energyHistory([null, 3, {}])).toEqual([]);
-  });
-
-  it("CSV has latest, history and total rows with escaping", () => {
-    const at = new Date(1700000000000).toISOString();
-    const csv = energyExportCsv(
-      [{ device: "P", power_w: 2, read_at: "r" }],
-      energyHistory(samples.slice(0, 1)),
-    );
-    expect(csv).toBe(
-      `kind,device,power_w,at\r\nlatest,P,2,r\r\nhistory,Plug,10,${at}\r\nhistory,"Lamp, ""x""",5,${at}\r\ntotal,,15,${at}\r\n`,
-    );
-  });
-
-  it("empty history gives latest-only CSV and honest JSON flag", () => {
-    const l = [{ device: "P", power_w: 2, read_at: "r" }];
-    expect(energyExportCsv(l, [])).toBe("kind,device,power_w,at\r\nlatest,P,2,r\r\n");
-    const j = JSON.parse(energyExportJson(l, []));
-    expect(j.history).toEqual([]);
-    expect(j.history_available).toBe(false);
-    expect(j.latest).toEqual(l);
-  });
-
-  it("JSON includes history and total series when present", () => {
-    const j = JSON.parse(energyExportJson([], energyHistory(samples)));
-    expect(j.history_available).toBe(true);
-    expect(j.history).toHaveLength(2);
-    expect(j.history[0].total_w).toBe(15);
+  it("boş liste yalnızca başlık üretir", () => {
+    const plan = load();
+    const csv = plan.buildCsv([]);
+    expect(csv.trim()).toBe('"time_iso","epoch_ms","total_w"');
   });
 });

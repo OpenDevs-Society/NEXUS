@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 jours", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Essai gratuit de 7 jours", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Essayez gratuitement pendant 7 jours", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Gratuit pendant 7 jours, puis seulement 3999,99 \u20ba par an.Annulez \u00e0 tout moment.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Gratuit pendant 7 jours, puis seulement 3999,99 \u20ba par an.Annulez \u00e0 tout moment.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": fonction non prise en charge", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Ma\u00eetre de l'\u00e9clairage IA", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "\u00c9conomie d'\u00e9nergie de l'IA", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Peut \u00eatre ajout\u00e9 via Home Assistant pour le moment\u00a0;mode local direct \u00e0 venir", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Il semble \u00eatre ouvert en ce moment.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Aucune invitation en attente pour le moment.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "333,33 \u20ba/mois", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "333,33 \u20ba/mois", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "3999,99 \u20ba/an", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/mois", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "G\u00e9rer / Annuler l'abonnement", // EN: Manage / Cancel Subscription

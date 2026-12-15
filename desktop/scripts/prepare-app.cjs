@@ -47,6 +47,12 @@ copy(path.join(ROOT, "assets"), path.join(OUT, "assets"));
 const cloud = path.join(ROOT, "cloud-config.js");
 copy(fs.existsSync(cloud) ? cloud : path.join(ROOT, "cloud-config.example.js"), path.join(OUT, "cloud-config.js"));
 
+// 3b) Piper kaynak klasörü (geliştirme): ikiliyi prepare-piper.cjs yerleştirir.
+//     Sesler lisans nedeniyle paketlenmez (bkz. desktop/piper.cjs başlığı); klasör
+//     boşsa seslendirme işletim sisteminin kendi sesleriyle çalışır.
+fs.mkdirSync(path.join(ROOT, "desktop", "resources", "piper", "bin"), { recursive: true });
+fs.mkdirSync(path.join(ROOT, "desktop", "resources", "piper", "voices"), { recursive: true });
+
 // 4) Zorunlu dosyalar gerçekten var mı?
 // theme.js bu katmanları sayfa açılırken enjekte ediyor. El ile tutulan APP_JS listesi
 // artık bir kuralın (app-file-rules.cjs) içinde eridiği için, "gerçekten paketlendi mi"

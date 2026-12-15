@@ -14,3 +14,17 @@ name = "RL"
 type = "ratelimit"
 namespace_id = "1001"
 simple = { limit = 15, period = 60 }
+
+# --- Sunucu taraflı AI kotası için gerekli (ücretsiz katman; sahip bir kez kurar) ---
+# SUPABASE_URL ve SUPABASE_ANON_KEY herkese açık değerlerdir (anon key tarayıcıda da gider).
+# Bunlar tanımlı değilse Worker anonim moda düşer (IP günlük tavanı + hız sınırı).
+# [vars]
+# SUPABASE_URL = "https://<proje-ref>.supabase.co"
+# SUPABASE_ANON_KEY = "<anon public key>"
+#
+# Anonim günlük sayaçları için KV (free: 1.000 yazma/gün — aşılırsa sayaç donar,
+# hız sınırı korumaya devam eder). Oluşturmak: `wrangler kv namespace create QUOTA`
+# sonra çıkan id'yi aşağıdaki bloğa yazıp yorumu açın:
+# [[kv_namespaces]]
+# binding = "QUOTA"
+# id = "<kv-namespace-id>"

@@ -44,4 +44,27 @@ doğrulaması sayılmaz.
 | `lifx` | LIFX | masaüstü | Henüz doğrulanmadı | — |
 | `govee` | Govee (LAN API) | masaüstü | Henüz doğrulanmadı | — |
 
-Tablo canlı testte (yol haritası Aşama 9) doldurulur.
+## Topluluk doğrulama programı (sıfır bütçe)
+
+Proje donanım satın almadan doğrulama yapar: cihazı olan herkes aşağıdaki akışla
+rozetin gerçek kanıta dayanmasını sağlar. Satın alma, abonelik geliri oluşunca
+yalnızca eksik aileleri doldurmak için kullanılır (bkz. ticari yol haritası).
+
+1. **Cihazı eşleştir:** Cihaz Ekle ekranından cihazı ekle ve en az bir aç/kapat
+   (varsa parlaklık/sıcaklık) komutunu çalıştır.
+2. **Raporu aç:** [cihaz raporu şablonu](https://github.com/Enard52/NEXUS/issues/new?template=device_report.yml)
+   ile modeli, firmware sürümünü, platformu (masaüstü/Android/web) ve komut
+   sonuçlarını yaz. **IP adresi, parola, token gibi hiçbir gizli bilgiyi yazma.**
+3. **Kanıtı ekle:** Uygulama içi hata günlüğünün (Ayarlar → Hata Raporu) kopyası
+   veya ekran kaydı yeterli; komutun cihaza ulaştığı görünmeli.
+4. **Rozet:** Rapor kabul edilirse yukarıdaki tabloya tarih + model + deneyen
+   yazılır ve ilgili grubun `verified: true` alanı açılır. Rozet, tabloda
+   "Doğrulandı" satırı olmadan asla açılmaz.
+5. **Teşekkür:** Kabul edilen ilk doğrulamalar için proje sahibi, Whop üzerinden
+   promosyon kodu ile ücretsiz NEXUS+ dönemi hediye edebilir (kodlar sahip
+   tarafından üretilir; hediye, raporun içeriğine göre verilir ve rozetin
+   koşulu değildir).
+
+Öncelikli ihtiyaç (en çok kullanılan aileler): `shelly` (örn. Plug S), `tasmota`
+(adreslenebilir priz), `wled`, `hue` (köprü), `kasa`, `mqtt` (broker + bir
+Zigbee2MQTT cihazı). İkinci el cihaz da aynı kanıtı sağlar.

@@ -964,6 +964,38 @@ ipcMain.handle("app:info", () => ({
   arch: process.arch,
 }));
 
+// Sesli yanıt (Piper TTS): yerel ikili/ses, anahtar yok, ayrı sunucu yok.
+// Modül pakette yoksa uygulama çökmesin — sesli yanıt tarayıcının kendi sesine düşer.
+let piperTts;
+try {
+  piperTts = require("./piper.cjs");
+} catch (e) {
+  piperTts = {
+    speak: async () => ({ ok: false, reason: "module-missing" }),
+    status: () => ({ available: false }),
+    ensureVoice: async () => ({ ok: false, reason: "module-missing" }),
+  };
+}
+function piperOpts() {
+  return {
+    resourcesPath: app.isPackaged ? process.resourcesPath : null,
+    userDataDir: app.getPath("userData"),
+  };
+}
+ipcMain.handle("tts:piper", (_e, payload) => {
+  const p = payload || {};
+  return piperTts.speak(String(p.text || ""), String(p.lang || ""), piperOpts())
+    .catch(() => ({ ok: false, reason: "error" }));
+});
+ipcMain.handle("tts:piper-status", () => {
+  try { return piperTts.status(piperOpts()); } catch (e) { return { available: false }; }
+});
+ipcMain.handle("tts:piper-ensure-voice", (_e, payload) => {
+  const p = payload || {};
+  return piperTts.ensureVoice(String(p.lang || ""), piperOpts())
+    .catch(() => ({ ok: false, reason: "error" }));
+});
+
 ipcMain.handle("desktop:settings:get", () => ({
   backgroundRun,
   openAtLogin: getOpenAtLogin(),

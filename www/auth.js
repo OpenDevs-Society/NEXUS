@@ -132,7 +132,15 @@
     const user = localStorage.getItem(CURRENT_USER_KEY) || 'guest';
     localStorage.setItem(`${user}_${key}`, value);
   };
-  
+
+  // Depolama şema sürümü: anahtar biçimleri değişirse göç buradan yapılır (sessiz bozulma yerine).
+  // v1 (2026-12-15): mevcut biçimler aynen korundu; rename gerekirse v2 bloğu eklenir.
+  try {
+    if (!isPreviewMode && !localStorage.getItem('nexusStorageSchema')) {
+      localStorage.setItem('nexusStorageSchema', '1');
+    }
+  } catch (e) { /* özel mod */ }
+
   // Yerel (bulutsuz) hesap şifresi: düz metin değil, tuzlu PBKDF2-SHA256 özeti saklanır.
   // Kayıt biçimi: "v2:<tuz>:<özet>". Eski kayıtlar (düz metin nexus_mock_pw_ ve tek turlu
   // tuzlu SHA-256) ilk doğru girişte v2'ye yükseltilip eski hali silinir.

@@ -42,5 +42,18 @@
 <script src="device-controls.js"></script>
 <script src="data.js"></script>
 <script src="automation-engine.js"></script>
+<script>
+(function () {
+  // Home Assistant köprüsü: Ayarlar'da açık + kayıtlı MQTT broker varsa başlat.
+  // Tepsi çalışanı kalıcı oturumu tutar; hata olursa sessizce vazgeçer (otomasyonlar etkilenmez).
+  try {
+    if (window.nexusGetItem("nexusHaBridgeEnabled") !== "true") return;
+    if (!window.nexusLan || !window.nexusLan.ha || !window.NX) return;
+    var devices = window.NX.readDevices ? window.NX.readDevices() : [];
+    if (!devices.some(function (d) { return d && String(d.protocol || "") === "mqtt"; })) return;
+    window.nexusLan.ha.bridgeFromDevices(devices);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

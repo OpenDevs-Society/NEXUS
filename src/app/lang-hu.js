@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 nap", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7 napos ingyenes pr\u00f3baverzi\u00f3", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Pr\u00f3b\u00e1ld ki ingyen 7 napig", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "7 napig ingyenes, ut\u00e1na csak 3999,99 \u20ba \u00e9vente.B\u00e1rmikor lemondhatja.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "7 napig ingyenes, ut\u00e1na csak 3999,99 \u20ba \u00e9vente.B\u00e1rmikor lemondhatja.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": nem t\u00e1mogatott funkci\u00f3", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Lighting Master", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI energiatakar\u00e9koss\u00e1g", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Egyel\u0151re a Home Assistant seg\u00edts\u00e9g\u00e9vel adhat\u00f3 hozz\u00e1;k\u00f6zvetlen helyi m\u00f3d hamarosan", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "\u00dagy t\u0171nik, most nyitva van.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Jelenleg nincsenek f\u00fcgg\u0151ben l\u00e9v\u0151 megh\u00edv\u00f3k.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "333,33 \u20ba/h\u00f3", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "333,33 \u20ba/h\u00f3", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "3999,99 \u20ba/\u00e9v", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "{0} \u20ba/h\u00f3", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "El\u0151fizet\u00e9s kezel\u00e9se/lemond\u00e1sa", // EN: Manage / Cancel Subscription

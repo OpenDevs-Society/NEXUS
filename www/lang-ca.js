@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dies", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Prova gratu\u00efta de 7 dies", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Prova gratu\u00efta durant 7 dies", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Gratu\u00eft durant 7 dies, despr\u00e9s nom\u00e9s \u20ba3999,99 a l'any. Cancel\u00b7la en qualsevol moment.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Gratu\u00eft durant 7 dies, despr\u00e9s nom\u00e9s \u20ba3999,99 a l'any. Cancel\u00b7la en qualsevol moment.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": funci\u00f3 no compatible", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Mestre d\u2019il\u00b7luminaci\u00f3 AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Estalvi d\u2019energia AI", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Es pot afegir mitjan\u00e7ant Home Assistant per ara; el mode local directe arribar\u00e0 aviat", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Sembla que est\u00e0 obert ara mateix.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "No hi ha invitacions pendents ara mateix.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/mes", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/mes", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/any", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/mes", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Gestiona / Cancel\u00b7la la subscripci\u00f3", // EN: Manage / Cancel Subscription

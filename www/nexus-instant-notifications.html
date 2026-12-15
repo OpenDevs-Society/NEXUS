@@ -376,7 +376,10 @@
       var text = document.getElementById('push-text');
       if (!HC || !section) return;
       function paint(s) {
-        if (s.state === 'unsupported') { section.classList.add('hidden'); return; }
+        // Yapılandırılmamış kanalda kullanıcının yapabileceği bir şey yoktur
+        // (yalnız proje sahibi Firebase ayarını ekleyebilir); boşuna çalışan
+        // bir açma düğmesi göstermek yerine bölüm gizlenir (yeni kullanıcı kuralı).
+        if (s.state === 'unsupported' || s.state === 'not-configured') { section.classList.add('hidden'); return; }
         section.classList.remove('hidden');
         text.textContent = s.text;
         toggle.checked = s.state === 'registered';

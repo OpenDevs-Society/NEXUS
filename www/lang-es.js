@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 gün": "7 dias", // EN: 7 days
     "7 gün ücretsiz deneme": "Prueba gratuita de 7 días", // EN: 7-day free trial
     "7 gün ücretsiz deneyin": "Pruébalo gratis durante 7 días", // EN: Try free for 7 days
-    "7 gün ücretsiz, sonra yılda yalnızca ₺3999.99. İstediğiniz zaman iptal edin.": "Gratis durante 7 días, luego solo ₺ 3999,99 por año. Cancele en cualquier momento.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 gün ücretsiz, sonra yılda yalnızca ₺3.999,99. İstediğiniz zaman iptal edin.": "Gratis durante 7 días, luego solo ₺ 3999,99 por año. Cancele en cualquier momento.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen işlev": ": función no compatible", // EN: : unsupported function
     "AI Aydınlatma Ustası": "Maestro de iluminación AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Ahorro de energía mediante IA", // EN: AI Energy Saving
@@ -2949,7 +2949,7 @@ window.NEXUS_LANG = {
     "Şimdilik Home Assistant üzerinden eklenebilir; doğrudan yerel mod yakında": "Se puede agregar a través de Home Assistant por ahora; Modo local directo próximamente", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "Şu an açık görünüyor.": "Parece estar abierto ahora mismo.", // EN: Appears to be open right now.
     "Şu an bekleyen davet yok.": "No hay invitaciones pendientes en este momento.", // EN: No pending invites right now.
-    "₺333.33/ay": "₺ 333,33/mes", // EN: ₺333.33/mo
+    "₺333,33/ay": "₺ 333,33/mes", // EN: ₺333.33/mo
     "₺3999,99/yıl": "₺ 3999,99/año", // EN: ₺3999.99/yr
     "₺{0}/ay": "₺{0}/mes", // EN: ₺{0}/mo
     "Aboneliği Yönet / İptal Et": "Administrar / Cancelar suscripción", // EN: Manage / Cancel Subscription

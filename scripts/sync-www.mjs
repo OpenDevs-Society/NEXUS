@@ -46,6 +46,7 @@ export const APP_JS = [
   "notify.js",
   "push.js",
   "nexus-voice.js",
+  "nexus-speech.js",
   "nexus-energy-plan.js",
   "household-cloud.js",
   "app-version.js",
@@ -78,6 +79,36 @@ for (const f of fs.readdirSync(APP)) {
     n += copy(path.join(APP, f), path.join(WWW, f));
 }
 for (const d of APP_DIRS) n += copy(path.join(ROOT, d), path.join(WWW, d));
+
+// Service worker sürümü: SHELL içeriğinin hash'i hem src/app/sw.js hem www/sw.js'e
+// aynı damga olarak yazılır (bayt özdeşliği korunur; elle sürüm unutma riski biter).
+import { createHash } from "node:crypto";
+function stampSwVersion() {
+  const swPath = path.join(WWW, "sw.js");
+  if (!fs.existsSync(swPath)) return;
+  const text = fs.readFileSync(swPath, "utf8");
+  const m = text.match(/var SHELL = \[([\s\S]*?)\];/);
+  if (!m) return;
+  const entries = [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]);
+  const hash = createHash("sha256");
+  for (const entry of entries) {
+    const f = path.join(WWW, entry);
+    hash.update(entry + "\n");
+    if (fs.existsSync(f)) hash.update(fs.readFileSync(f));
+    hash.update("\n");
+  }
+  const stamp = "nexus-shell-" + hash.digest("hex").slice(0, 12);
+  const stamped = text.replace(/nexus-shell-(__NEXUS_SW_VERSION__|[0-9a-f]{12})/g, stamp);
+  if (stamped === text && !/nexus-shell-[0-9a-f]{12}/.test(text)) {
+    console.log("UYARI: sw.js sürüm damgası bulunamadı, atlandı");
+    return;
+  }
+  fs.writeFileSync(swPath, stamped);
+  const srcSw = path.join(APP, "sw.js");
+  const srcText = fs.readFileSync(srcSw, "utf8").replace(/nexus-shell-(__NEXUS_SW_VERSION__|[0-9a-f]{12})/g, stamp);
+  fs.writeFileSync(srcSw, srcText);
+}
+stampSwVersion();
 
 // iOS kabuğu (tek kaynak ilkesi): www/ içeriğinin tamamı ios/App/App/public'e
 // aynalanır — cap sync ios bir macOS/Xcode gerektirdiğinden Windows'ta yapılamaz.

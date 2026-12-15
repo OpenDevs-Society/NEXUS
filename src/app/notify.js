@@ -311,6 +311,118 @@
     });
   }
 
+  // ---------- Telegram iki yönlü komutlar (kullanıcının KENDİ botu, yalnız yapılandırılmış sohbet) ----------
+  // Güvenlik: yanıt yalnızca cfg.chat ile bire bir eşleşen sohbete gider; başkası yok sayılır.
+  // Kilitler Telegram'dan hiç çalıştırılmaz. Cihaz kontrolü NX yoksa dürüstçe söylenmez, uydurulmaz.
+  var TG_OFFSET_KEY = "nexusTelegramOffset";
+  var tgPolling = false;
+
+  function tgFold(s) {
+    return String(s || "").toLocaleLowerCase("tr-TR")
+      .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  }
+
+  function tgHelpText() {
+    return window.nexusT
+      ? nexusT("Komutlar:\n/durum — cihaz özeti\n/ac <cihaz adı> — aç\n/kapat <cihaz adı> — kapat", "Commands:\n/status — device summary\n/on <device name> — turn on\n/off <device name> — turn off")
+      : "Komutlar:\n/durum — cihaz özeti\n/ac <cihaz adı> — aç\n/kapat <cihaz adı> — kapat";
+  }
+
+  function tgDevices() {
+    try {
+      var NX = window.NX;
+      if (!NX || typeof NX.readDevices !== "function") return null;
+      return NX.readDevices() || [];
+    } catch (e) { return null; }
+  }
+
+  function tgStatusText() {
+    var NX = window.NX;
+    var list = tgDevices();
+    if (!list) return window.nexusT ? nexusT("Cihaz kontrolü bu ekranda yok; uygulamayı açıp Ana ekrandan bakabilirsin.", "Device control is not available on this screen; open the app's Home screen.") : "Cihaz kontrolü bu ekranda yok.";
+    if (!list.length) return window.nexusT ? nexusT("Eşlenmiş cihaz yok. Uygulamadan cihaz eklersen buradan da yönetebilirsin.", "No paired devices. Add one in the app and you can manage it here too.") : "Eşlenmiş cihaz yok.";
+    var on = [];
+    list.forEach(function (d, i) {
+      try {
+        var st = NX.statusOf ? NX.statusOf(d, i) : null;
+        if (st && st.badge === "on") on.push(d.name);
+      } catch (e) {}
+    });
+    var head = (window.nexusT ? nexusT("Toplam {0} cihaz, {1} açık.", "Total {0} devices, {1} on.") : "Toplam " + list.length + " cihaz.");
+    head = head.replace("{0}", String(list.length)).replace("{1}", String(on.length));
+    return head + (on.length ? "\n" + on.slice(0, 12).join(", ") + (on.length > 12 ? "…" : "") : "");
+  }
+
+  function tgSwitchText(arg, onOff) {
+    var NX = window.NX;
+    var list = tgDevices();
+    if (!list || !NX) return window.nexusT ? nexusT("Bu ekranda cihaz kontrolü yok.", "Device control is not available on this screen.") : "Bu ekranda cihaz kontrolü yok.";
+    var needle = tgFold(arg);
+    if (!needle) return tgHelpText();
+    var hits = [];
+    list.forEach(function (d, i) { if (tgFold(d.name).indexOf(needle) !== -1) hits.push({ d: d, i: i }); });
+    if (!hits.length) return (window.nexusT ? nexusT("“{0}” adında cihaz bulamadım.", "No device named “{0}”.") : "Cihaz bulunamadı.").replace("{0}", String(arg).slice(0, 40));
+    if (hits.length > 1) return (window.nexusT ? nexusT("Birden çok eşleşme: {0}. Daha uzun ad yaz.", "Multiple matches: {0}. Use a longer name.") : "Birden çok eşleşme.").replace("{0}", hits.slice(0, 5).map(function (h) { return h.d.name; }).join(", "));
+    var hit = hits[0];
+    var kind = NX.kindOf ? NX.kindOf(hit.d) : "";
+    if (kind === "lock") return window.nexusT ? nexusT("Kilitler Telegram'dan çalıştırılmaz (güvenlik).", "Locks are never operated from Telegram (security).") : "Kilitler Telegram'dan çalıştırılmaz.";
+    if (NX.hasPower && !NX.hasPower(hit.d)) return (window.nexusT ? nexusT("{0} açılıp kapanabilen bir cihaz değil.", "{0} cannot be switched.") : "Bu cihaz açılıp kapanamaz.").replace("{0}", hit.d.name);
+    NX.setField(hit.i, "switch", onOff);
+    return (window.nexusT ? nexusT("{0} {1}.", "{0} turned {1}.") : hit.d.name + (onOff ? " açıldı." : " kapandı."))
+      .replace("{0}", hit.d.name).replace("{1}", onOff ? (window.nexusT ? "açıldı" : "on") : (window.nexusT ? "kapatıldı" : "off"));
+  }
+
+  // Gelen metni komuta çevirir (ağ yok); bilinmeyende yardım döner.
+  function tgCommand(raw) {
+    var text = String(raw || "").trim();
+    var low = tgFold(text);
+    if (low === "/durum" || low === "/status") return tgStatusText();
+    if (low.indexOf("/kapat") === 0) return tgSwitchText(text.slice(text.indexOf(" ") + 1), false);
+    if (low.indexOf("/ac") === 0) return tgSwitchText(text.slice(text.indexOf(" ") + 1), true);
+    if (low.indexOf("/on") === 0 && (low.length === 3 || low.charAt(3) === " ")) return tgSwitchText(text.slice(text.indexOf(" ") + 1), true);
+    if (low.indexOf("/off") === 0 && (low.length === 4 || low.charAt(4) === " ")) return tgSwitchText(text.slice(text.indexOf(" ") + 1), false);
+    return tgHelpText();
+  }
+
+  function tgReply(cfg, text) {
+    return post("https://api.telegram.org/bot" + String(cfg.token || "").trim() + "/sendMessage", {
+      chat_id: String(cfg.chat || "").trim(),
+      text: "NEXUS · " + text,
+      disable_web_page_preview: true,
+    }).catch(function () {});
+  }
+
+  function tgPollOnce() {
+    if (tgPolling) return Promise.resolve(0);
+    var cfg = channels().telegram || {};
+    var token = String(cfg.token || "").trim();
+    var chat = String(cfg.chat || "").trim();
+    if (!cfg.enabled || !token || !chat) return Promise.resolve(0);
+    tgPolling = true;
+    var offset = Number(get(TG_OFFSET_KEY, 0)) || 0;
+    var url = "https://api.telegram.org/bot" + token + "/getUpdates?offset=" + offset + "&timeout=0&limit=20";
+    return fetch(url)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        tgPolling = false;
+        if (!j || !j.ok || !Array.isArray(j.result) || !j.result.length) return 0;
+        var handled = 0;
+        var chain = Promise.resolve();
+        j.result.forEach(function (upd) {
+          if (typeof upd.update_id === "number" && upd.update_id >= offset) offset = upd.update_id + 1;
+          var msg = upd.message || upd.edited_message;
+          if (!msg || !msg.chat || String(msg.chat.id) !== chat || typeof msg.text !== "string") return;
+          handled += 1;
+          var reply = tgCommand(msg.text);
+          if (reply) chain = chain.then(function () { return tgReply(cfg, reply); });
+        });
+        put(TG_OFFSET_KEY, offset);
+        return chain.then(function () { return handled; });
+      })
+      .catch(function () { tgPolling = false; return 0; });
+  }
+
   // E-posta kanalı: hedef adres bizim seçmediğimiz — hesabın kendi adresi.
   // Gönderim bulut oturumu ister; oturum yoksa dürüstçe hata verir, sessizce
   // "gitti" denmez. (Supabase tarafı kapalıysa kullanıcıya net gerekçe düşer.)
@@ -1030,6 +1142,9 @@
     setInterval(function () {
       checkNew();
     }, 5000);
+    // Telegram iki-yönlü komutlar: yalnızca kanal etkinse ağ çağrısı yapılır.
+    setTimeout(function () { tgPollOnce(); }, 3000);
+    setInterval(function () { tgPollOnce(); }, 20000);
   }
 
   window.nexusNotify = {
@@ -1048,6 +1163,8 @@
     finishSetup: finishSetup,
     showSetup: showSetup,
     ingestRemoteEvent: ingestRemoteEvent,
+    telegramPollOnce: tgPollOnce,
+    telegramCommand: tgCommand,
     start: start,
   };
 

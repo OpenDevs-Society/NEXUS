@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dias", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Teste gratuito de 7 dias", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Experimente gratuitamente por 7 dias", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Gratuito por 7 dias, depois apenas \u20ba3.999,99 por ano.Cancele a qualquer momento.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Gratuito por 7 dias, depois apenas \u20ba3.999,99 por ano.Cancele a qualquer momento.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": fun\u00e7\u00e3o n\u00e3o suportada", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Mestre de ilumina\u00e7\u00e3o AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Economia de energia com IA", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Pode ser adicionado atrav\u00e9s do Home Assistant por enquanto;modo local direto em breve", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Parece estar aberto agora.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Nenhum convite pendente no momento.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/m\u00eas", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/m\u00eas", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3.999,99/ano", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/m\u00eas", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Gerenciar/Cancelar assinatura", // EN: Manage / Cancel Subscription

@@ -659,17 +659,28 @@
       "When referring to device types, use the 'device' noun (e.g. 'light device'); never speak as if a kind of device ceased to exist."
     ) };
     var targetLang = replyLangName();
-    var headers = { "content-type": "application/json", "X-Nexus-Plan": "free" };
+    // Plan istemciden BİLDİRİLMEZ: sunucu, oturum jetonunu doğrulayıp kotayı kendi
+    // sayar (cihaz kimliği tek başına güvenilmez). Jeton yoksa anonim günlük tavan geçerli.
+    return sessionToken().then(function (token) {
+      var headers = { "content-type": "application/json" };
+      if (token) headers.Authorization = "Bearer " + token;
+      return fetch(AI_URL, { method: "POST", headers: headers, body: JSON.stringify({ lang: lang, targetLang: targetLang, messages: [sysMsg].concat(hist), devices: devs }), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { clearTimeout(timer); var t = j && j.reply ? String(j.reply).trim() : ""; if (t) { hist.push({ role: "assistant", content: t }); hist = hist.slice(-8); return t; } return null; });
+    }).catch(function () { clearTimeout(timer); return null; });
+  }
+
+  // Oturum jetonu (varsa): Worker bunu doğrulayıp kotayı kullanıcıya sayar.
+  // Jetonsuz da çalışır (anonim günlük tavan) — oturum yoksa null döner.
+  function sessionToken() {
     try {
-      var planRaw = (typeof window.nexusGetItem === "function" ? window.nexusGetItem("nexusPlusPlan") : "") || "";
-      var planNorm = String(planRaw).trim().toLowerCase();
-      if (planNorm === "family" || planNorm === "aile") headers["X-Nexus-Plan"] = "family";
-      else if (planNorm && planNorm !== "free" && planNorm !== "none") headers["X-Nexus-Plan"] = "premium";
+      if (window.nexusCloud && typeof window.nexusCloud.session === "function") {
+        return Promise.resolve(window.nexusCloud.session()).then(function (s) {
+          return s && s.accessToken ? String(s.accessToken) : null;
+        }).catch(function () { return null; });
+      }
     } catch (e) {}
-    return fetch(AI_URL, { method: "POST", headers: headers, body: JSON.stringify({ lang: lang, targetLang: targetLang, messages: [sysMsg].concat(hist), devices: devs }), signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { clearTimeout(timer); var t = j && j.reply ? String(j.reply).trim() : ""; if (t) { hist.push({ role: "assistant", content: t }); hist = hist.slice(-8); return t; } return null; })
-      .catch(function () { clearTimeout(timer); return null; });
+    return Promise.resolve(null);
   }
 
   // Ses → metin: MediaRecorder kaydını Worker'daki Whisper'a gönderir. Kayıt cihazda
@@ -692,11 +703,15 @@
         if (!audio) { reject(new Error("read_failed")); return; }
         var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
         var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
-        fetch(AI_URL + "/stt", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ audio: audio, lang: lng }),
-          signal: ctrl ? ctrl.signal : undefined,
+        sessionToken().then(function (token) {
+          var headers = { "content-type": "application/json" };
+          if (token) headers.Authorization = "Bearer " + token;
+          return fetch(AI_URL + "/stt", {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify({ audio: audio, lang: lng }),
+            signal: ctrl ? ctrl.signal : undefined,
+          });
         })
           .then(function (r) {
             clearTimeout(timer);

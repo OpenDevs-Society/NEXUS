@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dienos", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7 dien\u0173 nemokamas bandymas", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "I\u0161bandykite nemokamai 7 dienas", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Nemokamai 7 dienas, po to tik \u20ba3999,99 per metus. At\u0161aukite bet kada.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Nemokamai 7 dienas, po to tik \u20ba3999,99 per metus. At\u0161aukite bet kada.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": nepalaikoma funkcija", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Ap\u0161vietimo Meistras", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI Energijos Taupymas", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "\u0160iuo metu galima prid\u0117ti per Home Assistant; tiesioginis vietinis re\u017eimas netrukus", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "\u0160iuo metu atrodo, kad jis atidarytas.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "\u0160iuo metu n\u0117ra laukian\u010di\u0173 kvietim\u0173.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/m\u0117n.", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/m\u0117n.", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/metus", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/m\u0117n.", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Valdyti / At\u0161aukti prenumerat\u0105", // EN: Manage / Cancel Subscription

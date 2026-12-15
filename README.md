@@ -32,7 +32,10 @@ vendor cloud, no subscription required. Windows · Linux · macOS · Android. iO
 - **Built-in AI assistant, free tier included.** Chat runs device commands locally
   ("turn off the living room lights", "set the AC to 22"); cloud fallback uses a
   multi-provider chain (Cloudflare → Groq → Gemini → OpenRouter) with a free
-  daily credit quota.
+  daily credit quota. Voice in/out needs no API key or server: speech recognition
+  and per-language speech synthesis (all 68 UI languages, exact locale + voice
+  matching, never the wrong language) from the device's own voices
+  (see [docs/VOICE.md](docs/VOICE.md)).
 - **Privacy by architecture.** Device commands never leave your network. Cloud
   sync is optional and stores only profile/settings — never device credentials,
   which stay on the device (encrypted with the OS keychain / Android Keystore).
@@ -83,6 +86,11 @@ src/app (single source)                generated copies — never edit by hand
   tray (`automation-worker.html`).
 
 ## Development
+
+> The commands below are for **contributors**. End users never run them (nor
+> `npm start`): install the desktop app or APK from the table above — the
+> installer creates the shortcut and launches the app; everything (LAN bridge,
+> automations, voice) runs inside it.
 
 ```bash
 pnpm install

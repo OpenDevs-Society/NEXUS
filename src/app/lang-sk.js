@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dn\u00ed", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7-d\u0148ov\u00e1 bezplatn\u00e1 sk\u00fa\u0161obn\u00e1 verzia", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Vysk\u00fa\u0161ajte zadarmo na 7 dn\u00ed", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Zadarmo na 7 dn\u00ed, potom len 3 999,99 \u20ba ro\u010dne.Zru\u0161i\u0165 kedyko\u013evek.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Zadarmo na 7 dn\u00ed, potom len 3 999,99 \u20ba ro\u010dne.Zru\u0161i\u0165 kedyko\u013evek.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": nepodporovan\u00e1 funkcia", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Lighting Master", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI \u00faspora energie", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Moment\u00e1lne je mo\u017en\u00e9 prida\u0165 cez Home Assistant;priamy lok\u00e1lny re\u017eim u\u017e \u010doskoro", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Zd\u00e1 sa, \u017ee je pr\u00e1ve teraz otvoren\u00e1.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Moment\u00e1lne nem\u00e1te \u017eiadne \u010dakaj\u00face pozv\u00e1nky.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "333,33 \u20ba/mes", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "333,33 \u20ba/mes", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "3999,99 \u20ba ro\u010dne", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/mes", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Spravova\u0165 / Zru\u0161i\u0165 predplatn\u00e9", // EN: Manage / Cancel Subscription

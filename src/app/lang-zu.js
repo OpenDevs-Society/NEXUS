@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "Izinsuku ezi-7", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Isivivinyo samahhala sezinsuku ezi-7", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Zama mahhala izinsuku ezi-7", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Mahhala izinsuku ezi-7, bese kuba kuphela \u20ba3999.99 ngonyaka. Khansela noma nini.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Mahhala izinsuku ezi-7, bese kuba kuphela \u20ba3.999,99 ngonyaka. Khansela noma nini.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": umsebenzi ongasekelwayo", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Umphathi Wokukhanyisa we-AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Ukonga Amandla kwe-AI", // EN: AI Energy Saving
@@ -2948,8 +2948,8 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Kungangezwa nge-Home Assistant okwamanje; imodi yendawo eqondile izofika maduze", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Kubukeka kuvulekile okwamanje.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Azikho izimemo ezilindile okwamanje.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333.33/ngenyanga", // EN: ₺333.33/mo
-    "\u20ba3999,99/y\u0131l": "\u20ba3999.99/ngonyaka", // EN: ₺3999.99/yr
+    "\u20ba333,33/ay": "\u20ba333,33/ngenyanga", // EN: ₺333,33/mo
+    "\u20ba3999,99/y\u0131l": "\u20ba3.999,99/ngonyaka", // EN: ₺3.999,99/yr
     "\u20ba{0}/ay": "\u20ba{0}/ngenyanga", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Phatha / Khansela Izibopho", // EN: Manage / Cancel Subscription
     "D\u00f6nem sonunda iptal et": "Khansela ekupheleni kwesikhathi", // EN: Cancel at period end
