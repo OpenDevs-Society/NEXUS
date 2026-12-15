@@ -41,7 +41,7 @@
     "publish:web": "node scripts/publish-web-local.mjs",
     "publish:site": "node scripts/publish-site-local.mjs",
     "changelog": "echo See CHANGELOG.md",
-    "build:tailwind": "tailwindcss -i src/input.css -o www/css/tailwind.css --minify",
+    "build:tailwind": "tailwindcss -i src/input.css -o www/css/tailwind.css --minify && node scripts/copy-tailwind-root.mjs",
     "build:tailwind:watch": "tailwindcss -i src/input.css -o www/css/tailwind.css --minify --watch",
     "copy:fonts": "xcopy /Y node_modules\\@fontsource\\inter\\files\\inter-latin-*.woff2 www\\fonts\\inter\\ 2>nul",
     "copy:lucide": "xcopy /Y node_modules\\lucide\\dist\\umd\\lucide.js www\\js\\lucide.js 2>nul",
