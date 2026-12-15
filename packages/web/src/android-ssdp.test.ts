@@ -15,7 +15,9 @@ const MQTT = readFileSync(resolve(ROOT, "src/app/lan-mqtt.js"), "utf8");
 function load(win: Record<string, any>) {
   const store = new Map<string, string>();
   win.nexusGetItem = (k: string) => store.get(k) ?? null;
-  win.nexusSetItem = (k: string, v: string) => { store.set(k, v); };
+  win.nexusSetItem = (k: string, v: string) => {
+    store.set(k, v);
+  };
   new Function("window", MQTT)(win);
   new Function("window", "fetch", CONNECTORS)(win, () => Promise.reject(new Error("fetch yok")));
   return win.nexusLan;
@@ -49,7 +51,15 @@ describe("Android SSDP köprüsü (JS sözleşmesi)", () => {
 
   it("eklenti hata verirse boş liste (çökme yok)", async () => {
     const lan = load({
-      Capacitor: { Plugins: { NexusLan: { discover: async () => { throw new Error("izin yok"); } } } },
+      Capacitor: {
+        Plugins: {
+          NexusLan: {
+            discover: async () => {
+              throw new Error("izin yok");
+            },
+          },
+        },
+      },
     });
     expect(await lan.ssdpHosts(1000)).toEqual([]);
   });

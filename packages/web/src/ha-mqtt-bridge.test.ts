@@ -20,8 +20,15 @@ function decodeClient(bytes: number[]): Pkt[] {
   while (i < bytes.length) {
     const type = bytes[i] >> 4;
     const flags = bytes[i] & 15;
-    let mul = 1, len = 0, j = i + 1, b: number;
-    do { b = bytes[j++]; len += (b & 127) * mul; mul *= 128; } while (b & 128);
+    let mul = 1,
+      len = 0,
+      j = i + 1,
+      b: number;
+    do {
+      b = bytes[j++];
+      len += (b & 127) * mul;
+      mul *= 128;
+    } while (b & 128);
     const body = bytes.slice(j, j + len);
     i = j + len;
     const str = (o: number) => {
@@ -32,7 +39,12 @@ function decodeClient(bytes: number[]): Pkt[] {
     else if (type === 8) out.push({ type, packetId: (body[0] << 8) | body[1], topic: str(2).s });
     else if (type === 3) {
       const t = str(0);
-      out.push({ type, topic: t.s, payload: Buffer.from(body.slice(t.next)).toString("utf8"), retain: (flags & 1) === 1 });
+      out.push({
+        type,
+        topic: t.s,
+        payload: Buffer.from(body.slice(t.next)).toString("utf8"),
+        retain: (flags & 1) === 1,
+      });
     } else out.push({ type });
   }
   return out;
@@ -44,7 +56,10 @@ function fakeBroker(injectAfterSubscribe?: { topic: string; payload: string }) {
   let open = 0;
   let encodePublish: (o: { topic: string; payload: string }) => Uint8Array;
   const bridge = {
-    open: () => { open++; return Promise.resolve(open); },
+    open: () => {
+      open++;
+      return Promise.resolve(open);
+    },
     send: ({ bytes }: { id: number; bytes: number[] }) => {
       for (const p of decodeClient(bytes)) {
         seen.push(p);
@@ -52,13 +67,25 @@ function fakeBroker(injectAfterSubscribe?: { topic: string; payload: string }) {
         if (p.type === 8) {
           pending.push(0x90, 3, p.packetId! >> 8, p.packetId! & 255, 0);
           if (injectAfterSubscribe && p.topic === "nexus/+/set") {
-            pending.push(...encodePublish({ topic: injectAfterSubscribe.topic, payload: injectAfterSubscribe.payload }));
+            pending.push(
+              ...encodePublish({
+                topic: injectAfterSubscribe.topic,
+                payload: injectAfterSubscribe.payload,
+              }),
+            );
           }
         }
       }
       return Promise.resolve(true);
     },
-    recv: () => new Promise((r) => setTimeout(() => { const out = pending; pending = []; r(out); }, 1)),
+    recv: () =>
+      new Promise((r) =>
+        setTimeout(() => {
+          const out = pending;
+          pending = [];
+          r(out);
+        }, 1),
+      ),
     close: () => Promise.resolve(true),
   };
   return { bridge, seen, setEncoder: (fn: typeof encodePublish) => (encodePublish = fn) };
@@ -78,9 +105,27 @@ function load(mqttSession: unknown, nx: any) {
 }
 
 const DEVICES = [
-  { name: "Salon Lambası", kind: "light", protocol: "shelly", host: "192.168.1.50", fields: { switch: true, brightness: 60 } },
-  { name: "Klima", kind: "ac", protocol: "shelly", host: "192.168.1.51", fields: { switch: false, target: 22, temperature: 24 } },
-  { name: "Kapı Kilidi", kind: "lock", protocol: "shelly", host: "192.168.1.52", fields: { locked: true } },
+  {
+    name: "Salon Lambası",
+    kind: "light",
+    protocol: "shelly",
+    host: "192.168.1.50",
+    fields: { switch: true, brightness: 60 },
+  },
+  {
+    name: "Klima",
+    kind: "ac",
+    protocol: "shelly",
+    host: "192.168.1.51",
+    fields: { switch: false, target: 22, temperature: 24 },
+  },
+  {
+    name: "Kapı Kilidi",
+    kind: "lock",
+    protocol: "shelly",
+    host: "192.168.1.52",
+    fields: { locked: true },
+  },
   { name: "Hareket Sensörü", kind: "motion", protocol: "shelly", host: "192.168.1.53", fields: {} },
   { name: "Adresiz Lamba", kind: "light", protocol: "shelly", fields: { switch: false } },
 ];
@@ -118,7 +163,11 @@ describe("HA köprüsü: keşif kayıtları (saf işlevler)", () => {
     expect(ha.discoveryFor(DEVICES[2], 2)).toBeNull(); // kilit sunulmaz
     expect(ha.discoveryFor(DEVICES[3], 3)).toBeNull(); // sensör sunulmaz
     expect(ha.statePayload(DEVICES[0], 0)).toBe(JSON.stringify({ state: "ON", brightness: 60 }));
-    expect(JSON.parse(ha.statePayload(DEVICES[1], 1))).toEqual({ state: "off", temperature: 22, current_temperature: 24 });
+    expect(JSON.parse(ha.statePayload(DEVICES[1], 1))).toEqual({
+      state: "off",
+      temperature: 22,
+      current_temperature: 24,
+    });
   });
 
   it("komut ayrıştırma: JSON light/climate ve düz ON/OFF; geçersiz null", () => {
@@ -126,7 +175,10 @@ describe("HA köprüsü: keşif kayıtları (saf işlevler)", () => {
     const ha = win.nexusLan.ha;
     expect(ha.parseCommand("light", '{"state":"OFF"}')).toEqual({ switch: false });
     expect(ha.parseCommand("light", '{"brightness":40}')).toEqual({ brightness: 40 });
-    expect(ha.parseCommand("ac", '{"state":"heat","temperature":25}')).toEqual({ switch: true, target: 25 });
+    expect(ha.parseCommand("ac", '{"state":"heat","temperature":25}')).toEqual({
+      switch: true,
+      target: 25,
+    });
     expect(ha.parseCommand("plug", "ON")).toEqual({ switch: true });
     expect(ha.parseCommand("plug", "OFF")).toEqual({ switch: false });
     expect(ha.parseCommand("light", "saçmalık")).toBeNull();
@@ -139,7 +191,11 @@ describe("HA köprüsü: oturum akışı (sahte broker)", () => {
     const broker = fakeBroker();
     const win = load(broker.bridge, nxStub([]));
     broker.setEncoder((o) => win.nexusMqtt.packets.encodePublish(o));
-    const n = await win.nexusLan.ha.publishDiscovery({ host: "192.168.1.10", port: 1883 }, {}, DEVICES);
+    const n = await win.nexusLan.ha.publishDiscovery(
+      { host: "192.168.1.10", port: 1883 },
+      {},
+      DEVICES,
+    );
     expect(n).toBe(2);
     const pubs = broker.seen.filter((p) => p.type === 3);
     const topics = pubs.map((p) => p.topic);
@@ -152,7 +208,10 @@ describe("HA köprüsü: oturum akışı (sahte broker)", () => {
   });
 
   it("bridgeStart: HA komutu cihaza uygulanır, durum ve çevrimdışı yayınlanır", async () => {
-    const broker = fakeBroker({ topic: "nexus/salon-lambasi/set", payload: '{"state":"OFF","brightness":30}' });
+    const broker = fakeBroker({
+      topic: "nexus/salon-lambasi/set",
+      payload: '{"state":"OFF","brightness":30}',
+    });
     const calls: Array<[number, string, unknown]> = [];
     const win = load(broker.bridge, nxStub(calls));
     broker.setEncoder((o) => win.nexusMqtt.packets.encodePublish(o));
@@ -165,9 +224,14 @@ describe("HA köprüsü: oturum akışı (sahte broker)", () => {
     ]);
     handle.stop();
     await handle.ready;
-    const off = broker.seen.filter((p) => p.type === 3 && p.topic === "nexus/salon-lambasi/availability" && p.payload === "offline");
+    const off = broker.seen.filter(
+      (p) =>
+        p.type === 3 && p.topic === "nexus/salon-lambasi/availability" && p.payload === "offline",
+    );
     expect(off.length).toBeGreaterThan(0);
-    const stateAfter = broker.seen.filter((p) => p.type === 3 && p.topic === "nexus/salon-lambasi/state").at(-1);
+    const stateAfter = broker.seen
+      .filter((p) => p.type === 3 && p.topic === "nexus/salon-lambasi/state")
+      .at(-1);
     expect(JSON.parse(stateAfter!.payload!)).toEqual({ state: "OFF", brightness: 30 });
   });
 });

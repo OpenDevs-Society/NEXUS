@@ -5273,8 +5273,7 @@ export const CATALOGS: Record<Locale, Catalog> = {
     "mkt.download.mobile.googlePlay": "गूगल प्ले",
     "mkt.download.mobile.soon": "जल्दी",
     "mkt.seo.title": "नेक्सस — अपना व्यक्तिगत ऑपरेटिंग सिस्टम डाउनलोड करें",
-    "mkt.seo.desc":
-      "Windows, macOS और Linux के लिए NEXUS डाउनलोड करें। iOS और Android जल्द ही आ रहे हैं।",
+    "mkt.seo.desc": "Windows, macOS और Linux के लिए NEXUS डाउनलोड करें। iOS और Android जल्द ही आ रहे हैं।",
     "mkt.skipToContent": "सामग्री पर जाएं",
     "mkt.pricing.title": "सरल, पारदर्शी मूल्य निर्धारण",
     "mkt.pricing.free": "नि:शुल्क",
@@ -5301,8 +5300,7 @@ export const CATALOGS: Record<Locale, Catalog> = {
     "mkt.changelog.title": "v3.14.2 में नया क्या है",
     "mkt.requirements.title": "प्रणाली आवश्यकताएँ",
     "mkt.requirements.desc": "64-बिट ऑपरेटिंग सिस्टम और कम से कम 2GB रैम की आवश्यकता है।",
-    "mkt.footer.desc":
-      "आपकी वॉयस-फर्स्ट व्यक्तिगत होम ऑपरेटिंग सिस्टम। पूरी तरह स्थानीय, पूरी तरह आपका।",
+    "mkt.footer.desc": "आपकी वॉयस-फर्स्ट व्यक्तिगत होम ऑपरेटिंग सिस्टम। पूरी तरह स्थानीय, पूरी तरह आपका।",
     "mkt.footer.product": "उत्पाद",
     "mkt.footer.company": "कंपनी और कानूनी",
     "mkt.footer.about": "हमारे बारे में",
@@ -5351,8 +5349,7 @@ export const CATALOGS: Record<Locale, Catalog> = {
     "mkt.mobile.feat1.title": "चलते-फिरते वॉयस",
     "mkt.mobile.feat1.desc": "ऑन-डिवाइस वॉयस रिकग्निशन के साथ कहीं से भी अपने घर से बात करें।",
     "mkt.mobile.feat2.title": "दूरस्थ पहुँच",
-    "mkt.mobile.feat2.desc":
-      "एन्क्रिप्टेड टनल के माध्यम से सुरक्षित रूप से अपने होम नेटवर्क तक पहुँचें।",
+    "mkt.mobile.feat2.desc": "एन्क्रिप्टेड टनल के माध्यम से सुरक्षित रूप से अपने होम नेटवर्क तक पहुँचें।",
     "mkt.mobile.feat3.title": "पुश सूचनाएं",
     "mkt.mobile.feat3.desc": "आपके लिए महत्वपूर्ण घटनाओं के लिए तुरंत सूचनाएं प्राप्त करें।",
     "mkt.mobile.feat4.title": "बायोमेट्रिक लॉक",

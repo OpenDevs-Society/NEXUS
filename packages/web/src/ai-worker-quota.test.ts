@@ -13,12 +13,21 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 // ES256 anahtar çifti + JWS üretimi (Supabase yeni projeler ES256 kullanır).
 async function makeJwt(payload: Record<string, unknown>, opts: { expired?: boolean } = {}) {
-  const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, [
+    "sign",
+    "verify",
+  ]);
   const jwkPub: any = await crypto.subtle.exportKey("jwk", kp.publicKey);
   const kid = "test-key-1";
   const header = { alg: "ES256", typ: "JWT", kid };
   const now = Math.floor(Date.now() / 1000);
-  const body = { sub: "11111111-2222-3333-4444-555555555555", email: "sahip@example.com", iat: now, exp: opts.expired ? now - 60 : now + 3600, ...payload };
+  const body = {
+    sub: "11111111-2222-3333-4444-555555555555",
+    email: "sahip@example.com",
+    iat: now,
+    exp: opts.expired ? now - 60 : now + 3600,
+    ...payload,
+  };
   const b64u = (buf: ArrayBuffer | string) => {
     const bytes = typeof buf === "string" ? new TextEncoder().encode(buf) : new Uint8Array(buf);
     let s = "";
@@ -26,7 +35,11 @@ async function makeJwt(payload: Record<string, unknown>, opts: { expired?: boole
     return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   };
   const signing = b64u(JSON.stringify(header)) + "." + b64u(JSON.stringify(body));
-  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, kp.privateKey, new TextEncoder().encode(signing));
+  const sig = await crypto.subtle.sign(
+    { name: "ECDSA", hash: "SHA-256" },
+    kp.privateKey,
+    new TextEncoder().encode(signing),
+  );
   const token = signing + "." + b64u(sig);
   const jwks = { keys: [{ ...jwkPub, kid, alg: "ES256", use: "sig" }] };
   return { token, jwks };
@@ -37,13 +50,17 @@ function fakeKv(seed: Record<string, string> = {}) {
   return {
     map,
     get: async (k: string) => map.get(k) ?? null,
-    put: async (k: string, v: string) => { map.set(k, v); },
+    put: async (k: string, v: string) => {
+      map.set(k, v);
+    },
   };
 }
 
 async function sha256hex(s: string) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(d))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 type Harness = {
@@ -53,16 +70,18 @@ type Harness = {
   worker: any;
 };
 
-async function loadWorker(opts: {
-  jwks?: any;
-  entitlement?: any[] | null;
-  rpcResult?: boolean;
-  familyRpcResult?: boolean;
-  householdMembers?: any[] | null;
-  householdRow?: any[] | null;
-  kv?: ReturnType<typeof fakeKv>;
-  supabase?: boolean;
-} = {}): Promise<Harness> {
+async function loadWorker(
+  opts: {
+    jwks?: any;
+    entitlement?: any[] | null;
+    rpcResult?: boolean;
+    familyRpcResult?: boolean;
+    householdMembers?: any[] | null;
+    householdRow?: any[] | null;
+    kv?: ReturnType<typeof fakeKv>;
+    supabase?: boolean;
+  } = {},
+): Promise<Harness> {
   const rpcCalls: Array<Record<string, any>> = [];
   let aiCalls = 0;
   const fetchMock = vi.fn(async (url: any, init: any) => {
@@ -95,12 +114,26 @@ async function loadWorker(opts: {
   const mod = await import(resolve(ROOT, "cloudflare-worker/nexus-ai/src/index.js"));
   const kv = opts.kv ?? fakeKv();
   const env: any = {
-    AI: { run: async () => { aiCalls += 1; return { response: "Merhaba, yardımcı olurum." }; } },
+    AI: {
+      run: async () => {
+        aiCalls += 1;
+        return { response: "Merhaba, yardımcı olurum." };
+      },
+    },
     RL: { limit: async () => ({ success: true }) },
-    ...(opts.supabase === false ? {} : { SUPABASE_URL: "https://proj.supabase.co", SUPABASE_ANON_KEY: "anon-key" }),
+    ...(opts.supabase === false
+      ? {}
+      : { SUPABASE_URL: "https://proj.supabase.co", SUPABASE_ANON_KEY: "anon-key" }),
     QUOTA: kv,
   };
-  return { env, rpcCalls, get aiCalls() { return aiCalls; }, worker: mod.default } as any;
+  return {
+    env,
+    rpcCalls,
+    get aiCalls() {
+      return aiCalls;
+    },
+    worker: mod.default,
+  } as any;
 }
 
 function chatReq(token?: string, extraHeaders: Record<string, string> = {}) {
@@ -117,8 +150,12 @@ function chatReq(token?: string, extraHeaders: Record<string, string> = {}) {
   });
 }
 
-beforeEach(() => { vi.unstubAllGlobals(); });
-afterEach(() => { vi.unstubAllGlobals(); });
+beforeEach(() => {
+  vi.unstubAllGlobals();
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("AI Worker: sunucu taraflı kota", () => {
   it("anonim kullanıcıda IP günlük tavanı: sayaç 30 ise AI çağrılmaz, 429 döner", async () => {
@@ -157,7 +194,13 @@ describe("AI Worker: sunucu taraflı kota", () => {
     const { token, jwks } = await makeJwt({});
     const h = await loadWorker({
       jwks,
-      entitlement: [{ plan: "Aylık", status: "active", period_end: new Date(Date.now() + 86400000).toISOString() }],
+      entitlement: [
+        {
+          plan: "Aylık",
+          status: "active",
+          period_end: new Date(Date.now() + 86400000).toISOString(),
+        },
+      ],
     });
     const res = await h.worker.fetch(chatReq(token), h.env);
     expect(res.status).toBe(200);
@@ -179,7 +222,9 @@ describe("AI Worker: sunucu taraflı kota", () => {
     const { token, jwks } = await makeJwt({});
     const h = await loadWorker({
       jwks,
-      entitlement: [{ plan: "Yıllık", status: "active", period_end: new Date(Date.now() - 1000).toISOString() }],
+      entitlement: [
+        { plan: "Yıllık", status: "active", period_end: new Date(Date.now() - 1000).toISOString() },
+      ],
     });
     const res = await h.worker.fetch(chatReq(token), h.env);
     expect(res.status).toBe(200);
@@ -197,7 +242,11 @@ describe("AI Worker: sunucu taraflı kota", () => {
   it("BYOK başlıkları yok sayılır: normal zincir çalışır, byok alanı dönmez", async () => {
     const h = await loadWorker({});
     const res = await h.worker.fetch(
-      chatReq(undefined, { "X-Nexus-Byok-Provider": "groq", "X-Nexus-Byok-Key": "kendi-anahtarim", "X-Nexus-Plan": "premium" }),
+      chatReq(undefined, {
+        "X-Nexus-Byok-Provider": "groq",
+        "X-Nexus-Byok-Key": "kendi-anahtarim",
+        "X-Nexus-Plan": "premium",
+      }),
       h.env,
     );
     expect(res.status).toBe(200);
