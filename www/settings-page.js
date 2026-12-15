@@ -80,20 +80,6 @@
         });
       })();
 
-/* --- blok 3 --- */
-(function () {
-        var t = document.getElementById('toggle-ha-bridge');
-        if (!t) return;
-        t.checked = nexusGetItem('nexusHaBridgeEnabled') === 'true';
-        t.addEventListener('change', function () {
-          nexusSetItem('nexusHaBridgeEnabled', t.checked ? 'true' : 'false');
-          var s = document.getElementById('remote-hosts-status');
-          if (s) s.textContent = t.checked
-            ? (window.nexusT ? nexusT('Köprü açık — masaüstü uygulaması yeniden başlatılınca (tepsi çalışırken) devreye girer. Kayıtlı MQTT broker gerekir.', 'Bridge on — it starts when the desktop app restarts (tray running). A paired MQTT broker is required.') : 'Köprü açık')
-            : (window.nexusT ? nexusT('Köprü kapalı.', 'Bridge off.') : 'Köprü kapalı.');
-        });
-      })();
-
 /* --- blok 4 --- */
 // Ayar arama: bölüm kartlarını görünen metne göre süzer. Zaten gizli olan kartlar (ör. masaüstü bölümü) gizli kalır.
   (function () {
@@ -514,3 +500,29 @@
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
   }
+
+  /* --- onclick yerine olay dinleyiciler (CSP uyumu: script-src unsafe-inline yok) --- */
+  (function () {
+    function on(id, fnName) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', function () {
+        if (typeof window[fnName] === 'function') window[fnName]();
+      });
+    }
+    on('theme-row', 'openThemePicker');
+    on('temp-unit-row', 'toggleTempUnit');
+    on('language-row', 'openLanguagePicker');
+    on('font-scale-row', 'openFontScalePicker');
+    on('chime-row', 'openChimePicker');
+    on('backup-export', 'exportBackupFile');
+    on('logout-btn', 'logout');
+    var imp = document.getElementById('backup-import');
+    if (imp) imp.addEventListener('click', function () { var f = document.getElementById('backup-file'); if (f) f.click(); });
+    var back = document.getElementById('settings-back');
+    if (back) back.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = 'nexus-home.html';
+    });
+  })();

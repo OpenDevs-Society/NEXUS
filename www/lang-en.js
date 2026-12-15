@@ -3562,6 +3562,8 @@ window.NEXUS_EN = {
     "Uygulama açıkken çalan bildirim sesi. Telefonun bildirim sesi işletim sistemi ayarlarından değişir.":
       "The notification sound played while the app is open. Your phone's notification sound is changed in OS settings.",
     "/yıl": "/yr",
+    "VPN ya da port yönlendirmeyle ev dışından erişim ve Home Assistant köprüsü":
+      "Remote access via VPN or port forwarding, and the Home Assistant bridge",
     "Home Assistant Köprüsü": "Home Assistant Bridge",
     "Home Assistant köprüsü": "Home Assistant bridge",
     "Cihazların Home Assistant'ta görünmesi ve HA'dan kontrol için kayıtlı MQTT broker'ını kullanır (yalnız masaüstü uygulamasında, tepsi çalışırken).":
