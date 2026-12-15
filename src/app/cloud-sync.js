@@ -1478,7 +1478,22 @@
       if (!current) return { active: false, plan: "none", skipped: true };
       return api("/rest/v1/nexus_entitlements?select=plan,status,currency,cancel_at_period_end,period_end,past_due_at&limit=1", {
         headers: { Authorization: "Bearer " + current.accessToken },
-      }).then(function (rows) { return applyEntitlement(rows && rows[0]); });
+      }).then(function (rows) {
+        var applied = applyEntitlement(rows && rows[0]);
+        if (applied.active) return applied;
+        // Aile üyesi: kendi satırı yok; ev sahibinin Aile yetkisi RPC ile sorulur (arayüz durumu).
+        return api("/rest/v1/rpc/nexus_family_status", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + current.accessToken },
+          body: "{}",
+        }).then(function (isFamily) {
+          if (isFamily === true) {
+            if (window.nexusSetItem) window.nexusSetItem("nexusPlusPlan", "Aile");
+            return { active: true, plan: "Aile", family: true };
+          }
+          return applied;
+        }).catch(function () { return applied; });
+      });
     });
   }
 

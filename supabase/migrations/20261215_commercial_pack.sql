@@ -100,6 +100,29 @@ $$;
 revoke all on function public.nexus_ai_consume_family(uuid) from anon;
 grant execute on function public.nexus_ai_consume_family(uuid) to authenticated;
 
+-- Üye uygulaması için: çağıran, Aile aboneliği aktif bir evin üyesiyse true.
+-- (Uygulama bunu yalnızca arayüz durumu için kullanır; kotayı Worker zaten uygular.)
+create or replace function public.nexus_family_status()
+returns boolean
+language sql
+security definer
+stable
+as $$
+  select exists (
+    select 1
+      from public.household_members hm
+      join public.households h on h.id = hm.household_id
+      join public.nexus_entitlements e
+        on e.email = (select email from auth.users where id = h.created_by)
+     where hm.user_id = auth.uid()
+       and e.status = 'active'
+       and e.plan = 'Aile'
+       and (e.period_end is null or e.period_end > now())
+  );
+$$;
+revoke all on function public.nexus_family_status() from anon;
+grant execute on function public.nexus_family_status() to authenticated;
+
 -- ============================================================
 -- C) Zamanlama (her gün 04:00 UTC)
 -- ============================================================
