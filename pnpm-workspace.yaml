@@ -1,7 +1,7 @@
 packages:
   - "packages/*"
-  # @nexus/server arşivlendi (bkz. packages/server/ARCHIVED.md): üretim backend'i Supabase'dir.
-  - "!packages/server"
+  # NOT: @nexus/server workspace dışında tutulamaz — tsconfig/vitest hâlâ ona bakar
+  # (bkz. packages/server/ARCHIVED.md). Arşiv durumu belgede + kök betiklerinde işaretli.
 
 # esbuild's postinstall writes its platform binary; vite cannot run without it.
 onlyBuiltDependencies:
