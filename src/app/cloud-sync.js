@@ -1293,8 +1293,8 @@
     },
   };
   var PRICES = {
-    TRY: { "Yıllık": "₺3.999,99", "Aylık": "₺499,99", perYear: "/yıl", perMonth: "/ay", perMonthOfYear: "₺333,33" },
-    USD: { "Yıllık": "$89.99", "Aylık": "$11.99", perYear: "/year", perMonth: "/month", perMonthOfYear: "$7.50" },
+    TRY: { "Yıllık": "₺3.999,99", "Aylık": "₺499,99", perYear: "/yıl", perMonth: "/ay", perMonthOfYear: "₺333,33", "AileYıllık": "₺5.999,99", "AileAylık": "₺749,99" },
+    USD: { "Yıllık": "$89.99", "Aylık": "$11.99", perYear: "/year", perMonth: "/month", perMonthOfYear: "$7.50", "AileYıllık": "$134,99", "AileAylık": "$17,99" },
   };
   var MANAGE_URL = "https://whop.com/@me/settings/memberships/";
 
@@ -1459,14 +1459,16 @@
   function applyEntitlement(row) {
     var set = function (k, v) { if (window.nexusSetItem) window.nexusSetItem(k, v); };
     var del = function (k) { if (window.nexusRemoveItem) window.nexusRemoveItem(k); else set(k, ""); };
-    if (row && row.status === "active" && (row.plan === "Aylık" || row.plan === "Yıllık")) {
+    if (row && row.status === "active" && (row.plan === "Aylık" || row.plan === "Yıllık" || row.plan === "Aile")) {
       set("nexusPlusPlan", row.plan);
       set("nexusPlusCurrency", row.currency === "USD" ? "USD" : "TRY");
       if (row.period_end) set("nexusPlusEnd", row.period_end); else del("nexusPlusEnd");
       if (row.cancel_at_period_end) set("nexusPlusCancel", "1"); else del("nexusPlusCancel");
-      return { active: true, plan: row.plan, periodEnd: row.period_end || null, cancelAtPeriodEnd: !!row.cancel_at_period_end };
+      // Ödeme yenileme sorunu: yetki sürer, kullanıcıya banner gösterilir (bkz. nexus-plus).
+      if (row.past_due_at) set("nexusPlusPastDue", row.past_due_at); else del("nexusPlusPastDue");
+      return { active: true, plan: row.plan, periodEnd: row.period_end || null, cancelAtPeriodEnd: !!row.cancel_at_period_end, pastDue: !!row.past_due_at };
     }
-    del("nexusPlusPlan"); del("nexusPlusEnd"); del("nexusPlusCancel"); del("nexusPlusCurrency");
+    del("nexusPlusPlan"); del("nexusPlusEnd"); del("nexusPlusCancel"); del("nexusPlusCurrency"); del("nexusPlusPastDue");
     return { active: false, plan: "none" };
   }
 
@@ -1474,9 +1476,24 @@
     if (!enabled()) return Promise.resolve({ active: false, plan: "none", skipped: true });
     return session().then(function (current) {
       if (!current) return { active: false, plan: "none", skipped: true };
-      return api("/rest/v1/nexus_entitlements?select=plan,status,currency,cancel_at_period_end,period_end&limit=1", {
+      return api("/rest/v1/nexus_entitlements?select=plan,status,currency,cancel_at_period_end,period_end,past_due_at&limit=1", {
         headers: { Authorization: "Bearer " + current.accessToken },
-      }).then(function (rows) { return applyEntitlement(rows && rows[0]); });
+      }).then(function (rows) {
+        var applied = applyEntitlement(rows && rows[0]);
+        if (applied.active) return applied;
+        // Aile üyesi: kendi satırı yok; ev sahibinin Aile yetkisi RPC ile sorulur (arayüz durumu).
+        return api("/rest/v1/rpc/nexus_family_status", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + current.accessToken },
+          body: "{}",
+        }).then(function (isFamily) {
+          if (isFamily === true) {
+            if (window.nexusSetItem) window.nexusSetItem("nexusPlusPlan", "Aile");
+            return { active: true, plan: "Aile", family: true };
+          }
+          return applied;
+        }).catch(function () { return applied; });
+      });
     });
   }
 

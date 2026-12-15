@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 p\u00e4iv\u00e4\u00e4", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7 p\u00e4iv\u00e4n ilmainen kokeilu", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Kokeile ilmaiseksi 7 p\u00e4iv\u00e4\u00e4", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Ilmainen 7 p\u00e4iv\u00e4\u00e4, sitten vain \u20ba 3999,99 vuodessa.Peru milloin tahansa.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Ilmainen 7 p\u00e4iv\u00e4\u00e4, sitten vain \u20ba 3999,99 vuodessa.Peru milloin tahansa.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": toimintoa ei tueta", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI valaistusmestari", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI Energians\u00e4\u00e4st\u00f6", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Voidaan lis\u00e4t\u00e4 Home Assistantin kautta toistaiseksi;suora paikallinen tila tulossa pian", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "N\u00e4ytt\u00e4\u00e4 olevan auki juuri nyt.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Ei odottavia kutsuja juuri nyt.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "333,33\u00a0\u20ba/kk", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "333,33\u00a0\u20ba/kk", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "3999,99\u00a0\u20ba/vuosi", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/kk", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Hallinnoi / Peruuta tilaus", // EN: Manage / Cancel Subscription

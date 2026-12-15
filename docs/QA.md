@@ -1,15 +1,16 @@
 # NEXUS — QA Ladder
 
 What is verified automatically, on which channel, and what still needs a
-human with hardware. Last recorded run: **2026-10-29** (Windows host, Node 24,
-pnpm 10).
+human with hardware. Last recorded run: **2026-12-15** (Windows host, Node 24,
+pnpm 10). Counts below are refreshed each tour; the suite itself is the source
+of truth (`pnpm test`).
 
 ## Always-on (CI, every push/PR)
 
 | Gate | Channel | Last result |
 | --- | --- | --- |
 | Typecheck (`tsc --noEmit`) | `ci.yml` → build | ✅ clean |
-| Unit + integration suite (vitest) | `ci.yml` → build | ✅ 68 files / **1045/1045** |
+| Unit + integration suite (vitest) | `ci.yml` → build | ✅ 157 files / **2690/2690** |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 62-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite | ✅ |
 | Brand assets (launcher/splash, 26 Android densities + iOS) | inside the suite | ✅ |
 | Prettier format check | `ci.yml` → build | ✅ |

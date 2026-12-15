@@ -247,6 +247,18 @@
             <img src="siri-logo.png" alt="Siri" class="w-6 h-6 object-contain rounded-full">
             <span>Siri'ye Ekle</span>
           </button>
+          <script>
+            // Siri kısayolu yalnızca iPhone/iPad'de kurulabilir; değilse çıkmaz sokak gösterme.
+            (function () {
+              var ua = navigator.userAgent || '';
+              var isiOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+              try {
+                var cap = window.Capacitor;
+                if (cap && typeof cap.getPlatform === 'function' && cap.getPlatform() === 'ios') isiOS = true;
+              } catch (e) {}
+              if (!isiOS) { var b = document.getElementById('siri-badge'); if (b) b.style.display = 'none'; }
+            })();
+          </script>
         </div>
         <div class="grid grid-cols-2 gap-4" id="custom-clickrun-container">
           <!-- Dinamik Tıkla ve Çalıştır kartları buraya eklenecek -->

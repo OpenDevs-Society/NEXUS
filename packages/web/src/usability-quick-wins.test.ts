@@ -30,7 +30,7 @@ describe("login error → reset link", () => {
 });
 
 describe("settings search", () => {
-  const settings = read("nexus-settings.html");
+  const settings = read("nexus-settings.html") + read("settings-page.js");
   const en = read("lang-en.js");
 
   it("has a search input and an honest no-match state", () => {

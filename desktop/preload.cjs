@@ -32,6 +32,11 @@ contextBridge.exposeInMainWorld("nexusDesktop", {
   },
   subnets: () => ipcRenderer.invoke("lan:subnets"),
   info: () => ipcRenderer.invoke("app:info"),
+  // Sesli yanıt: yerel Piper (anahtar/sunucu yok). Sonuç WAV tabanıdır; olmazsa
+  // çağıran tarayıcının kendi SpeechSynthesis'ine düşer.
+  piperSpeak: (text, lang) => ipcRenderer.invoke("tts:piper", { text: String(text || ""), lang: String(lang || "") }),
+  piperStatus: () => ipcRenderer.invoke("tts:piper-status"),
+  piperEnsureVoice: (lang) => ipcRenderer.invoke("tts:piper-ensure-voice", { lang: String(lang || "") }),
   googleLogin: (url) => ipcRenderer.invoke("auth:google", url),
   onOAuthCallback: (cb) => {
     const handler = (_e, hash) => cb(hash);

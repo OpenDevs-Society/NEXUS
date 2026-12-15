@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dager", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7-dagers gratis pr\u00f8veperiode", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Pr\u00f8v gratis i 7 dager", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Gratis i 7 dager, deretter bare \u20ba3999,99 per \u00e5r.Avbryt n\u00e5r som helst.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Gratis i 7 dager, deretter bare \u20ba3999,99 per \u00e5r.Avbryt n\u00e5r som helst.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": funksjon som ikke st\u00f8ttes", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Lighting Master", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI energisparing", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Kan legges til via Home Assistant forel\u00f8pig;direkte lokal modus kommer snart", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Ser ut til \u00e5 v\u00e6re \u00e5pen akkurat n\u00e5.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Ingen ventende invitasjoner akkurat n\u00e5.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/md", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/md", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/\u00e5r", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/md", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Administrer / Avbryt abonnement", // EN: Manage / Cancel Subscription

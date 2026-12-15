@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dana", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Besplatno probno razdoblje od 7 dana", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Isprobajte besplatno 7 dana", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Besplatno 7 dana, zatim samo \u20ba3999,99 godi\u0161nje. Otka\u017eite u bilo kojem trenutku.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Besplatno 7 dana, zatim samo \u20ba3999,99 godi\u0161nje. Otka\u017eite u bilo kojem trenutku.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": nepodr\u017eana funkcija", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Master Rasvjete", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI U\u0161teda Energije", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Za sada se mo\u017ee dodati putem Home Assistanta; izravan lokalni na\u010din rada uskoro dolazi", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Trenutno izgleda dostupno.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Trenutno nema \u010dekaju\u0107ih pozivnica.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/mj", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/mj", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/god", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/mj", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Upravljaj / Otka\u017ei pretplatu", // EN: Manage / Cancel Subscription

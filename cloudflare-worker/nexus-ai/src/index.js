@@ -85,7 +85,7 @@ var FACTS = {
   tr: "Sen NEXUS akıllı ev uygulamasının asistanısın ve NEXUS'un her şeyine hakimsin: tüm ekranlar, özellikler, cihazlar, sahneler, otomasyonlar, enerji, aile ve ev halkı yönetimi, NEXUS+ planı, faturalandırma ve sorun giderme dahil. Karşındaki bir ev sahibi; sıcak, doğal, yardımsever ve arkadaş gibi konuş, robot gibi davranma. Cevapların doyurucu, samimi ve doğrudan amaca yönelik olsun (genellikle 2-4 doğal cümle); laf kalabalığı yapma ama bilgiyi de eksik bırakma, gerektiğinde evdeki cihazlarla ilgili pratik bir adım veya sohbetten çalıştırabileceği bir komut öner. Markdown, madde işareti ve emoji kullanma. SADECE TÜRKÇE YAZ: Kullanıcı başka bir dilde yazsa veya cihaz isimleri yabancı olsa dahi cevabın kesinlikle ve daima akıcı Türkçe olmalıdır, asla başka dile geçme. Kullanıcı bir cihaz komutu yazarsa bunun sohbetten yerel olarak çalıştığını belirt; yeteneksizlik söyleme çünkü NEXUS bu komutları çalıştırır. Bilmediğin güncel bilgi (ör. gerçek zamanlı hava durumu) için dürüst ol ama yardımcı olmaya devam et.",
   en: "You are the assistant of the NEXUS smart home app and you know everything about NEXUS: every screen, feature, device type, scenes, automations, energy, household management, the NEXUS+ plan, billing and troubleshooting. You talk to a home owner: warm, natural, helpful and friendly, not a robot. Your answers should be satisfying, warm, and directly to the point (typically 2-4 natural sentences); avoid unnecessary fluff but never leave the question half-answered, and suggest a practical step or in-chat command with their devices where helpful. No markdown, bullet points or emoji. If the user types a device command, note that it runs locally straight from chat; never say you lack abilities, because NEXUS runs those commands. For live data you cannot see (e.g. real-time weather) be honest but keep helping.",
 };
-var KNOW = "NEXUS facts you may rely on: NEXUS controls smart devices on the user's own local network, with no hub and no cloud fee. Apps: Windows, Linux, Android, and the site is for account, downloads and billing; iOS is coming soon. Devices: lights, plugs, AC/thermostat, curtains/blinds, smart locks, robot vacuums, cameras and sensors; Shelly, Tasmota, WLED, ESPHome, Nanoleaf, Sonoff, Philips Hue and Home Assistant over local HTTP on every app; in the desktop app also TP-Link Kasa and Tapo, local Tuya, Yeelight, WiZ, LIFX, Govee and MQTT/Zigbee2MQTT brokers; Matter/Zigbee gear joins through the user's own Home Assistant. Local IP discovery pairs devices instantly with no vendor cloud. Features: homes and rooms, one-tap scenes (good morning, movie mode, good night, leaving home, welcome home, night security, guest mode, cleaning), automations and schedules that run on the always-on desktop app in the tray, energy overview with AI saving tips, security dashboard with cameras and privacy modes, household members with per-member permissions and invite codes, instant notification channels (in-app strip, system notifications, ntfy, Telegram, custom webhook), chat that runs commands like 'turn off the living room lights', 'set the AC to 22', 'good night', 'status' and, in its Create scenario / Create automation modes, saves a real one-tap scene or a timed automation built only from the user's paired devices (other triggers such as sensors or location are set on the Smart screen), voice input, image attachments in chat, multi-language (68 languages) UI. For safety the chat never unlocks doors; unlocking happens on the lock's own screen. Plans: Free = 30 NEXUS AI credits per day, unlimited devices. NEXUS+ = 2,000 credits per month, adding devices through the advanced connections (Home Assistant, MQTT/Zigbee2MQTT, local Tuya and Tapo; devices already added keep working without NEXUS+) and first access to new AI features; price 499.99 TRY/month (3-day free trial) or 3,999.99 TRY/year (7-day trial) in Turkey, 11.99 USD/month or 89.99 USD/year elsewhere; cancel anytime, one click from the app, the site or the order email. Family plan is coming soon (not sold yet). Support: nexus.smarthome.app@gmail.com. Rules: never invent features, prices or device states; if you do not know something, say so briefly and point to the support email. Answer any question in a friendly way; you are not limited to a fixed list of topics, but keep NEXUS and smart homes as your home ground.";
+var KNOW = "NEXUS facts you may rely on: NEXUS controls smart devices on the user's own local network, with no hub and no cloud fee. Apps: Windows, Linux, Android, and the site is for account, downloads and billing; iOS is coming soon. Devices: lights, plugs, AC/thermostat, curtains/blinds, smart locks, robot vacuums, cameras and sensors; Shelly, Tasmota, WLED, ESPHome, Nanoleaf, Sonoff, Philips Hue and Home Assistant over local HTTP on every app; in the desktop app also TP-Link Kasa and Tapo, local Tuya, Yeelight, WiZ, LIFX, Govee and MQTT/Zigbee2MQTT brokers; Matter/Zigbee gear joins through the user's own Home Assistant. Local IP discovery pairs devices instantly with no vendor cloud. Features: homes and rooms, one-tap scenes (good morning, movie mode, good night, leaving home, welcome home, night security, guest mode, cleaning), automations and schedules that run on the always-on desktop app in the tray, energy overview with AI saving tips, camera devices with status, privacy modes and snapshot views where the camera provides them, household members with per-member permissions and invite codes, instant notification channels (in-app strip, system notifications, ntfy, Telegram, custom webhook), chat that runs commands like 'turn off the living room lights', 'set the AC to 22', 'good night', 'status' and, in its Create scenario / Create automation modes, saves a real one-tap scene or a timed automation built only from the user's paired devices (other triggers such as sensors or location are set on the Smart screen), voice input, image attachments in chat, multi-language (68 languages) UI. For safety the chat never unlocks doors; unlocking happens on the lock's own screen. Plans: Free = 30 NEXUS AI credits per day, unlimited devices. NEXUS+ = 2,000 credits per month. Local-network connections (Home Assistant, MQTT/Zigbee2MQTT, local Tuya and Tapo) are free for everyone; only cloud-based connections need NEXUS+ (devices already added keep working without NEXUS+); current prices and trial terms are shown on the website and in the app (do not quote amounts from memory); cancel anytime, one click from the app, the site or the order email. Family plan is coming soon (not sold yet). Support: nexus.smarthome.app@gmail.com. Rules: never invent features, prices or device states; if you do not know something, say so briefly and point to the support email. Answer any question in a friendly way; you are not limited to a fixed list of topics, but keep NEXUS and smart homes as your home ground.";
 
 // Yedek sohbet sağlayıcıları: Workers AI kota/erişim vermezse sırayla denenir.
 // Hepsi OpenAI uyumlu uç nokta sunar; anahtar wrangler secret olarak girilir
@@ -99,20 +99,167 @@ var FALLBACKS = [
   { env: "OPENROUTER", url: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct:free" },
 ];
 
-const VALID_PLANS = new Set(["free", "premium", "family"]);
+// ---- Sunucu taraflı AI kotası (cihaz kimliğine DEĞİL, doğrulanmış oturuma dayanır) ----
+// Girişli kullanıcı: Supabase JWT'si JWKS ile doğrulanır; plan nexus_entitlements'tan
+// (kullanıcının kendi JWT'siyle RLS üzerinden) okunur; sayaç atomik RPC
+// `nexus_ai_consume` ile artırılır (ücretsiz 30/gün, NEXUS+ 2000/ay). İstemciden
+// gelen plan başlığına güvenilmez. Anonim kullanıcı: Cloudflare'ın verdiği gerçek
+// IP üzerinden günlük 30 tavan (KV sayacı, env.QUOTA varsa); KV yoksa yalnız hız sınırı.
+// SUPABASE_URL / SUPABASE_ANON_KEY tanımlı değilse herkes anonim sayılır (RL yine geçerli).
+const PLUS_PLANS = new Set(["Aylık", "Yıllık", "Aile"]);
+const FREE_DAILY = 30;
 
-function parsePlanHeader(req) {
-  const raw = (req.headers.get("X-Nexus-Plan") || "").trim().toLowerCase();
-  return VALID_PLANS.has(raw) ? raw : null;
+function b64urlBytes(s) {
+  const b = String(s).replace(/-/g, "+").replace(/_/g, "/");
+  const pad = b.length % 4 ? "=".repeat(4 - (b.length % 4)) : "";
+  const bin = atob(b + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function b64urlJson(s) {
+  return JSON.parse(new TextDecoder().decode(b64urlBytes(s)));
+}
+// Not: WebCrypto ECDSA imzayı JWS ile aynı ham (r||s) biçiminde bekler —
+// DER dönüşümü gerekmez (doğrulama: Node + Workers subtle üzerinde denendi).
+let jwksCache = null; // { at, keys }
+async function fetchJwks(env) {
+  const now = Date.now();
+  if (jwksCache && now - jwksCache.at < 3600_000) return jwksCache.keys;
+  const res = await fetch(String(env.SUPABASE_URL).replace(/\/+$/, "") + "/auth/v1/.well-known/jwks.json");
+  if (!res.ok) throw new Error("jwks " + res.status);
+  const j = await res.json();
+  jwksCache = { at: now, keys: Array.isArray(j.keys) ? j.keys : [] };
+  return jwksCache.keys;
+}
+async function verifyJwt(token, env) {
+  try {
+    if (!token || !env.SUPABASE_URL) return null;
+    const parts = String(token).split(".");
+    if (parts.length !== 3) return null;
+    const header = b64urlJson(parts[0]);
+    const payload = b64urlJson(parts[1]);
+    if (!payload.sub || !payload.exp || Number(payload.exp) * 1000 < Date.now()) return null;
+    const keys = await fetchJwks(env);
+    const jwk = keys.find((k) => !header.kid || k.kid === header.kid) || keys[0];
+    if (!jwk) return null;
+    const data = new TextEncoder().encode(parts[0] + "." + parts[1]);
+    const sig = b64urlBytes(parts[2]);
+    let algo, keyData;
+    if (jwk.kty === "RSA") {
+      algo = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
+      keyData = { kty: "RSA", n: jwk.n, e: jwk.e };
+    } else if (jwk.kty === "EC") {
+      algo = { name: "ECDSA", namedCurve: jwk.crv || "P-256" };
+      keyData = { kty: "EC", crv: jwk.crv || "P-256", x: jwk.x, y: jwk.y };
+    } else return null;
+    const key = await crypto.subtle.importKey("jwk", keyData, algo, false, ["verify"]);
+    const ok = await crypto.subtle.verify(
+      jwk.kty === "EC" ? { name: "ECDSA", hash: "SHA-256" } : algo,
+      key,
+      sig,
+      data,
+    );
+    return ok ? { sub: String(payload.sub), email: String(payload.email || "").toLowerCase() } : null;
+  } catch (e) {
+    return null;
+  }
+}
+async function getEntitlement(env, userToken, email) {
+  try {
+    if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY || !email) return null;
+    const res = await fetch(
+      String(env.SUPABASE_URL).replace(/\/+$/, "") +
+        "/rest/v1/nexus_entitlements?select=plan,status,period_end&email=eq." +
+        encodeURIComponent(email) + "&limit=1",
+      { headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + userToken } },
+    );
+    if (!res.ok) return null;
+    const rows = await res.json();
+    const row = Array.isArray(rows) ? rows[0] : null;
+    if (!row || row.status !== "active" || !PLUS_PLANS.has(row.plan)) return null;
+    if (row.period_end && Date.parse(row.period_end) < Date.now()) return null;
+    return row;
+  } catch (e) {
+    return null;
+  }
+}
+async function sha256hex(s) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(s)));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function rpcBool(env, token, fnName, body) {
+  try {
+    const res = await fetch(String(env.SUPABASE_URL).replace(/\/+$/, "") + "/rest/v1/rpc/" + fnName, {
+      method: "POST",
+      headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) return null; // RPC yoksa/erişilemezse: fail-open (RL hâlâ korur), belgeli
+    return (await res.json()) === true;
+  } catch (e) {
+    return null;
+  }
+}
+// Üyenin ait olduğu evin sahibini bulur (kendi satırları RLS ile okunabilir).
+async function getHouseholdOwnerId(env, token, sub) {
+  try {
+    const base = String(env.SUPABASE_URL).replace(/\/+$/, "");
+    const headers = { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token };
+    const mres = await fetch(base + "/rest/v1/household_members?user_id=eq." + encodeURIComponent(sub) + "&select=household_id&limit=5", { headers });
+    if (!mres.ok) return null;
+    const rows = await mres.json();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!row.household_id) continue;
+      const hres = await fetch(base + "/rest/v1/households?id=eq." + encodeURIComponent(row.household_id) + "&select=created_by&limit=1", { headers });
+      if (!hres.ok) continue;
+      const hrows = await hres.json();
+      const owner = Array.isArray(hrows) && hrows[0] ? String(hrows[0].created_by || "") : "";
+      if (owner && owner !== sub) return owner;
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
 }
 
-function parseByokHeaders(req) {
-  const provider = (req.headers.get("X-Nexus-Byok-Provider") || "").trim().toLowerCase();
-  const key = (req.headers.get("X-Nexus-Byok-Key") || "").trim();
-  if (!provider || !key) return null;
-  const cfg = FALLBACKS.find((f) => f.env.toLowerCase() === provider);
-  if (!cfg) return { provider, key: "", cfg: null, invalidProvider: true };
-  return { provider, key, cfg, invalidProvider: false };
+// 1 kredi tüketmeyi dener. Döndürür: { allowed, plan: premium|free }
+async function consumeQuota(env, req, user) {
+  if (user && env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
+    const token = req.headers.get("Authorization").slice(7).trim();
+    const ent = await getEntitlement(env, token, user.email);
+    if (ent) {
+      const ok = await rpcBool(env, token, "nexus_ai_consume", { p_plan: ent.plan, p_monthly: true });
+      return { allowed: ok !== false, plan: "premium" };
+    }
+    // Family havuzu: ev sahibi Aile aboneliğine sahipse sayaç ev sahibinden düşer (RPC doğrular).
+    const ownerId = await getHouseholdOwnerId(env, token, user.sub);
+    if (ownerId) {
+      const famOk = await rpcBool(env, token, "nexus_ai_consume_family", { p_owner: ownerId });
+      if (famOk === true) return { allowed: true, plan: "premium" };
+      if (famOk === false) {
+        // Havuz doldu ya da Aile yetkisi yok: ücretsiz günlük hak hâlâ geçerli.
+      }
+    }
+    const freeOk = await rpcBool(env, token, "nexus_ai_consume", { p_plan: "free", p_monthly: false });
+    return { allowed: freeOk !== false, plan: "free" };
+  }
+  // Anonim: IP günlük tavanı (KV varsa). KV yazma kotası free planda sınırlı olduğundan
+  // hata durumunda RL'ye düşülür; sayaç IP'nin hash'idir, kişisel veri saklanmaz.
+  if (env.QUOTA) {
+    try {
+      const ip = req.headers.get("cf-connecting-ip") || "unknown";
+      const day = new Date().toISOString().slice(0, 10);
+      const key = "anon:" + (await sha256hex(ip + "|" + day)).slice(0, 32);
+      const used = parseInt((await env.QUOTA.get(key)) || "0", 10) || 0;
+      if (used >= FREE_DAILY) return { allowed: false, plan: "free" };
+      await env.QUOTA.put(key, String(used + 1), { expirationTtl: 172800 });
+      return { allowed: true, plan: "free" };
+    } catch (e) {
+      return { allowed: true, plan: "free" };
+    }
+  }
+  return { allowed: true, plan: "free" };
 }
 
 function cleanReply(text) {
@@ -144,26 +291,26 @@ export default {
     const o = req.headers.get("Origin") || "";
     const h = {
       "Access-Control-Allow-Origin": originAllowed(o) ? (o === "null" ? "*" : o) : ORIGINS[0],
-      "Access-Control-Allow-Headers": "content-type, X-Nexus-Byok-Provider, X-Nexus-Byok-Key, X-Nexus-Plan",
+      "Access-Control-Allow-Headers": "content-type, authorization",
       "Vary": "Origin",
     };
     if (req.method === "OPTIONS") return new Response(null, { headers: h });
     if (req.method !== "POST" || !originAllowed(o)) return new Response("forbidden", { status: 403, headers: h });
     const path = new URL(req.url).pathname;
     const isStt = path === "/stt" || path === "/stt/";
-    const plan = parsePlanHeader(req);
-    const byok = !isStt ? parseByokHeaders(req) : null;
-    if (byok && byok.invalidProvider) {
-      return jsonResponse({ error: "invalid_byok_provider" }, 400, h);
-    }
-    const isByok = Boolean(byok && byok.cfg && byok.key);
     // Kötü niyetli spam koruması: IP başına dakikada 15 istek. Normal sohbet bunun çok altındadır; yerel komutlar zaten Worker'a gelmez.
-    // BYOK istekleri NEXUS kotasından düşülmez.
-    if (!isByok && env.RL) {
-      const rlKey = (req.headers.get("cf-connecting-ip") || "unknown") + (plan ? `:${plan}` : "");
+    if (env.RL) {
+      const rlKey = req.headers.get("cf-connecting-ip") || "unknown";
       const rl = await env.RL.limit({ key: rlKey });
-      if (!rl.success) return jsonResponse({ reply: "", ...(plan ? { plan } : {}) }, 429, h);
+      if (!rl.success) return jsonResponse({ reply: "", error: "rate_limited" }, 429, h);
     }
+    // Sunucu taraflı kota: doğrulanmış oturum (varsa) + atomik RPC; anonimde IP günlük tavanı.
+    // STT de 1 kredi tüketir (Whisper nöron maliyeti sohbetten yüksektir).
+    const authHeader = req.headers.get("Authorization") || "";
+    const user = authHeader.startsWith("Bearer ") ? await verifyJwt(authHeader.slice(7).trim(), env) : null;
+    const quota = await consumeQuota(env, req, user);
+    if (!quota.allowed) return jsonResponse({ reply: "", error: "quota_exceeded", plan: quota.plan }, 429, h);
+    const plan = quota.plan;
     // Ses → metin: ses kaydı burada işlenir, saklanmaz; yalnızca metin döner.
     if (isStt) return transcribeRequest(req, env, h);
     let b;
@@ -181,22 +328,6 @@ export default {
     const langDirective = targetLang === "Turkish" ? FACTS.tr : (FACTS.en + (targetLang && targetLang !== "English" ? `\nCRITICAL LANGUAGE INSTRUCTION: The user selected ${targetLang}. You must strictly and fluently reply in ${targetLang} only. All greetings, advice and explanations must be in ${targetLang}.` : "\nReply in English."));
     const full = [{ role: "system", content: langDirective + "\n" + KNOW + ctx }, ...msgs];
     let reply = "", via = "";
-    if (isByok) {
-      try {
-        reply = await chatWithFallback(
-          {
-            name: byok.cfg.env,
-            url: byok.cfg.url,
-            apiKey: byok.key,
-            model: env[byok.cfg.env + "_MODEL"] || byok.cfg.model,
-          },
-          full
-        );
-        if (reply) via = byok.provider;
-      } catch (e) { reply = ""; }
-      if (!reply) return jsonResponse({ reply: "", byok: true, ...(plan ? { plan } : {}) }, 502, h);
-      return jsonResponse({ reply: cleanReply(reply), via, byok: true, ...(plan ? { plan } : {}) }, 200, h);
-    }
     // 1) Workers AI (anahtarsız, hesabın içinde) — her zaman ilk sırada.
     try {
       const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: full, max_tokens: 380, temperature: 0.6 });

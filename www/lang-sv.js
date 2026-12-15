@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dagar", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7 dagars gratis provperiod", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Prova gratis i 7 dagar", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Gratis i 7 dagar, sedan endast \u20ba3999,99 per \u00e5r.Avbryt n\u00e4r som helst.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Gratis i 7 dagar, sedan endast \u20ba3999,99 per \u00e5r.Avbryt n\u00e4r som helst.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": funktion som inte st\u00f6ds", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Lighting Master", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI energibesparing", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Kan l\u00e4ggas till via Home Assistant f\u00f6r tillf\u00e4llet;direkt lokalt l\u00e4ge kommer snart", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Ser ut att vara \u00f6ppen just nu.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Inga v\u00e4ntande inbjudningar just nu.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/m\u00e5n", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/m\u00e5n", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "3999,99 \u20ba/\u00e5r", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/m\u00e5n", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Hantera / Avbryt prenumeration", // EN: Manage / Cancel Subscription

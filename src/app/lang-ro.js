@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 zile", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Prob\u0103 gratuit\u0103 de 7 zile", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "\u00cencerca\u021bi gratuit timp de 7 zile", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Gratuit timp de 7 zile, apoi doar 3999,99 \u20ba pe an.Anula\u021bi oric\u00e2nd.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Gratuit timp de 7 zile, apoi doar 3999,99 \u20ba pe an.Anula\u021bi oric\u00e2nd.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": func\u021bie neacceptat\u0103", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Maestru de iluminare AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Economie de energie AI", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Poate fi ad\u0103ugat prin Home Assistant pentru moment;modul local direct va veni \u00een cur\u00e2nd", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Pare a fi deschis chiar acum.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Nu exist\u0103 invita\u021bii \u00een a\u0219teptare momentan.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "333,33 \u20ba/lun\u0103", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "333,33 \u20ba/lun\u0103", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "3999,99 \u20ba/an", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/lun\u0103", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Gestiona\u021bi/Anula\u021bi abonamentul", // EN: Manage / Cancel Subscription

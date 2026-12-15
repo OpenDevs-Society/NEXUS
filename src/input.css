@@ -1,6 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
+@source "../src/app/**/*.html";
+@source "../src/app/**/*.js";
+@source "../www/*.html";
 
 /* NEXUS Custom Styles */
 @layer base {

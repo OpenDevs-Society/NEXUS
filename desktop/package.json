@@ -25,7 +25,7 @@
     "hap-nodejs": "^0.14.3"
   },
   "devDependencies": {
-    "electron": "45.2.1",
+    "electron": "45.7.0",
     "electron-builder": "26.18.0"
   },
   "overrides": {
@@ -45,6 +45,7 @@
       "i18n.cjs",
       "preload.cjs",
       "ssdp.cjs",
+      "piper.cjs",
       "auth-preload.cjs",
       "kit/**/*",
       "resources/**/*",

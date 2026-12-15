@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dni", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7-dniowy bezp\u0142atny okres pr\u00f3bny", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Wypr\u00f3buj za darmo przez 7 dni", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Bezp\u0142atnie przez 7 dni, a potem tylko 3999,99 GBP rocznie.Anuluj w dowolnym momencie.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Bezp\u0142atnie przez 7 dni, a potem tylko 3999,99 GBP rocznie.Anuluj w dowolnym momencie.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": nieobs\u0142ugiwana funkcja", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Mistrz o\u015bwietlenia AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Oszcz\u0119dno\u015b\u0107 energii AI", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Na razie mo\u017cna je doda\u0107 za pomoc\u0105 Home Assistant;bezpo\u015bredni tryb lokalny ju\u017c wkr\u00f3tce", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Wygl\u0105da na to, \u017ce jest teraz otwarty.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "W tej chwili nie ma \u017cadnych oczekuj\u0105cych zaprosze\u0144.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "333,33 \u20ba/mies", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "333,33 \u20ba/mies", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "3999,99 \u20ba/rok", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/mies", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Zarz\u0105dzaj / anuluj subskrypcj\u0119", // EN: Manage / Cancel Subscription

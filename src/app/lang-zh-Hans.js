@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7\u5929", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7 \u5929\u514d\u8d39\u8bd5\u7528", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "\u514d\u8d39\u8bd5\u7528 7 \u5929", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "\u514d\u8d39 7 \u5929\uff0c\u7136\u540e\u6bcf\u5e74\u4ec5\u9700 \u20ba3999.99\u3002\u968f\u65f6\u53d6\u6d88\u3002", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "\u514d\u8d39 7 \u5929\uff0c\u7136\u540e\u6bcf\u5e74\u4ec5\u9700 \u20ba3.999,99\u3002\u968f\u65f6\u53d6\u6d88\u3002", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": \u4e0d\u652f\u6301\u7684\u529f\u80fd", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI\u706f\u5149\u5927\u5e08", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "\u4eba\u5de5\u667a\u80fd\u8282\u80fd", // EN: AI Energy Saving
@@ -2948,8 +2948,8 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "\u76ee\u524d\u53ef\u4ee5\u901a\u8fc7Home Assistant\u6dfb\u52a0\uff1b\u76f4\u63a5\u672c\u5730\u6a21\u5f0f\u5373\u5c06\u63a8\u51fa", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "\u770b\u6765\u73b0\u5728\u662f\u5f00\u653e\u7684\u3002", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "\u76ee\u524d\u6ca1\u6709\u5f85\u5904\u7406\u7684\u9080\u8bf7\u3002", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333.33/\u6708", // EN: ₺333.33/mo
-    "\u20ba3999,99/y\u0131l": "\u20ba3999.99/\u5e74", // EN: ₺3999.99/yr
+    "\u20ba333,33/ay": "\u20ba333,33/\u6708", // EN: ₺333,33/mo
+    "\u20ba3999,99/y\u0131l": "\u20ba3.999,99/\u5e74", // EN: ₺3.999,99/yr
     "\u20ba{0}/ay": "\u20ba{0}/\u6708", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "\u7ba1\u7406/\u53d6\u6d88\u8ba2\u9605", // EN: Manage / Cancel Subscription
     "D\u00f6nem sonunda iptal et": "\u671f\u672b\u53d6\u6d88", // EN: Cancel at period end

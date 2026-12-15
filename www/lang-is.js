@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dagar", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7 daga \u00f3keypis prufu\u00e1skrift", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Pr\u00f3fa\u00f0u \u00f3keypis \u00ed 7 daga", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "\u00d3keypis \u00ed 7 daga, s\u00ed\u00f0an a\u00f0eins \u20ba3999,99 \u00e1 \u00e1ri. H\u00e6tta hven\u00e6r sem er.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "\u00d3keypis \u00ed 7 daga, s\u00ed\u00f0an a\u00f0eins \u20ba3999,99 \u00e1 \u00e1ri. H\u00e6tta hven\u00e6r sem er.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": ekki studd virkni", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI l\u00fdsingarmeistari", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI orkusparna\u00f0ur", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "M\u00e1 b\u00e6ta vi\u00f0 \u00ed gegnum Home Assistant fyrir n\u00fana; beinn sta\u00f0bundinn h\u00e1ttur kemur flj\u00f3tlega", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Vir\u00f0ist vera opi\u00f0 n\u00fana.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Engar bi\u00f0andi bo\u00f0sendingar n\u00fana.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/m\u00e1n", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/m\u00e1n", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/\u00e1r", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/m\u00e1n", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Stj\u00f3rna / H\u00e6tta vi\u00f0 \u00e1skrift", // EN: Manage / Cancel Subscription

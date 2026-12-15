@@ -225,6 +225,10 @@
       <input id="chat-input" class="flex-grow self-stretch border-none focus:ring-0 text-sm font-medium text-gray-700 bg-transparent placeholder-gray-500" placeholder="Nasıl yardımcı olabilirim?" type="text" onkeypress="handleKeyPress(event)"/>
 
       <div class="flex items-center space-x-4 pr-1">
+        <!-- Sesli yanıt aç/kapa: motor yoksa düğme gizli kalır (nexus-speech.js available()) -->
+        <button id="chat-speech" class="nx-tap text-gray-600 hover:text-gray-800 transition-colors hidden" aria-label="Sesli yanıt" aria-pressed="false" onclick="nxSpeechToggle()">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
+        </button>
         <!-- Mic: sesli giriş (tarayıcı konuşma tanıması veya MediaRecorder + Worker Whisper) -->
         <button id="chat-mic" class="nx-tap text-gray-600 hover:text-gray-800 transition-colors" aria-label="Sesle yaz" aria-pressed="false" onclick="nxVoiceToggle()">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
@@ -241,6 +245,7 @@
 
 <script src="js/lucide.js"></script>
 <script src="nexus-voice.js"></script>
+<script src="nexus-speech.js"></script>
 <script>
   /* ---------- Gerçek sohbet geçmişi + günlük AI puan sayacı ---------- */
   var CHAT_KEY = 'nexusChatHistory';
@@ -495,6 +500,8 @@
 
       var bubbleEl = appendAiBubble(cleanText, finalWidget);
       persistMessage('ai', cleanText); // Save clean text to history
+      // Sesli yanıt açıksa yanıtı seslendir (Piper varsa Piper, yoksa tarayıcı sesi)
+      if (window.nexusSpeech && window.nexusSpeech.enabled()) window.nexusSpeech.speak(cleanText);
       // Yanıt geldi: kısa iki nota onay (hata notu ayrıca 'error' çalar)
       if (window.nexusFeedback) window.nexusFeedback.play('success');
       scrollToBottom();
@@ -619,6 +626,28 @@
     return true;
   }
 
+  /* Sesli yanıt düğmesi: konuşma motoru (tarayıcı sesi ya da masaüstü Piper köprüsü)
+     yoksa düğme gizli kalır; varsa tercihi nexus-speech.js saklar (anahtarsız, sunucusuz). */
+  function nxPaintSpeechToggle() {
+    var btn = document.getElementById('chat-speech');
+    if (!btn || !window.nexusSpeech) return;
+    if (!window.nexusSpeech.available()) return;
+    btn.classList.remove('hidden');
+    var on = window.nexusSpeech.enabled();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('text-[#4C7DFF]', on);
+    btn.classList.toggle('text-gray-600', !on);
+    btn.setAttribute('aria-label', window.nexusT ? nexusT('Sesli yanıt', 'Spoken replies') : 'Sesli yanıt');
+  }
+  function nxSpeechToggle() {
+    if (!window.nexusSpeech) return;
+    var on = window.nexusSpeech.toggle();
+    nxPaintSpeechToggle();
+    if (on) {
+      window.nexusSpeech.speak(window.nexusT ? nexusT('Sesli yanıt açıldı.', 'Spoken replies on.') : 'Sesli yanıt açıldı.');
+    }
+  }
+
   /* Sayfa açılışı: ?chat=<id> varsa geçmişi geri yükle, yoksa yeni konuşma */
   (function initChat() {
     // Karşılamayı kullanıcının adıyla kişiselleştir (gerçek veri: nexusUserName)
@@ -655,6 +684,7 @@
     }
     function run() {
       syncAttachMenuLang();
+      if (typeof nxPaintSpeechToggle === 'function') nxPaintSpeechToggle();
       renderModes();
       updateInputLock();
       var autoSent = autoSendIncomingPrompt();

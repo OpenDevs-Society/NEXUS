@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 \u1240\u1296\u127d", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "\u12e8 7-\u1240\u1295 \u1290\u133b \u1219\u12a8\u122b", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "\u1208 7 \u1240\u1293\u1275 \u1260\u1290\u133b \u12ed\u121e\u12ad\u1229", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "\u1208 7 \u1240\u1293\u1275 \u1290\u1343\u1363 \u12a8\u12da\u12eb \u1260\u12d3\u1218\u1275 \u20ba3999.99 \u1265\u127b\u1362 \u1260\u121b\u1295\u129b\u12cd\u121d \u130a\u12dc \u1230\u122d\u12dd\u1362", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "\u1208 7 \u1240\u1293\u1275 \u1290\u1343\u1363 \u12a8\u12da\u12eb \u1260\u12d3\u1218\u1275 \u20ba3.999,99 \u1265\u127b\u1362 \u1260\u121b\u1295\u129b\u12cd\u121d \u130a\u12dc \u1230\u122d\u12dd\u1362", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": "\u12e8\u121b\u12ed\u12f0\u1308\u134d \u1270\u130d\u1263\u122d", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI \u1218\u1265\u122b\u1275 \u121b\u1235\u1270\u122d", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI \u12e8\u1283\u12ed\u120d \u1241\u1320\u1263", // EN: AI Energy Saving
@@ -2948,8 +2948,8 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "\u1208\u12a0\u1201\u1295 \u1260\u1218\u1290\u123b \u1228\u12f3\u1275 \u1260\u12a9\u120d \u120a\u1273\u12a8\u120d \u12ed\u127d\u120b\u120d; \u1240\u1325\u1270\u129b \u12e8\u12a0\u12ab\u1263\u1262 \u1201\u1290\u1273 \u1260\u1245\u122d\u1261 \u12ed\u1218\u1323\u120d", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "\u12a0\u1201\u1295 \u12e8\u1270\u12a8\u1348\u1270 \u12ed\u1218\u1235\u120b\u120d\u1362", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "\u12a0\u1201\u1295 \u121d\u1295\u121d \u1260\u1218\u1320\u1263\u1260\u1245 \u120b\u12ed \u12eb\u1209 \u130d\u1265\u12e3\u12ce\u127d \u12e8\u1209\u121d\u1362", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba33.33 / \u12c8\u122d", // EN: ₺333.33/mo
-    "\u20ba3999,99/y\u0131l": "\u20ba3999.99 / \u1260\u12d3\u1218\u1275", // EN: ₺3999.99/yr
+    "\u20ba333,33/ay": "\u20ba33.33 / \u12c8\u122d", // EN: ₺333,33/mo
+    "\u20ba3999,99/y\u0131l": "\u20ba3.999,99 / \u1260\u12d3\u1218\u1275", // EN: ₺3.999,99/yr
     "\u20ba{0}/ay": "\u20ba{0} / \u12c8\u122d", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "\u12e8\u12f0\u1295\u1260\u129d\u1290\u1275 \u121d\u12dd\u1308\u1263\u1295 \u12eb\u1235\u1270\u12f3\u12f5\u1229 / \u1230\u122d\u12dd", // EN: Manage / Cancel Subscription
     "D\u00f6nem sonunda iptal et": "\u1260\u12c8\u122d \u12a0\u1260\u1263 \u1218\u1328\u1228\u123b \u120b\u12ed \u1230\u122d\u12dd", // EN: Cancel at period end

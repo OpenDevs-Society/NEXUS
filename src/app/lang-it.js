@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 giorni", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Prova gratuita di 7 giorni", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Prova gratuita per 7 giorni", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Gratis per 7 giorni, poi solo \u20ba3999,99 all'anno.Annulla in qualsiasi momento.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Gratis per 7 giorni, poi solo \u20ba3999,99 all'anno.Annulla in qualsiasi momento.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": funzione non supportata", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Maestro dell'illuminazione AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Risparmio energetico dell'intelligenza artificiale", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Per ora pu\u00f2 essere aggiunto tramite Home Assistant;la modalit\u00e0 locale diretta sar\u00e0 presto disponibile", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Sembra essere aperto in questo momento.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Nessun invito in sospeso al momento.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/mese", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/mese", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/anno", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/mese", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Gestisci/Annulla abbonamento", // EN: Manage / Cancel Subscription

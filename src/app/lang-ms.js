@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 hari", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Percubaan percuma 7 hari", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Cuba percuma selama 7 hari", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Percuma selama 7 hari, kemudian hanya \u20ba3999.99 setahun. Boleh batal bila-bila masa.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Percuma selama 7 hari, kemudian hanya \u20ba3.999,99 setahun. Boleh batal bila-bila masa.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": fungsi tidak disokong", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI Pencahayaan Utama", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI Penjimatan Tenaga", // EN: AI Energy Saving
@@ -2948,8 +2948,8 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Boleh ditambah melalui Home Assistant buat masa ini; mod tempatan langsung akan datang tidak lama lagi", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Nampaknya terbuka sekarang.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Tiada jemputan yang tertunda buat masa ini.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333.33/bulan", // EN: ₺333.33/mo
-    "\u20ba3999,99/y\u0131l": "\u20ba3999.99/tahun", // EN: ₺3999.99/yr
+    "\u20ba333,33/ay": "\u20ba333,33/bulan", // EN: ₺333,33/mo
+    "\u20ba3999,99/y\u0131l": "\u20ba3.999,99/tahun", // EN: ₺3.999,99/yr
     "\u20ba{0}/ay": "\u20ba{0}/bulan", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Urus / Batalkan Langganan", // EN: Manage / Cancel Subscription
     "D\u00f6nem sonunda iptal et": "Batalkan pada hujung tempoh", // EN: Cancel at period end

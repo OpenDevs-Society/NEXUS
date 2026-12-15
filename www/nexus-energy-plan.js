@@ -66,9 +66,11 @@
     var p = load();
     var body = document.getElementById("plan-card-body");
     if (!p) {
+      var hasSamples = (get(HIST, []) || []).length > 0;
       body.innerHTML =
         '<p class="text-sm font-medium text-slate-500 dark:text-slate-300">' + tr("Aylık hedef koy, aşımı gör. Kontroller gerçek ölçümlerden yapılır.", "Set a monthly goal and see overruns. Checks use real meter readings.") + "</p>" +
-        '<button type="button" onclick="window.nexusEnergyPlan.openSheet()" class="mt-3 w-full py-3 rounded-xl bg-[#4C7DFF] text-white font-bold text-sm active:scale-[0.98] transition-transform">' + tr("İzleme Planı Kur", "Create a Monitoring Plan") + "</button>";
+        '<button type="button" onclick="window.nexusEnergyPlan.openSheet()" class="mt-3 w-full py-3 rounded-xl bg-[#4C7DFF] text-white font-bold text-sm active:scale-[0.98] transition-transform">' + tr("İzleme Planı Kur", "Create a Monitoring Plan") + "</button>" +
+        (hasSamples ? '<button type="button" onclick="window.nexusEnergyPlan.exportCsv()" class="mt-2 w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs active:scale-[0.98] transition-transform">' + tr("Ölçümleri CSV indir", "Download readings as CSV") + "</button>" : "");
     } else {
       var pr = progress();
       var unit = budgetUnitLabel(p);
@@ -95,6 +97,7 @@
         '<div class="mt-3 flex gap-2">' +
           '<button type="button" onclick="window.nexusEnergyPlan.openSheet()" class="flex-1 py-2.5 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] font-bold text-xs active:scale-[0.98] transition-transform">' + tr("Düzenle", "Edit") + "</button>" +
           '<button type="button" onclick="window.nexusEnergyPlan.sendToChat()" class="flex-1 py-2.5 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] font-bold text-xs active:scale-[0.98] transition-transform">' + tr("Asistana Gönder", "Send to Assistant") + "</button>" +
+          '<button type="button" onclick="window.nexusEnergyPlan.exportCsv()" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 font-bold text-xs active:scale-[0.98] transition-transform">' + tr("CSV", "CSV") + "</button>" +
           '<button type="button" onclick="window.nexusEnergyPlan.remove()" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 font-bold text-xs active:scale-[0.98] transition-transform">' + tr("Sil", "Delete") + "</button>" +
         "</div>";
     }
@@ -187,6 +190,42 @@
 
   function pickDevices() { location.href = "nexus-energy-devices.html"; }
 
+  // ---------- Dışa aktarım (CSV): gerçek ölçüm örnekleri, uydurma yok ----------
+  function buildCsv(samples) {
+    var rows = samples || [];
+    var names = [];
+    rows.forEach(function (s) {
+      (s.d || []).forEach(function (x) { if (names.indexOf(x[0]) === -1) names.push(x[0]); });
+    });
+    function q(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+    var head = ["time_iso", "epoch_ms", "total_w"].concat(names.map(function (n) { return "w:" + n; }));
+    var lines = [head.map(q).join(",")];
+    rows.forEach(function (s) {
+      var byName = {};
+      (s.d || []).forEach(function (x) { byName[x[0]] = x[1]; });
+      var cells = [new Date(s.t).toISOString(), String(s.t), String(s.w)];
+      names.forEach(function (n) { cells.push(byName[n] == null ? "" : String(byName[n])); });
+      lines.push(cells.map(q).join(","));
+    });
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  function exportCsv() {
+    var samples = get(HIST, []);
+    if (!samples.length) {
+      if (window.nexusToast) window.nexusToast(tr("Dışa aktarılacak ölçüm yok; cihazlar ölçüm ürettikçe liste oluşur.", "No readings to export yet; readings appear as devices are measured."), { type: "info", duration: 2600, key: "plan" });
+      return;
+    }
+    var blob = new Blob([buildCsv(samples)], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nexus-energy-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) {} }, 4000);
+  }
+
   function remove() {
     clearPlan();
     renderCard();
@@ -248,6 +287,7 @@
   window.nexusEnergyPlan = {
     openSheet: openSheet, next: next, back: back, doSave: doSave,
     sendToChat: sendToChat, pickDevices: pickDevices, remove: remove, renderCard: renderCard,
+    buildCsv: buildCsv, exportCsv: exportCsv,
   };
 
   function boot() {

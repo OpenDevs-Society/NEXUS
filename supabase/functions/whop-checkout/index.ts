@@ -11,6 +11,12 @@ const PLANS: Record<string, Record<string, string>> = {
   TRY: { "Aylık": "plan_fAMBHwTVE0hR2", "Yıllık": "plan_UEXO1F5mjIgWB" },
   USD: { "Aylık": "plan_HIySYESquBqlg", "Yıllık": "plan_XlA3SacShoiJU" },
 };
+// Aile planı ortam değişkeninden ("plan_xxx:USD,plan_yyy:TRY"); yoksa satış kapalı.
+const FAMILY_PLANS: Record<string, string> = {};
+for (const part of String(Deno.env.get("NEXUS_FAMILY_PLAN_IDS") || "").split(",")) {
+  const [id, cur] = part.trim().split(":");
+  if (id && (cur === "TRY" || cur === "USD")) FAMILY_PLANS[cur] = id;
+}
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -64,7 +70,7 @@ Deno.serve(async (req) => {
   let body: { plan?: string; currency?: string } = {};
   try { body = await req.json(); } catch { body = {}; }
   const currency = body.currency === "USD" ? "USD" : "TRY";
-  const planId = PLANS[currency][String(body.plan || "")];
+  const planId = PLANS[currency][String(body.plan || "")] || (String(body.plan || "") === "Aile" ? FAMILY_PLANS[currency] : "");
   if (!planId) return json({ error: "unknown_plan" }, 400);
 
   let token = "";

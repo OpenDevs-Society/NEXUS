@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dit\u00eb", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "Prov\u00eb falas 7-ditore", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Provoni falas p\u00ebr 7 dit\u00eb", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Fal\u00eb 7 dit\u00eb, pastaj vet\u00ebm \u20ba3999.99 n\u00eb vit. Anuloni n\u00eb \u00e7do koh\u00eb.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Fal\u00eb 7 dit\u00eb, pastaj vet\u00ebm \u20ba3.999,99 n\u00eb vit. Anuloni n\u00eb \u00e7do koh\u00eb.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": funksion i pa mb\u00ebshtetur", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "Mjesht\u00ebr i Ndri\u00e7imit AI", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "Kursim Energie AI", // EN: AI Energy Saving
@@ -2948,8 +2948,8 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Mund t\u00eb shtohet p\u00ebrmes Home Assistant p\u00ebr tani; modaliteti direkt lokal vjen s\u00eb shpejti", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "Duket se \u00ebsht\u00eb i hapur tani.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "Nuk ka ftesa n\u00eb pritje tani.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333.33/muaj", // EN: ₺333.33/mo
-    "\u20ba3999,99/y\u0131l": "\u20ba3999.99/vit", // EN: ₺3999.99/yr
+    "\u20ba333,33/ay": "\u20ba333,33/muaj", // EN: ₺333,33/mo
+    "\u20ba3999,99/y\u0131l": "\u20ba3.999,99/vit", // EN: ₺3.999,99/yr
     "\u20ba{0}/ay": "\u20ba{0}/muaj", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "Menaxho / Anulo Abonimin", // EN: Manage / Cancel Subscription
     "D\u00f6nem sonunda iptal et": "Anulo n\u00eb fund t\u00eb periudh\u00ebs", // EN: Cancel at period end

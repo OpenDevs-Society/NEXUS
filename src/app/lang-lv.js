@@ -699,7 +699,7 @@ window.NEXUS_LANG = {
     "7 g\u00fcn": "7 dienas", // EN: 7 days
     "7 g\u00fcn \u00fccretsiz deneme": "7 dienu bezmaksas izm\u0113\u0123in\u0101jums", // EN: 7-day free trial
     "7 g\u00fcn \u00fccretsiz deneyin": "Izm\u0113\u0123iniet bez maksas 7 dienas", // EN: Try free for 7 days
-    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3999.99. \u0130stedi\u011finiz zaman iptal edin.": "Bezmaksas 7 dienas, p\u0113c tam tikai \u20ba3999.99 gad\u0101. Atcelt jebkur\u0101 laik\u0101.", // EN: Free for 7 days, then only ₺3999.99 per year. Cancel anytime.
+    "7 g\u00fcn \u00fccretsiz, sonra y\u0131lda yaln\u0131zca \u20ba3.999,99. \u0130stedi\u011finiz zaman iptal edin.": "Bezmaksas 7 dienas, p\u0113c tam tikai \u20ba3.999,99 gad\u0101. Atcelt jebkur\u0101 laik\u0101.", // EN: Free for 7 days, then only ₺3.999,99 per year. Cancel anytime.
     ": desteklenmeyen i\u015flev": ": neatbalst\u012bta funkcija", // EN: : unsupported function
     "AI Ayd\u0131nlatma Ustas\u0131": "AI apgaismojuma meistars", // EN: AI Lighting Master
     "AI Enerji Tasarrufu": "AI ener\u0123ijas taup\u012b\u0161ana", // EN: AI Energy Saving
@@ -2948,7 +2948,7 @@ window.NEXUS_LANG = {
     "\u015eimdilik Home Assistant \u00fczerinden eklenebilir; do\u011frudan yerel mod yak\u0131nda": "Pa\u0161laik var pievienot caur Home Assistant; tie\u0161s lok\u0101lais re\u017e\u012bms dr\u012bzum\u0101", // EN: Can be added through Home Assistant for now; direct local mode coming soon
     "\u015eu an a\u00e7\u0131k g\u00f6r\u00fcn\u00fcyor.": "\u0160obr\u012bd, \u0161\u0137iet, ir atv\u0113rts.", // EN: Appears to be open right now.
     "\u015eu an bekleyen davet yok.": "\u0160obr\u012bd nav gaido\u0161u uzaicin\u0101jumu.", // EN: No pending invites right now.
-    "\u20ba333.33/ay": "\u20ba333,33/m\u0113n.", // EN: ₺333.33/mo
+    "\u20ba333,33/ay": "\u20ba333,33/m\u0113n.", // EN: ₺333,33/mo
     "\u20ba3999,99/y\u0131l": "\u20ba3999,99/gad\u0101", // EN: ₺3999.99/yr
     "\u20ba{0}/ay": "\u20ba{0}/m\u0113n.", // EN: ₺{0}/mo
     "Aboneli\u011fi Y\u00f6net / \u0130ptal Et": "P\u0101rvald\u012bt / Atcelt abonementu", // EN: Manage / Cancel Subscription

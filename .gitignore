@@ -59,6 +59,10 @@ mobile-app/www/cloud-config.js
 # Desktop app build output
 desktop/node_modules/
 desktop/dist/
+# Piper ikilisi + sesleri: prepare-piper.cjs indirir, repoya girmez (~200 MB)
+desktop/resources/piper/bin/
+desktop/resources/piper/voices/
+desktop/resources/piper/_download/
 desktop/app/
 # Doğrulama/kanıt derlemeleri (yerel; bozuk sürümün yeniden üretilmesi için çalıştırılır)
 desktop/dist-*/
