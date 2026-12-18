@@ -1102,8 +1102,8 @@ window.nexusCopy = function (text) {
 })();
 
 // Anonim hata raporlama (issue #15): window.onerror + yakalanmamış promise → client-error Edge
-// Function; varsayılan AÇIK, otomatik. Kişisel veri yok (sayfa, sürüm, platform, mesaj). Ayarlardan
-// kapatılabilir: nexusSetItem('nexusErrorReporting', 'off').
+// Function; varsayılan KAPALI (opt-in) — yalnızca kullanıcı Ayarlar → Hata Raporu'nu açarsa
+// (nexusErrorReporting === 'on') buluta gönderilir. Kişisel veri yok (sayfa, sürüm, platform, mesaj).
 // Aynı kayıt ayrıca yerel günlüğe (nexusErrorLog, son 50) yazılır: yalnız bu cihazda kalır,
 // buluta/yedeğe girmez (cloud-sync STATE_EXCLUDE); yalnızca cihazda tutulur.
 (function () {
@@ -1135,7 +1135,7 @@ window.nexusCopy = function (text) {
         log.push({ at: new Date().toISOString(), page: entry.page, version: entry.version, platform: entry.platform, message: entry.message });
         nexusSetItem(LOG_KEY, JSON.stringify(log.slice(-LOG_MAX)));
       } catch (e3) { /* kota dolu: günlük atlanır */ }
-      if (nexusGetItem('nexusErrorReporting') === 'off') return;
+      if (nexusGetItem('nexusErrorReporting') !== 'on') return;
       if (!window.NEXUS_CLOUD || !NEXUS_CLOUD.url || sent >= 5) return; // oturum başına en fazla 5
       sent++;
       fetch(NEXUS_CLOUD.url.replace(/\/$/, '') + '/functions/v1/client-error', {

@@ -46,22 +46,48 @@ export function escapeHtml(s: string): string {
 
 export function buildMessage(title: string, detail: string, lang: "en" | "tr") {
   const label = lang === "en" ? "Alert" : "Uyarı";
+  const footer =
+    lang === "en"
+      ? "This is an automatic notification from NEXUS. Device commands always stay on your local network."
+      : "Bu, NEXUS'tan gönderilen otomatik bir bildirimdir. Cihaz komutları her zaman yerel ağınızda kalır.";
+  const siteLabel = lang === "en" ? "Open nexus-smarthome.pages.dev" : "nexus-smarthome.pages.dev'i aç";
   // Konu satırı tek satırdır: CR/LF (ve U+2028/2029) boşluğa çevrilir (başlık enjeksiyonu savunması).
   const subject = "NEXUS · " + title.replace(/[\r\n\u2028\u2029]+/g, " ");
   const text = [title, detail].filter(Boolean).join("\n") || label;
+  // Marka tutarlı şablon: tablo düzeni + satır içi CSS (e-posta istemcisi uyumluluğu),
+  // marka rengi #4C7DFF, üstte NEXUS söz markası, altta açıklama + site bağlantısı.
+  // Not: SVG logo bilinçli kullanılmaz — Gmail/Outlook SVG'yi engeller.
   const html =
-    '<div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px">' +
-    '<p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b">NEXUS · ' +
+    '<div style="margin:0;padding:0;background:#f4f6fb">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:24px 12px">' +
+    '<tr><td align="center">' +
+    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border:1px solid #e6e8f0;border-radius:16px;overflow:hidden">' +
+    '<tr><td style="height:4px;background:linear-gradient(90deg,#8b7bff,#4C7DFF,#22d3ee);font-size:0;line-height:0">&nbsp;</td></tr>' +
+    '<tr><td style="padding:28px 32px 8px;font-family:Inter,Arial,sans-serif">' +
+    '<p style="margin:0 0 2px;font-size:20px;font-weight:800;letter-spacing:.02em;color:#4C7DFF">NEXUS</p>' +
+    '<p style="margin:0 0 20px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b">' +
     label +
     "</p>" +
-    '<h1 style="margin:0 0 12px;font-size:20px;color:#0f172a">' +
+    '<h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:#0f172a">' +
     escapeHtml(title) +
     "</h1>" +
     (detail
-      ? '<p style="margin:0;font-size:14px;line-height:1.6;color:#334155">' +
+      ? '<p class="nx-detail" style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#334155">' +
         escapeHtml(detail) +
         "</p>"
       : "") +
+    "</td></tr>" +
+    '<tr><td style="padding:16px 32px 24px;font-family:Inter,Arial,sans-serif;border-top:1px solid #eef0f6">' +
+    '<p style="margin:0 0 8px;font-size:12px;line-height:1.6;color:#64748b">' +
+    footer +
+    "</p>" +
+    '<p style="margin:0;font-size:12px"><a href="https://nexus-smarthome.pages.dev" style="color:#4C7DFF;text-decoration:none;font-weight:600">' +
+    siteLabel +
+    "</a></p>" +
+    "</td></tr>" +
+    "</table>" +
+    "</td></tr>" +
+    "</table>" +
     "</div>";
   return { subject, text, html };
 }

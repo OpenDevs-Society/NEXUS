@@ -69,7 +69,7 @@
   // ---------- Anonim hata raporu (aç/kapa) ----------
   var reporting = document.getElementById('toggle-error-reporting');
   if (!reporting) return;
-  reporting.checked = nexusGetItem('nexusErrorReporting') !== 'off';
+  reporting.checked = nexusGetItem('nexusErrorReporting') === 'on';
   reporting.addEventListener('change', function () {
     nexusSetItem('nexusErrorReporting', reporting.checked ? 'on' : 'off');
   });

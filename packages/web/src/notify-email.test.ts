@@ -89,8 +89,8 @@ describe("notify-email — girdi sınırları", () => {
       detail: "&".repeat(9999),
     });
     const m = buildMessage(title, detail, lang);
-    // en kötü durum: her karakter 4-5 karaktere genişler (&lt; / &amp;)
-    expect(m.html.length).toBeLessThan(120 * 4 + 800 * 5 + 1000);
+    // en kötü durum: her karakter 4-5 karaktere genişler (&lt; / &amp;) + sabit şablon iskeleti
+    expect(m.html.length).toBeLessThan(120 * 4 + 800 * 5 + 2600);
     expect(m.text.length).toBe(120 + 1 + 800);
   });
 });
@@ -120,7 +120,7 @@ describe("notify-email — HTML / başlık enjeksiyonu", () => {
   });
 
   it("ayrıntı boşsa paragraf eklenmez; ikisi de boşsa metin etiketi olur", () => {
-    expect(buildMessage("T", "", "en").html).not.toContain('<p style="margin:0;font-size:14px');
+    expect(buildMessage("T", "", "en").html).not.toContain("nx-detail");
     const m = buildMessage("", "", "en");
     expect(m.text).toBe("Alert");
     expect(buildMessage("", "", "tr").text).toBe("Uyarı");
