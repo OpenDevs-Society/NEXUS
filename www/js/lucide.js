@@ -74,7 +74,7 @@
       });
     }
     const svgElement = createElement$1([tag, iconAttrs, children]);
-    return element.parentNode?.replaceChild(svgElement, element);
+    return element.parentNode ? element.parentNode.replaceChild(svgElement, element) : undefined;
   };
 
   const defaultAttributes = {
