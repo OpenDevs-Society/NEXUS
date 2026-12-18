@@ -184,34 +184,34 @@ function nxSubmitContact(e){
   var origText=btn.innerHTML;
   btn.innerHTML=form.getAttribute('data-sending')||'Gönderiliyor…';
 
-  fetch('https://formsubmit.co/ajax/nexus.smarthome.app@gmail.com',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({
-      name:name,
-      email:email,
-      _replyto:email,
-      _subject:'[NEXUS Destek] '+cat+' — '+name,
-      category:cat,
-      message:msg,
-      _template:'box'
-    })
-  })
-  .then(function(r){return r.json();})
-  .then(function(d){
-    btn.disabled=false;
-    btn.innerHTML=origText;
-    form.style.display='none';
-    if(successEl)successEl.style.display='block';
-  })
-  .catch(function(err){
+  // Destek talebi artık kendi Supabase function'ımıza gider (formsubmit.co yok —
+  // aktivasyon/spam sorunu kalkar). Talep önce veritabanına yazılır, sonra e-posta.
+  var base=(window.NEXUS_CLOUD&&NEXUS_CLOUD.url)?String(NEXUS_CLOUD.url).replace(/[/]+$/,''):'';
+  function fallback(){
+    // Ağ/sunucu hatası: başarı GÖSTERME (house rule) — kullanıcıya honest alternatif sun.
     btn.disabled=false;
     btn.innerHTML=origText;
     var mailto='mailto:nexus.smarthome.app@gmail.com?subject='+encodeURIComponent('[NEXUS Destek] '+cat+' — '+name)+'&body='+encodeURIComponent('İsim: '+name+'\nE-posta: '+email+'\n\nMesaj:\n'+msg);
     location.href=mailto;
-    form.style.display='none';
-    if(successEl)successEl.style.display='block';
-  });
+  }
+  if(!base){fallback();return;}
+  fetch(base+'/functions/v1/support-ticket',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:name,email:email,category:cat,message:msg})
+  })
+  .then(function(r){return r.json().catch(function(){return{};}).then(function(d){return{ok:r.ok&&!!d&&d.ok===true};});})
+  .then(function(res){
+    btn.disabled=false;
+    btn.innerHTML=origText;
+    if(res.ok){
+      form.style.display='none';
+      if(successEl)successEl.style.display='block';
+    }else{
+      fallback();
+    }
+  })
+  .catch(function(err){fallback();});
 }
 
 // Auth & Giriş Kontrolleri
