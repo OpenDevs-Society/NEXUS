@@ -91,8 +91,11 @@ describe("support-ticket — bildirim e-postası", () => {
       parseInput({ ...valid, name: "<script>alert(1)</script>", message: '<img src=x onerror="alert(2)">' }),
     );
     expect(m.html).not.toContain("<script>");
-    expect(m.html).not.toContain("<img");
+    // Payload spesifik kontrol — sablin kendi meşru logo <img>'si var, payload'i arıyoruz.
+    expect(m.html).not.toContain("<img src=x");
     expect(m.html).toContain("&lt;script&gt;");
+    expect(m.html).toContain("&lt;img src=x onerror=&quot;alert(2)&quot;&gt;");
+    expect(m.html).toContain("icon-192.png"); // meşru marka logosu yerinde
   });
 
   it("düz metin gövde tüm alanları taşır", () => {

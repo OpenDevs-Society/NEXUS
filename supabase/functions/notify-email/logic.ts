@@ -64,7 +64,10 @@ export function buildMessage(title: string, detail: string, lang: "en" | "tr") {
     '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border:1px solid #e6e8f0;border-radius:16px;overflow:hidden">' +
     '<tr><td style="height:4px;background:linear-gradient(90deg,#8b7bff,#4C7DFF,#22d3ee);font-size:0;line-height:0">&nbsp;</td></tr>' +
     '<tr><td style="padding:28px 32px 8px;font-family:Inter,Arial,sans-serif">' +
-    '<p style="margin:0 0 2px;font-size:20px;font-weight:800;letter-spacing:.02em;color:#4C7DFF">NEXUS</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px"><tr>' +
+    '<td style="padding-right:12px;vertical-align:middle"><img src="https://nexus-smarthome.pages.dev/icons/icon-192.png" width="48" height="48" alt="NEXUS" style="display:block;border:0;border-radius:12px" /></td>' +
+    '<td style="vertical-align:middle"><p style="margin:0;font-size:22px;font-weight:800;letter-spacing:.02em;color:#4C7DFF">NEXUS</p></td>' +
+    "</tr></table>" +
     '<p style="margin:0 0 20px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b">' +
     label +
     "</p>" +

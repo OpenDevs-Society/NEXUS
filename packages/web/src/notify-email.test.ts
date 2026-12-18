@@ -103,9 +103,12 @@ describe("notify-email — HTML / başlık enjeksiyonu", () => {
   it("başlık ve ayrıntıdaki etiketler HTML gövdesinde etkisizleşir", () => {
     const m = buildMessage("<script>alert(1)</script>", '<img src=x onerror="alert(2)">', "en");
     expect(m.html).not.toContain("<script>");
-    expect(m.html).not.toContain("<img");
+    // Payload spesifik kontrol: kullanicinin <img src=x... girdisi escape edilmeli.
+    // (Sablin kendi meşru logo <img>'si artik sablonda var — onu degil payload'i arıyoruz.)
+    expect(m.html).not.toContain("<img src=x");
     expect(m.html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
     expect(m.html).toContain("&lt;img src=x onerror=&quot;alert(2)&quot;&gt;");
+    expect(m.html).toContain("icon-192.png"); // meşru marka logosu yerinde
   });
 
   it("öznitelik kırma denemesi (tırnak) kaçırılır", () => {
