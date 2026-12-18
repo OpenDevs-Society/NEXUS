@@ -57,8 +57,17 @@ Deno.serve(async (req) => {
   if (error) return new Response("db", { status: 500, headers: CORS });
 
   // 2) Sonra e-posta bildirimi (best effort — hata talebi etkilemez).
+  // Anahtar: once function secret, yoksa Vault RPC (projedeki whop key pattern'i).
   let mailSent = false;
-  const apiKey = Deno.env.get("RESEND_API_KEY") || "";
+  let apiKey = Deno.env.get("RESEND_API_KEY") || "";
+  if (!apiKey) {
+    try {
+      const { data } = await db.rpc("nexus_resend_api_key");
+      apiKey = typeof data === "string" ? data : "";
+    } catch {
+      /* vault erisilemezse mail atlanir — talep yine kaydedildi */
+    }
+  }
   if (apiKey) {
     try {
       const mail = buildResendRequest(

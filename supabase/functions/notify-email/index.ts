@@ -45,7 +45,16 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ ok: false, error: "rate" }), { status: 429, headers: { ...CORS, "Content-Type": "application/json" } });
   }
 
-  const apiKey = Deno.env.get("RESEND_API_KEY") || "";
+  // Anahtar: once function secret, yoksa Vault RPC (projedeki whop key pattern'i).
+  let apiKey = Deno.env.get("RESEND_API_KEY") || "";
+  if (!apiKey) {
+    try {
+      const { data } = await db.rpc("nexus_resend_api_key");
+      apiKey = typeof data === "string" ? data : "";
+    } catch {
+      /* vault erisilemezse asagidaki 500 honest sekilde doner */
+    }
+  }
   if (!apiKey) {
     return new Response(JSON.stringify({ ok: false, error: "RESEND_API_KEY yok" }), { status: 500, headers: { ...CORS, "Content-Type": "application/json" } });
   }
