@@ -11,10 +11,10 @@ export const CATEGORY_MAX = 80;
 export const MESSAGE_MAX = 4000;
 export const RESEND_URL = "https://api.resend.com/emails";
 export const DEFAULT_FROM = "NEXUS <onboarding@resend.dev>";
-// DİKKAT: Resend hesap adresi (test modu domain doğrulanmadan YALNIZ bu adrese
-// izin verir — 403 validation_error). Domain doğrulaninca publik destek adresine
-// (nexus.smarthome.app@gmail.com) geri çevrilmeli.
-export const SUPPORT_TO = "ensarharmanci52@gmail.com";
+// Publik NEXUS destek adresi. Resend hesap e-postasi bu adrese cevrildi
+// (18 Aralik 2026) — test modu artik bu adrese izin veriyor (direkt API testi: 200 OK).
+// Domain dogrulanirsa FROM adresi de markalanir; SUPPORT_TO degismez.
+export const SUPPORT_TO = "nexus.smarthome.app@gmail.com";
 
 /** Basit bellek-içi hız sınırı: IP başına pencere içinde en çok MAX_PER_WINDOW kayıt. */
 export function createRateLimiter(): (ip: string, now?: number) => boolean {
