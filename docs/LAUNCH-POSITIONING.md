@@ -1,6 +1,6 @@
 # NEXUS public beta konumlandırma ve yayın planı
 
-Son güncelleme: 2026-12-19. `v1.0.62` direct beta adayının yerel gate’leri tamamlanmıştır; tag/release henüz oluşturulmamıştır. Site deploy’u, topluluk paylaşımı veya Store başvurusu yapılmamıştır.
+Son güncelleme: 2026-12-19. `v1.0.62` **“NEXUS 1.0.62 — Direct Public Beta” olarak yayınlanmıştır** (prerelease, `Enard52/nexus-releases`). Tüm platform asset’leri release checksum’larıyla doğrulanmıştır. Site deploy’u, topluluk paylaşımı veya Store başvurusu yapılmamıştır.
 
 ## Karar
 
@@ -15,7 +15,9 @@ Bunun iki şartı var:
 
 Commit `e2a37dc` itibarıyla tam suite **2726/2726**, typecheck ve E2E **10/10** geçti. Repo public. `v1.0.61` release’ında Windows, Linux, macOS ve Android asset’leri bulunuyor.
 
-`v1.0.62` adayında son kontrol **2730/2730 test** ve typecheck ile geçti. Windows x64/ARM64 payload’ları, izole temiz kurulum ve uygulama başlangıcı doğrulandı; installer SHA-256 `3AA0675C190965B469A0338CC791571FAA8AEBF04F0A793C910FD524EABC163B`. Android; Capacitor 9.2.0, AGP 9.4.1, Gradle 9.8.2 ve API 37 ile derlendi. APK v2 imzası, `versionCode 10062`, `versionName 1.0.62`, `ACCESS_LOCAL_NETWORK` izni ve paket içi web asset hash’leri doğrulandı; APK SHA-256 `D1F3D172B7DB40200CAC7F462C58B04E71881E41A1E74F40B8A22601E0FB7A3C`. Fiziksel Android cihaz kurulumu yapılmadı.
+`v1.0.62` release’ında son kontrol **2730/2730 test**, typecheck, format ve audit ile geçti (CI run `50508758984` success). Windows installer izole temiz kurulum ve uygulama başlangıcı testini geçti; release SHA-256 `3ca7bd02017269e62cf7c53f39db97c63811866fb18d5a482efd610a301fe121`. Android; Capacitor 9.2.0, AGP 9.4.1, Gradle 9.8.2 ve API 37 ile derlendi. APK v2 imzası, `versionCode 10062`, `versionName 1.0.62`, `ACCESS_LOCAL_NETWORK` izni ve paket içi web asset hash’leri doğrulandı; APK SHA-256 `5f328214dc3fcd3adf3a2e2afefaa867799dec6a476b5fe306d3e21bff3b4f91`. Linux x64 (AppImage/deb/rpm), Linux ARM64 (AppImage/deb/rpm) ve macOS universal (DMG/ZIP) asset’lerinin tamamı release checksum dosyalarıyla eşleşti; macOS paketi sürüm `1.0.62` bildiriyor. Fiziksel Android cihaz, Linux veya macOS makinesi kurulumu yapılmadı.
+
+Not: macOS asset’leri tag commit’inden (`669e9be`) değil, sonrasındaki build-fix commit’lerinden (`50a5db8`/`86d45ae`, yalnız devDependency/lock ve workflow değişikliği; uygulama kodu aynı) `only_macos` onarım moduyla derlendi. Sebep: blanket `glob` override’u `@electron/asar` üzerinden `@electron/universal`ı kırıp universal paketlemeyi sessizce durduruyordu.
 
 2026-12-19 kontrolünde GitHub’ın bildirdiği asset `downloadCount` değerleri:
 
@@ -90,12 +92,12 @@ Hata olursa hatayı da göster; başarılı gibi kurgulama. IP, parola, token ve
 
 | Gate                           | Durum       | Kanıt / kalan iş                                                                         |
 | ------------------------------ | ----------- | ---------------------------------------------------------------------------------------- |
-| Yazılım testleri               | ✅          | `v1.0.62` adayı: 2730/2730, typecheck                                                    |
+| Yazılım testleri               | ✅          | `v1.0.62`: 2730/2730, typecheck, format, audit                                           |
 | Public repo                    | ✅          | `OpenDevs-Society/NEXUS` public                                                          |
-| Release asset’leri var         | ⬜          | `v1.0.61` mevcut; `v1.0.62` CI asset’leri indirilip exact biçimde doğrulanacak           |
+| Release asset’leri var         | ✅          | `v1.0.62` prerelease yayınlandı; Windows/Linux x64/ARM64/macOS/Android asset’leri mevcut |
 | Temiz kurulum (Windows)        | ✅          | Final installer izole dizine kuruldu; payload, sürüm ve uygulama başlangıcı geçti        |
 | Android cihaz kurulumu         | ⬜          | İmzalı APK ve paket içeriği doğrulandı; fiziksel cihaz/emulator kurulumu yapılmadı       |
-| SHA-256 eşleşmesi              | 🟡 yerel    | Yerel Windows/Android binary hash’leri alındı; release checksum karşılaştırması bekliyor |
+| SHA-256 eşleşmesi              | ✅ release  | Tüm platform asset’leri release checksum dosyalarıyla eşleşti                            |
 | Gerçek cihaz raporu            | ⬜          | Henüz rapor yok; beta etiketi ve compatibility metni bunu açıkça söylemeli               |
 | Hesap/platform/iddia metinleri | 🟡 kısmi    | FAQ düzeltildi; site ve Store metinleri ayrıca uygulanmalı                               |
 | Destek yolu                    | ✅          | TEST ticket `7ba0d495-1877-4985-b1c3-2f3eae39bdfd`: `ok:true`, `mailSent:true`           |
@@ -105,9 +107,9 @@ Hata olursa hatayı da göster; başarılı gibi kurgulama. IP, parola, token ve
 ## Dışarı açılacak işler için ayrı onay gerekir
 
 - Site içerik değişikliği ve deploy
-- Yeni tag/release ve binary yükleme (bu oturumda yalnızca `v1.0.62` direct beta için onaylandı)
+- Yeni tag/release ve binary yükleme (`v1.0.62` direct beta bu oturumda onaylandı ve yayınlandı; sonraki sürümler için yeniden onay gerekir)
 - Topluluk/Reddit/Discord/YouTube mesajları
 - Store başvurusu
 - Ücretli veya NEXUS+ kodlu teşvik programı
 
-Önerilen ilk dış adım: **P0 kurulum/checksum/metin/destek kontrolleri tamamlandıktan sonra direct public beta release + cihaz raporu CTA’sı.** Store bunu izlemeli, önce gelmemeli.
+Önerilen ilk dış adım: **yayınlanan `v1.0.62` direct public beta için cihaz raporu CTA’sı ve gerçek kullanım kanıtı toplama.** Store bunu izlemeli, önce gelmemeli.
