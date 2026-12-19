@@ -555,10 +555,13 @@
         var ds = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || [];
         meters = !!(window.NX && ds.some(function (d) { return NX.hasPower(d); }));
       } catch (e) {}
-      var empty = !meters && !hasHistory;
+      // Düzen geçmiş varlığına göre seçilir (önceden !meters && !hasHistory idi; ölçer olup
+      // geçmişi olmayan kullanıcıda sol kolon boş kalıp stratejiler sağ kolona sıkışıyordu).
+      var empty = !hasHistory;
       var card = document.getElementById('energy-empty');
-      if (card) card.hidden = !empty;
+      if (card) card.hidden = !!meters; // priz prompt'u yalnız güç ölçer yoksa gösterilir
       document.documentElement.classList.toggle('nx-energy-empty', empty);
+      document.documentElement.classList.toggle('nx-energy-has-meters', meters);
       var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
       set('m-live', live); set('m-today', hasHistory ? today : '—'); set('m-week', hasHistory ? week : '—');
     }

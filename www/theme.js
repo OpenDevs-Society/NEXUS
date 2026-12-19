@@ -1301,6 +1301,11 @@ window.nexusCopy = function (text) {
 (function () {
   if (window.__nexusHdrAuto) return;
   window.__nexusHdrAuto = true;
+  // STANDARDIZASYON: sayfa başlığı artık tüm sayfalarda ve tüm platformlarda HER ZAMAN görünür
+  // (desktop.js stickyHeader() her platformda yapışkan + zemin boyama uygular). Kaydırınca
+  // gizlenme davranışı kapatıldı; geri almak için aşağıdaki bayrağı true yapın.
+  var NX_HDR_AUTOHIDE_ENABLED = false;
+  if (!NX_HDR_AUTOHIDE_ENABLED) return;
   var STEP = 28; // bu kadar piksellik aynı yönde kaydırma birikmeden durum değişmez (titreme önlenir)
 
   function rgbList(s) {

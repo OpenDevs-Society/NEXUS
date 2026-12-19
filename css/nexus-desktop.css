@@ -136,6 +136,22 @@ html.nx-desk body > .nx-desk-col {
   padding-left: var(--gutter) !important; padding-right: var(--gutter) !important;
   box-sizing: border-box;
 }
+/* İLK BOYAMA sütun kısıtı: nx-desk-col sınıfları desktop.js tarafından DOMContentLoaded'da
+   ekleniyor; o ana kadar içerik tam genişlikte boyanıp sonra sütuna oturuyordu (geçişte
+   "içerik anlık büyük görünüp sonra oturması" hissi). html.nx-desk head'de eklendiği için
+   bu kural ilk kareden itibaren geçerlidir. desktop.js classifyFixed sonunda html'e
+   nx-desk-ready ekler; o andan itibaren kesin JS sınıflı kurallar devralır. JS hiç çalışmazsa
+   sayfa sütun içinde kalır (zarif bozulma). Auth sayfaları ve sabit/absolute katmanlar hariç. */
+html.nx-desk:not(.nx-desk-ready):not(.nx-desk-auth):not(.nx-fullpage) body > :not(script):not(style):not(link):not(template):not(aside):not(#nx-side):not(.nx-sr-only):not([class*="fixed"]):not([class*="absolute"]):not([class*="inset-0"]):not([style*="position: fixed"]):not([style*="position:fixed"]):not([style*="position: absolute"]):not([style*="position:absolute"]) {
+  width: 100%; max-width: calc(var(--page-max) + var(--gutter) * 2);
+  margin-left: auto; margin-right: auto;
+  padding-left: var(--gutter); padding-right: var(--gutter);
+  box-sizing: border-box;
+}
+/* Kart Ekle sütunu 960px (kesin kuralla aynı) — ilk boyamada da aynı genişlik olsun. */
+html.nx-desk:not(.nx-desk-ready)[data-nx-page="cards"] body > :not(script):not(style):not(link):not(template):not(aside):not(#nx-side):not(.nx-sr-only):not([class*="fixed"]):not([class*="absolute"]):not([class*="inset-0"]) {
+  max-width: 960px;
+}
 /* İçerideki sarmalayıcılar telefona göre daraltılmışsa açılır */
 html.nx-desk body > .nx-desk-col .max-w-md,
 html.nx-desk body > .nx-desk-col .max-w-sm { max-width: none; }
@@ -345,7 +361,7 @@ html.nx-desk #panels-filter { margin: 0; padding: 2px 0; flex-wrap: wrap; overfl
 
 /* Kart Ekle seçici: telefon genişliğinde ortalanmış sütun (geniş ızgara satırları
    masaüstünde kötü görünüyordu) */
-html.nx-desk[data-nx-page="cards"] body > .nx-desk-col { max-width: 640px !important; }
+html.nx-desk[data-nx-page="cards"] body > .nx-desk-col { max-width: 960px !important; }
 /* Menü daraltılınca kart ekleme sütunu da genişler (denetim: 408px boşluk kalıyordu) */
 html.nx-desk.nx-side-collapsed[data-nx-page="cards"] body > .nx-desk-col { max-width: 960px !important; }
 

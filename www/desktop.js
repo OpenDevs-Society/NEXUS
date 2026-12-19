@@ -303,7 +303,7 @@
 
   // Sabit konumlu öğeleri masaüstü düzenine göre sınıflandır
   function classifyFixed() {
-    if (!isDesk() && !isTab()) return;
+    if (!isDesk() && !isTab()) { stickyHeader(); return; } // mobil/tablet: başlık her zaman görünür (standart davranış)
     var vh = window.innerHeight;
     Array.prototype.forEach.call(document.body.querySelectorAll("*"), function (el) {
       if (el.id === "nx-side" || el.closest("#nx-side")) return;
@@ -336,15 +336,34 @@
       if (getComputedStyle(el).position === "fixed") return;
       el.classList.add("nx-desk-col");
     });
+    root.classList.add("nx-desk-ready"); // ilk boyama CSS kısıtı kalksın; kesin sınıflı kurallar devralır
     stickyHeader();
   }
 
   // Masaüstünde üst başlık ve hemen altındaki sekme çubuğu kaydırmada yerinde kalır (sticky).
   // Sekme çubuğu, başlığın yüksekliği kadar aşağıdan yapışır.
   function stickyHeader() {
+    // Standart davranış (tüm platformlar): sayfa başlığı her zaman görünür — yapışkan + zemini boyalı.
+    // Önce gövdenin doğrudan çocuğu olan başlık; yoksa sayfanın kendi başlığı bulunur
+    // (20-220px yükseklik, sayfa üstünde, absolute veya sabit panel içinde olmayan).
     var header = document.querySelector("body > header.nx-desk-col");
+    if (!header) {
+      var list = document.querySelectorAll("header");
+      for (var i = 0; i < list.length; i++) {
+        var h = list[i], r = h.getBoundingClientRect();
+        if (!h.offsetHeight || h.offsetHeight > 220 || r.height < 20) continue;
+        if (r.top + (window.scrollY || 0) > 40) continue; // gövdede padding olan sayfalar (örn. plus p-6) için tolerans
+        if (getComputedStyle(h).position === "absolute") continue;
+        if (h.closest("nav, .sheet, .qa-sheet, [role=dialog], .nx-desk-sheet, .nx-desk-overlay")) continue;
+        var ok = true;
+        for (var n = h.parentElement; n && n !== document.body; n = n.parentElement) {
+          if (getComputedStyle(n).position === "fixed") { ok = false; break; }
+        }
+        if (ok) { header = h; break; }
+      }
+    }
     if (!header) return;
-    if (!isDesk()) return;
+    if (header.offsetHeight > 220) return; // kahraman başlıklar (harita vb.) kendi tasarımıyla kalır
     // Önceki çağrıda yazdığımız zemin rengini sıfırla: tema (açık/koyu) değişince eski renk kalmasın
     var prevTabs = header.__nxAutoTabs;
     if (header.__nxAutoBg) { header.style.background = ""; header.style.backdropFilter = ""; header.style.webkitBackdropFilter = ""; header.__nxAutoBg = false; }
@@ -366,13 +385,33 @@
     // theme.js otomatik gizlenen başlığın zeminini kendisi boyar (kaydırma konumuna göre); burada boyanmaz.
     if (!header.__nxHdrAuto && getComputedStyle(header).backgroundColor === "rgba(0, 0, 0, 0)") {
       var m = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(pageBg);
-      if (gradientBody && m) {
-        // Degrade zeminde düz renkli bir bant, degradenin ilerleyen tonundan ayrışır: yarı saydam + bulanıklık
-        header.style.background = "rgba(" + m[1] + "," + m[2] + "," + m[3] + ",0.22)";
-        header.style.backdropFilter = "blur(14px)";
-        header.style.webkitBackdropFilter = "blur(14px)";
-      } else header.style.background = pageBg;
-      header.__nxAutoBg = true;
+      var pr = null;
+      if (m) pr = [+m[1], +m[2], +m[3]];
+      else {
+        var hx = /^#([0-9a-f]{6})$/i.exec(pageBg);
+        if (hx) pr = [parseInt(hx[1].slice(0, 2), 16), parseInt(hx[1].slice(2, 4), 16), parseInt(hx[1].slice(4, 6), 16)];
+      }
+      // Boya, başlık metniyle kontrastı 3:1'in altına düşürürse BOYAMA (örn. scan: koyu sayfa,
+      // açık renkli başlık metni — lavanta zemine boyamak metni okunmaz yapardı)
+      var tcm = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(getComputedStyle(header).color);
+      var okPaint = true;
+      if (pr && tcm) {
+        var nxLum = function (c) {
+          var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+          return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+        };
+        var l1 = nxLum(pr), l2 = nxLum([+tcm[1], +tcm[2], +tcm[3]]);
+        okPaint = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05) >= 3;
+      }
+      if (okPaint && pr) {
+        if (gradientBody) {
+          // Degrade zeminde düz renkli bir bant, degradenin ilerleyen tonundan ayrışır: yarı saydam + bulanıklık
+          header.style.background = "rgba(" + pr[0] + "," + pr[1] + "," + pr[2] + ",0.22)";
+          header.style.backdropFilter = "blur(14px)";
+          header.style.webkitBackdropFilter = "blur(14px)";
+        } else header.style.background = pageBg;
+        header.__nxAutoBg = true;
+      }
     }
     // Sekme çubuğu: başlıktan sonra gelen ilk sabit olmayan NAV (alt gezinme sabit olduğu için atlanır)
     var tabs = null;
@@ -512,6 +551,39 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  // ERKEN KURULUM: sidebar ve iki-bölmeli düzen İLK boyadan önce varsın.
+  // body (ve main) oluşur oluşmaz kurulur; DOMContentLoaded beklenmez. Uzun sayfalarda ilk boya
+  // DCL'den önce gerçekleşebiliyor; menü/bölme navigasyonu sonradan belirince geçişte içerik
+  // "önce büyük görünüp sonra bizim düzene oturuyor" hissi veriyordu. init() yine çalışır;
+  // buildSidebar mevcut #nx-side varsa, buildPaneNav nx-two-pane varsa geri döner (idempotent).
+  (function bootEarly() {
+    var moSide = null, moPane = null;
+    function trySide() {
+      if (!document.body) return false;
+      try { if (isDesk()) ensureIcons(buildSidebar); } catch (e) {}
+      return true;
+    }
+    function tryPane() {
+      if (!document.body) return false;
+      if (root.classList.contains("nx-two-pane")) return true;
+      if (!document.querySelector("main")) return false;
+      try { buildPaneNav(); } catch (e) {}
+      return true;
+    }
+    if (!trySide()) {
+      moSide = new MutationObserver(function () { if (trySide()) { moSide.disconnect(); moSide = null; } });
+      moSide.observe(document.documentElement, { childList: true });
+    }
+    if (!tryPane()) {
+      moPane = new MutationObserver(function () { if (tryPane()) { moPane.disconnect(); moPane = null; } });
+      moPane.observe(document.documentElement, { childList: true, subtree: true });
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (moSide) { moSide.disconnect(); moSide = null; }
+      if (moPane) { moPane.disconnect(); moPane = null; }
+    });
+  })();
   window.addEventListener("load", function () { classifyFixed(); transferBackground(); });
   [MQ, MQT].forEach(function (q) { q.addEventListener ? q.addEventListener("change", init) : q.addListener(init); });
   window.addEventListener("themeChanged", function () {
