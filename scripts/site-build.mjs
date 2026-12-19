@@ -3635,8 +3635,8 @@ function renderDownloads(c) {
     </div>
     <p class="dl-note">${esc(c.downloads.smartScreenNote)}</p>
     <div class="dl-chips">
-      <a class="dl-chip" href="${INSTALLER_REPO}" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'macOS kurucusu (.dmg / .zip) kurulum deposunda' : tx('The macOS installer (.dmg / .zip) is in the installer repository')}">${LOGO_APPLE}macOS</a>
-      <a class="dl-chip" href="${INSTALLER_REPO}" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'iPhone paketi kurulum deposunda; ücretsiz Apple ID ile yüklenir' : tx('The iPhone package is in the installer repository; install it with a free Apple ID')}">${LOGO_APPLE}iOS (iPhone)</a>
+      <a class="dl-chip" href="${DL_BASE}/NEXUS-mac.dmg" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'macOS kurucusunu indir (.dmg, evrensel; imzasız — Gatekeeper uyarısı verebilir)' : tx('Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)')}">${LOGO_APPLE}macOS (.dmg)</a>
+      <a class="dl-chip" href="${DL_BASE}/SHA256SUMS-macOS.txt" target="_blank" rel="noopener" title="${sumsLabel}">${LOGO_APPLE}macOS SHA-256</a>
     </div>
     <div class="dl-gh"><a class="btn btn-ghost" href="https://github.com/Enard52/nexus-releases" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'Tüm kurucular, SHA-256 dosyaları ve güncelleme listeleri bu depoda' : tx('Every installer, SHA-256 file and updater manifest lives in this repository')}">${icon('github')}${c.lang === 'tr' ? 'Kurulum deposunu gör' : tx('View the installer repository')}</a></div>
   </div>
@@ -4342,7 +4342,7 @@ ${renderHeader(c, path)}
 
   <div class="about-card about-cta rv">
     <h2>${isTr ? 'Kurulum dosyaları' : tx('Get the apps')}</h2>
-    <p style="margin:0 0 18px">${isTr ? 'Tüm platformlar ücretsiz: Windows, Linux ve Android hazır kurulumla gelir; macOS ve iOS kaynaktan derlenir. Cihaz komutları yerel ağında kalır.' : tx('Every platform is free: ready installers for Windows, Linux and Android; macOS and iOS build from source. Device commands stay on your LAN.')}</p>
+    <p style="margin:0 0 18px">${isTr ? 'Tüm platformlar ücretsiz: Windows, Linux, macOS ve Android hazır kurulumla gelir; iOS kaynaktan derlenir. Cihaz komutları yerel ağında kalır.' : tx('Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.')}</p>
     <div class="about-cta-actions">
       ${platformDownloadBtn(`${c.canonical}#downloads`, 'btn btn-primary', isTr)}
       <a href="${c.canonical}#features" class="btn btn-ghost">${isTr ? 'Özellikler' : tx('Features')}</a>
@@ -4666,8 +4666,8 @@ function renderManifest() {
       {
         name: 'NEXUS',
         short_name: 'NEXUS',
-        // Dürüst tanım: macOS sürümü yok (Windows/Linux masaüstü + Android).
-        description: 'Local-first smart home control for Windows, Linux and Android.',
+        // Dürüst tanım: hazır kurulumlar Windows/macOS/Linux + Android; iOS yok.
+        description: 'Local-first smart home control for Windows, macOS, Linux and Android.',
         id: '/',
         start_url: '/',
         scope: '/',

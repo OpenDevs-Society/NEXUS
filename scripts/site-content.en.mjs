@@ -8,7 +8,7 @@ export const en = {
   title: "NEXUS — Your smart home, managed on your own network",
   ogImageAlt: "NEXUS smart home ecosystem on desktop and mobile",
   description:
-    "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux, Android and iOS. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+    "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   nav: [
     ["#features", "Features"],
     ["#how", "How it works"],
@@ -22,8 +22,8 @@ export const en = {
     eyebrow: "Local-first smart home",
     h1a: "Your home.",
     h1b: "Quietly in your control.",
-    lead: "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that keeps working when the internet goes down.",
-    primary: { label: "Windows · Linux · Android", href: "#downloads" },
+    lead: "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    primary: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
     secondary: null,
     versionNote: "Latest version",
     shotAlt: "NEXUS interface and control center",
@@ -190,18 +190,18 @@ export const en = {
     sizeLabel: "Size",
     webCard: {
       title: "One account, across your entire ecosystem",
-      desc: "Windows and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      desc: "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       cta: { label: "Download NEXUS", href: "#downloads" },
     },
     smartScreenNote:
-      "The direct Windows .exe is unsigned, so Windows may show an “unknown publisher” warning — you can verify it using the SHA-256 checksums above.",
+      "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums.",
   },
   faq: {
     heading: "The important questions, answered.",
     items: [
       [
         "Does NEXUS operate entirely on my local network?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Even during internet outages, all local controls, lighting, and automations continue to function seamlessly with zero latency. Signing in securely synchronizes your settings across all your screens.",
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens.",
       ],
       [
         "Do I need to install NEXUS, or does it run in the browser?",
@@ -271,7 +271,7 @@ export const en = {
     pillars: [
       {
         title: "Local-First Speed",
-        desc: "Every automation and command executes over your local LAN in milliseconds. No roundtrips to remote cloud servers, zero latency.",
+        desc: "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers.",
       },
       {
         title: "Uncompromising Privacy",
@@ -293,12 +293,12 @@ export const en = {
         {
           icon: "layers",
           title: "Desktop",
-          desc: "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows and Linux ship as ready installers; macOS is built from source (unsigned: right-click → Open).",
+          desc: "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning.",
         },
         {
           icon: "wifi",
           title: "Phone",
-          desc: "The Android and iOS apps open onto the same local network; device commands still go across your LAN. Android ships as a signed APK; iOS is built from source with Xcode and a free Apple ID.",
+          desc: "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID.",
         },
         {
           icon: "lock",
@@ -311,7 +311,7 @@ export const en = {
   },
   footer: {
     tagline:
-      "Control your entire smart home directly over your local network — with zero vendor lock-in and no cloud dependency. Even when the internet goes down, your home never stops.",
+      "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     product: "Product",
     productLinks: [
       ["Features", "#features"],

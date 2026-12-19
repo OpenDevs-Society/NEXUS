@@ -8,7 +8,7 @@ export const tr = {
   title: "NEXUS — Akıllı evin, kendi ağında, senin kontrolünde",
   ogImageAlt: "Masaüstü ve mobilde NEXUS akıllı ev ekosistemi",
   description:
-    "NEXUS; Windows, macOS, Linux, Android ve iOS üzerinde çalışan yerel-öncelikli akıllı ev ekosistemi. Cihazlarınızla yerel ağınızda doğrudan iletişim, kesintisiz çalışan otomasyonlar ve anlık enerji ölçümleri. Ücretsiz; isteğe bağlı NEXUS+ yapay zekâ planı.",
+    "NEXUS; Windows, macOS, Linux ve Android üzerinde çalışan yerel-öncelikli akıllı ev ekosistemi. Cihazlarınızla yerel ağınızda doğrudan iletişim, kesintisiz çalışan otomasyonlar ve anlık enerji ölçümleri. Ücretsiz; isteğe bağlı NEXUS+ yapay zekâ planı.",
   nav: [
     ["#features", "Özellikler"],
     ["#how", "Nasıl çalışır"],
@@ -22,8 +22,8 @@ export const tr = {
     eyebrow: "Yerel-öncelikli akıllı ev",
     h1a: "Evini.",
     h1b: "Sessizce kontrol et.",
-    lead: "Işıklarınız, iklimlendirmeniz, perdeleriniz ve sensörleriniz tek bir ekosistemde — bulut aracılarına ihtiyaç duymadan, doğrudan yerel ağınız üzerinden haberleşir. Kesintisiz otomasyonlar, canlı enerji ölçümleri ve internet kesilse de durmayan bir kontrol mimarisi.",
-    primary: { label: "Windows · Linux · Android", href: "#downloads" },
+    lead: "Işıklarınız, iklimlendirmeniz, perdeleriniz ve sensörleriniz tek bir ekosistemde — bulut aracılarına ihtiyaç duymadan, doğrudan yerel ağınız üzerinden haberleşir. Kesintisiz otomasyonlar, canlı enerji ölçümleri ve yerel ağınızda kalan bir kontrol mimarisi.",
+    primary: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
     secondary: null,
     versionNote: "Güncel sürüm",
     shotAlt: "NEXUS kontrol merkezi ve arayüzü",
@@ -190,11 +190,11 @@ export const tr = {
     sizeLabel: "Boyut",
     webCard: {
       title: "Tek hesap, tüm ekosisteminizde",
-      desc: "Windows ve Linux masaüstü programı ve Android mobil uygulaması. Giriş yaptığınızda odalarınız, cihazlarınız, sahneleriniz ve otomasyonlarınız tüm ekranlarınızda eksiksiz senkronize olur.",
+      desc: "Windows, macOS ve Linux masaüstü programları ve Android mobil uygulaması. Giriş yaptığınızda odalarınız, cihazlarınız, sahneleriniz ve otomasyonlarınız tüm ekranlarınızda eksiksiz senkronize olur.",
       cta: { label: "NEXUS'u İndir", href: "#downloads" },
     },
     smartScreenNote:
-      "Doğrudan indirilen Windows .exe imzasızdır; Windows “bilinmeyen yayıncı” uyarısı verebilir — dosya sağlama değerlerini (SHA-256) yukarıdaki bağlantıdan karşılaştırabilirsiniz.",
+      "Doğrudan indirilen Windows .exe ve macOS .dmg/.zip imzasızdır; Windows SmartScreen veya macOS Gatekeeper uyarısı verebilir — indirmeleri yayınlanan SHA-256 sağlama değerleriyle doğrulayabilirsiniz.",
   },
   faq: {
     heading: "Önemli sorular, net yanıtlar.",
@@ -245,7 +245,7 @@ export const tr = {
       ],
       [
         "Hesap açmak zorunda mıyım? Sunucu kapanırsa ne olur?",
-        "Evet: NEXUS'u açmak için ücretsiz bir e-posta hesabıyla bir kez giriş yaparsın. Sonrasında cihaz kontrolü ve otomasyonlar kendi ağında çalışır, internet kesilse de sürer. Hesap; cihazlar arası eşitleme, Aile ve yapay zekâ asistanını ekler ve bunlar sınırları olan ücretsiz bulut hizmetlerini kullanır. Bunlardan biri kullanılamazsa — örneğin ücretsiz Supabase projesi yaklaşık bir hafta etkinlik olmayınca duraklatılırsa — bulut ekranları kaydedilmiş gibi göstermek yerine sunucuya ulaşılamadığını söyler; cihazlar, otomasyonlar ve tepsi çalışmaya devam eder. Yapay zekâ kotası veya hizmeti tükenirse asistan yanıt veremediğini belirtir.",
+        "Evet: NEXUS'u açmak için ücretsiz bir e-posta hesabıyla bir kez giriş yaparsın. Sonrasında cihaz kontrolü ve otomasyonlar kendi ağında, LAN üzerinden çalışır. Hesap; cihazlar arası eşitleme, Aile ve yapay zekâ asistanını ekler ve bunlar sınırları olan ücretsiz bulut hizmetlerini kullanır. Bunlardan biri kullanılamazsa — örneğin ücretsiz Supabase projesi yaklaşık bir hafta etkinlik olmayınca duraklatılırsa — bulut ekranları kaydedilmiş gibi göstermek yerine sunucuya ulaşılamadığını söyler; cihazlar, otomasyonlar ve tepsi çalışmaya devam eder. Yapay zekâ kotası veya hizmeti tükenirse asistan yanıt veremediğini belirtir.",
       ],
       [
         "Ayarlarımı yedekleyip başka cihaza taşıyabilir miyim?",
@@ -293,12 +293,12 @@ export const tr = {
         {
           icon: "layers",
           title: "Masaüstü",
-          desc: "Windows, macOS ve Linux uygulaması sistem tepsisinde kalır; bilgisayar açıkken yerel zamanlayıcılar ve sensör kuralları çalışmaya devam eder. Windows ve Linux hazır kurulumla gelir; macOS kaynaktan derlenir (imzasız: sağ tık → Aç).",
+          desc: "Windows, macOS ve Linux uygulaması sistem tepsisinde kalır; bilgisayar açıkken yerel zamanlayıcılar ve sensör kuralları çalışmaya devam eder. Windows, Linux ve macOS hazır kurulumla gelir; macOS derlemesi imzasızdır ve notarize edilmemiştir, Gatekeeper uyarısı verebilir.",
         },
         {
           icon: "wifi",
           title: "Telefon",
-          desc: "Android ve iOS uygulamaları aynı yerel ağa açılır; cihaz komutları yine LAN üzerinden gider. Android imzalı APK olarak gelir; iOS, Xcode ve ücretsiz bir Apple ID ile kaynaktan derlenir.",
+          desc: "Android uygulaması aynı yerel ağa açılır; cihaz komutları yine LAN üzerinden gider. Android imzalı APK olarak gelir. App Store uygulaması yok; iOS, Xcode ve ücretsiz bir Apple ID ile kaynaktan derlenebilir.",
         },
         {
           icon: "lock",
@@ -311,7 +311,7 @@ export const tr = {
   },
   footer: {
     tagline:
-      "Tüm akıllı evinizi tek bir merkezden, üretici bulutlarına bağımlı olmadan ve doğrudan yerel ağınız üzerinden yönetin. İnternet kesilse bile eviniz kusursuz çalışmaya devam eder.",
+      "Tüm akıllı evinizi tek bir merkezden, üretici bulutlarına bağımlı olmadan ve doğrudan yerel ağınız üzerinden yönetin. Cihaz komutları yerel ağınızda kalır.",
     product: "Ürün",
     productLinks: [
       ["Özellikler", "#features"],

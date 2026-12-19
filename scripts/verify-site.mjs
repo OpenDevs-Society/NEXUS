@@ -407,7 +407,7 @@ for (const [label, file, canonical] of [
       mf = null;
     }
     check("manifest: JSON ayrışıyor", !!mf);
-    check("manifest: macOS vaat etmeyen dürüst tanım", !!mf && !/macOS/i.test(mf.description || ""), mf && mf.description);
+    check("manifest: platform tanımı gerçek asset'lerle aynı (macOS var, iOS yok)", !!mf && /macOS/i.test(mf.description || "") && !/iOS|iPhone/i.test(mf.description || ""), mf && mf.description);
     check("manifest: ikon dosyası var", existsSync(join(PUB, "icon.svg")));
   }
 }
