@@ -1,6 +1,6 @@
 # NEXUS public beta konumlandırma ve yayın planı
 
-Son güncelleme: 2026-12-19. `v1.0.62` **“NEXUS 1.0.62 — Direct Public Beta” olarak yayınlanmıştır** (prerelease, `Enard52/nexus-releases`). Tüm platform asset’leri release checksum’larıyla doğrulanmıştır. Site deploy’u, topluluk paylaşımı veya Store başvurusu yapılmamıştır.
+Son güncelleme: 2026-12-19. `v1.0.62` **“NEXUS 1.0.62 — Direct Public Beta” olarak yayınlanmıştır** (tam sürüm — `releases/latest` artık v1.0.62; site indirme linkleri ve masaüstü auto-updater bu sürüme çözülür). Tanıtım sitesi **deploy edilmiştir**: sürüm rozeti v1.0.62, indirme linkleri 1.0.62 asset’lerine gider, macOS DMG chip’i doğrudan kurucuya bağlanır, iOS uygulaması iddiası kaldırılmıştır. Topluluk paylaşımı veya Store başvurusu yapılmamıştır.
 
 ## Karar
 
@@ -101,15 +101,22 @@ Hata olursa hatayı da göster; başarılı gibi kurgulama. IP, parola, token ve
 | Gerçek cihaz raporu            | ⬜          | Henüz rapor yok; beta etiketi ve compatibility metni bunu açıkça söylemeli               |
 | Hesap/platform/iddia metinleri | 🟡 kısmi    | FAQ düzeltildi; site ve Store metinleri ayrıca uygulanmalı                               |
 | Destek yolu                    | ✅          | TEST ticket `7ba0d495-1877-4985-b1c3-2f3eae39bdfd`: `ok:true`, `mailSent:true`           |
+| Site deploy’u                  | ✅          | Canlı site v1.0.62’yi gösteriyor; linkler 1.0.62 asset’lerine çözülüyor                   |
+| Diğer dil metinleri            | 🟡 kısmi    | en/tr düzeltildi; diğer ~66 locale hâlâ eski iOS/macOS ifadeleri taşıyor                   |
 | Kullanıcı bulma paketi         | ✅ yerel    | `USER-VALIDATION.md` ve `OUTREACH-DRAFTS.md` hazır; hiçbir yere gönderilmedi             |
 | Store başvurusu                | ⛔ şimdilik | Yukarıdaki P0 kontrolleri ve gerçek kullanım kanıtı olmadan gönderme                     |
 
 ## Dışarı açılacak işler için ayrı onay gerekir
 
-- Site içerik değişikliği ve deploy
+- ~~Site içerik değişikliği ve deploy~~ (v1.0.62 ile yapıldı; sonraki değişiklikler için yeniden onay)
 - Yeni tag/release ve binary yükleme (`v1.0.62` direct beta bu oturumda onaylandı ve yayınlandı; sonraki sürümler için yeniden onay gerekir)
 - Topluluk/Reddit/Discord/YouTube mesajları
 - Store başvurusu
 - Ücretli veya NEXUS+ kodlu teşvik programı
 
 Önerilen ilk dış adım: **yayınlanan `v1.0.62` direct public beta için cihaz raporu CTA’sı ve gerçek kullanım kanıtı toplama.** Store bunu izlemeli, önce gelmemeli.
+
+## Bilinen kalan metin borcu
+
+- Diğer ~66 `site-content.<dil>.mjs` dosyası hâlâ eski ifadeleri taşıyor (hero’da iOS platform iddiası, macOS “kaynaktan derlenir”). en/tr düzeltildi; diğer diller ya dil dil çevrilmeli ya da ilgili anahtarlar silinip İngilizce yedeğe düşürülmeli (`deepMergeWithFallback` mekanizması bunu destekler).
+- `scripts/site-ui/*.json` içindeki yeni/changed anahtarlar şimdilik İngilizce değer taşıyor (site zaten çeviri yoksa İngilizce gösterir); `scripts/sync-site-ui.mjs` sözlükleri kod anahtarlarıyla senkron tutar.
