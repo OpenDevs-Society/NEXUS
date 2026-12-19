@@ -10,9 +10,21 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      only_macos:
+        description: 'Yalnız macOS derle (Windows/Linux atlanır) — bozuk macOS assetini onarmak için'
+        type: boolean
+        default: false
+      target_tag:
+        description: 'Yayın etiketi (örn. v1.0.62). Boşsa çalışan ref adı kullanılır.'
+        type: string
+        required: false
 
 permissions:
   contents: read
+
+env:
+  RELEASE_TAG: ${{ inputs.target_tag || github.ref_name }}
 
 jobs:
   # Sürüm nexus-releases'te TEK yerde ve derlemelerden ÖNCE oluşturulur. Eskiden ilk derleme işi
@@ -21,7 +33,7 @@ jobs:
   # Artık derleme işleri hazır sürümü bulup yalnızca dosya yükler. Arşiv deposunda (yedek) yayın
   # işleri hiç çalışmaz: orada RELEASES_TOKEN yok ve yayın yalnız ana depodan yapılır.
   prepare:
-    if: github.repository == 'OpenDevs-Society/NEXUS' && startsWith(github.ref, 'refs/tags/v')
+    if: github.repository == 'OpenDevs-Society/NEXUS' && (startsWith(github.ref, 'refs/tags/v') || inputs.only_macos)
     runs-on: ubuntu-latest
     steps:
       - name: Sürümü oluştur ya da var olanı doğrula
@@ -32,7 +44,7 @@ jobs:
             echo "::error::RELEASES_TOKEN gizli anahtarı tanımlı değil (Settings → Secrets → Actions)."
             exit 1
           fi
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${RELEASE_TAG}"
           REPO=Enard52/nexus-releases
           # Oluşturmayı dene; Android iş akışı aynı anda oluşturduysa hata yok sayılır ve sürümün
           # görünür olması beklenir (oluşturma yarışında kazanan kim olursa olsun sonuç tek sürüm).
@@ -47,7 +59,8 @@ jobs:
   build:
     needs: prepare
     # prepare etiketsiz elle çalıştırmalarda atlanır (yayın yok); derleme yine çalışır.
-    if: ${{ github.repository == 'OpenDevs-Society/NEXUS' && !cancelled() && needs.prepare.result != 'failure' }}
+    # only_macos elle onarım modunda Windows/Linux derlemesi atlanır (mevcut asset'ler korunur).
+    if: ${{ github.repository == 'OpenDevs-Society/NEXUS' && !cancelled() && needs.prepare.result != 'failure' && !inputs.only_macos }}
     strategy:
       fail-fast: false
       # Sırayla: Windows kurulum dosyası büyük; aynı sürüme eşzamanlı yüklemelerde GitHub
@@ -192,8 +205,9 @@ jobs:
 # İmzalı/notarize derleme için (App Store'a dağıtım): secrets MACOS_IDENTITY,
 # APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID + variables.MACOS_SIGN=true.
   macos:
-    needs: build
-    if: ${{ github.repository == 'OpenDevs-Society/NEXUS' && !cancelled() && vars.MACOS_BUILD == 'true' }}
+    needs: [prepare, build]
+    # only_macos elle onarımında build atlanır; always() + açık koşul ile macOS yine çalışır.
+    if: ${{ always() && github.repository == 'OpenDevs-Society/NEXUS' && !cancelled() && vars.MACOS_BUILD == 'true' && needs.prepare.result != 'failure' && (needs.build.result == 'success' || inputs.only_macos) }}
     runs-on: macos-latest
     defaults:
       run:
@@ -283,12 +297,32 @@ jobs:
           done > SHA256SUMS-macOS.txt
           cat SHA256SUMS-macOS.txt
 
+      # Elle onarım modunda (only_macos) electron-builder --publish never çalışır; paketler
+      # burada açıkça yüklenir. Etiket itmesinde electron-builder zaten yayınlar.
+      - name: macOS paketlerini sürüme ekle (elle onarım)
+        if: inputs.only_macos
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          cd dist
+          ls *.dmg *.zip 2>/dev/null || { echo "::error::DMG/ZIP üretilmedi — derleme sessizce kırılmış olabilir."; exit 1; }
+          retry() { n=0; until "$@"; do n=$((n+1)); [ "$n" -ge 4 ] && return 1; echo "::warning::deneme $n başarısız; $((n*15)) sn sonra yeniden"; sleep $((n*15)); done; }
+          for f in *.dmg *.zip *.blockmap latest-mac.yml; do
+            [ -f "$f" ] || continue
+            retry gh release upload "${RELEASE_TAG}" "$f" --clobber --repo Enard52/nexus-releases
+          done
+
       - name: Özetleri sürüme ekle
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.only_macos
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           # Geçici GitHub hatalarını (502/503) emmek için 4 deneme, artan bekleme.
           retry() { n=0; until "$@"; do n=$((n+1)); [ "$n" -ge 4 ] && return 1; echo "::warning::deneme $n başarısız; $((n*15)) sn sonra yeniden"; sleep $((n*15)); done; }
-          retry gh release upload "${GITHUB_REF_NAME}" "dist/SHA256SUMS-macOS.txt" --clobber --repo Enard52/nexus-releases
+          if [ ! -s dist/SHA256SUMS-macOS.txt ]; then
+            echo "::error::SHA256SUMS-macOS.txt boş — DMG/ZIP üretilmemiş."
+            exit 1
+          fi
+          retry gh release upload "${RELEASE_TAG}" "dist/SHA256SUMS-macOS.txt" --clobber --repo Enard52/nexus-releases
