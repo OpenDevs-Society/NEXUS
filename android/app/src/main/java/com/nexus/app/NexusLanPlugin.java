@@ -113,7 +113,9 @@ public class NexusLanPlugin extends Plugin {
                 } catch (Exception ignored) {
                 }
             }
-            call.resolve(out);
+            JSObject result = new JSObject();
+            result.put("devices", out);
+            call.resolve(result);
         }).start();
     }
 }

@@ -44,6 +44,25 @@ describe("Android SSDP köprüsü (JS sözleşmesi)", () => {
     expect(await lan.ssdpHosts(2000)).toEqual(["192.168.1.77", "192.168.1.88"]);
   });
 
+  it("Capacitor JSObject devices zarfını kabul eder", async () => {
+    const lan = load({
+      Capacitor: {
+        Plugins: {
+          NexusLan: {
+            discover: async () => ({
+              devices: [
+                { address: "192.168.1.90", st: "ssdp:all" },
+                { address: "192.168.1.90", st: "ssdp:all" },
+                { address: "192.168.1.91", st: "upnp:rootdevice" },
+              ],
+            }),
+          },
+        },
+      },
+    });
+    expect(await lan.ssdpHosts(2000)).toEqual(["192.168.1.90", "192.168.1.91"]);
+  });
+
   it("eklenti yoksa boş liste (alt ağ süpürmesi yedeği)", async () => {
     const lan = load({});
     expect(await lan.ssdpHosts(1000)).toEqual([]);

@@ -1,9 +1,15 @@
 package com.nexus.app;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private static final int REQUEST_LOCAL_NETWORK = 37;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         // Yerel eklentiler super.onCreate()'ten ÖNCE kaydedilmeli: BridgeActivity köprüyü onCreate
@@ -15,6 +21,12 @@ public class MainActivity extends BridgeActivity {
         // Durum/gezinme çubukları uygulama içi temaya uyar (theme.js → NexusSystemBars.apply).
         registerPlugin(NexusSystemBarsPlugin.class);
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        // Android 17'de LAN; WebView fetch/CapacitorHttp ve native SSDP dahil tüm uygulama için gerekir.
+        if (Build.VERSION.SDK_INT >= 37
+                && checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] { Manifest.permission.ACCESS_LOCAL_NETWORK }, REQUEST_LOCAL_NETWORK);
+        }
         // Cihaz sırları için Keystore şifreleme köprüsü (window.NexusSecure); WebView yoksa sessizce atlanır.
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().addJavascriptInterface(new NexusSecureStore(), "NexusSecure");

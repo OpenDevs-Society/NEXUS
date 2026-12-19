@@ -94,9 +94,9 @@ Satın alma kararı öncesinde güncel fiyat ve kargo araştırması ayrıca yap
 
 IP adresi, parola, yerel anahtar, token, hesap e-postası veya ev ağının hassas ayrıntıları istenmemelidir.
 
-### Paylaşılmamış çağrı metni taslağı
+### Güncel gönüllü çağrısı ve kanal planı
 
-> NEXUS, cihazları yerel ağdan kontrol eden bir akıllı ev uygulaması. Shelly, Tasmota, WLED, ESPHome veya Home Assistant cihazınız varsa küçük bir uyumluluk testine gönüllü olabilir misiniz? Test yaklaşık 20–30 dakika sürer; cihazı aç/kapatma, durum okuma ve varsa parlaklık kontrolünü kapsar. IP adresi, parola, token veya hesap bilginizi paylaşmanız gerekmez. Sonuç yalnızca cihaz modeli, firmware ve komut davranışıyla compatibility kaydına eklenir; yayınlanmadan önce sizin onayınız alınır.
+Güncel kanal planı, cihaz bazlı çağrı metinleri, test formu, görüşme soruları ve metrikler `docs/USER-VALIDATION.md` ile `docs/OUTREACH-DRAFTS.md` içinde tutulur. Bunlar yerel hazırlıktır; hiçbir çağrı henüz paylaşılmamıştır.
 
 ## Bilinen ortam notu
 

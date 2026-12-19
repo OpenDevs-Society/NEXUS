@@ -2,12 +2,14 @@
 
 ## Is NEXUS really free?
 
-Yes. The apps and the local device control are free. No hub and no vendor cloud are needed.
+Yes. The apps and local device control are free. Supported direct connectors do not require a hub or vendor cloud;
+bridged integrations have their own requirements.
 
 ## Does it work without an account?
 
-Yes. Local control, automations and backups work on the device without signing in. An account is only needed for
-cloud sync and the Family features.
+No. The current app requires sign-in (`src/app/auth.js` enforces this outside preview mode). The account is used for
+cloud sync and Family features. Supported device commands still go directly over your LAN; requiring an account does
+not route those commands through a vendor cloud.
 
 ## Which devices work?
 
@@ -28,8 +30,8 @@ app they are encrypted with the operating-system keychain, on Android with the A
 
 ## Is any data sent anywhere?
 
-Cloud sync and Family (if you sign in) use our Supabase project. Error reports are off unless you turn them on in
-Settings. The privacy policy on the site names every service that receives data.
+Signing in uses our Supabase project for the account, cloud sync and Family features. Error reports are off unless you
+turn them on in Settings. The privacy policy on the site names every service that receives data.
 
 ## Can I use it away from home?
 
@@ -47,10 +49,10 @@ There is no App Store build. Use the web app (Add to Home Screen) or sideload wi
 
 ## Türkçe
 
-- **Ücretsiz mi?** Evet. Uygulamalar ve yerel cihaz kontrolü ücretsizdir; hub veya üretici bulutu gerekmez.
-- **Hesapsız çalışır mı?** Evet. Yerel kontrol, otomasyonlar ve yedekleme hesapsız çalışır. Hesap yalnızca bulut eşitleme ve Aile için gerekir.
+- **Ücretsiz mi?** Evet. Uygulamalar ve yerel cihaz kontrolü ücretsizdir. Desteklenen doğrudan bağlayıcılarda hub veya üretici bulutu gerekmez; köprülü entegrasyonların kendi gereksinimleri vardır.
+- **Hesapsız çalışır mı?** Hayır. Güncel uygulama giriş gerektirir (`src/app/auth.js` preview modu dışında auth guard uygular). Hesap bulut eşitleme ve Aile için kullanılır. Desteklenen cihaz komutları yine doğrudan yerel ağdan gider; hesap zorunluluğu bu komutların üretici bulutu üzerinden gönderildiği anlamına gelmez.
 - **Cihazım bulunamıyor:** Telefon/bilgisayar ve cihaz aynı Wi-Fi'de olmalı (misafir ağı ve VPN keşfi engeller). Eşleştirme ekranında IP'yi elle gir. Tuya, Tapo, Kasa, Zigbee2MQTT gibi markalar yalnızca masaüstü uygulamasında çalışır.
 - **Cihaz şifreleri nerede?** Yalnızca girdiğin cihazda. Buluta eşitlenmez, yedeğe girmez. Masaüstünde işletim sistemi anahtarlığıyla, Android'de Android Keystore ile şifrelenir; tarayıcıda yerel depoda şifresiz durur.
-- **Veri gönderiliyor mu?** Giriş yaparsan bulut eşitleme ve Aile bizim Supabase projemizi kullanır. Hata raporu, Ayarlar'dan açmadıkça kapalıdır.
+- **Veri gönderiliyor mu?** Giriş; hesap, bulut eşitleme ve Aile için bizim Supabase projemizi kullanır. Hata raporu, Ayarlar'dan açmadıkça kapalıdır.
 - **Evden uzakta?** Kendi VPN'inle (WireGuard/Tailscale): [REMOTE-ACCESS.md](REMOTE-ACCESS.md).
 - **iPhone:** App Store sürümü yok; web uygulamasını ana ekrana ekle ya da AltStore ile kur: [IOS-BUILD.md](IOS-BUILD.md).

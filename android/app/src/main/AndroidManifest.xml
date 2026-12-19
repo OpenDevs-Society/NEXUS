@@ -107,6 +107,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <!-- Yerel ağdaki akıllı cihazları bulmak ve kontrol etmek için (bulut gerekmez) -->
+    <!-- Android 17/API 37: WebView ve native LAN istekleri için çalışma zamanında da istenir. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Geolocation Permissions -->

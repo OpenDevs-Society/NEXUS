@@ -3523,7 +3523,14 @@
       var pl = cap && cap.Plugins && cap.Plugins.NexusLan;
       if (!pl || typeof pl.discover !== "function") return Promise.resolve([]);
       return Promise.resolve(pl.discover({ timeoutMs: timeoutMs || 2500 }))
-        .then(function (list) {
+        .then(function (result) {
+          // Güncel Capacitor PluginCall.resolve yalnızca JSObject kabul eder; native taraf
+          // listeyi devices zarfında gönderir. Eski array biçimi de geriye dönük uyumlu kalır.
+          var list = Array.isArray(result)
+            ? result
+            : result && Array.isArray(result.devices)
+              ? result.devices
+              : [];
           var seen = {};
           var out = [];
           (list || []).forEach(function (r) {

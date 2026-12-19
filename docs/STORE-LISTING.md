@@ -1,5 +1,7 @@
 # Store listing drafts
 
+> **CURRENT STATUS — 2026-12-19: DO NOT SUBMIT THIS DRAFT UNCHANGED.** It contains unverified zero-latency, 100%-offline and absolute-privacy claims, plus account/platform statements that need reconciliation with the current source and release assets. Use `docs/LAUNCH-POSITIONING.md` and rewrite the claims before any submission.
+
 Drafts for Microsoft Store (Partner Center), Google Play, and the App Store. Answers follow the real data flows; re-check them
 against the privacy policy before submitting. Nothing here is submitted automatically.
 

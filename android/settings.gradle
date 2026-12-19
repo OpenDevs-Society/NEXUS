@@ -1,5 +1,5 @@
 include ':app'
-include ':capacitor-cordova-android-plugins'
-project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
 
+// Capacitor, Cordova eklentisi varsa gerekli projeleri capacitor.settings.gradle içine üretir.
+// Burada statik Cordova kaydı tutmak eklentisiz derlemede cdvPluginPostBuildExtras hatası verir.
 apply from: 'capacitor.settings.gradle'

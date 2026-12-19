@@ -48,4 +48,35 @@ describe("Android yerel eklentileri", () => {
       /Capacitor\.getPlatform\(\) === 'android'[\s\S]{0,200}Capacitor\.Plugins\.NexusSystemBars/,
     );
   });
+
+  it("Android 17 yerel ağ izni manifestte ve açılışta çalışma zamanı isteğinde olur", () => {
+    const main = readFileSync(join(JAVA, "MainActivity.java"), "utf8");
+    const manifest = readFileSync(
+      join(ROOT, "android", "app", "src", "main", "AndroidManifest.xml"),
+      "utf8",
+    );
+    expect(manifest).toContain('android:name="android.permission.ACCESS_LOCAL_NETWORK"');
+    expect(main).toContain("Manifest.permission.ACCESS_LOCAL_NETWORK");
+    expect(main).toMatch(
+      /super\.onCreate\(savedInstanceState\);[\s\S]{0,500}EdgeToEdge\.enable\(this\);[\s\S]{0,500}requestPermissions/,
+    );
+  });
+
+  it("Cordova projeleri yalnız Capacitor tarafından üretilen ayarlara eklenir", () => {
+    const settings = readFileSync(join(ROOT, "android", "settings.gradle"), "utf8");
+    const appGradle = readFileSync(join(ROOT, "android", "app", "build.gradle"), "utf8");
+    expect(settings).toContain("include ':app'");
+    expect(settings).toContain("apply from: 'capacitor.settings.gradle'");
+    expect(settings).not.toContain("include ':capacitor-cordova-android-plugins'");
+    expect(settings).not.toContain("include ':capacitor-cordova-android'");
+    expect(appGradle).not.toContain("implementation project(':capacitor-cordova-android-plugins')");
+    expect(appGradle).not.toContain("implementation project(':capacitor-cordova-android')");
+  });
+
+  it("Windows wrapper yolu boşluk ve ampersand içerdiğinde bozulmaz", () => {
+    const wrapper = readFileSync(join(ROOT, "android", "gradlew.bat"), "utf8");
+    expect(wrapper).toContain('set "DIRNAME=%~dp0"');
+    expect(wrapper).toContain('set "APP_HOME=%DIRNAME%"');
+    expect(wrapper).toContain('for %%i in ("%APP_HOME%") do set "APP_HOME=%%~fi"');
+  });
 });
