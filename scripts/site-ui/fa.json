@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "۰۳ • اجرای محلی",
   "Built with the community": "ساخته‌شده با جامعه کاربران",
   "NEXUS is open source — every contribution is credited.": "NEXUS متن‌باز است — نام هر مشارکت‌کننده ثبت می‌شود.",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "نگهدارندگان {0} (مالک) و {1} در این رده‌بندی نیستند — این جدول رقابتی دوستانه میان مشارکت‌کنندگان است.",
   "No community contributors yet — be the first.": "هنوز مشارکت‌کننده‌ای از جامعه نیست — اولین نفر باشید.",
   "Pick a good first issue": "یک issue مناسب برای شروع انتخاب کنید",
   "Show the full ranking": "نمایش رده‌بندی کامل",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "از NEXUS AI بخواهید صحنه‌ها را تنظیم کند و به زبان ساده پاسخ دهد",
   "One account, valid on every device": "یک حساب، معتبر روی همه دستگاه‌ها",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

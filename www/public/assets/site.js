@@ -1508,7 +1508,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var people=list.filter(function(u){
         var l=String((u&&u.login)||'');
         if(!l) return false;
-        if(l==='Enard52'||l==='hadesonline02') return false;
+        if(l==='Enard52') return false;
         if(u.type==='Bot'||/[bot]$/i.test(l)||/bot$/i.test(l)) return false;
         return true;
       }).sort(function(a,b){ return (b&&b.contributions||0)-(a&&a.contributions||0); });

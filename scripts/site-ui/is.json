@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • STAÐBUNDIN KEYRSLA",
   "Built with the community": "Smíðað með samfélaginu",
   "NEXUS is open source — every contribution is credited.": "NEXUS er opinn hugbúnaður — allt framlag er skráð.",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "Umsjónarmennirnir {0} (eigandi) og {1} eru ekki með á þessum lista — listinn er vinaleg keppni milli þátttakenda.",
   "No community contributors yet — be the first.": "Engir þátttakendur úr samfélaginu enn — vertu fyrst(ur).",
   "Pick a good first issue": "Veldu gott fyrsta verkefni",
   "Show the full ranking": "Sýna allan listann",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "Biddu NEXUS AI að stilla senur og svara á mannamáli",
   "One account, valid on every device": "Einn reikningur, gildir á öllum tækjum",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

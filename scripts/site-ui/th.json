@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • ทำงานในเครื่อง",
   "Built with the community": "สร้างร่วมกับคอมมูนิตี้",
   "NEXUS is open source — every contribution is credited.": "NEXUS เป็นโอเพนซอร์ส — ทุกการมีส่วนร่วมได้รับการให้เครดิต",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "ผู้ดูแล {0} (เจ้าของ) และ {1} ไม่นับรวมในการจัดอันดับนี้ — บอร์ดนี้เป็นการแข่งขันฉันมิตรระหว่างผู้ร่วมพัฒนา",
   "No community contributors yet — be the first.": "ยังไม่มีผู้ร่วมพัฒนาจากคอมมูนิตี้ — มาเป็นคนแรกกันเลย",
   "Pick a good first issue": "เลือก issue แรกที่เหมาะสม",
   "Show the full ranking": "แสดงอันดับทั้งหมด",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "ให้ NEXUS AI ตั้งค่าฉากและตอบด้วยภาษาที่เข้าใจง่าย",
   "One account, valid on every device": "บัญชีเดียว ใช้ได้ทุกอุปกรณ์",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

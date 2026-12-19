@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • 로컬 실행",
   "Built with the community": "커뮤니티와 함께 만듭니다",
   "NEXUS is open source — every contribution is credited.": "NEXUS는 오픈 소스입니다. 모든 기여는 기록됩니다.",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "메인테이너 {0}(소유자)와 {1}은(는) 이 순위에서 제외됩니다. 이 보드는 기여자들 간의 즐거운 경쟁입니다.",
   "No community contributors yet — be the first.": "아직 커뮤니티 기여자가 없습니다. 첫 번째가 되어 보세요.",
   "Pick a good first issue": "좋은 첫 이슈 고르기",
   "Show the full ranking": "전체 순위 보기",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "NEXUS AI에게 씬 설정을 맡기고 쉬운 말로 답을 받으세요",
   "One account, valid on every device": "계정 하나로 모든 기기에서 사용",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

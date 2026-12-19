@@ -2886,7 +2886,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var people=list.filter(function(u){
         var l=String((u&&u.login)||'');
         if(!l) return false;
-        if(l==='Enard52'||l==='hadesonline02') return false;
+        if(l==='Enard52') return false;
         if(u.type==='Bot'||/\[bot\]$/i.test(l)||/bot$/i.test(l)) return false;
         return true;
       }).sort(function(a,b){ return (b&&b.contributions||0)-(a&&a.contributions||0); });
@@ -3665,7 +3665,7 @@ function renderFooter(c) {
   const contrib = c.lang === 'tr'
     ? {
         h: 'Toplulukla inşa edildi', p: 'NEXUS açık kaynaklıdır — her katkı algılanır.',
-        note: 'Projeyi yürüten <a href="https://github.com/Enard52" target="_blank" rel="noopener">@Enard52</a> (sahip) ve <a href="https://github.com/hadesonline02" target="_blank" rel="noopener">@hadesonline02</a> (yetkili) bu sıralamada <b>yer almaz</b> — sıralama, topluluk arasındaki dostane yarıştır.',
+        note: 'Projeyi yürüten <a href="https://github.com/Enard52" target="_blank" rel="noopener">@Enard52</a> (sahip) bu sıralamada <b>yer almaz</b> — sıralama, topluluk arasındaki dostane yarıştır.',
         empty: 'Henüz topluluk katkıcısı yok — ilk sen ol.',
         emptyLink: 'İlk görevini seç',
         more: 'Tüm sıralamayı gör', unit: 'katkı',
@@ -3675,9 +3675,8 @@ function renderFooter(c) {
       }
     : {
         h: tx('Built with the community'), p: tx('NEXUS is open source — every contribution is credited.'),
-        note: tx('Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.')
-          .replace('{0}', '<a href="https://github.com/Enard52" target="_blank" rel="noopener">@Enard52</a>')
-          .replace('{1}', '<a href="https://github.com/hadesonline02" target="_blank" rel="noopener">@hadesonline02</a>'),
+        note: tx('Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.')
+          .replace('{0}', '<a href="https://github.com/Enard52" target="_blank" rel="noopener">@Enard52</a>'),
         empty: tx('No community contributors yet — be the first.'),
         emptyLink: tx('Pick a good first issue'),
         more: tx('Show the full ranking'), unit: tx('commits'),
@@ -4825,7 +4824,7 @@ window.NEXUS_CLOUD = {
 // saydığı için issue'da yardım edenler orada hiç görünmüyordu. Ağ/sınır hatasında `people` null kalır ve
 // sayfa canlı API'ye (yalnız commit) düşer; dosya yine de yazılır, yayın bozulmaz.
 const REPO_API = 'https://api.github.com/repos/Enard52/NEXUS';
-const RANKING_EXCLUDED = new Set(['Enard52', 'hadesonline02']);
+const RANKING_EXCLUDED = new Set(['Enard52']);
 async function ghPages(path, maxPages = 6) {
   const headers = { 'User-Agent': 'nexus-site-build', Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;

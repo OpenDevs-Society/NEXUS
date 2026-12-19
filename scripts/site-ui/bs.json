@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • LOKALNO POKRETANJE",
   "Built with the community": "Izgrađeno zajedno sa zajednicom",
   "NEXUS is open source — every contribution is credited.": "NEXUS je otvorenog koda — svaki doprinos je zaslužno priznat.",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "Održavatelji {0} (vlasnik) i {1} nisu uključeni u ovu rang-listu — tabela je prijateljska trka među saradnicima.",
   "No community contributors yet — be the first.": "Još nema saradnika iz zajednice — budite prvi.",
   "Pick a good first issue": "Odaberite dobar prvi zadatak",
   "Show the full ranking": "Prikaži cijelu rang-listu",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "Zatražite od NEXUS AI-ja da postavlja scene i odgovara jednostavnim jezikom",
   "One account, valid on every device": "Jedan račun, važi na svakom uređaju",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

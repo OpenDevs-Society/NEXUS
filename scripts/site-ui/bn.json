@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • লোকাল রান",
   "Built with the community": "কমিউনিটির সাথে তৈরি",
   "NEXUS is open source — every contribution is credited.": "NEXUS ওপেন সোর্স — প্রতিটি অবদানের স্বীকৃতি দেওয়া হয়।",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "মেইনটেইনার {0} (মালিক) ও {1} এই র‍্যাঙ্কিংয়ের বাইরে — বোর্ডটি অবদানকারীদের মধ্যে একটি বন্ধুত্বপূর্ণ প্রতিযোগিতা।",
   "No community contributors yet — be the first.": "এখনও কোনো কমিউনিটি অবদানকারী নেই — প্রথম হোন।",
   "Pick a good first issue": "একটি ভালো প্রথম ইস্যু বেছে নিন",
   "Show the full ranking": "সম্পূর্ণ র‍্যাঙ্কিং দেখান",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "NEXUS AI-কে সিন সেট করতে ও সহজ ভাষায় উত্তর দিতে বলুন",
   "One account, valid on every device": "একটি অ্যাকাউন্ট, সব ডিভাইসে কার্যকর",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

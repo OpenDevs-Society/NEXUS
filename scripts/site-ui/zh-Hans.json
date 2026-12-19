@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • 本地运行",
   "Built with the community": "与社区共同打造",
   "NEXUS is open source — every contribution is credited.": "NEXUS 是开源项目——每一份贡献都会被署名。",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "维护者 {0}（所有者）和 {1} 不参与此排名——这个榜单是贡献者之间的友好竞赛。",
   "No community contributors yet — be the first.": "暂无社区贡献者——来做第一个吧。",
   "Pick a good first issue": "挑选一个适合入门的 issue",
   "Show the full ranking": "查看完整排名",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "让 NEXUS AI 设置场景，并用通俗的语言回答",
   "One account, valid on every device": "一个账号，所有设备通用",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

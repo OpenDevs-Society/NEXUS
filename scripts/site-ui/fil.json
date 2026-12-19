@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • LOKAL NA PAGTAKBO",
   "Built with the community": "Binuo kasama ang komunidad",
   "NEXUS is open source — every contribution is credited.": "Open source ang NEXUS — kinikilala ang bawat kontribusyon.",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "Hindi kasama sa ranking na ito ang mga maintainer na si {0} (owner) at si {1} — isang masayang paligsahan ito sa pagitan ng mga contributor.",
   "No community contributors yet — be the first.": "Wala pang contributor mula sa komunidad — ikaw ang maging una.",
   "Pick a good first issue": "Pumili ng magandang unang issue",
   "Show the full ranking": "Ipakita ang buong ranking",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "Utusan ang NEXUS AI na mag-set ng mga scene at sumagot sa simpleng wika",
   "One account, valid on every device": "Isang account, wasto sa bawat device",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

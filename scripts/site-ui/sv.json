@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • LOKAL KÖRNING",
   "Built with the community": "Byggt tillsammans med communityn",
   "NEXUS is open source — every contribution is credited.": "NEXUS är öppen källkod — varje bidrag får sin eloge.",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "Underhållarna {0} (ägare) och {1} står utanför rankingen — listan är en vänskaplig tävling mellan bidragsgivare.",
   "No community contributors yet — be the first.": "Inga bidragsgivare från communityn ännu — bli den första.",
   "Pick a good first issue": "Välj ett bra första ärende",
   "Show the full ranking": "Visa hela rankingen",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "Be NEXUS AI ställa in scener och svara på vanligt språk",
   "One account, valid on every device": "Ett konto som gäller på alla enheter",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }

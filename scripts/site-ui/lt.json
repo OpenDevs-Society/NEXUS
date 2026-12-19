@@ -190,7 +190,6 @@
   "03 • LOCAL RUN": "03 • VIETINIS VEIKIMAS",
   "Built with the community": "Kuriame kartu su bendruomene",
   "NEXUS is open source — every contribution is credited.": "NEXUS yra atvirojo kodo — kiekvienas indėlis pripažįstamas.",
-  "Maintainers {0} (owner) and {1} are kept out of this ranking — the board is a friendly race among contributors.": "Prižiūrėtojai {0} (savininkas) ir {1} į šį reitingą neįtraukiami — lentelė yra draugiškos lenktynės tarp prisidedančiųjų.",
   "No community contributors yet — be the first.": "Bendruomenės dalyvių dar nėra — būkite pirmas.",
   "Pick a good first issue": "Pasirinkite gerą pirmą užduotį",
   "Show the full ranking": "Rodyti visą reitingą",
@@ -206,5 +205,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "Paprašykite NEXUS AI nustatyti scenas ir atsakyti paprasta kalba",
   "One account, valid on every device": "Viena paskyra, galiojanti visuose įrenginiuose",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
 }
