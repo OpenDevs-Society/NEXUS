@@ -80,6 +80,14 @@ describe("yerel hata günlüğü", () => {
     expect(log[49].message).toContain("e59");
   });
 
+  it("anonim rapor varsayılan olarak kapalıdır", () => {
+    const store: Record<string, string> = {};
+    const { win, posts, fire } = load(store, { url: "https://example.supabase.co" });
+    fire("boom");
+    expect(posts).toEqual([]);
+    expect(win.nexusErrorLog.read()).toHaveLength(1);
+  });
+
   it("anonim rapor kapalıyken hiçbir şey gönderilmez ama yerel günlük tutulur", () => {
     const store: Record<string, string> = { nexusErrorReporting: "off" };
     const { win, posts, fire } = load(store, { url: "https://example.supabase.co" });
@@ -89,7 +97,10 @@ describe("yerel hata günlüğü", () => {
   });
 
   it("açıkken eski gönderim biçimi korunur (zaman damgası sunucuya gitmez)", () => {
-    const { posts, fire } = load({}, { url: "https://example.supabase.co/" });
+    const { posts, fire } = load(
+      { nexusErrorReporting: "on" },
+      { url: "https://example.supabase.co/" },
+    );
     fire("boom");
     expect(posts).toHaveLength(1);
     expect(posts[0].url).toBe("https://example.supabase.co/functions/v1/client-error");

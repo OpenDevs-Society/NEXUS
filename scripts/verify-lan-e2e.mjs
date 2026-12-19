@@ -1,12 +1,16 @@
 // NEXUS LAN uçtan uca testi: gerçek HTTP isteği yerel bir sahte Shelly cihazına gider.
 // Komutun cihaza ulaştığını, 4xx/5xx yanıtının başarı sayılmadığını, cihazdan durum
-// okunduğunu ve özel ağ dışı adresin engellendiğini doğrular. Playwright gerekir.
+// okunduğunu ve özel ağ dışı adresin engellendiğini doğrular.
 // Kullanım: node scripts/verify-lan-e2e.mjs
+// Tarayıcı: NEXUS_CHROME_PATH veya CHROME_PATH verilebilir; yoksa sistem Chrome/Edge,
+// o da yoksa Playwright Chromium kullanılır.
 import http from "node:http";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { chromium } from "playwright";
 
+const APP_ROOT = resolve(process.cwd(), "src", "app");
 const APP_PORT = 4862;
 const DEVICE_PORT = 4863;
 const seen = [];
@@ -55,7 +59,7 @@ const appServer = http.createServer(async (req, res) => {
     return res.end(pageHtml);
   }
   try {
-    const file = join(process.cwd(), url.replace(/^\//, ""));
+    const file = join(APP_ROOT, url.replace(/^\//, ""));
     const body = await readFile(file);
     res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
     res.end(body);
@@ -93,7 +97,35 @@ const deviceServer = http.createServer((req, res) => {
 await new Promise((r) => appServer.listen(APP_PORT, "127.0.0.1", r));
 await new Promise((r) => deviceServer.listen(DEVICE_PORT, "127.0.0.1", r));
 
-const browser = await chromium.launch();
+function installedBrowser() {
+  const candidates = [
+    process.env.NEXUS_CHROME_PATH,
+    process.env.CHROME_PATH,
+    process.platform === "win32" && process.env.PROGRAMFILES
+      ? join(process.env.PROGRAMFILES, "Google\\Chrome\\Application\\chrome.exe")
+      : null,
+    process.platform === "win32" && process.env["PROGRAMFILES(X86)"]
+      ? join(process.env["PROGRAMFILES(X86)"], "Google\\Chrome\\Application\\chrome.exe")
+      : null,
+    process.platform === "win32" && process.env.PROGRAMFILES
+      ? join(process.env.PROGRAMFILES, "Microsoft\\Edge\\Application\\msedge.exe")
+      : null,
+    process.platform === "win32" && process.env["PROGRAMFILES(X86)"]
+      ? join(process.env["PROGRAMFILES(X86)"], "Microsoft\\Edge\\Application\\msedge.exe")
+      : null,
+    process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : null,
+    process.platform === "linux" ? "/usr/bin/google-chrome" : null,
+    process.platform === "linux" ? "/usr/bin/chromium" : null,
+    process.platform === "linux" ? "/usr/bin/chromium-browser" : null,
+  ].filter(Boolean);
+  return candidates.find((candidate) => existsSync(candidate));
+}
+
+const executablePath = installedBrowser();
+const browser = await chromium.launch({
+  ...(executablePath ? { executablePath } : {}),
+  headless: true,
+});
 const page = await browser.newPage();
 let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => {

@@ -68,3 +68,7 @@ yalnızca eksik aileleri doldurmak için kullanılır (bkz. ticari yol haritası
 Öncelikli ihtiyaç (en çok kullanılan aileler): `shelly` (örn. Plug S), `tasmota`
 (adreslenebilir priz), `wled`, `hue` (köprü), `kasa`, `mqtt` (broker + bir
 Zigbee2MQTT cihazı). İkinci el cihaz da aynı kanıtı sağlar.
+
+Fiziksel cihaz/test kullanıcısı bulunmadan çalıştırılabilen yazılım kontrolleri ve
+bunların kanıt sınırları için bak: `docs/VIRTUAL-LAB.md`. Sanal laboratuvar sonuçları
+bu dosyadaki gerçek cihaz doğrulama tablosunu değiştirmez.

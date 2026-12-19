@@ -1,0 +1,311 @@
+/**
+ * NEXUS Accessibility Improvements
+ * Fixes for WCAG compliance and better UX
+ */
+
+/* ========================================
+   Bottom Navigation Improvements
+   ======================================== */
+
+/* Fix: Minimum text size (iOS HIG requires 11pt minimum, WCAG recommends 11px+) */
+nav[data-purpose="bottom-nav"] a span {
+  font-size: 11px !important; /* Increased from 10px */
+  line-height: 1.2;
+}
+
+/* Fix: Better focus indicators for keyboard navigation */
+nav[data-purpose="bottom-nav"] a:focus {
+  outline: 2px solid var(--nx-accent, #4C7DFF);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+nav[data-purpose="bottom-nav"] a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Fix: Larger tap targets (minimum 44x44px per iOS HIG / 48x48px per Material Design) */
+nav[data-purpose="bottom-nav"] a {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 4px 8px;
+}
+
+/* Fix: Better color contrast for inactive state */
+nav[data-purpose="bottom-nav"] a[aria-current="false"] {
+  color: #475569 !important; /* Increased from #64748B for better contrast */
+}
+
+html.dark nav[data-purpose="bottom-nav"] a[aria-current="false"] {
+  color: #94a3b8 !important;
+}
+
+/* ========================================
+   Focus Indicators (Global)
+   ======================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--nx-accent, #4C7DFF);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Remove outline for mouse users */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ========================================
+   Color Contrast Fixes
+   ======================================== */
+
+/* Fix: Text color contrast (text-slate-500 = 3.5:1, needs 4.5:1 for WCAG AA) */
+.text-slate-500 {
+  color: #64748b;
+}
+
+@media (prefers-contrast: more) {
+  .text-slate-500 {
+    color: #475569;
+  }
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+/* Fix: Secondary text should have sufficient contrast */
+.text-xs.text-slate-500,
+.text-sm.text-slate-500 {
+  color: #475569;
+}
+
+html.dark .text-xs.text-slate-500,
+html.dark .text-sm.text-slate-500 {
+  color: #cbd5e1;
+}
+
+/* ========================================
+   Interactive Element States
+   ======================================== */
+
+/* Better hover states for touch devices */
+@media (hover: hover) {
+  button:hover,
+  a:hover,
+  [role="button"]:hover {
+    opacity: 0.85;
+  }
+}
+
+/* Better active/pressed states */
+button:active,
+a:active,
+[role="button"]:active {
+  transform: scale(0.98);
+  transition: transform 0.1s;
+}
+
+/* ========================================
+   Loading States
+   ======================================== */
+
+/* Loading spinner should have aria-label or aria-describedby */
+[aria-busy="true"] {
+  position: relative;
+}
+
+[aria-busy="true"]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid rgba(76, 125, 255, 0.2);
+  border-top-color: #4C7DFF;
+  border-radius: 50%;
+  animation: loading-spin 0.8s linear infinite;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading skeleton animation (reduced motion support) */
+@media (prefers-reduced-motion: reduce) {
+  [aria-busy="true"]::after {
+    animation: none;
+    border-color: #4C7DFF;
+  }
+
+  .nx-empty-state__skeleton-item {
+    animation: none !important;
+  }
+}
+
+/* ========================================
+   Skip Links
+   ======================================== */
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--nx-accent, #4C7DFF);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+  font-weight: 600;
+  z-index: 10000;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Screen Reader Only Content
+   ======================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:active,
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ========================================
+   High Contrast Mode Support
+   ======================================== */
+
+@media (prefers-contrast: high) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    border: 2px solid currentColor;
+  }
+
+  .nx-empty-state__btn--primary {
+    background: var(--nx-accent, #4C7DFF);
+    border: 2px solid var(--nx-accent, #4C7DFF);
+  }
+
+  .nx-empty-state__btn--secondary {
+    border: 2px solid currentColor;
+  }
+}
+
+/* ========================================
+   Reduced Motion Support
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   Desktop Keyboard Navigation
+   ======================================== */
+
+/* Better visible focus for desktop sidebar */
+.nx-desk-nav a:focus-visible,
+.nx-desk-nav button:focus-visible {
+  outline: 2px solid var(--nx-accent, #4C7DFF);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ========================================
+   Form Improvements
+   ======================================== */
+
+/* Better error states */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #ef4444;
+  outline-color: #ef4444;
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Better label association */
+label {
+  cursor: pointer;
+}
+
+/* Required field indicator */
+label[data-required="true"]::after {
+  content: ' *';
+  color: #ef4444;
+}
+
+/* ========================================
+   Toast Accessibility
+   ======================================== */
+
+.nexus-toast {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-toast {
+    animation: none !important;
+  }
+
+  .nexus-toast.removing {
+    display: none;
+  }
+}
+
+/* Better focus for toast close button */
+.nexus-toast-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

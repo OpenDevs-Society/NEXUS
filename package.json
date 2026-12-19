@@ -55,6 +55,8 @@
     "verify:notify": "node scripts/verify-notify.mjs",
     "verify:desktop": "node scripts/verify-desktop-payload.mjs",
     "verify:cloud": "node node_modules/vitest/vitest.mjs run packages/web/src/cloud-sync.test.ts packages/web/src/notify.test.ts",
+    "verify:virtual-lab": "vitest run packages/web/src/virtual-lab.test.ts",
+    "verify:lan-e2e": "node scripts/verify-lan-e2e.mjs",
     "audit:all": "npm run typecheck && npm test && npm run verify:desktop && npm run audit:i18n:coverage && npm run sync:www && npm run audit:i18n && npm run audit:ui && npm run audit:ui:summary && npm run verify:site:smoke",
     "build:full": "npm run build:assets && npm run sync:www"
   },

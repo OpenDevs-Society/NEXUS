@@ -75,7 +75,9 @@ Recorded 2026-10-29 against the current `www/` mirror:
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
-  re-running `node scripts/verify-lan-e2e.mjs`, recording the transcript here.
+  recording the transcript here. `pnpm verify:virtual-lab` and `pnpm verify:lan-e2e`
+  are software-only checks against local simulated devices; they do not satisfy this
+  human/hardware step. See `docs/VIRTUAL-LAB.md`.
 - **macOS signing/notarization**: request Apple Developer credentials, then
   set repo *secrets* `MACOS_IDENTITY`, `APPLE_ID`,
   `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`, set *variable*

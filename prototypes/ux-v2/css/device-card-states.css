@@ -1,0 +1,408 @@
+/**
+ * NEXUS Device Card Interactive States
+ * Enhanced hover, active, and focus states for device cards
+ */
+
+/* ========================================
+   Base Device Card Enhancements
+   ======================================== */
+
+.device-card,
+[data-purpose="device-card"],
+.nx-device-card {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+/* Hover state - Desktop only */
+@media (hover: hover) {
+  .device-card:hover,
+  [data-purpose="device-card"]:hover,
+  .nx-device-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  html.dark .device-card:hover,
+  html.dark [data-purpose="device-card"]:hover,
+  html.dark .nx-device-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Glow effect for active devices */
+  .device-card[data-state="on"]:hover,
+  [data-purpose="device-card"][data-state="on"]:hover {
+    box-shadow: 0 8px 24px rgba(76, 125, 255, 0.25);
+  }
+}
+
+/* Active/Pressed state */
+.device-card:active,
+[data-purpose="device-card"]:active,
+.nx-device-card:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+
+/* Focus state for keyboard navigation */
+.device-card:focus-visible,
+[data-purpose="device-card"]:focus-visible,
+.nx-device-card:focus-visible {
+  outline: 2px solid var(--nx-accent, #4C7DFF);
+  outline-offset: 4px;
+  border-radius: inherit;
+}
+
+/* ========================================
+   Device Status Indicators
+   ======================================== */
+
+/* Online indicator glow */
+.device-card[data-online="true"]::before,
+[data-purpose="device-card"][data-online="true"]::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Offline indicator */
+.device-card[data-online="false"]::before,
+[data-purpose="device-card"][data-online="false"]::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background: #94a3b8;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* ========================================
+   Device Card Content States
+   ======================================== */
+
+/* Device name hover effect */
+.device-card:hover .device-name,
+[data-purpose="device-card"]:hover .device-name {
+  color: var(--nx-accent, #4C7DFF);
+}
+
+/* Device icon zoom on hover */
+@media (hover: hover) {
+  .device-card:hover .device-icon,
+  [data-purpose="device-card"]:hover .device-icon {
+    transform: scale(1.05);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+/* Power button states */
+.device-power-btn {
+  transition: all 0.2s;
+}
+
+@media (hover: hover) {
+  .device-power-btn:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+  }
+}
+
+.device-power-btn:active {
+  transform: scale(0.95);
+}
+
+/* Loading state overlay */
+.device-card[data-loading="true"]::after,
+[data-purpose="device-card"][data-loading="true"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  animation: fadeIn 0.2s;
+}
+
+html.dark .device-card[data-loading="true"]::after,
+html.dark [data-purpose="device-card"][data-loading="true"]::after {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+/* ========================================
+   Smart Card Grid Layout States
+   ======================================== */
+
+/* Grid item zoom effect */
+@media (hover: hover) and (min-width: 768px) {
+  .smart-grid .device-card:hover,
+  [data-purpose="device-grid"] .device-card:hover {
+    transform: scale(1.02);
+    z-index: 10;
+  }
+}
+
+/* ========================================
+   Favorite Star Button
+   ======================================== */
+
+.device-card .favorite-btn {
+  opacity: 0.6;
+  transition: all 0.2s;
+}
+
+.device-card:hover .favorite-btn,
+.device-card:focus-within .favorite-btn {
+  opacity: 1;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.15);
+}
+
+.favorite-btn:active {
+  transform: scale(0.9);
+}
+
+/* ========================================
+   Room Badge Hover
+   ======================================== */
+
+.device-room-badge {
+  transition: all 0.2s;
+}
+
+@media (hover: hover) {
+  .device-card:hover .device-room-badge {
+    background: var(--nx-accent, #4C7DFF);
+    color: white;
+  }
+}
+
+/* ========================================
+   Quick Action Buttons
+   ======================================== */
+
+.device-quick-actions {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.2s;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .device-card:hover .device-quick-actions,
+  .device-card:focus-within .device-quick-actions {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+/* Mobile: always show quick actions */
+@media (max-width: 768px) {
+  .device-quick-actions {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.device-quick-action-btn {
+  transition: all 0.15s;
+}
+
+.device-quick-action-btn:hover {
+  background: var(--nx-accent, #4C7DFF);
+  color: white;
+  transform: scale(1.05);
+}
+
+.device-quick-action-btn:active {
+  transform: scale(0.95);
+}
+
+/* ========================================
+   Selected/Multi-Select State
+   ======================================== */
+
+.device-card.selected,
+.device-card[data-selected="true"] {
+  outline: 3px solid var(--nx-accent, #4C7DFF);
+  outline-offset: -3px;
+  background: rgba(76, 125, 255, 0.05);
+}
+
+html.dark .device-card.selected,
+html.dark .device-card[data-selected="true"] {
+  background: rgba(76, 125, 255, 0.1);
+}
+
+/* Selection checkbox */
+.device-select-checkbox {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: white;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s;
+  cursor: pointer;
+  z-index: 10;
+}
+
+html.dark .device-select-checkbox {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+/* Show checkbox in multi-select mode */
+body.multi-select-mode .device-select-checkbox,
+.device-card.selected .device-select-checkbox,
+.device-card:hover .device-select-checkbox {
+  opacity: 1;
+}
+
+.device-select-checkbox.checked {
+  background: var(--nx-accent, #4C7DFF);
+  border-color: var(--nx-accent, #4C7DFF);
+}
+
+.device-select-checkbox svg {
+  width: 14px;
+  height: 14px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.device-select-checkbox.checked svg {
+  opacity: 1;
+}
+
+/* ========================================
+   Disabled State
+   ======================================== */
+
+.device-card[disabled],
+.device-card[data-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Error State
+   ======================================== */
+
+.device-card[data-error="true"] {
+  border: 2px solid #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.device-card[data-error="true"]::before {
+  background: #ef4444;
+  animation: none;
+}
+
+/* ========================================
+   Reduced Motion Support
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .device-card,
+  .device-card *,
+  [data-purpose="device-card"],
+  [data-purpose="device-card"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .device-card:hover,
+  [data-purpose="device-card"]:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   High Contrast Mode
+   ======================================== */
+
+@media (prefers-contrast: high) {
+  .device-card,
+  [data-purpose="device-card"] {
+    border: 2px solid currentColor;
+  }
+
+  .device-card:focus-visible,
+  [data-purpose="device-card"]:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* ========================================
+   Touch Device Optimizations
+   ======================================== */
+
+@media (hover: none) {
+  /* Disable hover effects on touch devices */
+  .device-card:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Show active state clearly */
+  .device-card:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  .device-card,
+  [data-purpose="device-card"] {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .device-card::before,
+  .device-card::after,
+  .device-quick-actions,
+  .favorite-btn {
+    display: none !important;
+  }
+}
