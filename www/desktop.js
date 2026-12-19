@@ -472,6 +472,16 @@
     mark(items[0].link);
     main.insertBefore(nav, main.firstChild);
     root.classList.add("nx-two-pane");
+    // Nav, sabit sayfa basliginin (sticky top-0) altina yapisir; baslik yuksekligi
+    // sayfaya gore degistigi icin offset olculur (CSS'teki 16px yalnih fallback'tir).
+    function syncNavTop() {
+      var hdr = document.querySelector("header");
+      var h = hdr ? hdr.offsetHeight : 0;
+      nav.style.top = (h > 0 ? h + 16 : 16) + "px";
+    }
+    syncNavTop();
+    window.addEventListener("resize", syncNavTop);
+    window.addEventListener("load", syncNavTop);
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {

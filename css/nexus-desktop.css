@@ -344,6 +344,8 @@ html.nx-desk #panels-filter { margin: 0; padding: 2px 0; flex-wrap: wrap; overfl
 /* Kart Ekle seçici: telefon genişliğinde ortalanmış sütun (geniş ızgara satırları
    masaüstünde kötü görünüyordu) */
 html.nx-desk[data-nx-page="cards"] body > .nx-desk-col { max-width: 640px !important; }
+/* Menü daraltılınca kart ekleme sütunu da genişler (denetim: 408px boşluk kalıyordu) */
+html.nx-desk.nx-side-collapsed[data-nx-page="cards"] body > .nx-desk-col { max-width: 960px !important; }
 
 /* Arka planı olan üst başlıklar (sabit/yapışkan) tam genişlikte; içerikleri sütunla hizalı */
 html.nx-desk body > header.nx-desk-col {
@@ -383,7 +385,10 @@ html.nx-desk.dark .nx-lead-action.alt { background: #1e293b; color: #f8fafc; bor
 /* ---------- Tablet (Android/iOS, her yönde) ve dar masaüstü penceresi: ortalanmış telefon sütunu ---------- */
 html.nx-tab { --tab-max: 720px; }
 html.nx-tab body > .nx-desk-col { max-width: var(--tab-max) !important; margin-left: auto !important; margin-right: auto !important; width: 100%; }
-html.nx-tab .nx-desk-hide,
+/* Not: nx-desk-hide secicisi nav ile sinirlandi — classifyFixed() bu sinifi calisma aninda
+   sabit <nav> lara ekler; statik ogelere (orn. home header arama butonu) uygulandiginda
+   left/right !important butonu tablet genisliginde kaydirip komsu ikonla ortusturuyordu. */
+html.nx-tab nav.nx-desk-hide,
 html.nx-tab .nx-desk-bottom,
 html.nx-tab .nx-desk-sheet,
 html.nx-tab .nx-desk-top,
@@ -528,7 +533,7 @@ html.nx-desk .nx-side { transition: width .2s ease; }
 html.nx-desk:not(.nx-desk-auth) body { transition: padding-left .2s ease; }
 @media (prefers-reduced-motion: reduce) { html.nx-desk .nx-side, html.nx-desk:not(.nx-desk-auth) body { transition: none; } }
 
-html.nx-desk.nx-side-collapsed { --side: 72px; }
+html.nx-desk.nx-side-collapsed { --side: 72px; --page-max: 1320px; }
 html.nx-desk.nx-side-collapsed .nx-side { padding: 20px 12px 14px; }
 html.nx-desk.nx-side-collapsed .nx-side-brand { justify-content: center; padding: 4px 0 46px; gap: 0; }
 html.nx-desk.nx-side-collapsed .nx-side-brand > span:not(.nx-side-logo) { display: none; }

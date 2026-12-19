@@ -58,13 +58,17 @@
       scroll-snap-align: center;
       font-size: 22px;
       font-weight: 600;
-      color: #C7C5D1;
+      color: #64748B;
       transition: color 0.15s, transform 0.15s;
     }
+    html.dark .wheel-item { color: #C7C5D1; }
     .wheel-item.selected {
       color: var(--nx-accent,#4C7DFF);
       transform: scale(1.15);
     }
+    html:not(.dark) .wheel-item.selected { color: #3358D4; }
+    .wheel-sep { color: #64748B; }
+    html.dark .wheel-sep { color: #90A1B9; }
     html.dark .wheel-item.selected {
       color: #9db8ff;
       color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 55%, #fff);
@@ -75,8 +79,8 @@
       mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 65%, transparent 100%);
     }
     /* Bottom sheet transitions */
-    .sheet { transition: transform 0.25s ease; transform: translateY(100%); }
-    .sheet.open { transform: translateY(0); }
+    .sheet { transition: transform 0.25s ease, visibility 0.25s; transform: translateY(100%); visibility: hidden; }
+    .sheet.open { transform: translateY(0); visibility: visible; }
   </style>
 <style>
     body {
@@ -119,7 +123,7 @@
 <!-- Start time wheels -->
 <div class="flex-1 flex justify-center gap-1">
 <div class="wheel w-14" data-default="7" data-purpose="start-hour" id="wheel-sh"></div>
-<div class="wheel-item !text-slate-400" style="height:200px">:</div>
+<div class="wheel-item wheel-sep" style="height:200px">:</div>
 <div class="wheel w-14" data-default="30" data-purpose="start-minute" id="wheel-sm"></div>
 </div>
 <!-- Separator dash -->
@@ -129,7 +133,7 @@
 <!-- End time wheels -->
 <div class="flex-1 flex justify-center gap-1">
 <div class="wheel w-14" data-default="18" data-purpose="end-hour" id="wheel-eh"></div>
-<div class="wheel-item !text-slate-400" style="height:200px">:</div>
+<div class="wheel-item wheel-sep" style="height:200px">:</div>
 <div class="wheel w-14" data-default="45" data-purpose="end-minute" id="wheel-em"></div>
 </div>
 </div>

@@ -60,8 +60,8 @@
       min-height: 100dvh;
     }
     /* Quick actions bottom sheet slide-up */
-    .qa-sheet { transition: transform 0.28s ease; transform: translateY(105%); }
-    .qa-sheet.open { transform: translateY(0); }
+    .qa-sheet { transition: transform 0.28s ease, visibility 0.28s; transform: translateY(105%); visibility: hidden; }
+    .qa-sheet.open { transform: translateY(0); visibility: visible; }
   </style>
 <script src="auth.js"></script>
   <script src="theme.js"></script>
@@ -91,7 +91,7 @@
 </div>
 <div class="flex items-center gap-4">
 <!-- Arama: telefonda klavye kısayolu yok; palet bu simgeyle açılır (masaüstünde Ctrl+K) -->
-<button type="button" aria-label="Ara" class="nx-desk-hide text-[#4C7DFF]" onclick="if (window.nexusOpenPalette) window.nexusOpenPalette(this)">
+<button type="button" aria-label="Ara" class="nx-tap nx-desk-hide text-[#4C7DFF]" onclick="if (window.nexusOpenPalette) window.nexusOpenPalette(this)">
 <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"></circle><path d="M20 20l-3.5-3.5" stroke-linecap="round" stroke-width="2"></path></svg>
 </button>
 <!-- Plus Icon (opens quick add menu) -->
@@ -187,7 +187,7 @@
 </section>
 <!-- END: NEXUS AI Input -->
 <!-- BEGIN: MainContent -->
-<main class="flex-grow pt-4 pb-32 px-5">
+<main class="flex-grow pt-4 pb-32 px-5" style="padding-bottom: max(8rem, calc(env(safe-area-inset-bottom) + 84px))">
 <!-- Durum şeridi: evdeki cihazların gerçek durumundan tek satır özet (data.js → renderStatusStrip) -->
 <div id="nx-status-strip" class="nx-status-strip" role="status" hidden></div>
 <!-- Favorites Section Header -->
@@ -265,7 +265,7 @@
 </section>
 <!-- Bugün: yalnızca gerçek olay kaydından (nexusEvents) bugünün son olayları; veri yoksa dürüst boş satır. Masaüstünde boş alanı doldurur. -->
 <section class="nx-today" id="nx-today" data-purpose="today-panel" aria-labelledby="nx-today-title">
-<div class="nx-today__head"><h2 class="text-xl font-bold tracking-tight" id="nx-today-title">Bugün</h2><a class="nx-today__all" href="nexus-messages.html">Tümünü Gör</a></div>
+<div class="nx-today__head"><h2 class="text-xl font-bold tracking-tight" id="nx-today-title">Bugün</h2><a class="nx-today__all nx-tap" href="nexus-messages.html">Tümünü Gör</a></div>
 <ul class="nx-today__list" id="nx-today-list"></ul>
 <p class="nx-today__empty" id="nx-today-empty" hidden>Bugün henüz bir olay yok. Senaryo, otomasyon ve cihaz olayları gerçekleştikçe burada görünür.</p>
 </section>

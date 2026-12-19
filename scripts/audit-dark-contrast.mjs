@@ -28,11 +28,22 @@ const server = http.createServer((req, res) => {
 
 // Sayfa içinde çalışır.
 function measure() {
+  // Renkleri 1x1 canvas'a çizip piksel okuyarak sRGB'ya normalize et: oklch/color-mix/lab
+  // gibi Tailwind v4 renkleri de ölçülür (eski regex yalın rgb() dışı renkleri atlayıp
+  // yanlış ata zemin ölçüyordu; Chrome 160 canvas fillStyle serileştirmesi de renk uzayını
+  // koruduğu için string parse güvenilmez, piksel okumak garanti sonuç verir).
+  const cvs = document.createElement("canvas");
+  cvs.width = 1; cvs.height = 1;
+  const cx = cvs.getContext("2d", { willReadFrequently: true });
   const parse = (c) => {
-    const m = /rgba?\(([^)]+)\)/.exec(c);
-    if (!m) return null;
-    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
-    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    if (!c) return null;
+    cx.fillStyle = "#010203";
+    cx.fillStyle = c;
+    if (cx.fillStyle === "#010203" && c !== "#010203") return null; // geçersiz renk
+    cx.clearRect(0, 0, 1, 1);
+    cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
   };
   const over = (top, bot) => {
     const a = top.a + bot.a * (1 - top.a);

@@ -581,25 +581,10 @@ window.addEventListener('error', function(e) {
   window.addEventListener('nexusAccentChanged', applyAccent);
   window.addEventListener('storage', function (e) { if (e.key === 'nexusAccent') applyAccent(); });
 
-  // Sahibin kararı (30 Eki 2026): uygulama her yerde varsayılan OLARAK AÇIK temayla
-  // açılır. Kodda varsayılan zaten açıktı; kullanıcılarında kalmış eski "koyu"
-  // tercihi de bir kez aydınlatılır (isteyen Ayarlar'dan yeniden koyuya dönebilir).
-  // Tek seferlik göç: işaret bırakılır, sonraki tercihler dokunulmaz.
-  try {
-    const resetKey = 'nexusLightDefault20261030';
-    const store = typeof nexusGetItem === 'function' ? {
-      get: nexusGetItem, set: nexusSetItem,
-    } : {
-      get: (k) => localStorage.getItem(k), set: (k, v) => localStorage.setItem(k, v),
-    };
-    if (store.get(resetKey) !== '1') {
-      if (store.get('nexusDarkMode') === 'true' || store.get('nexusThemeSystem') === 'true') {
-        store.set('nexusDarkMode', 'false');
-        store.set('nexusThemeSystem', 'false');
-      }
-      store.set(resetKey, '1');
-    }
-  } catch (resetErr) { /* depolama kapalıysa varsayılan açık tema zaten geçerli */ }
+  // Tema tercihi kullanıcıya aittir: hem açık hem koyu tema desteklenir ve
+  // kaydedilmiş tercih asla zorla değiştirilmez (sahibin 2026-12 kararı).
+  // Tercihi olmayan yeni kullanıcı varsayılan olarak açık temada açılır
+  // (applyTheme: nexusDarkMode kaydı yoksa isDark=false).
 
   // Apply immediately to avoid flicker
   applyTheme();
@@ -694,9 +679,14 @@ window.addEventListener('error', function(e) {
     'html.dark .text-text-primary { color: #f8fafc !important; }',
     'html.dark .text-text-secondary { color: #a8b4c6 !important; }',
     /* Vurgu renkli METİN koyu yüzeylerde 2.8-3.9:1 kalıyordu; vurguyu beyazla açarak >= 4.5:1 */
-    'html.dark [class*="text-[#4C7DFF]"], html.dark .text-nexus-purple { color: #9db8ff !important; color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 55%, #fff) !important; }',
+    'html.dark [class*="text-[#4C7DFF]"], html.dark .text-nexus-purple, html.dark .text-nexusPurple { color: #9db8ff !important; color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 55%, #fff) !important; }',
     /* Açık amber uyarı kutusu koyu modda açık kalıp metni (açık renk) görünmez yapıyordu */
     'html.dark .bg-amber-50 { background-color: rgba(245,158,11,0.14) !important; }',
+    /* bg-amber-50 koyu modda saydam amber'e döner; üzerindeki koyu amber metin okunmazdı, aç */
+    'html.dark .bg-amber-50.text-amber-700, html.dark .bg-amber-50 .text-amber-700 { color: #fbbf24 !important; }',
+    /* Kırmızı metin koyu yüzeyde 3:1'in altındaydı; aç. Açık kırmızı çipler (bg-red-50) koyu modda da açık kaldığı için onlar korunur. */
+    'html.dark .text-red-600 { color: #fca5a5 !important; }',
+    'html.dark .bg-red-50.text-red-600, html.dark .bg-red-50 .text-red-600 { color: #b91c1c !important; }',
     'html.dark .border-amber-200 { border-color: rgba(245,158,11,0.35) !important; }',
 
     /* Borders */

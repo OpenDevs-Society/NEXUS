@@ -76,8 +76,22 @@
       var params = new URLSearchParams(window.location.search);
       var id = (params.get('id') || '').trim();
       var template = typeof window.getSmartPromptById === 'function' ? window.getSmartPromptById(id) : null;
-      // Tanınmayan kimlikte yanlış bir uygulamayı göstermek yerine akıllı uygulamalar listesine dön.
-      if (!template) { window.location.replace('nexus-smart.html'); return; }
+      // Tanınmayan kimlikte sessiz yönlendirme yerine boş durum + geri bağlantısı göster.
+      if (!template) {
+        var mainEl = document.querySelector('main');
+        var headerEl = mainEl.querySelector('header');
+        Array.prototype.forEach.call(mainEl.children, function (child) {
+          if (child !== headerEl) { child.style.display = 'none'; }
+        });
+        document.getElementById('smart-detail-title').textContent = 'Uygulama bulunamadı';
+        var empty = document.createElement('section');
+        empty.className = 'nx-empty nx-empty--page';
+        empty.innerHTML = '<h2 class="nx-empty__title">Bu akıllı uygulama bulunamadı</h2>' +
+          '<p class="nx-empty__text">Bağlantı eksik veya geçersiz olabilir. Listeden tekrar seçebilirsin.</p>' +
+          '<a class="nx-empty__cta nx-tap" href="nexus-smart.html">Akıllı Uygulamalara Dön</a>';
+        mainEl.appendChild(empty);
+        return;
+      }
 
       document.getElementById('smart-detail-title').textContent = template.title;
       document.getElementById('smart-detail-heading').textContent = template.title;

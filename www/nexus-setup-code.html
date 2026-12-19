@@ -229,7 +229,8 @@
     padding:16px 0;
     border:none;
     border-radius:27px;
-    background: var(--nx-accent,#4C7DFF);
+    background: #416ad9; /* WCAG AA: beyaz metin için accent %15 koyulaştırılır (color-mix yedeği) */
+    background: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000);
     color:#fff;
     font-size:16px;
     font-weight:700;
@@ -243,7 +244,8 @@
   .verify-btn:active{ transform: translateY(1px); }
 
   html:not(.dark) .verify-btn {
-    background: var(--nx-accent,#4C7DFF); /* Use solid blue for light mode */
+    background: #416ad9; /* WCAG AA: beyaz metin için accent %15 koyulaştırılır (color-mix yedeği) */
+    background: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000); /* Use solid blue for light mode */
     box-shadow: 0 8px 20px rgba(var(--nx-accent-rgbc,76,125,255),0.3);
   }
 

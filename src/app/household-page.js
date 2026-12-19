@@ -125,7 +125,7 @@
       } else if (!cloudState.ok) {
         // Tek satırlık bilgi şeridi: kısa açıklama + sağda "Oturum Aç" bağlantısı
         text = "Oturum açık değil: evler yalnızca bu cihazda.";
-        inline = '<a class="nx-notice__link" href="nexus-login.html">Oturum Aç</a>';
+        inline = '<a class="nx-notice__link nx-tap" href="nexus-login.html">Oturum Aç</a>';
       } else if (!refreshInfo.ok) {
         text = refreshInfo.reason === "offline"
           ? "Sunucuya ulaşılamıyor (çevrimdışı olabilirsin). Son bilinen veriler gösteriliyor; değişiklikler şu an yapılamaz."

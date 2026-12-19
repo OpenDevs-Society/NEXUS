@@ -142,7 +142,7 @@ html { scrollbar-gutter: stable; }
 /* Açık temada açık gri ikincil metinler 4.5:1 kontrastı geçsin. */
 html:not(.dark) .text-slate-400,
 html:not(.dark) .text-gray-400 {
-  color: #64748B;
+  color: #5B6B7F;
 }
 html:not(.dark) .placeholder-slate-400::placeholder,
 html:not(.dark) input::placeholder,
@@ -384,13 +384,28 @@ html.dark img[src*="assets/products/"]:not(.catalog-img) {
 
 /* ---------- Okunabilirlik (açık tema, WCAG AA'ya yakın) ----------
    Açık lavanta zeminde marka mavisi/camgöbeği ve 500/600 tonlu durum renkleri 3:1 altında kalıyordu. */
-html:not(.dark) .text-\[\var(--nx-accent,#4C7DFF)\],
 html:not(.dark) .text-nexusPurple,
 html:not(.dark) .text-nexus-purple { color: #3358D4; }
+/* NOT: Bu kuralin onceki hâlindeki ucuncu secici (.text-\[\var(--nx-accent,#4C7DFF)\])
+   gecersiz escape icerdigi icin tarayici kuralin TAMAMINI atmisti; text-nexusPurple /
+   text-nexus-purple duzeltmesi de bu yuzden hic calismiyordu. Artik gecerli secicilerle. */
+/* Marka mavisi arbitrary metinler (text-[#4C7DFF]) — çipler, linkler, ikon butonlar */
+html:not(.dark) [class~="text-[#4C7DFF]"] { color: #3358D4; }
 html:not(.dark) .text-nexusCyan { color: #0E7490; }
 html:not(.dark) .text-amber-600 { color: #b45309; }
 html:not(.dark) .text-emerald-500 { color: #047857; }
 html:not(.dark) .text-red-500 { color: #dc2626; }
+/* Alt menu etiketleri inline style ile renklendigi icin CSS'i ezer; !important gerekir.
+   Aktif sekme marka mavisi, pasif sekme koyulastirilmis gri (lavanta zemin uzerinde 4.5:1). */
+html:not(.dark) nav[data-purpose="bottom-nav"] a { color: #55657A !important; }
+html:not(.dark) nav[data-purpose="bottom-nav"] a[aria-current="page"] { color: #3358D4 !important; }
+/* Açık gri çipler (bg-slate-100) üzerindeki soluk metinler (örn. "Off" rozeti, "Guide" badge) */
+html:not(.dark) .bg-slate-100.text-slate-400,
+html:not(.dark) .bg-slate-100 .text-slate-400,
+html:not(.dark) .bg-slate-100.text-slate-500,
+html:not(.dark) .bg-slate-100 .text-slate-500 { color: #55657A; }
+/* Harita attribution yazısı */
+html:not(.dark) .leaflet-control-attribution { color: #5B6B7F !important; }
 /* Beyaz yazılı marka degradesi: uç rengi koyulaştır, alt yazıyı tam beyaz yap */
 .nexus-gradient-bg, .gradient-button, .nexus-cta, .bg-billing-hero {
   background-image: linear-gradient(135deg, #3366F0 0%, var(--nx-cyan-deep,#0E7FA6) 100%) !important;
@@ -467,7 +482,10 @@ html.dark .shadow-\[0_12px_36px_rgba\(15\2c 23\2c 42\2c 0\.08\)\] { box-shadow: 
 .bg-bg-main { background-color: #ECE9FD; }
 /* Sohbet ekranının yerel zeminleri */
 .bg-nexus-gradient { background-image: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%); }
-.bg-nexus-plus-bg { background-color: var(--nx-accent,#4C7DFF); }
+.bg-nexus-plus-bg { background-color: #416ad9; background-color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000); }
+/* Beyaz metinli accent zeminler (rozet/chip): WCAG AA >= 4.5:1 için accent %15 koyulaştırılır.
+   color-mix desteklemeyen motorlar için önce düz #416ad9 (default accent'in %85'i) düşülür. */
+.nx-accent-contrast { background-color: #416ad9; background-color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000); }
 
 /* ---------- Koyu tema: sayfa içi yerel yüzey sınıfları ---------- */
 html.dark .glass-surface,
@@ -639,6 +657,16 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
   transform: translateY(-50%);
 }
 
+/* Dokunmatik cihazlarda konfor sınırı 44px (Apple HIG / tema denetimi önerisi).
+   Simge düğmeleri 44×44 isabet alanına çıkar; metin bağlantılarında 44px
+   üst üste binen satırlarda çakışma yaratacağı için onlara 32px yükseklik uygulanır.
+  Görünür kutu değişmez — yalnızca şeffaf ::after/::before isabet alanı büyür. */
+@media (pointer: coarse) {
+  .nx-tap::after, .nx-tap-b::before { width: max(100%, 44px); height: max(100%, 44px); }
+  .nx-tap-t::after { height: max(100%, 32px); }
+  .nx-tap-t.nx-tap-b::before { height: max(100%, 32px); }
+}
+
 /* Ana Ekran: Ek akıllı ev kartları varsa favoriler ızgarasında kesintisiz akar */
 #extra-smart-home-grid {
   display: contents;
@@ -773,6 +801,7 @@ html.dark :is(.bg-dashboard-gradient, .bg-gradient-custom, .bg-miniapp-gradient,
 /* ---------- Açık renkli uyarı/hata çipleri: metin >= 4.5:1 (hem açık hem koyu modda çip açık kalır) ---------- */
 .bg-amber-100.text-amber-600, .bg-amber-100 .text-amber-600 { color: #92400e; }
 .bg-red-50.text-red-600, .bg-red-50 .text-red-600 { color: #b91c1c; }
+.bg-green-100.text-green-700, .bg-green-100 .text-green-700 { color: #166534; }
 .bg-rose-50.text-rose-600, .bg-rose-50 .text-rose-600 { color: #be123c; }
 
 /* >>> accent-overrides (scripts/build-accent-css.mjs ile üretilir; elle düzenlemeyin) */
@@ -952,8 +981,8 @@ body.nx-scene-tpl main > section:first-child p { margin-top: 0 !important; font-
 /* 8) Oda Sahneleri: tek kalan son kart ızgarada yalnız durmasın, tam genişlik olsun. */
 .nx-scene-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 /* 9) Hava Kalitesi: ölçüm yokken dev "--" bozuk ekran gibi duruyordu; soluk bir tire gösterilir. */
-#air-quality-aqi.nx-aq-empty { color: #CBD5E1 !important; }
-html.dark #air-quality-aqi.nx-aq-empty { color: #475569 !important; }
+#air-quality-aqi.nx-aq-empty { color: #64748B !important; }
+html.dark #air-quality-aqi.nx-aq-empty { color: #a8b4c6 !important; }
 /* 10) Harita: durum/izin uyarısı doğrudan harita karolarının üstüne yazılıyordu; okunur bir kartta gösterilir. */
 #search-status {
   background: rgba(255,255,255,.96); color: #334155 !important; font-size: 13px !important;
@@ -1050,8 +1079,8 @@ html.dark .nx-notice:not([class*="nx-notice--"]) { color: #CBD5E1; }
 .nx-notice:not([class*="nx-notice--"]) a { color: var(--nx-n-fg); }
 
 /* 23) Cihazı Seç (enerji): seçili sayısı çipin içinde rozet olarak; "Aydınlatma 0" yanlış okunmasın. */
-.nx-sel-badge { display: inline-flex; height: 22px; padding: 0 8px; margin-left: 6px; border-radius: 9999px; align-items: center; gap: 3px; font-size: 12px; background: rgba(255,255,255,.22); }
-html.dark .nx-sel-badge { background: rgba(255,255,255,.14); }
+.nx-sel-badge { display: inline-flex; height: 22px; padding: 0 8px; margin-left: 6px; border-radius: 9999px; align-items: center; gap: 3px; font-size: 12px; background: #ffffff; color: #416ad9; color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000); }
+html.dark .nx-sel-badge { background: #ffffff; color: #416ad9; color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000); }
 
 /* 24) Alt CTA bantları: sayfadan farklı tonda düz şerit oluşturuyordu (açık ve koyu temada).
        Bant kaldırılır; içerik ile buton arasında yalnızca yumuşak bir geçiş kalır. */
@@ -1138,6 +1167,10 @@ html.dark .nx-room-head span { color: #CBD5E1; background: rgba(255,255,255,.1);
 .nx-pane-nav { display: none; }
 html.nx-desk.nx-two-pane:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: 1000px; }
 html.nx-desk.nx-two-pane main { display: grid !important; grid-template-columns: 220px minmax(0, 720px); column-gap: 32px; align-items: start; justify-content: center; }
+/* main'in overflow-y:auto'su içeriği sığdığı için kaymayan bir "scrollport" oluşturuyordu;
+   sticky buna göre konumlandığı için pane nav document kayınca onunla birlikte kaçıyordu.
+   İki bölmeli düzende overflow nötrlenir: asıl kaydıran document olur, nav ona yapışır. */
+html.nx-desk.nx-two-pane main { overflow: visible !important; }
 html.nx-desk.nx-two-pane main > * { grid-column: 2; }
 html.nx-desk.nx-two-pane main > * + * { margin-top: 16px; }
 html.nx-desk.nx-two-pane .nx-pane-nav { display: flex; flex-direction: column; gap: 2px; grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 16px; margin-top: 0 !important; align-self: start; }
@@ -1151,13 +1184,18 @@ html.dark .nx-pane-nav a.is-active { background: #1E293B; color: #fff; }
 
 /* 36) Masaüstü sohbet geçmişi paneli (260 px, kenar menünün sağında) */
 .nx-chat-hist { display: none; }
+html.nx-desk { --chat-hist: 260px; }
 html.nx-desk[data-nx-page="chat"] .nx-chat-hist {
-  display: flex; flex-direction: column; gap: 2px; position: fixed; top: 0; bottom: 0; left: var(--side); width: 260px; z-index: 30;
+  display: flex; flex-direction: column; gap: 2px; position: fixed; top: 0; bottom: 0; left: var(--side); width: var(--chat-hist); z-index: 30;
   padding: 20px 12px; overflow-y: auto; box-sizing: border-box; background: rgba(255,255,255,.55); border-right: 1px solid rgba(148,163,184,.22);
 }
 html.nx-desk.dark[data-nx-page="chat"] .nx-chat-hist { background: rgba(15,23,42,.6); border-right-color: rgba(148,163,184,.14); }
-html.nx-desk:not(.nx-desk-auth)[data-nx-page="chat"] body { padding-left: calc(var(--side) + 260px) !important; }
-html.nx-desk:not(.nx-desk-auth)[data-nx-page="chat"] .nx-desk-top, html.nx-desk:not(.nx-desk-auth)[data-nx-page="chat"] .nx-desk-bottom { left: calc(var(--side) + 260px) !important; }
+html.nx-desk:not(.nx-desk-auth)[data-nx-page="chat"] body { padding-left: calc(var(--side) + var(--chat-hist)) !important; }
+html.nx-desk:not(.nx-desk-auth)[data-nx-page="chat"] .nx-desk-top, html.nx-desk:not(.nx-desk-auth)[data-nx-page="chat"] .nx-desk-bottom { left: calc(var(--side) + var(--chat-hist)) !important; }
+/* Menü daraltılınca geçmiş paneli gizlenir, içerik tam genişliğe döner (denetim bulgusu) */
+html.nx-desk.nx-side-collapsed[data-nx-page="chat"] .nx-chat-hist { display: none; }
+html.nx-desk.nx-side-collapsed:not(.nx-desk-auth)[data-nx-page="chat"] body { padding-left: var(--side) !important; }
+html.nx-desk.nx-side-collapsed:not(.nx-desk-auth)[data-nx-page="chat"] .nx-desk-top, html.nx-desk.nx-side-collapsed:not(.nx-desk-auth)[data-nx-page="chat"] .nx-desk-bottom { left: var(--side) !important; }
 .nx-chat-hist__new { display: flex; align-items: center; justify-content: center; height: 40px; margin-bottom: 14px; border-radius: 12px; background: var(--nx-primary); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
 html:not([style*="--nx-accent"]) .nx-chat-hist__new { background: var(--nx-fill); }
 .nx-chat-hist__label { margin: 0 10px 6px; font-size: 12px; font-weight: 600; color: #475569; }
@@ -1228,6 +1266,7 @@ html.dark .nx-upd-note { color: #CBD5E1; }
 
 /* 42) Program Ekle: input type=time yedeği (fare/klavye ve masaüstü; dokunmatikte tekerlekler yeterli) */
 .nx-time-fallback { display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; color: #64748b; }
+html.dark .nx-time-fallback, html.dark .nx-time { color: #a8b4c6; }
 @media (pointer: fine) { .nx-time-fallback { display: flex; } }
 html.nx-desk .nx-time-fallback { display: flex; }
 .nx-time-input { min-height: 44px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #0f172a; font: inherit; font-size: 16px; font-weight: 600; }

@@ -38,8 +38,8 @@
       transform: translateX(20px);
     }
     /* Bottom sheet transition */
-    .sheet { transition: transform 0.25s ease; transform: translateY(100%); }
-    .sheet.open { transform: translateY(0); }
+    .sheet { transition: transform 0.25s ease, visibility 0.25s; transform: translateY(100%); visibility: hidden; }
+    .sheet.open { transform: translateY(0); visibility: visible; }
   </style>
 <style>
     body {
