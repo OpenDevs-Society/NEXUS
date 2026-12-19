@@ -69,6 +69,10 @@
     html:not(.dark) .wheel-item.selected { color: #3358D4; }
     .wheel-sep { color: #64748B; }
     html.dark .wheel-sep { color: #90A1B9; }
+    /* 320px gibi çok dar ekranlarda tekerlekler sığsın (document taşması olmasın) */
+    @media (max-width: 360px) {
+      .wheel.w-14 { width: 3rem; min-width: 0; }
+    }
     html.dark .wheel-item.selected {
       color: #9db8ff;
       color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 55%, #fff);

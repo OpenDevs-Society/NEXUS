@@ -433,6 +433,14 @@ window.addEventListener('error', function(e) {
     } else {
       document.documentElement.classList.remove('dark');
     }
+    // Web: tarayıcı arayüz rengi (theme-color meta) temaya uysun; meta yoksa oluştur.
+    // Sayfaların kiminde meta yoktu, kiminde #ffffff/#000000 gibi sabit değerler vardı;
+    // koyu temada mobil web'de beyaz durum çubuğu kalıyordu.
+    try {
+      var nxMeta = document.querySelector('meta[name="theme-color"]');
+      if (!nxMeta) { nxMeta = document.createElement('meta'); nxMeta.setAttribute('name', 'theme-color'); document.head.appendChild(nxMeta); }
+      nxMeta.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+    } catch (e) {}
     // Masaüstü: pencere düğmelerinin simge rengi temaya uysun
     try { if (window.nexusDesktop && typeof nexusDesktop.setTitleTheme === 'function') nexusDesktop.setTitleTheme(!!isDark); } catch (e) {}
     // Android: durum ve gezinme çubukları uygulama içi temaya uysun (sistem temasına değil)
@@ -684,9 +692,74 @@ window.addEventListener('error', function(e) {
     'html.dark .bg-amber-50 { background-color: rgba(245,158,11,0.14) !important; }',
     /* bg-amber-50 koyu modda saydam amber'e döner; üzerindeki koyu amber metin okunmazdı, aç */
     'html.dark .bg-amber-50.text-amber-700, html.dark .bg-amber-50 .text-amber-700 { color: #fbbf24 !important; }',
-    /* Kırmızı metin koyu yüzeyde 3:1'in altındaydı; aç. Açık kırmızı çipler (bg-red-50) koyu modda da açık kaldığı için onlar korunur. */
+    /* Kırmızı metin koyu yüzeyde 3:1'in altındaydı; aç. bg-red-50 çipler artık koyu saydam kırmızıya döndü; üzerlerindeki metin de açık kırmızı kalır (aşağıdaki toplu renk kuralları). */
     'html.dark .text-red-600 { color: #fca5a5 !important; }',
-    'html.dark .bg-red-50.text-red-600, html.dark .bg-red-50 .text-red-600 { color: #b91c1c !important; }',
+    /* Renkli pastel chipler ve ikon kareleri (bg-<renk>-50/100) koyu modda acik kalip
+       parlak beyaz noktalar olusturuyordu (orn. Kart Ekle ikon kareleri). Her renk, 500 tonunun
+       saydamina doner; uzerindeki koyu metinler (600-900) okunur aciga (300 tonu) cekilir. */
+    'html.dark .bg-red-50 { background-color: rgba(239,68,68,0.14) !important; }',
+    'html.dark .bg-red-50.text-red-600, html.dark .bg-red-50 .text-red-600, html.dark .bg-red-50.text-red-700, html.dark .bg-red-50 .text-red-700, html.dark .bg-red-50.text-red-800, html.dark .bg-red-50 .text-red-800, html.dark .bg-red-50.text-red-900, html.dark .bg-red-50 .text-red-900 { color: #fca5a5 !important; }',
+    'html.dark .bg-red-100 { background-color: rgba(239,68,68,0.20) !important; }',
+    'html.dark .bg-red-100.text-red-600, html.dark .bg-red-100 .text-red-600, html.dark .bg-red-100.text-red-700, html.dark .bg-red-100 .text-red-700, html.dark .bg-red-100.text-red-800, html.dark .bg-red-100 .text-red-800, html.dark .bg-red-100.text-red-900, html.dark .bg-red-100 .text-red-900 { color: #fca5a5 !important; }',
+    'html.dark .bg-emerald-50 { background-color: rgba(16,185,129,0.14) !important; }',
+    'html.dark .bg-emerald-50.text-emerald-600, html.dark .bg-emerald-50 .text-emerald-600, html.dark .bg-emerald-50.text-emerald-700, html.dark .bg-emerald-50 .text-emerald-700, html.dark .bg-emerald-50.text-emerald-800, html.dark .bg-emerald-50 .text-emerald-800, html.dark .bg-emerald-50.text-emerald-900, html.dark .bg-emerald-50 .text-emerald-900 { color: #6ee7b7 !important; }',
+    'html.dark .bg-emerald-100 { background-color: rgba(16,185,129,0.20) !important; }',
+    'html.dark .bg-emerald-100.text-emerald-600, html.dark .bg-emerald-100 .text-emerald-600, html.dark .bg-emerald-100.text-emerald-700, html.dark .bg-emerald-100 .text-emerald-700, html.dark .bg-emerald-100.text-emerald-800, html.dark .bg-emerald-100 .text-emerald-800, html.dark .bg-emerald-100.text-emerald-900, html.dark .bg-emerald-100 .text-emerald-900 { color: #6ee7b7 !important; }',
+    'html.dark .bg-blue-50 { background-color: rgba(59,130,246,0.14) !important; }',
+    'html.dark .bg-blue-50.text-blue-600, html.dark .bg-blue-50 .text-blue-600, html.dark .bg-blue-50.text-blue-700, html.dark .bg-blue-50 .text-blue-700, html.dark .bg-blue-50.text-blue-800, html.dark .bg-blue-50 .text-blue-800, html.dark .bg-blue-50.text-blue-900, html.dark .bg-blue-50 .text-blue-900 { color: #93c5fd !important; }',
+    'html.dark .bg-blue-100 { background-color: rgba(59,130,246,0.20) !important; }',
+    'html.dark .bg-blue-100.text-blue-600, html.dark .bg-blue-100 .text-blue-600, html.dark .bg-blue-100.text-blue-700, html.dark .bg-blue-100 .text-blue-700, html.dark .bg-blue-100.text-blue-800, html.dark .bg-blue-100 .text-blue-800, html.dark .bg-blue-100.text-blue-900, html.dark .bg-blue-100 .text-blue-900 { color: #93c5fd !important; }',
+    'html.dark .bg-rose-50 { background-color: rgba(244,63,94,0.14) !important; }',
+    'html.dark .bg-rose-50.text-rose-600, html.dark .bg-rose-50 .text-rose-600, html.dark .bg-rose-50.text-rose-700, html.dark .bg-rose-50 .text-rose-700, html.dark .bg-rose-50.text-rose-800, html.dark .bg-rose-50 .text-rose-800, html.dark .bg-rose-50.text-rose-900, html.dark .bg-rose-50 .text-rose-900 { color: #fda4af !important; }',
+    'html.dark .bg-rose-100 { background-color: rgba(244,63,94,0.20) !important; }',
+    'html.dark .bg-rose-100.text-rose-600, html.dark .bg-rose-100 .text-rose-600, html.dark .bg-rose-100.text-rose-700, html.dark .bg-rose-100 .text-rose-700, html.dark .bg-rose-100.text-rose-800, html.dark .bg-rose-100 .text-rose-800, html.dark .bg-rose-100.text-rose-900, html.dark .bg-rose-100 .text-rose-900 { color: #fda4af !important; }',
+    'html.dark .bg-indigo-50 { background-color: rgba(99,102,241,0.14) !important; }',
+    'html.dark .bg-indigo-50.text-indigo-600, html.dark .bg-indigo-50 .text-indigo-600, html.dark .bg-indigo-50.text-indigo-700, html.dark .bg-indigo-50 .text-indigo-700, html.dark .bg-indigo-50.text-indigo-800, html.dark .bg-indigo-50 .text-indigo-800, html.dark .bg-indigo-50.text-indigo-900, html.dark .bg-indigo-50 .text-indigo-900 { color: #a5b4fc !important; }',
+    'html.dark .bg-indigo-100 { background-color: rgba(99,102,241,0.20) !important; }',
+    'html.dark .bg-indigo-100.text-indigo-600, html.dark .bg-indigo-100 .text-indigo-600, html.dark .bg-indigo-100.text-indigo-700, html.dark .bg-indigo-100 .text-indigo-700, html.dark .bg-indigo-100.text-indigo-800, html.dark .bg-indigo-100 .text-indigo-800, html.dark .bg-indigo-100.text-indigo-900, html.dark .bg-indigo-100 .text-indigo-900 { color: #a5b4fc !important; }',
+    'html.dark .bg-cyan-50 { background-color: rgba(6,182,212,0.14) !important; }',
+    'html.dark .bg-cyan-50.text-cyan-600, html.dark .bg-cyan-50 .text-cyan-600, html.dark .bg-cyan-50.text-cyan-700, html.dark .bg-cyan-50 .text-cyan-700, html.dark .bg-cyan-50.text-cyan-800, html.dark .bg-cyan-50 .text-cyan-800, html.dark .bg-cyan-50.text-cyan-900, html.dark .bg-cyan-50 .text-cyan-900 { color: #67e8f9 !important; }',
+    'html.dark .bg-cyan-100 { background-color: rgba(6,182,212,0.20) !important; }',
+    'html.dark .bg-cyan-100.text-cyan-600, html.dark .bg-cyan-100 .text-cyan-600, html.dark .bg-cyan-100.text-cyan-700, html.dark .bg-cyan-100 .text-cyan-700, html.dark .bg-cyan-100.text-cyan-800, html.dark .bg-cyan-100 .text-cyan-800, html.dark .bg-cyan-100.text-cyan-900, html.dark .bg-cyan-100 .text-cyan-900 { color: #67e8f9 !important; }',
+    'html.dark .bg-sky-50 { background-color: rgba(14,165,233,0.14) !important; }',
+    'html.dark .bg-sky-50.text-sky-600, html.dark .bg-sky-50 .text-sky-600, html.dark .bg-sky-50.text-sky-700, html.dark .bg-sky-50 .text-sky-700, html.dark .bg-sky-50.text-sky-800, html.dark .bg-sky-50 .text-sky-800, html.dark .bg-sky-50.text-sky-900, html.dark .bg-sky-50 .text-sky-900 { color: #7dd3fc !important; }',
+    'html.dark .bg-sky-100 { background-color: rgba(14,165,233,0.20) !important; }',
+    'html.dark .bg-sky-100.text-sky-600, html.dark .bg-sky-100 .text-sky-600, html.dark .bg-sky-100.text-sky-700, html.dark .bg-sky-100 .text-sky-700, html.dark .bg-sky-100.text-sky-800, html.dark .bg-sky-100 .text-sky-800, html.dark .bg-sky-100.text-sky-900, html.dark .bg-sky-100 .text-sky-900 { color: #7dd3fc !important; }',
+    'html.dark .bg-violet-50 { background-color: rgba(139,92,246,0.14) !important; }',
+    'html.dark .bg-violet-50.text-violet-600, html.dark .bg-violet-50 .text-violet-600, html.dark .bg-violet-50.text-violet-700, html.dark .bg-violet-50 .text-violet-700, html.dark .bg-violet-50.text-violet-800, html.dark .bg-violet-50 .text-violet-800, html.dark .bg-violet-50.text-violet-900, html.dark .bg-violet-50 .text-violet-900 { color: #c4b5fd !important; }',
+    'html.dark .bg-violet-100 { background-color: rgba(139,92,246,0.20) !important; }',
+    'html.dark .bg-violet-100.text-violet-600, html.dark .bg-violet-100 .text-violet-600, html.dark .bg-violet-100.text-violet-700, html.dark .bg-violet-100 .text-violet-700, html.dark .bg-violet-100.text-violet-800, html.dark .bg-violet-100 .text-violet-800, html.dark .bg-violet-100.text-violet-900, html.dark .bg-violet-100 .text-violet-900 { color: #c4b5fd !important; }',
+    'html.dark .bg-orange-50 { background-color: rgba(249,115,22,0.14) !important; }',
+    'html.dark .bg-orange-50.text-orange-600, html.dark .bg-orange-50 .text-orange-600, html.dark .bg-orange-50.text-orange-700, html.dark .bg-orange-50 .text-orange-700, html.dark .bg-orange-50.text-orange-800, html.dark .bg-orange-50 .text-orange-800, html.dark .bg-orange-50.text-orange-900, html.dark .bg-orange-50 .text-orange-900 { color: #fdba74 !important; }',
+    'html.dark .bg-orange-100 { background-color: rgba(249,115,22,0.20) !important; }',
+    'html.dark .bg-orange-100.text-orange-600, html.dark .bg-orange-100 .text-orange-600, html.dark .bg-orange-100.text-orange-700, html.dark .bg-orange-100 .text-orange-700, html.dark .bg-orange-100.text-orange-800, html.dark .bg-orange-100 .text-orange-800, html.dark .bg-orange-100.text-orange-900, html.dark .bg-orange-100 .text-orange-900 { color: #fdba74 !important; }',
+    'html.dark .bg-teal-50 { background-color: rgba(20,184,166,0.14) !important; }',
+    'html.dark .bg-teal-50.text-teal-600, html.dark .bg-teal-50 .text-teal-600, html.dark .bg-teal-50.text-teal-700, html.dark .bg-teal-50 .text-teal-700, html.dark .bg-teal-50.text-teal-800, html.dark .bg-teal-50 .text-teal-800, html.dark .bg-teal-50.text-teal-900, html.dark .bg-teal-50 .text-teal-900 { color: #5eead4 !important; }',
+    'html.dark .bg-teal-100 { background-color: rgba(20,184,166,0.20) !important; }',
+    'html.dark .bg-teal-100.text-teal-600, html.dark .bg-teal-100 .text-teal-600, html.dark .bg-teal-100.text-teal-700, html.dark .bg-teal-100 .text-teal-700, html.dark .bg-teal-100.text-teal-800, html.dark .bg-teal-100 .text-teal-800, html.dark .bg-teal-100.text-teal-900, html.dark .bg-teal-100 .text-teal-900 { color: #5eead4 !important; }',
+    'html.dark .bg-green-50 { background-color: rgba(34,197,94,0.14) !important; }',
+    'html.dark .bg-green-50.text-green-600, html.dark .bg-green-50 .text-green-600, html.dark .bg-green-50.text-green-700, html.dark .bg-green-50 .text-green-700, html.dark .bg-green-50.text-green-800, html.dark .bg-green-50 .text-green-800, html.dark .bg-green-50.text-green-900, html.dark .bg-green-50 .text-green-900 { color: #86efac !important; }',
+    'html.dark .bg-green-100 { background-color: rgba(34,197,94,0.20) !important; }',
+    'html.dark .bg-green-100.text-green-600, html.dark .bg-green-100 .text-green-600, html.dark .bg-green-100.text-green-700, html.dark .bg-green-100 .text-green-700, html.dark .bg-green-100.text-green-800, html.dark .bg-green-100 .text-green-800, html.dark .bg-green-100.text-green-900, html.dark .bg-green-100 .text-green-900 { color: #86efac !important; }',
+    'html.dark .bg-purple-50 { background-color: rgba(168,85,247,0.14) !important; }',
+    'html.dark .bg-purple-50.text-purple-600, html.dark .bg-purple-50 .text-purple-600, html.dark .bg-purple-50.text-purple-700, html.dark .bg-purple-50 .text-purple-700, html.dark .bg-purple-50.text-purple-800, html.dark .bg-purple-50 .text-purple-800, html.dark .bg-purple-50.text-purple-900, html.dark .bg-purple-50 .text-purple-900 { color: #d8b4fe !important; }',
+    'html.dark .bg-purple-100 { background-color: rgba(168,85,247,0.20) !important; }',
+    'html.dark .bg-purple-100.text-purple-600, html.dark .bg-purple-100 .text-purple-600, html.dark .bg-purple-100.text-purple-700, html.dark .bg-purple-100 .text-purple-700, html.dark .bg-purple-100.text-purple-800, html.dark .bg-purple-100 .text-purple-800, html.dark .bg-purple-100.text-purple-900, html.dark .bg-purple-100 .text-purple-900 { color: #d8b4fe !important; }',
+    'html.dark .bg-lime-50 { background-color: rgba(132,204,22,0.14) !important; }',
+    'html.dark .bg-lime-50.text-lime-600, html.dark .bg-lime-50 .text-lime-600, html.dark .bg-lime-50.text-lime-700, html.dark .bg-lime-50 .text-lime-700, html.dark .bg-lime-50.text-lime-800, html.dark .bg-lime-50 .text-lime-800, html.dark .bg-lime-50.text-lime-900, html.dark .bg-lime-50 .text-lime-900 { color: #bef264 !important; }',
+    'html.dark .bg-lime-100 { background-color: rgba(132,204,22,0.20) !important; }',
+    'html.dark .bg-lime-100.text-lime-600, html.dark .bg-lime-100 .text-lime-600, html.dark .bg-lime-100.text-lime-700, html.dark .bg-lime-100 .text-lime-700, html.dark .bg-lime-100.text-lime-800, html.dark .bg-lime-100 .text-lime-800, html.dark .bg-lime-100.text-lime-900, html.dark .bg-lime-100 .text-lime-900 { color: #bef264 !important; }',
+    'html.dark .bg-yellow-50 { background-color: rgba(234,179,8,0.14) !important; }',
+    'html.dark .bg-yellow-50.text-yellow-600, html.dark .bg-yellow-50 .text-yellow-600, html.dark .bg-yellow-50.text-yellow-700, html.dark .bg-yellow-50 .text-yellow-700, html.dark .bg-yellow-50.text-yellow-800, html.dark .bg-yellow-50 .text-yellow-800, html.dark .bg-yellow-50.text-yellow-900, html.dark .bg-yellow-50 .text-yellow-900 { color: #fde047 !important; }',
+    'html.dark .bg-yellow-100 { background-color: rgba(234,179,8,0.20) !important; }',
+    'html.dark .bg-yellow-100.text-yellow-600, html.dark .bg-yellow-100 .text-yellow-600, html.dark .bg-yellow-100.text-yellow-700, html.dark .bg-yellow-100 .text-yellow-700, html.dark .bg-yellow-100.text-yellow-800, html.dark .bg-yellow-100 .text-yellow-800, html.dark .bg-yellow-100.text-yellow-900, html.dark .bg-yellow-100 .text-yellow-900 { color: #fde047 !important; }',
+    'html.dark .bg-pink-50 { background-color: rgba(236,72,153,0.14) !important; }',
+    'html.dark .bg-pink-50.text-pink-600, html.dark .bg-pink-50 .text-pink-600, html.dark .bg-pink-50.text-pink-700, html.dark .bg-pink-50 .text-pink-700, html.dark .bg-pink-50.text-pink-800, html.dark .bg-pink-50 .text-pink-800, html.dark .bg-pink-50.text-pink-900, html.dark .bg-pink-50 .text-pink-900 { color: #f9a8d4 !important; }',
+    'html.dark .bg-pink-100 { background-color: rgba(236,72,153,0.20) !important; }',
+    'html.dark .bg-pink-100.text-pink-600, html.dark .bg-pink-100 .text-pink-600, html.dark .bg-pink-100.text-pink-700, html.dark .bg-pink-100 .text-pink-700, html.dark .bg-pink-100.text-pink-800, html.dark .bg-pink-100 .text-pink-800, html.dark .bg-pink-100.text-pink-900, html.dark .bg-pink-100 .text-pink-900 { color: #f9a8d4 !important; }',
+    'html.dark .bg-amber-50.text-amber-600, html.dark .bg-amber-50 .text-amber-600, html.dark .bg-amber-50.text-amber-700, html.dark .bg-amber-50 .text-amber-700, html.dark .bg-amber-50.text-amber-800, html.dark .bg-amber-50 .text-amber-800, html.dark .bg-amber-50.text-amber-900, html.dark .bg-amber-50 .text-amber-900 { color: #fcd34d !important; }',
+    'html.dark .bg-amber-100 { background-color: rgba(245,158,11,0.20) !important; }',
+    'html.dark .bg-amber-100.text-amber-600, html.dark .bg-amber-100 .text-amber-600, html.dark .bg-amber-100.text-amber-700, html.dark .bg-amber-100 .text-amber-700, html.dark .bg-amber-100.text-amber-800, html.dark .bg-amber-100 .text-amber-800, html.dark .bg-amber-100.text-amber-900, html.dark .bg-amber-100 .text-amber-900 { color: #fcd34d !important; }',
     'html.dark .border-amber-200 { border-color: rgba(245,158,11,0.35) !important; }',
 
     /* Borders */

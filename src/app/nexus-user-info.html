@@ -40,6 +40,10 @@
     /* Bottom sheet transition */
     .sheet { transition: transform 0.25s ease, visibility 0.25s; transform: translateY(100%); visibility: hidden; }
     .sheet.open { transform: translateY(0); visibility: visible; }
+    /* 320px gibi çok dar ekranlarda saat dilimi değeri 24px'e ezilmesin: truncate yerine satır sar */
+    @media (max-width: 360px) {
+      #timezone-value { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+    }
   </style>
 <style>
     body {

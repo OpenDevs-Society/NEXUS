@@ -67,6 +67,8 @@ html.dark .nx-side-ai { color: #f8fafc; background: linear-gradient(135deg, rgba
 html.dark .nx-side-ai-txt small { color: #94a3b8; }
 html.dark .nx-side-ai-dot { border-color: #0b1222; }
 html.dark .nx-side-ai-arrow { color: #a5b8ff; }
+html.dark .nx-side-ai-ico { background: rgba(var(--nx-accent-rgbc,76,125,255),0.16); box-shadow: none; }
+html.dark .nx-side-ai-ico svg path { stroke: #9db8ff; }
 .nx-side-ai:hover .nx-side-ai-arrow { transform: translateX(3px); }
 .nx-side-ai:active { transform: scale(0.98); }
 .nx-side-ai.is-active { outline: 2px solid rgba(var(--nx-accent-rgbc,76,125,255),0.55); outline-offset: 2px; }

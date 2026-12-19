@@ -1378,6 +1378,7 @@ html.nx-ob-mocked #slide-image, html.nx-ob-mocked #slide-bg { display: none !imp
 .nx-ob-chat .ai { align-self: flex-start; background: #fff; color: #0f172a; box-shadow: 0 6px 16px rgba(15,23,42,.08); border-bottom-left-radius: 6px; }
 html.dark .nx-ob-card, html.dark .nx-ob-scene, html.dark .nx-ob-chat .ai { background: #1e293b; box-shadow: none; }
 html.dark .nx-ob-card b, html.dark .nx-ob-scene__head b, html.dark .nx-ob-chat .ai { color: #f1f5f9; }
+html.dark .nx-ob-card small { color: #94a3b8; }
 html.dark .nx-ob-scene p { color: #cbd5e1; }
 .nx-ob-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 320px !important; }
 .nx-ob-actions #indicators { margin: 0 !important; flex: none; }
