@@ -101,7 +101,7 @@ html.dark .nx-side-link.is-active { background: rgba(var(--nx-accent-rgbc,76,125
 .nx-side-foot { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.2); }
 .nx-side-user { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 12px; }
 .nx-side-user:hover { background: rgba(var(--nx-accent-rgbc,76,125,255),0.08); }
-.nx-side-user b { display: block; font-size: 13px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-side-user b { display: block; font-size: 13px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; } /* Adin SONU her kosulda tam gorunsun: kisaltma bastan olur (...Soyad), Turkce harf sirasi bozulmaz */
 .nx-side-user small { display: block; font-size: 11px; color: #64748B; }
 html.dark .nx-side-user b { color: #f8fafc; }
 html.dark .nx-side-user small { color: #94a3b8; }
