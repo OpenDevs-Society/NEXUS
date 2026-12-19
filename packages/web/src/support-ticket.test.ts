@@ -23,7 +23,12 @@ const FN = readFileSync(
   "utf8",
 );
 
-const valid = { name: "Ayşe", email: "Ayse@Example.COM", category: "Technical Support", message: "Cihaz bulunamıyor" };
+const valid = {
+  name: "Ayşe",
+  email: "Ayse@Example.COM",
+  category: "Technical Support",
+  message: "Cihaz bulunamıyor",
+};
 
 describe("support-ticket — girdi ayrıştırma", () => {
   it("dört alan alınır, e-posta küçük harfe çevrilir, ekstra alanlar yok sayılır", () => {
@@ -38,7 +43,12 @@ describe("support-ticket — girdi ayrıştırma", () => {
   });
 
   it("alan uzunlukları sınırlanır; kategori boşsa General olur", () => {
-    const t = parseInput({ name: "n".repeat(5000), email: "a@b.co", category: "", message: "m".repeat(9000) });
+    const t = parseInput({
+      name: "n".repeat(5000),
+      email: "a@b.co",
+      category: "",
+      message: "m".repeat(9000),
+    });
     expect(t.name.length).toBeLessThanOrEqual(120);
     expect(t.message.length).toBeLessThanOrEqual(4000);
     expect(t.category).toBe("General");
@@ -88,7 +98,11 @@ describe("support-ticket — bildirim e-postası", () => {
 
   it("HTML enjeksiyonu etkisizleşir (isim ve mesaj)", () => {
     const m = buildNotificationMail(
-      parseInput({ ...valid, name: "<script>alert(1)</script>", message: '<img src=x onerror="alert(2)">' }),
+      parseInput({
+        ...valid,
+        name: "<script>alert(1)</script>",
+        message: '<img src=x onerror="alert(2)">',
+      }),
     );
     expect(m.html).not.toContain("<script>");
     // Payload spesifik kontrol — sablin kendi meşru logo <img>'si var, payload'i arıyoruz.
