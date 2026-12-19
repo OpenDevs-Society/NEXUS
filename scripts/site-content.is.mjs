@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const is = {
   "title": "NEXUS — Snjallheimilið þitt, stjórnað á eigin neti",
   "ogImageAlt": "NEXUS snjallheimilisumhverfi á tölvu og farsíma",
-  "description": "NEXUS er snjallheimilisumhverfi sem leggur áherslu á staðbundna stjórnun fyrir Windows, macOS, Linux, Android og iOS. Bein stýring á tækjum í eigin staðarneti, sjálfvirkar aðgerðir sem bregðast við þörfum, og rauntíma orkugildi. Ókeypis að eilífu; valfrjáls NEXUS+ áætlun.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const is = {
     "eyebrow": "Staðbundið snjallheimili",
     "h1a": "Heimilífið þitt.",
     "h1b": "Þegjandi innan stjórnar þinnar.",
-    "lead": "Einn sameinaður vistkerfi fyrir lýsingu, loftslag, gardínur og skynjara — sem talar beint við tækin á eigin staðarneti. Tenging við sjálfvirkar stillingar, mælingar á orkunotkun í rauntíma, og stjórn sem heldur áfram að virka þegar internetið fer niður.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const is = {
     "sizeLabel": "Stærð",
     "webCard": {
       "title": "Einn reikningur, yfir allt vistkerfið þitt",
-      "desc": "Windows og Linux forrit fyrir skjáborð og Android forritið. Þegar þú ert skráð/ur inn haldast herbergin þín, tækin, sviðin og sjálfvirkni samstillt á öllum skjám þínum.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Sækja NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Á Windows er auðveldasta leiðin Microsoft Store: pakkið er undirritað af Microsoft og uppfærslur koma í gegnum Store. Beint .exe er óundirritað, svo Windows getur varað við „óþekktan útgefanda“ — sjá stöðubrief."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Mikilvæg spurning, svarað.",
     "items": [
       [
         "Starfar NEXUS alfarið á mínu staðarneti?",
-        "Já. NEXUS er byggt á ströngu staðbundnu-forgangsarkitektúr. Tækin þín, herbergin, senur og skynjara-gögn eru unnin beint í gegnum eigin heimartæki þín. Jafnvel við internettruflanir halda öll staðbundin stjórntæki, lýsing og sjálfvirknir áfram að virka hnökralaust án tafar. Örugg innskráning samstillar stillingar þínar yfir alla skjái."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Þarftu að setja upp NEXUS, eða keyrir það í vafranum?",
@@ -314,7 +314,7 @@ export const is = {
     "pillars": [
       {
         "title": "Staðbundinn hraði",
-        "desc": "Allar sjálfvirkni og skipanir fara fram yfir staðbundið LAN á millisekúndur. Engar ferðir til fjarstýrt skýjaþjónustu, enginn töf."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Óbilandi persónuvernd",
@@ -336,12 +336,12 @@ export const is = {
         {
           "icon": "layers",
           "title": "Skrifborð",
-          "desc": "Windows, macOS og Linux forritin halda sig í kerfistökuskjánum og halda staðarnótum og skynjarareglum gangandi meðan tölvan er kveikt. Windows og Linux eru tilbúin sem uppsetningarpakkar; macOS er smíðað úr kóða (ósamþykkt: hægrismelltu → Opna)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Sími",
-          "desc": "Android- og iOS-forritin opnast á sama staðarnetinu; tækniforritin fara enn í gegnum LAN-ið þitt. Android er afhent sem undirritað APK; iOS er byggt úr kóða með Xcode og ókeypis Apple ID."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const is = {
     "linksTitle": "Hagnýt tenglar"
   },
   "footer": {
-    "tagline": "Stjórnaðu öllu snjallheimilinu þínu beint yfir staðarnetið þitt — án þess að festa þig við ákveðna framleiðanda og án skýjavetur. Jafnvel þegar internetið fer niður hættir heimilið þitt aldrei.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Vara",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const is = {
       ],
       [
         "Útgáfuminningar & Samfélag",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Sækja öpp",

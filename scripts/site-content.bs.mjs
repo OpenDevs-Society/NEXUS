@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const bs = {
   "title": "NEXUS — Vaš pametni dom, upravljan na vlastitoj mreži",
   "ogImageAlt": "NEXUS pametni kućni ekosistem na desktop i mobilnim uređajima",
-  "description": "NEXUS je pametni kućni ekosistem koji prvo radi lokalno za Windows, macOS, Linux, Android i iOS. Direktna kontrola uređaja preko vaše lokalne mreže, responzivne automatizacije i podaci o potrošnji energije u realnom vremenu. Besplatno zauvijek; opcionalni NEXUS+ plan.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const bs = {
     "eyebrow": "Pametni dom koji prvo radi lokalno",
     "h1a": "Vaš dom.",
     "h1b": "Tiho pod vašom kontrolom.",
-    "lead": "Jedinstveni ekosistem za vaša svjetla, klimu, pokrivače i senzore — koji direktno komunicira s uređajima na vašoj lokalnoj mreži. Reagirajuće automatizacije, mjerenje potrošnje u realnom vremenu, i kontrola koja funkcioniše čak i kada internet prestane raditi.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const bs = {
     "sizeLabel": "Veličina",
     "webCard": {
       "title": "Jedan račun, kroz cijeli vaš ekosistem",
-      "desc": "Windows i Linux desktop programi i Android aplikacija. Prijavljeni, vaši prostori, uređaji, scene i automatizacije ostaju besprijekorno sinhronizovani između vaših ekrana.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Preuzmite NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Na Windowsu je najjednostavniji put Microsoft Store: paket je potpisan od strane Microsoft-a i ažuriranja dolaze kroz Store. Direktni .exe nije potpisan, tako da Windows može upozoriti na „nepoznatog izdavača“ — pogledajte kontrolne sume."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Važna pitanja, odgovorena.",
     "items": [
       [
         "Da li NEXUS radi potpuno na mojoj lokalnoj mreži?",
-        "Da. NEXUS je izgrađen na strogoj lokalno-prvenstvenoj arhitekturi. Vaši uređaji, sobe, scene i telemetrija senzora obrađuju se direktno preko vaše vlastite kućne opreme. Čak i tokom prekida interneta, sve lokalne kontrole, rasvjeta i automatizacije nastavljaju da funkcionišu besprijekorno, bez ikakvih kašnjenja. Sigurno prijavljivanje sinhronizira vaša podešavanja na svim vašim ekranima."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Da li trebam instalirati NEXUS ili on radi u pregledniku?",
@@ -314,7 +314,7 @@ export const bs = {
     "pillars": [
       {
         "title": "Brzina prvenstveno lokalno",
-        "desc": "Svaka automatizacija i naredba izvršavaju se preko vaše lokalne LAN mreže u milisekundama. Nema povratnih putovanja do udaljenih cloud servera, nulta latencija."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Nepokolebljiva privatnost",
@@ -336,12 +336,12 @@ export const bs = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "Aplikacije za Windows, macOS i Linux ostaju u sistemskoj traci i održavaju lokalne rasporede i pravila senzora dok je računalo uključeno. Windows i Linux dolaze kao spremni instalateri; macOS se gradi iz izvornog koda (neosignirano: kliknite desnim tasterom → Otvori)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Android i iOS aplikacije se otvaraju na istoj lokalnoj mreži; komande uređaja i dalje prolaze kroz vaš LAN. Android dolazi kao potpisani APK; iOS se gradi iz izvornog koda pomoću Xcode-a i besplatnog Apple ID-a."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const bs = {
     "linksTitle": "Praktični linkovi"
   },
   "footer": {
-    "tagline": "Kontrolišite cijeli svoj pametni dom direktno preko lokalne mreže — bez zaključavanja kod dobavljača i bez ovisnosti o oblaku. Čak i kada internet prestane raditi, vaš dom nikada ne staje.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Proizvod",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const bs = {
       ],
       [
         "Bilješke o izdanju i zajednica",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Preuzmi aplikacije",

@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const ga = {
   "title": "NEXUS — Do bhaile cliste, bainistithe ar do líonra féin",
   "ogImageAlt": "Éiceachóras baile cliste NEXUS ar dheasc agus ar fhón póca",
-  "description": "Is é NEXUS éiceachóras baile cliste áitiúil-ar-thábhacht do Windows, macOS, Linux, Android agus iOS. Rialú díreach ar ghléasanna thar do líonra áitiúil féin, uathoibrithe freagracha, agus méadrachtaí fuinnimh beo. Saor in aisce go deo; plean roghnach NEXUS+.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const ga = {
     "eyebrow": "Baile cliste áitiúil-ar-thábhacht",
     "h1a": "Do bhaile.",
     "h1b": "Chiúin faoi do smacht.",
-    "lead": "Eiceachóras aonaithe amháin do do sholas, aeráid, clúdaigh agus braiteoirí — ag labhairt go díreach leis na gléasanna ar do líonra áitiúil féin. Uathoibrithe freagracha, tomhas cumhachta beo, agus rialú a leanann ag obair nuair a théann an t-idirlíon síos.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const ga = {
     "sizeLabel": "Méid",
     "webCard": {
       "title": "Cuntas amháin, trasna do chóras uile",
-      "desc": "Cláracha deisce Windows agus Linux agus an aip Android. Logáilte isteach, fanann do seomraí, do ghléasanna, do radhairc agus do uathoibrithe comhthreomhar go réidh ar do scáileáin.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Íoslódáil NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Ar Windows is é an bealach is éasca ná an Microsoft Store: tá an pacáiste sínithe ag Microsoft agus tagann nuashonruithe tríd an Store. Níl an .exe díreach sínithe, mar sin d’fhéadfadh Windows rabhaidh a thabhairt faoin “foilsitheoir anaithnid” — féach ar na checksums."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Na ceisteanna tábhachtacha, freagartha.",
     "items": [
       [
         "An bhfeidhmíonn NEXUS go hiomlán ar mo líonra áitiúil?",
-        "Sea. Tá NEXUS bunaithe ar ailtireacht dhian áitiúil-ar-an-dteach. Próiseáiltear do ghléasanna, seomraí, radhairc, agus teiliméadra na braiteoirí go díreach ar threalamh do thí féin. Fiú le linn ascalanna idirlín, leanann gach smacht áitiúil, soláthar solais, agus uathoibrithe ag feidhmiú go héifeachtach gan mhoill ar bith. Déanann síniú isteach go slán comhthionól ar do shocruithe trasna do gach scáileán."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "An bhfuil orm NEXUS a shuiteáil, nó an rith sé sa bhrabhsálaí?",
@@ -314,7 +314,7 @@ export const ga = {
     "pillars": [
       {
         "title": "Ráschuid Áitiúil-Céad",
-        "desc": "Gníomhóidh gach uathoibriú agus gach ordú thar do LAN áitiúil i milliúin soicindí. Gan turais thart ar fhreastalaithe scamall i bhfad i gcéin, nialas moille."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Príobháideacht Dúthrachtach",
@@ -336,12 +336,12 @@ export const ga = {
         {
           "icon": "layers",
           "title": "Deisce",
-          "desc": "Fanann na hiarratais Windows, macOS agus Linux sa bharra córas agus coinníonn siad sceidil áitiúla agus rialacha braiteora ag rith fad is atá an ríomhaire ar siúl. Déantar Windows agus Linux a sheoladh mar shuiteálaithe réidh; tógadh macOS ón fhoinse (neamhshíniú: cliceáil ar dheis → Oscail)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Fón",
-          "desc": "Osclaíonn na aipí Android agus iOS ar an líonra áitiúil céanna; téann ordúanna gléas fós trasna do LAN. Seoltar Android mar APK sínithe; tógadh iOS ó fhoinse le Xcode agus ID Apple saor in aisce."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const ga = {
     "linksTitle": "Nascanna praiticiúla"
   },
   "footer": {
-    "tagline": "Rialú do theach cliste iomláin go díreach thar do líonra áitiúil — gan aon srianta soláthraí agus gan spleáchas scamall. Fiú nuair a théann an idirlíon síos, gan stad do theach.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Táirge",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const ga = {
       ],
       [
         "Nótaí Eisiúna & Pobal",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Íoslódáil Aipeanna",

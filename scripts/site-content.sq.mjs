@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const sq = {
   "title": "NEXUS — Shtëpia juaj inteligjente, menaxhuar në rrjetin tuaj vetjak",
   "ogImageAlt": "Ekosistemi i shtëpisë inteligjente NEXUS në desktop dhe celular",
-  "description": "NEXUS është një ekosistem shtëpie inteligjente i bazuar kryesisht në lokal për Windows, macOS, Linux, Android dhe iOS. Kontroll direkt i pajisjeve përmes rrjetit tuaj lokal, automatizime të përgjegjshme dhe metrika energjie në kohë reale. Falas përgjithmonë; plan i opsional NEXUS+.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const sq = {
     "eyebrow": "Shtëpia juaj.",
     "h1a": "Nën tuaj kontroll në heshtje.",
     "h1b": "Në heshtje nën kontrollin tuaj.",
-    "lead": "Një ekosistem i unifikuar për dritat, klimën, mbulesat dhe sensorët tuaj — duke komunikuar drejtpërdrejt me pajisjet në rrjetin tuaj lokal. Automatizime të përgjegjshme, matje të fuqisë në kohë reale, dhe kontroll që vazhdon të funksionojë kur interneti bie.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const sq = {
     "sizeLabel": "Madhësia",
     "webCard": {
       "title": "Një llogari, në të gjithë ekosistemin tuaj",
-      "desc": "Programet për desktop Windows dhe Linux dhe aplikacioni Android. Kur jeni të kyçur, dhomat, pajisjet, skenat dhe automatizimet tuaja qëndrojnë të sinkronizuara pa probleme në të gjitha ekranet tuaja.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Shkarkoni NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Në Windows rruga më e lehtë është Microsoft Store: paketa është e nënshkruar nga Microsoft dhe përditësimet vijnë përmes Store. .exe direkt nuk është i nënshkruar, kështu që Windows mund të paralajmërojë për një “botues të panjohur” — shihni kontrollet e përmbledhjeve. Pyetjet e rëndësishme, të përgjigjura. A funksionon NEXUS plotësisht në rrjetin tim lokal?"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Pyetjet e rëndësishme, të përgjigjura.",
     "items": [
       [
         "A funksionon NEXUS tërësisht në rrjetin tim lokal?",
-        "Po. NEXUS është ndërtuar mbi një arkitekturë strikte ‘local-first’. Pajisjet tuaja, dhomat, skenat dhe telemetria e sensorëve përpunohen drejtpërdrejt nëpërmjet harduerit tuaj të shtëpisë. Edhe gjatë prishjeve të internetit, të gjitha kontrollet lokale, ndriçimi dhe automatizimet funksionojnë pa probleme dhe me zero vonesë. Kyqja në mënyrë të sigurt sinkronizon cilësimet tuaja në të gjitha ekranet tuaja."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "A duhet të instaloj NEXUS, apo funksionon në shfletues?",
@@ -314,7 +314,7 @@ export const sq = {
     "pillars": [
       {
         "title": "Shpejtësia e Parë Lokale",
-        "desc": "Çdo automatizim dhe komandë ekzekutohet mbi LAN-in tuaj lokal në milisekonda. Pa udhëtime në serverë të largët cloud, zero vonesë."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Privatësi Pa Kompromise",
@@ -336,12 +336,12 @@ export const sq = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "Aplikacionet për Windows, macOS dhe Linux qëndrojnë në shiritin e sistemit dhe mbajnë të ekzekutohen oraret lokale dhe rregullat e sensorëve ndërsa kompjuteri është i ndezur. Windows dhe Linux dërgohen si instalues të gatshëm; macOS ndërtohet nga burimi (i pa-nënshkruar: klikoni me të djathtën → Open)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Aplikacionet Android dhe iOS hapen në të njëjtin rrjet lokal; komandat e pajisjeve kalojnë akoma përmes LAN-it tuaj. Android vjen si APK e nënshkruar; iOS ndërtohet nga burimi me Xcode dhe një Apple ID falas."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const sq = {
     "linksTitle": "Lidhje praktike"
   },
   "footer": {
-    "tagline": "Kontrolloni të gjithë shtëpinë inteligjente direkt mbi rrjetin tuaj lokal — pa asnjë bllokim nga furnizuesi dhe pa varësi nga cloud-i. Edhe kur interneti fiket, shtëpia juaj nuk ndalet asnjëherë.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Produkti",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const sq = {
       ],
       [
         "Shënime Për Lirimin & Komuniteti",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Shkarkoni Aplikacionet",

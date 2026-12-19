@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const bg = {
   "title": "NEXUS — Умният ви дом, управляван в собствената ви мрежа",
   "ogImageAlt": "NEXUS екосистема за умен дом за настолни и мобилни устройства",
-  "description": "NEXUS е екосистема за умен дом с приоритет върху локалната мрежа за Windows, macOS, Linux, Android и iOS. Директно управление на устройствата през собствената ви локална мрежа, отзивчива автоматизация и реално време на енергийните показатели. Безплатно завинаги; по избор план NEXUS+.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const bg = {
     "eyebrow": "Умен дом с приоритет върху локалната мрежа",
     "h1a": "Вашият дом.",
     "h1b": "Тихо под ваш контрол.",
-    "lead": "Единна екосистема за вашите осветителни тела, климат, щори и сензори — комуникира директно с устройствата във вашата локална мрежа. Отзивчиви автоматизации, измерване на енергия в реално време и управление, което продължава да работи, когато интернетът прекъсне.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const bg = {
     "sizeLabel": "Размер",
     "webCard": {
       "title": "Един акаунт, за цялата ви екосистема",
-      "desc": "Програми за Windows и Linux настолни компютри и Android приложение. Влезли сте в акаунта, вашите стаи, устройства, сцени и автоматизации остават синхронизирани без прекъсване на вашите екрани.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Изтеглете NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "В Windows най-лесният начин е чрез Microsoft Store: пакетът е подписан от Microsoft и актуализациите идват през магазина. Директният .exe файл не е подписан, така че Windows може да предупреди за „непознат издател“ — вижте контрольните суми."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Важните въпроси, с отговори.",
     "items": [
       [
         "Работи ли NEXUS изцяло в моята локална мрежа?",
-        "Да. NEXUS е изградена върху стриктна локална първа архитектура. Вашите устройства, стаи, сцени и сензорни телеметрии се обработват директно през вашия собствен домашен хардуер. Дори при прекъсване на интернет връзката, всички локални контроли, осветление и автоматизации продължават да функционират безпроблемно с нулева забавяне. Влизането сигурно синхронизира настройките ви на всички екрани."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Трябва ли да инсталирам NEXUS, или тя работи в браузъра?",
@@ -314,7 +314,7 @@ export const bg = {
     "pillars": [
       {
         "title": "Скорост на локално ниво",
-        "desc": "Всяка автоматизация и команда се изпълнява през локалната ви LAN мрежа за милисекунди. Никакви връщания към отдалечени облачни сървъри, нулево забавяне."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Безкомпромисна поверителност",
@@ -336,12 +336,12 @@ export const bg = {
         {
           "icon": "layers",
           "title": "Десктоп",
-          "desc": "Приложенията за Windows, macOS и Linux остават в системната тава и поддържат местните графици и правила за сензори активни, докато компютърът е включен. Windows и Linux се предоставят като готови инсталатори; macOS се компилира от изходния код (недостоверен: десен клик → Отвори)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Телефон",
-          "desc": "Приложенията за Android и iOS се отварят в същата локална мрежа; командите към устройството все още преминават през вашата LAN. Android се доставя като подписан APK; iOS се компилира от сорс кода с Xcode и безплатен Apple ID."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const bg = {
     "linksTitle": "Практически връзки"
   },
   "footer": {
-    "tagline": "Контролирайте целия си умен дом директно през вашата локална мрежа — без зависимост от доставчици и без облачна зависимост. Дори когато интернетът спре, домът ви никога не спира.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Продукт",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const bg = {
       ],
       [
         "Бележки за изданията и общност",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Сваляне на приложения",

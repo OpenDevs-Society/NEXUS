@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const km = {
   "title": "NEXUS — ផ្ទះឆ្លាតរបស់អ្នក គ្រប់គ្រងលើបណ្តាញផ្ទាល់របស់អ្នក",
   "ogImageAlt": "ប្រព័ន្ធអ ekolog ឧស្សាហកម្មផ្ទះឆ្លាត NEXUS លើកុំព្យូទ័រ និងទូរស័ព្ទចល័ត",
-  "description": "NEXUS គឺជាបណ្តាញផ្ទះឆ្លាតមួយដែលផ្តល់អាទិភាពដល់ការប្រើប្រាស់ក្នុងតំបន់សម្រាប់ Windows, macOS, Linux, Android និង iOS។ គ្រប់គ្រងឧបករណ៍ដោយផ្ទាល់លើបណ្តាញផ្ទាល់របស់អ្នក, អូតូមាតិកប្រតិកម្ម, និងម៉ាត្រីសថាមពលបន្តផ្ទាល់។ អាចប្រើប្រាស់ដោយឥតគិតថ្លៃសំឡេង; មានផែនការជម្រើស NEXUS+។",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const km = {
     "eyebrow": "ផ្ទះឆ្លាតផ្តល់អាទិភាពក្នុងតំបន់",
     "h1a": "ផ្ទះរបស់អ្នក។",
     "h1b": "ដោយស្ងាត់ក្នុងការគ្រប់គ្រងរបស់អ្នក។",
-    "lead": "ប្រព័ន្ធអេកូស៊ីស្តែមតែមួយសម្រាប់ភ្លើង, អាកាសធាតុ, បិទបាំង និងឧបករណ៍សមរម្យរបស់អ្នក — និយាយដោយផ្ទាល់ទៅឧបករណ៍លើបណ្តាញមូលដ្ឋានរបស់អ្នក។ ភាគច្រើនកម្មវិធីស្វ័យប្រវត្តិក្នុងការឆ្លើយតប, វាស់ថាមពលជាបន្តបន្ទាន់, និងការគ្រប់គ្រងដែលនៅតែដំណើរការបន្ទាប់ពីអ៊ីនធើណិតផុត។",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const km = {
     "sizeLabel": "ទំហំ",
     "webCard": {
       "title": "គណនីមួយ ផ្ទុះទាំងប្រព័ន្ធរបស់អ្នក",
-      "desc": "កម្មវិធីរបស់ Windows និង Linux ហើយកម្មវិធី Android។ បុកចូល គេហទំព័រ ឧបករណ៍, ផ្ទះ និងស្នាដៃអូតូម៉ាតិករបស់អ្នកនឹងត្រូវបាន đồng ស៊ីមផាតទាំងអស់លើអេក្រង់របស់អ្នក។",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "ទាញយក NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "នៅលើ Windows វិធីងាយៗបំផុតគឺ Microsoft Store៖ កញ្ចប់ត្រូវបាន Microsoft ចុះហត្ថលេខា ហើយការអាប់ដេតនឹងមកតាម Store។ ឯកសារ .exe ត្រង់មិនមានហត្ថលេខា សម្រាប់នេះ Windows ប្រហែលជាអាចបង្ហាញការព្រមានអំពី “អ្នកផ្សាយមិនស្គាល់” — មើលសេចក្ដីផ្ទៀងផ្ទាត់។"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "សំណួរដ៏សំខាន់ៗ ត្រូវបានឆ្លើយ។",
     "items": [
       [
         "NEXUS បើកដំណើរការទាំងស្រុងនៅលើបណ្ដាញក្នុងស្រុករបស់ខ្ញុំទេ?",
-        "បាទ។ NEXUS ត្រូវបានកសាងលើស្ថាបត្យកម្មផ្តល់អាទិភាពក្នុងតំបន់ឯកជនយ៉ាងតឹងរ៉ឹង។ ឧបករណ៍ បន្ទប់ រាង និងទិន្នន័យឧស្សាហកម្មសមរម្យរបស់អ្នក ត្រូវបានដំណើរការផ្ទាល់នៅលើឧបករណ៍ផ្ទះរបស់អ្នក។ ឯកទេសក្នុងអំឡុងពេលបណ្ដាញអ៊ីនធឺណិតអាចឈប់ប្រតិបត្តិ ការត្រួតពិនិត្យក្នុងតំបន់ ការចែកភ្លើង និងប្រព័ន្ធឯកសារត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ គឺនៅតែដំណើរការដោយរលូន និងគ្មានភាពយឺតឡើយ។ ការចូលប្រើយ៉ាងសុវត្ថិភាព នឹងសមកាលកម្មការកំណត់របស់អ្នកនៅលើអេក្រង់ទាំងអស់។"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "តើខ្ញុំត្រូវតែដំឡើង NEXUS ឬវាអាចដំណើរការនៅក្នុងកម្មវិធីរុករក?",
@@ -314,7 +314,7 @@ export const km = {
     "pillars": [
       {
         "title": "ល្បឿនផ្ទាល់កម្រិតលokal",
-        "desc": "សកម្មភាពស្វ័យប្រវត្តិ និងពាក្យបញ្ជាខាងណាត្រូវបានអនុវត្តតាម LAN ផ្ទាល់ក្នុងពេលមួយមីលីវិនាទី។ គ្មានការត្រឡប់ទៅម៉ាស៊ីនបម្រើពពកចម្រុះ, មិនមានភាពយឺត។"
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "ភាពឯកជនដែលមិនអាចប្ដូរបាន",
@@ -336,12 +336,12 @@ export const km = {
         {
           "icon": "layers",
           "title": "ខលកុំព្យូទ័រ",
-          "desc": "កម្មវិធី Windows, macOS និង Linux នៅក្នុង system tray ហើយបន្តការរត់កាលវិភាគក្នុងតំបន់ និងច្បាប់ឧបករណ៍ប្រើប្រាស់សៀង នៅពេលកុំព្យូទ័រលេង។ Windows និង Linux ផ្តល់ជាផ្ទាំងតំឡើងរួចស្រេច; macOS ត្រូវបានសាងសង់ពីប្រភព (មិនចុះហត្ថលេខា: ចុចត្រង់→ បើក)।"
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "ទូរស័ព្ទ",
-          "desc": "កម្មវិធី Android និង iOS បើកទៅលើបណ្តាញក្នុងស្រុកដូចគ្នា; ពាក្យបញ្ជា ឧបករណ៍នៅតែផ្លាស់ពីលើ LAN របស់អ្នក។ Android ផ្សព្វផ្សាយជារូបមន្ត APK ដែលបានចុះហត្ថលេខា; iOS ត្រូវបានសាងសង់ពីប្រភពជាមួយ Xcode និង Apple ID ដោយឥតគិតថ្លៃ។"
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const km = {
     "linksTitle": "តំណភ្ជាប់ពាក់ព័ន្ធ"
   },
   "footer": {
-    "tagline": "គ្រប់គ្រងផ្ទះឆ្លាតខ្លាំងរបស់អ្នកទាំងមូលដោយផ្ទាល់លើបណ្តាញក្នុងស្រុក — ដោយគ្មានការទាក់ទាញអ្នកផ្គត់ផ្គង់ និងគ្មានការពឹងផ្អែកលើពពក។ ទោះបីអ៊ីនធឺណិត ngចុះក្រោមផ្ទាល់ផ្ទះរបស់អ្នកក៏មិនឈប់។",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "ផលិតផល",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const km = {
       ],
       [
         "ចំណាំចេញ & សហគមន៍",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "ទាញយកកម្មវិធី",

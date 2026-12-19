@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const ms = {
   "title": "NEXUS — Rumah pintar anda, diurus pada rangkaian anda sendiri",
   "ogImageAlt": "Ekosistem rumah pintar NEXUS pada desktop dan mudah alih",
-  "description": "NEXUS adalah ekosistem rumah pintar yang mengutamakan setempat untuk Windows, macOS, Linux, Android dan iOS. Kawalan peranti secara langsung melalui rangkaian tempatan anda sendiri, automasi yang responsif, dan metrik tenaga secara langsung. Percuma selama-lamanya; pelan NEXUS+ pilihan.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const ms = {
     "eyebrow": "Rumah pintar yang mengutamakan setempat",
     "h1a": "Rumah anda.",
     "h1b": "Dalam kawalan anda secara senyap.",
-    "lead": "Satu ekosistem bersatu untuk lampu, iklim, penutup dan sensor anda — berkomunikasi secara langsung dengan peranti pada rangkaian tempatan anda sendiri. Automasi yang responsif, pengukuran kuasa secara langsung, dan kawalan yang terus berfungsi apabila internet terputus.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const ms = {
     "sizeLabel": "Saiz",
     "webCard": {
       "title": "Satu akaun, merentas seluruh ekosistem anda",
-      "desc": "Program desktop Windows dan Linux serta aplikasi Android. Setelah log masuk, bilik, peranti, suasana dan automasi anda kekal diselaraskan dengan lancar merentas skrin anda.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Muat turun NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Di Windows, cara yang paling mudah ialah melalui Microsoft Store: pakej ini ditandatangani oleh Microsoft dan kemas kini datang melalui Store. Fail .exe terus tidak ditandatangani, jadi Windows mungkin memberi amaran tentang “penerbit tidak dikenali” — lihat jumlah semak."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Soalan penting, dijawab.",
     "items": [
       [
         "Adakah NEXUS beroperasi sepenuhnya pada rangkaian tempatan saya?",
-        "Ya. NEXUS dibina berdasarkan seni bina tempatan-pertama yang ketat. Peranti, bilik, adegan, dan telemetri sensor anda diproses terus melalui perkakasan rumah anda sendiri. Walaupun semasa gangguan internet, semua kawalan tempatan, pencahayaan, dan automasi terus berfungsi dengan lancar tanpa kelewatan. Masuk dengan selamat menyegerakkan tetapan anda di semua skrin anda. Adakah saya perlu memasang NEXUS, atau adakah ia dijalankan dalam pelayar?"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Adakah saya perlu memasang NEXUS, atau ia berjalan dalam pelayar?",
@@ -314,7 +314,7 @@ export const ms = {
     "pillars": [
       {
         "title": "Kelajuan Lokal Terutamanya",
-        "desc": "Setiap automasi dan arahan dilaksanakan melalui LAN tempatan anda dalam milisaat. Tiada perjalanan pergi balik ke pelayan awan jauh, tiada kelewatan."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Privasi Tanpa Kompromi",
@@ -336,12 +336,12 @@ export const ms = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "Aplikasi Windows, macOS dan Linux kekal dalam dulang sistem dan memastikan jadual tempatan serta peraturan sensor berjalan selagi komputer dihidupkan. Windows dan Linux dihantar sebagai pemasang sedia guna; macOS dibina daripada sumber (tidak ditandatangani: klik kanan → Buka)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Aplikasi Android dan iOS dibuka dalam rangkaian tempatan yang sama; arahan peranti masih dihantar melalui LAN anda. Android dihantar sebagai APK yang ditandatangani; iOS dibina daripada sumber menggunakan Xcode dan Apple ID percuma."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const ms = {
     "linksTitle": "Pautan Praktikal"
   },
   "footer": {
-    "tagline": "Kawal seluruh rumah pintar anda secara langsung melalui rangkaian tempatan — tanpa ikatan vendor dan tanpa bergantung pada awan. Malah ketika internet terputus, rumah anda tidak pernah berhenti.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Produk",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const ms = {
       ],
       [
         "Nota Pelepasan & Komuniti",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Muat Turun Aplikasi",

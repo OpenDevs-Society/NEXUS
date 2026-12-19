@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const ja = {
   "title": "NEXUS — あなたのスマートホーム、自分のネットワークで管理",
   "ogImageAlt": "デスクトップとモバイルでのNEXUSスマートホームエコシステム",
-  "description": "NEXUSは、Windows、macOS、Linux、Android、iOS向けのローカルファーストのスマートホームエコシステムです。自分のローカルネットワークでのデバイス直接制御、反応の良い自動化、リアルタイムのエネルギーメトリクス。永遠に無料；オプションでNEXUS+プランあり。",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const ja = {
     "eyebrow": "ローカルファーストのスマートホーム",
     "h1a": "あなたの家。",
     "h1b": "静かにあなたの制御下に。",
-    "lead": "照明、気候、カバー、センサーのための統一されたエコシステム — あなたのローカルネットワーク上でデバイスと直接通信します。応答性の高い自動化、リアルタイムの電力計測、インターネットが停止しても動作し続けるコントロール。",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const ja = {
     "sizeLabel": "サイズ",
     "webCard": {
       "title": "1つのアカウントで、あなたのエコシステム全体をカバー",
-      "desc": "WindowsおよびLinuxのデスクトッププログラムとAndroidアプリ。サインインすると、あなたのルーム、デバイス、シーン、自動化が画面間でシームレスに同期されます。",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "NEXUSをダウンロード",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windowsでは最も簡単な方法はMicrosoft Storeです：このパッケージはMicrosoftによって署名されており、更新はストア経由で提供されます。直接の.exeファイルは署名されていないため、Windowsは「不明な発行元」について警告する場合があります — チェックサムを参照してください。"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "重要な質問に答えます。",
     "items": [
       [
         "NEXUSは完全に私のローカルネットワーク上で動作しますか？",
-        "はい。NEXUSは厳格なローカルファーストアーキテクチャに基づいて構築されています。あなたのデバイス、部屋、シーン、センサーテレメトリはすべて自宅のハードウェア上で直接処理されます。インターネットが利用できない場合でも、すべてのローカルコントロール、照明、自動化は遅延ゼロでシームレスに動作し続けます。安全にサインインすることで、すべての画面上で設定が同期されます。"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "NEXUSをインストールする必要がありますか、それともブラウザで動作しますか？",
@@ -314,7 +314,7 @@ export const ja = {
     "pillars": [
       {
         "title": "ローカルファーストのスピード",
-        "desc": "すべての自動化やコマンドは、数ミリ秒でローカルLAN上で実行されます。遠隔のクラウドサーバーへの往復は不要で、遅延はゼロです。"
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "妥協のないプライバシー",
@@ -336,12 +336,12 @@ export const ja = {
         {
           "icon": "layers",
           "title": "デスクトップ",
-          "desc": "Windows、macOS、Linuxのアプリはシステムトレイに常駐し、コンピュータがオンの間、ローカルのスケジュールとセンサーのルールを実行し続けます。WindowsとLinuxは準備済みのインストーラーとして提供されます；macOSはソースからビルドされます（未署名: 右クリック → 開く）。"
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "電話",
-          "desc": "AndroidおよびiOSアプリは同じローカルネットワークで開きます。デバイスコマンドは引き続きLANを通じて送信されます。Androidは署名済みAPKとして提供され、iOSはXcodeと無料のApple IDでソースからビルドされます。"
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const ja = {
     "linksTitle": "実用的なリンク"
   },
   "footer": {
-    "tagline": "ベンダーロックインなし、クラウド依存なしで、ローカルネットワーク経由でスマートホーム全体を直接制御できます。インターネットがダウンしても、家は止まりません。",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "製品",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const ja = {
       ],
       [
         "リリースノート & コミュニティ",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "アプリをダウンロード",

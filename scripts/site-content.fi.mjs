@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const fi = {
   "title": "NEXUS — Älykoti, jota hallitset omassa verkossasi",
   "ogImageAlt": "NEXUS-älykotiekosysteemi työpöydällä ja mobiilissa",
-  "description": "NEXUS on ensisijaisesti paikallinen älykotiekosysteemi Windowsille, macOS:lle, Linuxille, Androidille ja iOS:lle. Suora laitteiden hallinta omassa paikallisessa verkossasi, reagoivat automaatiot ja reaaliaikaiset energiamittarit. Ilmainen ikuisesti; valinnainen NEXUS+ -suunnitelma.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const fi = {
     "eyebrow": "Paikallinen älykoti",
     "h1a": "Kotisi.",
     "h1b": "Hiljaisesti hallinnassasi.",
-    "lead": "Yksi yhtenäinen ekosysteemi valoillesi, ilmastolle, peitteille ja antureille — kommunikoiden suoraan laitteiden kanssa omassa paikallisessa verkossasi. Reagoivat automaatiot, reaaliaikainen tehon mittaus ja hallinta, joka toimii myös, kun internet on poissa käytöstä.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const fi = {
     "sizeLabel": "Koko",
     "webCard": {
       "title": "Yksi tili, koko ekosysteemisi kattava",
-      "desc": "Windows- ja Linux-työpöytäohjelmat sekä Android-sovellus. Kirjautuneena, huoneesi, laitteesi, kohtaukset ja automaatiot pysyvät saumattomasti synkronoituina eri näyttöjen välillä.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Lataa NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windowsissa helpoin tapa on Microsoft Store: paketti on allekirjoitettu Microsoftin toimesta ja päivitykset tulevat Storesta. Suora .exe-tiedosto ei ole allekirjoitettu, joten Windows saattaa varoittaa “tuntemattomasta julkaisijasta” — katso tarkistussummat."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Tärkeät kysymykset, vastattu.",
     "items": [
       [
         "Toimiiko NEXUS täysin omassa paikallisverkossani?",
-        "Kyllä. NEXUS on rakennettu tiukalle paikalliselle ensi-periaatteelle. Laitteesi, huoneesi, kohtauksesi ja anturitiedot käsitellään suoraan omassa kotilaitteistossasi. Internetkatkosten aikana kaikki paikalliset ohjaukset, valaistus ja automaatiot toimivat saumattomasti ilman viivettä. Turvallinen kirjautuminen synkronoi asetuksesi kaikilla näytöilläsi."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Pitääkö minun asentaa NEXUS vai toimiiko se selaimessa?",
@@ -314,7 +314,7 @@ export const fi = {
     "pillars": [
       {
         "title": "Paikallinen-Ensin Nopeus",
-        "desc": "Jokainen automaatio ja komento suoritetaan paikallisessa LAN-verkossasi millisekunneissa. Ei edestakaisia matkoja etäpilvipalvelimille, ei viivettä."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Kompromissiton yksityisyys",
@@ -336,12 +336,12 @@ export const fi = {
         {
           "icon": "layers",
           "title": "Työpöytä",
-          "desc": "Windows-, macOS- ja Linux-sovellukset pysyvät järjestelmäkuvakkeessa ja pitävät paikalliset aikataulut ja anturisäännöt käynnissä, kun tietokone on päällä. Windows ja Linux toimitetaan valmiina asennusohjelmina; macOS rakennetaan lähdekoodista (allekirjoittamaton: hiiren oikea → Avaa)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Puhelin",
-          "desc": "Android- ja iOS-sovellukset avautuvat samalle paikallisverkolle; laitteen komennot kulkevat silti LAN-verkossasi. Android toimitetaan allekirjoitettuna APK-tiedostona; iOS rakennetaan lähdekoodista Xcoden ja ilmaisen Apple ID:n avulla."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const fi = {
     "linksTitle": "Käytännön linkkejä"
   },
   "footer": {
-    "tagline": "Ohjaa koko älykotiasi suoraan paikallisverkon kautta — ilman toimittajakytkentää ja ilman pilvisidonnaisuutta. Vaikka internet menisi poikki, kotisi ei koskaan pysähdy.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Tuote",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const fi = {
       ],
       [
         "Julkaisumuistiot & Yhteisö",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Lataa sovelluksia",

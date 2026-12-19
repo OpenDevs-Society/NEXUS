@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const kn = {
   "title": "NEXUS — ನಿಮ್ಮ ಸ್ವಂತ ನೆಟ್ವರ್ಕ್‌ನಲ್ಲಿ ನಿರ್ವಹಿಸಲಾದ ನಿಮ್ಮ ಸ್ಮಾರ್ಟ್ ಮನೆ",
   "ogImageAlt": "ಡೆಸ್ಕ್‌ಟಾಪ್ ಮತ್ತು ಮೊಬೈಲ್‌ನಲ್ಲಿ NEXUS ಸ್ಮಾರ್ಟ್ ಹೋಮ್ ಪರಿಸರ",
-  "description": "NEXUS ಒಂದು ಸ್ಥಳೀಯ-ಪ್ರಥಮ ಸ್ಮಾರ್ಟ್ ಹೋಮ್ ಪರಿಸರವಾಗಿದೆ, ಇದು Windows, macOS, Linux, Android ಮತ್ತು iOS కోసం. ನಿಮ್ಮ ಸ್ವಂತ ಸ್ಥಳೀಯ ನೆಟ್ವರ್ಕ್‌ನಲ್ಲಿ ನೇರ ಸಾಧನ ನಿಯಂತ್ರಣ, ಪ್ರತಿಕ್ರಿಯಾಶೀಲ 자동ೀಕರಣಗಳು, ಮತ್ತು ಲೈವ್ ಎನರ್ಜಿ ಮೆಟ್ರಿಕ್ಸ್. ಶಾಶ್ವತವಾಗಿ ಉಚಿತ; ಐಚ್ಛಿಕ NEXUS+ ಯೋಜನೆ.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const kn = {
     "eyebrow": "ಸ್ಥಳೀಯ-ಪ್ರಥಮ ಸ್ಮಾರ್ಟ್ ಹೋಮ್",
     "h1a": "ನಿಮ್ಮ ಮನೆ.",
     "h1b": "ನೀವು ಶಾಂತವಾಗಿ ನಿಯಂತ್ರಣದಲ್ಲಿದ್ದೀರಿ.",
-    "lead": "ನಿಮ್ಮ ದೀಪಗಳು, ಹವಾಮಾನ, cubrirಗಳು ಮತ್ತು ಸೆನ್ಸಾರ್‌ಗಳಿಗೆ ಒಂದು ಏಕೀಕೃತ ಪರಿಸರ ವ್ಯವಸ್ಥೆ — ನಿಮ್ಮದೇ ಸ್ಥಳೀಯ ನೆಟ್ವರ್ಕ್‌ನಲ್ಲಿ ಸಾಧನಗಳೊಂದಿಗೆ ನೇರವಾಗಿ ಸಂವಹನ ಮಾಡುತ್ತದೆ. ಪ್ರತಿಕ್ರಿಯಾತ್ಮಕ ಸ್ವಯಂ ಚಾಲಿತ ಕ್ರಿಯೆಗಳು, ಲೈವ್ ವಿದ್ಯುತ್ ಅಳೆಯುವುದು, ಮತ್ತು ಇಂಟರ್ನೆಟ್ ಮೂಲಕ ಸಂಪರ್ಕ ಕಡಿಮೆಯಾಗುವ ವೇಳೆಯಲ್ಲಿಯೂ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ನಿಯಂತ್ರಣೆ.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const kn = {
     "sizeLabel": "ಗಾತ್ರ",
     "webCard": {
       "title": "ಒಂದು ಖಾತೆ, ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಪರಿಸರದಲ್ಲಿ",
-      "desc": "ವಿಂಡೋಸ್ ಮತ್ತು ಲಿನಕ್ಸ್ ಡೆಸ್ಕ್‌ಟಾಪ್ ಪ್ರೋಗ್ರಾಂಗಳು ಮತ್ತು ಆಂಡ್ರಾಯ್ಡ್ ಅಪ್ಲಿಕೇಶನ್. ಸೈನ್ ಇನ್ ಆಗಿರುವಾಗ, ನಿಮ್ಮ ಕೊಠಡಿಗಳು, ಸಾಧನಗಳು, ದೃಶ್ಯಗಳು ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ಕಾರ್ಯಗಳು ನಿಮ್ಮ ಪರದೆಗಳಲ್ಲಿ ಸೌಕರ್ಯವಾಗಿ ಸಮನ್ವಯ ಆಗುತ್ತವೆ.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "NEXUS ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "ವಿಂಡೋಷ್‌ನಲ್ಲಿ ಅತ್ಯಂತ ಸುಲಭ ಮಾರ್ಗ ಮೈಸ್ರೋಸಾಫ್ಟ್ ಸ್ಟೋರ್: ಪ್ಯಾಕೇಜ್ ಅನ್ನು ಮೈಕ್ರೋಸಾಫ್ಟ್ ಸಹಿ ಮಾಡಿದಿದ್ದು, ನವೀಕರಣಗಳು ಸ್ಟೋರ್ ಮೂಲಕ ಬರುತ್ತವೆ. ನೇರ .exe ಸಹಿ ಮಾಡಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ವಿಂಡೋಷ್ “ಅಪರಿಚಿತ ಪ್ರಕಾಶಕರ” ಬಗ್ಗೆ ಎಚ್ಚರಿಕೆ ನೀಡಬಹುದು — ಚೆಕ್ಸಮ್‌ಗಳನ್ನು ನೋಡಿ."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "ಮುಖ್ಯವಾದ ಪ್ರಶ್ನೆಗಳು, ಉತ್ತರಿಸಿದಂತಿವೆ.",
     "items": [
       [
         "NEXUS ಸಂಪೂರ್ಣವಾಗಿ ನನ್ನ ಸ್ಥಳೀಯ ಜಾಲದಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ吗?",
-        "ಹೌದು. NEXUS ಕಠಿಣ ಸ್ಥಳೀಯ-ಪ್ರಥಮ ಆರ್ಕಿಟೆಕ್ಚರ್ ಮೇಲೆ ನಿರ್ಮಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಸಾಧನಗಳು, ಕೊಠಡಿಗಳು, ದೃಶ್ಯಗಳು ಮತ್ತು ಸೆನ್ಸರ್ ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ನಿಮ್ಮದೇ ಮನೆಯ ಹಾರ್ಡ್‌ವೇರ್‌ನಲ್ಲಿ ನೇರವಾಗಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ. ಇಂಟರ್ನೆಟ್ ತೊಂದರೆಗಳಾಗಿದ್ದರೂ ಕೂಡ, ಎಲ್ಲಾ ಸ್ಥಳೀಯ ನಿಯಂತ್ರಣ, ಬೆಳಕು ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ವ್ಯವಸ್ಥೆಗಳು ಶೂನ್ಯ ವಿಳಂಬದೊಂದಿಗೆ ಇಡೀ ಸಮಯ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ. ಸುರಕ್ಷಿತ ಲಾಗಿನ್ ಮಾಡುವ ಮೂಲಕ ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್ಸ್ ಎಲ್ಲಾ ಸ್ಕ್ರೀನ್‌ಗಳಲ್ಲಿ ಸಿಂಕ್ರೊನೈಸ್ ಆಗುತ್ತವೆ."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "ನಾನು NEXUS ಅನ್ನು ಸ್ಥಾಪಿಸಬೇಕೇ, ಅಥವಾ ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆಯೇ?",
@@ -314,7 +314,7 @@ export const kn = {
     "pillars": [
       {
         "title": "ಸ್ಥಳೀಯ-ಪ್ರಥಮ ವೇಗ",
-        "desc": "ಪ್ರत्यೇಕ ವ್ಯತ್ಯಾಸ ಮತ್ತು ಆಜ್ಞೆ ನಿಮ್ಮ ಸ್ಥಳೀಯ LAN ಮೇಲೆ Milisecondsಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ದೂರದ ಕ್ಲೌಡ್ ಸರ್ವರ್‌ಗಳಿಗೆ ಯಾವುದೇ ತಿರುಗಾಟವಿಲ್ಲ, ಶೂನ್ಯ ವಿಳಂಬ."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "ಅಸಡ್ಡೆಯಿಲ್ಲದ ಗೌಪ್ಯತೆ",
@@ -336,12 +336,12 @@ export const kn = {
         {
           "icon": "layers",
           "title": "ಡೆಸ್ಕ್‌ಟಾಪ್",
-          "desc": "Windows, macOS ಮತ್ತು Linux ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ವ್ಯವಸ್ಥೆ ಟ್ರೆಯಲ್ಲಿ ಇರುತ್ತವೆ ಮತ್ತು ಕಂಪ್ಯೂಟರ್ ಆನ್ ಆಗಿರುವಾಗ ಸ್ಥಳೀಯ ವೇಳಾಪಟ್ಟಿಗಳು ಮತ್ತು ಸೆನ್ಸಾರ್ ನಿಯಮಗಳನ್ನು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿರುತ್ತವೆ. Windows ಮತ್ತು Linux ಕ್ಯೂರಿ ಇನ್‌ಸ್ಟಾಲರ್‌ಗಳಾಗಿ ಬರುವಂತೆ; macOS ಮೂಲದಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ (ಸೈನ್ ಮಾಡಲಾಗಿಲ್ಲ: ರೈಟ್-ಕ್ಲಿಕ್ → ಓಪನ್)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "ಫೋನ್",
-          "desc": "Android ಮತ್ತು iOS ಆ್ಯಪ್‌ಗಳು ಅವೆಲ್ಲಾ ಅದೇ ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತವೆ; ಡಿವೈಸ್ ಕಮಾಂಡ್‌ಗಳು ಇನ್ನೂ ನಿಮ್ಮ LAN ಮೂಲಕ ಹೋಗುತ್ತವೆ. Android ಸಹಿ ಹೊಂದಿರುವ APK ಆಗಿ ಸಾಗುತ್ತದೆ; iOS Xcode ಮತ್ತು ಉಚಿತ Apple ID ಮೂಲಕ ಮೂಲದಿಂದ ನಿರ್ಮಿಸಲಾಗುತ್ತದೆ."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const kn = {
     "linksTitle": "ಪ್ರಾಯೋಗಿಕ ಲಿಂಕ್ಗಳು"
   },
   "footer": {
-    "tagline": "ನಿಮ್ಮ ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಸ್ಮಾರ್ಟ್ ಹೌಸ್ ಅನ್ನು ನೇರವಾಗಿ ನಿಯಂತ್ರಿಸಿರಿ — ಯಾವುದೇ ವಿತರಕ ಬಂಧನ ಇಲ್ಲದೆ ಮತ್ತು ಯಾವುದೇ ಕ್ಲೌಡ್ ಅವಲಂಬನೆ ಇಲ್ಲದೆ. ಇಂಟರ್‌ನೆಟ್ ಹೋಗಿಸಿದರೂ, ನಿಮ್ಮ ಮನೆ ಎಂದಿಗೂ ನಿಲ್ಲುವುದಿಲ್ಲ.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "ಉತ್ಪನ್ನ",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const kn = {
       ],
       [
         "ಮೂಕಗಳ ಟಿಪ್ಪಣಿಗಳು & ಸಮುದಾಯ",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "ಆ್ಯಪ್ಗಳು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",

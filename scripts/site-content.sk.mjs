@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const sk = {
   "title": "NEXUS — Váš inteligentný domov, spravovaný vo vašej vlastnej sieti",
   "ogImageAlt": "NEXUS ekosystém inteligentného domova na počítači a mobile",
-  "description": "NEXUS je ekosystém inteligentného domova s prioritou lokality pre Windows, macOS, Linux, Android a iOS. Priame ovládanie zariadení vo vašej vlastnej lokálnej sieti, citlivé automatizácie a živé energetické metriky. Navždy zadarmo; voliteľný plán NEXUS+.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const sk = {
     "eyebrow": "Inteligentný domov s prioritou lokality",
     "h1a": "Váš domov.",
     "h1b": "Ticho pod vašou kontrolou.",
-    "lead": "Jeden jednotný ekosystém pre vaše svetlá, klimatizáciu, tienenie a senzory — komunikuje priamo s zariadeniami vo vašej vlastnej lokálnej sieti. Reagujúce automatizácie, meranie výkonu v reálnom čase a ovládanie, ktoré funguje aj pri výpadku internetu.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const sk = {
     "sizeLabel": "Veľkosť",
     "webCard": {
       "title": "Jeden účet, v celom vašom ekosystéme",
-      "desc": "Programy pre stolné počítače Windows a Linux a aplikácia pre Android. Po prihlásení sa vaše miestnosti, zariadenia, scény a automatizácie plynulo synchronizujú na všetkých obrazovkách.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Stiahnuť NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Na Windows je najjednoduchšia cesta Microsoft Store: balík je podpísaný spoločnosťou Microsoft a aktualizácie prichádzajú cez Store. Priamy .exe súbor nie je podpísaný, takže Windows môže upozorniť na „neznámeho vydavateľa“ — pozrite si kontrolné súčty. Dôležité otázky, odpovedané. Funguje NEXUS úplne v mojej lokálnej sieti?"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Dôležité otázky, zodpovedané.",
     "items": [
       [
         "Funguje NEXUS výhradne v mojej lokálnej sieti?",
-        "Áno. NEXUS je postavený na prísnej lokálnej architektúre typu „local-first“. Vaše zariadenia, miestnosti, scény a telemetria senzorov sa spracovávajú priamo na vašom domácom hardvéri. Dokonca aj počas výpadkov internetu všetka lokálna kontrola, osvetlenie a automatizácie pokračujú bez problémov s nulovou latenciou. Prihlásenie sa bezpečne synchronizuje s vašimi nastaveniami na všetkých obrazovkách."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Musím nainštalovať NEXUS, alebo funguje v prehliadači?",
@@ -314,7 +314,7 @@ export const sk = {
     "pillars": [
       {
         "title": "Rýchlosť na lokálnej úrovni",
-        "desc": "Každá automatizácia a príkaz sa vykonáva cez vašu lokálnu sieť LAN v milisekundách. Žiadne obchádzky cez vzdialené cloud servery, nulová latencia."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Bez kompromisov v oblasti súkromia",
@@ -336,12 +336,12 @@ export const sk = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "Aplikácie pre Windows, macOS a Linux zostávajú v systémovej lište a udržiavajú lokálne plány a pravidlá senzora spustené, kým je počítač zapnutý. Windows a Linux sa dodávajú ako pripravené inštalátory; macOS sa zostavuje zo zdroja (nepodpisované: kliknite pravým tlačidlom → Otvoriť)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Telefón",
-          "desc": "Aplikácie pre Android a iOS sa otvárajú na rovnakej lokálnej sieti; príkazy zariadení stále prechádzajú cez vašu LAN sieť. Android sa dodáva ako podpísaný APK; iOS sa zostavuje zo zdroja pomocou Xcode a bezplatného Apple ID."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const sk = {
     "linksTitle": "Praktické odkazy"
   },
   "footer": {
-    "tagline": "Ovládajte celý svoj inteligentný dom priamo cez lokálnu sieť — bez závislosti na predajcovi a bez potreby cloudu. Aj keď internet prestane fungovať, váš dom nikdy neprestane pracovať.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Produkt",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const sk = {
       ],
       [
         "Poznámky k vydaniu & Komunita",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Stiahnuť aplikácie",

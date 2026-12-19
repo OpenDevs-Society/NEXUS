@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const ka = {
   "title": "NEXUS — თქვენი ჭკვიანი სახლი, მართებული თქვენი საკუთარი ქსელით",
   "ogImageAlt": "NEXUS ჭკვიანი სახლის ეკოსისტემა ডেস্কტოპსა და მობილურზე",
-  "description": "NEXUS არის ადგილობრივი-მიმდინარე ჭკვიანი სახლის ეკოსისტემა Windows, macOS, Linux, Android და iOS-ისთვის. მოწყობილობებზე პირდაპირი კონტროლი თქვენს ადგილობრივ ქსელზე, რეაგირებელი ავტომატიზაციები და პირდაპირი ენერგომეტრიკები. სამუდამოდ უფასო; არჩევითი NEXUS+ გეგმა.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const ka = {
     "eyebrow": "ადგილობრივ-მიმდინარე ჭკვიანი სახლი",
     "h1a": "თქვენი სახლი.",
     "h1b": "ჩუმად თქვენი კონტროლით.",
-    "lead": "ერთი ერთიანი ეკოსისტემა თქვენი განათებისთვის, კლიმატისთვის, საფარებისთვის და სენსორებისთვის — უშუალოდ თქვენს ადგილობრივ ქსელში მოწყობილობებთან საუბარი. რეაგირებადი ავტომატიზაციები, სქემების ცოცხალი ენერგომეტრია და კონტროლი, რომელიც მუშაობას აგრძელებს ინტერნეტის ჩამოშვების დროს.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const ka = {
     "sizeLabel": "ზომა",
     "webCard": {
       "title": "ერთი ანგარიში, მთელ ეკოსისტემაზე",
-      "desc": "Windows და Linux დესკტოპ პროგრამები და Android აპი. შესული, თქვენი ოთახები, მოწყობილობები, სცენები და ავტომატიზაციები რჩებიან შეუფერხებლად სინქრონიზებულები თქვენს ეკრანებზე.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "ჩამოტვირთეთ NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows-ზე ყველაზე მარტივი გზა არის Microsoft Store: პაკეტი ხელმოწერილი იქნება Microsoft-ის მიერ და განახლებები მოვა მაღაზიიდან. პირდაპირი .exe არ არის ხელმოწერილი, ამიტომ Windows შეიძლება გააფრთხილოს „უცნობი გამომცემლის“ შესახებ — ნახეთ checksums."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "महნიშვნელოვანი კითხვები, პასუხები.",
     "items": [
       [
         "გამოყენებს NEXUS მთლიანად ჩემს ადგილობრივ ქსელზე?",
-        "კი. NEXUS აშენებულია მკაცრ ადგილობრივ-პირველ არქიტექტურაზე. თქვენი მოწყობილობები, ოთახები, სცენარები და სენსორული ტელემეტრია მუშავდება პირდაპირ თქვენს სახლში არსებულ ტექნიკაზე. ინტერნეტის არარსებობის შემთხვევაშიც კი, ყველა ადგილობრივი კონტროლი, განათება და ავტომატიზაციები განაგრძობენ ფუნქციონირებას სერიის დაგვიანების გარეშე. უსაფრთხოდ შესვლა სინქრონიზაციას უწევს თქვენს პარამეტრებს ყველა ეკრანზე."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "მჭირდება NEXUS-ის ინსტალაცია, თუ ის ბრაუზერში მუშაობს?",
@@ -314,7 +314,7 @@ export const ka = {
     "pillars": [
       {
         "title": "ლოკალური სიჩქარე პირველ რიგში",
-        "desc": "ყოველი ავტომატიზაცია და ბრძანება შესრულდება თქვენს ლოკალურ LAN-ზე მილისწამებში. არანაირი თავყრილობები დაშორებული ღრუბლოვანი სერვერებისკენ, ნულოვანი გვიანი მოძრაობა."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "უმკლავდები პირადობას",
@@ -336,12 +336,12 @@ export const ka = {
         {
           "icon": "layers",
           "title": "სამუშაო მაგიდა",
-          "desc": "Windows, macOS და Linux აპები რჩებიან სისტემის ტრეშში და განაგრძობენ ადგილობრივი განრიგებისა და სენსორების წესების მუშაობას კომპიუტერის ჩართვისას. Windows და Linux იყიდება როგორც მზად ინსტალატორები; macOS აშენებულია წყაროდან (მოუთმელი: მარჯვენა კლიკი → გახსნა)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "ტელეფონი",
-          "desc": "Android და iOS აპები იხსნება ერთსა და იმავე ლოკალურ ქსელში; მოწყობილობის ბრძანებები კვლავ გადის თქვენს LAN-ში. Android პლატფორმაზე იგზავნება როგორც მოწერილი APK; iOS ნაგებია წყაროდან Xcode-ის და უფასო Apple ID-ის საშუალებით."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const ka = {
     "linksTitle": "პრაქტიკული ბმულები"
   },
   "footer": {
-    "tagline": "კონტროლირეთ მთელი თქვენი ჭკვიანი სახლი პირდაპირ თქვენი ლოკალური ქსელიდან — ნომერ გუნდური კავშირის გარეშე და ღრუბლოვან სერვისზე დამოკიდებულების გარეშე. თუნდაც ინტერნეტი ვერ მუშაობდეს, თქვენი სახლი არასდროს გაჩერდება.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "პროდუქტი",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const ka = {
       ],
       [
         "რელიზის შენიშვნები & საზოგადოება",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "აპების ჩამოტვირთვა",

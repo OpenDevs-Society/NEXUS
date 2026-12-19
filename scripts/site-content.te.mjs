@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const te = {
   "title": "NEXUS — మీ స్మార్ట్ హోమ్, మీ స్వంత నెట్వర్క్ లో నిర్వహించబడుతుంది",
   "ogImageAlt": "డెస్క్‌టాప్ మరియు మొబైల్‌లో NEXUS స్మార్ట్ హోమ్ ఇకోసిస్టమ్",
-  "description": "NEXUS అనేది Windows, macOS, Linux, Android మరియు iOS కోసం స్థానిక-ముఖ్యమైన స్మార్ట్ హోమ్ ఇకోసిస్టమ్. మీ స్వంత స్థానిక నెట్వర్క్‌లో డివైస్‌లను నేరుగా నియంత్రించడం, స్పందనాత్మక ఆటోమేషన్స్ మరియు ప్రత్యక్ష ఎనర్జీ మేట్రిక్స్. శాశ్వతంగా ఉచితం; ఐచ్ఛికంగా NEXUS+ ప్లాన్.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const te = {
     "eyebrow": "స్థానిక-ముఖ్యమైన స్మార్ట్ హోమ్",
     "h1a": "మీ ఇల్లు.",
     "h1b": "నువ్వే క్షణికంగా నియంత్రణలో ఉండి.",
-    "lead": "మీ లైట్లు, వాతావరణం, కవర్స్ మరియు సెన్సార్ల కోసం ఒక ఏకీకృత ఎకోసిస్టమ్ — మీ స్వంత లోకల్ నెట్‌వర్క్‌లోని డివైస్లతో నేరుగా మాట్లాడుతుంది. స్పందనాత్మక ఆటోమేషన్లు, ప్రత్యక్ష పవర్ మీటరింగ్, ఇంటర్నెట్ డౌన్ అయినప్పటికీ కొనసాగించే నియంత్రణ.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "విండోస్ · లినక్స్ · ఆండ్రాయిడ్",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const te = {
     "sizeLabel": "వడిగట్టిన స్థలం",
     "webCard": {
       "title": "ఒక ఖాతా, మీ మొత్తం ఎకోసిస్టమ్‌లో",
-      "desc": "విండోస్ మరియు లినక్స్ డెస్క్‌టాప్ ప్రోగ్రామ్‌లు మరియు ఆండ్రాయిడ్ యాప్. సైన్ ఇన్ అయిన తర్వాత, మీ రూములు, పరికరాలు, రీతులు మరియు ఆటోమేషన్‌లు మీ స్క్రీన్లలో సజావుగా సమకాలీకృతంగా ఉంటాయి.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "NEXUSని డౌన్లోడ్ చేయండి",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "విండోస్‌లో సులభమైన మార్గం మైక్రోసాఫ్ట్ స్టోర్: ప్యాకేజ్ మైక్రోసాఫ్ట్ ద్వారా సంతకం చేయబడింది మరియు అప్‌డేట్లు స్టోర్ ద్వారా వస్తాయి. డైరెక్ట్ .exe సంతకం చేయబడలేదు, కాబట్టి విండోస్ “తెలియని ప్రచురకుడు” గురించి హెచ్చరిక ఇచ్చే అవకాశం ఉంది — చెక్‌సమ్స్ చూడండి."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "ప్రధానమైన ప్రశ్నలు, సమాధానాలు.",
     "items": [
       [
         "NEXUS పూర్తిగా నా లోకల్ నెట్‌వర్క్‌లో పనిచేస్తుందా?",
-        "అవును. NEXUS కఠినమైన స్థానిక-మొదటి ఆర్కిటెక్చర్‌పై నిర్మించబడింది. మీ డివైసులు, గదులు, సన్నివేశాలు మరియు సెన్సార్ టెలిమెట్రీ మీ సొంత హోమ్ హార్డ్వేర్ పై నేరుగా ప్రాసెస్ అవుతాయి. ఇంటర్నెట్ అవుటేజీల సమయంలో కూడా, అన్ని స్థానిక నియంత్రణలు, లైటింగ్ మరియు ఆటోమేషన్లు జీరో లేటెన్సీతో సజావుగా కొనసాగుతాయి. సురక్షితంగా సైన్ ఇన్ చేయడం ద్వారా మీ సెట్టింగ్లు అన్ని స్క్రీన్‌లపై సమకాలీకరించబడతాయి. NEXUSని ఇన్‌స్టాల్ చేయాల్సిన అవసరం ఉందా, లేక ఇది బ్రౌజర్‌లో నడుస్తుందా?"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "నేను NEXUS ను ఇన్‌స్టాల్ చేయాలా, లేక అది బ్రౌజర్‌లో నడుస్తుందా?",
@@ -314,7 +314,7 @@ export const te = {
     "pillars": [
       {
         "title": "స్థానిక-ముఖ్యమైన వేగం",
-        "desc": "ప్రతి ఆటోమేషన్ మరియు ఆదేశం మీ స్థానిక LAN ద్వారా మిల్లీసెకన్లలో అమలు అవుతుంది. దూరమైన క్లౌడ్ సర్వర్లకు రౌండ్‌ట్రిప్స్ లేవు, శూన్య లాటెన్సీ."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "అడ్జస్ట్మెంట్ రహిత గోప్యత",
@@ -336,12 +336,12 @@ export const te = {
         {
           "icon": "layers",
           "title": "డెస్క్‌టాప్",
-          "desc": "Windows, macOS మరియు Linux యాప్స్ సిస్టమ్ ట్రేలో ఉండి, కంప్యూటర్ ఆన్ అయ్య ఉండగా స్థానిక షెడ్యూల్‌లు మరియు సెన్సార్ రూల్స్ కొనసాగిస్తాయి. Windows మరియు Linux రెడీ ఇన్స్టాలర్లు గా పంపిణీ చేయబడ్డాయి; macOS మూలం నుండి నిర్మించబడింది (సంతకం చేయబడలేదు: రైట్-క్లిక్ → Open)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "ఫోన్",
-          "desc": "Android మరియు iOS యాప్‌లు అదే లోకల్ నెట్‌వర్క్‌లో తెరుచుకుంటాయి; డివైస్ ఆదేశాలు ఇంకా మీ LAN ద్వారా వెళ్తాయి. Android సైన్ చేయబడిన APKగా పంపబడుతుంది; iOS Xcode మరియు ఉచిత Apple IDతో మూలం నుండి నిర్మించబడుతుంది."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const te = {
     "linksTitle": "ప్రాక్టికల్ లింకులు"
   },
   "footer": {
-    "tagline": "ఎలాంటి వెండర్ లాక్-ఇన్ లేకుండా మరియు క్లౌడ్ డిపెండెన్సీ లేకుండా మీ మొత్తం స్మార్ట్ హోమ్‌ను నేరుగా మీ లోకల్ నెట్‌వర్క్ ద్వారా నియంత్రించండి. ఇంటర్నెట్ కిందపడ్డప్పుడు కూడా, మీ హోమ్ ఎప్పుడూ ఆగదు.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "ఉత్పత్తి",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const te = {
       ],
       [
         "రిలీజ్ నోట్లు & కమ్యూనిటీ",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "అప్లికేషన్లు డౌన్లోడ్ చేయండి",

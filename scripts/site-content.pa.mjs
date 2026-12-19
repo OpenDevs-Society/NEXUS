@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const pa = {
   "title": "NEXUS — ਤੁਹਾਡਾ ਸਮਾਰਟ ਘਰ, ਆਪਣੀ ਨੈੱਟਵਰਕ 'ਤੇ ਪ੍ਰਬੰਧਿਤ",
   "ogImageAlt": "ਡੈੱਸਕਟਾਪ ਤੇ ਮੋਬਾਈਲ ਲਈ NEXUS ਸਮਾਰਟ ਘਰ ਪ੍ਰਣਾਲੀ",
-  "description": "NEXUS ਇੱਕ ਸਥਾਨਕ-ਪਹਿਲਾਂ ਸਮਾਰਟ ਘਰ ਪ੍ਰਣਾਲੀ ਹੈ ਜੋ Windows, macOS, Linux, Android ਅਤੇ iOS ਲਈ ਹੈ। ਆਪਣੀ ਸਥਾਨਕ ਨੈੱਟਵਰਕ 'ਤੇ ਸੀਧਾ ਡਿਵਾਈਸ ਕੰਟਰੋਲ, ਸੰਵੇਦਨਸ਼ੀਲ ਆਟੋਮੇਸ਼ਨ ਅਤੇ ਲਾਈਵ ਊਰਜਾ ਮਾਪਦੰਡ। ਸਦਾ ਲਈ ਮੁਫ਼ਤ; ਵਿਕਲਪਿਕ NEXUS+ ਯੋਜਨਾ।",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const pa = {
     "eyebrow": "ਸਥਾਨਕ-ਪਹਿਲਾਂ ਸਮਾਰਟ ਘਰ",
     "h1a": "ਤੁਹਾਡਾ ਘਰ।",
     "h1b": "ਚੁੱਪਚਾਪ ਤੁਹਾਡੇ ਕੰਟਰੋਲ ਵਿੱਚ।",
-    "lead": "ਤੁਹਾਡੇ ਲਾਈਟਾਂ, ਮੌਸਮ, ਕਵਰਾਂ ਅਤੇ ਸੈਂਸਰਾਂ ਲਈ ਇੱਕ ਇਕਤ੍ਰਿਤ ਇਕੋਸਿਸਟਮ — ਸਿੱਧਾ ਤੁਹਾਡੇ ਆਪਣੇ ਲੋਕਲ ਨੈੱਟਵਰਕ 'ਤੇ ਡਿਵਾਈਸز ਨਾਲ ਗੱਲ ਕਰਦਾ ਹੈ। ਸੰਵੇਦਨਸ਼ੀਲ ਆਟੋਮੇਸ਼ਨਾਂ, ਲਾਈਵ ਪਾਵਰ ਮਾਪਨ, ਅਤੇ ਕੰਟਰੋਲ ਜੋ ਇੰਟਰਨੇਟ ਡਾਊਨ ਹੋਣ 'ਤੇ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ।",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "ਵਿੰਡੋਜ਼ · ਲਿਨਕਸ · ਐਂਡਰਾਇਡ",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const pa = {
     "sizeLabel": "ਆਕਾਰ",
     "webCard": {
       "title": "ਇੱਕ ਖਾਤਾ, ਤੁਹਾਡੇ ਪੂਰੇ ਪਰਿਸ਼ਿਸ਼ਟ ਵਿੱਚ",
-      "desc": "ਵਿੰਡੋਜ਼ ਅਤੇ ਲਿਨਕਸ ਡੈਸਕਟਾਪ ਪ੍ਰੋਗਰਾਮ ਅਤੇ ਐਂਡਰਾਇਡ ਐਪ। ਸਾਈਨ ਇਨ ਹੋਣ 'ਤੇ, ਤੁਹਾਡੇ ਰੂਮ, ਡਿਵਾਈਸਾਂ, ਸੀਨ ਅਤੇ ਆਟੋਮੇਸ਼ਨਾਂ ਸਾਰੇ ਸਕ੍ਰੀਨਜ਼ 'ਤੇ ਬਿਨਾਂ ਰੁਕਾਵਟ ਦੇ ਇਕੱਠੇ ਸਿੰਕ ਰਹਿੰਦੇ ਹਨ।",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "NEXUS ਡਾਊਨਲੋਡ ਕਰੋ",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "ਵਿੰਡੋਜ਼ 'ਤੇ ਸਭ ਤੋਂ ਆਸਾਨ ਰਾਸ਼ਤਾ ਮਾਇਕ੍ਰੋਸੋਫਟ ਸਟੋਰ ਹੈ: ਪੈਕੇਜ ਮਾਇਕ੍ਰੋਸੋਫਟ ਵੱਲੋਂ ਸਾਈਨ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਅੱਪਡੇਟ ਸਟੋਰ ਰਾਹੀਂ ਆਉਂਦੇ ਹਨ। ਸਿੱਧਾ .exe ਅਸਾਈਨਡ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਵਿੰਡੋਜ਼ \"ਅਣਜਾਣ ਪਬਲਿਸ਼ਰ\" ਬਾਰੇ ਚੇਤਾਵਨੀ ਦੇ ਸਕਦਾ ਹੈ — ਚੈਕਸਮ ਵੇਖੋ।"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "ਜ਼ਰੂਰੀ ਸਵਾਲਾਂ, ਜਵਾਬਾਂ ਦੇ ਨਾਲ।",
     "items": [
       [
         "ਕੀ NEXUS ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੇਰੇ ਲੋਕਲ ਨੈੱਟਵਰਕ 'ਤੇ ਚੱਲਦਾ ਹੈ?",
-        "ਹਾਂ। NEXUS ਇੱਕ ਸਖਤ ਸਥਾਨਕ-ਪਹਿਲਾ ਆਰਕੀਟੈਕਚਰ 'ਤੇ ਬਣਾਇਆ ਗਿਆ ਹੈ। ਤੁਹਾਡੇ ਡਿਵਾਈਸ, ਕਮਰੇ, ਸੀਨ, ਅਤੇ ਸੈਂਸਰ ਟੈਲੀਮੀਟਰੀ ਤੇਰੇ ਆਪਣੇ ਘਰ ਦੇ ਹਾਰਡਵੇਅਰ 'ਤੇ ਸਿੱਧਾ ਪ੍ਰਕਿਰਿਆ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇੰਟਰਨੈੱਟ ਰੁਕਾਵਟਾਂ ਦੌਰਾਨ ਵੀ, ਸਾਰੇ ਸਥਾਨਕ ਨਿਯੰਤਰਣ, ਲਾਈਟਿੰਗ, ਅਤੇ ਆਟੋਮੇਸ਼ਨ ਬਿਨਾਂ ਕਿਸੇ ਦੇਰੀ ਦੇ ਸੁਚਾਰੂ ਤਰੀਕੇ ਨਾਲ ਕੰਮ ਕਰਦੇ ਰਹਿੰਦੇ ਹਨ। ਸੁਰੱਖਿਅਤ ਲੌਗਇਨ ਕਰਨ ਨਾਲ ਤੁਹਾਡੇ ਸੈੱਟਿੰਗਸ ਸਾਰੇ ਸਕ੍ਰੀਨਾਂ 'ਤੇ ਸਮਾਨ ਹੁੰਦੇ ਹਨ।"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "ਕੀ ਮੈਨੂੰ NEXUS ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੈ, ਜਾਂ ਇਹ ਬਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ?",
@@ -314,7 +314,7 @@ export const pa = {
     "pillars": [
       {
         "title": "ਲੋਕਲ-ਪਹਿਲੀ ਗਤੀ",
-        "desc": "ਹਰ ਆਟੋਮੇਸ਼ਨ ਅਤੇ ਕਮਾਂਡ ਤੁਹਾਡੇ ਲੋਕਲ LAN 'ਤੇ ਮਿਲੀਸੈਕਿੰਡ ਵਿੱਚ ਚਲਦੀ ਹੈ। ਦੂਰ ਦੇ ਕਲਾਉਡ ਸਰਵਰਾਂ ਵੱਲ ਰਾਊਂਡਟ੍ਰਿਪ ਨਹੀਂ, ਜ਼ੀਰੋ ਲੈਟੈਂਸੀ।"
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "ਬਿਨਾਂ ਸਮਝੌਤੇ ਵਾਲੀ ਪ੍ਰਾਈਵੇਸੀ",
@@ -336,12 +336,12 @@ export const pa = {
         {
           "icon": "layers",
           "title": "ਡੈਸਕਟਾਪ",
-          "desc": "ਵਿੰਡੋਜ਼, macOS ਅਤੇ Linux ਐਪਸ ਸਿਸਟਮ ਟਰੇ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ ਅਤੇ ਕੰਪਿਊਟਰ ਚਾਲੂ ਹੋਣ ਦੌਰਾਨ ਸਥਾਨਕ ਸਮਾਂਸੂਚੀਆਂ ਅਤੇ ਸੈਂਸਰ ਨਿਯਮ ਦੌੜਦੇ ਰਹਿੰਦੇ ਹਨ। ਵਿੰਡੋਜ਼ ਅਤੇ Linux ਤਿਆਰ ਇੰਸਟਾਲਰਾਂ ਵਜੋਂ ਆਉਂਦੇ ਹਨ; macOS ਸਰੋਤ ਤੋਂ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ (ਅਸਾਈਨ ਕੀਤਾ ਨਹੀਂ: ਰਾਈਟ-ਕਲਿੱਕ → ਖੋਲ੍ਹੋ)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "ਫੋਨ",
-          "desc": "Android ਅਤੇ iOS ਐਪਸ ਇੱਕੋ ਲੋਕਲ ਨੈੱਟਵਰਕ 'ਤੇ ਖੁਲਦੀਆਂ ਹਨ; ਡਿਵਾਈਸ ਹੁਕਮ ਹਾਲੇ ਵੀ ਤੁਹਾਡੀ LAN ਰਾਹੀਂ ਜਾਂਦੇ ਹਨ। Android ਇੱਕ ਸੰਪਰਿਤ APK ਦੇ ਤੌਰ 'ਤੇ ਆਉਂਦਾ ਹੈ; iOS Xcode ਨਾਲ ਸੌਰਸ ਤੋਂ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇੱਕ ਮੁਫ਼ਤ Apple ID ਨਾਲ।"
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const pa = {
     "linksTitle": "ਵਿਕਾਰਤ ਲਿੰਕ"
   },
   "footer": {
-    "tagline": "ਆਪਣੇ ਸਾਰੇ ਸਮਾਰਟ ਘਰ ਨੂੰ ਸਿੱਧਾ ਆਪਣੇ ਲੋਕਲ ਨੈੱਟਵਰਕ 'ਤੇ ਕੰਟਰੋਲ ਕਰੋ — ਬਿਨਾਂ ਕਿਸੇ ਵੇਂਡਰ ਲਾਕ-ਇਨ ਅਤੇ ਬਿਨਾਂ ਕਲਾਉਡ ਉੱਤੇ ਨਿਰਭਰਤਾ ਦੇ। ਇੰਟਰਨੈੱਟ ਜਦੋਂ ਵੀ ਡਾਊਨ ਹੋਵੇ, ਤੁਹਾਡਾ ਘਰ ਕਦੇ ਵੀ ਨਹੀ ਰੁਕਦਾ।",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "ਉਤਪਾਦ",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const pa = {
       ],
       [
         "ਰਿਲੀਜ਼ ਨੋਟਸ ਅਤੇ ਸਮੁਦਾਇਕ",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "ਐਪਸ ਡਾਊਨਲੋਡ ਕਰੋ",

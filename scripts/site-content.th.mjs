@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const th = {
   "title": "NEXUS — บ้านอัจฉริยะของคุณ จัดการบนเครือข่ายของคุณเอง",
   "ogImageAlt": "ระบบนิเวศบ้านอัจฉริยะ NEXUS บนเดสก์ท็อปและมือถือ",
-  "description": "NEXUS เป็นระบบนิเวศบ้านอัจฉริยะแบบให้ความสำคัญกับการใช้งานท้องถิ่นสำหรับ Windows, macOS, Linux, Android และ iOS ควบคุมอุปกรณ์โดยตรงผ่านเครือข่ายท้องถิ่นของคุณ การทำงานอัตโนมัติที่ตอบสนองทันที และข้อมูลพลังงานแบบเรียลไทม์ ใช้งานฟรีตลอดไป; มีแผน NEXUS+ ให้เลือกแบบไม่บังคับ",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const th = {
     "eyebrow": "บ้านอัจฉริยะแบบให้ความสำคัญกับการใช้งานท้องถิ่น",
     "h1a": "บ้านของคุณ",
     "h1b": "อยู่ภายใต้การควบคุมของคุณอย่างเงียบ ๆ",
-    "lead": "ระบบนิเวศแบบรวมเดียวสำหรับไฟ, สภาพอากาศ, ผ้าม่าน และเซ็นเซอร์ของคุณ — สื่อสารโดยตรงกับอุปกรณ์บนเครือข่ายภายในบ้านของคุณ การทำงานอัตโนมัติตอบสนองได้อย่างรวดเร็ว การวัดพลังงานแบบสด และการควบคุมที่ยังทำงานได้แม้อินเทอร์เน็ตล้มเหลว",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const th = {
     "sizeLabel": "ขนาด",
     "webCard": {
       "title": "บัญชีเดียว ครอบคลุมทั้งระบบนิเวศของคุณ",
-      "desc": "โปรแกรมเดสก์ท็อป Windows และ Linux รวมถึงแอป Android เมื่อเข้าสู่ระบบ ห้อง อุปกรณ์ ฉาก และระบบอัตโนมัติของคุณจะถูกซิงโครไนซ์ได้อย่างราบรื่นข้ามหน้าจอของคุณ",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "ดาวน์โหลด NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "บน Windows วิธีที่ง่ายที่สุดคือ Microsoft Store: แพ็กเกจได้รับการเซ็นโดย Microsoft และการอัปเดตจะมาผ่าน Store ไฟล์ .exe โดยตรงไม่ได้เซ็นต์ ดังนั้น Windows อาจเตือนเกี่ยวกับ “ผู้พิมพ์ที่ไม่รู้จัก” — ดูค่าเช็กซัม"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "คำถามที่สำคัญ ได้รับคำตอบแล้ว",
     "items": [
       [
         "NEXUS ทำงานทั้งหมดบนเครือข่ายภายในของฉันหรือไม่?",
-        "ใช่ NEXUS ถูกสร้างขึ้นบนสถาปัตยกรรมแบบเน้นเครื่องในเครื่องก่อน ข้อมูลอุปกรณ์ ห้อง ฉาก และเทเลเมทรีจากเซ็นเซอร์ของคุณจะถูกประมวลผลตรงบนฮาร์ดแวร์ภายในบ้านของคุณเอง แม้ในช่วงที่อินเทอร์เน็ตขัดข้อง การควบคุมท้องถิ่นทั้งหมด การจัดแสง และการทำงานอัตโนมัติยังคงทำงานได้อย่างราบรื่นโดยไม่มีความหน่วง การเข้าสู่ระบบอย่างปลอดภัยจะซิงโครไนซ์การตั้งค่าของคุณข้ามทุกหน้าจอของคุณ"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "ฉันจำเป็นต้องติดตั้ง NEXUS หรือมันรันในเบราว์เซอร์ได้?",
@@ -314,7 +314,7 @@ export const th = {
     "pillars": [
       {
         "title": "ความเร็วแบบ Local-First",
-        "desc": "ทุกการทำงานอัตโนมัติและคำสั่งทำงานผ่าน LAN ภายในบ้านของคุณในมิลลิวินาที ไม่มีการส่งข้อมูลไปยังเซิร์ฟเวอร์คลาวด์ระยะไกล ไม่มีความล่าช้า"
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "ความเป็นส่วนตัวที่ไม่ประนีประนอม",
@@ -336,12 +336,12 @@ export const th = {
         {
           "icon": "layers",
           "title": "เดสก์ท็อป",
-          "desc": "แอป Windows, macOS และ Linux จะอยู่ในถาดระบบและช่วยให้ตารางเวลาท้องถิ่นและกฎเซ็นเซอร์ทำงานต่อไปขณะที่คอมพิวเตอร์เปิดอยู่ Windows และ Linux ส่งมาพร้อมโปรแกรมติดตั้งพร้อมใช้; macOS ถูกสร้างจากซอร์ส (ไม่ได้เซ็นชื่อ: คลิกขวา → เปิด)"
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "โทรศัพท์",
-          "desc": "แอป Android และ iOS เปิดบนเครือข่ายท้องถิ่นเดียวกัน; คำสั่งอุปกรณ์ยังคงผ่าน LAN ของคุณ Android มาพร้อมกับ APK ที่เซ็นชื่อแล้ว; iOS ถูกสร้างจากซอร์สโดยใช้ Xcode และ Apple ID ฟรี"
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const th = {
     "linksTitle": "ลิงก์ที่เป็นประโยชน์"
   },
   "footer": {
-    "tagline": "ควบคุมบ้านอัจฉริยะทั้งหมดของคุณโดยตรงผ่านเครือข่ายท้องถิ่น — โดยไม่มีการผูกมัดกับผู้ขายและไม่ต้องพึ่งพาคลาวด์ แม้ว่าอินเทอร์เน็ตจะล่ม บ้านของคุณก็ไม่หยุดทำงาน",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "สินค้า",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const th = {
       ],
       [
         "บันทึกการปรับปรุง & ชุมชน",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "ดาวน์โหลดแอป",

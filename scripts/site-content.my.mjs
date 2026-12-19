@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const my = {
   "title": "NEXUS — သင့်စမတ်အိမ်ကို သင့်ကိုယ်ပိုင်ကွန်ယက်မှာ စီမံနိုင်ပါသည်",
   "ogImageAlt": "Desktop နှင့် Mobile ပေါ်တွင် NEXUS စမတ်အိမ် စနစ်",
-  "description": "NEXUS သည် Windows, macOS, Linux, Android နှင့် iOS အတွက် အခြေခံ အရင်းအမြစ် အရ စမတ်အိမ် စနစ်ဖြစ်သည်။ သင့်ကိုယ်ပိုင်ကွန်ယက်မှ တိုက်ရိုက်ကိရိယာထိန်းချုပ်မှု၊ တုံ့ပြန်မှုမြန်သော အလိုအလျောက်လုပ်ဆောင်ချက်များနှင့် အတန်းတိုက် စွမ်းအင် အချက်အလက်များ။ အမြဲတမ်းအခမဲ့; NEXUS+ အစီအစဉ် ရွေးချယ်နိုင်သည်။",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const my = {
     "eyebrow": "အခြေခံ အရင်းအမြစ် အစိတ်အပိုင်း စမတ်အိမ်",
     "h1a": "သင့်အိမ်",
     "h1b": "စိတ်ချမ်းသာစွာထိန်းချုပ်နိုင်ပါသည်",
-    "lead": "သင်၏မီးများ၊ ရာသီဥတု စနစ်များ၊ ဖုံးအုပ်များနှင့် အာရုံခံကိရိယာများအတွက် ညီညွတ်စွာ အလုပ်လုပ်နိုင်သော စနစ်တစ်ခု — မိမိရဲ့ ဒေသတွင်း နက်ဝတ်စ်ပေါ်ရှိ ကိရိယာများနှင့် တိုက်ရိုက် ဆက်သွယ်နေပြီးပါသည်။ တုံ့ပြန်နိုင်သော အလိုအလျောက်လုပ်ဆောင်မှုများ၊ လက်တွေ့ လျှပ်စစ်စွမ်းအင် တန်ဖိုးတိုင်းတာခြင်းနှင့် အင်တာနက်ပေါ်မရောက်သည့်အခါတွင်ပါ ဆက်လက်ထိန်းချုပ်နိုင်သော စနစ်။",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const my = {
     "sizeLabel": "အရွယ်အစား",
     "webCard": {
       "title": "တစ်ခုသော အကောင့်ဖြင့်၊ မင်းရဲ့ စနစ်တစ်ခုလုံးအတိုင်း",
-      "desc": "Windows နှင့် Linux ဒက်စ်တော့ပ် ပရိုဂရမ်များနှင့် Android အက်ပ်။ အကောင့်အတွင်း ဝင်ပြီးနောက်၊ မင်းရဲ့ အခန်းများ၊ စက်ပစ္စည်းများ၊ ဇာတ်လမ်းများနှင့် အလိုအလျောက်လုပ်ဆောင်စနစ်များကို မင်းရဲ့ မျက်နှာပြင်များတွင် ချစ်ကြည်စွာ သိုလှောင်ထားနိုင်သည်။",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "NEXUS ကို ဒေါင်းလုဒ်လုပ်ပါ",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows ပေါ်မှာ အလွယ်ဆုံးနည်းလမ်းက Microsoft Store ဖြစ်ပါတယ်။ အထုပ်ကို Microsoft မှ လက်မှတ်ရေးထိုးထားပြီး အဆင့်မြင့်ပြုပြင်မှုများကို Store မှတဆင့် ရနိုင်ပါတယ်။ တိုက်ရိုက် .exe ဟာ လက်မှတ်မရှိသောကြောင့် Windows က “မသိသော publisher” အကြောင်း အကြံပြုနိုင်ပါတယ် — checksum တွေကိုကြည့်ပါ။ အရေးကြီးတဲ့မေးခွန်းတွေကို ဖြေထားပါတယ်။ NEXUS ကို လုံးဝငါ့ local network ပေါ်မှာသာ လည်ပတ်နိုင်မလား?"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "အရေးကြီးသော မေးခွန်းများနှင့် အဖြေများ။",
     "items": [
       [
         "NEXUS သည် ကျွန်ုပ်၏ ဒေသတွင်းကွန်ရက်ပေါ်တွင်သာ လုံးဝ လည်ပတ်ပါသလား?",
-        "ဟုတ်ကဲ့။ NEXUS ကို တင်းကြပ်သော ဒေသဆိုင်ရာ-ဇာတိအစွမ်းစနစ်ပေါ်တွင် တည်ဆောက်ထားသည်။ သင့်ကိရိယာများ၊ အခန်းများ၊ မျက်နှာပြင်များနှင့် အာရုံခံစက်မှု အချက်အလက်များကို သင့်ကိုယ်ပိုင်အိမ်ကိရိယာပေါ်တွင် တိုက်ရိုက် 처리 လုပ်သည်။ အင်တာနက် မရနိုင်ချိန်များတွင်ပါ၊ ဒေသဆိုင်ရာ ထိန်းချုပ်မှုများ၊ မီးလုံးများနှင့် အလိုအလျောက် စနစ်များအားလုံးကို အနားယူခြင်းမရှိဘဲ အဆင်ပြေစွာ ဆက်လက်လည်ပတ်နိုင်သည်။ လုံခြုံစွာ ဝင်ရောက်ခြင်းသည် သင့်ဆက်တင်များကို မျက်နှာပြင်တိုင်းတွင် သုံးသပ်လွယ်ပေါင်းစည်းပေးသည်။"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "ကျွန်ုပ် NEXUS ကို ထည့်သွင်းဆော့ဖ်ဝဲ လိုအပ်ပါသလား၊ သို့မဟုတ် ဘရိုက်ဇာတွင် လည်ပတ်နိုင်ပါသလား?",
@@ -314,7 +314,7 @@ export const my = {
     "pillars": [
       {
         "title": "ထိုင်း-အရင်မြန်မှု",
-        "desc": "Automation နှင့် command အားလုံးကို သင့်ဒေသခံ LAN မှာ milliseconds အတွင်း ဆောင်ရွက်သည်။ အဝေးရှိ cloud server များသို့ ပြန်လည်ပို့ခြင်းမရှိဘဲ၊ latency သုည။"
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "မတိုင်မစွန့်ပစ်နိုင်တဲ့ ကိုယ်ပိုင်အချက်အလက်လုံခြုံမှု",
@@ -336,12 +336,12 @@ export const my = {
         {
           "icon": "layers",
           "title": "ဒက်စ်တော့",
-          "desc": "Windows, macOS နှင့် Linux အက်ပ်များသည် စနစ် tray တွင် ကျန်ရှိပြီး ကွန်ပျူတာဖွင့်ထားသည့်အခါ အာရုံခံသတ်မှတ်ချက်များနှင့် အချိန်ဇယားများကို ဆက်လက်ဖြစ်စေသည်။ Windows နှင့် Linux အက်ပ်များကို အဆင်သင့် installer အဖြစ် ပေးပို့ပြီး၊ macOS ကို source မှတ်တမ်းမှ တည်ဆောက်ထားသည် (unsigned: right-click → Open)။"
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "ဖုန်း",
-          "desc": "Android နှင့် iOS အက်ပ်များသည် တူညီသော ဒေသဆိုင်ရာကွန်ရက်ပေါ်တွင် ဖွင့်နိုင်သည်။ စက်ပစ္စည်း အမိန့်များသည် သင်၏ LAN ဖြတ်ကျော်နေဆဲ ဖြစ်သည်။ Android ကို signed APK အဖြစ် ထုတ်ပေးသည်။ iOS ကို Xcode နှင့် အခမဲ့ Apple ID ဖြင့် အရင်းအမြစ်မှတည်ဆောက်သည်။"
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const my = {
     "linksTitle": "အသုံးဝင်သောလင့်များ"
   },
   "footer": {
-    "tagline": "သင်၏ဒေသဆိုင်ရာကွန်ရက်တွင် တိုက်ရိုက် စမတ်အိမ်အပြည့်အစုံထိန်းချုပ်နိုင်သည် — vendor lock-in သို့မဟုတ် cloud အားမူအပ်ခြင်းမရှိဘဲ။ အင်တာနက် လည်းဖြစ်စေ ဖျက်စီးသည့်အခါတွင်ပါ သင်၏အိမ် အလုပ်မရပ်ဘူး။",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "ထုတ်ကုန်",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const my = {
       ],
       [
         "ထုတ်ပြန်မှတ်စုများနှင့် အသိုင်းအဝိုင်း",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "အက်ပ်များဒေါင်းလုပ်လုပ်ရန်",

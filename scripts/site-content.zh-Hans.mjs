@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const zh_Hans = {
   "title": "NEXUS — 在您自己的网络上管理智能家居",
   "ogImageAlt": "NEXUS 智能家居生态系统，适用于桌面和移动设备",
-  "description": "NEXUS 是一个以本地优先的智能家居生态系统，支持 Windows、macOS、Linux、Android 和 iOS。在您自己的本地网络上直接控制设备，响应迅速的自动化，以及实时能耗统计。永久免费；可选择 NEXUS+ 计划。",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const zh_Hans = {
     "eyebrow": "本地优先智能家居",
     "h1a": "您的家。",
     "h1b": "静静地由您掌控。",
-    "lead": "为您的灯光、气候、窗帘和传感器提供一个统一的生态系统——直接在您自己的本地网络上与设备通信。响应式自动化、实时功率测量，以及即使在互联网断开时仍能工作的控制。",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const zh_Hans = {
     "sizeLabel": "大小",
     "webCard": {
       "title": "一个账户，贯穿您的整个生态系统",
-      "desc": "Windows 和 Linux 桌面程序以及 Android 应用。登录后，您的房间、设备、场景和自动化将在各个屏幕间无缝同步。",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "下载 NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "在 Windows 上，最简单的途径是通过 Microsoft 商店：该软件包由 Microsoft 签名，更新通过商店提供。直接的 .exe 文件未签名，因此 Windows 可能会提示“未知发布者”——请参阅校验和。"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "重要的问题，已回答。",
     "items": [
       [
         "NEXUS 是否完全在我的本地网络上运行？",
-        "是的。NEXUS 建立在严格的本地优先架构上。您的设备、房间、场景和传感器遥测数据都会直接在您自己的家庭硬件上处理。即使在网络中断期间，所有本地控制、照明和自动化功能仍能无缝运行，延迟为零。安全登录可将您的设置同步到所有屏幕。"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "我需要安装 NEXUS 吗，还是可以在浏览器中运行？",
@@ -314,7 +314,7 @@ export const zh_Hans = {
     "pillars": [
       {
         "title": "本地优先的速度",
-        "desc": "每一个自动化操作和指令都在本地局域网中毫秒级执行。无需往返远程云服务器，零延迟。"
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "毫不妥协的隐私",
@@ -336,12 +336,12 @@ export const zh_Hans = {
         {
           "icon": "layers",
           "title": "桌面端",
-          "desc": "Windows、macOS 和 Linux 应用会保持在系统托盘中，并在计算机开机时持续运行本地日程和传感器规则。Windows 和 Linux 提供现成的安装程序；macOS 从源代码构建（未签名：右键点击 → 打开）。"
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "手机",
-          "desc": "Android 和 iOS 应用程序在同一局域网上打开；设备命令仍通过您的局域网发送。Android 作为已签名的 APK 提供；iOS 使用 Xcode 和免费 Apple ID 从源码构建。"
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const zh_Hans = {
     "linksTitle": "实用链接"
   },
   "footer": {
-    "tagline": "直接通过您的局域网控制整个智能家居——无需依赖供应商，也不依赖云服务。即使在互联网断线时，您的家也不会停止工作。",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "产品",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const zh_Hans = {
       ],
       [
         "发行说明与社区",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "下载应用程序",

@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const zu = {
   "title": "NEXUS — Ikhaya lakho elihlakaniphile, liphathwe ngenethiwekhi yakho",
   "ogImageAlt": "Uhlelo lwekhaya elihlakaniphile lwe-NEXUS ku-desktop nakwi-mobile",
-  "description": "I-NEXUS iyinqubo yokuqala yendawo yokuhlala ekhaya elihlakaniphile ye-Windows, macOS, Linux, Android ne-iOS. Ukulawula amadivayisi ngqo ngenethiwekhi yakho yendawo, izinhlelo eziphendulayo, kanye nezilinganiso zamandla esikhathi sangempela. Mahhala unomphelo; uhlelo lwe-NEXUS+ luyakhethwa.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const zu = {
     "eyebrow": "Ikhaya elihlakaniphile eliqala ngendawo",
     "h1a": "Ikhaya lakho.",
     "h1b": "Ngokuthula ngaphansi kokulawula kwakho.",
-    "lead": "Uhlelo olulodwa olubumbene lwezibani zakho, isimo sezulu, izembozo nezinzwa — lukhuluma ngqo namadivayisi enethiwekhi yakho yendawo. Ukuzenzakalela okuphendulayo, ukukala amandla bukhoma, nokulawula okusebenza ngisho nxa i-inthanethi yehluleka.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const zu = {
     "sizeLabel": "Usayizi",
     "webCard": {
       "title": "I-akhawunti eyodwa, kuwo wonke uhlelo lwakho",
-      "desc": "Izinhlelo ze-Windows ne-Linux zekhompyutha nedivayisi ye-Android. Uma ususayinile, amagumbi akho, amadivayisi, izigcawu kanye nokuzisebenzisa ngokuzenzakalelayo kuhlala kuhambisana kahle kuwo wonke amasikrini akho.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Landa i-NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Ku-Windows indlela elula kunazo zonke i-Microsoft Store: iphakheji isayiniwe yi-Microsoft futhi izibuyekezo ziza nge-Store. Ifayela le-.exe eliqondile alisayinwanga, ngakho i-Windows ingase ikuxwayise nge “mshicileli ongaziwa” — bheka ama-checksums."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Imibuzo ebalulekile, iphenduliwe.",
     "items": [
       [
         "Ingabe i-NEXUS isebenza ngokuphelele kwinethiwekhi yami yangaphakathi?",
-        "Yebo. I-NEXUS yakhelwe phezu kwesakhiwo esiqinile se-local-first. Amadivayisi akho, amagumbi, izigcawu, kanye nemibiko yezinzwa kucutshungulwa ngqo kudivayisi yakho yasekhaya. Noma ngabe i-inthanethi iphuka, wonke amalawula endawo, ukukhanyisa, kanye nezinhlelo ezenzakalelayo ziyaqhubeka ukusebenza ngaphandle kokulibala. Ukungena ngemvume ngokuphepha kuhlanganisa izilungiselelo zakho kuzo zonke izikrini zakho. Ngidinga ukufaka i-NEXUS, noma iyasebenza esipheqululini?"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Ngidinga yini ukufaka i-NEXUS, noma isebenza ku-browser?",
@@ -314,7 +314,7 @@ export const zu = {
     "pillars": [
       {
         "title": "Isivinini Sokuqala Sendawo",
-        "desc": "Yonke imiyalo nokuzilawula kusebenza ngokushesha ngaphakathi ku-LAN yakho yendawo emizuzwini embalwa. Akukho ukuthunyelwa okuphindwayo kwizinsiza ezikude ezifwini, akukho ukubambezeleka."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Ubumfihlo Obungenakudumazeka",
@@ -336,12 +336,12 @@ export const zu = {
         {
           "icon": "layers",
           "title": "Ideski",
-          "desc": "Izinhlelo zokusebenza ze-Windows, macOS ne-Linux zihlala esiswini sohlelo futhi ziqhubeke nokugijima kwezinhlelo nezimiso zomfundi wendawo ngenkathi ikhompyutha ivuliwe. I-Windows ne-Linux zilethwa njengezihlumisi ezilungele ukufakwa; i-macOS yakhiwe kusukela emthonjeni (engasayinwanga: chofoza kwesokudla → Vula)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Ucingo",
-          "desc": "Izinhlelo zokusebenza ze-Android ne-iOS zivula inethiwekhi yendawo efanayo; imiyalelo yedivayisi isaqhubeka iphumelele ku-LAN yakho. I-Android ilethwa njenge-APK ebhalisiwe; i-iOS yakhiwa kusuka emthonjeni usebenzisa i-Xcode ne-Apple ID yamahhala."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const zu = {
     "linksTitle": "Izixhumanisi ezisebenzayo"
   },
   "footer": {
-    "tagline": "Lawula yonke indlu yakho ehlakaniphile ngokuqondile ngenethiwekhi yakho yendawo — ngaphandle kokubophezela kumthengisi futhi ngaphandle koxhumano lwefu. Noma ngabe i-inthanethi iyawa, indlu yakho ayimi.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Umkhiqizo",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const zu = {
       ],
       [
         "Izaziso Zokukhishwa & Umphakathi",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Landa Izinhlelo",

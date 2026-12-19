@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const zh_Hant = {
   "title": "NEXUS — 您的智慧家庭，自行管理於您的本地網路",
   "ogImageAlt": "NEXUS 智慧家庭生態系統，支援桌面與行動裝置",
-  "description": "NEXUS 是一個以本地為先的智慧家庭生態系統，支援 Windows、macOS、Linux、Android 與 iOS。透過您自己的本地網路直接控制設備，具備即時自動化反應與能源使用監測。永久免費；可選擇 NEXUS+ 計畫。",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const zh_Hant = {
     "eyebrow": "以本地為先的智慧家庭",
     "h1a": "您的家。",
     "h1b": "安靜地掌控於您手中。",
-    "lead": "一個統一的生態系統，管理您的燈光、氣候、窗簾和感測器——直接與您本地網路上的設備通訊。即時自動化、實時電力計量，以及即使網際網路斷線仍能運作的控制。",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const zh_Hant = {
     "sizeLabel": "大小",
     "webCard": {
       "title": "一個帳號，貫穿您的整個生態系統",
-      "desc": "Windows 和 Linux 桌面程式以及 Android 應用程式。登入後，您的房間、設備、場景和自動化會在各個螢幕之間無縫同步。",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "下載 NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "在 Windows 上最簡單的方式是使用 Microsoft 商店：該套件由 Microsoft 簽署，更新也通過商店提供。直接的 .exe 檔案未經簽署，因此 Windows 可能會警告「未知發行者」—請查看校驗和。"
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "重要問題，已回答。",
     "items": [
       [
         "NEXUS 是否完全在我的本地網路上運行？",
-        "是的。NEXUS 建立在嚴格的本地優先架構上。您的設備、房間、場景以及傳感器數據會直接在您自己的家庭硬體上處理。即使在網路中斷期間，所有本地控制、照明和自動化仍會無縫運作且零延遲。安全登入後可將您的設定同步到所有螢幕上。"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "我需要安裝 NEXUS 嗎，還是它可以在瀏覽器中運行？",
@@ -314,7 +314,7 @@ export const zh_Hant = {
     "pillars": [
       {
         "title": "本地優先的速度",
-        "desc": "每個自動化與指令都在你的本地區域網路中以毫秒級執行。無需與遠端雲端伺服器往返，零延遲。"
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "絕對隱私",
@@ -336,12 +336,12 @@ export const zh_Hant = {
         {
           "icon": "layers",
           "title": "桌面",
-          "desc": "Windows、macOS 和 Linux 應用保持在系統托盤中，在電腦開啟時持續運行本地時間表和感應器規則。Windows 和 Linux 提供即裝即用的安裝程式；macOS 則由源碼構建（未簽名：右鍵點擊 → 打開）。"
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "手機",
-          "desc": "Android 和 iOS 應用程式都能在相同的本地網路上開啟；設備指令仍然透過您的 LAN 傳送。Android 以簽名 APK 形式發行；iOS 則使用 Xcode 由原始碼編譯並使用免費 Apple ID。"
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const zh_Hant = {
     "linksTitle": "實用連結"
   },
   "footer": {
-    "tagline": "直接透過本地網路控制整個智慧家庭 — 無需依賴任何廠商，也不依賴雲端。即使網路中斷，您的家庭也不會停止運作。",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "產品",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const zh_Hant = {
       ],
       [
         "發行說明與社群",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "下載應用程式",

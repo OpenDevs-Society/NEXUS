@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const es = {
   "title": "NEXUS — Tu hogar inteligente, gestionado en tu propia red",
   "ogImageAlt": "Ecosistema de hogar inteligente NEXUS en escritorio y móvil",
-  "description": "NEXUS es un ecosistema de hogar inteligente local primero para Windows, macOS, Linux, Android e iOS. Control directo de dispositivos a través de tu propia red local, automatizaciones rápidas y métricas de energía en tiempo real. Gratis para siempre; plan opcional NEXUS+.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const es = {
     "eyebrow": "Hogar inteligente local primero",
     "h1a": "Tu hogar.",
     "h1b": "Silenciosamente bajo tu control.",
-    "lead": "Un ecosistema unificado para tus luces, clima, coberturas y sensores — comunicándose directamente con los dispositivos en tu propia red local. Automatizaciones receptivas, medición de energía en tiempo real y control que sigue funcionando cuando Internet se cae.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const es = {
     "sizeLabel": "Tamaño",
     "webCard": {
       "title": "Una cuenta, en todo tu ecosistema",
-      "desc": "Programas de escritorio para Windows y Linux y la aplicación para Android. Al iniciar sesión, tus salas, dispositivos, escenas y automatizaciones permanecen sincronizados sin problemas en todas tus pantallas.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Descargar NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "En Windows, la ruta más sencilla es la Microsoft Store: el paquete está firmado por Microsoft y las actualizaciones llegan a través de la Store. El .exe directo no está firmado, por lo que Windows puede advertir sobre un “editor desconocido”: vea las sumas de verificación."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Las preguntas importantes, respondidas.",
     "items": [
       [
         "¿Funciona NEXUS completamente en mi red local?",
-        "Sí. NEXUS está construido sobre una arquitectura estrictamente local. Tus dispositivos, habitaciones, escenas y telemetría de sensores se procesan directamente en tu propio hardware doméstico. Incluso durante cortes de internet, todos los controles locales, la iluminación y las automatizaciones continúan funcionando sin problemas y sin latencia. Iniciar sesión de forma segura sincroniza tus configuraciones en todas tus pantallas. ¿Necesito instalar NEXUS o se ejecuta en el navegador?"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "¿Necesito instalar NEXUS o funciona en el navegador?",
@@ -314,7 +314,7 @@ export const es = {
     "pillars": [
       {
         "title": "Velocidad Local-Primero",
-        "desc": "Cada automatización y comando se ejecuta a través de tu LAN local en milisegundos. Sin viajes de ida y vuelta a servidores en la nube remotos, cero latencia."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Privacidad Intransigente",
@@ -336,12 +336,12 @@ export const es = {
         {
           "icon": "layers",
           "title": "Escritorio",
-          "desc": "Las aplicaciones para Windows, macOS y Linux permanecen en la bandeja del sistema y mantienen los horarios y las reglas de sensores locales funcionando mientras la computadora esté encendida. Windows y Linux se distribuyen como instaladores listos; macOS se construye desde el código fuente (no firmado: clic derecho → Abrir)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Teléfono",
-          "desc": "Las aplicaciones de Android y iOS se abren en la misma red local; los comandos del dispositivo todavía se envían a través de tu LAN. Android se distribuye como un APK firmado; iOS se construye desde el código fuente con Xcode y un Apple ID gratuito."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const es = {
     "linksTitle": "Enlaces prácticos"
   },
   "footer": {
-    "tagline": "Controla toda tu casa inteligente directamente a través de tu red local, sin dependencia de proveedores ni de la nube. Incluso cuando Internet se cae, tu hogar nunca se detiene.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Producto",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const es = {
       ],
       [
         "Notas de la Versión y Comunidad",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Descargar Aplicaciones",

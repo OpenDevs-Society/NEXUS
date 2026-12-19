@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const el = {
   "title": "NEXUS — Το έξυπνο σπίτι σας, διαχειριζόμενο στο δικό σας δίκτυο",
   "ogImageAlt": "Οικοσύστημα έξυπνου σπιτιού NEXUS σε υπολογιστή και κινητή συσκευή",
-  "description": "Το NEXUS είναι ένα οικοσύστημα έξυπνου σπιτιού με προτεραιότητα στο τοπικό δίκτυο για Windows, macOS, Linux, Android και iOS. Άμεσος έλεγχος των συσκευών μέσω του δικού σας τοπικού δικτύου, ευέλικτες αυτοματοποιήσεις και ζωντανές μετρήσεις ενέργειας. Δωρεάν για πάντα· προαιρετικό πρόγραμμα NEXUS+.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const el = {
     "eyebrow": "Έξυπνο σπίτι με προτεραιότητα στο τοπικό δίκτυο",
     "h1a": "Το σπίτι σας.",
     "h1b": "Ήσυχα υπό τον έλεγχό σας.",
-    "lead": "Ένα ενιαίο οικοσύστημα για τα φώτα, το κλίμα, τα καλύμματα και τους αισθητήρες σας — επικοινωνώντας απευθείας με τις συσκευές στο δικό σας τοπικό δίκτυο. Ευέλικτες αυτοματοποιήσεις, ζωντανή μέτρηση ισχύος και έλεγχος που συνεχίζει να λειτουργεί όταν το διαδίκτυο πέφτει.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const el = {
     "sizeLabel": "Μέγεθος",
     "webCard": {
       "title": "Ένας λογαριασμός, σε ολόκληρο το οικοσύστημά σας",
-      "desc": "Προγράμματα επιφάνειας εργασίας για Windows και Linux και η εφαρμογή Android. Μόλις συνδεθείτε, τα δωμάτια, οι συσκευές, οι σκηνές και οι αυτοματοποιήσεις σας παραμένουν συγχρονισμένα απρόσκοπτα σε όλες τις οθόνες σας.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "Κατεβάστε το NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Στα Windows η πιο εύκολη διαδρομή είναι το Microsoft Store: το πακέτο είναι υπογεγραμμένο από τη Microsoft και οι ενημερώσεις έρχονται μέσω του Store. Το απευθείας .exe δεν είναι υπογεγραμμένο, οπότε τα Windows ενδέχεται να προειδοποιήσουν για «άγνωστο εκδότη» — δείτε τα checksums."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Οι σημαντικές ερωτήσεις, απαντημένες.",
     "items": [
       [
         "Λειτουργεί το NEXUS αποκλειστικά στο τοπικό μου δίκτυο;",
-        "Ναι. Το NEXUS βασίζεται σε μια αυστηρή αρχιτεκτονική πρώτα τοπική. Οι συσκευές σας, τα δωμάτια, οι σκηνές και η τηλεμετρία των αισθητήρων επεξεργάζονται απευθείας μέσω του δικού σας οικιακού υλικού. Ακόμη και κατά τη διάρκεια διακοπών του ίντερνετ, όλοι οι τοπικοί έλεγχοι, ο φωτισμός και οι αυτοματισμοί συνεχίζουν να λειτουργούν αδιάκοπα χωρίς καμία καθυστέρηση. Η ασφαλής σύνδεση συγχρονίζει τις ρυθμίσεις σας σε όλες τις οθόνες σας. Χρειάζεται να εγκαταστήσω το NEXUS ή λειτουργεί στον browser;"
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Πρέπει να εγκαταστήσω το NEXUS ή λειτουργεί στο πρόγραμμα περιήγησης;",
@@ -314,7 +314,7 @@ export const el = {
     "pillars": [
       {
         "title": "Ταχύτητα Πρώτα τοπικά",
-        "desc": "Κάθε αυτοματοποίηση και εντολή εκτελείται μέσω τοπικού LAN σε χιλιοστά του δευτερολέπτου. Χωρίς γύρους σε απομακρυσμένους διακομιστές cloud, μηδενική καθυστέρηση."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Αδιαπραγμάτευτη Ιδιωτικότητα",
@@ -336,12 +336,12 @@ export const el = {
         {
           "icon": "layers",
           "title": "Επιτραπέζιος Υπολογιστής",
-          "desc": "Οι εφαρμογές για Windows, macOS και Linux παραμένουν στο σύστημα και συνεχίζουν να εκτελούν τα τοπικά προγράμματα και τους κανόνες αισθητήρων όσο ο υπολογιστής είναι ενεργός. Τα Windows και το Linux διατίθενται ως έτοιμοι εγκαταστάτες· το macOS κατασκευάζεται από τον πηγαίο κώδικα (μη υπογεγραμμένο: δεξί κλικ → Άνοιγμα)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Τηλέφωνο",
-          "desc": "Οι εφαρμογές Android και iOS ανοίγουν στο ίδιο τοπικό δίκτυο· οι εντολές συσκευής εξακολουθούν να περνούν μέσω του LAN σας. Το Android διανέμεται ως υπογεγραμμένο APK· το iOS κατασκευάζεται από τον πηγαίο κώδικα με Xcode και έναν δωρεάν Apple ID."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const el = {
     "linksTitle": "Χρήσιμα links"
   },
   "footer": {
-    "tagline": "Ελέγξτε ολόκληρο το έξυπνο σπίτι σας απευθείας μέσω του τοπικού δικτύου — χωρίς εξάρτηση από προμηθευτή και χωρίς εξάρτηση από το cloud. Ακόμη και όταν το διαδίκτυο πέφτει, το σπίτι σας δεν σταματά ποτέ.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Προϊόν",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const el = {
       ],
       [
         "Σημειώσεις Έκδοσης & Κοινότητα",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "Λήψη Εφαρμογών",

@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const fil = {
   "title": "NEXUS — Ang iyong matalinong tahanan, pinamamahalaan sa iyong sariling network",
   "ogImageAlt": "NEXUS smart home ecosystem sa desktop at mobile",
-  "description": "Ang NEXUS ay isang lokal-primer na smart home ecosystem para sa Windows, macOS, Linux, Android at iOS. Direktang kontrol sa mga device sa iyong sariling lokal na network, mabilis na mga automation, at live na mga sukatan ng enerhiya. Libre magpakailanman; opsyonal na planong NEXUS+.",
+  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
   "nav": [
     [
       "#features",
@@ -35,9 +35,9 @@ export const fil = {
     "eyebrow": "Lokal-primer na smart home",
     "h1a": "Ang iyong tahanan.",
     "h1b": "Tahimik na nasa iyong kontrol.",
-    "lead": "Isang pinag-isang ekosistema para sa iyong mga ilaw, klima, takip, at sensor — direktang nakikipag-usap sa mga aparato sa iyong sariling lokal na network. Mabilis na automations, live na pagsukat ng kuryente, at kontrol na nagpapatuloy kahit na mawalan ng internet.",
+    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
     "primary": {
-      "label": "Windows · Linux · Android",
+      "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
     },
     "secondary": null,
@@ -231,20 +231,20 @@ export const fil = {
     "sizeLabel": "Laki",
     "webCard": {
       "title": "Isang account, sa buong iyong ecosystem",
-      "desc": "Windows at Linux desktop na mga programa at ang Android app. Kapag naka-sign in, ang iyong mga rooms, devices, scenes, at automations ay mananatiling tuloy-tuloy na naka-synchronize sa lahat ng iyong screen.",
+      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
       "cta": {
         "label": "I-download ang NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Sa Windows, ang pinakamadaling paraan ay ang Microsoft Store: ang package ay pirmado ng Microsoft at ang mga update ay dumarating sa pamamagitan ng Store. Ang direktang .exe ay hindi pirmado, kaya maaaring magbigay ng babala ang Windows tungkol sa isang “hindi kilalang publisher” — tingnan ang checksums."
+    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
   },
   "faq": {
     "heading": "Ang mga mahahalagang tanong, sinagot.",
     "items": [
       [
         "Ang NEXUS ba ay nagpapatakbo nang buong buo sa aking lokal na network?",
-        "Oo. Ang NEXUS ay binuo sa isang mahigpit na lokal-unang arkitektura. Ang iyong mga device, silid, eksena, at sensor telemetry ay pinoproseso nang direkta sa iyong sariling hardware sa bahay. Kahit sa panahon ng pagkawala ng internet, ang lahat ng lokal na kontrol, ilaw, at mga automation ay patuloy na gumagana nang maayos nang walang pagkaantala. Ang pag-sign in nang ligtas ay nagsi-synchronize ng iyong mga setting sa lahat ng iyong screen."
+        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
       ],
       [
         "Kailangan ko ba i-install ang NEXUS, o maaari ba itong patakbuhin sa browser?",
@@ -314,7 +314,7 @@ export const fil = {
     "pillars": [
       {
         "title": "Bilis na Una ang Lokal",
-        "desc": "Bawat automation at utos ay naisasagawa sa iyong lokal na LAN sa loob ng millisecond. Walang roundtrips sa malalayong cloud server, zero latency."
+        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
       },
       {
         "title": "Hindi Matitinag na Privacy",
@@ -336,12 +336,12 @@ export const fil = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "Ang mga app para sa Windows, macOS at Linux ay nananatili sa system tray at pinapatakbo ang mga lokal na iskedyul at patakaran ng sensor habang naka-on ang computer. Ang Windows at Linux ay ihinahain bilang mga handang installer; ang macOS ay binuo mula sa source (hindi naka-sign: i-right-click → Open)."
+          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
         },
         {
           "icon": "wifi",
           "title": "Telepono",
-          "desc": "Ang mga Android at iOS na app ay nagbubukas sa parehong lokal na network; ang mga utos ng device ay dumadaan pa rin sa iyong LAN. Ang Android ay ipinapadala bilang isang naka-sign na APK; ang iOS ay binuo mula sa source gamit ang Xcode at isang libreng Apple ID."
+          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
         },
         {
           "icon": "lock",
@@ -353,7 +353,7 @@ export const fil = {
     "linksTitle": "Praktikal na mga link"
   },
   "footer": {
-    "tagline": "Kontrolin ang buong smart home mo nang direkta sa iyong lokal na network — walang vendor lock-in at walang depende sa cloud. Kahit na huminto ang internet, hindi titigil ang iyong bahay.",
+    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
     "product": "Produkto",
     "productLinks": [
       [
@@ -385,7 +385,7 @@ export const fil = {
       ],
       [
         "Mga Tala ng Paglabas at Komunidad",
-        "https://github.com/Enard52/nexus-releases"
+        RELEASES_URL
       ],
       [
         "I-download ang Mga App",
