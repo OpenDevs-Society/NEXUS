@@ -47,8 +47,8 @@ jobs:
       - uses: actions/setup-node@v7
         if: steps.gate.outputs.run == 'true'
         with:
-          # Capacitor 9.2 CLI Node.js 24 veya yenisini gerektirir.
-          node-version: 24
+          # Capacitor 8.6 CLI Node.js 22 ile çalışır (9.2 Node 24 istiyordu; 8.6'ya dönüldü).
+          node-version: 22
           cache: pnpm
       - uses: actions/setup-java@v6
         if: steps.gate.outputs.run == 'true'
