@@ -19,6 +19,7 @@ android {
     defaultConfig {
         applicationId "com.nexus.app"
         minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 10062
         versionName "1.0.62"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

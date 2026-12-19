@@ -10,6 +10,11 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      target_tag:
+        description: 'Yükleme hedefi sürüm etiketi (örn. v1.0.62). Boşsa çalışan ref kullanılır — main dalından aynı sürüme yeniden APK yüklemek için.'
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -78,7 +83,7 @@ jobs:
       - name: Sürüme yükle
         if: steps.gate.outputs.run == 'true'
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${{ inputs.target_tag || github.ref_name }}"
           cp android/app/build/outputs/apk/release/app-release.apk NEXUS-Android.apk
           sha256sum NEXUS-Android.apk | sed 's/NEXUS-Android.apk/NEXUS-Android.apk/' > NEXUS-Android.apk.sha256.txt
           cp NEXUS-Android.apk.sha256.txt SHA256SUMS-Android.txt

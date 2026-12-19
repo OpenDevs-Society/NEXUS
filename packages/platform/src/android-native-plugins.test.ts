@@ -56,7 +56,8 @@ describe("Android yerel eklentileri", () => {
       "utf8",
     );
     expect(manifest).toContain('android:name="android.permission.ACCESS_LOCAL_NETWORK"');
-    expect(main).toContain("Manifest.permission.ACCESS_LOCAL_NETWORK");
+    // İzin sabiti literal olarak tanımlı (eski compileSdk ile de derlensin diye).
+    expect(main).toContain('"android.permission.ACCESS_LOCAL_NETWORK"');
     expect(main).toMatch(
       /super\.onCreate\(savedInstanceState\);[\s\S]{0,500}EdgeToEdge\.enable\(this\);[\s\S]{0,500}requestPermissions/,
     );
