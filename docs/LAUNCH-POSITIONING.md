@@ -102,7 +102,7 @@ Hata olursa hatayı da göster; başarılı gibi kurgulama. IP, parola, token ve
 | Hesap/platform/iddia metinleri | 🟡 kısmi    | FAQ düzeltildi; site ve Store metinleri ayrıca uygulanmalı                               |
 | Destek yolu                    | ✅          | TEST ticket `7ba0d495-1877-4985-b1c3-2f3eae39bdfd`: `ok:true`, `mailSent:true`           |
 | Site deploy’u                  | ✅          | Canlı site v1.0.62’yi gösteriyor; linkler 1.0.62 asset’lerine çözülüyor                   |
-| Diğer dil metinleri            | 🟡 kısmi    | en/tr düzeltildi; diğer ~66 locale hâlâ eski iOS/macOS ifadeleri taşıyor                   |
+| Diğer dil metinleri            | ✅          | 66 locale dosyasındaki bayat iddialar kaldırıldı (4aaf806); 2 site-ui anahtarı İngilizce yedekte |
 | Kullanıcı bulma paketi         | ✅ yerel    | `USER-VALIDATION.md` ve `OUTREACH-DRAFTS.md` hazır; hiçbir yere gönderilmedi             |
 | Store başvurusu                | ⛔ şimdilik | Yukarıdaki P0 kontrolleri ve gerçek kullanım kanıtı olmadan gönderme                     |
 
@@ -118,5 +118,6 @@ Hata olursa hatayı da göster; başarılı gibi kurgulama. IP, parola, token ve
 
 ## Bilinen kalan metin borcu
 
-- Diğer ~66 `site-content.<dil>.mjs` dosyası hâlâ eski ifadeleri taşıyor (hero’da iOS platform iddiası, macOS “kaynaktan derlenir”). en/tr düzeltildi; diğer diller ya dil dil çevrilmeli ya da ilgili anahtarlar silinip İngilizce yedeğe düşürülmeli (`deepMergeWithFallback` mekanizması bunu destekler).
-- `scripts/site-ui/*.json` içindeki yeni/changed anahtarlar şimdilik İngilizce değer taşıyor (site zaten çeviri yoksa İngilizce gösterir); `scripts/sync-site-ui.mjs` sözlükleri kod anahtarlarıyla senkron tutar.
+- ~~Diğer ~66 `site-content.<dil>.mjs` dosyası~~ **kapatıldı** (4aaf806): 66 locale dosyasındaki iOS/macOS/ölçülmemiş-mutlak iddialar düzeltilmiş İngilizce kaynak metinle değiştirildi; yapı korundu, çeviriler sonradan eklenebilir.
+- `scripts/site-ui/*.json` içindeki 2 yeni/değişmiş anahtar şimdilik İngilizce değer taşıyor (site zaten çeviri yoksa İngilizce gösterir; test yeşil). İstenirse öncelikli diller için çevrilir.
+- `scripts/sync-site-ui.mjs` sözlükleri kod anahtarlarıyla senkron tutar.
