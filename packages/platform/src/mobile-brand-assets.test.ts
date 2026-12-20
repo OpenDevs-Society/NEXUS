@@ -322,6 +322,12 @@ describe("mobil marka varlıkları (launcher icon + splash)", () => {
     expect(splash.width, "assets/splash.png kare değil").toBe(splash.height);
   });
 
+  it("uygulama kabuğundaki logo eski ekran görüntüsü değil, kaynak logonun kendisi", () => {
+    const canonical = fs.readFileSync(path.join(ROOT, "assets", "logo.png"));
+    expect(fs.readFileSync(path.join(ROOT, "src", "app", "logo.png"))).toEqual(canonical);
+    expect(fs.readFileSync(path.join(ROOT, "www", "logo.png"))).toEqual(canonical);
+  });
+
   it("web kabuğa kopyalanan assets de markayı taşıyor (senkroz unutulmamış)", () => {
     const mirrored = path.join(ROOT, "www", "assets", "icon.png");
     if (!fs.existsSync(mirrored)) return; // www/ üretilmemişse test boş dönmez

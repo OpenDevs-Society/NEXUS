@@ -29,7 +29,9 @@ mkdirSync(outDir, { recursive: true });
 // Copy self-hosted font files to dist so the static server can serve them.
 const fontsSource = join(here, "..", "..", "..", "public", "fonts");
 const fontsDest = join(outDir, "fonts");
-cpSync(fontsSource, fontsDest, { recursive: true });
+if (existsSync(fontsSource)) {
+  cpSync(fontsSource, fontsDest, { recursive: true });
+}
 const imagesSource = join(here, "..", "..", "..", "public", "images");
 if (existsSync(imagesSource)) {
   const imagesDest = join(outDir, "images");
@@ -40,7 +42,7 @@ const ogPng = join(here, "..", "assets", "og-cover.png");
 if (existsSync(ogPng)) cpSync(ogPng, join(outDir, "og-cover.png"));
 // eslint-disable-next-line no-console
 if (typeof process !== "undefined" && process.env?.NODE_ENV !== "production") {
-  console.log("copied public/fonts → dist/fonts");
+  if (existsSync(fontsSource)) console.log("copied public/fonts → dist/fonts");
   if (existsSync(imagesSource)) console.log("copied public/images → dist/images");
 }
 

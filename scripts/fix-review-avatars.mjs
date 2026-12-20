@@ -3,7 +3,6 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PEOPLE = [
@@ -33,6 +32,7 @@ const FILES = [
 
 for (const rel of FILES) {
   const file = path.join(__dirname, "..", rel);
+  if (!fs.existsSync(file)) continue; // örn. public/ henüz copy-static.mjs tarafından oluşturulmamış olabilir
   let html = fs.readFileSync(file, "utf-8");
   let total = 0;
 

@@ -70,7 +70,7 @@ export const en = {
     ],
   },
   how: {
-    heading: "From download to connected in minutes.",
+    heading: "Install NEXUS and connect a supported device.",
     steps: [
       [
         "1",
@@ -91,7 +91,7 @@ export const en = {
   },
   integrations: {
     heading: "Works with what you already have.",
-    lead: "Free, local protocols first. Anything without a direct connector still works through the Home Assistant bridge.",
+    lead: "Free, local protocols first. Other devices may work through your own Home Assistant setup when Home Assistant supports them.",
     groups: [
       [
         "Local HTTP — on every platform",
@@ -221,11 +221,11 @@ export const en = {
       ],
       [
         "Which devices and ecosystems are supported?",
-        "NEXUS speaks each device's own local protocol: Shelly (Gen1 and Gen2+), Tasmota, WLED, ESPHome, Philips Hue and Home Assistant over local HTTP on every platform, plus TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY mode) and Wake-on-LAN over the local network in the desktop app, with no account or key. Everything else — Matter or Zigbee gear — joins through your own Home Assistant server, which NEXUS treats as a single local hub. Local IP discovery pairs devices instantly, with no vendor cloud in between.",
+        "NEXUS requires an account to open the app. It has local connectors for Shelly, Tasmota, WLED, ESPHome, Philips Hue and Home Assistant, plus desktop connectors for Kasa, Yeelight, WiZ and Wake-on-LAN. Supported Matter or Zigbee devices can connect through your own Home Assistant setup. Compatibility depends on the exact model and firmware; see the device compatibility list for real-hardware verification status.",
       ],
       [
         "How are security cameras and sensors integrated?",
-        "NEXUS consolidates your security cameras, motion detectors, and entry sensors into a centralized security dashboard. You can automate privacy modes, arm surveillance routines when leaving home, and see every movement or contact event in the app — plus on the notification channels you enable (system notifications, ntfy, Telegram, or your own webhook).",
+        "Supported motion and entry sensors can trigger security events and notifications. Camera capabilities depend on your connected device or Home Assistant setup; NEXUS does not currently provide a general RTSP or ONVIF live viewer.",
       ],
       [
         "Can I cancel NEXUS+ anytime?",

@@ -70,7 +70,7 @@ export const tr = {
     ],
   },
   how: {
-    heading: "İndirmeden bağlanmaya dakikalar.",
+    heading: "NEXUS'u kur ve desteklenen bir cihaz bağla.",
     steps: [
       [
         "1",
@@ -91,7 +91,7 @@ export const tr = {
   },
   integrations: {
     heading: "Elindeki cihazlarla çalışır.",
-    lead: "Önce ücretsiz, yerel protokoller. Doğrudan bağlayıcısı olmayan her şey Home Assistant köprüsüyle çalışır.",
+    lead: "Önce ücretsiz, yerel protokoller. Diğer cihazlar, Home Assistant tarafından destekleniyorsa kendi Home Assistant kurulumun üzerinden çalışabilir.",
     groups: [
       [
         "Yerel HTTP — her platformda",
@@ -221,11 +221,11 @@ export const tr = {
       ],
       [
         "Hangi cihazlar ve markalar destekleniyor?",
-        "NEXUS; Shelly (Gen1 ve Gen2+), Tasmota, WLED, ESPHome, Philips Hue ve Home Assistant'ı her platformda yerel HTTP ile, TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY modu) ve Wake-on-LAN'ı masaüstü uygulamasında hesap ya da anahtar gerekmeden yerel ağ üzerinden yönetir. Matter veya Zigbee cihazları kendi Home Assistant sunucun üzerinden katılır; NEXUS onu tek bir yerel merkez görür. Yerel IP keşfi cihazları bulut aracı olmadan anında eşleştirir.",
+        "NEXUS uygulamasını açmak için hesap gerekir. Shelly, Tasmota, WLED, ESPHome, Philips Hue ve Home Assistant için yerel bağlayıcıları; Kasa, Yeelight, WiZ ve Wake-on-LAN için masaüstü bağlayıcıları vardır. Desteklenen Matter veya Zigbee cihazları kendi Home Assistant kurulumun üzerinden bağlanabilir. Uyumluluk model ve cihaz yazılımına bağlıdır; gerçek cihazda doğrulama durumunu cihaz uyumluluk listesinden kontrol et.",
       ],
       [
         "Güvenlik kameraları ve sensörler nasıl entegre edilir?",
-        "NEXUS; güvenlik kameralarınızın durumunu, gizlilik modlarını, hareket dedektörlerini ve kapı/pencere sensörlerini birleşik güvenlik merkezinde sunar. 'Evden Ayrılış' modunda kameraları ve sensörleri devreye sokabilir, 'Evdeyim' modunda gizlilik perdelerini otomatik kapatabilir, tüm güvenlik olaylarını anlık yerel bildirimlerle takip edebilirsiniz.",
+        "Desteklenen hareket ve kapı/pencere sensörleri güvenlik olayı ve bildirim başlatabilir. Kamera özellikleri bağlı cihazına veya Home Assistant kurulumuna bağlıdır; NEXUS henüz genel amaçlı RTSP ya da ONVIF canlı görüntüleme sunmaz.",
       ],
       [
         "NEXUS+ aboneliğimi dilediğim an iptal edebilir miyim?",
