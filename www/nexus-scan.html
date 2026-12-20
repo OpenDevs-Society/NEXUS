@@ -45,15 +45,27 @@
     position: absolute;
     left: 10px;
     right: 10px;
+    top: 0;
+    height: 100%;
+    pointer-events: none;
+    animation: scan 2.8s ease-in-out infinite;
+  }
+  /* Çizgi ::before ile çizilir; animasyon transform ile yapılır (top animasyonu her
+     karede düzen kayması üretip taramayı takılıyordu — ölçüm: 37 layout-shift). */
+  .scan-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 10%;
     height: 2px;
     border-radius: 999px;
     background: linear-gradient(90deg, transparent, #22D3EE, transparent);
     box-shadow: 0 0 18px rgba(34, 211, 238, 0.9);
-    animation: scan 2.8s ease-in-out infinite;
   }
   @keyframes scan {
-    0%, 100% { top: 10%; }
-    50% { top: 90%; }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(80%); }
   }
 </style>
 <script src="auth.js"></script>

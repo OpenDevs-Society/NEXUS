@@ -1599,3 +1599,7 @@ html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] { al
 html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex { justify-content: flex-start !important; }
 html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-cancel-btn { flex: 1 1 0 !important; min-width: 0 !important; }
 html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-done-btn { flex: 2 2 0 !important; min-width: 0 !important; }
+
+/* Sayfa geçişlerinde yumuşak çapraz-solma (Chrome/Edge 126+). Desteklemeyen tarayıcılar
+   kuralı yok sayar; mevcut anlık geçiş aynen sürer. */
+@view-transition { navigation: auto; }

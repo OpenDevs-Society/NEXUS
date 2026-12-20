@@ -583,3 +583,10 @@ html.nx-desk #home-selector-modal {
   max-height: calc(100dvh - 96px);
   overflow-y: auto;
 }
+
+/* AÇILIŞ KAPISI (desktop.js BOOT_GATE listesindeki sayfalarda): sayfa betikleri içeriği
+   DOMContentLoaded/load sırasında ekliyor; ilk boyama önceden yapıldığı için kullanıcı
+   içeriğin kaymasını görüyordu. Kapı, gövdeyi load olayına kadar gizli tutar; ilk görünen
+   kare hazır sayfa olur. Yalnızca html.nx-desk iken etkin — telefon/tablet etkilenmez.
+   JS hiç çalışmazsa nx-booting eklenmez, sayfa normal açılır (zarif bozulma). */
+html.nx-desk.nx-booting:not(.nx-booted) body { visibility: hidden !important; }

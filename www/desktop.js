@@ -161,6 +161,27 @@
   }
   applyMode(); // ilk boyamadan önce: titreme olmasın
 
+  // AÇILIŞ KAPISI (yalnızca listedeki sayfalarda; CSS kuralı html.nx-desk kapsamlı
+  // olduğu için telefon/tablet etkilenmez): Ölçümler bu sayfalarda sayfa betiklerinin
+  // içeriği DOMContentLoaded/load sırasında eklediğini, ilk boyamanın ise ÖNCEDEN
+  // yapıldığını gösterdi — kullanıcı içeriğin oturmasını/kaymasını görüyordu (CLS).
+  // Kapı gövdeyi tüm açılış betikleri bitene kadar (load olayı) gizli tutar; ilk
+  // görünen kare hazır sayfa olur. load gecikirse 1500 ms failsafe kapıyı açar.
+  var BOOT_GATE = ["home", "energy", "pair", "integrations", "home-network", "cards",
+    "welcome-home", "room-comfort", "guest-mode", "leave-home-summary",
+    "away-home", "good-morning", "leave-home", "movie-mode", "night-security", "sleep-mode"];
+  if (BOOT_GATE.indexOf(page.replace(/^nexus-|\.html$/g, "")) !== -1) {
+    root.classList.add("nx-booting");
+    var liftBoot = function () {
+      if (root.classList.contains("nx-booted")) return;
+      root.classList.add("nx-booted");
+      root.classList.remove("nx-booting");
+    };
+    if (document.readyState === "complete") liftBoot();
+    else window.addEventListener("load", liftBoot);
+    setTimeout(liftBoot, 1500);
+  }
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function buildSidebar() {
