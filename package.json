@@ -1,6 +1,6 @@
 {
   "name": "nexus-ai",
-  "version": "1.0.62",
+  "version": "1.0.63",
   "private": true,
   "type": "module",
   "description": "NEXUS AI — Personal Operating System (monorepo root).",
