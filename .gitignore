@@ -4,10 +4,16 @@ node_modules/
 # Build output
 dist/
 dist-mobile/
+# Windows Store (MSIX/APPX) paket çıktısı — 188 MB, elle üretilir, repoya girmez
+dist-store/
+# Yerel Matter/Thread tanı probu (geçici analiz klasörü)
+desktop/matter-probe/
 build/
 *.tsbuildinfo
 # Generated release manifest (rebuilt by `pnpm release:manifest`)
 sbom.json
+# DeepL delta çeviri defteri — translate-catalogs.mjs üretir, her çalıştırmada yeniden yazılır
+scripts/translation-manifest.json
 # Environment & secrets
 .env
 .env.*
