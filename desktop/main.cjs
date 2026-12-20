@@ -1265,7 +1265,7 @@ function startGoogleAuth(customUrl) {
           ic.style.color = "#ef4444";
         }
       }
-      var raw = (location.hash || "").replace(/^#/, "") || (location.search || "").replace(/^\?/, "");
+      var raw = (location.hash ? location.hash.slice(1) : "") || (location.search ? location.search.slice(1) : "");
       if (!raw) {
         fail("Oturum bilgisi alınamadı", "Tarayıcı dönüşünde belirteç bulunamadı. NEXUS masaüstü uygulamasına dönüp yeniden deneyin.");
         return;
