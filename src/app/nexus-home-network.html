@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover" />
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -126,7 +126,7 @@
         </a>
         <a
           class="flex items-center justify-between p-5 active:bg-slate-50 transition-colors"
-          href="nexus-settings.html"
+          href="nexus-settings-remote.html"
         >
           <div class="flex items-center gap-4">
             <i class="w-6 h-6 stroke-[1.5]" data-lucide="globe"></i>
@@ -226,8 +226,10 @@
           box.appendChild(ic);
           box.appendChild(el("p", "nx-empty__title", nexusT("Ağda eklenmiş cihaz yok", "No devices on your network yet")));
           box.appendChild(el("p", "nx-empty__text", nexusT("Önce Cihaz Ekle'den cihazlarını bul. Yerel ağdaki cihazlar burada listelenir.", "First find your devices from Add Device. Devices on your local network are listed here.")));
-          var link = el("a", "nx-empty__cta", nexusT("Cihaz Ekle", "Add Device"));
+          var link = el("a", "nx-empty__cta inline-flex items-center gap-1.5", "");
           link.href = "nexus-pair.html";
+          link.innerHTML = '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>';
+          link.appendChild(document.createTextNode(nexusT("Cihaz Ekle", "Add Device")));
           box.appendChild(link);
           list.appendChild(box);
           lucide.createIcons();

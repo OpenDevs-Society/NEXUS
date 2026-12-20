@@ -57,6 +57,12 @@
     .slide-bg.active { opacity: 1; }
     #slide-image { position: relative; z-index: 1; }
     #slide-image.img-portrait { object-fit: contain; }
+    @media (max-height: 500px) and (orientation: landscape) {
+      #slide-container { padding-top: 12px; padding-bottom: 12px; }
+      #slide-content > div:first-child { height: 120px !important; }
+      #slide-container header > div:first-child { width: 40px; height: 40px; }
+      #slide-desc { font-size: 13px; }
+    }
   </style>
 
   <script src="auth.js"></script>
@@ -64,9 +70,9 @@
 </head>
 <body class="flex flex-col items-center text-slate-900 relative min-h-[100dvh]">
 
-  <div id="slide-container" class="relative flex flex-col min-h-[100dvh] items-center justify-center px-6 py-4 w-full max-w-md mx-auto my-auto box-border">
+  <div id="slide-container" class="relative flex flex-col min-h-[100dvh] items-center justify-center px-6 py-4 w-full max-w-md mx-auto my-auto box-border" style="padding-top: max(1rem, env(safe-area-inset-top, 0px)); padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px))">
     <!-- Skip Button (Top Right of container) -->
-    <button id="skip-btn" class="absolute top-4 right-4 z-50 px-3 py-1.5 text-[#4C7DFF] font-bold tracking-wide rounded-full hover:bg-white/40 active:scale-95 transition-all cursor-pointer" onclick="goToLogin()">
+    <button id="skip-btn" class="nx-tap absolute z-50 px-3 py-1.5 text-[#4C7DFF] font-bold tracking-wide rounded-full hover:bg-white/40 active:scale-95 transition-all cursor-pointer" style="top: max(1.25rem, env(safe-area-inset-top, 0px)); right: max(1.5rem, env(safe-area-inset-right, 0px))" onclick="goToLogin()">
       Geç
     </button>
     <!-- Header -->
@@ -163,13 +169,8 @@
     bgEl.classList.toggle('active', portrait);
   });
 
-  function renderSlide(index) {
-    // Fade out
-    subtitleEl.style.opacity = "0";
-    imageEl.style.opacity = "0";
-    descEl.style.opacity = "0";
-
-    setTimeout(function() {
+  function renderSlide(index, immediate) {
+    function apply() {
       const slide = slides[index];
       subtitleEl.textContent = T(slide.subtitleTr, slide.subtitleEn);
       imageEl.src = slide.image;
@@ -200,7 +201,13 @@
       subtitleEl.style.opacity = "1";
       imageEl.style.opacity = "1";
       descEl.style.opacity = "1";
-    }, 200); // reduced timeout for snappier feeling
+    }
+    if (immediate) { apply(); return; }
+    // Fade out
+    subtitleEl.style.opacity = "0";
+    imageEl.style.opacity = "0";
+    descEl.style.opacity = "0";
+    setTimeout(apply, 200);
   }
 
   function nextSlide() {
@@ -225,7 +232,7 @@
   // Init
   document.title = T('Nexus AI: Karşılama', 'Nexus AI: Welcome');
   skipBtn.textContent = T('Geç', 'Skip');
-  renderSlide(0);
+  renderSlide(0, true);
 </script>
 <script data-purpose="onboarding-mockups">
 // Onboarding: stok fotoğraf yerine ürünün kendi arayüzünden sade kesitler (cihaz kartı, senaryo, asistan).
@@ -273,16 +280,18 @@
   }
 
   var idx = 0;
-  function show(i) {
+  function show(i, immediate) {
     idx = i;
+    function apply() { mock.innerHTML = MOCKS[Math.max(0, Math.min(MOCKS.length - 1, i))](); mock.style.opacity = '1'; }
+    if (immediate) { apply(); return; }
     mock.style.opacity = '0';
-    setTimeout(function () { mock.innerHTML = MOCKS[Math.max(0, Math.min(MOCKS.length - 1, i))](); mock.style.opacity = '1'; }, 200);
+    setTimeout(apply, 200);
   }
   if (typeof window.renderSlide === 'function') {
     var orig = window.renderSlide;
-    window.renderSlide = function (i) { orig(i); show(i); };
+    window.renderSlide = function (i, immediate) { orig(i, immediate); show(i, immediate); };
   }
-  show(typeof window.currentIndex === 'number' ? window.currentIndex : 0);
+  show(typeof window.currentIndex === 'number' ? window.currentIndex : 0, true);
 })();
 </script>
 </body>

@@ -51,7 +51,7 @@ window.NEXUS_LANG = {
     "Cihaz Yaz\u0131l\u0131m G\u00fcncellemeleri": "Atualiza\u00e7\u00f5es de firmware do dispositivo", // EN: Device Firmware Updates
     "NEXUS": "NEXO", // EN: NEXUS
     "Siri": "Siri", // EN: Siri
-    "Iklim Konfor Paneli": "Painel de Conforto Clim\u00e1tico", // EN: Climate Comfort Panel
+    "İklim Konfor Paneli": "Painel de Conforto Clim\u00e1tico", // EN: Climate Comfort Panel
     "Afghanistan": "Afeganist\u00e3o", // EN: Afghanistan
     "Kabul \u00b7 GMT+4:30": "Cabul \u00b7 GMT+4:30", // EN: Kabul · GMT+4:30
     "Albania": "Alb\u00e2nia", // EN: Albania

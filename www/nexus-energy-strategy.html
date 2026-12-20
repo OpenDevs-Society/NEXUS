@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -96,19 +96,19 @@
 <span class="inline-block text-xs font-semibold text-slate-600 bg-slate-100 rounded-md px-2 py-0.5 mt-1">Gerekli</span>
 </div>
 <!-- Cihaz ekleme QR akışına gider -->
-<a class="flex-shrink-0 bg-[#4C7DFF] text-white text-sm font-bold px-5 py-2.5 rounded-full active:scale-95 transition-transform" href="nexus-scan.html">Ekle</a>
+<a class="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#4C7DFF] text-white text-sm font-bold px-5 py-2.5 rounded-full active:scale-95 transition-transform" href="nexus-scan.html"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Ekle</a>
 </div>
 <a class="block text-center text-[#4C7DFF] font-semibold pt-4" href="nexus-energy-devices.html">Düzenle</a>
 </section>
 <!-- Settings card -->
 <section class="bg-white rounded-3xl card-shadow p-5" data-purpose="settings-card">
-<button class="nx-tap-b w-full flex items-center justify-between mb-4" onclick="openSheet('settings')">
+<button class="nx-tap-b min-h-[44px] py-2 w-full flex items-center justify-between mb-2" onclick="openSheet('settings')">
 <h2 class="text-lg font-bold flex items-center gap-2"><i class="w-5 h-5 text-[#4C7DFF]" data-lucide="sliders-horizontal"></i>Ayarlar</h2>
 <i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i>
 </button>
 <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between gap-4">
 <span class="font-medium text-slate-600 truncate" id="settings-status">Ayarlanmadı</span>
-<button class="nx-tap flex-shrink-0 bg-[#4C7DFF] text-white text-sm font-bold px-5 py-3 rounded-full active:scale-95 transition-transform" onclick="openSheet('settings')">Ayarlar</button>
+<button class="nx-tap flex-shrink-0 inline-flex items-center gap-1.5 bg-[#4C7DFF] text-white text-sm font-bold px-5 py-3 rounded-full active:scale-95 transition-transform" onclick="openSheet('settings')"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>Ayarlar</button>
 </div>
 </section>
 </main>

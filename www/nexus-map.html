@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>NEXUS — Konum Seç</title>
 <!-- Tailwind CSS CDN with plugins -->
 <link href="css/tailwind.css" rel="stylesheet"/><link href="css/nexus-ui.css" rel="stylesheet"/>
@@ -22,16 +22,47 @@
     .confirm-bar { transition: transform 0.25s ease; transform: translateY(140%); }
     .confirm-bar.show { transform: translateY(0); }
     /* Harita en altta kalsın, üst katmanlar (header/pin/butonlar) üstte */
-    #map { z-index: 0; }
+    #map { z-index: 0; overflow: hidden; }
+    /* Dar/kısa ekranda konum izni/durum kartı açıkken orta pini aşağı kaydır */
+    body:has(#loc-perm-card:not(.hidden), #search-status:not(.hidden), #offline-note:not(.hidden)) [data-purpose="selected-pin"] { top: 62%; }
+    @media (max-width: 360px), (max-height: 640px) {
+      body:has(#loc-perm-card:not(.hidden), #search-status:not(.hidden), #offline-note:not(.hidden)) [data-purpose="selected-pin"] { top: 67%; }
+    }
     /* Künye 10px'teydi: telefonda okunamayacak kadar küçüktü ve OSM kaynak gösterme
        zorunluluğu metnin okunabilir olmasını da kapsar. 11px hâlâ haritayı bastırmıyor,
        ama telefon ekranında seçilebiliyor (ölçüldü). */
     .leaflet-control-attribution { font-size: 11px; background: rgba(255,255,255,0.75); color: #64748B; }
-    .leaflet-control-attribution a { color: #64748B; text-decoration: none; pointer-events: none; }
+    .leaflet-control-attribution { font-size: 12px !important; line-height: 1.35 !important; color: #334155 !important; background: rgba(255, 255, 255, 0.88) !important; padding: 2px 6px !important; }
+    .leaflet-control-attribution a { color: #334155 !important; text-decoration: none; pointer-events: none; }
+    html.dark .leaflet-control-attribution { color: #e2e8f0 !important; background: rgba(15, 23, 42, 0.88) !important; }
+    html.dark .leaflet-control-attribution a { color: #e2e8f0 !important; }
   </style>
-<style>
+  <style>
     body {
-      min-height: max(884px, 100dvh);
+      min-height: 100dvh;
+      height: 100dvh;
+    }
+    #map { overflow: hidden; }
+    .nx-map-offline #map {
+      background-color: #eef2f8 !important;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.14) 0, rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.04) 96px, transparent 190px),
+        linear-gradient(to right, rgba(100, 116, 139, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 116, 139, 0.16) 1px, transparent 1px),
+        linear-gradient(to right, rgba(100, 116, 139, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 116, 139, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+      background-position: center center;
+    }
+    html.dark.nx-map-offline #map,
+    html.dark body.nx-map-offline #map {
+      background-color: #0b1222 !important;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(147, 180, 255, 0.18) 0, rgba(147, 180, 255, 0.05) 96px, transparent 190px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
     }
   </style>
   <script src="auth.js"></script>
@@ -44,9 +75,9 @@
 <!-- BEGIN: TopOverlay -->
 <header class="absolute top-0 inset-x-0 z-10 pt-12 pb-6 px-5 bg-gradient-to-b from-white via-white/85 to-transparent" data-purpose="map-header">
 <div class="flex items-center justify-between mb-4">
-<a class="nx-tap text-slate-700 text-lg font-medium" href="nexus-home.html" id="cancel-link">İptal</a>
+<a class="nx-tap inline-flex items-center min-h-[40px] px-1 text-slate-700 text-lg font-medium" href="nexus-home.html" id="cancel-link">İptal</a>
 <h1 class="text-lg font-bold tracking-tight text-slate-900" id="map-title">Hava Durumu Konumu</h1>
-<a class="nx-tap text-[#4C7DFF] text-lg font-bold" href="#" id="save-link">Kaydet</a>
+<a class="nx-tap inline-flex items-center min-h-[40px] px-1 text-[#4C7DFF] text-lg font-bold" href="#" id="save-link">Kaydet</a>
 </div>
 <!-- Search / address bar (Enter ile gerçek adres araması yapar) -->
 <div class="bg-white rounded-2xl shadow-md flex items-center px-4 py-3 gap-3" data-purpose="address-search">
@@ -62,7 +93,7 @@
 <div class="nx-notice nx-notice--warn nx-notice--row nx-notice--own-icon hidden mt-2" id="loc-perm-card" role="status" aria-live="polite">
   <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
   <span class="min-w-0 flex-1" id="loc-perm-text"></span>
-  <button type="button" class="nx-notice__btn nx-notice__btn--primary shrink-0" id="loc-perm-btn">İzin ver</button>
+  <button type="button" class="nx-notice__btn nx-notice__btn--primary shrink-0 inline-flex items-center gap-1.5" id="loc-perm-btn"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>İzin ver</button>
 </div>
 <!-- Offline / harita karolarına ulaşılamıyor uyarısı (adres girme yolu her zaman açık) -->
 <p class="nx-notice nx-notice--warn hidden mt-2" id="offline-note" data-no-i18n role="status" aria-live="polite"></p>
@@ -75,18 +106,18 @@
 </div>
 <!-- END: CenterPin -->
 <!-- BEGIN: LocateButton -->
-<button aria-label="Konumumu bul" class="absolute bottom-12 right-5 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#4C7DFF] active:scale-95 transition-transform" data-purpose="locate-me" onclick="locateMe()">
+<button aria-label="Konumumu bul" class="absolute bottom-12 right-5 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#4C7DFF] active:scale-95 transition-transform" style="bottom: max(3rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)))" data-purpose="locate-me" onclick="locateMe()">
 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke-linecap="round"></path></svg>
 </button>
 <!-- END: LocateButton -->
 <!-- BEGIN: ConfirmBar (konum seçilince Kaydet/İptal sorusu) -->
-<div class="confirm-bar absolute bottom-0 inset-x-0 z-20 p-4 pb-8" data-purpose="confirm-bar" id="confirm-bar">
+<div class="confirm-bar absolute bottom-0 inset-x-0 z-20 p-4 pb-8" style="padding-bottom: max(2rem, calc(1rem + env(safe-area-inset-bottom, 0px)))" data-purpose="confirm-bar" id="confirm-bar">
 <div class="bg-white rounded-3xl shadow-xl p-5 max-w-xl mx-auto">
 <p class="text-sm font-semibold text-slate-500 mb-1">Konum seçildi</p>
 <p class="font-bold text-slate-900 mb-4 truncate" id="confirm-address"></p>
 <div class="flex gap-3">
 <button aria-label="İptal Et" class="flex-1 inline-flex items-center justify-center gap-2 bg-white border border-slate-200 rounded-2xl py-3.5 font-bold text-slate-700 active:scale-[0.98] transition-transform" onclick="discardLocation()"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>İptal Et</button>
-<button aria-label="Ayarları Kaydet" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white rounded-2xl py-3.5 font-bold active:scale-[0.98] transition-transform" onclick="saveLocation()"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ayarları Kaydet</button>
+<button aria-label="Ayarları Kaydet" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white rounded-2xl py-3.5 font-bold active:scale-[0.98] transition-transform" style="background: var(--nx-accent-text, #2452D9);" onclick="saveLocation()"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ayarları Kaydet</button>
 </div>
 </div>
 </div>
@@ -96,11 +127,7 @@
     var map = L.map('map', { zoomControl: false, attributionControl: true })
       .setView([41.015, 28.985], 15);
     map.attributionControl.setPrefix(false); // "Leaflet" yazısını kaldır
-    var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap'
-    }).addTo(map);
-
+    var tiles = null;
     /* ---------- Çevrimdışı / harita karolarına ulaşılamıyor durumu ----------
        OSM karoları ve Nominatim internet ister. Bağlantı yokken boş harita
        yerine ne olduğunu ve ne yapılabileceğini söyle; adres yazma/kaydetme
@@ -112,38 +139,53 @@
     var TILE_TR = 'Harita karolarına ulaşılamıyor. Adres girerek veya haritayı sürükleyerek konum seçebilirsin.';
     var TILE_EN = "Can't reach map tiles. Enter an address or drag the map to pick a location.";
     function showOffline(msg) {
+      document.body.classList.toggle('nx-map-offline', !!msg);
+      if (!offlineNote) return;
       offlineNote.textContent = msg || '';
       offlineNote.classList.toggle('hidden', !msg);
     }
     function showOfflineForConnection() {
       showOffline(navigator.onLine === false ? nexusT(OFFLINE_TR, OFFLINE_EN) : nexusT(TILE_TR, TILE_EN));
     }
-    tiles.on('tileerror', function () {
-      tileErrors += 1;
-      if (tileErrors >= 3) showOfflineForConnection();
-    });
-    tiles.on('tileload', function (e) {
-      // Leaflet hatalı karoda da tileload yayıyor; ayrıca theme.js hatalı görseli
-      // yer tutucuyla değiştiriyor. Yalnızca gerçek karo yüklenince uyarıyı kapat.
-      var img = e && e.tile;
-      if (img && (img.naturalWidth === 0 || (img.classList && img.classList.contains('nx-img-fallback')))) return;
-      if (tileErrors) { tileErrors = 0; showOffline(''); }
+    function ensureMapTiles() {
+      if (tiles || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+      tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+      tiles.on('tileerror', function () {
+        tileErrors += 1;
+        if (tileErrors >= 3) showOfflineForConnection();
+      });
+      tiles.on('tileload', function (e) {
+        var img = e && e.tile;
+        if (img && (img.naturalWidth === 0 || (img.classList && img.classList.contains('nx-img-fallback')))) return;
+        if (tileErrors) { tileErrors = 0; showOffline(''); }
+      });
+    }
+    ensureMapTiles();
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) showOfflineForConnection();
+    window.addEventListener('online', function () {
+      tileErrors = 0;
+      showOffline('');
+      ensureMapTiles();
     });
     window.addEventListener('offline', showOfflineForConnection);
-    window.addEventListener('online', function () { tileErrors = 0; showOffline(''); });
-    if (navigator.onLine === false) showOfflineForConnection();
 
-    /* ---------- Mod: varsayılan hava durumu / enerji mini uygulaması ---------- */
-    var energyMode = new URLSearchParams(location.search).get('return') === 'energy';
-    var returnPage = energyMode ? 'nexus-energy-strategy.html' : 'nexus-home.html';
-    var storageKey = energyMode ? 'nexusHomeLocation' : 'nexusWeatherLocation';
+    /* ---------- Mod: varsayılan hava durumu / enerji / beceri tetikleyicisi ---------- */
+    var returnParam = new URLSearchParams(location.search).get('return');
+    var energyMode = returnParam === 'energy';
+    var skillsMode = returnParam === 'skills';
+    var homeLocMode = energyMode || skillsMode;
+    var returnPage = energyMode ? 'nexus-energy-strategy.html' : (skillsMode ? 'nexus-skills.html' : 'nexus-home.html');
+    var storageKey = homeLocMode ? 'nexusHomeLocation' : 'nexusWeatherLocation';
     // Koordinatlar da kaydedilir: hava durumu kartı sokak/mahalle adlarını
     // geokodlayamadığında doğrudan bu koordinatları kullanır.
-    var coordsKey = energyMode ? 'nexusHomeCoords' : 'nexusWeatherCoords';
+    var coordsKey = homeLocMode ? 'nexusHomeCoords' : 'nexusWeatherCoords';
     var cancelLink = document.getElementById('cancel-link');
     var saveLink = document.getElementById('save-link');
     cancelLink.href = returnPage;
-    if (energyMode) document.getElementById('map-title').textContent = 'Ev Konumu';
+    if (homeLocMode) document.getElementById('map-title').textContent = 'Ev Konumu';
 
     /* ---------- Kayıtlı konumu yükle ---------- */
     var pending = null; // henüz kaydedilmemiş seçim
@@ -193,6 +235,13 @@
     function searchAddress() {
       var q = addressInput.value.trim();
       if (!q) { addressInput.focus(); return; }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setStatus(nexusT('Arama servisine ulaşılamadı, yazdığın adres kullanılacak.', 'Search service unreachable; your typed address will be used.'));
+        var offlineName = looksLikeCoords(q) ? coordsFallbackName() : q;
+        addressInput.value = offlineName;
+        selectLocation(offlineName);
+        return;
+      }
       setStatus('Aranıyor…');
       fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=tr&q=' + encodeURIComponent(q))
         .then(function (r) { return r.json(); })
@@ -246,6 +295,9 @@
         });
     }
     function resolvePlaceName(lat, lon, fallback) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return Promise.resolve(fallback || coordsFallbackName());
+      }
       return nominatimName(lat, lon)
         .catch(function () { return bigdatacloudName(lat, lon); })
         .catch(function () { return fallback || coordsFallbackName(); });

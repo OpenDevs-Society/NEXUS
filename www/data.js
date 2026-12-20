@@ -111,7 +111,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
     },
     {
         id: 'climate-comfort-panel',
-        title: 'Iklim Konfor Paneli',
+        title: 'İklim Konfor Paneli',
         subtitle: 'Klima ve termostatlar için sıcaklık, mod ve konfor kısayolları.',
         category: 'climate',
         deviceTypes: ['climate'],
@@ -159,7 +159,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
     },
     {
         id: 'guest-mode-prep',
-        title: 'Misafir Modu Hazirlayici',
+        title: 'Misafir Modu Hazırlayıcı',
         subtitle: 'Misafir geldiği anda kullanılacak ışık, erişim ve ortam ayarları.',
         category: 'general',
         deviceTypes: ['lighting', 'security', 'media'],
@@ -1307,7 +1307,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
     }
 
     return `
-        <a class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40 active:scale-[0.98] transition-transform overflow-hidden relative border border-slate-100" href="${href}" id="${id}">
+        <a class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform overflow-hidden relative border border-slate-100" href="${href}" id="${id}">
             ${content}
         </a>
     `;
@@ -1357,7 +1357,7 @@ function renderTapToRunCards() {
         // Hazır senaryosu ya da cihaz adımları varsa kart gerçekten çalıştırır (device-controls.js yüklüyse); yoksa ayar sayfası.
         const runnable = !!(window.NX && NX.itemRunnable && NX.itemRunnable(card));
         return `
-            <a class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40 active:scale-[0.98] transition-transform" href="${getCardHref(card.id)}" id="dyn-card-${card.id}"${runnable ? ` data-run-item="${card.id}"` : ''}>
+            <a class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" href="${getCardHref(card.id)}" id="dyn-card-${card.id}"${runnable ? ` data-run-item="${card.id}"` : ''}>
                 <div class="mb-2 ${(accent.wrap.match(/text-\S+/) || ['text-slate-500'])[0]}">
                     ${getCardIconSvg(card.icon, 'w-8 h-8')}
                 </div>
@@ -1494,12 +1494,12 @@ function renderDevices() {
             const inner = `
                 <div>
                     ${visual}
-                    <h3 class="font-bold text-base leading-tight line-clamp-2${power ? ' pr-9' : ''}">${device.name || 'Cihaz'}</h3>
+                    <h3 class="font-bold text-base leading-snug break-words${power ? ' pr-9' : ''}">${device.name || 'Cihaz'}</h3>
                 </div>
                 <p class="nx-dev-state${power && power.on ? ' is-on' : ''} text-slate-500 text-sm font-medium leading-5">${stateText}</p>`;
             if (power) {
                 html += `
-            <article class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40 active:scale-[0.98] transition-transform" id="dyn-card-${device.id}">
+            <article class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" id="dyn-card-${device.id}">
                 <a class="nx-card-link" href="nexus-device.html?i=${pairedIndex}" aria-label="${safeName}"></a>
                 ${inner}
                 <button type="button" class="nx-pwr${power.on ? ' is-on' : ''}" data-nx-power="${power.idx}" aria-pressed="${power.on}" aria-label="Aç / Kapat">
@@ -1509,7 +1509,7 @@ function renderDevices() {
             `;
             } else {
                 html += `
-            <${tag}${link} class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40 active:scale-[0.98] transition-transform" id="dyn-card-${device.id}">${inner}
+            <${tag}${link} class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" id="dyn-card-${device.id}">${inner}
             </${tag}>
             `;
             }

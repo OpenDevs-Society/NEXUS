@@ -192,7 +192,7 @@ function getVisibleCatalog() {
 }
 
 // Masaüstü sol kategori filtresi: arama sonucundaki kategoriler ve sayıları; "Tümü" filtreyi kaldırır.
-// Telefonda CSS ile gizlidir (tek sütunda kategoriler zaten başlıklarla ayrılır).
+// Telefonda üstte yatay kayan çip şeridi, masaüstünde solda sabit dikey kategori menüsü olarak çalışır.
 var catalogActiveCat = null;
 function renderCatalogCats(groups) {
   var main = document.getElementById("catalog-main");
@@ -209,16 +209,25 @@ function renderCatalogCats(groups) {
       if (!btn) return;
       catalogActiveCat = btn.getAttribute("data-cat") || null;
       renderCatalogContent();
+      var cur = nav.querySelector("button.is-active");
+      if (cur && nav.scrollWidth > nav.clientWidth && typeof nav.scrollTo === "function") {
+        nav.scrollTo({
+          left: Math.max(0, cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2),
+          behavior: "smooth",
+        });
+      }
     });
   }
   if (catalogActiveCat && !groups.some(function (g) { return g.title === catalogActiveCat; })) catalogActiveCat = null;
   var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+  var prevScroll = nav.scrollLeft;
   function item(cat, label, n) {
     var on = (cat || null) === catalogActiveCat;
     return '<button type="button" data-cat="' + escapeCatalogHtml(cat) + '"' + (on ? ' aria-current="true" class="is-active"' : "") + ">" +
       "<span>" + escapeCatalogHtml(label) + '</span><span class="nx-cat-nav__n">' + n + "</span></button>";
   }
   nav.innerHTML = item("", "Tümü", total) + groups.map(function (g) { return item(g.title, g.title, g.items.length); }).join("");
+  if (prevScroll > 0) nav.scrollLeft = prevScroll;
 }
 
 function renderCatalogContent() {
@@ -419,9 +428,32 @@ function searchAndPairDevice(el, deviceName) {
     if (window.lucide) lucide.createIcons();
   };
 
-  if (!window.nexusLan || !window.nexusLan.autoScan) {
-    setTimeout(finishSearch, 600);
+  const canAutoScan = !!(
+    window.nexusLan &&
+    window.nexusLan.autoScan &&
+    window.nexusLan.usingNativeTransport &&
+    window.nexusLan.usingNativeTransport()
+  );
+  const nfTitle = document.getElementById("loading-notfound-title");
+  const nfDesc = document.getElementById("loading-notfound-desc");
+  if (!canAutoScan) {
+    if (nfTitle) nfTitle.textContent = "Otomatik Tarama Kullanılamıyor";
+    if (nfDesc) {
+      nfDesc.textContent =
+        "Tarayıcıda otomatik Wi-Fi taraması yapılamaz. Cihazı kurulum koduyla ya da Cihaz Ekle ekranından manuel IP girerek ekleyebilirsin.";
+    }
+    s.done = true;
+    document.getElementById("loading-spinner").classList.add("hidden");
+    const nf = document.getElementById("loading-notfound");
+    nf.classList.remove("hidden");
+    nf.classList.add("flex");
+    if (window.lucide) lucide.createIcons();
     return;
+  }
+  if (nfTitle) nfTitle.textContent = "Cihaz Bulunamadı";
+  if (nfDesc) {
+    nfDesc.textContent =
+      "Ağda bu cihaz bulunamadı. Cihazı Wi-Fi'a bağlayıp tekrar dene; bağlanmadan ana sayfaya eklenmez.";
   }
   const taken = {};
   getPairedDevices().forEach(function (d) {
@@ -429,7 +461,7 @@ function searchAndPairDevice(el, deviceName) {
   });
   const limit = setTimeout(function () {
     s.stop = true;
-  }, 25000);
+  }, 12000);
   window.nexusLan
     .autoScan({
       shouldStop: function () {
@@ -482,8 +514,26 @@ function navigateAfterPair() {
 }
 
 var _catalogSearchEl = document.getElementById("catalog-search");
-if (_catalogSearchEl) {
-  _catalogSearchEl.addEventListener("input", renderCatalogContent);
+var _catalogClearBtn = document.getElementById("catalog-search-clear");
+function syncCatalogClear() {
+  if (!_catalogClearBtn || !_catalogSearchEl) return;
+  var has = !!_catalogSearchEl.value;
+  _catalogClearBtn.classList.toggle("hidden", !has);
+  _catalogClearBtn.classList.toggle("flex", has);
 }
-
+if (_catalogSearchEl) {
+  _catalogSearchEl.addEventListener("input", function () {
+    renderCatalogContent();
+    syncCatalogClear();
+  });
+}
+if (_catalogClearBtn && _catalogSearchEl) {
+  _catalogClearBtn.addEventListener("click", function () {
+    _catalogSearchEl.value = "";
+    renderCatalogContent();
+    syncCatalogClear();
+    _catalogSearchEl.focus();
+  });
+}
+syncCatalogClear();
 renderCatalogContent();

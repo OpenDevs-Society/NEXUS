@@ -51,7 +51,7 @@ window.NEXUS_LANG = {
     "Cihaz Yaz\u0131l\u0131m G\u00fcncellemeleri": "\u12e8\u1218\u1223\u122a\u12eb firmware \u12dd\u1218\u1293\u12ce\u127d", // EN: Device Firmware Updates
     "NEXUS": "NEXUS", // EN: NEXUS
     "Siri": "\u12a0\u12ed\u122a", // EN: Siri
-    "Iklim Konfor Paneli": "\u12e8\u12a0\u12e8\u122d \u1295\u1265\u1228\u1275 \u121d\u127e\u1275 \u1353\u1290\u120d", // EN: Climate Comfort Panel
+    "İklim Konfor Paneli": "\u12e8\u12a0\u12e8\u122d \u1295\u1265\u1228\u1275 \u121d\u127e\u1275 \u1353\u1290\u120d", // EN: Climate Comfort Panel
     "Afghanistan": "\u12a0\u134d\u130b\u1292\u1235\u1273\u1295", // EN: Afghanistan
     "Kabul \u00b7 GMT+4:30": "\u12ab\u1261\u120d \u00b7 \u1302\u12a4\u121d\u1272 +4 30", // EN: Kabul · GMT+4:30
     "Albania": "\u12a0\u120d\u1263\u1292\u12eb", // EN: Albania

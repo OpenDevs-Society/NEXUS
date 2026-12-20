@@ -56,7 +56,7 @@ window.NEXUS_EN = {
     "Cihaz Yazılım Güncellemeleri": "Device Firmware Updates",
     NEXUS: "NEXUS",
     Siri: "Siri",
-    "Iklim Konfor Paneli": "Climate Comfort Panel",
+    "İklim Konfor Paneli": "Climate Comfort Panel",
     Afghanistan: "Afghanistan",
     "Kabul · GMT+4:30": "Kabul · GMT+4:30",
     Albania: "Albania",
@@ -2316,6 +2316,7 @@ window.NEXUS_EN = {
     "Misafir Deneyimi": "Guest Experience",
     "Misafir Erişimi": "Guest Access",
     "Misafir Modu": "Guest Mode",
+    "Misafir Modu Hazırlayıcı": "Guest Mode Setup",
     "Misafir Modunu Başlat": "Start Guest Mode",
     "Misafir Odası 22°C": "Guest Room 22°C",
     "Misafir WiFi": "Guest Wi-Fi",
@@ -3788,6 +3789,89 @@ window.NEXUS_EN = {
     "E-posta sunucudan gönderilemedi": "The email couldn't be sent from the server",
     "Davet oluşturuldu ama otomatik e-posta gönderilemedi. Kendi posta uygulamanla davet metnini hazırlayalım mı?":
       "The invite was created but the automatic email couldn't be sent. Shall we prepare the invitation text with your own mail app?",
+    "Bölümler": "Sections",
+    "Bildirimlerde ara": "Search notifications",
+    "Bu aramayla eşleşen bildirim ayarı yok.": "No notification settings match this search.",
+    "Kart ara": "Search cards",
+    "Bu aramayla eşleşen kart yok.": "No cards match this search.",
+    "Enerji ve Konfor": "Energy & Comfort",
+    Rutinler: "Routines",
+    "Ev ve Aile": "Home & Family",
+    "Priz ekle": "Add a plug",
+    "Cihaz ve Sistem Bildirimleri": "Device & System Notifications",
+    "Cihaz uyarılarını, aile mesajlarını ve uygulama duyurularını tek merkezden takip edin.":
+      "Track device alerts, family messages, and app notices in one place.",
+    "Hızlı kısayollar": "Quick shortcuts",
+    Geçmiş: "History",
+    "Sohbet geçmişi": "Chat history",
+    "Otomatik Tarama Kullanılamıyor": "Automatic Scan Unavailable",
+    "Tarayıcıda otomatik Wi-Fi taraması yapılamaz. Cihazı kurulum koduyla ya da Cihaz Ekle ekranından manuel IP girerek ekleyebilirsin.":
+      "Automatic Wi-Fi scanning isn't available in a browser. Add the device with a setup code or by entering its IP manually in Add Device.",
+    "Lütfen bir ev adı gir.": "Please enter a home name.",
+    "Lütfen geçerli bir davet kodu gir.": "Please enter a valid invite code.",
+    "Lütfen bir konum gir.": "Please enter a location.",
+    "Tetikleyiciyle aynı güvenlik modu eylem olarak seçilemez.":
+      "The same security mode as the trigger cannot be selected as an action.",
+    "Tetikleyiciyle aynı mod (döngüyü önlemek için devre dışı).":
+      "Same mode as trigger (disabled to prevent a loop).",
+    "Yıllıkta 7 gün, aylıkta 3 gün ücretsiz deneyin":
+      "Try free for 7 days on annual, 3 days on monthly",
+    "3 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.":
+      "3 days free, then just {0} per month. Cancel anytime.",
+    "7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.":
+      "7 days free, then just {0} per year. Cancel anytime.",
+    "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin sunucuda senkronize edilir; AI sohbeti kullanıldığında mesajın ve gerekli cihaz adları/durumları AI servisine iletilir. Anlık Bildirimler'de isteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan olay başlığı ve detayı yalnızca seçtiğin kanala gönderilir.":
+      "Device commands go directly to your device on your local network. If signed in to the cloud, account and home data sync to the server; using AI chat sends your message and relevant device names/states to the AI service. If you enable optional ntfy, Telegram, email, or webhook channels in Instant Notifications, alert titles and details are sent only to the channels you choose.",
+    "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin senkronize edilir; AI sohbetinde mesajın ve gerekli cihaz durumları AI servisine iletilir. İsteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan bildirim özeti yalnızca seçtiğin kanala gider.":
+      "Device commands go directly over your local network. If signed in to the cloud, account and home data sync; AI chat sends your message and relevant device states to the AI service. Optional ntfy, Telegram, email, or webhook channels receive alert summaries only when enabled.",
+    "Ev seçicideki \"Evim\" varsayılan yerel görünümdür. Üyeler ve bulut paylaşımı için yeni bir ev oluştur ya da davet koduyla katıl.":
+      "\"My Home\" in the switcher is the default local view. Create a home or join with an invite code for members and cloud sharing.",
+    "Ev seçicideki “Evim” varsayılan yerel görünümdür. Üyeler ve bulut paylaşımı için yeni bir ev oluştur ya da davet koduyla katıl.":
+      "\"My Home\" in the switcher is the default local view. Create a home or join with an invite code for members and cloud sharing.",
+    "Akıllı Ampul": "Smart Bulb",
+    "Röle": "Relay",
+    "Akıllı Anahtar": "Smart Switch",
+    "Su Baskını Sensörü": "Water Leak Sensor",
+    "Gaz ve CO Dedektörü": "Gas & CO Detector",
+    "Akıllı Kilit": "Smart Lock",
+    "Anlık görüntü deneniyor…": "Trying live snapshot…",
+    "Bulunamadı": "Not found",
+    "Bu akıllı uygulama bulunamadı": "This smart app could not be found",
+    "Bağlantı eksik veya geçersiz olabilir. Listeden tekrar seçebilirsin.":
+      "The link may be incomplete or invalid. You can pick it again from the list.",
+    "Akıllı Uygulamalara Dön": "Back to Smart Apps",
+    "Telefon ve web sürümü için kurulum adımları": "Setup steps for phone and web",
+    "HomeKit ve Apple Ev, Apple Inc. tescilli markalarıdır. Bu adımlar telefon/web sürümü içindir: cihaz kontrolü Home Assistant üzerinden iletilir. Masaüstü sürümünde NEXUS kendi yerleşik köprüsünü yayınlar.":
+      "HomeKit and Apple Home are registered trademarks of Apple Inc. These steps apply to the phone/web version: device control goes through Home Assistant. On desktop, NEXUS publishes its own built-in bridge.",
+    "Desteklenen Bağlantı Yöntemleri": "Supported Connection Methods",
+    "Aktif Ev": "Active Home",
+    "Kartları Düzenle": "Edit Cards",
+    "Home Assistant ve bağlı servisleri yönet": "Manage Home Assistant and linked services",
+    "Senaryolarını iPhone'da sesle çalıştır": "Run your scenes with voice on iPhone",
+    "Yerel ağdaki cihazların erişimini kontrol et": "Check reachability of local network devices",
+    "Evin dışındayken yerel adres yanıt vermediğinde denenecek yedek adresi buradan tanımla. Değerler yalnız bu cihazda saklanır.":
+      "Set a fallback address to try when the local address doesn't respond outside your home. Values are stored only on this device.",
+    "Uygun cihaz bulunamadı": "No compatible devices found",
+    "Uzak adres yalnız ağ üzerinden HTTP ile konuşan cihazlar (ör. Shelly, Hue) için geçerlidir.":
+      "Remote addresses only apply to devices that communicate over HTTP on the network (e.g. Shelly, Hue).",
+    "Cihazlarını Home Assistant içinde göstermek için kayıtlı MQTT bağlantısını kullanır. Yalnız masaüstü uygulamasında çalışır.":
+      "Uses your saved MQTT connection to expose devices inside Home Assistant. Only runs in the desktop app.",
+    "Nasıl Çalışır?": "How It Works",
+    "Önce cihazını aynı Wi-Fi ağında ekle.": "First add your device on the same Wi-Fi network.",
+    "İstersen VPN (ör. Tailscale/WireGuard) veya yönlendirme adresini yedek olarak kaydet.":
+      "Optionally save a VPN (e.g. Tailscale/WireGuard) or forwarding address as a fallback.",
+    "Yerel adres erişilemezse NEXUS otomatik olarak yedek adresi dener.":
+      "If the local address is unreachable, NEXUS automatically tries the fallback address.",
+    "Güvenlik için açık internet port yönlendirmesi yerine özel VPN ağı önerilir.":
+      "For security, a private VPN is recommended over open internet port forwarding.",
+    "İlgili Ayarlar": "Related Settings",
+    "Köprü kapalı.": "Bridge off.",
+    "Tercih açık; ancak köprü yalnız masaüstü uygulamasında ve kayıtlı MQTT broker ile çalışır.":
+      "Preference saved; however, the bridge only runs in the desktop app with a paired MQTT broker.",
+    "Sistemde ekli hiçbir aydınlatma cihazı bulunamadı. Cihaz ekleyerek oda bazlı kontrolü başlatabilirsin.":
+      "No lighting devices are added yet. Add a device to start room-by-room control.",
+    "Bu ekran eklediğin cihaz ve sensörlerden okunan verilere göre çalışır. İlgili ayarları Ayarlar bölümünden yönetebilirsin.":
+      "This screen works with data read from your added devices and sensors. You can manage related options in Settings.",
     "Posta Uygulamasını Aç": "Open Mail App",
     "Işık düzeyi": "Light level",
     Basınç: "Pressure",
@@ -3901,6 +3985,7 @@ window.NEXUS_EN = {
      slots sadece doMixed'in iç-düğüm şablonunda eşleşir. Denetim bunu "SLOTS-ÖLÜ" olarak
      raporlar (npm run audit:i18n:coverage) ve CI kapısı packages/web/src/i18n-coverage.test.ts. */
   slots: {
+    "Seçili: {0}": "Selected: {0}",
     "Sonraki ödeme {0} tutarında {1} tarihinde alınacak.":
       "Next payment of {0} will be charged on {1}.",
     "Aşağıdaki cihazlar internet bağlantısı olmadan, ev ağında NEXUS'a bağlanır. Eklediğin cihazlar {0} modelden seçilir.":

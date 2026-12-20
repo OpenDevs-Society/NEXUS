@@ -93,11 +93,11 @@
       if (k === 'location') return window.nexusLocationTrigger.triggerHtml(S.loc);
       if (k === 'time') {
         // Gün doğumu/batımı ev konumundan hesaplanır: konum yoksa kurulamaz (motor da çalıştırmaz).
-        if (S.sunOnly && !coords()) return '<div class="qs-note">Gün doğumu ve batımı ev konumuna göre hesaplanır; ev konumu seçilmedi. Önce ' + link('nexus-map.html', 'konum seç') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
+        if (S.sunOnly && !coords()) return '<div class="qs-note">Gün doğumu ve batımı ev konumuna göre hesaplanır; ev konumu seçilmedi. Önce ' + link('nexus-map.html?return=skills', 'konum seç') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
         var presets = S.sunOnly ? TIME_PRESETS.filter(function (p) { return p[0] === 'sunrise' || p[0] === 'sunset'; }) : TIME_PRESETS;
         var h = '<div class="qs-chips">' + presets.map(function (p) { return chip('data-time', p[0], p[1], S.timeMode === 'preset' && S.time === p[0]); }).join('') +
           (S.sunOnly ? '' : chip('data-time', 'custom', 'Saat seç', S.timeMode === 'custom')) + '</div>';
-        if (isSun() && !coords()) h += '<div class="qs-note" style="margin-top:10px">Gün doğumu/batımı için ev konumu gerekir. ' + link('nexus-map.html', 'Konum seç') + '</div>';
+        if (isSun() && !coords()) h += '<div class="qs-note" style="margin-top:10px">Gün doğumu/batımı için ev konumu gerekir. ' + link('nexus-map.html?return=skills', 'Konum seç') + '</div>';
         if (S.timeMode === 'custom') h += '<div class="qs-row2"><input type="time" class="qs-input" id="qs-time" value="' + esc(S.customTime) + '"></div>';
         h += '<div class="qs-chips" style="margin-top:10px">' + REPEATS.map(function (r) { return chip('data-repeat', r[0], r[1], S.repeat === r[0]); }).join('') + '</div>' +
           '<p class="qs-sub" style="margin:10px 0 0">Zamanlamalar uygulama açıkken (masaüstünde tepsideyken de) çalışır.</p>';
@@ -118,7 +118,7 @@
           se.map(function (d) { var key = sensorKey(d); return '<button type="button" class="qs-chip' + (S.sensor && S.sensor.key === key ? ' is-on' : '') + '" data-sensor="' + esc(key) + '" data-name="' + esc(d.name || 'Sensör') + '">' + NX.thumbHtml(d) + esc(d.name || 'Sensör') + '</button>'; }).join('') + '</div>';
       }
       // weather
-      if (!coords()) return '<div class="qs-note">Ev konumu seçilmedi, hava verisi okunamaz. Önce ' + link('nexus-map.html', 'konum seç') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
+      if (!coords()) return '<div class="qs-note">Ev konumu seçilmedi, hava verisi okunamaz. Önce ' + link('nexus-map.html?return=skills', 'konum seç') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
       return '<p class="qs-sub">Ev konumunun gerçek hava verisi yaklaşık 10 dk\'da bir okunur; koşul sağlanır hale gelince senaryo bir kez çalışır.</p><div class="qs-chips">' +
         [['temp', 'Sıcaklık (°C)'], ['wind', 'Rüzgâr (km/sa)'], ['rain', 'Yağış (mm)']].map(function (m) { return chip('data-metric', m[0], m[1], S.weather.metric === m[0]); }).join('') +
         '</div><div class="qs-chips" style="margin-top:10px">' +
@@ -164,7 +164,7 @@
       });
       h += deviceActionHtml();
       if (TYPE === 'automation') {
-        h += window.nexusSecurityMode.actionChoices(S.scene);
+        h += window.nexusSecurityMode.actionChoices(S.scene, S.kind === 'security' ? S.secmode : null);
         h += '<button type="button" class="qs-choice' + (S.scene === 'notify' ? ' is-on' : '') + '" data-scene="notify">' +
           '<span class="qs-ico" style="background:#64748b1f;color:#64748b"><i data-lucide="bell-ring"></i></span>' +
           '<span class="qs-body"><span class="qs-title">Yalnızca bildirim</span><span class="qs-meta">Cihazlara dokunmaz, sadece haber verir.</span></span><span class="qs-radio"></span></button>';
@@ -185,6 +185,7 @@
         }
         if (isSun() && !coords()) return 'Önce ev konumunu seç.';
       }
+      if (S.kind === 'security' && S.scene === 'secmode:' + S.secmode) return 'Tetikleyiciyle aynı güvenlik modu eylem olarak seçilemez.';
       if (S.scene === 'device' && !S.dev.name) return 'Kontrol edilecek cihazı seç.';
       return S.scene ? '' : 'Ne yapacağını seç.';
     }
@@ -259,7 +260,10 @@
       else if (t.hasAttribute('data-locev')) S.loc.event = t.getAttribute('data-locev');
       else if (t.hasAttribute('data-locrad')) S.loc.radius = Number(t.getAttribute('data-locrad'));
       else if (t.hasAttribute('data-locperm')) { window.nexusLocationTrigger.requestPermission().then(render); return; }
-      else if (t.hasAttribute('data-secmode')) S.secmode = t.getAttribute('data-secmode');
+      else if (t.hasAttribute('data-secmode')) {
+        S.secmode = t.getAttribute('data-secmode');
+        if (S.kind === 'security' && S.scene === 'secmode:' + S.secmode) S.scene = null;
+      }
       else if (t.hasAttribute('data-setmode')) window.nexusSecurityMode.set(t.getAttribute('data-setmode'));
       else if (t.hasAttribute('data-metric')) S.weather.metric = t.getAttribute('data-metric');
       else if (t.hasAttribute('data-op')) S.weather.op = t.getAttribute('data-op');
@@ -424,4 +428,5 @@
       });
       clickRender();
     }
+    icons();
   })();

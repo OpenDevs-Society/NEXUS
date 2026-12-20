@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-  <meta content="width=device-width, initial-scale=1.0, maximum-scale=3.0" name="viewport"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover" name="viewport"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -122,7 +122,7 @@
           <i class="qs-trig-chev" data-lucide="chevron-right"></i>
         </button>
       </div>
-      <p class="qs-trig-note hidden" id="trigger-devices-note"><span>Cihaz ve sensör tetikleyicileri, uygun bir cihaz ekleyince burada görünür.</span> <a href="nexus-pair.html" class="nx-tap">Cihaz ekle</a></p>
+      <p class="qs-trig-note hidden" id="trigger-devices-note"><span>Cihaz ve sensör tetikleyicileri, uygun bir cihaz ekleyince burada görünür.</span> <a href="nexus-pair.html" class="nx-tap-t">Cihaz ekle</a></p>
     </section>
     <section class="qs-trig-group">
       <h3>Ev ve Çevre</h3>
@@ -147,10 +147,6 @@
     </div>
   </main>
 
-  <script src="js/lucide.js"></script>
-<script>
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-  </script>
 
   <!-- Tetikleyici ayarı: tam ekran görünüm (sayfa gibi sağdan gelir; Geri ve tarayıcı geri tuşu kapatır) -->
   <div id="configure-screen" class="qs-screen qs-wrap" role="dialog" aria-modal="true" aria-labelledby="config-sheet-title" aria-hidden="true">
@@ -161,7 +157,7 @@
     <div class="qs-screen-body" id="config-scroll">
       <div class="qs-screen-inner qs-form">
         <div class="qs-hero">
-          <span class="qs-hero-ico" id="config-sheet-icon-wrap" aria-hidden="true"><i id="config-sheet-icon"></i></span>
+          <span class="qs-hero-ico" id="config-sheet-icon-wrap" aria-hidden="true"><i id="config-sheet-icon" data-lucide="zap"></i></span>
           <h2 id="config-sheet-title">Senaryo</h2>
           <p id="config-sheet-desc"></p>
         </div>
@@ -169,7 +165,7 @@
       </div>
     </div>
     <div class="qs-screen-foot" id="config-foot">
-      <button type="button" id="config-save" class="qs-save" onclick="confirmAddAutomation()">Senaryoyu kaydet</button>
+      <button type="button" id="config-save" class="qs-save inline-flex items-center justify-center gap-2" onclick="confirmAddAutomation()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Senaryoyu kaydet</button>
       <p class="qs-hint" id="config-hint"></p>
     </div>
   </div>
@@ -192,6 +188,10 @@
     </div>
   </div>
 
+  <script src="js/lucide.js"></script>
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
   <script src="skills-page.js"></script>
 </body>
 

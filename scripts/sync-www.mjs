@@ -17,6 +17,7 @@ export const APP_JS = [
   "cloud-config.js",
   "data.js",
   "desktop.js",
+  "desktop-rail.js",
   "device-controls.js",
   "lan-connectors.js",
   "integrations-page.js",

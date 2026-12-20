@@ -649,6 +649,38 @@ describe("smart-scene-page: real step preview (movie-mode / welcome-home)", () =
     expect(p.edit.removed).toBe(true);
   });
 
+  it("shares one engine load between CTA and preview instead of rendering a premature empty state", () => {
+    const p = previewMain();
+    const { footer } = footerWith();
+    const t = load({
+      page: "welcome-home",
+      main: p.main,
+      footer,
+      store: devices([{ name: "Lamba", acts: [["switch", true]] }]),
+      engine: null,
+    });
+    const loaded: string[] = [];
+    expect(t.scripts.map((s) => s.src)).toEqual(["supported-devices.js"]);
+    t.win.NX = {
+      runScene: () => ({ changed: 1 }),
+      sceneAffected: () => 1,
+      readDevices: () => JSON.parse(t.store.get("nexusPairedDevices") || "[]"),
+      sceneActsOf: (_id: string, d: Any) => d.acts || [],
+      imageUrl: (d: Any) => `img/${d.name}.png`,
+      escapeHtml: (s: string) => s,
+    };
+    while (t.scripts.length) {
+      const script = t.scripts.shift() as Any;
+      loaded.push(script.src);
+      script.onload?.();
+    }
+    expect(loaded).toEqual(["supported-devices.js", "lan-connectors.js", "device-controls.js"]);
+    expect(p.grid.innerHTML).toContain("Lamba");
+    expect(p.grid.innerHTML).not.toContain("uygun cihaz yok");
+    expect(p.count.textContent).toBe("1 cihaz etkilenecek");
+    expect(footer.classes.has("hidden")).toBe(false);
+  });
+
   it("shows an honest empty state when no paired device is affected", () => {
     const p = previewMain();
     load({ page: "welcome-home", main: p.main, store: devices([{ name: "Priz" }]) });

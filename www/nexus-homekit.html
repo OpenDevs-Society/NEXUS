@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover" />
 
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -90,21 +90,22 @@
             </p>
           </div>
         </div>
-        <div class="hidden md:block">
+        <div class="hidden" data-purpose="kit-hero-desktop-wrap">
           <p class="text-sm text-slate-600 leading-relaxed" data-purpose="kit-hero-desktop">
             NEXUS, cihazlarına doğrudan kendi uygulamasından erişir;
             <strong>masaüstü sürümünde</strong> yerleşik bir HomeKit köprüsü Apple Ev'e gerçek
             aksesuar yayınlar (aşağıdaki panelden başlat). Web/telefon sürümünde köprü yoktur.
           </p>
         </div>
-        <p class="text-sm text-slate-600 leading-relaxed md:hidden" data-purpose="kit-hero-mobile">
+        <p class="text-sm text-slate-600 leading-relaxed" data-purpose="kit-hero-mobile">
           NEXUS, cihazlarına doğrudan kendi uygulamasından erişir; telefon/web sürümünde HomeKit
           köprüsü içermez. Apple Ev (HomeKit) ile kullanmak istersen en pratik yol
           <strong>Home Assistant köprüsüdür</strong>: cihazlarını Home Assistant'a ekler, HA'nın
           HomeKit entegrasyonunu açarsın.
         </p>
         <a
-          class="mt-4 flex md:hidden items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] font-bold text-sm active:scale-[0.98] transition-transform"
+          data-purpose="ha-open-link"
+          class="mt-4 flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] font-bold text-sm active:scale-[0.98] transition-transform"
           href="nexus-services.html"
         >
           <i class="w-4 h-4" data-lucide="plug"></i>Home Assistant Köprüsünü Aç
@@ -136,10 +137,18 @@
         </p>
       </section>
       <!-- Nasıl çalışır (gerçek adımlar; telefon/web sürümü: Home Assistant yolu — masaüstünde yerine panel var) -->
-      <div class="md:hidden" data-purpose="ha-steps-wrap">
-        <h3 class="text-lg font-bold mb-3">HomeKit ile Kullanma</h3>
-        <section class="bg-white rounded-3xl menu-container-shadow p-5" data-purpose="ha-steps">
-          <ol class="space-y-4 text-sm text-slate-600 leading-relaxed list-decimal list-inside">
+      <div data-purpose="ha-steps-wrap">
+        <section class="bg-white rounded-3xl menu-container-shadow p-5 flex flex-col h-full" data-purpose="ha-steps">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0">
+              <i class="w-6 h-6" data-lucide="list-checks"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold leading-tight">HomeKit ile Kullanma</h3>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">Telefon ve web sürümü için kurulum adımları</p>
+            </div>
+          </div>
+          <ol class="space-y-3 text-sm text-slate-600 leading-relaxed list-decimal list-inside">
             <li>NEXUS'ta <strong>Entegrasyonlar</strong> üzerinden Home Assistant'ı bağla.</li>
             <li>Cihazlarını Home Assistant'ta NEXUS hesabınla eşleştir.</li>
             <li>
@@ -148,13 +157,34 @@
             </li>
             <li>Apple Ev uygulamasında "Aksesuar Ekle" ile HA'nın verdiği kodu gir.</li>
           </ol>
-          <p class="text-xs text-slate-400 mt-5 leading-relaxed">
+          <p class="text-xs text-slate-400 mt-auto pt-4 leading-relaxed">
             HomeKit ve Apple Ev, Apple Inc. tescilli markalarıdır. Bu adımlar telefon/web sürümü
             içindir: cihaz kontrolü Home Assistant üzerinden iletilir. Masaüstü sürümünde NEXUS
-            kendi yerleşik köprüsünü yayınlar (yukarıdaki panel).
+            kendi yerleşik köprüsünü yayınlar.
           </p>
         </section>
       </div>
+      <!-- Desteklenen bağlantı yolları (geniş ekranlarda boşluğu gerçek, faydalı kısayollarla doldurur) -->
+      <section class="mt-5" data-purpose="kit-options">
+        <h3 class="text-base font-bold mb-3">Desteklenen Bağlantı Yöntemleri</h3>
+        <div class="grid grid-cols-1 gap-3" data-purpose="kit-options-grid">
+          <a href="nexus-services.html" class="bg-white rounded-2xl menu-container-shadow p-4 flex items-center gap-3 active:scale-[0.98] transition-transform">
+            <span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-5 h-5" data-lucide="plug"></i></span>
+            <span class="min-w-0 flex-1"><span class="block text-sm font-bold leading-tight">Üçüncü Taraf Hizmetler</span><span class="block text-xs text-slate-500 mt-0.5">Home Assistant ve bağlı servisleri yönet</span></span>
+            <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
+          </a>
+          <a href="nexus-siri-shortcuts.html" class="bg-white rounded-2xl menu-container-shadow p-4 flex items-center gap-3 active:scale-[0.98] transition-transform">
+            <span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-5 h-5" data-lucide="mic"></i></span>
+            <span class="min-w-0 flex-1"><span class="block text-sm font-bold leading-tight">Siri Kısayolları</span><span class="block text-xs text-slate-500 mt-0.5">Senaryolarını iPhone'da sesle çalıştır</span></span>
+            <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
+          </a>
+          <a href="nexus-home-network.html" class="bg-white rounded-2xl menu-container-shadow p-4 flex items-center gap-3 active:scale-[0.98] transition-transform">
+            <span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-5 h-5" data-lucide="wifi"></i></span>
+            <span class="min-w-0 flex-1"><span class="block text-sm font-bold leading-tight">Ev Ağı</span><span class="block text-xs text-slate-500 mt-0.5">Yerel ağdaki cihazların erişimini kontrol et</span></span>
+            <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
+          </a>
+        </div>
+      </section>
       <!-- Feedback shortcut -->
       <a
         class="nx-tap-t nx-tap-b flex items-center justify-center gap-2 text-sm font-medium text-slate-400 mt-6"
@@ -185,6 +215,14 @@
         var elErr = document.getElementById("nx-kit-error");
         if (!panel || !NXa || !btn) return;
         panel.classList.remove("hidden");
+        var dw = document.querySelector('[data-purpose="kit-hero-desktop-wrap"]');
+        var mh = document.querySelector('[data-purpose="kit-hero-mobile"]');
+        var hl = document.querySelector('[data-purpose="ha-open-link"]');
+        var hs = document.querySelector('[data-purpose="ha-steps-wrap"]');
+        if (dw) dw.classList.remove("hidden");
+        if (mh) mh.classList.add("hidden");
+        if (hl) hl.classList.add("hidden");
+        if (hs) hs.classList.add("hidden");
         var running = false;
         var lastSeen = {}; // id → { switch, brightness } (diferansiyel pushState için)
 

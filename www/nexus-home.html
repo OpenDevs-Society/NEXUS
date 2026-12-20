@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -75,7 +75,7 @@
 </head>
 <body class="bg-dashboard-gradient min-h-screen flex flex-col text-slate-900">
 <!-- Pull to Refresh Indicator -->
-<div id="nexus-ptr" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 flex items-center gap-2 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-slate-100 dark:border-slate-700 text-xs font-bold text-[#4C7DFF]">
+<div id="nexus-ptr" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 flex items-center gap-2 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-slate-100 dark:border-slate-700 text-xs font-bold text-[#4C7DFF]" style="top: max(0.75rem, env(safe-area-inset-top, 0px))">
   <svg id="nexus-ptr-icon" class="w-4 h-4 animate-spin hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
   <span id="nexus-ptr-text">Yenilemek için çekin</span>
 </div>
@@ -202,7 +202,7 @@
 <!-- Cards Grid -->
 <div class="grid grid-cols-2 gap-4" data-purpose="favorites-grid" id="favorites-grid">
 <!-- Card 1: Weather (opens location picker for weather) -->
-<a id="card-weather" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40" href="nexus-map.html">
+<a id="card-weather" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40" href="nexus-map.html">
 <div>
 <svg class="mb-2 w-8 h-8 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <h3 class="font-bold text-base leading-tight">Hava Durumu</h3>
@@ -210,7 +210,7 @@
 <p class="text-slate-500 text-sm font-medium leading-5 min-h-[2.5rem] nx-fav-empty" id="weather-location">Konum seçilmedi</p>
 </a>
 <!-- Card 2: DND (opens Rahatsız Etme page) -->
-<a id="card-dnd" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40" href="nexus-dnd.html">
+<a id="card-dnd" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40" href="nexus-dnd.html">
 <div>
 <svg class="mb-2 w-8 h-8 text-[#FF3B5C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.89 17.89 0 0 1 18 8M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.33-5M1 1l22 22" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <h3 class="font-bold text-base leading-tight">Rahatsız Etme</h3>
@@ -218,7 +218,7 @@
 <p class="text-slate-500 text-sm font-medium leading-5 min-h-[2.5rem]" id="dnd-state">Kapalı</p>
 </a>
 <!-- Card 3: Energy Today (AI Enerji Tasarrufu mini uygulamasına gider) -->
-<a id="card-energy" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40" href="nexus-energy.html">
+<a id="card-energy" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40" href="nexus-energy.html">
 <div>
 <svg class="mb-2 w-8 h-8 text-[#4C7DFF]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <h3 class="font-bold text-base leading-tight">Bugünkü Enerji</h3>
@@ -226,7 +226,7 @@
 <p class="text-slate-500 text-sm font-medium leading-5 min-h-[2.5rem]" id="energy-today">Strateji yok</p>
 </a>
 <!-- Card 4: AI Koruma (AI Koruma mini uygulamasına gider) -->
-<a id="card-ai-protect" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between h-40" href="nexus-ai-protect.html">
+<a id="card-ai-protect" class="bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40" href="nexus-ai-protect.html">
 <div>
 <svg class="mb-2 w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
 <h3 class="font-bold text-base leading-tight">AI Koruma</h3>
@@ -314,16 +314,63 @@
 </div>
 <div class="grid grid-cols-2 gap-4" id="tap-to-run-grid"></div>
 </section>
-<!-- Bugün: yalnızca gerçek olay kaydından (nexusEvents) bugünün son olayları; veri yoksa dürüst boş satır. Masaüstünde boş alanı doldurur. -->
+<!-- Masaüstünde sağ bağlam sütunu: yalnızca html.nx-desk görünümünde gerçek ev/cihaz/otomasyon özeti + hızlı çalışma alanı kısayolları -->
+<aside class="nx-desk-aside-card" id="nx-home-desk-aside" data-purpose="home-desk-aside" aria-label="Aktif Ev">
+  <div class="nx-aside-head">
+    <div>
+      <p class="nx-aside-kicker">Aktif Ev</p>
+      <h2 class="nx-aside-title" data-bind="householdName">Evim</h2>
+    </div>
+    <a class="nx-aside-manage nx-tap" href="nexus-household.html">Ev Yönetimi</a>
+  </div>
+  <div class="nx-aside-stats">
+    <div class="nx-aside-stat"><b id="nx-aside-dev-count">0</b><span>Cihazlar</span></div>
+    <div class="nx-aside-stat"><b id="nx-aside-auto-count">0</b><span>Otomasyonlar</span></div>
+    <div class="nx-aside-stat"><b id="nx-aside-active-count">0</b><span>Aktif</span></div>
+  </div>
+  <p class="nx-aside-sub">Hızlı Aksiyonlar</p>
+  <div class="nx-aside-links">
+    <a class="nx-aside-link" href="nexus-energy.html"><i data-lucide="zap"></i><span>AI Enerji Tasarrufu</span></a>
+    <a class="nx-aside-link" href="nexus-room-scenes.html"><i data-lucide="layout-dashboard"></i><span>Oda Sahneleri</span></a>
+    <a class="nx-aside-link" href="nexus-home-schedule.html"><i data-lucide="calendar-clock"></i><span>Ev Planı</span></a>
+    <a class="nx-aside-link" href="nexus-air-quality.html"><i data-lucide="wind"></i><span>Hava Kalitesi</span></a>
+  </div>
+</aside>
+<script data-purpose="home-desk-aside-hydration">
+(function () {
+  function g(k) { try { return window.nexusGetItem ? window.nexusGetItem(k) : localStorage.getItem(k); } catch (e) { return null; } }
+  function arr(k) { try { var v = JSON.parse(g(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function updateAside() {
+    var devs = arr('nexusPairedDevices').concat(arr('nexusLocalDevices'));
+    var autos = arr('nexusCustomAutomations');
+    var states = {}; try { states = JSON.parse(g('nexusDeviceStates') || '{}') || {}; } catch (e) {}
+    var active = 0;
+    devs.forEach(function (d, idx) {
+      var st = (d && d.id && states[d.id]) || states[idx] || (d && d.state) || {};
+      if (st.switch === true || st.on === true) active++;
+    });
+    var dEl = document.getElementById('nx-aside-dev-count');
+    var aEl = document.getElementById('nx-aside-auto-count');
+    var onEl = document.getElementById('nx-aside-active-count');
+    if (dEl) dEl.textContent = String(devs.length);
+    if (aEl) aEl.textContent = String(autos.length);
+    if (onEl) onEl.textContent = String(active);
+  }
+  updateAside();
+  window.addEventListener('storage', updateAside);
+  window.addEventListener('focus', updateAside);
+})();
+</script>
+<!-- Bugün: yalnızca gerçek olay kaydından (nexusEvents) bugünün son olayları; veri yoksa dürüst boş satır. Masaüstünde sağ sütunda yer alır. -->
 <section class="nx-today" id="nx-today" data-purpose="today-panel" aria-labelledby="nx-today-title">
 <div class="nx-today__head"><h2 class="text-xl font-bold tracking-tight" id="nx-today-title">Bugün</h2><a class="nx-today__all nx-tap" href="nexus-messages.html">Tümünü Gör</a></div>
 <ul class="nx-today__list" id="nx-today-list"></ul>
 <p class="nx-today__empty" id="nx-today-empty" hidden>Bugün henüz bir olay yok. Senaryo, otomasyon ve cihaz olayları gerçekleştikçe burada görünür.</p>
 </section>
 <!-- Edit/Düzenle Button (opens card edit page) -->
-<div class="mt-4 flex justify-center">
+<div class="mt-4 flex justify-center nx-home-edit-wrap">
 <a class="bg-white text-[#4C7DFF] border border-[#4C7DFF]/20 rounded-full px-8 py-3 text-base font-semibold card-shadow inline-flex items-center gap-2" href="nexus-cards.html"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-        Düzenle
+        Kartları Düzenle
       </a>
 </div>
 </main>
@@ -683,6 +730,7 @@ if (window.NexusSheetGestures) {
     var currentY = e.touches[0].clientY;
     pullDist = currentY - startY;
     if (pullDist > 15 && window.scrollY <= 2) {
+      ptr.classList.remove('hidden');
       ptr.style.opacity = String(Math.min(1, pullDist / 60));
       ptr.style.transform = 'translate(-50%, ' + Math.min(pullDist * 0.35, 25) + 'px)';
       if (pullDist > 65) {
@@ -708,10 +756,12 @@ if (window.NexusSheetGestures) {
         ptr.style.transform = 'translate(-50%, 0)';
         if (ptrIcon) ptrIcon.classList.add('hidden');
         if (ptrText) ptrText.textContent = 'Yenilendi';
+        setTimeout(function() { if (!isPulling) ptr.classList.add('hidden'); }, 220);
       }, 650);
     } else {
       ptr.style.opacity = '0';
       ptr.style.transform = 'translate(-50%, 0)';
+      setTimeout(function() { if (!isPulling) ptr.classList.add('hidden'); }, 220);
     }
     pullDist = 0;
   }, { passive: true });

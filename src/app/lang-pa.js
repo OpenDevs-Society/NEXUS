@@ -51,7 +51,7 @@ window.NEXUS_LANG = {
     "Cihaz Yaz\u0131l\u0131m G\u00fcncellemeleri": "\u0a21\u0a3f\u0a35\u0a3e\u0a08\u0a38 \u0a2b\u0a30\u0a2e\u0a35\u0a47\u0a05\u0a30 \u0a05\u0a2a\u0a21\u0a47\u0a1f", // EN: Device Firmware Updates
     "NEXUS": "\u0a28\u0a48\u0a15\u0a38\u0a38", // EN: NEXUS
     "Siri": "\u0a38\u0a3f\u0a30\u0a40", // EN: Siri
-    "Iklim Konfor Paneli": "\u0a1c\u0a32\u0a35\u0a3e\u0a08 \u0a15\u0a41\u0a38\u0a3c\u0a32 \u0a2a\u0a48\u0a28\u0a32", // EN: Climate Comfort Panel
+    "İklim Konfor Paneli": "\u0a1c\u0a32\u0a35\u0a3e\u0a08 \u0a15\u0a41\u0a38\u0a3c\u0a32 \u0a2a\u0a48\u0a28\u0a32", // EN: Climate Comfort Panel
     "Afghanistan": "\u0a05\u0a2b\u0a3c\u0a17\u0a3e\u0a28\u0a3f\u0a38\u0a24\u0a3e\u0a28", // EN: Afghanistan
     "Kabul \u00b7 GMT+4:30": "\u0a15\u0a3e\u0a2c\u0a41\u0a32 \u00b7 GMT+4:30", // EN: Kabul · GMT+4:30
     "Albania": "\u0a05\u0a32\u0a2c\u0a3e\u0a28\u0a40\u0a06", // EN: Albania

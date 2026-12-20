@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -57,9 +57,9 @@
 <!-- BEGIN: Tabs -->
 <div class="px-5 pt-2 pb-4" data-purpose="message-tabs">
 <div class="bg-white/70 rounded-full p-1 flex" id="tabs">
-<button class="flex-1 py-2 rounded-full text-sm font-bold bg-[#4C7DFF] text-white" onclick="switchTab(this, 'tab-alerts')">Uyarılar</button>
-<button class="flex-1 py-2 rounded-full text-sm font-semibold text-slate-500" onclick="switchTab(this, 'tab-family')">Aile</button>
-<button class="flex-1 py-2 rounded-full text-sm font-semibold text-slate-500" onclick="switchTab(this, 'tab-notices')">Duyurular</button>
+<button class="flex-1 py-2 rounded-full text-sm font-bold bg-[#4C7DFF] text-white inline-flex items-center justify-center gap-1.5" onclick="switchTab(this, 'tab-alerts')"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Uyarılar</button>
+<button class="flex-1 py-2 rounded-full text-sm font-semibold text-slate-500 inline-flex items-center justify-center gap-1.5" onclick="switchTab(this, 'tab-family')"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Aile</button>
+<button class="flex-1 py-2 rounded-full text-sm font-semibold text-slate-500 inline-flex items-center justify-center gap-1.5" onclick="switchTab(this, 'tab-notices')"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3 11 18-5v12L3 14v-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Duyurular</button>
 </div>
 </div>
 <!-- END: Tabs -->
@@ -72,11 +72,41 @@
 <section class="hidden" id="tab-family"></section>
 <!-- Duyurular: gerçek sistem bilgisi (kurulu sürüm, güncelleme durumu). -->
 <section class="hidden" id="tab-notices"></section>
+<!-- Masaüstü bağlam sütunu (telefon/tablette gizli) -->
+<aside class="nx-desk-aside-card" id="nx-msg-desk-aside" data-purpose="msg-desk-aside" aria-label="Aktif Ev">
+  <div class="nx-aside-head">
+    <div>
+      <p class="nx-aside-kicker">Aktif Ev</p>
+      <h2 class="nx-aside-title" data-bind="householdName">Evim</h2>
+    </div>
+    <a class="nx-aside-manage nx-tap" href="nexus-household.html">Ev Yönetimi</a>
+  </div>
+  <div class="nx-aside-stats">
+    <div class="nx-aside-stat"><b id="nx-msg-total">0</b><span>Uyarılar</span></div>
+    <div class="nx-aside-stat"><b id="nx-msg-members">0</b><span>Aile</span></div>
+  </div>
+  <p class="nx-aside-sub">Hızlı Aksiyonlar</p>
+  <div class="nx-aside-links">
+    <a class="nx-aside-link" href="nexus-logs.html"><i data-lucide="scroll-text"></i><span>Günlükler</span></a>
+    <a class="nx-aside-link" href="nexus-instant-notifications.html"><i data-lucide="bell"></i><span>Anlık Bildirimler</span></a>
+  </div>
+</aside>
 </main>
 <!-- END: MainContent -->
 <script src="js/lucide.js"></script>
 <script data-purpose="message-interactions">
     lucide.createIcons();
+    (function () {
+      try {
+        var ev = JSON.parse(nexusGetItem('nexusEvents') || '[]');
+        var homes = JSON.parse(nexusGetItem('nexusHousehold') || '[]');
+        var tot = document.getElementById('nx-msg-total');
+        var mem = document.getElementById('nx-msg-members');
+        if (tot && Array.isArray(ev)) tot.textContent = String(ev.length);
+        var count = (Array.isArray(homes) && homes[0] && Array.isArray(homes[0].members)) ? homes[0].members.length : 0;
+        if (mem) mem.textContent = String(count);
+      } catch (e) {}
+    })();
 
     /* ---------- Gerçek bildirim akışı: nexusEvents + nexusReadNotifs ---------- */
     var EVENTS_KEY = 'nexusEvents';
@@ -110,7 +140,8 @@
           '<div class="nx-empty nx-empty--page" data-purpose="empty-state">' +
           '<div class="nx-empty__icon" aria-hidden="true"><i class="w-7 h-7" data-lucide="bell-off"></i></div>' +
           '<p class="nx-empty__title">Bildirim yok</p>' +
-          '<p class="nx-empty__text">Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.</p></div>';
+          '<p class="nx-empty__text">Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.</p>' +
+          '<a href="nexus-instant-notifications.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Anlık Bildirimler</a></div>';
       } else {
         box.innerHTML = events.map(function (ev) {
           var unread = read.indexOf(ev.id) === -1;
@@ -147,9 +178,9 @@
     // Switch between message tabs
     function switchTab(btn, id) {
       document.querySelectorAll('#tabs button').forEach(function (b) {
-        b.className = 'flex-1 py-2 rounded-full text-sm font-semibold text-slate-500';
+        b.className = 'flex-1 py-2 rounded-full text-sm font-semibold text-slate-500 inline-flex items-center justify-center gap-1.5';
       });
-      btn.className = 'flex-1 py-2 rounded-full text-sm font-bold bg-[#4C7DFF] text-white';
+      btn.className = 'flex-1 py-2 rounded-full text-sm font-bold bg-[#4C7DFF] text-white inline-flex items-center justify-center gap-1.5';
       ['tab-alerts', 'tab-family', 'tab-notices'].forEach(function (t) {
         document.getElementById(t).classList.toggle('hidden', t !== id);
       });

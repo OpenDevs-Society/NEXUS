@@ -58,7 +58,7 @@
       return '<div class="qs-note">Konum tetikleyicisi yalnızca mobil uygulamada çalışır; bu cihazda kurulamaz.</div>';
     }
     if (!homeCoords()) {
-      return '<div class="qs-note">Ev konumu seçilmedi. Önce ' + link("nexus-map.html", "konum seç") + "; sonra bu tetikleyiciyi kurabilirsin.</div>";
+      return '<div class="qs-note">Ev konumu seçilmedi. Önce ' + link("nexus-map.html?return=skills", "konum seç") + "; sonra bu tetikleyiciyi kurabilirsin.</div>";
     }
     return (
       '<p class="qs-sub">Ev konumuna göre çalışır. Yalnızca uygulama açıkken denetlenir (arka planda konum izlenmez); yaklaşık dakikada bir okunur.</p>' +

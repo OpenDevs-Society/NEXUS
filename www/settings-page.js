@@ -88,6 +88,25 @@
     if (!input) return;
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-purpose="settings-card"]'));
     function norm(s) { return String(s || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim(); }
+    var jumpBar = document.getElementById('settings-jump');
+    if (jumpBar) {
+      jumpBar.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-jump]') : null;
+        if (!btn) return;
+        var target = document.querySelector(btn.getAttribute('data-jump'));
+        if (!target) return;
+        jumpBar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        if (typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (jumpBar.scrollWidth > jumpBar.clientWidth && typeof jumpBar.scrollTo === 'function') {
+          jumpBar.scrollTo({
+            left: Math.max(0, btn.offsetLeft - (jumpBar.clientWidth - btn.offsetWidth) / 2),
+            behavior: 'smooth'
+          });
+        }
+      });
+    }
     function apply() {
       var q = norm(input.value);
       var shown = 0;
@@ -97,6 +116,7 @@
         card.style.display = match ? '' : 'none';
         if (match && !card.classList.contains('hidden')) shown++;
       });
+      if (jumpBar) jumpBar.classList.toggle('hidden', !!q);
       empty.classList.toggle('hidden', !q || shown > 0);
     }
     input.addEventListener('input', function () { apply(); syncClear(); });
@@ -114,6 +134,8 @@
         input.value = '';
         apply();
         syncClear();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        if (window.nexusSyncPaneNav) window.nexusSyncPaneNav();
         input.focus();
       });
     }
@@ -280,58 +302,80 @@
   }
 
   var ACCENT_NAMES = { blue: 'Mavi', purple: 'Mor', green: 'Yeşil', orange: 'Turuncu', pink: 'Pembe', teal: 'Turkuaz' };
+  function checkSvg(color) {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="' + (color || '#fff') + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  }
+  function setAccentValue(val) {
+    nexusSetItem('nexusAccent', val);
+    window.dispatchEvent(new Event('nexusAccentChanged'));
+    refreshAccent();
+  }
   function refreshAccent() {
     var host = document.getElementById('accent-swatches');
     if (!host || !window.NEXUS_ACCENTS) return;
     var cur = nexusGetItem('nexusAccent') || 'blue';
+    var ringBg = document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff';
     host.innerHTML = '';
     Object.keys(window.NEXUS_ACCENTS).forEach(function (key) {
+      var col = window.NEXUS_ACCENTS[key];
+      var active = key === cur;
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'nx-reset';
       b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', key === cur ? 'true' : 'false');
+      b.setAttribute('aria-checked', active ? 'true' : 'false');
       b.setAttribute('aria-label', ACCENT_NAMES[key]);
-      b.style.cssText = 'width:44px;height:44px;border-radius:9999px;background:' + window.NEXUS_ACCENTS[key] + ';box-shadow:' +
-        (key === cur ? '0 0 0 3px #fff,0 0 0 5px ' + window.NEXUS_ACCENTS[key] : 'none') + ';cursor:pointer';
-      b.onclick = function () {
-        nexusSetItem('nexusAccent', key);
-        window.dispatchEvent(new Event('nexusAccentChanged'));
-        refreshAccent();
-      };
+      b.style.cssText = 'width:44px;height:44px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;background:' + col +
+        ';box-shadow:' + (active ? '0 0 0 2.5px ' + ringBg + ',0 0 0 5px ' + col : 'inset 0 0 0 1px rgba(15,23,42,.10)') +
+        ';cursor:pointer;transition:transform .14s ease,box-shadow .14s ease';
+      if (active) b.innerHTML = checkSvg('#fff');
+      b.onclick = function () { setAccentValue(key); };
       host.appendChild(b);
     });
-    // Serbest renk seçici
+    // Özel renk paleti açılır penceresi (işletim sistemi varsayılan seçicisi yerine NEXUS renk paleti)
     var isCustom = /^#[0-9a-fA-F]{6}$/.test(cur);
-    var wrap = document.createElement('label');
-    wrap.setAttribute('aria-label', 'Özel renk seç');
-    wrap.style.cssText = 'position:relative;width:44px;height:44px;border-radius:9999px;cursor:pointer;overflow:hidden;display:block;' +
-      'background:' + (isCustom ? cur : 'conic-gradient(red,yellow,lime,aqua,blue,magenta,red)') + ';' +
-      (isCustom ? 'box-shadow:0 0 0 3px #fff,0 0 0 5px ' + cur : '');
-    var inp = document.createElement('input');
-    inp.type = 'color';
-    inp.value = isCustom ? cur : '#4C7DFF';
-    inp.style.cssText = 'position:absolute;inset:-8px;width:60px;height:60px;opacity:0;cursor:pointer';
-    inp.onchange = function () {
-      nexusSetItem('nexusAccent', inp.value.toLowerCase());
-      window.dispatchEvent(new Event('nexusAccentChanged'));
-      refreshAccent();
+    var customBtn = document.createElement('button');
+    customBtn.type = 'button';
+    customBtn.className = 'nx-reset';
+    customBtn.setAttribute('role', 'radio');
+    customBtn.setAttribute('aria-checked', isCustom ? 'true' : 'false');
+    customBtn.setAttribute('aria-label', 'Özel renk seç');
+    customBtn.style.cssText = 'min-width:44px;height:44px;padding:0 ' + (isCustom ? '12px 0 8px' : '0') +
+      ';border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid ' +
+      (isCustom ? cur : 'rgba(148,163,184,.35)') + ';background:' +
+      (isCustom ? 'rgba(var(--nx-accent-rgbc,76,125,255),.12)' : 'conic-gradient(from 30deg,#ef4444,#f59e0b,#10b981,#06b6d4,#4c7dff,#a855f7,#ec4899,#ef4444)') +
+      ';box-shadow:' + (isCustom ? '0 0 0 2.5px ' + ringBg + ',0 0 0 4.5px ' + cur : 'inset 0 0 0 2px rgba(255,255,255,.85)') +
+      ';transition:transform .14s ease,box-shadow .14s ease';
+    if (isCustom) {
+      customBtn.innerHTML = '<span style="width:26px;height:26px;border-radius:9999px;background:' + cur + ';display:inline-flex;align-items:center;justify-content:center">' + checkSvg('#fff') + '</span>' +
+        '<span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--nx-accent-text,' + cur + ')">' + cur.toUpperCase() + '</span>';
+    } else {
+      customBtn.innerHTML = '<span style="width:24px;height:24px;border-radius:9999px;background:' + ringBg + ';display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.18);color:var(--nx-accent-text,#3358D4)">' +
+        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>';
+    }
+    customBtn.onclick = function () {
+      if (typeof window.nexusOpenColorPicker === 'function') {
+        window.nexusOpenColorPicker({
+          value: isCustom ? cur : '#4C7DFF',
+          title: 'Özel renk seç',
+          showContrastPreview: true,
+          onSelect: function (picked) { setAccentValue(picked); }
+        });
+      }
     };
-    wrap.appendChild(inp);
-    host.appendChild(wrap);
+    host.appendChild(customBtn);
+
     var reset = document.createElement('button');
     reset.type = 'button';
-    reset.className = 'nx-reset text-sm font-semibold';
-    reset.style.cssText = 'color:var(--nx-accent,#4C7DFF);padding:0 6px';
+    reset.className = 'nx-reset text-xs font-bold';
+    reset.style.cssText = 'min-height:44px;padding:0 14px;border-radius:9999px;background:rgba(var(--nx-accent-rgbc,76,125,255),.10);color:var(--nx-accent-text,#3358D4);cursor:pointer';
     reset.textContent = 'Varsayılana dön (mavi)';
     reset.hidden = cur === 'blue';
-    reset.onclick = function () {
-      nexusSetItem('nexusAccent', 'blue');
-      window.dispatchEvent(new Event('nexusAccentChanged'));
-      refreshAccent();
-    };
+    reset.onclick = function () { setAccentValue('blue'); };
     host.appendChild(reset);
   }
+  window.addEventListener('themeChanged', refreshAccent);
+  window.addEventListener('themeChanged', refreshThemeLabel);
 
   function refreshTempLabel() {
     document.getElementById('temp-unit-label').textContent =

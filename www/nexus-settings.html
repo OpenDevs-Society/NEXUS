@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
@@ -49,13 +49,23 @@
     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
       <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     </div>
-    <input id="settings-search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ayarlarda ara" aria-label="Ayarlarda ara" class="w-full h-12 pl-11 pr-11 rounded-2xl border-none bg-white text-slate-900 placeholder-slate-400 text-base shadow-sm focus:ring-2 focus:ring-[#4C7DFF]">
+    <input id="settings-search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ayarlarda ara" aria-label="Ayarlarda ara" class="w-full h-12 pl-11 pr-11 rounded-2xl border border-slate-200/80 bg-white text-slate-900 placeholder-slate-400 text-base shadow-sm focus:ring-2 focus:ring-[#4C7DFF]">
     <button id="settings-search-clear" type="button" aria-label="Aramayı temizle" class="hidden absolute inset-y-0 right-0 pr-4 items-center text-slate-400 active:scale-90 transition-transform">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" stroke-linecap="round" stroke-linejoin="round"></path><path d="m6 6 12 12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     </button>
   </div>
+  <nav class="nx-mob-jump" id="settings-jump" aria-label="Bölümler">
+    <button type="button" data-jump="#account-settings-card" class="is-active">Hesap ve Güvenlik</button>
+    <button type="button" data-jump="#ai-settings">Yapay Zeka Ayarları</button>
+    <button type="button" data-jump="#sound-motion-settings">Ses ve Hareket</button>
+    <button type="button" data-jump="#notifications-settings">Bildirimler</button>
+    <button type="button" data-jump="#appearance-settings">Görünüm ve Genel</button>
+    <button type="button" data-jump="#backup-settings">Yedekle ve Geri Yükle</button>
+    <button type="button" data-jump="#remote-hosts-settings-link">Uzak Erişim Adresi</button>
+    <button type="button" data-jump="#error-log-settings">Hata Raporu</button>
+  </nav>
   <p id="settings-search-empty" class="hidden text-center text-sm text-slate-500 py-6">Bu aramayla eşleşen ayar yok.</p>
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="account-settings-card">
     <a href="nexus-user-info.html" class="flex items-center justify-between px-5 py-5 active:bg-gray-50 cursor-pointer">
       <span class="flex items-center gap-4 min-w-0"><svg class="h-6 w-6 shrink-0 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="text-[16px] text-gray-800 font-medium">Kişisel Bilgiler</span></span>
       <svg class="h-6 w-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -216,7 +226,7 @@
     <hr class="mx-5 border-gray-100"/>
     <div class="px-5 py-5">
       <span class="flex items-center gap-4 min-w-0"><svg class="h-6 w-6 shrink-0 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span class="text-[16px] text-gray-800 font-medium" id="accent-label">Vurgu Rengi</span></span>
-      <div id="accent-swatches" class="flex flex-wrap gap-3 mt-3" role="radiogroup" aria-labelledby="accent-label"></div>
+      <div id="accent-swatches" class="flex flex-wrap gap-2 mt-3" role="radiogroup" aria-labelledby="accent-label"></div>
     </div>
     
   </section>
@@ -241,7 +251,7 @@
   <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="remote-hosts-settings-link">
     <a href="nexus-settings-remote.html" class="flex items-center justify-between px-5 py-5 active:bg-gray-50">
       <span class="min-w-0"><span class="block text-base font-bold text-slate-900 dark:text-white">Uzak Erişim Adresi</span><span class="block text-sm text-slate-500 mt-0.5">VPN ya da port yönlendirmeyle ev dışından erişim ve Home Assistant köprüsü</span></span>
-      <i class="w-5 h-5 text-slate-300 shrink-0" data-lucide="chevron-right"></i>
+      <svg class="w-5 h-5 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </section>
 
@@ -346,14 +356,14 @@
         .nx-upd-track { height: 12px; width: 100%; border-radius: 9999px; overflow: hidden; background: #e2e8f0; }
         html.dark .nx-upd-track { background: #334155; }
         .nx-upd-fill { height: 100%; width: 0; border-radius: 9999px; transition: width .35s ease;
-          background: linear-gradient(90deg, #6f9bff 0%, var(--nx-accent,#4C7DFF) 60%, #8b7bff 100%);
+          background: linear-gradient(90deg, var(--nx-accent-dark-text,#6f9bff) 0%, var(--nx-accent,#4C7DFF) 60%, var(--nx-accent-grad-end,#8b7bff) 100%);
           box-shadow: 0 0 14px rgba(var(--nx-accent-rgbc,76,125,255),.55); position: relative; overflow: hidden; }
         .nx-upd-fill::after { content: ""; position: absolute; inset: 0;
           background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
           animation: nx-upd-shine 1.4s linear infinite; }
         @keyframes nx-upd-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
         .nx-upd-install { width: 100%; min-height: 48px; border-radius: 14px; border: 0; cursor: pointer; color: #fff; font-size: 15px; font-weight: 800;
-          background: linear-gradient(135deg, #6f9bff 0%, var(--nx-accent,#4C7DFF) 55%, #8b7bff 100%);
+          background: linear-gradient(135deg, var(--nx-accent-dark-text,#6f9bff) 0%, var(--nx-accent,#4C7DFF) 55%, var(--nx-accent-grad-end,#8b7bff) 100%);
           box-shadow: 0 12px 24px -12px rgba(var(--nx-accent-rgbc,76,125,255),.8); transition: transform .15s ease; }
         .nx-upd-install:active { transform: scale(0.98); }
         .nx-upd-install:disabled { opacity: .6; cursor: default; }
@@ -371,7 +381,8 @@
   </section>
 
   <div class="pt-10 pb-4">
-    <button id="logout-btn" class="w-full bg-white dark:bg-slate-800 text-red-600 border border-red-100 py-4 rounded-2xl text-base active:scale-[0.98] transition-transform font-bold">
+    <button id="logout-btn" class="w-full inline-flex items-center justify-center gap-2 bg-white dark:bg-slate-800 text-red-600 border border-red-100 py-4 rounded-2xl text-base active:scale-[0.98] transition-transform font-bold">
+      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path stroke-linecap="round" stroke-linejoin="round" d="m16 17 5-5-5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12H9"/></svg>
       Çıkış Yap
     </button>
     <!-- Sürüm tek kaynağı: scripts/bump-version.mjs bu sabiti, desktop/package.json

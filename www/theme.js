@@ -176,7 +176,10 @@
   (function detectGeoCountry() {
     try {
       if (typeof window === 'undefined' || typeof fetch !== 'function') return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       if (localStorage.getItem('nexusLanguageManual') === '1') return;
+      if (localStorage.getItem(KEY)) return;
+      try { if (sessionStorage.getItem('nexusGeoChecked') === '1') return; sessionStorage.setItem('nexusGeoChecked', '1'); } catch (e) {}
       var endpoint = (location.hostname && (location.hostname.endsWith('pages.dev') || location.hostname.endsWith('github.io')))
         ? '/cdn-cgi/trace'
         : 'https://nexus-smarthome.pages.dev/cdn-cgi/trace';
@@ -202,9 +205,10 @@
           var target = COUNTRY_MAP[cc];
           if (!target) target = 'en';
           var current = localStorage.getItem(KEY);
-          if (target && target !== current && (target === 'tr' || target === 'en' || COMMUNITY_LANGS[target])) {
+          if (current || localStorage.getItem('nexusLanguageManual') === '1') return;
+          if (target && (target === 'tr' || target === 'en' || COMMUNITY_LANGS[target])) {
             localStorage.setItem(KEY, target);
-            location.reload();
+            if (target !== uiLang) location.reload();
           }
         })
         .catch(function () {});
@@ -325,12 +329,22 @@ window.addEventListener('error', function(e) {
         return;
       }
 
-      // 1. Açık olan alt çekmece, modal veya dialogları kapat
+      // 1. Açık olan alt çekmece, modal veya dialogları kapat (üst katmandan alta)
       var openOverlay = document.querySelector(
-        '.dialog-overlay:not(.hidden), .sheet.open, .qa-sheet.open, #loading-overlay[style*="flex"], .modal:not(.hidden), .qs-screen.is-open, .nx-full-wrap:not(.hidden)'
+        '#nx-info, #confirm-modal:not(.hidden), #member-sheet:not(.hidden), #rooms-modal:not(.hidden), #perm-modal:not(.hidden), #input-sheet:not(.hidden), #checkout-embed:not(.hidden), #checkout-sheet:not(.hidden), #code-modal:not(.hidden), #summary-overlay:not(.hidden), .dialog-overlay:not(.hidden), .sheet.open, .qa-sheet.open, #sheet-menu.open, #loading-overlay[style*="flex"], .modal:not(.hidden), .qs-screen.is-open, .nx-full-wrap:not(.hidden), #home-detail:not(.hidden)'
       );
       if (openOverlay) {
-        var closeBtn = openOverlay.querySelector('[onclick*="close"], [onclick*="hide"], [onclick*="toggle"], button');
+        if (openOverlay.id === 'nx-info') { openOverlay.remove(); return; }
+        if (openOverlay.id === 'input-sheet' && typeof window.closeInputSheet === 'function') { window.closeInputSheet(); return; }
+        if (openOverlay.id === 'confirm-modal' && typeof window.closeConfirm === 'function') { window.closeConfirm(); return; }
+        if (openOverlay.id === 'member-sheet' && typeof window.closeMemberSheet === 'function') { window.closeMemberSheet(); return; }
+        if (openOverlay.id === 'rooms-modal' && typeof window.closeRooms === 'function') { window.closeRooms(); return; }
+        if (openOverlay.id === 'perm-modal' && typeof window.closePerms === 'function') { window.closePerms(); return; }
+        if (openOverlay.id === 'home-detail' && typeof window.closeHomeDetail === 'function') { window.closeHomeDetail(); return; }
+        if (openOverlay.id === 'checkout-embed' && typeof window.closeEmbed === 'function') { window.closeEmbed(); return; }
+        if (openOverlay.id === 'checkout-sheet' && typeof window.closeCheckout === 'function') { window.closeCheckout(); return; }
+        if (openOverlay.id === 'code-modal' && typeof window.closeCodeModal === 'function') { window.closeCodeModal(); return; }
+        var closeBtn = openOverlay.querySelector('[onclick*="close"], [onclick*="hide"], [onclick*="toggle"], [aria-label="Kapat"], [aria-label="Geri"], button');
         if (closeBtn) {
           closeBtn.click();
           return;
@@ -365,7 +379,7 @@ window.addEventListener('error', function(e) {
     } catch (e) {}
 
     window.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') handleBack();
+      if (e.key === 'Escape' && !e.defaultPrevented) handleBack();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupBackButton);
@@ -412,7 +426,9 @@ window.addEventListener('error', function(e) {
       if (!existing) {
         var badge = document.createElement('div');
         badge.id = 'nexus-offline-badge';
-        badge.className = 'fixed top-2 left-1/2 -translate-x-1/2 z-[999] bg-red-500/90 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg backdrop-blur flex items-center gap-1';
+        badge.className = 'fixed top-2 left-1/2 -translate-x-1/2 z-[999] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5';
+        badge.style.background = '#dc2626';
+        badge.style.color = '#ffffff';
         badge.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"></line><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path><path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg> Çevrimdışı (Yerel Mod)';
         document.body.appendChild(badge);
       }
@@ -492,7 +508,7 @@ window.addEventListener('error', function(e) {
       var strip = document.createElement('div');
       strip.id = 'nx-drag-strip';
       strip.setAttribute('aria-hidden', 'true');
-      strip.style.cssText = 'position:fixed;top:0;left:0;right:' + (mac ? '0' : '150px') + ';height:14px;z-index:2147483000;-webkit-app-region:drag;';
+      strip.style.cssText = 'position:fixed;top:0;left:' + (mac ? '76px' : '0') + ';right:' + (mac ? '0' : '150px') + ';height:14px;z-index:2147483000;-webkit-app-region:drag;';
       document.body.appendChild(strip);
     } catch (e) {}
   }
@@ -558,6 +574,36 @@ window.addEventListener('error', function(e) {
   // varsayılan (mavi) seçiliyken hiçbir şey eklenmez.
   var NX_ACCENTS = { blue: '#4C7DFF', purple: '#7C5CFC', green: '#12906B', orange: '#D9531E', pink: '#D6336C', teal: '#0E8A9A' };
   window.NEXUS_ACCENTS = NX_ACCENTS;
+  function relLum(r, g, b) {
+    var f = function (c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h * 360, s, l];
+  }
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 360;
+    var q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    var hue = function (t) {
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    var ch = function (t) { return Math.round(hue(t) * 255); };
+    return '#' + ((1 << 24) | (ch(h + 1 / 3) << 16) | (ch(h) << 8) | ch(h - 1 / 3)).toString(16).slice(1);
+  }
   function applyAccent() {
     var key = 'blue';
     try { key = (typeof nexusGetItem === 'function' ? nexusGetItem('nexusAccent') : localStorage.getItem('nexusAccent')) || 'blue'; } catch (e) {}
@@ -566,24 +612,32 @@ window.addEventListener('error', function(e) {
     // Serbest renk: "#rrggbb". Beyaz yazı okunur kalsın diye çok açık renkler koyulaştırılır.
     if (!hex && /^#[0-9a-fA-F]{6}$/.test(key)) {
       var cn = parseInt(key.slice(1), 16), cr = cn >> 16, cg = (cn >> 8) & 255, cb = cn & 255;
-      var lum = function () {
-        var f = function (c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
-        return 0.2126 * f(cr) + 0.7152 * f(cg) + 0.0722 * f(cb);
-      };
       // Beyazla kontrast >= 3 için luminans <= 0.30
-      for (var i = 0; i < 20 && lum() > 0.30; i++) { cr = Math.round(cr * 0.92); cg = Math.round(cg * 0.92); cb = Math.round(cb * 0.92); }
+      for (var i = 0; i < 20 && relLum(cr, cg, cb) > 0.30; i++) { cr = Math.round(cr * 0.92); cg = Math.round(cg * 0.92); cb = Math.round(cb * 0.92); }
       hex = '#' + ((1 << 24) | (cr << 16) | (cg << 8) | cb).toString(16).slice(1);
     }
     if (!hex || key === 'blue') {
-      ['--nx-accent', '--nx-accent-rgb', '--nx-accent-rgbc', '--nx-accent-press'].forEach(function (p) { st.removeProperty(p); });
+      ['--nx-accent', '--nx-accent-rgb', '--nx-accent-rgbc', '--nx-accent-press', '--nx-accent-text', '--nx-accent-dark-text', '--nx-accent-grad-end'].forEach(function (p) { st.removeProperty(p); });
       return;
     }
     var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-    var dark = function (c) { return Math.round(c * 0.88); };
+    var dark = function (c) { return Math.round(c * 0.85); };
+    // Açık zeminde (lila #ECE9FD / aktif hap #D9DCFD dahil) WCAG AA (>= 4.5:1) metin rengi için luminans <= 0.105
+    var tr = r, tg = g, tb = b;
+    for (var j = 0; j < 28 && relLum(tr, tg, tb) > 0.105; j++) { tr = Math.round(tr * 0.90); tg = Math.round(tg * 0.90); tb = Math.round(tb * 0.90); }
+    var hsl = rgbToHsl(r, g, b);
+    // Koyu zeminde (#0f172a ve #1e293b) tonunu ve canlılığını koruyarak okunaklı (>= 4.5:1) açık vurgu üret
+    var darkTextHex = hslToHex(hsl[0], Math.min(0.95, Math.max(hsl[1], 0.55)), Math.max(0.64, Math.min(0.78, hsl[2] + 0.24)));
+    var dn = parseInt(darkTextHex.slice(1), 16), lr = dn >> 16, lg = (dn >> 8) & 255, lb = dn & 255;
+    for (var k = 0; k < 14 && relLum(lr, lg, lb) < 0.42; k++) { lr = Math.round(lr + (255 - lr) * 0.14); lg = Math.round(lg + (255 - lg) * 0.14); lb = Math.round(lb + (255 - lb) * 0.14); }
+    var gradEnd = hslToHex(hsl[0] + 28, Math.min(0.95, Math.max(0.45, hsl[1])), Math.max(0.32, Math.min(0.50, hsl[2] - 0.04)));
     st.setProperty('--nx-accent', hex);
     st.setProperty('--nx-accent-rgb', r + ' ' + g + ' ' + b);
     st.setProperty('--nx-accent-rgbc', r + ',' + g + ',' + b);
     st.setProperty('--nx-accent-press', 'rgb(' + dark(r) + ',' + dark(g) + ',' + dark(b) + ')');
+    st.setProperty('--nx-accent-text', 'rgb(' + tr + ',' + tg + ',' + tb + ')');
+    st.setProperty('--nx-accent-dark-text', 'rgb(' + lr + ',' + lg + ',' + lb + ')');
+    st.setProperty('--nx-accent-grad-end', gradEnd);
   }
   applyAccent();
   window.addEventListener('nexusAccentChanged', applyAccent);
@@ -670,10 +724,11 @@ window.addEventListener('error', function(e) {
     /* Alt navigasyon cam efekti (sayfa içi .bottom-nav { background: beyaz } tanımları) */
     'html.dark .bottom-nav { background-color: rgba(15,23,42,0.92) !important; border-top-color: rgba(255,255,255,0.08) !important; }',
     /* Harita: Leaflet zemini ve beyaz üst başlık gradyanı */
-    'html.dark .leaflet-container { background: #0f172a !important; }',
+    'html.dark .leaflet-container { background-color: #0f172a !important; }',
     'html.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }',
-    'html.dark .leaflet-control-attribution { background: rgba(15,23,42,0.7) !important; color: #94a3b8 !important; }',
-    'html.dark .bg-gradient-to-b.from-white { background-image: linear-gradient(to bottom, rgba(15,23,42,0.95), rgba(15,23,42,0.75), transparent) !important; }',
+    'html.dark .leaflet-control-attribution { background: rgba(15,23,42,0.88) !important; color: #cbd5e1 !important; }',
+    'html.dark .leaflet-control-attribution a { color: #cbd5e1 !important; }',
+    'html.dark .bg-gradient-to-b.from-white { background-image: linear-gradient(to bottom, rgba(15,23,42,0.96) 0%, rgba(15,23,42,0.86) 65%, transparent 100%) !important; }',
     
     /* Specific Sheets / Modals with inline light gradients that break text visibility */
     'html.dark .qa-sheet, html.dark #quick-create-sheet, html.dark #code-modal-content { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.1) !important; }',
@@ -931,8 +986,39 @@ window.addEventListener('error', function(e) {
 // engeller. Geç yüklenen dinamik eklemede masaüstü düzeni ilk boyamadan sonra
 // uygulanıp içeriği bir kez daha kaydırıyordu; sayfalar arası geçişler sabit kalsın.
 (function () {
+  var root = document.documentElement;
+  function detectPlatform() {
+    try {
+      if (window.nexusDesktop) return 'desktop';
+      var isCap = !!(window.Capacitor && typeof Capacitor.isNativePlatform === 'function' && Capacitor.isNativePlatform());
+      var isCoarse = !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+      if (isCap || isCoarse) {
+        var sw = (window.screen && screen.width) || window.innerWidth || 0;
+        var sh = (window.screen && screen.height) || window.innerHeight || 0;
+        var shortEdge = Math.min(sw || window.innerWidth || 0, sh || window.innerHeight || 0);
+        return shortEdge > 0 && shortEdge < 600 ? 'mobile' : 'tablet';
+      }
+    } catch (e) {}
+    return 'web';
+  }
+  window.__nexusDetectPlatform = detectPlatform;
+  var plat = detectPlatform();
+  root.classList.remove('nx-plat-desktop', 'nx-plat-mobile', 'nx-plat-tablet', 'nx-plat-web');
+  root.classList.add('nx-plat-' + plat);
+  try {
+    if (window.Capacitor && typeof Capacitor.getPlatform === 'function') {
+      var capPlat = Capacitor.getPlatform();
+      if (capPlat === 'android' || capPlat === 'ios') root.classList.add('nx-plat-' + capPlat);
+    }
+  } catch (e) {}
   if (document.getElementById('nexus-desktop-css')) return;
-  if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) document.documentElement.classList.add('nx-desk');
+  var mqDesk = !!(window.matchMedia && window.matchMedia('(min-width: 1024px)').matches);
+  var mqTab = !!(window.matchMedia && window.matchMedia('(min-width: 640px)').matches);
+  var deskOn = plat === 'desktop' || (plat !== 'mobile' && mqDesk);
+  var tabOn = !deskOn && (plat === 'tablet' || (plat !== 'mobile' && mqTab));
+  root.classList.toggle('nx-desk', deskOn);
+  root.classList.toggle('nx-tab', tabOn);
+  root.classList.toggle('nx-mobile', !deskOn && !tabOn);
   if (document.readyState === 'loading') {
     document.write('<link id="nexus-desktop-css" rel="stylesheet" href="css/nexus-desktop.css"><script src="desktop.js"><\/script>');
   } else {
@@ -980,7 +1066,7 @@ window.nexusInfo = function (title, text, actions) {
       if (a.href) location.href = a.href;
     });
   });
-  document.addEventListener('keydown', function onKey(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); } });
+  document.addEventListener('keydown', function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); document.removeEventListener('keydown', onKey); } });
   document.body.appendChild(wrap);
   var first = card.querySelector('button[data-i]');
   if (first) first.focus();
@@ -1242,8 +1328,8 @@ window.nexusCopy = function (text) {
     var s = document.createElement('style');
     s.id = 'nx-toast-style';
     s.textContent =
-      '#nx-toast-host{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;transform:translateX(-50%);z-index:2147482000;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,420px);pointer-events:none}' +
-      'html.nx-desk #nx-toast-host{left:calc(var(--side,0px) + (100vw - var(--side,0px)) / 2)}' +
+      '#nx-toast-host{position:fixed;top:max(calc(var(--nx-safe-top,0px) + 12px),calc(env(safe-area-inset-top,0px) + 16px));left:50%;transform:translateX(-50%);z-index:2147482000;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,420px);pointer-events:none}' +
+      'html.nx-desk:not(.nx-desk-auth) #nx-toast-host{left:calc(var(--side,0px) + (100vw - var(--side,0px)) / 2)}' +
       '.nx-toast-item{display:flex;align-items:center;gap:10px;max-width:100%;box-sizing:border-box;padding:11px 16px;border-radius:16px;background:rgba(255,255,255,.97);color:#0f172a;font:600 14px/1.35 Inter,system-ui,sans-serif;text-align:left;box-shadow:0 14px 30px -12px rgba(2,6,23,.25),0 0 0 1px rgba(15,23,42,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:nx-toast-in .22s ease both;overflow-wrap:anywhere}' +
       '.nx-toast-item.is-out{animation:nx-toast-out .2s ease both}' +
       '.nx-toast-item svg{width:18px;height:18px;flex:none}' +

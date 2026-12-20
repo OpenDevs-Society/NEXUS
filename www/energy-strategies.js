@@ -95,7 +95,7 @@
       '<p class="nx-empty__text">' + esc(hasAny
         ? T("Işık, klima veya akıllı priz eklediğinde stratejiler burada önerilir.", "Strategies appear here when you add a light, an air conditioner or a smart plug.")
         : T("Stratejiler eklediğin cihazlara göre seçilir; cihaz yokken örnek göstermiyoruz.", "Strategies are picked from the devices you added; we do not show examples without devices.")) + "</p>" +
-      '<a href="nexus-pair.html" class="mt-3 inline-flex min-h-[40px] items-center rounded-full bg-[#4C7DFF] px-4 text-sm font-bold text-white">' + esc(T("Cihaz ekle", "Add device")) + "</a></div>";
+      '<a href="nexus-pair.html" class="mt-3 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#4C7DFF] px-4 text-sm font-bold text-white"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>' + esc(T("Cihaz ekle", "Add device")) + "</a></div>";
   }
 
   function render(host, devices) {

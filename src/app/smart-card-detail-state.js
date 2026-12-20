@@ -63,12 +63,14 @@
       title: 'Oda sahnesi seçilmedi',
       text: 'Salon veya mutfak için sahne kaydedince bu sayfa dolacak.',
       icon: 'lucide:layout-dashboard',
+      tags: ['Aydınlatma', 'Klima', 'Ev Planı'],
       keys: ['nexusRoomScenesActive']
     },
     'nexus-guest-mode.html': {
       title: 'Misafir modu ayarlanmadı',
       text: 'Misafire geçici erişim verince misafir modu burada hazırlanır.',
       icon: 'lucide:users-2',
+      tags: ['Ev Yönetimi', 'Aydınlatma'],
       // Misafir modunun asıl adımı cihaz eklemek değil, misafiri eve davet etmek.
       cta: { href: 'nexus-household.html', label: 'Üye davet et', icon: 'user-plus' },
       keys: ['nexusGuestModeStatus']
@@ -77,18 +79,21 @@
       title: 'Temizlik cihazı yok',
       text: 'Robot süpürge eşleştirince oda ve rutin bilgileri burada görünecek.',
       icon: 'lucide:sparkles',
+      tags: ['Robot Süpürge'],
       deviceKeywords: ['robot', 'vacuum', 'supurge', 'süpürge', 'mop']
     },
     'nexus-leave-home-summary.html': {
       title: 'Çıkış özeti hazır değil',
       text: 'Kilit, ışık veya klima gibi cihazlar eklenince çıkış kontrolü oluşacak.',
       icon: 'lucide:door-open',
+      tags: ['Aydınlatma', 'Klima', 'Kamera'],
       deviceKeywords: []
     },
     'nexus-sleep-prep.html': {
       title: 'Uyku hazırlığı için uygun cihaz yok',
       text: 'Işık, perde, kilit veya iklim cihazı eklediğinde hazırlık burada listelenir.',
       icon: 'lucide:moon',
+      tags: ['Aydınlatma', 'Klima', 'Termostat'],
       keys: ['nexusHomeScheduleData'],
       deviceKeywords: ['thermostat', 'klima', 'climate', 'temperature']
     },
@@ -96,6 +101,7 @@
       title: 'Konfor verisi yok',
       text: 'Termostat ya da hava sensörü bağlanınca sıcaklık bilgisi burada görünecek.',
       icon: 'lucide:thermometer',
+      tags: ['Termostat', 'Klima', 'Hava Kalitesi'],
       keys: ['nexusAirQualityData'],
       deviceKeywords: ['thermostat', 'klima', 'climate', 'temperature']
     },
@@ -103,6 +109,7 @@
       title: 'Ev sağlığı ölçülmedi',
       text: 'Sensör veya cihaz verisi olmadan sağlık skoru üretmiyoruz.',
       icon: 'lucide:heart-pulse',
+      tags: ['Termostat', 'Hava Kalitesi'],
       keys: ['nexusAirQualityData'],
       deviceKeywords: []
     },
@@ -110,12 +117,14 @@
       title: 'Kamera cihazı yok',
       text: 'Kamera eklediğinde gizlilik modu her kamera için burada görünür.',
       icon: 'lucide:eye-off',
+      tags: ['Kamera', 'Kameralar'],
       deviceKeywords: ['camera', 'kamera']
     },
     'nexus-account-security.html': {
       title: 'Güvenlik cihazı yok',
       text: 'Kilit, sensör veya kamera eklenince güvenlik özeti burada oluşacak.',
       icon: 'lucide:shield',
+      tags: ['Kamera', 'Kameralar'],
       deviceKeywords: ['lock', 'kilit', 'door', 'camera', 'kamera']
     }
   };
@@ -124,7 +133,13 @@
     var main = document.querySelector('main');
     if (!main) return;
     // Ortak boş durum bileşeni (.nx-empty): tüm ekranlarda aynı başlık boyutu ve tek, bağlama uygun aksiyon.
+    // Masaüstünde desteklenen cihaz türleri (chips) kullanıcıya hangi cihazı ekleyince bu ekranın dolacağını gösterir.
     var cta = config.cta || { href: 'nexus-pair.html', label: 'Cihaz ekle', icon: 'plus' };
+    var chips = Array.isArray(config.tags) && config.tags.length
+      ? '<div class="nx-empty__chips">' + config.tags.map(function (t) {
+          return '<span class="nx-empty__chip">' + esc(t) + '</span>';
+        }).join('') + '</div>'
+      : '';
     main.innerHTML = [
       '<section class="nx-empty nx-empty--page">',
       '<div class="nx-empty__icon" aria-hidden="true">',
@@ -132,6 +147,7 @@
       '</div>',
       '<h2 class="nx-empty__title">' + config.title + '</h2>',
       '<p class="nx-empty__text">' + config.text + '</p>',
+      chips,
       '<a href="' + cta.href + '" class="nx-empty__cta"><i data-lucide="' + cta.icon + '" class="w-4 h-4"></i>' + cta.label + '</a>',
       '</section>'
     ].join('');
@@ -167,7 +183,7 @@
     var st = NX.statusOf(d, index);
     return '<div class="bg-white dark:bg-slate-800 rounded-3xl p-4 flex items-center gap-4 nexus-shadow">' +
       '<img src="' + NX.imageUrl(d) + '" alt="" class="w-12 h-12 object-contain" onerror="this.style.visibility=\'hidden\'">' +
-      '<div class="flex-1 min-w-0"><p class="text-[15px] font-bold text-slate-900 dark:text-white truncate">' + esc(d.name) + '</p>' +
+      '<div class="flex-1 min-w-0"><p class="text-[15px] font-bold text-slate-900 dark:text-white break-words leading-snug">' + esc(d.name) + '</p>' +
       '<p class="text-xs font-medium text-slate-500 dark:text-slate-400">' + esc(st.text) + '</p></div>' + (rightHtml || '') + '</div>';
   }
 
@@ -361,7 +377,7 @@
         : '<span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Desteklenmiyor</span>';
       rows.push('<div class="bg-white dark:bg-slate-800 rounded-3xl p-4 flex items-center gap-4 nexus-shadow">' +
         '<img src="' + NX.imageUrl(d) + '" alt="" class="w-12 h-12 object-contain" onerror="this.style.visibility=\'hidden\'">' +
-        '<div class="flex-1 min-w-0"><p class="text-[15px] font-bold text-slate-900 dark:text-white truncate">' + esc(d.name) + '</p>' +
+        '<div class="flex-1 min-w-0"><p class="text-[15px] font-bold text-slate-900 dark:text-white break-words leading-snug">' + esc(d.name) + '</p>' +
         '<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Gizlilik modu · ' + (supported ? (on ? 'Açık' : 'Kapalı') : 'bu kamera için ayarlanamıyor') + '</p></div>' + right + '</div>');
     });
     main.innerHTML = '<div class="text-center mt-2 mb-4"><h2 class="text-2xl font-extrabold tracking-tight">Kamera gizliliği</h2>' +

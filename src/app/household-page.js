@@ -194,7 +194,7 @@
       var homes = loadHomes();
       var list = document.getElementById("homes-list");
       if (!homes.length) {
-        list.innerHTML = '<div class="surface card-shadow rounded-3xl border border-transparent bg-white p-6 text-center dark:bg-slate-900"><p class="font-bold">Henüz bir evin yok</p><p class="mt-1 text-sm text-slate-500">Yeni bir ev oluştur ya da sana gönderilen davet koduyla bir eve katıl.</p></div>';
+        list.innerHTML = '<div class="surface card-shadow rounded-3xl border border-transparent bg-white p-6 text-center dark:bg-slate-900"><p class="font-bold">Henüz bir evin yok</p><p class="mt-1 text-sm text-slate-500">Ev seçicideki &ldquo;Evim&rdquo; varsayılan yerel görünümdür. Üyeler ve bulut paylaşımı için yeni bir ev oluştur ya da davet koduyla katıl.</p></div>';
         return;
       }
       list.innerHTML = homes.map(function (home) {
@@ -404,6 +404,20 @@
       });
     }
 
+    function setSheetError(msg) {
+      var err = document.getElementById("sheet-error");
+      var inp = document.getElementById("sheet-input");
+      if (err) {
+        err.textContent = msg || "";
+        err.classList.toggle("hidden", !msg);
+      }
+      if (inp) {
+        inp.setAttribute("aria-invalid", msg ? "true" : "false");
+        inp.classList.toggle("border-red-500", !!msg);
+      }
+    }
+    var _sheetInpEl = document.getElementById("sheet-input");
+    if (_sheetInpEl) _sheetInpEl.addEventListener("input", function () { setSheetError(""); });
     function openInputSheet(mode) {
       // Yeni ev: oturumluysa bulutta, değilse yalnızca bu cihazda oluşur. Katılım her zaman sunucu ister.
       if (mode === "join" && !cloudState.ok) {
@@ -411,6 +425,7 @@
         return;
       }
       sheetMode = mode;
+      setSheetError("");
       var cur = currentHome();
       var cfg = {
         create: { title: "Yeni Ev Oluştur", desc: cloudState.ok ? "Evine bir isim ver. Ev hesabına bağlı oluşur; üyeler her cihazda aynı listeyi görür." : "Evine bir isim ver. Oturum açık olmadığı için yalnızca bu cihazda tutulur.", placeholder: "Örn. Yazlık", value: "" },
@@ -490,8 +505,17 @@
       if (detailId) renderHomeDetail();
     }
     function confirmInputSheet() {
-      var value = document.getElementById("sheet-input").value.trim();
-      if (!value) return;
+      var inp = document.getElementById("sheet-input");
+      var value = inp.value.trim();
+      if (!value) {
+        var msg = sheetMode === "join"
+          ? "Lütfen geçerli bir davet kodu gir."
+          : (sheetMode === "location" ? "Lütfen bir konum gir." : "Lütfen bir ev adı gir.");
+        setSheetError(msg);
+        inp.focus();
+        return;
+      }
+      setSheetError("");
       var home = currentHome();
       if (sheetMode === "create") {
         if (cloudState.ok) {

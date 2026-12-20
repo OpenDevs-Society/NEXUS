@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -63,12 +63,12 @@
 <!-- Title (AI feature: NEXUS AI naming allowed; sayfa üstü başlık ortalanmış) -->
 <h1 class="text-[28px] font-bold leading-tight tracking-tight mb-1 text-center">AI Enerji Tasarrufu</h1>
 <p class="text-slate-500 text-sm mb-6 text-center">Cihazlarına dair içgörüler edin, stratejilerle otomatik tasarruf et.</p>
-<!-- Ölçüm yokken tek boş durum: anlık tüketim ve geçmiş kartlarının yerine tek "Ölçen priz ekle" kartı -->
+<!-- Ölçüm yokken tek boş durum: anlık tüketim ve geçmiş kartlarının yerine tek "Priz ekle" kartı -->
 <section class="bg-white rounded-3xl card-shadow p-5 mb-6 text-center" data-purpose="energy-empty" id="energy-empty" hidden>
 <div class="w-12 h-12 mx-auto rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center"><i class="w-6 h-6" data-lucide="plug-zap"></i></div>
 <h2 class="text-lg font-bold mt-3">Henüz ölçüm yok</h2>
 <p class="text-sm text-slate-500 mt-1">Güç ölçen bir priz ya da sayaç eklediğinde anlık tüketim ve geçmiş burada görünür.</p>
-<a class="nx-tap inline-flex items-center justify-center gap-2 mt-4 px-5 min-h-[44px] rounded-full bg-[#4C7DFF] text-white text-sm font-bold" href="nexus-pair.html"><i class="w-4 h-4" data-lucide="plus"></i>Ölçen priz ekle</a>
+<a class="nx-tap inline-flex items-center justify-center gap-2 mt-4 px-5 min-h-[44px] rounded-full bg-[#4C7DFF] text-white text-sm font-bold" href="nexus-pair.html"><i class="w-4 h-4" data-lucide="plus"></i>Priz ekle</a>
 </section>
 <!-- Masaüstü metrik karoları: yalnızca gerçek ölçümlerden; değer yoksa "—" -->
 <section class="nx-energy-metrics" data-purpose="energy-metrics" id="energy-metrics" aria-label="Özet">
@@ -102,7 +102,7 @@
 <div class="flex gap-2 mt-2">
 <input id="eh-price" type="text" inputmode="decimal" autocomplete="off" placeholder="Örn. 2,50" class="flex-1 px-3 py-2.5 rounded-xl text-sm" style="border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;min-width:0"/>
 <input id="eh-cur" type="text" maxlength="4" autocomplete="off" placeholder="Para birimi" aria-label="Para birimi" class="px-3 py-2.5 rounded-xl text-sm" style="border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;width:6.5rem"/>
-<button class="px-4 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold" id="eh-save" type="button">Kaydet</button>
+<button class="px-4 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold inline-flex items-center justify-center gap-1.5" id="eh-save" type="button"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Kaydet</button>
 </div>
 <p class="text-sm mt-3" id="eh-cost" aria-live="polite"></p>
 <p class="text-xs text-slate-400 mt-1">Tahmini maliyet; fatura değildir. Fiyat yalnızca bu cihazda saklanır.</p>
@@ -110,10 +110,12 @@
 </div>
 </section><!-- Dışa aktarma: yalnızca gerçek güç okuması olan cihaz varsa görünür -->
 <div class="flex flex-wrap gap-2 mb-6" id="export-row" data-purpose="energy-export" style="display:none">
-<button class="flex-1 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold" id="export-csv" type="button">CSV olarak dışa aktar</button>
-<button class="flex-1 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold" id="export-json" type="button">JSON olarak dışa aktar</button>
+<button class="flex-1 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold inline-flex items-center justify-center gap-1.5" id="export-csv" type="button"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/><path stroke-linecap="round" d="M12 15V3"/></svg>CSV olarak dışa aktar</button>
+<button class="flex-1 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold inline-flex items-center justify-center gap-1.5" id="export-json" type="button"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/><path stroke-linecap="round" d="M12 15V3"/></svg>JSON olarak dışa aktar</button>
 <p class="text-xs text-slate-400 w-full mt-1" id="export-note"></p>
 </div>
+<!-- Masaüstünde sağ kolon bağımsız akar; mobilde display:contents ile eski sıra korunur. -->
+<div class="nx-energy-side-flow">
 <!-- İzleme Planı: kullanıcı kararlı hedef + gerçek ölçümlerden ilerleme + asistan köprüsü -->
 <section class="bg-white rounded-3xl card-shadow p-5 mb-6" data-purpose="plan-card" id="plan-card">
   <div class="flex items-center gap-3 mb-3">
@@ -125,12 +127,13 @@
   <div id="plan-card-body"></div>
 </section>
 <!-- Strategy list -->
-<h2 class="text-lg font-bold mb-3">Tasarruf Stratejileri</h2>
+<h2 class="text-lg font-bold mb-3" data-purpose="strategy-heading">Tasarruf Stratejileri</h2>
 <section class="space-y-3" data-purpose="strategy-list">
 <!-- Stratejiler kullanıcının cihazlarına göre energy-strategies.js ile çizilir; cihaz yoksa dürüst boş durum -->
 </section>
+</div>
 <!-- Feedback shortcut -->
-<a class="nx-tap-t nx-tap-b flex items-center justify-center gap-2 text-sm font-medium text-slate-400 mt-8" data-purpose="feedback-link" href="nexus-feedback.html">
+<a class="nx-tap-t nx-tap-b min-h-[40px] py-2 flex items-center justify-center gap-2 text-sm font-medium text-slate-400 mt-8" data-purpose="feedback-link" href="nexus-feedback.html">
 <i class="w-4 h-4" data-lucide="message-circle"></i>Bir sorun mu var? Geri bildirim gönder
 </a>
 </main>
@@ -559,7 +562,9 @@
       // geçmişi olmayan kullanıcıda sol kolon boş kalıp stratejiler sağ kolona sıkışıyordu).
       var empty = !hasHistory;
       var card = document.getElementById('energy-empty');
-      if (card) card.hidden = !!meters; // priz prompt'u yalnız güç ölçer yoksa gösterilir
+      // Geçmiş varsa "henüz ölçüm yok" denemez; cihaz sonradan kaldırılmış olsa bile
+      // gerçek geçmiş görünür kalır ve prompt geçmişin altına düşmez.
+      if (card) card.hidden = hasHistory || meters;
       document.documentElement.classList.toggle('nx-energy-empty', empty);
       document.documentElement.classList.toggle('nx-energy-has-meters', meters);
       var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#ffffff">
@@ -116,15 +116,11 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
-    @media (min-width: 760px) {
-      /* Sabit genişlikli sütunlar: Soket, Anahtar vb. tüm gruplar aynı sütun çizgilerinde hizalanır
-         (auto-fit az ürünlü grupları geniş aralıkla yayıp hizayı bozuyordu). */
-      .product-grid {
-        grid-template-columns: repeat(auto-fill, 112px);
-        justify-content: start;
-      }
-      .catalog-group-title { text-align: left; padding-left: 0.25rem; }
+    html:is(.nx-desk, .nx-tab) .product-grid {
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      justify-content: start;
     }
+    html:is(.nx-desk, .nx-tab) .catalog-group-title { text-align: left; padding-left: 0.25rem; }
     /* Tüm karolar üstten başlar; ad satırı sayısı farklı olsa da görseller ve adlar aynı hizada kalır */
     .product-tile { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; }
     .product-name { min-height: 42px; }
@@ -234,7 +230,7 @@
   <script src="supported-devices.js"></script>
   <script src="lan-connectors.js"></script>
 </head>
-<body class="bg-dashboard-gradient text-slate-900 h-screen flex flex-col overflow-hidden">
+<body class="bg-dashboard-gradient text-slate-900 h-[100dvh] flex flex-col overflow-hidden">
 
   <!-- Header -->
   <header id="int-header" class="pt-14 pb-4 px-5 flex items-center justify-between nx-hdr-blend z-50 relative">
@@ -266,7 +262,10 @@
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <i class="w-5 h-5 text-slate-400" data-lucide="search"></i>
         </div>
-        <input id="catalog-search" type="text" class="catalog-search-pill w-full rounded-full py-3 pl-11 pr-4 text-sm font-medium text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#4C7DFF] transition-shadow" placeholder="Cihaz ara" aria-label="Cihaz ara" />
+        <input id="catalog-search" type="text" class="catalog-search-pill w-full rounded-full py-3 pl-11 pr-10 text-sm font-medium text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#4C7DFF] transition-shadow" placeholder="Cihaz ara" aria-label="Cihaz ara" />
+        <button id="catalog-search-clear" type="button" aria-label="Aramayı temizle" class="hidden absolute inset-y-0 right-0 pr-3 items-center text-slate-500 active:scale-90 transition-transform">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" stroke-linecap="round" stroke-linejoin="round"/><path d="m6 6 12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -308,10 +307,11 @@
       <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-3">
         <i class="w-7 h-7" data-lucide="alert-triangle"></i>
       </div>
-      <p class="text-slate-800 font-bold text-lg">Cihaz Bulunamadı</p>
-      <p class="text-slate-500 text-sm mt-1 mb-5 text-center">Ağda bu cihaz bulunamadı. Cihazı Wi-Fi'a bağlayıp tekrar dene; bağlanmadan ana sayfaya eklenmez.</p>
-      <button class="w-full bg-[#4C7DFF] text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" onclick="hideOverlay()">Tamam</button>
-      <button class="w-full text-[#4C7DFF] font-semibold py-3 mt-1" onclick="hideOverlay(); window.location.href='nexus-setup-code.html';">Kurulum koduyla ekle</button>
+      <p id="loading-notfound-title" class="text-slate-800 font-bold text-lg">Cihaz Bulunamadı</p>
+      <p id="loading-notfound-desc" class="text-slate-500 text-sm mt-1 mb-5 text-center">Ağda bu cihaz bulunamadı. Cihazı Wi-Fi'a bağlayıp tekrar dene; bağlanmadan ana sayfaya eklenmez.</p>
+      <button class="w-full inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" onclick="hideOverlay()"><i class="w-4 h-4" data-lucide="check"></i>Tamam</button>
+      <button class="w-full inline-flex items-center justify-center gap-2 text-[#4C7DFF] font-semibold py-3 mt-1" onclick="hideOverlay(); window.location.href='nexus-setup-code.html';"><i class="w-4 h-4" data-lucide="hash"></i>Kurulum koduyla ekle</button>
+      <button class="w-full inline-flex items-center justify-center gap-2 text-slate-600 font-semibold py-2.5 mt-1" onclick="hideOverlay(); window.location.href='nexus-pair.html';"><i class="w-4 h-4" data-lucide="plus"></i>Cihaz Ekle</button>
       <button class="w-full text-slate-500 font-medium py-3 mt-1" onclick="hideOverlay()">Vazgeç</button>
     </div>
   </div>

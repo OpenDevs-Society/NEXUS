@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -65,15 +65,15 @@
 <section class="bg-white rounded-3xl menu-container-shadow p-5 mb-5" data-purpose="web-address">
 <p class="text-sm font-semibold text-slate-500 mb-2">Hesap ve indirme sitesi</p>
 <div class="flex items-center justify-between gap-3 bg-slate-50 rounded-xl px-3 py-3">
-<span class="min-w-0 font-bold text-sm text-[#4C7DFF] truncate" id="web-url" data-url="https://nexus-smarthome.pages.dev">nexus-smarthome.pages.dev</span>
-<button aria-label="Bağlantıyı kopyala" class="nx-tap text-slate-400 flex-shrink-0" id="copy-icon" onclick="copyUrl()">
+<span class="min-w-0 font-bold text-[13px] text-[#4C7DFF] break-all" id="web-url" data-url="https://nexus-smarthome.pages.dev">nexus-smarthome.pages.dev</span>
+<button aria-label="Bağlantıyı kopyala" class="nx-tap w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-400 flex-shrink-0" id="copy-icon" onclick="copyUrl()">
 <i class="w-5 h-5" data-lucide="copy"></i>
 </button>
 </div>
 <p class="hidden text-xs text-emerald-500 font-semibold mt-2" id="copied-note">Bağlantı kopyalandı</p>
 </section>
 <!-- Try it now: opens the real assistant -->
-<a class="block w-full bg-[#4C7DFF] text-white text-center font-bold py-4 rounded-2xl shadow-md active:scale-[0.98] transition-transform mb-8" href="nexus-chat.html">Sohbeti Şimdi Dene</a>
+<a class="flex items-center justify-center gap-2 w-full bg-[#4C7DFF] text-white text-center font-bold py-4 rounded-2xl shadow-md active:scale-[0.98] transition-transform mb-8" href="nexus-chat.html"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Sohbeti Şimdi Dene</a>
 <!-- Feature list -->
 <section class="bg-white rounded-3xl menu-container-shadow p-5 space-y-4" data-purpose="web-features">
 <div class="flex items-center gap-4">

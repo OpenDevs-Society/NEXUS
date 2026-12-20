@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
   <title>NEXUS — Senaryo Ayarları</title>
   <link href="css/tailwind.css" rel="stylesheet"/><link href="css/nexus-ui.css" rel="stylesheet"/>
   <script src="auth.js"></script>
@@ -121,10 +121,12 @@
 
     <!-- Butonlar -->
     <div class="space-y-3 pt-2">
-      <button onclick="saveScenario()" class="w-full bg-[#4C7DFF] text-white py-4 rounded-2xl font-bold active:scale-95 transition-transform shadow-md shadow-blue-200">
+      <button onclick="saveScenario()" class="w-full inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white py-4 rounded-2xl font-bold active:scale-95 transition-transform shadow-md shadow-blue-200">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>
         Kaydet
       </button>
-      <button id="delete-scenario-button" type="button" onclick="deleteScenario()" class="hidden w-full bg-red-50 text-red-600 py-4 rounded-2xl font-bold active:scale-95 transition-transform border border-red-100">
+      <button id="delete-scenario-button" type="button" onclick="deleteScenario()" class="hidden w-full inline-flex items-center justify-center gap-2 bg-red-50 text-red-600 py-4 rounded-2xl font-bold active:scale-95 transition-transform border border-red-100">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V4h8v2"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 6l-1 14H6L5 6"/></svg>
         Senaryoyu Sil
       </button>
     </div>

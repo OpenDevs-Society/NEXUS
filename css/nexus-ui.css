@@ -1,5 +1,5 @@
 /* Vurgu rengi: varsayılan marka mavisi; theme.js Ayarlar'daki seçime göre html üzerinde değiştirir. */
-:root { --nx-accent: #4C7DFF; --nx-accent-rgb: 76 125 255; --nx-accent-rgbc: 76,125,255; --nx-accent-press: #3F6FFF; }
+:root { --nx-accent: #4C7DFF; --nx-accent-rgb: 76 125 255; --nx-accent-rgbc: 76,125,255; --nx-accent-press: #3F6FFF; --nx-accent-text: #2452D9; --nx-accent-dark-text: #93B4FF; }
 
 /*
  * NEXUS UI — ortak tasarım katmanı
@@ -20,6 +20,10 @@
  * olur. İç bileşenlerin kendi yatay şeritleri (odaçipli vb.) etkilenmez.
  */
 html { overflow-x: hidden; }
+@supports (min-height: 100dvh) {
+  .min-h-screen { min-height: 100dvh; }
+  .h-screen { height: 100dvh; }
+}
 
 :root {
   --nx-primary: var(--nx-accent,#4C7DFF);
@@ -38,7 +42,7 @@ html { overflow-x: hidden; }
   --nx-surface-2: #F4F5FA;
   --nx-text: #0F172A;
   --nx-text-2: #334155;
-  --nx-muted: #64748B;
+  --nx-muted: #475569;
   --nx-border: #E6E8F0;
   --nx-danger: #E5484D;
 
@@ -62,7 +66,7 @@ html.dark {
   --nx-surface-2: #273449;
   --nx-text: #F1F5F9;
   --nx-text-2: #CBD5E1;
-  --nx-muted: #94A3B8;
+  --nx-muted: #CBD5E1;
   --nx-border: rgba(148, 163, 184, 0.18);
   --nx-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
@@ -132,22 +136,25 @@ html:not(.dark) footer[class*="bg-white/"] {
 /* Sayfa geçişlerinde titreme/flaş olmaması için body animasyonu kapalıdır */
 html { scrollbar-gutter: stable; }
 
-/* Okunabilirlik tabanı: 10px ve altı metin kullanılmaz. */
+/* Okunabilirlik tabanı: 12px altındaki ikincil metinler büyütülür, açık temada 4.5:1 kontrastı aşar. */
 .text-\[9px\],
-.text-\[10px\] {
-  font-size: 11px !important;
-  line-height: 1.35 !important;
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
 }
 
-/* Açık temada açık gri ikincil metinler 4.5:1 kontrastı geçsin. */
+/* Açık temada ikincil metinler lila/beyaz yüzeylerin tümünde WCAG AA (>= 4.5:1) kontrastını geçsin. */
 html:not(.dark) .text-slate-400,
-html:not(.dark) .text-gray-400 {
-  color: #5B6B7F;
+html:not(.dark) .text-gray-400,
+html:not(.dark) .text-slate-500,
+html:not(.dark) .text-gray-500 {
+  color: #475569;
 }
 html:not(.dark) .placeholder-slate-400::placeholder,
 html:not(.dark) input::placeholder,
 html:not(.dark) textarea::placeholder {
-  color: #7C8799;
+  color: #5B6B7F;
 }
 
 /* ---------- Odak / erişilebilirlik ---------- */
@@ -312,7 +319,8 @@ html.dark .nx-sheet-head .nx-sheet-ico { color: #8fb0ff; }
 }
 html.dark .nx-full { background: linear-gradient(180deg, #020617 0%, #0f172a 100%) !important; }
 .nx-full > * { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
-.nx-full-head { position: relative; flex: none; display: flex; align-items: center; padding: 56px 0 18px; }
+.nx-full-head { position: relative; flex: none; display: flex; align-items: center; padding: max(56px, calc(env(safe-area-inset-top, 0px) + 14px)) 0 18px; }
+html.nx-desk .nx-full-head { padding-top: max(32px, var(--nx-safe-top, 0px)); }
 .nx-full-back { display: inline-flex; padding: 4px; margin-left: -4px; border: 0; background: none; color: #334155; cursor: pointer; }
 html.dark .nx-full-back { color: #e2e8f0; }
 .nx-full-back svg { width: 28px; height: 28px; }
@@ -326,6 +334,7 @@ html.dark .nx-full-lead { color: #94a3b8; }
 html.dark .nx-full-card { background: #1e293b; border-color: #334155; }
 .nx-full-foot { position: sticky; bottom: 0; margin-top: auto !important; padding-top: 16px; }
 .nx-full-foot > button { width: 100%; }
+#rooms-modal .nx-full-foot > button { width: auto; flex: none; }
 /* Masaüstü: pencere sayfa sütununu doldurur (kenar çubuğu açık kalır); masaüstünün ortalanmış kart kuralları uygulanmaz. */
 html.nx-desk:not(.nx-desk-auth) body .nx-full.nx-full.nx-full {
   left: var(--side) !important; right: 0 !important; top: 0 !important; bottom: 0 !important;
@@ -385,20 +394,20 @@ html.dark img[src*="assets/products/"]:not(.catalog-img) {
 /* ---------- Okunabilirlik (açık tema, WCAG AA'ya yakın) ----------
    Açık lavanta zeminde marka mavisi/camgöbeği ve 500/600 tonlu durum renkleri 3:1 altında kalıyordu. */
 html:not(.dark) .text-nexusPurple,
-html:not(.dark) .text-nexus-purple { color: #3358D4; }
+html:not(.dark) .text-nexus-purple { color: var(--nx-accent-text, #3358D4); }
 /* NOT: Bu kuralin onceki hâlindeki ucuncu secici (.text-\[\var(--nx-accent,#4C7DFF)\])
    gecersiz escape icerdigi icin tarayici kuralin TAMAMINI atmisti; text-nexusPurple /
    text-nexus-purple duzeltmesi de bu yuzden hic calismiyordu. Artik gecerli secicilerle. */
 /* Marka mavisi arbitrary metinler (text-[#4C7DFF]) — çipler, linkler, ikon butonlar */
-html:not(.dark) [class~="text-[#4C7DFF]"] { color: #3358D4; }
+html:not(.dark) [class~="text-[#4C7DFF]"] { color: var(--nx-accent-text, #3358D4); }
 html:not(.dark) .text-nexusCyan { color: #0E7490; }
 html:not(.dark) .text-amber-600 { color: #b45309; }
 html:not(.dark) .text-emerald-500 { color: #047857; }
 html:not(.dark) .text-red-500 { color: #dc2626; }
 /* Alt menu etiketleri inline style ile renklendigi icin CSS'i ezer; !important gerekir.
-   Aktif sekme marka mavisi, pasif sekme koyulastirilmis gri (lavanta zemin uzerinde 4.5:1). */
+   Aktif sekme marka vurgu rengi, pasif sekme koyulastirilmis gri (lavanta zemin uzerinde 4.5:1). */
 html:not(.dark) nav[data-purpose="bottom-nav"] a { color: #55657A !important; }
-html:not(.dark) nav[data-purpose="bottom-nav"] a[aria-current="page"] { color: #3358D4 !important; }
+html:not(.dark) nav[data-purpose="bottom-nav"] a[aria-current="page"] { color: var(--nx-accent-text, #3358D4) !important; }
 /* Açık gri çipler (bg-slate-100) üzerindeki soluk metinler (örn. "Off" rozeti, "Guide" badge) */
 html:not(.dark) .bg-slate-100.text-slate-400,
 html:not(.dark) .bg-slate-100 .text-slate-400,
@@ -408,14 +417,14 @@ html:not(.dark) .bg-slate-100 .text-slate-500 { color: #55657A; }
 html:not(.dark) .leaflet-control-attribution { color: #5B6B7F !important; }
 /* Beyaz yazılı marka degradesi: uç rengi koyulaştır, alt yazıyı tam beyaz yap */
 .nexus-gradient-bg, .gradient-button, .nexus-cta, .bg-billing-hero {
-  background-image: linear-gradient(135deg, #3366F0 0%, var(--nx-cyan-deep,#0E7FA6) 100%) !important;
+  background-image: linear-gradient(135deg, var(--nx-accent-press, #3366F0) 0%, var(--nx-accent-grad-end, var(--nx-cyan-deep,#0E7FA6)) 100%) !important;
 }
 .bg-billing-hero .text-white\/85 { color: #ffffff; }
 
 /* Alt menü: koyu temada da etkin sekme net görünsün */
 html.dark nav[data-purpose="bottom-nav"] a[aria-current="page"],
 html.dark nav[data-purpose="bottom-nav"] a.text-\[\var(--nx-accent,#4C7DFF)\] {
-  color: #7FA2FF !important;
+  color: var(--nx-accent-dark-text, #7FA2FF) !important;
 }
 
 /* Kaydırılabilir yatay chip listelerinde kenar yumuşatma */
@@ -509,13 +518,14 @@ html.dark .border-slate-200\/60 { border-color: rgba(148, 163, 184, 0.14) !impor
 /* ---------- Alt menü okunabilirliği ---------- */
 nav[data-purpose="bottom-nav"] a span { font-size: 12px !important; line-height: 1 !important; }
 html.dark nav[data-purpose="bottom-nav"] a[aria-current="false"] { color: #94A3B8 !important; }
-html.dark nav[data-purpose="bottom-nav"] a[aria-current="page"] { color: #7FA2FF !important; }
+html.dark nav[data-purpose="bottom-nav"] a[aria-current="page"] { color: var(--nx-accent-dark-text, #7FA2FF) !important; }
 
 .nexus-shadow { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
 html.dark .nexus-shadow { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
 .text-emerald-700 { color: #047857; }
 html.dark .text-emerald-700 { color: #34d399; }
 .min-h-\[40px\] { min-height: 40px; }
+.min-h-40 { min-height: 10rem; }
 .text-\[\var(--nx-accent-press,#3F6FFF)\] { color: var(--nx-accent-press,#3F6FFF); }
 html.dark .dark\:text-\[\#93b4ff\] { color: #93b4ff; }
 
@@ -536,6 +546,11 @@ header.pt-14 { padding-top: 3rem; padding-bottom: 1rem; }
 header.pt-12, header.pt-14 { min-height: var(--nx-header-h, 108px); }
 /* Yan boşluk: sayfa başlıkları px-4/px-5/px-6 karışıktı; başlık/geri satırı ekranlar arası yatayda kaymasın diye hepsi 20px (px-5, baskın değer). */
 header.pt-12, header.pt-14 { padding-left: 1.25rem; padding-right: 1.25rem; }
+html:not(.nx-desk) header.pt-12,
+html:not(.nx-desk) header.pt-14 {
+  padding-top: max(3rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+  min-height: calc(var(--nx-header-h, 108px) + env(safe-area-inset-top, 0px));
+}
 
 /* ---------- Tutarlı odak göstergesi ----------
    Tarayıcının varsayılan keskin odak çizgileri yerine tüm form alanlarında
@@ -562,6 +577,7 @@ html.dark input:focus-visible, html.dark textarea:focus-visible, html.dark selec
 .nx-sel-btn.hidden { display: none; }
 /* Saat alanı: saat ve dakika düğmeleri yan yana, ortalı, okşuz (nexus-select.js enhanceTime) */
 .nx-time .nx-sel-btn { justify-content: center; text-align: center; padding-left: 4px; padding-right: 4px; }
+@media (pointer: coarse) { .nx-time .nx-sel-btn { min-width: 44px; min-height: 44px; } }
 .nx-time .nx-sel-chev { display: none; }
 .nx-sel-btn:disabled { opacity: .55; cursor: not-allowed; }
 .nx-sel-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -782,6 +798,16 @@ header > .p-1.-ml-1 { width: 44px; height: 44px; padding: 0; margin-left: -10px;
 header > .p-1.-ml-1 svg, header > .p-1.-ml-1 i { width: 28px; height: 28px; font-size: 28px; }
 header:has(> .p-1.-ml-1) > .p-1.-mr-1 { width: 44px; height: 44px; padding: 0; margin-right: -10px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 header:has(> .p-1.-ml-1) > .p-1.-mr-1 svg, header:has(> .p-1.-ml-1) > .p-1.-mr-1 i { width: 24px; height: 24px; font-size: 24px; }
+#int-header > div:first-child > .p-1.-ml-1 { width: 44px; height: 44px; padding: 0; margin-left: -10px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+#int-header > div:first-child > .p-1.-ml-1 svg, #int-header > div:first-child > .p-1.-ml-1 i { width: 28px; height: 28px; font-size: 28px; }
+header.pt-12, header.pt-14 { box-sizing: border-box; }
+nav[data-purpose="bottom-nav"] a { min-height: 44px; height: auto !important; padding-top: 3px; padding-bottom: 3px; }
+html.dark[data-nx-page="map"] .nx-notice--warn {
+  --nx-n-bg: rgba(30, 41, 59, 0.96);
+  --nx-n-bd: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+}
 /* ---------- Üst başlık zemini: sayfa zeminiyle bütün ----------
    Beyaz ya da düz renkli bir bant lila/koyu degrade zeminden ayrışıyordu. Başlık sayfa renginde yarı saydam durur;
    yapışkan başlıkta arkasından geçen içerik bulanık görünür. */
@@ -805,48 +831,65 @@ html.dark :is(.bg-dashboard-gradient, .bg-gradient-custom, .bg-miniapp-gradient,
 .bg-rose-50.text-rose-600, .bg-rose-50 .text-rose-600 { color: #be123c; }
 
 /* >>> accent-overrides (scripts/build-accent-css.mjs ile üretilir; elle düzenlemeyin) */
-html .border-\[\#4C7DFF\]{border-color:rgb(var(--nx-accent-rgb) /var(--tw-border-opacity,1))}
+html .border-\[\#4C7DFF\]{border-color:rgb(var(--nx-accent-rgb))}
 html .border-\[\#4C7DFF\]\/10{border-color:rgb(var(--nx-accent-rgb) / .1)}
 html .border-\[\#4C7DFF\]\/20{border-color:rgb(var(--nx-accent-rgb) / .2)}
-html .border-nexus-purple{border-color:rgb(var(--nx-accent-rgb) /var(--tw-border-opacity,1))}
-html .border-t-\[\#4C7DFF\]{border-top-color:rgb(var(--nx-accent-rgb) /var(--tw-border-opacity,1))}
-html .bg-\[\#4C7DFF\]{background-color:rgb(var(--nx-accent-rgb) /var(--tw-bg-opacity,1))}
-html .bg-\[\#4C7DFF\]\/10{background-color:rgb(var(--nx-accent-rgb) / .1)}
+html .border-nexus-purple,html .border-nexusPurple{border-color:rgb(var(--nx-accent-rgb))}
+html .border-nexusPurple\/10{border-color:rgb(var(--nx-accent-rgb) / .1)}
+html .border-nexusPurple\/20{border-color:rgb(var(--nx-accent-rgb) / .2)}
+html .border-nexusPurple\/30{border-color:rgb(var(--nx-accent-rgb) / .3)}
+html .border-t-\[\#4C7DFF\]{border-top-color:rgb(var(--nx-accent-rgb))}
+html .bg-\[\#4C7DFF\]{background-color:rgb(var(--nx-accent-rgb))}
 html .bg-\[\#4C7DFF\]\/5{background-color:rgb(var(--nx-accent-rgb) / .05)}
-html .bg-nexus-purple{background-color:rgb(var(--nx-accent-rgb) /var(--tw-bg-opacity,1))}
+html .bg-\[\#4C7DFF\]\/10{background-color:rgb(var(--nx-accent-rgb) / .1)}
+html .bg-nexus-purple{background-color:rgb(var(--nx-accent-rgb))}
 html .bg-nexus-purple\/10{background-color:rgb(var(--nx-accent-rgb) / .1)}
-html .from-\[\#4C7DFF\]{--tw-gradient-from:rgb(var(--nx-accent-rgb)) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--nx-accent-rgb) / 0) var(--tw-gradient-to-position)}
-html .from-nexus-purple{--tw-gradient-from:rgb(var(--nx-accent-rgb)) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--nx-accent-rgb) / 0) var(--tw-gradient-to-position)}
-html .text-\[\#4C7DFF\]{color:rgb(var(--nx-accent-rgb) /var(--tw-text-opacity,1))}
-html .text-nexus-purple{color:rgb(var(--nx-accent-rgb) /var(--tw-text-opacity,1))}
+html .bg-nexusPurple{background-color:rgb(var(--nx-accent-rgb))}
+html .bg-nexusPurple\/5{background-color:rgb(var(--nx-accent-rgb) / .05)}
+html .bg-nexusPurple\/10{background-color:rgb(var(--nx-accent-rgb) / .1)}
+html .from-\[\#4C7DFF\]{--tw-gradient-from:rgb(var(--nx-accent-rgb))}
+html .text-\[\#4C7DFF\]{color:rgb(var(--nx-accent-rgb))}
+html .text-nexus-purple{color:rgb(var(--nx-accent-rgb))}
+html .text-nexusPurple{color:rgb(var(--nx-accent-rgb))}
+html .decoration-nexusPurple\/30{text-decoration-color:rgb(var(--nx-accent-rgb) / .3)}
 html .accent-\[\#4C7DFF\]{accent-color:rgb(var(--nx-accent-rgb))}
-html .shadow-\[0_0_8px_rgba\(76\2c 125\2c 255\2c 0\.35\)\]{--tw-shadow:0 0 8px rgb(var(--nx-accent-rgb) / .35)}
-html .shadow-\[\#4C7DFF\]\/20{--tw-shadow-color:rgb(var(--nx-accent-rgb) / .2)}
-html .shadow-\[\#4C7DFF\]\/30{--tw-shadow-color:rgb(var(--nx-accent-rgb) / .3)}
-html .ring-\[\#4C7DFF\]\/30{--tw-ring-color:rgb(var(--nx-accent-rgb) / .3)}
-html .ring-nexus-purple{--tw-ring-color:rgb(var(--nx-accent-rgb) /var(--tw-ring-opacity,1))}
-html .custom-gradient-border:before{background:linear-gradient(90deg,rgb(var(--nx-accent-rgb)),#22d3ee,rgb(var(--nx-accent-rgb)))}
-html .nexus-cta{background:linear-gradient(135deg,rgb(var(--nx-accent-rgb)),#22d3ee)}
-html .wheel-item.selected{color:rgb(var(--nx-accent-rgb))}
-html .hover\:border-\[\#4C7DFF\]:hover{border-color:rgb(var(--nx-accent-rgb) /var(--tw-border-opacity,1))}
-html .hover\:text-\[\#4C7DFF\]:hover{color:rgb(var(--nx-accent-rgb) /var(--tw-text-opacity,1))}
-html .focus\:border-\[\#4C7DFF\]:focus{border-color:rgb(var(--nx-accent-rgb) /var(--tw-border-opacity,1))}
-html .focus\:ring-\[\#4C7DFF\]:focus{--tw-ring-color:rgb(var(--nx-accent-rgb) /var(--tw-ring-opacity,1))}
+html .shadow-\[0_0_8px_rgba\(76\,125\,255\,0\.35\)\]{--tw-shadow:0 0 8px var(--tw-shadow-color,rgb(var(--nx-accent-rgb) / 0.35))}
+html .shadow-\[\#4C7DFF\]\/20{--tw-shadow-color:rgb(var(--nx-accent-rgb) / 0.2)}
+html .shadow-\[\#4C7DFF\]\/30{--tw-shadow-color:rgb(var(--nx-accent-rgb) / 0.3)}
+html .ring-\[\#4C7DFF\]{--tw-ring-color:rgb(var(--nx-accent-rgb))}
+html .ring-\[\#4C7DFF\]\/40{--tw-ring-color:rgb(var(--nx-accent-rgb) / .4)}
+html .ring-nexus-purple{--tw-ring-color:rgb(var(--nx-accent-rgb))}
+html :is(:where(.group):focus-within .group-focus-within\:text-\[\#4C7DFF\]){color:rgb(var(--nx-accent-rgb))}
+html :is(:where(.group):active .group-active\:text-\[\#4C7DFF\]){color:rgb(var(--nx-accent-rgb))}
+html :is(:where(.peer):checked~.peer-checked\:bg-\[\#4C7DFF\]),html :is(:where(.peer):checked~.peer-checked\:bg-nexusPurple){background-color:rgb(var(--nx-accent-rgb))}
+@media (hover:hover){html .hover\:bg-nexusPurple\/90:hover{background-color:rgb(var(--nx-accent-rgb) / .9)}}
+@media (hover:hover){html .hover\:text-\[\#4C7DFF\]:hover{color:rgb(var(--nx-accent-rgb))}}
+html .focus\:border-\[\#4C7DFF\]:focus{border-color:rgb(var(--nx-accent-rgb))}
+html .focus\:ring-\[\#4C7DFF\]:focus{--tw-ring-color:rgb(var(--nx-accent-rgb))}
 html .focus\:ring-\[\#4C7DFF\]\/20:focus{--tw-ring-color:rgb(var(--nx-accent-rgb) / .2)}
-html .focus\:ring-nexus-purple:focus{--tw-ring-color:rgb(var(--nx-accent-rgb) /var(--tw-ring-opacity,1))}
-html .group:focus-within .group-focus-within\:text-\[\#4C7DFF\]{color:rgb(var(--nx-accent-rgb) /var(--tw-text-opacity,1))}
-html .peer:checked~.peer-checked\:bg-\[\#4C7DFF\]{background-color:rgb(var(--nx-accent-rgb) /var(--tw-bg-opacity,1))}
-html html.dark .dark\:bg-\[\#4C7DFF\]{background-color:rgb(var(--nx-accent-rgb) /var(--tw-bg-opacity,1))}
-html .shadow-\[0_12px_24px_rgba\(76\2c 125\2c 255\2c 0\.28\)\]{--tw-shadow:0 12px 24px rgb(var(--nx-accent-rgb) / .28)}
 html .focus\:ring-\[\#4C7DFF\]\/30:focus{--tw-ring-color:rgb(var(--nx-accent-rgb) / .3)}
-html .group:active .group-active\:text-\[\#4C7DFF\]{color:rgb(var(--nx-accent-rgb) /var(--tw-text-opacity,1))}
+html.dark .dark\:border-nexusPurple\/20{border-color:rgb(var(--nx-accent-rgb) / .2)}
+html.dark .dark\:bg-nexusPurple\/10{background-color:rgb(var(--nx-accent-rgb) / .1)}
+html .custom-gradient-border:before{background:linear-gradient(90deg,rgb(var(--nx-accent-rgb)),var(--nx-accent-grad-end, #22d3ee),rgb(var(--nx-accent-rgb)))}
+html .nexus-cta{background:linear-gradient(135deg,rgb(var(--nx-accent-rgb)) 0%,var(--nx-accent-grad-end, #22d3ee) 100%)}
+html .wheel-item.selected{color:rgb(var(--nx-accent-rgb))}
 /* <<< accent-overrides */
 
 /* Yatay telefon (alçak ekran, #84): alt menü görünür yüksekliğin ~%18'ini yiyordu; simge + etiket yan yana, ince şerit. */
 @media (orientation: landscape) and (max-height: 500px) {
-  nav[data-purpose="bottom-nav"] { height: calc(2.75rem + env(safe-area-inset-bottom)) !important; padding-top: 0 !important; padding-bottom: max(0rem, env(safe-area-inset-bottom)) !important; }
-  nav[data-purpose="bottom-nav"] a { flex-direction: row !important; gap: 6px !important; width: auto !important; min-width: 44px; height: 40px !important; padding: 0 12px; }
-  nav[data-purpose="bottom-nav"] a svg, nav[data-purpose="bottom-nav"] a i { width: 20px !important; height: 20px !important; }
+  html:not(.nx-desk) header.pt-12,
+  html:not(.nx-desk) header.pt-14 {
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 0.5rem !important;
+    min-height: calc(3.25rem + env(safe-area-inset-top, 0px)) !important;
+  }
+  html:not(.nx-desk) footer.shrink-0[class*="pb-[34px]"] {
+    padding-top: 0.5rem !important;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html:not(.nx-desk) nav[data-purpose="bottom-nav"] { height: calc(2.75rem + env(safe-area-inset-bottom)) !important; padding-top: 0 !important; padding-bottom: max(0rem, env(safe-area-inset-bottom)) !important; }
+  html:not(.nx-desk) nav[data-purpose="bottom-nav"] a { flex-direction: row !important; gap: 6px !important; width: auto !important; min-width: 44px; height: 40px !important; padding: 0 12px; }
+  html:not(.nx-desk) nav[data-purpose="bottom-nav"] a svg, html:not(.nx-desk) nav[data-purpose="bottom-nav"] a i { width: 20px !important; height: 20px !important; }
 }
 /* Asistan modları: input üstünde yatay kayan seçim çipleri */
 .nx-modes { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -935,10 +978,15 @@ html.dark .slider:before, html.dark .toggle-dot, html.dark [class*="peer-checked
       WIDE) akıcı taban/tavan kullanır; diğer sayfalar okunur sütunda kalır ama o da akıcı:
       820px taban, ekran büyüdükçe 1120px tavana kadar. Başlık ve alt eylem çubuğu aynı
       değişkeni kullandığı için hizalı kalır. */
-html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(820px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1120px); }
-/* Masaüstünde dolu birincil butonlar tam genişliğe yayılmasın (formlar ve alt çubuk). */
+html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(min(820px, calc(100vw - var(--side) - 2 * var(--gutter))), calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1120px); }
+/* Masaüstünde dolu birincil butonlar form sayfalarında ortalanmış 440px sütunda durur;
+   modal/alt çekmece içinde giriş alanıyla aynı tam genişliği alır. */
 html.nx-desk:not(.nx-desk-auth) :is(button, a):is([class~="w-full"]):is([class~="bg-[#4C7DFF]"], [class~="bg-[var(--nx-accent,#4C7DFF)]"], [class~="bg-nexus-primary"], [class~="bg-nexus-purple"], [class~="bg-nexusPurple"], .nexus-cta, .nexus-gradient-bg, .gradient-button) {
-  max-width: 360px; margin-left: auto; margin-right: auto;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  max-width: 440px; margin-left: auto; margin-right: auto;
+}
+html.nx-desk:not(.nx-desk-auth) :is(#input-sheet, #member-sheet, #checkout-sheet, #checkout-embed, #confirm-modal, .nx-desk-sheet, [role="dialog"]) :is(button, a):is([class~="w-full"]):is([class~="bg-[#4C7DFF]"], [class~="bg-[var(--nx-accent,#4C7DFF)]"], [class~="bg-nexus-primary"], [class~="bg-nexus-purple"], [class~="bg-nexusPurple"], .nexus-cta, .nexus-gradient-bg, .gradient-button) {
+  max-width: none !important; width: 100% !important;
 }
 
 /* 5) Ana sayfa cihaz kartı: gerçek durum + tek dokunuşluk güç düğmesi.
@@ -1047,9 +1095,7 @@ html body .catalog-toolbar > .flex { flex-wrap: wrap; row-gap: 12px; }
 html body .catalog-toolbar > .flex > .relative { width: 100% !important; max-width: none !important; flex: 1 0 100%; }
 html body .product-name { font-size: 12px !important; line-height: 1.2 !important; font-weight: 600 !important; }
 html.dark body .product-tile img.catalog-img { background: #F1F5F9 !important; border-radius: 18px; padding: 6px; box-sizing: border-box; filter: none !important; }
-@media (min-width: 760px) {
-  html body .product-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important; }
-}
+html:is(.nx-desk, .nx-tab) body .product-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important; }
 
 /* 18) Cihaz Kurulumu: dev logo yerine konu simgesi; 8 haneli kod 4-4 gruplanır (okunur ve kontrol edilir). */
 .nx-code-icon { width: 72px; height: 72px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--nx-primary-soft, #ECF1FF); color: var(--nx-primary, #3366F0); }
@@ -1088,6 +1134,10 @@ html.dark .nx-sel-badge { background: #ffffff; color: #416ad9; color: color-mix(
 
 /* 24) Alt CTA bantları: sayfadan farklı tonda düz şerit oluşturuyordu (açık ve koyu temada).
        Bant kaldırılır; içerik ile buton arasında yalnızca yumuşak bir geçiş kalır. */
+/* Yatay konumda veya alçak ekranda alt CTA şeridi safe-area ile sıkışmasın */
+html:not(.nx-desk) footer.shrink-0[class*="pb-[34px]"] {
+  padding-bottom: max(20px, calc(12px + env(safe-area-inset-bottom, 0px))) !important;
+}
 footer.shrink-0[class*="pb-[34px]"] {
   background: linear-gradient(to top, rgba(255,255,255,.55), rgba(255,255,255,0)) !important;
   border-top-color: transparent !important;
@@ -1132,15 +1182,23 @@ html.nx-desk[data-nx-page="chat"] #assistant-modes { max-width: 760px; margin-le
       boş "düz" kart görünüyordu (kullanıcı bulgusu). Artık kardeş kartlarla aynı 560px merkezde. */
 html.nx-desk[data-nx-page="plus"] :is([data-purpose="subscription-plans"], [data-purpose="family-card"], [data-purpose="features-card"], [data-purpose="footer-navigation"]) { width: 100%; max-width: 560px !important; margin-left: auto; margin-right: auto; }
 
+/* Enerji sağ akışı: mobilde ve boş durumda kutu üretmez; dolu masaüstü düzeninde
+   geçmişten bağımsız olarak plan + strateji akışını taşır. */
+.nx-energy-side-flow { display: contents; }
+
 /* 29) Enerji (masaüstü): kartlar alt alta mobil liste gibi dizilmesin. Üstte anlık tüketim ve izleme planı
        yan yana, altında tam genişlik geçmiş grafiği ve strateji listesi. */
 html.nx-desk[data-nx-page="energy"] main:has(> [data-purpose="savings-summary"]) {
-  display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: stretch;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: stretch; align-content: start;
 }
 html.nx-desk[data-nx-page="energy"] main:has(> [data-purpose="savings-summary"]) > * { grid-column: 1 / -1; }
 html.nx-desk[data-nx-page="energy"] main > [data-purpose="savings-summary"] { grid-column: 1; grid-row: 3; }
-html.nx-desk[data-nx-page="energy"] main > [data-purpose="plan-card"] { grid-column: 2; grid-row: 3; }
-html.nx-desk[data-nx-page="energy"] main > [data-purpose="plan-card"] .w-full { max-width: none; }
+html.nx-desk[data-nx-page="energy"] main [data-purpose="plan-card"] { grid-column: 2; grid-row: 3; }
+html.nx-desk[data-nx-page="energy"] main [data-purpose="plan-card"] .w-full { max-width: none; }
+/* Geniş kolonda SVG'nin doğal en/boy oranı kartı ve sağ akışı şişirmesin.
+   900px üstünde de grafiği gereksizce büyütmek yerine okunabilir boyutta ortala. */
+html.nx-desk[data-nx-page="energy"] #eh-chart { max-width: 900px; margin-left: auto; margin-right: auto; }
+html.nx-desk[data-nx-page="energy"] #eh-chart svg { display: block; max-height: 420px; }
 
 /* 30) Cihaz Ekle (masaüstü): bilgisayarda kamera ile QR en az kullanılan yol; "Kurulum Kodu" önce gelir. */
 html.nx-desk[data-nx-page="pair"] .nx-pair-methods > .nx-pair-method--qr { order: 2; }
@@ -1153,7 +1211,7 @@ html.nx-desk[data-nx-page="pair"] .nx-pair-methods > .nx-pair-method--qr { order
 
 /* 33) Masaüstü ayar listeleri: etiket ile anahtar arası göz takibini koparmasın; ayar türü
       sayfalar 720 px tabandan başlar, geniş ekranda 960 px tavana kadar akıcı büyür. */
-html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth):is([data-nx-page="settings"], [data-nx-page="account-security"], [data-nx-page="instant-notifications"], [data-nx-page="privacy-mode"], [data-nx-page="dnd"]) { --page-max: clamp(720px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 960px); }
+html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth):is([data-nx-page="settings"], [data-nx-page="account-security"], [data-nx-page="instant-notifications"], [data-nx-page="privacy-mode"], [data-nx-page="dnd"]) { --page-max: clamp(min(720px, calc(100vw - var(--side) - 2 * var(--gutter))), calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 960px); }
 
 /* 34) Ev: üst durum şeridi ve oda başlıkları */
 .nx-status-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 20px; padding: 0 20px; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
@@ -1167,15 +1225,18 @@ html.dark .nx-status-chip { background: #1E293B; color: #E2E8F0; }
 html.nx-desk .nx-status-strip { margin-left: 0; margin-right: 0; padding: 0; -webkit-mask-image: none; mask-image: none; flex-wrap: wrap; }
 .nx-room-head { display: flex; align-items: center; gap: 8px; margin: 8px 2px -4px; font-size: 13px; font-weight: 700; color: #475569; letter-spacing: .01em; }
 .nx-room-head:first-child { margin-top: 0; }
-.nx-room-head span { font-size: 12px; font-weight: 600; color: #64748B; background: rgba(15,23,42,.06); border-radius: 9999px; padding: 1px 8px; }
+.nx-room-head span { font-size: 12px; font-weight: 600; color: #475569; background: rgba(15,23,42,.06); border-radius: 9999px; padding: 1px 8px; }
 html.dark .nx-room-head { color: #CBD5E1; }
 html.dark .nx-room-head span { color: #CBD5E1; background: rgba(255,255,255,.1); }
 
 /* 35) Masaüstü iki bölmeli ayarlar: solda bölüm listesi (yapışkan), sağda akıcı içerik
       (1fr sütun; page-max 1000 px tabandan 1132 px tavana büyüdükçe içerik ~748→880 px). */
 .nx-pane-nav { display: none; }
-html.nx-desk.nx-two-pane:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(1000px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1132px); }
+html.nx-desk.nx-two-pane:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(min(1000px, calc(100vw - var(--side) - 2 * var(--gutter))), calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1132px); }
 html.nx-desk.nx-two-pane main { display: grid !important; grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; align-items: start; justify-content: center; }
+@media (max-width: 1023px) {
+  html.nx-desk.nx-two-pane main { grid-template-columns: 180px minmax(0, 1fr); column-gap: 20px; }
+}
 /* main'in overflow-y:auto'su içeriği sığdığı için kaymayan bir "scrollport" oluşturuyordu;
    sticky buna göre konumlandığı için pane nav document kayınca onunla birlikte kaçıyordu.
    İki bölmeli düzende overflow nötrlenir: asıl kaydıran document olur, nav ona yapışır. */
@@ -1185,7 +1246,7 @@ html.nx-desk.nx-two-pane main > * + * { margin-top: 16px; }
 html.nx-desk.nx-two-pane .nx-pane-nav { display: flex; flex-direction: column; gap: 2px; grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 16px; margin-top: 0 !important; align-self: start; }
 .nx-pane-nav a { display: block; padding: 9px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: #334155; text-decoration: none; }
 .nx-pane-nav a:hover { background: rgba(15,23,42,.05); }
-.nx-pane-nav a.is-active { background: #fff; color: var(--nx-primary); font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+.nx-pane-nav a.is-active { background: #fff; color: var(--nx-accent-text, #2452D9); font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
 .nx-pane-nav a[hidden] { display: none; }
 html.dark .nx-pane-nav a { color: #CBD5E1; }
 html.dark .nx-pane-nav a:hover { background: rgba(255,255,255,.06); }
@@ -1194,6 +1255,7 @@ html.dark .nx-pane-nav a.is-active { background: #1E293B; color: #fff; }
 /* 36) Masaüstü sohbet geçmişi paneli (260 px, kenar menünün sağında) */
 .nx-chat-hist { display: none; }
 html.nx-desk { --chat-hist: 260px; }
+@media (max-width: 1279px) { html.nx-desk { --chat-hist: 220px; } }
 html.nx-desk[data-nx-page="chat"] .nx-chat-hist {
   display: flex; flex-direction: column; gap: 2px; position: fixed; top: 0; bottom: 0; left: var(--side); width: var(--chat-hist); z-index: 30;
   padding: 20px 12px; overflow-y: auto; box-sizing: border-box; background: rgba(255,255,255,.55); border-right: 1px solid rgba(148,163,184,.22);
@@ -1213,10 +1275,10 @@ html:not([style*="--nx-accent"]) .nx-chat-hist__new { background: var(--nx-fill)
 .nx-chat-hist__item small { font-size: 12px; color: #64748B; }
 .nx-chat-hist__item:hover { background: rgba(15,23,42,.05); }
 .nx-chat-hist__item.is-active { background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
-.nx-chat-hist__empty { margin: 4px 10px; font-size: 13px; line-height: 1.45; color: #64748B; }
+.nx-chat-hist__empty { margin: 4px 10px; font-size: 13px; line-height: 1.45; color: #475569; }
 html.dark .nx-chat-hist__item { color: #E2E8F0; }
 html.dark .nx-chat-hist__item.is-active { background: #1E293B; }
-html.dark .nx-chat-hist__label, html.dark .nx-chat-hist__empty, html.dark .nx-chat-hist__item small { color: #94A3B8; }
+html.dark .nx-chat-hist__label, html.dark .nx-chat-hist__empty, html.dark .nx-chat-hist__item small { color: #CBD5E1; }
 
 /* 37) Satır içi hedef sıcaklık: − değer + (Oda Konforu, Gece Hazırlığı) */
 .nx-temp-row { flex-basis: 100%; display: flex; justify-content: flex-end; padding-top: 10px; margin-top: 2px; border-top: 1px solid rgba(148,163,184,.18); }
@@ -1232,13 +1294,15 @@ html.dark .nx-temp__val { color: #F8FAFC; }
 
 /* 38) Keşfet: kategori başına yatay kaydırmalı satır (telefonda) ve tek stil ikon karosu
        (44 px, açık renkli zemin, renkli çizgi ikon). Masaüstünde satırlar ızgaraya döner. */
-.nx-disc-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 10px; scrollbar-width: none; }
+.nx-disc-row { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 10px; scrollbar-width: none; }
 .nx-disc-row::-webkit-scrollbar { display: none; }
 .nx-disc-row > a { flex: 0 0 82%; max-width: 320px; scroll-snap-align: start; min-height: 112px; box-sizing: border-box; }
 .nx-disc-row > a h2 { font-size: 17px !important; }
 .nx-disc-row > a > svg:last-child { display: none; }
 html.nx-desk .nx-disc-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); overflow: visible; margin: 0; padding: 0; }
 html.nx-desk .nx-disc-row > a { max-width: none; }
+html.nx-tab .nx-disc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
+html.nx-tab .nx-disc-row > a { flex: none; max-width: none; width: auto; }
 .nx-disc-tile { --t: #3366F0; width: 44px !important; height: 44px !important; border-radius: 14px !important; margin-right: 14px !important; color: var(--t) !important; background-color: #EEF2FF !important; background-color: color-mix(in srgb, var(--t) 13%, #fff) !important; }
 html.dark .nx-disc-tile { background-color: color-mix(in srgb, var(--t) 24%, #0F172A) !important; color: color-mix(in srgb, var(--t) 60%, #fff) !important; }
 .nx-disc-tile > svg, .nx-disc-tile > i, .nx-disc-tile > svg.lucide { width: 24px !important; height: 24px !important; color: inherit !important; }
@@ -1265,7 +1329,7 @@ html.dark .net-dot { color: #CBD5E1; } html.dark .net-dot--ok { color: #6EE7B7; 
 .nx-upd-note { margin: 0 4px 4px; font-size: 13px; line-height: 1.45; color: #475569; }
 html.dark .nx-upd-note { color: #CBD5E1; }
 .nx-notice--row { align-items: center; }
-.nx-notice__link { flex: none; margin-left: 8px; font-size: 14px; font-weight: 700; color: var(--nx-primary); text-decoration: underline; text-underline-offset: 3px; }
+.nx-notice__link { flex: none; margin-left: 8px; display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 700; color: var(--nx-primary); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 41) Giriş / Kayıt (telefon): form dikeyde ~%40 noktasına (optik merkez); şifre kuralı sağlanınca yeşil tik */
 @media (min-height: 700px) {
@@ -1287,16 +1351,20 @@ html.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="savings-summar
 .nx-energy-metrics { display: none; }
 html.nx-desk:not(.nx-energy-empty)[data-nx-page="energy"] .nx-energy-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
 .nx-metric { padding: 18px 20px; border-radius: 20px; background: #fff; border: 1px solid rgba(148,163,184,.25); }
-.nx-metric__label { margin: 0; font-size: 13px; font-weight: 600; color: #64748b; }
+.nx-metric__label { margin: 0; font-size: 13px; font-weight: 600; color: #475569; }
 .nx-metric__value { margin: 6px 0 0; font-size: 28px; line-height: 1.1; font-weight: 800; color: #0f172a; }
-.nx-metric__value span { font-size: 15px; font-weight: 700; color: #94a3b8; }
+.nx-metric__value span { font-size: 15px; font-weight: 700; color: #475569; }
 html.dark .nx-metric { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
 html.dark .nx-metric__value { color: #f1f5f9; }
-html.dark .nx-metric__label { color: #94a3b8; }
+html.dark .nx-metric__value span { color: #CBD5E1; }
+html.dark .nx-metric__label { color: #CBD5E1; }
 /* Masaüstü yerleşim (bölüm 29'un yerini alır): anlık özet karosu metriklerde olduğu için gizlenir */
 html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main:has(> [data-purpose="savings-summary"]) {
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 24px; align-items: start;
-  grid-template-areas: "h h" "s s" "m m" "hist plan" "hist sh" "hist sl" "exp sl" "fb fb";
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 24px; align-items: start; align-content: start;
+  grid-template-areas: "h h" "s s" "m m" "hist side" "hist side" "hist side" "exp side" "fb fb";
+}
+html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) .nx-energy-side-flow {
+  display: flex; flex-direction: column; min-width: 0; grid-area: side; align-self: start;
 }
 html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > h1 { grid-area: h; }
 html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > h1 + p { grid-area: s; }
@@ -1304,31 +1372,32 @@ html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > [data-purpose="
 html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > [data-purpose="savings-summary"] { display: none; }
 html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > [data-purpose="energy-history"] { grid-area: hist; }
 html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > [data-purpose="energy-export"] { grid-area: exp; }
-html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > [data-purpose="plan-card"] { grid-area: plan; }
-html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > h2 { grid-area: sh; }
-html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > [data-purpose="strategy-list"] { grid-area: sl; }
+html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main [data-purpose="plan-card"] { grid-area: plan; }
+html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main [data-purpose="strategy-heading"] { grid-area: sh; }
+html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main [data-purpose="strategy-list"] { grid-area: sl; }
 html.nx-desk[data-nx-page="energy"]:not(.nx-energy-empty) main > [data-purpose="feedback-link"] { grid-area: fb; }
 /* Geçmiş yoksa masaüstü düzeni (ölçer olsun olmasın): metrik şeridi görünür (ölçer varsa),
    sol hücrede ölçer yoksa priz prompt'u, ölçer varsa geçmiş kartının kendi boş mesajı; plan
    sağda; stratejiler altta TAM genişlik — iki kolon dengesi bozulup boşluk kalmaz. */
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main:has(> [data-purpose="savings-summary"]) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start;
+  grid-template-areas: "h h" "s s" "m m" "empty plan" "hist hist" "sh sh" "sl sl" "fb fb";
+}
+html.nx-desk.nx-energy-empty.nx-energy-has-meters[data-nx-page="energy"] main:has(> [data-purpose="savings-summary"]) {
   grid-template-areas: "h h" "s s" "m m" "hist plan" "sh sh" "sl sl" "fb fb";
 }
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > h1 { grid-area: h; }
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > h1 + p { grid-area: s; }
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="energy-metrics"] { grid-area: m; }
 html.nx-desk.nx-energy-empty.nx-energy-has-meters[data-nx-page="energy"] .nx-energy-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
-html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="energy-empty"] { grid-area: hist; }
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="energy-empty"] { grid-area: empty; }
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="energy-history"] { grid-area: hist; }
-html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="plan-card"] { grid-area: plan; grid-row: auto; grid-column: auto; }
-html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > h2 { grid-area: sh; }
-html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="strategy-list"] { grid-area: sl; }
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] main [data-purpose="plan-card"] { grid-area: plan; }
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] main [data-purpose="strategy-heading"] { grid-area: sh; }
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] main [data-purpose="strategy-list"] { grid-area: sl; }
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="feedback-link"] { grid-area: fb; }
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="energy-export"] { display: none !important; }
-/* Priz prompt'u görünürse geçmiş kartı gizlenir (aynı hücreye prompt gelir); prompt gizliysa
-   (ölçer var) geçmiş kartı kendi boş mesajıyla sol hücrede durur. */
-html.nx-desk.nx-energy-empty[data-nx-page="energy"] main:has(> [data-purpose="energy-empty"]:not([hidden])) > [data-purpose="energy-history"] { display: none !important; }
+/* Tüketim geçmişi cihaz yokken de masaüstünde kendi boş mesajıyla görünür kalır (512 px ile aynı erişim). */
 
 /* 44) Cihaz Ekle: radar 120 px ve ortasında radar ikonu (logo değil); üç yöntem eşit kartlar.
        Üç yöntem her platformda aynı kart stilinde (QR da dolu kart; kesik çizgi uyumsuzdu). */
@@ -1351,23 +1420,56 @@ html.nx-desk .nx-m-only { display: none; }
        Masaüstünde solda kategori filtresi (Tümü + kategoriler, sayılarıyla). */
 html:not(.nx-desk)[data-nx-page="integrations"] .catalog-toolbar > .flex { flex-wrap: wrap; row-gap: 12px; }
 html:not(.nx-desk)[data-nx-page="integrations"] .catalog-toolbar > .flex > .relative { width: 100% !important; max-width: none !important; flex: 1 0 100%; }
-html[data-nx-page="integrations"] .product-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important; }
-html.nx-desk[data-nx-page="integrations"] .product-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important; }
-html[data-nx-page="integrations"] .product-image-stage { height: 64px !important; }
-html[data-nx-page="integrations"] .product-image-stage img { width: 64px; height: 64px; object-fit: contain; }
+html.nx-mobile[data-nx-page="integrations"] .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (min-width: 390px) {
+  html.nx-mobile[data-nx-page="integrations"] .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (orientation: landscape) and (min-width: 560px) {
+  html.nx-mobile[data-nx-page="integrations"] .product-grid { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)) !important; }
+}
+html:is(.nx-desk, .nx-tab)[data-nx-page="integrations"] .product-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important; }
+html[data-nx-page="integrations"] .product-image-stage { height: 82px !important; padding: 4px !important; overflow: visible !important; }
+html[data-nx-page="integrations"] .product-image-stage img { width: 100% !important; height: 100% !important; max-width: 72px !important; max-height: 72px !important; object-fit: contain !important; }
 html[data-nx-page="integrations"] .product-name { font-size: 12px !important; font-weight: 500 !important; }
 .nx-cat-nav { display: none; }
+html:not(.nx-desk)[data-nx-page="integrations"] #catalog-main { flex-direction: column; }
+html:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav {
+  display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; flex: none;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 6px 16px 10px; border-bottom: 1px solid rgba(148,163,184,.18);
+}
+html:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav::-webkit-scrollbar { display: none; }
+html:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav button {
+  flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 0 13px; gap: 6px;
+  border-radius: 9999px; font-size: 13px; font-weight: 600;
+  background: rgba(255,255,255,.88); color: #334155; border: 1px solid rgba(148,163,184,.24);
+  box-shadow: 0 1px 2px rgba(15,23,42,.04);
+}
+html:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav button.is-active {
+  background: var(--nx-accent-text, #2452D9); color: #ffffff !important; border-color: transparent; font-weight: 700;
+}
+html:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav button.is-active .nx-cat-nav__n {
+  color: rgba(255,255,255,.94) !important;
+}
+html.dark:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav { border-bottom-color: rgba(148,163,184,.16); }
+html.dark:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav button {
+  background: #1e293b; color: #cbd5e1; border-color: rgba(148,163,184,.24);
+}
+html.dark:not(.nx-desk)[data-nx-page="integrations"] .nx-cat-nav button.is-active {
+  background: var(--nx-accent-text, #2452D9); color: #ffffff !important; border-color: transparent;
+}
 html.nx-desk[data-nx-page="integrations"] .nx-cat-nav {
   display: flex; flex-direction: column; gap: 2px; flex: 0 0 220px; align-self: flex-start; max-height: 100%; overflow-y: auto;
   padding: 8px 12px 24px 16px; position: sticky; top: 0;
 }
 .nx-cat-nav button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 12px; font-size: 14px; font-weight: 500; color: #334155; text-align: start; background: transparent; border: 0; cursor: pointer; }
 .nx-cat-nav button:hover { background: rgba(148,163,184,.12); }
-.nx-cat-nav button.is-active { background: rgba(var(--nx-accent-rgbc, 76,125,255), .12); color: var(--nx-primary, #3366F0); font-weight: 700; }
-.nx-cat-nav__n { font-size: 12px; font-weight: 600; color: #94a3b8; }
+.nx-cat-nav button.is-active { background: rgba(var(--nx-accent-rgbc, 76,125,255), .12); color: var(--nx-accent-text, #2452D9); font-weight: 700; }
+.nx-cat-nav__n { font-size: 12px; font-weight: 600; color: #475569; }
 .nx-cat-nav button:focus-visible { outline: 2px solid var(--nx-primary, #4C7DFF); outline-offset: 1px; }
 html.dark .nx-cat-nav button { color: #cbd5e1; }
-html.dark .nx-cat-nav button.is-active { color: #bcd0ff; background: rgba(147,180,255,.14); }
+html.dark .nx-cat-nav__n { color: #cbd5e1; }
+html.dark .nx-cat-nav button.is-active { color: var(--nx-accent-dark-text, #bcd0ff); background: rgba(147,180,255,.14); }
 
 /* 46) Onboarding: stok fotoğraf yerine ürün arayüzünden sade kesitler; adım göstergesi düğmenin yanında.
        Masaüstünde giriş ekranlarıyla aynı bölünmüş düzen (bölüm 25'e eklendi). */
@@ -1424,15 +1526,18 @@ html.nx-scene-page body.nx-scene main > section:first-child:has(> div > img) { m
 .nx-scene-meta { margin-top: 16px; padding: 4px 16px; border-radius: 20px; background: rgba(255,255,255,.85); border: 1px solid rgba(148,163,184,.2); }
 .nx-scene-meta__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 13px; }
 .nx-scene-meta__row + .nx-scene-meta__row { border-top: 1px solid rgba(148,163,184,.2); }
-.nx-scene-meta__row span { color: #64748b; font-weight: 500; flex: none; }
+.nx-scene-meta__row span { color: #475569; font-weight: 500; flex: none; }
 .nx-scene-meta__row b { color: #0f172a; font-weight: 600; text-align: end; min-width: 0; }
 html.dark .nx-scene-meta { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
-html.dark .nx-scene-meta__row span { color: #94a3b8; }
+html.dark .nx-scene-meta__row span { color: #CBD5E1; }
 html.dark .nx-scene-meta__row b { color: #f1f5f9; }
 html.dark .nx-scene-meta__row + .nx-scene-meta__row { border-top-color: rgba(255,255,255,.1); }
-html.nx-desk.nx-scene-page:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(960px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1240px); }
+html.nx-desk.nx-scene-page:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(min(960px, calc(100vw - var(--side) - 2 * var(--gutter))), calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1240px); }
 html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child) {
   display: grid !important; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: 28px; row-gap: 0; align-content: start; align-items: start;
+}
+@media (max-width: 1099px) {
+  html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child) { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 20px; }
 }
 html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child) > * { grid-column: 2; margin-top: 0 !important; }
 html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child) > * + * { margin-top: 16px !important; }
@@ -1448,16 +1553,28 @@ html.nx-desk[data-nx-page="plus"] .nx-plan-cta {
 html.nx-desk[data-nx-page="plus"] .nx-plan-cta:focus-visible { outline: 2px solid var(--nx-primary, #4C7DFF); outline-offset: 2px; }
 html.nx-desk[data-nx-page="plus"]:not(:has(#plan-badge:not(.hidden))) #cta-btn { display: none; }
 html.nx-desk[data-nx-page="plus"]:has(#plan-badge:not(.hidden)) .nx-plan-cta { display: none; }
-html.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] li { display: grid !important; grid-template-columns: 24px minmax(0, 1fr) 96px 96px; align-items: center; column-gap: 12px; }
+html.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] {
+  background: #ffffff !important; border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14) !important;
+}
+html.dark.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] {
+  background: #1e293b !important; border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5) !important;
+}
+html.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] ul { gap: 0 !important; }
+html.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] li { display: grid !important; grid-template-columns: 24px minmax(0, 1fr) 96px 96px; align-items: center; column-gap: 12px; padding: 12px 10px; margin-top: 0 !important; border-radius: 12px; }
+html.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] li:not(.nx-cmp-head) + li { border-top: 1px solid rgba(148, 163, 184, 0.16); border-radius: 0; }
 html.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] li > span:not(.nx-cmp-cell) { font-size: 16px !important; }
-html.nx-desk[data-nx-page="plus"] .nx-cmp-head { display: grid !important; font-size: 13px; font-weight: 700; color: #64748b; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,.25); }
+html.nx-desk[data-nx-page="plus"] .nx-cmp-head { display: grid !important; font-size: 13px; font-weight: 700; color: #475569; padding: 10px !important; background: #f8fafc; border-radius: 12px; border-bottom: 1px solid rgba(148,163,184,.28); margin-bottom: 4px; }
 html.nx-desk[data-nx-page="plus"] .nx-cmp-head > span:first-child { grid-column: 1 / span 2; }
 html.nx-desk[data-nx-page="plus"] .nx-cmp-head > span:not(:first-child) { text-align: center; }
 html.nx-desk[data-nx-page="plus"] .nx-cmp-row { display: grid !important; }
 html.nx-desk[data-nx-page="plus"] .nx-cmp-label { grid-column: 1 / span 2; font-size: 16px; font-weight: 500; color: #1f2937; }
-html.nx-desk[data-nx-page="plus"] .nx-cmp-cell { display: block; text-align: center; font-size: 15px; font-weight: 700; color: var(--nx-primary, #3366F0); }
+html.nx-desk[data-nx-page="plus"] .nx-cmp-cell { display: block; text-align: center; font-size: 15px; font-weight: 700; color: var(--nx-accent-text, #2452D9); }
+html.dark.nx-desk[data-nx-page="plus"] .nx-cmp-head { color: #cbd5e1; background: rgba(15, 23, 42, 0.55); border-bottom-color: rgba(148,163,184,.25); }
+html.dark.nx-desk[data-nx-page="plus"] [data-purpose="features-card"] li:not(.nx-cmp-head) + li { border-top-color: rgba(148, 163, 184, 0.14); }
 html.dark.nx-desk[data-nx-page="plus"] .nx-cmp-label { color: #f1f5f9; }
-html.dark.nx-desk[data-nx-page="plus"] .nx-cmp-cell { color: #bcd0ff; }
+html.dark.nx-desk[data-nx-page="plus"] .nx-cmp-cell { color: var(--nx-accent-dark-text, #bcd0ff); }
 
 /* 49) Enerji Stratejisi: kart içinde gri kart (iki seviye) yerine tek kart + 1 px ayraç. */
 html[data-nx-page="energy-strategy"] :is([data-purpose="device-card"], [data-purpose="settings-card"]) > div.bg-slate-50 {
@@ -1491,18 +1608,19 @@ html:is([data-nx-page="login"], [data-nx-page="register"], [data-nx-page="forgot
 html.nx-desk .nx-today { display: block; margin-top: 32px; padding: 20px 22px; border-radius: 24px; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12); }
 html.nx-desk.dark .nx-today { background: #1e293b; box-shadow: none; }
 .nx-today__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.nx-today__all { font-size: 14px; font-weight: 600; color: var(--nx-accent-press, #3F6FFF); text-decoration: none; }
+.nx-today__all { font-size: 14px; font-weight: 600; color: var(--nx-accent-text, #2452D9); text-decoration: none; }
+html.dark .nx-today__all { color: var(--nx-accent-dark-text, #93b4ff); }
 .nx-today__list { list-style: none; margin: 0; padding: 0; }
 .nx-today__list[hidden], .nx-today__empty[hidden] { display: none; }
 .nx-today__row { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(148, 163, 184, 0.16); }
 .nx-today__row:first-child { border-top: 0; }
-.nx-today__time { flex: none; width: 48px; font-size: 13px; font-weight: 600; color: #64748b; font-variant-numeric: tabular-nums; }
+.nx-today__time { flex: none; width: 48px; font-size: 13px; font-weight: 600; color: #475569; font-variant-numeric: tabular-nums; }
 .nx-today__txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .nx-today__txt b { font-size: 15px; font-weight: 600; color: #0f172a; }
-.nx-today__txt small { font-size: 13px; color: #64748b; }
+.nx-today__txt small { font-size: 13px; color: #475569; }
 html.dark .nx-today__txt b { color: #f1f5f9; }
-html.dark .nx-today__time, html.dark .nx-today__txt small, html.dark .nx-today__empty { color: #94a3b8; }
-.nx-today__empty { margin: 0; font-size: 14px; color: #64748b; }
+html.dark .nx-today__time, html.dark .nx-today__txt small, html.dark .nx-today__empty { color: #CBD5E1; }
+.nx-today__empty { margin: 0; font-size: 14px; color: #475569; }
 
 /* overflow-x: clip - hidden gibi yatay tasmayi keser AMA kaydirma kapsayicisi olusturmaz;
    icindeki position: sticky basligin calismasini bozmaz (pair/device saricilari). ASCII sadece. */
@@ -1529,77 +1647,181 @@ html.nx-desk[data-nx-page="plus"] [data-purpose="family-card"] .nx-plan-cta {
       Telefonda ayrı satır kalsın; masaüstünde başlıkla aynı satırda, makul genişlikte. */
 html.nx-desk body .catalog-toolbar > .flex { flex-wrap: nowrap !important; row-gap: 0 !important; }
 html.nx-desk body .catalog-toolbar > .flex > .relative { width: min(340px, 42%) !important; max-width: 340px !important; flex: 0 1 auto !important; }
-/* 6) Cihaz Güncellemesi: kural 26 buradaki birincil eylemi sağa yaslı mini düğmeye çeviriyordu
-      (kullanıcı bulgusu: buton konumu kopuk). Bu sayfada düğme mobildeki gibi tam sütun genişliğinde. */
-html.nx-desk[data-nx-page="device-updates"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="device-updates"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0; max-width: none; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0; padding-right: 0;
+/* 6-7) Masaüstü alt CTA düğmeleri: tüm ekran genişliğinde 1500px şerit uzaması yerine ortalanmış, orantılı (440px) birincil düğmeler */
+html.nx-desk:is([data-nx-page="device-updates"],[data-nx-page="pair"],[data-nx-page="ai-protect"],[data-nx-page="cleaning-start"],[data-nx-page="guest-mode"],[data-nx-page="home-health"],[data-nx-page="leave-home-summary"],[data-nx-page="lighting-master"],[data-nx-page="movie-mode"],[data-nx-page="room-comfort"],[data-nx-page="welcome-home"]) footer.shrink-0[class*="pb-[34px]"] { align-items: center !important; }
+html.nx-desk:is([data-nx-page="device-updates"],[data-nx-page="pair"],[data-nx-page="ai-protect"],[data-nx-page="cleaning-start"],[data-nx-page="guest-mode"],[data-nx-page="home-health"],[data-nx-page="leave-home-summary"],[data-nx-page="lighting-master"],[data-nx-page="movie-mode"],[data-nx-page="room-comfort"],[data-nx-page="welcome-home"]) footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 240px !important; max-width: 440px !important;
+  margin-left: auto !important; margin-right: auto !important;
+  padding-left: 24px !important; padding-right: 24px !important; border-radius: 9999px !important;
+}
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] { align-items: center !important; }
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex {
+  width: 100% !important; max-width: 520px !important; margin-left: auto !important; margin-right: auto !important;
+  justify-content: center !important;
+}
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-cancel-btn { flex: 1 1 0 !important; min-width: 0 !important; border-radius: 9999px !important; }
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-done-btn { flex: 2 2 0 !important; min-width: 0 !important; border-radius: 9999px !important; }
+
+/* Çapraz-solmalı belge geçişi eski/yeni içeriği kısa süre soluk biçimde üst üste bindirdiği için kaldırıldı; anlık kararlı geçiş kullanılır. */
+
+/* 51) Geniş ekranda seyrek içerik: FILL_WIDE sayfalardaki boş durumlar küçük bir
+       köşe kartı gibi kalmasın. Tek boş durum ekranın ortasında, diğerleri kendi
+       bölümünde tam genişlik yatay panel olur. Yalnızca html.nx-desk + nx-desk-fill
+       kapsamlıdır; mobil, sohbet, ayarlar ve form sayfaları etkilenmez. */
+@media (min-width: 1200px) {
+  html.nx-desk.nx-desk-fill main:has(> .nx-empty:not(.hidden):only-child):has(> .nx-empty > .nx-empty__title) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: none !important;
+    align-content: center !important;
+    justify-items: stretch !important;
+  }
+  html.nx-desk.nx-desk-fill main > .nx-empty:not(.hidden):only-child {
+    width: 100% !important; max-width: none !important; margin: 0 !important;
+    min-height: clamp(160px, 20vh, 260px);
+    position: static !important; grid-column: 1 / -1 !important; grid-row: auto !important;
+  }
+  html.nx-desk.nx-desk-fill main .nx-empty:not(.hidden):has(> .nx-empty__title) {
+    box-sizing: border-box; width: 100% !important; max-width: none !important;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon title cta" "icon text cta";
+    align-items: center; align-content: center; column-gap: 24px; row-gap: 6px;
+    padding: 32px 40px; text-align: left;
+  }
+  html.nx-desk.nx-desk-fill main .nx-empty:not(.hidden):has(> .nx-empty__title) > .nx-empty__icon { grid-area: icon; margin: 0; }
+  html.nx-desk.nx-desk-fill main .nx-empty:not(.hidden):has(> .nx-empty__title) > .nx-empty__title { grid-area: title; min-width: 0; margin: 0 !important; }
+  html.nx-desk.nx-desk-fill main .nx-empty:not(.hidden):has(> .nx-empty__title) > .nx-empty__text { grid-area: text; min-width: 0; max-width: 680px; margin: 0 !important; }
+  html.nx-desk.nx-desk-fill main .nx-empty:not(.hidden):has(> .nx-empty__title) > .nx-empty__cta,
+  html.nx-desk.nx-desk-fill main .nx-empty:not(.hidden):has(> .nx-empty__title) > a:last-child { grid-area: cta; align-self: center; justify-self: end; margin: 0 !important; }
+
+  /* Strateji boş durumu geniş ekranda tam genişlikte tutulur */
+  html.nx-desk.nx-energy-empty[data-nx-page="energy"] [data-purpose="strategy-list"] > .nx-empty { min-height: clamp(120px, 18vh, 240px); }
 }
 
-/* 7) Alt CTA butonları — kural 26'nın sağa yaslı hapı: kullanıcı bulgusu, buton ekranın sağ
-      altına kayıyor ve konumu kopuk görünüyor. Aşağıdaki her blok YALNIZCA kendi sayfasını
-      kapsar (data-nx-page seçicisi); bir sayfanın kuralı diğerlerini etkilemez ve listeden
-      tek tek çıkarılabilir. Desen device-updates düzeltmesiyle aynı: buton mobildeki gibi
-      içerik sütunu boyunca tam genişlik olur (kural 4'ün 360px sınırı da sayfa kapsamında
-      kaldırılır). */
+/* Enerji: tüm masaüstü genişliklerinde (900px Electron ve 1112px yatay tablet dâhil)
+   boş "Henüz ölçüm yok" ve kurulmamış "İzleme Planı" kartları simetrik ikiz dikey kart
+   olarak hizalanır; bütçe planı kurulunca (:has(> div)) çoklu düğme düzeni bozulmaz. */
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] #energy-empty:not([hidden]),
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) {
+  min-height: clamp(220px, 24vh, 300px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px 28px;
+}
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] #energy-empty:not([hidden]) > p,
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) #plan-card-body > p,
+html.nx-tab[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) #plan-card-body > p {
+  max-width: 36ch; margin-left: auto; margin-right: auto;
+}
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) > div:first-child,
+html.nx-tab[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) > div:first-child {
+  flex-direction: column; align-items: center; gap: 12px; margin-bottom: 6px;
+}
+html.nx-desk.nx-energy-empty[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) > div:first-child > div:first-child,
+html.nx-tab[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) > div:first-child > div:first-child {
+  width: 3rem; height: 3rem;
+}
+html.nx-desk[data-nx-page="energy"] #plan-card #plan-card-body > button,
+html.nx-tab[data-nx-page="energy"] #plan-card #plan-card-body > button {
+  width: auto !important; min-width: 210px; min-height: 44px; padding: 0 24px;
+  border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; margin-top: 16px;
+}
 
-/* pair — Cihaz Ekle ("Tarama Merkezini Aç") */
-html.nx-desk[data-nx-page="pair"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="pair"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+/* Tablet ve telefon enerjisi + yatay telefon ince ayarları (diğer cihazları etkilemez) */
+html.nx-tab[data-nx-page="energy"] #plan-card:has(#plan-card-body > button) {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px;
 }
-/* ai-protect — AI Koruma ("Derin Tarama Başlat") */
-html.nx-desk[data-nx-page="ai-protect"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="ai-protect"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+html:not(.nx-desk):not(.nx-tab)[data-nx-page="energy"] #plan-card #plan-card-body > button {
+  border-radius: 9999px; min-height: 44px;
 }
-/* cleaning-start — Temizlik ("Temizliği Başlat") */
-html.nx-desk[data-nx-page="cleaning-start"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="cleaning-start"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+@media (orientation: landscape) and (max-height: 500px) {
+  html:not(.nx-desk) .nexus-ai-fab:not(.no-nav) {
+    bottom: max(56px, calc(env(safe-area-inset-bottom, 0px) + 52px)) !important;
+  }
 }
-/* guest-mode — Misafir Modu */
-html.nx-desk[data-nx-page="guest-mode"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="guest-mode"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
-}
-/* home-health — Ev Sağlığı Özeti */
-html.nx-desk[data-nx-page="home-health"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="home-health"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
-}
-/* leave-home-summary — Evden Çıkış Özeti */
-html.nx-desk[data-nx-page="leave-home-summary"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="leave-home-summary"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
-}
-/* lighting-master — Aydınlatma ("Sahneyi Kaydet ve Uygula") */
-html.nx-desk[data-nx-page="lighting-master"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="lighting-master"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
-}
-/* movie-mode — Film Modu */
-html.nx-desk[data-nx-page="movie-mode"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="movie-mode"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
-}
-/* room-comfort — Oda Konforu ("Tümünü Optimize Et") */
-html.nx-desk[data-nx-page="room-comfort"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="room-comfort"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
-}
-/* welcome-home — Hoş Geldin ("Senaryoyu Başlat") */
-html.nx-desk[data-nx-page="welcome-home"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="welcome-home"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
-  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
-}
-/* sleep-prep — Uyku Hazırlığı: sabit alt barda İptal + birincil buton satırı; mobildeki
-   1:2 oranlı tam genişlik satır geri verilir (kural 26'nın hap boyutları kaldırılır). */
-html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
-html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex { justify-content: flex-start !important; }
-html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-cancel-btn { flex: 1 1 0 !important; min-width: 0 !important; }
-html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-done-btn { flex: 2 2 0 !important; min-width: 0 !important; }
 
-/* Sayfa geçişlerinde yumuşak çapraz-solma (Chrome/Edge 126+). Desteklemeyen tarayıcılar
-   kuralı yok sayar; mevcut anlık geçiş aynen sürer. */
-@view-transition { navigation: auto; }
+/* Büyük ekranda senaryo içeriği kısa kaldığında bloklar üstte yığılıp altta
+   büyük bir boşluk bırakmasın. safe center, içerik ekranı aşarsa yine start'a
+   döner; uzun listeler ve mobil yerleşim etkilenmez. Boş senaryoda mevcut içeriğin
+   okunabilirliği için hero ve boş panel de makul biçimde büyür; uydurma satır eklenmez. */
+@media (min-width: 1600px) {
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main:has(> section:first-child) {
+    align-content: safe center !important;
+  }
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main:has(> section:first-child):has(.nx-empty:not(.hidden)) > section:first-child,
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main:has(> section:first-child):has(.nx-scene-steps > .feature-card:nth-child(2):last-child) > section:first-child {
+    height: clamp(160px, 18vh, 220px) !important;
+  }
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main .nx-scene-steps > .nx-empty:not(.hidden) {
+    min-height: clamp(220px, 26vh, 360px);
+  }
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main .nx-scene-steps > .nx-empty:not(.hidden) .nx-empty__title {
+    font-size: 22px !important;
+  }
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main .nx-scene-steps > .nx-empty:not(.hidden) .nx-empty__text {
+    max-width: 720px !important; font-size: 15px !important;
+  }
+  /* Tek gerçek cihaz varsa ince bir satır yerine okunabilir bir özet kartı ver.
+     nth-child(2):last-child yalnız başlık + tek kart durumunu seçer; uzun liste etkilenmez. */
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main .nx-scene-steps:has(> .feature-card:nth-child(2):last-child) > .feature-card {
+    min-height: clamp(200px, 24vh, 320px); padding: 32px 40px;
+  }
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main .nx-scene-steps:has(> .feature-card:nth-child(2):last-child) > .feature-card > img {
+    width: 80px !important; height: 80px !important;
+  }
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main .nx-scene-steps:has(> .feature-card:nth-child(2):last-child) > .feature-card h4 {
+    font-size: 20px !important;
+  }
+  html.nx-desk.nx-desk-fill.nx-scene-page body.nx-scene main .nx-scene-steps:has(> .feature-card:nth-child(2):last-child) > .feature-card p {
+    font-size: 15px !important;
+  }
+}
+
+/* Masaüstünde Haftalık Özet katmanı alt çekmece yerine ortalanmış pencere olarak açılır */
+html.nx-desk #summary-overlay { justify-content: center; align-items: center; padding: 24px; }
+html.nx-desk #summary-overlay > div { margin: auto; border-radius: 2rem; }
+
+/* Uzun mobil listelerde tek dokunuşla bölüm atlama çipi şeridi (Ayarlar, Anlık Bildirimler, Keşfet) */
+.nx-mob-jump {
+  display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; padding: 2px 2px 6px; scroll-behavior: smooth;
+}
+.nx-mob-jump::-webkit-scrollbar { display: none; }
+html.nx-desk .nx-mob-jump { display: none !important; }
+.nx-mob-jump button, .nx-mob-jump a {
+  flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 0 13px; border-radius: 9999px;
+  font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.90); color: #334155; border: 1px solid rgba(148,163,184,.24);
+  box-shadow: 0 1px 2px rgba(15,23,42,.04); cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.nx-mob-jump button.is-active, .nx-mob-jump a.is-active {
+  background: var(--nx-accent-text, #2452D9); color: #ffffff !important; border-color: transparent; font-weight: 700;
+}
+html.dark .nx-mob-jump button, html.dark .nx-mob-jump a {
+  background: #1e293b; color: #cbd5e1; border-color: rgba(148,163,184,.24);
+}
+html.dark .nx-mob-jump button.is-active, html.dark .nx-mob-jump a.is-active {
+  background: var(--nx-accent-text, #2452D9); color: #ffffff !important; border-color: transparent;
+}
+#account-settings-card, #ai-settings, #sound-motion-settings, #notifications-settings,
+#appearance-settings, #backup-settings, #remote-hosts-settings-link, #error-log-settings,
+[id^="notif-sec-"], [id^="disc-"] { scroll-margin-top: 14px; }
+
+/* Mobil dokunma hedefleri: küçük simge düğmelerinde rahat dokunuş alanı (başlık yüksekliği 108px korunur) */
+@media (max-width: 767px) {
+  html:not(.nx-desk) header button[aria-label="Ara"],
+  html:not(.nx-desk) header button[aria-label="Hızlı ekle"],
+  html:not(.nx-desk) header a[aria-label="Mesaj Merkezi"],
+  html:not(.nx-desk) header a[aria-label="Ayarlar"],
+  html:not(.nx-desk) button[aria-label="Favorileri daralt"],
+  html:not(.nx-desk) button[aria-label="Yapay zeka ile oluştur"],
+  html:not(.nx-desk) button[aria-label="Ek ekle"],
+  html:not(.nx-desk) button[aria-label="Temizle"] {
+    min-width: 36px; min-height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  html:not(.nx-desk) header button[data-purpose="home-selector"] {
+    min-height: 36px;
+  }
+}

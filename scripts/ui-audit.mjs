@@ -55,20 +55,36 @@ const UA_TABLET =
   "Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
 
 const PROFILES = {
+  phone_xs: {
+    label: "Telefon 320×568", viewport: { width: 320, height: 568 }, deviceScaleFactor: 2,
+    isMobile: true, hasTouch: true, userAgent: UA_PHONE, locale: "tr-TR", timezoneId: "Europe/Istanbul",
+  },
   phone: {
     label: "Telefon 390×844", viewport: { width: 390, height: 844 }, deviceScaleFactor: 1,
     isMobile: true, hasTouch: true, userAgent: UA_PHONE, locale: "tr-TR", timezoneId: "Europe/Istanbul",
   },
+  phone_land: {
+    label: "Telefon Yatay 844×390", viewport: { width: 844, height: 390 }, deviceScaleFactor: 2,
+    isMobile: true, hasTouch: true, userAgent: UA_PHONE, locale: "tr-TR", timezoneId: "Europe/Istanbul",
+  },
   tablet: {
     label: "Tablet 834×1112", viewport: { width: 834, height: 1112 }, deviceScaleFactor: 1,
-    isMobile: true, hasTouch: true, userAgent: UA_TABLET, locale: "tr-TR", timezoneId: "Europe/Istanbul",
+    isMobile: false, hasTouch: true, userAgent: UA_TABLET, locale: "tr-TR", timezoneId: "Europe/Istanbul",
+  },
+  tablet_land: {
+    label: "Tablet Yatay 1112×834", viewport: { width: 1112, height: 834 }, deviceScaleFactor: 1,
+    isMobile: false, hasTouch: true, userAgent: UA_TABLET, locale: "tr-TR", timezoneId: "Europe/Istanbul",
+  },
+  deskmin: {
+    label: "Electron en küçük 900×620", viewport: { width: 900, height: 620 }, deviceScaleFactor: 1,
+    isMobile: false, hasTouch: false, desktopBridge: true, locale: "tr-TR", timezoneId: "Europe/Istanbul",
   },
   desktop: {
     label: "Bilgisayar 1440×900", viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1,
     isMobile: false, hasTouch: false, locale: "tr-TR", timezoneId: "Europe/Istanbul",
   },
-  deskmin: {
-    label: "Electron en küçük 900×620", viewport: { width: 900, height: 620 }, deviceScaleFactor: 1,
+  desk_uw: {
+    label: "Geniş Ekran 1920×1080", viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1,
     isMobile: false, hasTouch: false, locale: "tr-TR", timezoneId: "Europe/Istanbul",
   },
 };
@@ -85,6 +101,8 @@ const SEEDED_DEVICES = [
 const STATES = {
   fresh: { label: "cihazsız yeni kullanıcı", seed: () => {} },
   devices: { label: "4 cihaz eşleşmiş", seed: (ls) => ls.setItem(`${QA_USER}_nexusPairedDevices`, JSON.stringify(SEEDED_DEVICES)) },
+  dark: { label: "koyu tema + cihazlı", dark: true, seed: (ls) => ls.setItem(`${QA_USER}_nexusPairedDevices`, JSON.stringify(SEEDED_DEVICES)) },
+  offline: { label: "çevrimdışı + cihazlı", offline: true, seed: (ls) => ls.setItem(`${QA_USER}_nexusPairedDevices`, JSON.stringify(SEEDED_DEVICES)) },
 };
 
 // ---------------------------------------------------------------- sayfalar
@@ -170,12 +188,14 @@ const MEASURE = () => {
     bodyTextLen: (document.body.innerText || "").replace(/\s+/g, " ").trim().length,
   };
   out.hOverflowPx = out.docScrollW - out.docClientW;
+  out.vClippedRoot = (cs(document.body).overflowY === "hidden" || cs(root).overflowY === "hidden") && root.scrollHeight > vh + 2;
 
   // 1) Yatay taşma yapan görünür öğeler
   out.overflow = [];
   for (const el of all) {
     if (!visible(el)) continue;
-    const r = rect(el);
+    const r = clipRectOf(el);
+    if (r.width <= 0.5 || r.height <= 0.5) continue;
     if (r.right <= vw + 2 && r.left >= -2) continue;
     if (inScrollX(el)) continue;                     // kaydırılabilir şerit: normal
     if (offscreenByTransform(el)) continue;          // kapalı çekmece: normal
@@ -431,16 +451,31 @@ const browser = await chromium.launch();
 const contexts = {};
 for (const pk of profileKeys) {
   for (const sk of Object.keys(STATES)) {
-    const ctx = await browser.newContext({ ...PROFILES[pk] });
+    const prof = PROFILES[pk];
+    const st = STATES[sk];
+    const ctxOpts = { ...prof };
+    delete ctxOpts.desktopBridge;
+    const ctx = await browser.newContext(ctxOpts);
     ctx.setDefaultTimeout(15000);
+    if (st.offline) await ctx.route(/^https?:\/\/(?!(?:127\.0\.0\.1|localhost|192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.))/, (r) => r.abort());
     await ctx.addInitScript(
-      ([user, seeded, devices]) => {
+      ([user, seeded, devices, dark, bridge, offline]) => {
         try {
+          if (offline) Object.defineProperty(navigator, "onLine", { configurable: true, get: () => false });
           localStorage.setItem("nexusCurrentUser", user);
+          localStorage.setItem("nexusLanguage", "tr");
+          localStorage.setItem("nexusLanguageManual", "1");
+          localStorage.setItem(`${user}_nexusThemeSystem`, "false");
+          localStorage.setItem(`${user}_nexusDarkMode`, dark ? "true" : "false");
+          localStorage.setItem("nexusThemeSystem", "false");
+          localStorage.setItem("nexusDarkMode", dark ? "true" : "false");
           if (seeded) localStorage.setItem(`${user}_nexusPairedDevices`, JSON.stringify(devices));
+          if (bridge && !window.nexusDesktop) {
+            window.nexusDesktop = { isAuditShim: true, notifyEvent() {}, updateStatus() {}, info() { return Promise.resolve({}); } };
+          }
         } catch (e) {}
       },
-      [QA_USER, sk === "devices", SEEDED_DEVICES],
+      [QA_USER, sk !== "fresh", SEEDED_DEVICES, !!st.dark, !!prof.desktopBridge, !!st.offline],
     );
     contexts[`${pk}|${sk}`] = ctx;
   }
@@ -450,8 +485,8 @@ const jobs = [];
 for (const page of pages) {
   for (const pk of profileKeys) {
     for (const sk of Object.keys(STATES)) {
-      // cihazlı durum yalnızca telefon + masaüstünde (hız için)
-      if (sk === "devices" && pk !== "phone" && pk !== "desktop") continue;
+      if (sk === "devices" && !["phone", "tablet_land", "deskmin", "desktop"].includes(pk)) continue;
+      if ((sk === "dark" || sk === "offline") && !["phone", "desktop"].includes(pk)) continue;
       jobs.push({ page, pk, sk });
     }
   }
@@ -459,7 +494,7 @@ for (const page of pages) {
 
 const results = [];
 let done = 0;
-const CONCURRENCY = 4;
+const CONCURRENCY = 6;
 
 async function runJob(job) {
   const { page, pk, sk } = job;
@@ -513,7 +548,7 @@ await Promise.all(workers);
 
 // Public sayfaların ANONİM (oturumsuz) denemesi — gerçek ilk açılış
 const anonResults = [];
-for (const pk of ["phone", "desktop"]) {
+for (const pk of ["phone_xs", "phone", "phone_land", "desktop"]) {
   const ctx = await browser.newContext({ ...PROFILES[pk] });
   ctx.setDefaultTimeout(15000);
   for (const page of [...PUBLIC_PAGES].filter((p) => pages.includes(p))) {

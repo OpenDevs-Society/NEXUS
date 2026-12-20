@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>NEXUS — Akıllı</title>
 <!-- Tailwind CSS Local -->
 <link href="css/tailwind.css" rel="stylesheet"/><link href="css/nexus-ui.css" rel="stylesheet"/>
@@ -188,8 +188,8 @@
 </div>
 <h2 class="text-xl font-bold text-gray-900 mb-1">Uygulama Yok</h2>
 <p class="text-gray-500 font-medium mb-8">Akıllı Uygulamanı Özelleştir</p>
-        <button onclick="window.location.href='nexus-chat.html?promptText=Yapay%20zeka%20ile%20yeni%20bir%20akilli%20uygulama%20olusturmak%20istiyorum.'" class="bg-[#4C7DFF] text-white px-8 py-3 rounded-full font-bold text-sm active:scale-95 hover:bg-[#3F6FFF] transition-all shadow-md shadow-[#4C7DFF]/20 flex items-center justify-center">
-          Oluştur
+        <button onclick="window.location.href='nexus-chat.html?promptText=Yapay%20zeka%20ile%20yeni%20bir%20akilli%20uygulama%20olusturmak%20istiyorum.'" class="bg-[#4C7DFF] text-white px-8 py-3 rounded-full font-bold text-sm active:scale-95 hover:bg-[#3F6FFF] transition-all shadow-md shadow-[#4C7DFF]/20 inline-flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Oluştur
         </button>
 </div>
 <!-- BEGIN: Recommendations Section -->
@@ -676,7 +676,7 @@ function toggleHomeSelector() {
        return 'bg-gray-100';
     }
 
-    // Öneriler cihazlara göre puanlanır ve en alakalı 5 kart gösterilir (her kartın kendi görseli vardır, tekrar yok).
+    // Öneriler cihazlara göre puanlanır ve en alakalı 6 kart gösterilir (her kartın kendi görseli vardır, tekrar yok).
     function smartRecCard(item, esc) {
       return '<a href="nexus-smart-app-detail.html?id=' + encodeURIComponent(item.id) + '" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">' +
         '<div class="w-32 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative">' +
@@ -693,8 +693,8 @@ function toggleHomeSelector() {
       var container = document.getElementById('smart-recommendations-container');
       if (!container || typeof window.getRecommendedSmartApps !== 'function') return;
       var esc = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-      // Her zaman 5 kart: cihaz eklendiyse cihazlarıyla en alakalı 5'i (puan sırası), eklenmediyse varsayılan 5.
-      var apps = window.getRecommendedSmartApps(5);
+      // Her zaman 6 kart: 2 eşit satır × 3 eşit kart; cihaz eklendiyse en alakalı 6'sı, yoksa varsayılan 6.
+      var apps = window.getRecommendedSmartApps(6);
       if (!apps || !apps.length) return;
       container.innerHTML = apps.map(function (item) { return smartRecCard(item, esc); }).join('');
     }

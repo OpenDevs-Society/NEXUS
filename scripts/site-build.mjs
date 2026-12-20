@@ -37,9 +37,9 @@ function langFlag(l) {
   // yerine nötr bir küre çizilir; dil adı ve kodu satırda yazılı olduğu için anlam
   // kaybı olmaz, yalnızca yanıltıcı tekrar kalkar.
   if (FLAG_COUNTS[c] > 1) {
-    return `<svg class="lang-flag lang-flag-shared" viewBox="0 0 24 24" width="20" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>`;
+    return `<span class="lang-flag lang-flag-shared" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>`;
   }
-  return `<img class="lang-flag" src="/assets/flags/${c}.svg" alt="" width="20" height="15" loading="lazy" decoding="async">`;
+  return `<img class="lang-flag" src="/assets/flags/${c}.svg" alt="" width="22" height="16" loading="lazy" decoding="async">`;
 }
 import { extractKeys, uiFor } from './site-ui.mjs';
 import { LEGAL_DOCS, getLegalDoc as getSiteLegalDoc } from './site-legal-content.mjs';
@@ -368,34 +368,62 @@ html[data-theme=dark] .nav a.active{
   .nav-controls{gap:4px}
 }
 
-/* Dil Değiştirici: 60+ dil olduğu için tek düğme + kaydırılabilir açılır liste */
+/* Dil Değiştirici: 68 dil için arama kutulu, düzenli ve okunaklı açılır panel */
 .lang-switch{position:relative}
-.lang-switch summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;
-  padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--text-2);
-  font:700 12px/1 Inter,sans-serif;letter-spacing:.02em;cursor:pointer;user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.04);
-  transition:border-color .15s ease,color .15s ease}
+.lang-switch summary{list-style:none;display:inline-flex;align-items:center;gap:7px;height:38px;box-sizing:border-box;
+  padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);
+  font:700 12px/1 Inter,sans-serif;letter-spacing:.03em;cursor:pointer;user-select:none;box-shadow:var(--shadow);
+  transition:border-color .15s ease,color .15s ease,box-shadow .15s ease,background .15s ease}
 .lang-switch summary::-webkit-details-marker{display:none}
-.lang-switch summary:hover,.lang-switch[open] summary{border-color:var(--brand);color:var(--text)}
-.lang-switch summary svg{width:15px;height:15px}
-.lang-switch .lang-caret{width:10px;height:10px;transition:transform .18s ease}
-.lang-switch[open] .lang-caret{transform:rotate(180deg)}
-.lang-menu{position:absolute;left:50%;transform:translateX(calc(-50% + var(--lang-shift,0px)));top:calc(100% + 8px);z-index:60;width:min(340px,calc(100vw - 24px));max-height:min(60vh,420px);
-  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding:6px 6px 22px;
-  -webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);background:var(--surface);border:1px solid var(--border);
-  border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,.18);display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.lang-menu::-webkit-scrollbar{display:none}
-.lang-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;
-  color:var(--text-2);font:600 13px/1.2 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0}
-.lang-btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lang-flag{width:20px;height:15px;border-radius:3px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px rgba(128,128,128,.28)}
-.lang-flag-shared{color:#94a3b8;box-shadow:none;border-radius:0}
-.lang-btn .lang-flag{margin-right:2px}
-.lang-btn span{flex:1}
-.lang-btn small{flex-shrink:0;white-space:nowrap;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
-.lang-btn:hover:not(.active){background:var(--surface-2);color:var(--text)}
-.lang-btn.active{background:var(--brand-grad);color:#fff !important;cursor:default}
-.lang-btn.active small{color:rgba(255,255,255,.85)}
-@media(max-width:520px){.lang-switch{position:static}.lang-menu{position:fixed;left:12px;right:12px;top:64px;width:auto;transform:none;grid-template-columns:1fr 1fr}}
+.lang-switch summary:hover,.lang-switch[open] summary{border-color:var(--brand);color:var(--text);background:var(--surface-2)}
+.lang-switch[open] summary{box-shadow:0 0 0 3px rgba(76,125,255,.15)}
+.lang-switch .lang-code{line-height:1}
+.lang-switch .lang-caret{width:11px;height:11px;opacity:.7;flex-shrink:0;transition:transform .18s ease}
+.lang-switch[open] .lang-caret{transform:rotate(180deg);opacity:1}
+.lang-switch:not([open]) .lang-menu{display:none !important}
+.lang-menu{position:absolute;right:0;left:auto;transform:translateX(var(--lang-shift,0px));top:calc(100% + 10px);z-index:80;
+  width:min(520px,calc(100vw - 24px));max-height:min(70vh,500px);display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 22px 48px rgba(15,23,42,.18),0 4px 12px rgba(15,23,42,.06);
+  animation:langMenuIn .16s cubic-bezier(.16,1,.3,1)}
+html[data-theme=dark] .lang-menu{box-shadow:0 24px 56px rgba(0,0,0,.55),0 0 0 1px rgba(148,163,184,.12)}
+@keyframes langMenuIn{from{opacity:0;transform:translateX(var(--lang-shift,0px)) translateY(-6px) scale(.98)}to{opacity:1;transform:translateX(var(--lang-shift,0px)) translateY(0) scale(1)}}
+.lang-menu-head{padding:12px 12px 10px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.lang-menu-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 12px/1.2 Inter,sans-serif;color:var(--muted);padding:0 2px}
+.lang-menu-count{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font:700 11px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.lang-search-wrap{position:relative;display:flex;align-items:center}
+.lang-search-ico{position:absolute;left:11px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+.lang-search{width:100%;height:36px;box-sizing:border-box;padding:0 12px 0 34px;border-radius:11px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);font:500 13px/1 Inter,sans-serif;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.lang-search::placeholder{color:var(--muted)}
+.lang-search:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(76,125,255,.16);background:var(--surface)}
+.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.45) transparent;flex:1;min-height:0}
+.lang-list::-webkit-scrollbar{width:6px}
+.lang-list::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+.lang-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.45);border-radius:999px}
+.lang-list::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.7)}
+.lang-btn{display:flex;align-items:center;gap:9px;min-height:40px;padding:7px 10px;border-radius:11px;border:1px solid transparent;
+  color:var(--text-2);font:600 13px/1.25 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0;
+  transition:background .12s ease,border-color .12s ease,color .12s ease}
+.lang-btn[hidden]{display:none !important}
+.lang-flag{width:22px;height:16px;border-radius:4px;object-fit:cover;flex-shrink:0;display:block;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12),0 1px 2px rgba(0,0,0,.06)}
+.lang-flag-shared{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border);box-shadow:none}
+.lang-flag-shared svg{width:13px;height:13px;display:block}
+.lang-btn span:not(.lang-flag){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-btn small{flex-shrink:0;white-space:nowrap;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+  background:var(--surface-2);border:1px solid var(--border);padding:3px 6px;border-radius:6px;line-height:1}
+.lang-btn:hover:not(.active){background:var(--surface-2);border-color:var(--border);color:var(--text)}
+.lang-btn.active{background:var(--brand-grad);border-color:transparent;color:#fff !important;cursor:default;box-shadow:0 6px 16px rgba(76,125,255,.28)}
+.lang-btn.active small{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.28);color:#fff}
+.lang-btn.active .lang-flag-shared{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff}
+.lang-empty{padding:24px 16px;text-align:center;color:var(--muted);font:600 13px/1.4 Inter,sans-serif}
+@media(pointer:coarse){.lang-btn{min-height:44px}}
+@media(max-width:600px){
+  .lang-switch{position:static}
+  .lang-menu{position:fixed;left:12px;right:12px;top:var(--lang-top,64px);width:auto;max-height:calc(100dvh - var(--lang-top,64px) - 14px);transform:none;animation:none}
+}
+@media(max-width:460px){.lang-list{grid-template-columns:1fr;gap:4px}}
 /* Tema Değiştirici */
 .theme-t{border:1px solid var(--border);background:var(--surface);color:var(--text-2);
   border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;
@@ -1386,11 +1414,59 @@ function nxToggleTheme(){
   try{localStorage.setItem('nx-site-theme',d)}catch(e){}
 }
 
-// Dil menüsü düğmenin altında ortalanır; ekran kenarına taşarsa yatayda kaydırılır
-document.addEventListener('toggle',function(ev){var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch')||!d.open)return;var m=d.querySelector('.lang-menu');m.style.setProperty('--lang-shift','0px');var r=m.getBoundingClientRect(),s=0;if(r.right>innerWidth-12)s=innerWidth-12-r.right;else if(r.left<12)s=12-r.left;m.style.setProperty('--lang-shift',s+'px')},true);
-// Dil menüsü: dışarı tıklayınca veya Esc ile kapanır
+// Dil menüsü: konumu ekrana sığdırır, arama filtresi ve klavye gezinmesini yönetir
+function nxFilterLangMenu(d, q){
+  if(!d)return;
+  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count');
+  if(!list)return;
+  var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
+  for(var i=0;i<total;i++){
+    var b=btns[i],hay=b.getAttribute('data-q')||b.textContent.toLowerCase();
+    var ok=!term||hay.indexOf(term)!==-1;
+    b.hidden=!ok;
+    if(ok)shown++;
+  }
+  if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
+  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='0 — "'+q.trim()+'"'}
+}
+document.addEventListener('toggle',function(ev){
+  var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
+  var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
+  if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
+  if(m){
+    var sum=d.querySelector('summary');
+    if(innerWidth<=600&&sum){
+      m.style.setProperty('--lang-top',Math.max(12,Math.round(sum.getBoundingClientRect().bottom+8))+'px');
+      m.style.setProperty('--lang-shift','0px');
+    }else{
+      m.style.setProperty('--lang-shift','0px');
+      var r=m.getBoundingClientRect(),s=0;
+      if(r.left<12)s=12-r.left;else if(r.right>innerWidth-12)s=innerWidth-12-r.right;
+      m.style.setProperty('--lang-shift',s+'px');
+    }
+    var list=d.querySelector('.lang-list');if(list)list.scrollTop=0;
+  }
+  if(inp){inp.value='';nxFilterLangMenu(d,'');if(innerWidth>600)setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},20)}
+},true);
+document.addEventListener('input',function(ev){
+  var inp=ev.target;if(!inp||!inp.classList||!inp.classList.contains('lang-search'))return;
+  nxFilterLangMenu(inp.closest('.lang-switch'),inp.value);
+});
+// Dil menüsü: dışarı tıklayınca veya Esc/Enter ile kontrol edilir
 document.addEventListener('click',function(ev){var d=document.querySelector('.lang-switch[open]');if(d&&!d.contains(ev.target))d.removeAttribute('open')});
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var d=document.querySelector('.lang-switch[open]');if(d){d.removeAttribute('open');var s=d.querySelector('summary');if(s)s.focus()}}});
+document.addEventListener('keydown',function(ev){
+  var d=document.querySelector('.lang-switch[open]');if(!d)return;
+  var inp=d.querySelector('.lang-search');
+  if(ev.key==='Enter'&&inp&&document.activeElement===inp){
+    var first=d.querySelector('.lang-btn[href]:not([hidden])');
+    if(first){ev.preventDefault();first.click()}
+    return;
+  }
+  if(ev.key==='Escape'){
+    if(inp&&document.activeElement===inp&&inp.value){ev.preventDefault();inp.value='';nxFilterLangMenu(d,'');return}
+    d.removeAttribute('open');var s=d.querySelector('summary');if(s)s.focus();
+  }
+});
 
 // Dil değiştirme: seçimi kaydet ve doğru sayfaya git
 function nxSetLang(lang){
@@ -3269,15 +3345,18 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 
 // ---------- HTML Üretim Fonksiyonları ----------
-function langName(l) {
+function langNames(l) {
+  let native = l.toUpperCase();
+  let en = l.toUpperCase();
   try {
     const n = new Intl.DisplayNames([l], { type: 'language' }).of(l);
-    // "português (Brasil)" → "Português": bölge/yazı türü zaten sağdaki kodda (PT-BR) görünüyor
     const short = n ? n.replace(/\s*[(（].*[)）]\s*$/, '') : n;
-    return short ? short.charAt(0).toLocaleUpperCase(l) + short.slice(1) : l.toUpperCase();
-  } catch {
-    return l.toUpperCase();
-  }
+    if (short) native = short.charAt(0).toLocaleUpperCase(l) + short.slice(1);
+  } catch {}
+  try {
+    en = new Intl.DisplayNames(['en'], { type: 'language' }).of(l) || l;
+  } catch {}
+  return { native, en };
 }
 
 function renderHeader(c, currentPath = '') {
@@ -3285,21 +3364,31 @@ function renderHeader(c, currentPath = '') {
   const clean = currentPath.replace(/^\/?[a-zA-Z0-9_-]+\//i, '').replace(/\.html$/i, '');
   const pathPart = clean && clean !== 'index' ? `${clean}.html` : '';
 
-  const langBtns = SITE_LANGS.map((l) => {
-    const lUpper = l.toUpperCase();
-    if (l === c.lang) {
-      return `<span class="lang-btn active" aria-current="true">${langFlag(l)}<span>${langName(l)}</span><small>${lUpper}</small></span>`;
-    }
-    const href =
-      l === 'en'
-        ? pathPart
-          ? `/${pathPart}?lang=en`
-          : `/?lang=en`
-        : pathPart
-          ? `/${l}/${pathPart}?lang=${l}`
-          : `/${l}/?lang=${l}`;
-    return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}">${langFlag(l)}<span>${langName(l)}</span><small>${lUpper}</small></a>`;
-  }).join('');
+  const orderedLangs = [c.lang, ...SITE_LANGS.filter((l) => l !== c.lang)];
+  const langBtns = orderedLangs
+    .map((l) => {
+      const lUpper = l.toUpperCase();
+      const { native, en } = langNames(l);
+      const q = esc(`${l} ${native} ${en}`.toLowerCase());
+      if (l === c.lang) {
+        return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span>${esc(native)}</span><small>${lUpper}</small></span>`;
+      }
+      const href =
+        l === 'en'
+          ? pathPart
+            ? `/${pathPart}?lang=en`
+            : `/?lang=en`
+          : pathPart
+            ? `/${l}/${pathPart}?lang=${l}`
+            : `/${l}/?lang=${l}`;
+      return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span>${esc(native)}</span><small>${lUpper}</small></a>`;
+    })
+    .join('');
+
+  const curNative = langNames(c.lang).native;
+  const searchPh = isTr
+    ? 'Dil ara — Türkçe, English, DE…'
+    : `${tx('Language selection')} — ${curNative}, EN, DE…`;
 
   return `<script>window.nxUi=${clientUi()};window.nxU=function(k){var d=window.nxUi;return (d&&d[k])||k};</script><a class="skip" href="#main">${isTr ? 'İçeriğe geç' : tx('Skip to content')}</a>
 <header class="hd">
@@ -3316,8 +3405,15 @@ function renderHeader(c, currentPath = '') {
     <div class="nav-controls">
       <a class="gh-link" href="https://github.com/Enard52/NEXUS" target="_blank" rel="noopener" aria-label="${isTr ? 'GitHub deposu' : tx('GitHub repository')}" title="${isTr ? "Kaynak kodu GitHub'da" : tx('Source on GitHub')}">${icon('github')}</a>
       <details class="lang-switch">
-        <summary aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">${langFlag(c.lang).replace(' loading="lazy"', '')}${c.lang.toUpperCase()}<svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="lang-menu" role="group" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">${langBtns}</div>
+        <summary aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">${langFlag(c.lang).replace(' loading="lazy"', '')}<span class="lang-code">${c.lang.toUpperCase()}</span><svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="lang-menu" role="region" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">
+          <div class="lang-menu-head">
+            <div class="lang-menu-title"><span>${isTr ? 'Dil seçimi' : tx('Language selection')}</span><span class="lang-menu-count">${SITE_LANGS.length}</span></div>
+            <div class="lang-search-wrap"><svg class="lang-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="lang-search" autocomplete="off" spellcheck="false" placeholder="${esc(searchPh)}" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}"></div>
+          </div>
+          <div class="lang-list">${langBtns}</div>
+          <div class="lang-empty" hidden></div>
+        </div>
       </details>
       <button class="nx-auth-btn" id="nxNavAuthBtn" onclick="nxOpenAuthModal()" aria-label="${isTr ? 'Giriş Yap veya Hesap' : tx('Sign In or Account')}">
         <span id="nxNavAuthAvatar"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0-8 0 4 4 0 0 0 8 0"/></svg></span>

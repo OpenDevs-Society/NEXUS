@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
   <meta name="theme-color" content="#ffffff"/>
@@ -73,8 +73,9 @@
       <div class="nx-sheet-head"><span class="nx-sheet-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span><h2 id="sheet-title">Yeni Ev Oluştur</h2></div>
       <p id="sheet-desc" class="mb-4 text-sm text-slate-500 dark:text-slate-400">Evine bir isim ver.</p>
       <input id="sheet-input" data-enter="confirmInputSheet" enterkeyhint="go" type="text" class="mb-4 w-full rounded-xl border border-slate-200 px-4 py-3 font-medium focus:border-[#4C7DFF] focus:ring-[#4C7DFF] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50" placeholder="Örn. Yazlık" aria-label="Ev adı"/>
-      <button id="sheet-auto-location" type="button" class="mb-3 hidden w-full rounded-xl border border-slate-200 py-3 font-semibold text-slate-700 active:scale-[0.98] transition-transform dark:border-slate-700 dark:text-slate-200" onclick="detectHomeLocation()">Konumu Otomatik Algıla</button>
-      <button class="w-full rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform" onclick="confirmInputSheet()">Onayla</button>
+      <p id="sheet-error" class="hidden -mt-2 mb-3 text-sm font-medium text-red-600 dark:text-red-400" role="alert"></p>
+      <button id="sheet-auto-location" type="button" class="mb-3 hidden w-full rounded-xl border border-slate-200 py-3 font-semibold text-slate-700 active:scale-[0.98] transition-transform dark:border-slate-700 dark:text-slate-200 flex items-center justify-center gap-2" onclick="detectHomeLocation()"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-linecap="round"/></svg>Konumu Otomatik Algıla</button>
+      <button class="w-full rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform flex items-center justify-center gap-2" onclick="confirmInputSheet()"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Onayla</button>
     </div>
   </div>
 
@@ -95,7 +96,7 @@
       </select>
       </div>
       <div class="nx-full-foot">
-      <button id="member-confirm-btn" class="w-full rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform" onclick="confirmMember()">Daveti Gönder</button>
+      <button id="member-confirm-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform" onclick="confirmMember()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/></svg>Daveti Gönder</button>
       <button id="member-transfer-btn" class="mt-2 hidden w-full rounded-xl border border-slate-200 bg-white py-3.5 font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" onclick="transferOwnership()">Sahipliği Devret</button>
       <button id="member-remove-btn" class="mt-2 hidden w-full py-3.5 font-semibold text-red-500" onclick="removeMember()">Üyeyi Çıkar</button>
       </div>
@@ -109,7 +110,7 @@
       <div id="rooms-list" class="nx-full-card mb-4"></div>
       <div class="nx-full-foot flex gap-2">
         <input id="room-input" data-enter="addRoom" enterkeyhint="done" type="text" class="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-medium focus:border-[#4C7DFF] focus:ring-[#4C7DFF] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50" placeholder="Örn. Oturma Odası" aria-label="Oda adı"/>
-        <button class="rounded-xl bg-[#4C7DFF] px-5 font-bold text-white active:scale-[0.98] transition-transform" onclick="addRoom()">Ekle</button>
+        <button class="rounded-xl bg-[#4C7DFF] px-5 font-bold text-white active:scale-[0.98] transition-transform inline-flex items-center justify-center gap-1.5" onclick="addRoom()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Ekle</button>
       </div>
     </div>
   </div>
@@ -127,8 +128,8 @@
       <div class="nx-sheet-head"><span class="nx-sheet-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></span><h2>Evi Sil</h2></div>
       <p id="confirm-desc" class="mb-5 text-center text-sm text-slate-500 dark:text-slate-400">Bu evi ve tüm ayarlarını kalıcı olarak silmek istediğine emin misin?</p>
       <div class="flex gap-3">
-        <button class="flex-1 rounded-xl bg-slate-100 py-3.5 font-bold text-slate-600 active:bg-slate-200 dark:bg-slate-800 dark:text-slate-200" onclick="closeConfirm()">Vazgeç</button>
-        <button class="flex-1 rounded-xl bg-red-500 py-3.5 font-bold text-white active:bg-red-600" onclick="confirmDeleteHome()">Sil</button>
+        <button class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-3.5 font-bold text-slate-600 active:bg-slate-200 dark:bg-slate-800 dark:text-slate-200" onclick="closeConfirm()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>Vazgeç</button>
+        <button class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-500 py-3.5 font-bold text-white active:bg-red-600" onclick="confirmDeleteHome()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V4h8v2"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 6l-1 14H6L5 6"/></svg>Sil</button>
       </div>
     </div>
   </div>

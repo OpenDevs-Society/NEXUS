@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -210,7 +210,7 @@
     caret-color: transparent;
   }
 
-  .paste-hint { margin: 14px auto 0; max-width: 300px; text-align: center; font-size: 12px; line-height: 1.45; color: #64748b; position: relative; z-index: 10; }
+  .paste-hint { margin: 14px auto 0; max-width: 300px; text-align: center; font-size: 12px; line-height: 1.45; color: #475569; position: relative; z-index: 10; }
   html.dark .paste-hint { color: rgba(255,255,255,0.65); }
 
   /* ---------- Button Area ---------- */
@@ -268,7 +268,7 @@
   }
   .qr-link svg{ width:17px; height:17px; }
 
-  html:not(.dark) .qr-link { color: #64748b; }
+  html:not(.dark) .qr-link { color: #475569; }
   html.dark .qr-link { color: rgba(255,255,255,0.85); }
 
 </style>
@@ -324,7 +324,7 @@
 
     <!-- Buttons moved up here -->
     <div class="button-area">
-      <button class="verify-btn" id="verify-btn" onclick="confirmSetupCode()">Cihazı Doğrula</button>
+      <button class="verify-btn inline-flex items-center justify-center gap-2" id="verify-btn" onclick="confirmSetupCode()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Cihazı Doğrula</button>
 
       <a class="qr-link nx-tap-t" href="nexus-scan.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

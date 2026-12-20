@@ -889,12 +889,17 @@ for (const [label, url, lang, needle] of [
   // tasarlanmadı — TR|EN iki pil her iki dilde de basılıyor (site-build.mjs).
   check("İngilizce cihazda dil seçici var", await pg.isVisible(".lang-switch"));
   const pills = await pg.$$eval(".lang-btn", (els) =>
-    els.map((e) => ({ t: (e.textContent || "").trim(), active: e.classList.contains("active"), href: e.getAttribute("href") }))
+    els.map((e) => ({
+      code: (e.querySelector("small")?.textContent || "").trim(),
+      lang: e.getAttribute("lang") || "",
+      active: e.classList.contains("active"),
+      href: e.getAttribute("href"),
+    }))
   );
   check(
-    "İngilizce sayfada aktif pil EN, diğer pil TR'ye bağlı",
-    pills.some((p) => p.t === "EN" && p.active) && pills.some((p) => p.t === "TR" && !p.active && (p.href || "").includes("/tr/")),
-    JSON.stringify(pills)
+    "İngilizce sayfada aktif dil EN, TR seçeneği /tr/ adresine bağlı",
+    pills.some((p) => p.code === "EN" && p.active) && pills.some((p) => p.code === "TR" && !p.active && (p.href || "").includes("/tr/")),
+    JSON.stringify(pills.slice(0, 4))
   );
   await ctx.close();
 }
@@ -905,7 +910,12 @@ for (const [label, url, lang, needle] of [
   await pg.goto(`${BASE}/`, { waitUntil: "load" });
   await pg.waitForTimeout(400);
   check("Türkçe cihazda dil seçici var", await pg.isVisible(".lang-switch"));
-  await pg.click(".lang-btn:not(.active)");
+  await pg.click(".lang-switch summary");
+  await pg.waitForSelector(".lang-switch[open] .lang-btn[lang='tr']");
+  await pg.fill(".lang-switch .lang-search", "turkish");
+  const trFound = await pg.locator(".lang-switch .lang-btn[lang='tr']").isVisible();
+  check("Dil arama kutusu Türkçe seçeneğini filtreliyor", trFound);
+  await pg.click(".lang-switch .lang-btn[lang='tr']");
   await pg.waitForTimeout(700);
   check("TR'ye geçiş /tr/ adresine gidiyor", pg.url().includes("/tr/"), pg.url());
   await ctx.close();

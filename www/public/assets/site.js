@@ -5,11 +5,59 @@ function nxToggleTheme(){
   try{localStorage.setItem('nx-site-theme',d)}catch(e){}
 }
 
-// Dil menüsü düğmenin altında ortalanır; ekran kenarına taşarsa yatayda kaydırılır
-document.addEventListener('toggle',function(ev){var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch')||!d.open)return;var m=d.querySelector('.lang-menu');m.style.setProperty('--lang-shift','0px');var r=m.getBoundingClientRect(),s=0;if(r.right>innerWidth-12)s=innerWidth-12-r.right;else if(r.left<12)s=12-r.left;m.style.setProperty('--lang-shift',s+'px')},true);
-// Dil menüsü: dışarı tıklayınca veya Esc ile kapanır
+// Dil menüsü: konumu ekrana sığdırır, arama filtresi ve klavye gezinmesini yönetir
+function nxFilterLangMenu(d, q){
+  if(!d)return;
+  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count');
+  if(!list)return;
+  var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
+  for(var i=0;i<total;i++){
+    var b=btns[i],hay=b.getAttribute('data-q')||b.textContent.toLowerCase();
+    var ok=!term||hay.indexOf(term)!==-1;
+    b.hidden=!ok;
+    if(ok)shown++;
+  }
+  if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
+  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='0 — "'+q.trim()+'"'}
+}
+document.addEventListener('toggle',function(ev){
+  var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
+  var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
+  if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
+  if(m){
+    var sum=d.querySelector('summary');
+    if(innerWidth<=600&&sum){
+      m.style.setProperty('--lang-top',Math.max(12,Math.round(sum.getBoundingClientRect().bottom+8))+'px');
+      m.style.setProperty('--lang-shift','0px');
+    }else{
+      m.style.setProperty('--lang-shift','0px');
+      var r=m.getBoundingClientRect(),s=0;
+      if(r.left<12)s=12-r.left;else if(r.right>innerWidth-12)s=innerWidth-12-r.right;
+      m.style.setProperty('--lang-shift',s+'px');
+    }
+    var list=d.querySelector('.lang-list');if(list)list.scrollTop=0;
+  }
+  if(inp){inp.value='';nxFilterLangMenu(d,'');if(innerWidth>600)setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},20)}
+},true);
+document.addEventListener('input',function(ev){
+  var inp=ev.target;if(!inp||!inp.classList||!inp.classList.contains('lang-search'))return;
+  nxFilterLangMenu(inp.closest('.lang-switch'),inp.value);
+});
+// Dil menüsü: dışarı tıklayınca veya Esc/Enter ile kontrol edilir
 document.addEventListener('click',function(ev){var d=document.querySelector('.lang-switch[open]');if(d&&!d.contains(ev.target))d.removeAttribute('open')});
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var d=document.querySelector('.lang-switch[open]');if(d){d.removeAttribute('open');var s=d.querySelector('summary');if(s)s.focus()}}});
+document.addEventListener('keydown',function(ev){
+  var d=document.querySelector('.lang-switch[open]');if(!d)return;
+  var inp=d.querySelector('.lang-search');
+  if(ev.key==='Enter'&&inp&&document.activeElement===inp){
+    var first=d.querySelector('.lang-btn[href]:not([hidden])');
+    if(first){ev.preventDefault();first.click()}
+    return;
+  }
+  if(ev.key==='Escape'){
+    if(inp&&document.activeElement===inp&&inp.value){ev.preventDefault();inp.value='';nxFilterLangMenu(d,'');return}
+    d.removeAttribute('open');var s=d.querySelector('summary');if(s)s.focus();
+  }
+});
 
 // Dil değiştirme: seçimi kaydet ve doğru sayfaya git
 function nxSetLang(lang){

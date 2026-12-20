@@ -12,17 +12,24 @@
 
   var MQ = window.matchMedia("(min-width: 1024px)");
   var MQT = window.matchMedia("(min-width: 640px)");
-  // Telefon/tablet: mobil uygulama (Capacitor) ya da yalnızca dokunmatik cihaz. Bunlarda masaüstü düzeni hiç açılmaz.
-  var MOBILE_DEVICE = (function () {
+  // Platform kimliği (theme.js ile senkron): desktop (Electron) | mobile (telefon) | tablet | web
+  var PLAT = (function () {
+    if (typeof window.__nexusDetectPlatform === "function") return window.__nexusDetectPlatform();
     try {
-      if (window.nexusDesktop) return false; // masaüstü uygulaması (Electron)
-      if (window.Capacitor && typeof Capacitor.isNativePlatform === "function" && Capacitor.isNativePlatform()) return true;
-      if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) return false;
-      // Tablet (kısa kenarı >= 600 px) yatayda >= 1024 px genişliğe ulaşırsa iki bölmeli düzeni kullanır (#84);
-      // telefonlar ve tabletin dikey/dar hâli ortalanmış telefon sütununda (nx-tab) kalır.
-      return Math.min(screen.width, screen.height) < 600;
-    } catch (e) { return false; }
+      if (window.nexusDesktop) return "desktop";
+      var isCap = !!(window.Capacitor && typeof Capacitor.isNativePlatform === "function" && Capacitor.isNativePlatform());
+      var isCoarse = !!(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
+      if (isCap || isCoarse) {
+        var sw = (window.screen && screen.width) || window.innerWidth || 0;
+        var sh = (window.screen && screen.height) || window.innerHeight || 0;
+        var shortEdge = Math.min(sw || window.innerWidth || 0, sh || window.innerHeight || 0);
+        return shortEdge > 0 && shortEdge < 600 ? "mobile" : "tablet";
+      }
+    } catch (e) {}
+    return "web";
   })();
+  // Telefon: her yönde/boyutta mobil düzende kalır; Electron masaüstü ve tabletlerden izole edilir.
+  var MOBILE_DEVICE = PLAT === "mobile";
   var root = document.documentElement;
   var rawPage = (location.pathname.split("/").pop() || "").toLowerCase();
   var page = rawPage || "index.html";
@@ -32,10 +39,26 @@
     "nexus-login.html", "nexus-register.html", "nexus-forgot-password.html", "nexus-onboarding.html", "index.html",
     "nexus-login", "nexus-register", "nexus-forgot-password", "nexus-onboarding", "index", ""
   ];
-  // Geniş içerikli (ızgara/pano) sayfalar
+  // Geniş içerikli (ızgara/pano) sayfalar (~1080–1280px odaklanmış masaüstü çalışma alanı)
   var WIDE = ["nexus-home.html", "nexus-smart.html", "nexus-discover.html", "nexus-integrations.html",
-    "nexus-pair.html", "nexus-map.html", "nexus-household.html", "nexus-skills.html", "nexus-multi-video.html",
-    "nexus-cards.html", "nexus-energy.html", "nexus-device.html", "nexus-chat.html", "nexus-plus.html", "nexus-billing.html"];
+    "nexus-pair.html", "nexus-map.html", "nexus-household.html", "nexus-multi-video.html",
+    "nexus-energy.html", "nexus-device.html", "nexus-chat.html", "nexus-plus.html",
+    "nexus-profile.html", "nexus-messages.html", "nexus-services.html", "nexus-billing.html",
+    "nexus-homekit.html", "nexus-skills.html", "nexus-program.html", "nexus-menu.html", "nexus-orders.html",
+    "nexus-settings.html", "nexus-account-security.html", "nexus-instant-notifications.html",
+    "nexus-air-quality.html", "nexus-ai-protect.html", "nexus-device-updates.html", "nexus-home-schedule.html",
+    "nexus-home-network.html", "nexus-room-scenes.html", "nexus-logs.html", "nexus-board.html",
+    "nexus-energy-devices.html", "nexus-energy-strategy.html",
+    "nexus-away-home.html", "nexus-cleaning-start.html", "nexus-good-morning.html", "nexus-guest-mode.html",
+    "nexus-home-health.html", "nexus-leave-home-summary.html", "nexus-leave-home.html", "nexus-lighting-master.html",
+    "nexus-movie-mode.html", "nexus-night-security.html", "nexus-room-comfort.html", "nexus-sleep-mode.html",
+    "nexus-sleep-prep.html", "nexus-welcome-home.html", "nexus-smart-app-detail.html"];
+  // Tam ekran genişlik kullanan yoğun çok sütunlu panolar ve bento merkezleri (1600px+ ekranda tam yayılır).
+  // Odaklanmış tek konulu çalışma alanları ve ayar formları aşırı ince şeritlere gerilmemesi için
+  // dengeli masaüstü sütununda (1080–1280px) kalır.
+  var FILL_WIDE = ["nexus-home.html", "nexus-smart.html", "nexus-discover.html", "nexus-integrations.html",
+    "nexus-multi-video.html", "nexus-energy.html", "nexus-device.html", "nexus-map.html",
+    "nexus-profile.html", "nexus-household.html", "nexus-messages.html", "nexus-skills.html"];
 
   function get(key) {
     try { return typeof nexusGetItem === "function" ? nexusGetItem(key) : localStorage.getItem(key); } catch (e) { return null; }
@@ -105,16 +128,38 @@
 
   root.setAttribute("data-nx-page", page.replace(/^nexus-|\.html$/g, ""));
 
-  function isDesk() { return !MOBILE_DEVICE && MQ.matches; }
-  function isTab() { return MQT.matches && !isDesk(); }
+  function isDesk() { return PLAT === "desktop" || (!MOBILE_DEVICE && MQ.matches); }
+  function isTab() { return !isDesk() && (PLAT === "tablet" || (!MOBILE_DEVICE && MQT.matches)); }
+
+  var SIDE_ICONS = {
+    home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    "layout-grid": '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    compass: '<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>',
+    "circle-plus": '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+    zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    "panel-left-open": '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>',
+    "panel-left-close": '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>'
+  };
+  function sideSvg(name) {
+    var body = SIDE_ICONS[name];
+    return body
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + "</svg>"
+      : '<i data-lucide="' + esc(name) + '"></i>';
+  }
 
   // Sol menü: tam genişlik ↔ dar simge şeridi. Tercih saklanır ("1" dar, "0" geniş); hiç seçilmediyse
-  // pencere dar olunca (1100px altı) kendiliğinden daralır. Ctrl+B ile de değişir.
+  // pencere dar olunca (1100px altı) kendiliğinden daralır; 1024px altında (900px Electron) her zaman dardır. Ctrl+B ile de değişir.
   var SIDE_KEY = "nexusSideCollapsed";
   function sidePref() { try { return localStorage.getItem(SIDE_KEY); } catch (e) { return null; } }
   function applySide() {
     var p = sidePref();
-    var collapsed = p === "1" || (p !== "0" && window.innerWidth < 1100);
+    var collapsed = window.innerWidth < 1024 || p === "1" || (p !== "0" && window.innerWidth < 1100);
     root.classList.toggle("nx-side-collapsed", collapsed);
     var btn = document.getElementById("nx-side-toggle");
     if (btn) {
@@ -122,8 +167,7 @@
       btn.setAttribute("aria-label", label);
       btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
       btn.title = label;
-      btn.innerHTML = '<i data-lucide="' + (collapsed ? "panel-left-open" : "panel-left-close") + '"></i>';
-      if (window.lucide) lucide.createIcons();
+      btn.innerHTML = sideSvg(collapsed ? "panel-left-open" : "panel-left-close");
     }
     // Daralmış menüde yazılar gizli: simgenin üstüne gelince adı görünsün
     var links = document.querySelectorAll(".nx-side-link");
@@ -146,12 +190,17 @@
 
   function applyMode() {
     var on = isDesk();
+    var tab = isTab();
     var authMode = isAuthPage() || !isLoggedIn();
+    root.classList.remove("nx-plat-desktop", "nx-plat-mobile", "nx-plat-tablet", "nx-plat-web");
+    root.classList.add("nx-plat-" + PLAT);
     root.classList.toggle("nx-desk", on);
     root.classList.toggle("nx-desk-auth", on && authMode);
     root.classList.toggle("nx-logged-in", isLoggedIn() && !authMode);
     root.classList.toggle("nx-desk-wide", on && !authMode && WIDE.indexOf(page) !== -1);
-    root.classList.toggle("nx-tab", isTab());
+    root.classList.toggle("nx-desk-fill", on && !authMode && FILL_WIDE.indexOf(page) !== -1);
+    root.classList.toggle("nx-tab", tab);
+    root.classList.toggle("nx-mobile", !on && !tab);
     applySide(); // ilk boyamadan önce: menü genişliği titremesin
 
     if (authMode) {
@@ -207,14 +256,14 @@
         return (g.group ? '<p class="nx-side-group">' + esc(g.group) + "</p>" : "") + g.items.map(function (it) {
           var active = it[0] === activeKey;
           return '<a href="' + it[2] + '" class="nx-side-link' + (active ? " is-active" : "") + '"' + (active ? ' aria-current="page"' : "") + ">" +
-            '<i data-lucide="' + it[3] + '"></i><span>' + esc(it[1]) + "</span></a>";
+            sideSvg(it[3]) + "<span>" + esc(it[1]) + "</span></a>";
         }).join("");
       }).join("") + "</nav>" +
       '<a href="nexus-chat.html" class="nx-side-ai' + (page === "nexus-chat.html" ? " is-active" : "") + '"><span class="nx-side-ai-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nx-side-ai-dot" aria-hidden="true"></span></span><span class="nx-side-ai-txt"><b>NEXUS AI\'a sor</b><small>Sor · kontrol et</small></span><svg class="nx-side-ai-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' +
       '<div class="nx-side-foot">' +
       '<a href="nexus-profile.html" class="nx-side-user">' + avatarHtml + '<span class="min-w-0"><b title="' + esc(name) + '">' + esc(name) + '</b><small>Profili görüntüle</small></span></a>' +
       '<button type="button" id="nx-side-upd" class="nx-side-upd" hidden></button>' +
-      '<button type="button" class="nx-side-theme" id="nx-side-theme" aria-label="Temayı değiştir" title="Temayı değiştir"><i data-lucide="' + (dark ? "sun" : "moon") + '"></i></button>' +
+      '<button type="button" class="nx-side-theme" id="nx-side-theme" aria-label="Temayı değiştir" title="Temayı değiştir">' + sideSvg(dark ? "sun" : "moon") + "</button>" +
       "</div>";
     var aside = document.createElement("aside");
     aside.id = "nx-side";
@@ -253,8 +302,7 @@
       set("nexusDarkMode", on ? "false" : "true");
       window.dispatchEvent(new Event("themeChanged"));
       var btn = document.getElementById("nx-side-theme");
-      btn.innerHTML = '<i data-lucide="' + (on ? "moon" : "sun") + '"></i>';
-      if (window.lucide) lucide.createIcons();
+      btn.innerHTML = sideSvg(on ? "moon" : "sun");
     });
     document.getElementById("nx-side-toggle").addEventListener("click", toggleSide);
     applySide(); // düğmenin simgesi/etiketi ve (daralmışsa) bağlantı ipuçları
@@ -330,7 +378,7 @@
       if (el.id === "nx-side" || el.closest("#nx-side")) return;
       var cs = getComputedStyle(el);
       if (cs.position !== "fixed") return;
-      if (el.classList.contains("nexus-ai-fab") || el.classList.contains("nx-chat-hist")) return;
+      if (el.classList.contains("nexus-ai-fab") || el.classList.contains("nx-chat-hist") || el.classList.contains("nx-full")) return;
       var navLike = el.matches('nav[data-purpose="bottom-nav"]') ||
         (el.tagName === "NAV" && el.querySelector('a[href="nexus-home.html"]') && el.querySelector('a[href="nexus-profile.html"]'));
       if (navLike) { el.classList.add("nx-desk-hide"); return; }
@@ -474,15 +522,17 @@
     body.style.removeProperty("background-color");
     body.style.removeProperty("background-attachment");
     if (!isDesk() && !isTab()) return;
-    // QR sayfası siyah kalır; arka planı lila zemine taşımak başlığı silikleştirir.
-    if (root.getAttribute("data-nx-page") === "scan") return;
+    // QR sayfası siyah kalır; harita ve Plus sayfaları kendi özel arka plan/kart yüzeylerini korur.
+    var curPage = root.getAttribute("data-nx-page");
+    if (curPage === "scan" || curPage === "plus" || curPage === "map") return;
     var vh = window.innerHeight;
     var cols = document.querySelectorAll("body > .nx-desk-col");
     for (var i = 0; i < cols.length; i++) {
       var el = cols[i];
+      if (/^(SECTION|ARTICLE|HEADER|FOOTER|BUTTON|A)$/.test(el.tagName)) continue;
       var cs = getComputedStyle(el);
       var hasBg = cs.backgroundImage !== "none" || !/rgba\(\d+, \d+, \d+, 0\)|transparent/.test(cs.backgroundColor);
-      if (!hasBg || el.getBoundingClientRect().height < vh * 0.6) continue;
+      if (!hasBg || el.getBoundingClientRect().height < vh * 0.6 || el.getBoundingClientRect().width < window.innerWidth * 0.75) continue;
       body.style.backgroundImage = cs.backgroundImage;
       body.style.backgroundColor = cs.backgroundColor;
       body.style.backgroundAttachment = "fixed";
@@ -581,14 +631,17 @@
       items.forEach(function (it) { it.link.hidden = it.el.classList.contains("hidden") || it.el.hidden || getComputedStyle(it.el).display === "none"; });
     }
     syncHidden();
+    window.nexusSyncPaneNav = syncHidden;
     window.addEventListener("load", function () { syncHidden(); spy(); });
     var search = document.getElementById("settings-search");
     if (search) search.addEventListener("input", function () { setTimeout(function () { syncHidden(); spy(); }, 0); });
+    var searchClear = document.getElementById("settings-search-clear");
+    if (searchClear) searchClear.addEventListener("click", function () { setTimeout(function () { syncHidden(); spy(); }, 0); });
   }
 
   function init() {
     applyMode();
-    if (isDesk()) ensureIcons(buildSidebar);
+    if (isDesk()) buildSidebar();
     classifyFixed();
     transferBackground();
     try { buildPaneNav(); } catch (e) { /* iki bölmeli düzen isteğe bağlı */ }
@@ -606,7 +659,7 @@
     var moSide = null, moPane = null;
     function trySide() {
       if (!document.body) return false;
-      try { if (isDesk()) ensureIcons(buildSidebar); } catch (e) {}
+      try { if (isDesk()) buildSidebar(); } catch (e) {}
       return true;
     }
     function tryPane() {
@@ -631,10 +684,11 @@
   })();
   window.addEventListener("load", function () { classifyFixed(); transferBackground(); });
   [MQ, MQT].forEach(function (q) { q.addEventListener ? q.addEventListener("change", init) : q.addListener(init); });
+  window.addEventListener("orientationchange", function () { setTimeout(init, 60); });
   window.addEventListener("themeChanged", function () {
     setTimeout(transferBackground, 0);
     var btn = document.getElementById("nx-side-theme");
-    if (btn) { btn.innerHTML = '<i data-lucide="' + (root.classList.contains("dark") ? "sun" : "moon") + '"></i>'; if (window.lucide) lucide.createIcons(); }
+    if (btn) btn.innerHTML = sideSvg(root.classList.contains("dark") ? "sun" : "moon");
   });
   // ---- Masaüstüne özel: klavye kısayolları ve fare ipuçları (telefonda çalışmaz) ----
   function typingTarget(t) { return !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
@@ -685,6 +739,13 @@
       }
     }
   });
+
+  // Geniş ekran yardımcı paneli (kısa sayfaların sağındaki boşluğu gerçek içerikle doldurur)
+  if (isDesk() && !isAuthPage()) {
+    var railScript = document.createElement("script");
+    railScript.src = "desktop-rail.js";
+    (document.head || root).appendChild(railScript);
+  }
 
   window.nexusLayout = { isDesk: isDesk, isTab: isTab, isMobileDevice: MOBILE_DEVICE, refresh: function () { classifyFixed(); transferBackground(); } };
 })();

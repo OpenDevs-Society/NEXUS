@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
@@ -75,7 +75,7 @@
               <p id="email-current" class="text-xs text-slate-500">Mevcut adres: —</p>
               <input id="new-account-email" data-enter="saveAccountEmail" enterkeyhint="done" type="email" placeholder="Yeni e-posta adresi" aria-label="Yeni e-posta adresi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
               <p id="email-error" class="hidden text-xs text-rose-500"></p>
-              <button type="button" onclick="saveAccountEmail()" class="w-full rounded-2xl bg-slate-900 text-white py-3 text-sm font-bold">Doğrulama Bağlantısı Gönder</button>
+              <button type="button" onclick="saveAccountEmail()" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white py-3 text-sm font-bold"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/></svg>Doğrulama Bağlantısı Gönder</button>
               <p class="text-xs text-slate-400 leading-relaxed">Doğrulama bağlantısı yeni adresine gider; bağlantıyı onaylayana kadar girişte eski adresin geçerli kalır.</p>
             </div>
           </div>
@@ -109,7 +109,7 @@
               <span id="two-factor-secret-value" class="block mt-1 font-mono break-all"></span>
             </p>
             <div id="two-factor-tools" class="hidden flex flex-wrap items-center justify-center gap-2">
-              <button type="button" id="two-factor-copy" onclick="copyTwoFactorSecret()" class="h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Anahtarı kopyala</button>
+              <button type="button" id="two-factor-copy" onclick="copyTwoFactorSecret()" class="h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Anahtarı kopyala</button>
               <a id="two-factor-open" class="hidden h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold inline-flex items-center">Kimlik uygulamasında aç</a>
             </div>
             <p id="two-factor-warn" role="status" class="nx-notice nx-notice--warn hidden">Kimlik uygulamasına erişimini kaybedersen girişte kod isteneceği için hesabına giremezsin. Bu anahtarı güvenli bir yere kaydet.</p>
@@ -134,7 +134,7 @@
             <div class="space-y-3 pt-4">
               <input id="recovery-email" data-enter="saveRecoveryMethods" enterkeyhint="done" type="email" placeholder="E-posta adresi" aria-label="E-posta adresi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
               <input id="recovery-phone" data-enter="saveRecoveryMethods" enterkeyhint="done" type="tel" placeholder="+90 5XX XXX XX XX" aria-label="Telefon numarası" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
-              <button type="button" onclick="saveRecoveryMethods()" class="w-full rounded-2xl bg-slate-900 text-white py-3 text-sm font-bold">Kurtarma Bilgilerini Kaydet</button>
+              <button type="button" onclick="saveRecoveryMethods()" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 text-white py-3 text-sm font-bold"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Kurtarma Bilgilerini Kaydet</button>
             </div>
           </div>
         </div>

@@ -3,7 +3,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -309,9 +309,28 @@
       try { var dn = new Intl.DisplayNames([window.nexusLang || 'tr'], { type: 'region' }); return function (c) { return dn.of(c) || c; }; }
       catch (e) { return function (c) { return c; }; }
     })();
-    var COUNTRIES = Object.keys(COUNTRY_TZ).map(function (code) {
-      return { code: code, tz: COUNTRY_TZ[code], name: countryName(code) };
-    }).sort(function (a, b) { return a.name.localeCompare(b.name, window.nexusLang || 'tr'); });
+    var _tzT = window.nexusT || function (tr) { return tr; };
+    var US_ZONES = [
+      { code: 'US', tz: 'America/New_York', label: _tzT('New York (Doğu)', 'New York (Eastern)') },
+      { code: 'US', tz: 'America/Chicago', label: _tzT('Chicago (Merkez)', 'Chicago (Central)') },
+      { code: 'US', tz: 'America/Denver', label: _tzT('Denver (Dağ)', 'Denver (Mountain)') },
+      { code: 'US', tz: 'America/Phoenix', label: _tzT('Phoenix (Arizona)', 'Phoenix (Arizona)') },
+      { code: 'US', tz: 'America/Los_Angeles', label: _tzT('Los Angeles (Pasifik)', 'Los Angeles (Pacific)') },
+      { code: 'US', tz: 'America/Anchorage', label: _tzT('Anchorage (Alaska)', 'Anchorage (Alaska)') },
+      { code: 'US', tz: 'Pacific/Honolulu', label: _tzT('Honolulu (Hawaii)', 'Honolulu (Hawaii)') }
+    ];
+    var COUNTRIES = [];
+    Object.keys(COUNTRY_TZ).forEach(function (code) {
+      if (code === 'US') {
+        US_ZONES.forEach(function (z) { COUNTRIES.push({ code: 'US', tz: z.tz, name: countryName('US'), cityOverride: z.label }); });
+      } else {
+        COUNTRIES.push({ code: code, tz: COUNTRY_TZ[code], name: countryName(code) });
+      }
+    });
+    COUNTRIES.sort(function (a, b) {
+      var cmp = a.name.localeCompare(b.name, window.nexusLang || 'tr');
+      return cmp !== 0 ? cmp : (a.cityOverride || '').localeCompare(b.cityOverride || '', window.nexusLang || 'tr');
+    });
 
     function deviceTimezone() {
       try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Istanbul'; }
@@ -339,42 +358,53 @@
       var hit = COUNTRIES.filter(function (c) { return c.tz === tz; })[0];
       return hit ? hit.code : 'TR';
     }
+    function selectedTz() {
+      var saved = nexusGetItem('nexusTimezone');
+      return (saved && saved !== 'auto') ? saved : deviceTimezone();
+    }
     function renderTimezone() {
       var code = selectedCountry();
-      var tz = COUNTRY_TZ[code];
+      var tz = selectedTz();
+      if (!tz || tz === 'auto') tz = COUNTRY_TZ[code];
       var now = '';
       try {
         now = new Intl.DateTimeFormat((window.nexusLocale || 'tr-TR'), { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(new Date());
       } catch (e) { /* bilinmeyen dilimde yalnızca ad gösterilir */ }
-      document.getElementById('timezone-value').textContent = countryName(code) + (now ? ' · ' + now : '');
+      var cObj = COUNTRIES.filter(function (c) { return c.tz === tz; })[0];
+      var extra = (cObj && cObj.cityOverride) ? ' · ' + cObj.cityOverride.split(' ')[0] : '';
+      document.getElementById('timezone-value').textContent = countryName(code) + extra + (now ? ' · ' + now : '');
       renderTzList(document.getElementById('tz-search').value);
     }
     function renderTzList(filter) {
       var list = document.getElementById('tz-list');
       var q = (filter || '').trim().toLocaleLowerCase('tr');
       var sel = selectedCountry();
+      var selTz = selectedTz();
       list.innerHTML = '';
       var shown = 0;
       COUNTRIES.forEach(function (c) {
-        if (q && c.name.toLocaleLowerCase('tr').indexOf(q) === -1) return;
+        var cityTxt = c.cityOverride || cityLabel(c.tz);
+        var hay = (c.name + ' ' + cityTxt + ' ' + c.tz).toLocaleLowerCase('tr');
+        if (q && hay.indexOf(q) === -1) return;
         shown++;
+        var isSel = c.tz === selTz || (c.code === sel && !COUNTRIES.some(function (x) { return x.tz === selTz; }));
         var btn = document.createElement('button');
         btn.className = 'w-full flex items-center justify-between gap-3 rounded-2xl px-4 py-3 active:bg-slate-50 transition-colors text-left';
         btn.innerHTML =
           '<span class="min-w-0"><span class="block text-[16px] font-medium truncate">' + c.name + '</span>' +
-          '<span class="block text-xs text-slate-400 mt-0.5">' + cityLabel(c.tz) + ' · ' + gmtOffset(c.tz) + '</span></span>' +
-          (c.code === sel
+          '<span class="block text-xs text-slate-400 mt-0.5">' + cityTxt + ' · ' + gmtOffset(c.tz) + '</span></span>' +
+          (isSel
             ? '<svg class="w-5 h-5 text-[#4C7DFF] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
             : '');
-        btn.onclick = function () { pickCountry(c.code); };
+        btn.onclick = function () { pickCountry(c.code, c.tz); };
         list.appendChild(btn);
       });
       document.getElementById('tz-empty').classList.toggle('hidden', shown > 0);
       list.classList.toggle('hidden', shown === 0);
     }
-    function pickCountry(code) {
+    function pickCountry(code, tz) {
       nexusSetItem('nexusTimezoneCountry', code);
-      nexusSetItem('nexusTimezone', COUNTRY_TZ[code]);
+      nexusSetItem('nexusTimezone', tz || COUNTRY_TZ[code]);
       renderTimezone();
       closeSheets();
     }

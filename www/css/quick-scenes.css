@@ -1,7 +1,7 @@
 /* Hazır senaryo kartları ve senaryo oluşturma ekranı (nexus-smart.html + nexus-skills.html).
    Derlenmiş Tailwind'de olmayan sınıflara bağımlı olmamak için kendi sınıfları vardır. */
-.qs-wrap { --qs-card: #ffffff; --qs-line: #e8ebf4; --qs-text: #0f172a; --qs-muted: #64748b; --qs-soft: #f4f6fc; --qs-accent: var(--nx-accent, #4C7DFF); }
-html.dark .qs-wrap { --qs-card: #1e293b; --qs-line: #334155; --qs-text: #f1f5f9; --qs-muted: #94a3b8; --qs-soft: #0f172a; }
+.qs-wrap { --qs-card: #ffffff; --qs-line: #e8ebf4; --qs-text: #0f172a; --qs-muted: #475569; --qs-soft: #f4f6fc; --qs-accent: var(--nx-accent, #4C7DFF); }
+html.dark .qs-wrap { --qs-card: #1e293b; --qs-line: #334155; --qs-text: #f1f5f9; --qs-muted: #cbd5e1; --qs-soft: #0f172a; }
 
 .qs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
 .qs-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--qs-text); letter-spacing: -.01em; }
@@ -17,7 +17,7 @@ html.dark .qs-wrap { --qs-card: #1e293b; --qs-line: #334155; --qs-text: #f1f5f9;
 .qs-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 14px; }
 .qs-ico svg { width: 20px; height: 20px; }
 .qs-title { font-size: 15px; font-weight: 800; line-height: 1.2; }
-.qs-meta { font-size: 11.5px; line-height: 1.4; color: var(--qs-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.qs-meta { font-size: 12px; line-height: 1.4; color: var(--qs-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .qs-run { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; }
 .qs-run svg { width: 14px; height: 14px; }
 .qs-tile.is-done .qs-run { color: #10b981; }
@@ -124,8 +124,9 @@ html.dark .qs-screen-back { color: #e2e8f0; }
 .qs-trig-title { font-size: 15.5px; font-weight: 800; line-height: 1.25; }
 .qs-trig-desc { font-size: 12.5px; line-height: 1.45; color: var(--qs-muted); }
 .qs-trig-chev { flex: none; width: 18px; height: 18px; color: var(--qs-line); }
-.qs-trig-note { margin: 4px; font-size: 13px; line-height: 1.5; color: var(--qs-muted); }
-.qs-trig-note a { color: var(--qs-accent); font-weight: 800; }
+.qs-trig-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 4px; font-size: 13px; line-height: 1.5; color: var(--qs-muted); }
+.qs-trig-note a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 6px; color: var(--nx-accent-text, #2452D9); font-weight: 800; }
+html.dark .qs-trig-note a { color: #93c5fd; }
 .qs-feature { margin: 0 0 22px; border: 0; color: #fff; background: linear-gradient(135deg, var(--qs-accent) 0%, var(--nx-cyan-deep, #0E7FA6) 100%); box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--qs-accent) 70%, transparent); }
 .qs-feature-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border-radius: 16px; background: rgba(255, 255, 255, .2); }
 .qs-feature-ico svg { width: 24px; height: 24px; }

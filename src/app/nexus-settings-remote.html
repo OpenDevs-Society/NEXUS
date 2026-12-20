@@ -6,7 +6,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="theme-color" content="#ffffff" />
@@ -28,24 +28,96 @@
       </a>
       <h1 class="text-lg font-bold tracking-tight whitespace-nowrap absolute left-1/2 -translate-x-1/2">Uzak Erişim Adresi</h1>
     </header>
-    <main class="flex-1 px-4 pb-10 w-full max-w-3xl mx-auto space-y-4">
-<section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="remote-hosts-settings">
-    <div class="px-5 py-4">
-      <h2 class="text-base font-bold text-slate-900">Uzak Erişim Adresi</h2>
-      <p class="text-sm text-slate-500 mt-1">Evin dışındayken (VPN ya da port yönlendirme) bir cihaza veya hub'a başka bir adresten ulaşıyorsan, yerel adres yanıt vermediğinde bu adres denenir. Yalnız bu cihazda saklanır.</p>
-    </div>
-    <p id="remote-hosts-empty" class="px-5 pb-5 text-sm text-slate-500">Uzak adres, ağ üzerinden HTTP ile konuşan cihazlar (ör. Shelly, Hue) için kullanılır. Şu an böyle bir cihazın yok.</p>
-    <div id="remote-hosts-list"></div>
-    <div class="flex items-center justify-between px-5 py-4 border-t border-slate-100 dark:border-slate-700">
-      <span class="min-w-0"><span class="block text-[16px] text-gray-800 font-medium">Home Assistant Köprüsü</span><span class="block text-sm text-slate-500 mt-0.5">Cihazların Home Assistant'ta görünmesi ve HA'dan kontrol için kayıtlı MQTT broker'ını kullanır (yalnız masaüstü uygulamasında, tepsi çalışırken).</span></span>
-      <label class="switch">
-        <input type="checkbox" id="toggle-ha-bridge" aria-label="Home Assistant köprüsü"/>
-        <span class="slider"></span>
-      </label>
-    </div>
-    <p id="remote-hosts-status" class="px-5 pb-4 text-sm text-slate-500" role="status"></p>
-    
-  </section>
+    <main class="flex-1 px-4 pb-10 w-full mx-auto space-y-4" data-purpose="remote-main">
+      <!-- Sol sütun: Uzak Erişim Adresi + Home Assistant Köprüsü -->
+      <div class="space-y-4" data-purpose="remote-primary-col">
+        <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="remote-hosts-settings">
+          <div class="px-5 py-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0">
+                <i class="w-5 h-5" data-lucide="globe"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-base font-bold text-slate-900 leading-tight">Uzak Erişim Adresi</h2>
+                <p class="text-sm text-slate-500 mt-1 leading-relaxed">Evin dışındayken yerel adres yanıt vermediğinde denenecek yedek adresi buradan tanımla. Değerler yalnız bu cihazda saklanır.</p>
+              </div>
+            </div>
+          </div>
+          <div id="remote-hosts-empty" class="mx-5 mb-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 p-4">
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Uygun cihaz bulunamadı</p>
+            <p class="text-xs text-slate-500 dark:text-slate-300 mt-1 leading-relaxed">Uzak adres yalnız ağ üzerinden HTTP ile konuşan cihazlar (ör. Shelly, Hue) için geçerlidir.</p>
+            <a href="nexus-pair.html" class="mt-3 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-full bg-[#4C7DFF] text-white text-xs font-bold active:scale-95 transition-transform">
+              <i class="w-4 h-4" data-lucide="plus"></i>Cihaz Ekle
+            </a>
+          </div>
+          <div id="remote-hosts-list"></div>
+        </section>
+
+        <section class="bg-white rounded-3xl overflow-hidden shadow-sm p-5" data-purpose="ha-bridge-card">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0">
+                <i class="w-5 h-5" data-lucide="plug"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-base font-bold text-slate-900 leading-tight">Home Assistant Köprüsü</h2>
+                <p class="text-sm text-slate-500 mt-1 leading-relaxed">Cihazlarını Home Assistant içinde göstermek için kayıtlı MQTT bağlantısını kullanır. Yalnız masaüstü uygulamasında çalışır.</p>
+              </div>
+            </div>
+            <label class="switch flex-shrink-0 mt-1">
+              <input type="checkbox" id="toggle-ha-bridge" aria-label="Home Assistant köprüsü"/>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p id="remote-hosts-status" class="mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed" role="status"></p>
+        </section>
+      </div>
+
+      <!-- Sağ sütun: Sade rehber ve ilgili ayar kısayolları (büyük ekranda gerçek değer) -->
+      <div class="space-y-4" data-purpose="remote-side-col">
+        <section class="bg-white rounded-3xl shadow-sm p-5" data-purpose="remote-guide-card">
+          <div class="flex items-center gap-3 mb-3.5">
+            <div class="w-10 h-10 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0">
+              <i class="w-5 h-5" data-lucide="info"></i>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 leading-tight">Nasıl Çalışır?</h2>
+          </div>
+          <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-decimal list-inside">
+            <li>Önce cihazını aynı Wi-Fi ağında ekle.</li>
+            <li>İstersen VPN (ör. Tailscale/WireGuard) veya yönlendirme adresini yedek olarak kaydet.</li>
+            <li>Yerel adres erişilemezse NEXUS otomatik olarak yedek adresi dener.</li>
+          </ol>
+          <p class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Güvenlik için açık internet port yönlendirmesi yerine özel VPN ağı önerilir.
+          </p>
+        </section>
+
+        <section class="bg-white rounded-3xl shadow-sm p-5" data-purpose="remote-links-card">
+          <h2 class="text-base font-bold text-slate-900 mb-3">İlgili Ayarlar</h2>
+          <div class="space-y-2.5">
+            <a href="nexus-home-network.html" class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-4 h-4" data-lucide="wifi"></i></span>
+              <span class="min-w-0 flex-1 text-sm font-semibold text-slate-800 dark:text-slate-100">Ev Ağı</span>
+              <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
+            </a>
+            <a href="nexus-services.html" class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-4 h-4" data-lucide="plug"></i></span>
+              <span class="min-w-0 flex-1 text-sm font-semibold text-slate-800 dark:text-slate-100">Üçüncü Taraf Hizmetler</span>
+              <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
+            </a>
+            <a href="nexus-homekit.html" class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-4 h-4" data-lucide="router"></i></span>
+              <span class="min-w-0 flex-1 text-sm font-semibold text-slate-800 dark:text-slate-100">HomeKit Bilgileri</span>
+              <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
+            </a>
+            <a href="nexus-account-security.html" class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-4 h-4" data-lucide="shield-check"></i></span>
+              <span class="min-w-0 flex-1 text-sm font-semibold text-slate-800 dark:text-slate-100">Hesap ve Güvenlik</span>
+              <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
+            </a>
+          </div>
+        </section>
+      </div>
     </main>
     <script src="js/lucide.js"></script>
     <script src="settings-diagnostics.js"></script>

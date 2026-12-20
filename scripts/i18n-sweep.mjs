@@ -190,6 +190,7 @@ for (const [pk, opts] of Object.entries(PROFILES)) {
     ([user, devices]) => {
       try {
         localStorage.setItem("nexusLanguage", "en");
+        localStorage.setItem("nexusLanguageManual", "1");
         localStorage.setItem("nexusCurrentUser", user);
         localStorage.setItem("nexusEverLoggedIn", "1");
         localStorage.setItem("nexusOnboarded", "1");

@@ -36,7 +36,19 @@
   }
 
   function bindSettingsActions() {
-    ['nav-options-btn', 'header-info-btn', 'header-settings-btn', 'header-more-btn', 'btn-settings'].forEach(function (id) {
+    var infoBtn = document.getElementById('header-info-btn');
+    if (infoBtn) {
+      infoBtn.addEventListener('click', function (event) {
+        event.preventDefault();
+        var msg = 'Bu ekran eklediğin cihaz ve sensörlerden okunan verilere göre çalışır. İlgili ayarları Ayarlar bölümünden yönetebilirsin.';
+        if (typeof window.nexusInfo === 'function') {
+          window.nexusInfo(sceneTitle, msg);
+        } else if (typeof window.nexusDialog === 'function') {
+          window.nexusDialog({ title: sceneTitle, message: msg, icon: 'info', primary: { label: 'Tamam' } });
+        }
+      });
+    }
+    ['nav-options-btn', 'header-settings-btn', 'header-more-btn', 'btn-settings'].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('click', function (event) {
@@ -100,14 +112,25 @@
     return Array.isArray(devices) && devices.length > 0;
   }
 
-  // Senaryo motoru (device-controls.js) bu sayfada yoksa yüklenir
+  // Senaryo motoru (device-controls.js) bu sayfada yoksa yüklenir. Birden çok çağrı
+  // aynı scriptleri yarıştırmasın: CTA ve önizleme aynı kuyruğu bekler, böylece LAN
+  // bağlayıcısı hazır olmadan "uygun cihaz yok" boş durumu çizilmez.
+  var engineLoading = false, engineCallbacks = [];
   function ensureEngine(cb) {
-    if (window.NX && window.NX.runScene) return cb();
+    if (!engineLoading && window.NX && window.NX.runScene) return cb();
+    engineCallbacks.push(cb);
+    if (engineLoading) return;
+    engineLoading = true;
     var files = ['supported-devices.js', 'lan-connectors.js', 'device-controls.js'].filter(function (f) {
       return !document.querySelector('script[src="' + f + '"]');
     });
     (function next() {
-      if (!files.length) return cb();
+      if (!files.length) {
+        engineLoading = false;
+        var callbacks = engineCallbacks.splice(0);
+        callbacks.forEach(function (fn) { fn(); });
+        return;
+      }
       var el = document.createElement('script');
       el.src = files.shift();
       el.onload = next;
@@ -199,6 +222,18 @@
       }
       var label = cta.querySelector('span') || cta;
       label.textContent = window.nexusT ? window.nexusT('Önce cihaz ekle', 'Add a device first') : 'Önce cihaz ekle';
+      if (!cta.querySelector('svg, i[data-lucide]') && typeof document.createElementNS === 'function' && typeof cta.insertBefore === 'function') {
+        var plusSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        plusSvg.setAttribute('viewBox', '0 0 24 24');
+        plusSvg.setAttribute('fill', 'none');
+        plusSvg.setAttribute('stroke', 'currentColor');
+        plusSvg.setAttribute('stroke-width', '2.2');
+        plusSvg.setAttribute('aria-hidden', 'true');
+        plusSvg.className.baseVal = 'w-4 h-4 shrink-0';
+        plusSvg.innerHTML = '<path stroke-linecap="round" d="M12 5v14M5 12h14"/>';
+        cta.insertBefore(plusSvg, cta.firstChild);
+        cta.classList.add('inline-flex', 'items-center', 'justify-center', 'gap-2');
+      }
       cta.setAttribute('data-no-device', '1');
     }
     // Cihaz var ama bu senaryo için uygun tür yoksa (ör. süpürge yokken Temizlik) çalıştırma düğmesi hiç
@@ -357,7 +392,7 @@
       } else {
         // Hiç cihaz yokken alt çubuk zaten "Önce cihaz ekle" diyor; ikinci bir düğme eklenmez.
         var add = devices.length
-          ? '<a href="nexus-pair.html" class="nx-empty__cta">Cihaz ekle</a>'
+          ? '<a href="nexus-pair.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Cihaz ekle</a>'
           : '';
         sec.innerHTML = head + '<div class="nx-empty">' +
           '<p class="nx-empty__title">Bu senaryoyu uygulayacak uygun cihaz yok</p>' +

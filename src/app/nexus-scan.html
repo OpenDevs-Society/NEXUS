@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#000000">
@@ -74,13 +74,13 @@
 <script src="data.js"></script>
 </head>
 <body>
-  <div class="min-h-screen flex flex-col bg-black">
+  <div class="min-h-screen nx-clip-x flex flex-col bg-black">
     <header class="relative z-10 pt-14 pb-4 px-5 flex items-center justify-between">
       <button aria-label="Geri" class="p-1 -ml-1 text-white active:scale-95 transition-transform" onclick="event.preventDefault(); location.href = 'nexus-pair.html';">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </button>
       <div class="text-base font-semibold text-white">QR ile Cihaz Kurulumu</div>
-      <button aria-label="Yardım" class="inline-flex w-11 h-11 -mr-2 items-center justify-center text-white/80 hover:text-white transition-colors active:scale-95" onclick="toggleScanHelp()">
+      <button aria-label="Yardım" class="inline-flex w-11 h-11 mr-0 items-center justify-center text-white/80 hover:text-white transition-colors active:scale-95" onclick="toggleScanHelp()">
         <span class="text-xl font-medium">?</span>
       </button>
     </header>
@@ -92,7 +92,7 @@
 
       <div class="relative z-10 h-full flex flex-col px-6">
         <div class="flex-1 flex items-center justify-center">
-          <div class="scan-frame relative w-[min(72vw,19rem)] h-[min(72vw,19rem)] rounded-[2rem] border border-white/20">
+          <div class="scan-frame relative w-[min(68vw,44dvh,19rem)] h-[min(68vw,44dvh,19rem)] rounded-[2rem] border border-white/20">
             <span class="absolute top-0 left-0 w-10 h-10 border-t-[3px] border-l-[3px] border-white rounded-tl-[1.4rem]"></span>
             <span class="absolute top-0 right-0 w-10 h-10 border-t-[3px] border-r-[3px] border-white rounded-tr-[1.4rem]"></span>
             <span class="absolute bottom-0 left-0 w-10 h-10 border-b-[3px] border-l-[3px] border-white rounded-bl-[1.4rem]"></span>
@@ -101,7 +101,7 @@
           </div>
         </div>
 
-        <section class="relative z-10 pb-8">
+        <section class="relative z-10 w-full max-w-xl mx-auto pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
           <p class="text-center text-base font-medium text-white/90">QR kodunu çerçevenin içine hizalayın.</p>
           <p class="mt-4 text-center text-sm font-medium text-white/70 min-h-[2.5rem]" id="scan-status">Kamera başlatılıyor...</p>
 
