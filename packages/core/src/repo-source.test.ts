@@ -99,7 +99,10 @@ describe("tek kaynak aynası (src/app → www) ve depo hijyeni", () => {
   // (auth.js hidrasyonu, maskable ikonlar, nexus-ui.css) ve kimse fark etmedi.
   const SHELLS: Array<[string, string]> = [
     ["desktop/app", join(ROOT, "desktop", "app")],
-    ["android/app/src/main/assets/public", join(ROOT, "android", "app", "src", "main", "assets", "public")],
+    [
+      "android/app/src/main/assets/public",
+      join(ROOT, "android", "app", "src", "main", "assets", "public"),
+    ],
     ["ios/App/App/public", join(ROOT, "ios", "App", "App", "public")],
   ];
 

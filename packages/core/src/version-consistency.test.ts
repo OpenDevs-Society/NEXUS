@@ -39,8 +39,12 @@ describe("sürüm tek kaynak tutarlılığı (issue #28)", () => {
   // App Store/TestFlight derlemesi kendini yanlış sürümde bildiriyordu.
   const pbxprojPath = join(root, "ios", "App", "App.xcodeproj", "project.pbxproj");
   const pbxproj = existsSync(pbxprojPath) ? readFileSync(pbxprojPath, "utf8") : null;
-  const marketing = [...(pbxproj?.matchAll(/MARKETING_VERSION = ([0-9.]+);/g) ?? [])].map((m) => m[1]);
-  const projectVersions = [...(pbxproj?.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g) ?? [])].map((m) => Number(m[1]));
+  const marketing = [...(pbxproj?.matchAll(/MARKETING_VERSION = ([0-9.]+);/g) ?? [])].map(
+    (m) => m[1],
+  );
+  const projectVersions = [...(pbxproj?.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g) ?? [])].map(
+    (m) => Number(m[1]),
+  );
 
   it(`ios MARKETING_VERSION eşit: ${pkg.version}`, () => {
     if (!pbxproj) return; // iOS kabuğu olmayan klonda atlanır
