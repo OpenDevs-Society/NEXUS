@@ -2,6 +2,22 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.62
+
+### 🐛 Fixed
+- pricing: USD aile fiyatlarındaki ondalık ayracı düzeltildi (`$134,99` → `$134.99`, `$17,99` → `$17.99`); Türkçe ondalık virgülü İngilizce arayüze sızıyordu
+- pricing: `nexus-plus.html` yedek fiyat tablosu kaldırıldı, fiyatlar tek kaynaktan (`cloud-sync.js` PRICES) geliyor; ilk boyama nötr placeholder ile yapılıyor ve kaynak yüklenmezse `undefined` yazmıyor
+- ios: `MARKETING_VERSION` 1.0 → 1.0.62, `CURRENT_PROJECT_VERSION` 1 → 10062; iOS derlemesi kendini yanlış sürümde bildiriyordu
+- a11y: 26 etiketsiz form alanına `aria-label` eklendi (WCAG 3.3.2); 5 yeni sözlük anahtarı (`Telefon numarası`, `Listeye ekle`, `Sohbet mesajı`, `Ev adı`, `Oda adı`)
+
+### 🛠 Maintenance
+- version: `bump-version.mjs` artık `ios/App/App.xcodeproj/project.pbxproj` dosyasını da güncelliyor ve commit listesine ekliyor
+- test: `version-consistency.test.ts` iOS `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` bekçisini kazandı
+- repo: `.gitignore`'a `dist-store/`, `desktop/matter-probe/`, `scripts/translation-manifest.json` eklendi
+- repo: yetim `nexus-panels.html` silindi (hiçbir yerden referanssız yönlendirme kabuğu); ekran sayısı bekçisi 67 → 66
+- repo: kök `package.json` sürümü `0.0.0` → `1.0.62`
+- worker: `automation-worker.html` sayfasına `viewport` meta'sı eklendi
+
 ## v1.0.57
 
 ### 🐛 Fixed
