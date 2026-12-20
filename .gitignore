@@ -14,6 +14,8 @@ build/
 sbom.json
 # DeepL delta çeviri defteri — translate-catalogs.mjs üretir, her çalıştırmada yeniden yazılır
 scripts/translation-manifest.json
+# Kişisel çalışma notları (ajan promptu, yol haritası) — repoya girmez
+*.local.md
 # Environment & secrets
 .env
 .env.*
