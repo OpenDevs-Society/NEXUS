@@ -1,10 +1,10 @@
-name: Supabase deploy (destek formu + mail şablonu)
+name: Supabase deploy (destek + hesap silme)
 
 # Elle tetiklenir (Actions → "Supabase deploy" → Run workflow).
 # Gerekli secret: SUPABASE_ACCESS_TOKEN (Supabase Dashboard → Account → Access Tokens).
 # Opsiyonel secret: RESEND_API_KEY — varsa function ortamına taşınır, bildirim mailleri gider.
 # Yaptıkları: nexus_support_tickets migration SQL'i → support-ticket deploy (auth'suz)
-# → notify-email deploy (yeni marka şablonu, JWT zorunlu kalır) → canlı endpoint testi.
+# → notify-email ve delete-account deploy (JWT zorunlu kalır) → canlı endpoint testi.
 
 on:
   workflow_dispatch:
@@ -35,19 +35,26 @@ jobs:
           node-version: 22
 
       - name: Supabase CLI kur
-        run: npm install -g supabase@latest
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nexus-supabase-cli" 'supabase@^3'
+          echo "$RUNNER_TEMP/nexus-supabase-cli/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Migration SQL (nexus_support_tickets tablosu)
         run: |
-          supabase db execute --project-ref "$PROJECT_REF" \
+          supabase db query --remote="$PROJECT_REF" --yes \
             --file supabase/migrations/20261218_support_tickets.sql
+
+      - name: Migration SQL (aile sahipliği ve hesap silme güvenliği)
+        run: |
+          supabase db query --remote="$PROJECT_REF" --yes \
+            --file supabase/migrations/20261220_household_transfer_creator.sql
 
       - name: RESEND_API_KEY taşı (varsa)
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
           if [ -n "$RESEND_API_KEY" ]; then
-            supabase secrets set RESEND_API_KEY="$RESEND_API_KEY" --project-ref "$PROJECT_REF"
+            supabase secrets set RESEND_API_KEY="$RESEND_API_KEY" --remote="$PROJECT_REF" --yes
             echo "RESEND_API_KEY function ortamına taşındı."
           else
             echo "::warning::RESEND_API_KEY yok — talepler kaydedilir ama bildirim maili gitmez."
@@ -56,11 +63,15 @@ jobs:
 
       - name: support-ticket deploy (auth'suz — site ziyaretçisi login değil)
         run: |
-          supabase functions deploy support-ticket --project-ref "$PROJECT_REF" --no-verify-jwt
+          supabase functions deploy support-ticket --remote="$PROJECT_REF" --no-verify-jwt --yes
 
       - name: notify-email deploy (yeni marka şablonu — JWT zorunlu kalsın)
         run: |
-          supabase functions deploy notify-email --project-ref "$PROJECT_REF"
+          supabase functions deploy notify-email --remote="$PROJECT_REF" --yes
+
+      - name: delete-account deploy (JWT zorunlu kalsın)
+        run: |
+          supabase functions deploy delete-account --remote="$PROJECT_REF" --yes
 
       - name: Test — endpoint canlı ve validasyon çalışıyor
         run: |
@@ -72,4 +83,7 @@ jobs:
             -H 'Content-Type: application/json' -d '{}' "$base/support-ticket")
           echo "POST boş gövde -> $code2 (400 beklenir, DB'ye yazmaz)"
           [ "$code2" = "400" ] || exit 1
+          code3=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$base/delete-account")
+          echo "POST delete-account yetkisiz -> $code3"
+          [ "$code3" = "401" ] || exit 1
           echo "::notice::Deploy ve test tamam — site iletişim formu artık çalışır."

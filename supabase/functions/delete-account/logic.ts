@@ -11,8 +11,8 @@ export interface DeleteResult {
   body: Record<string, unknown>;
 }
 
-/** Kullanıcı tablolarından (kendi satırları) silme zinciri; sıra önemlidir. */
-export const USER_TABLES = ["nexus_user_state", "nexus_devices", "nexus_entitlements"] as const;
+/** Kimlikle tutulan kullanıcı tabloları; abonelik satırı e-posta ile tutulur. */
+export const USER_TABLES = ["nexus_user_state", "nexus_devices"] as const;
 
 /** `Authorization: Bearer …` biçimi var mı? (JWT'nin geçerliliğini Supabase doğrular.) */
 export function hasBearer(authHeader: string | null | undefined): boolean {
@@ -33,9 +33,17 @@ export function isAuthenticated(
 export interface ServiceClient {
   from(table: string): {
     select(cols: string): {
-      eq(col: string, val: string): { maybeSingle(): PromiseLike<{ data: unknown }> };
+      eq(
+        col: string,
+        val: string,
+      ): {
+        maybeSingle(): PromiseLike<{ data: unknown; error: { message: string } | null }>;
+        limit(count: number): {
+          maybeSingle(): PromiseLike<{ data: unknown; error: { message: string } | null }>;
+        };
+      };
     };
-    delete(): { eq(col: string, val: string): PromiseLike<unknown> };
+    delete(): { eq(col: string, val: string): PromiseLike<{ error: { message: string } | null }> };
   };
   auth: { admin: { deleteUser(id: string): PromiseLike<{ error: { message: string } | null }> } };
 }
@@ -44,20 +52,47 @@ export interface ServiceClient {
 export async function deleteOwnAccount(
   service: ServiceClient,
   userId: string,
+  email: string,
 ): Promise<DeleteResult> {
-  // Aktif abonelik bilgisi (silmeyi engellemez)
-  const { data: ent } = await service
-    .from("nexus_entitlements")
-    .select("plan, period_end")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const address = email.trim().toLowerCase();
+  if (!address) return { status: 500, body: { error: "account_email_missing" } };
 
-  // 1) kullanıcı verileri
-  for (const table of USER_TABLES) await service.from(table).delete().eq("user_id", userId);
+  // Bir evin yaratıcısını silmek FK cascade ile diğer üyelerin ortak evini de siler.
+  // Önce evi silmesi veya sahipliği devretmesi gerekir.
+  const { data: ownedHome, error: homeError } = await service
+    .from("households")
+    .select("id")
+    .eq("created_by", userId)
+    .limit(1)
+    .maybeSingle();
+  if (homeError) return { status: 500, body: { error: "household_check_failed" } };
+  if (ownedHome) return { status: 409, body: { error: "owned_household" } };
+
+  // Abonelik tablosunun anahtarı user_id değil, e-postadır.
+  const { data: ent, error: lookupError } = await service
+    .from("nexus_entitlements")
+    .select("status, period_end")
+    .eq("email", address)
+    .maybeSingle();
+  if (lookupError) return { status: 500, body: { error: "entitlement_lookup_failed" } };
+
+  // Silme hatasında auth hesabını bırak; kullanıcı daha sonra yeniden deneyebilsin.
+  for (const table of USER_TABLES) {
+    const { error } = await service.from(table).delete().eq("user_id", userId);
+    if (error) return { status: 500, body: { error: "user_data_delete_failed", table } };
+  }
+  const { error: entitlementError } = await service
+    .from("nexus_entitlements")
+    .delete()
+    .eq("email", address);
+  if (entitlementError) return { status: 500, body: { error: "entitlement_delete_failed" } };
 
   // 2) auth hesabı (admin API)
   const { error: delErr } = await service.auth.admin.deleteUser(userId);
-  if (delErr) return { status: 500, body: { error: "delete_failed", detail: delErr.message } };
+  if (delErr) return { status: 500, body: { error: "delete_failed" } };
 
-  return { status: 200, body: { ok: true, hadSubscription: !!ent } };
+  return {
+    status: 200,
+    body: { ok: true, hadSubscription: !!ent && (ent as { status?: string }).status === "active" },
+  };
 }

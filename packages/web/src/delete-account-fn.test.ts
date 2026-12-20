@@ -23,7 +23,15 @@ const INDEX_SRC = readFileSync(
   "utf8",
 );
 
-function fakeService(opts: { entitlement?: unknown; deleteUserError?: string } = {}) {
+function fakeService(
+  opts: {
+    entitlement?: unknown;
+    ownedHome?: boolean;
+    deleteUserError?: string;
+    tableError?: string;
+    lookupError?: string;
+  } = {},
+) {
   const calls: string[] = [];
   const client: ServiceClient = {
     from(table) {
@@ -32,14 +40,28 @@ function fakeService(opts: { entitlement?: unknown; deleteUserError?: string } =
           eq: (col, val) => ({
             maybeSingle: async () => {
               calls.push(`select ${table} ${col}=${val}`);
-              return { data: opts.entitlement ?? null };
+              return {
+                data:
+                  table === "households"
+                    ? opts.ownedHome
+                      ? { id: "h1" }
+                      : null
+                    : (opts.entitlement ?? null),
+                error: opts.lookupError ? { message: opts.lookupError } : null,
+              };
             },
+            limit: () => ({
+              maybeSingle: async () => {
+                calls.push(`select ${table} ${col}=${val}`);
+                return { data: opts.ownedHome ? { id: "h1" } : null, error: null };
+              },
+            }),
           }),
         }),
         delete: () => ({
           eq: async (col, val) => {
             calls.push(`delete ${table} ${col}=${val}`);
-            return {};
+            return { error: opts.tableError === table ? { message: "failed" } : null };
           },
         }),
       };
@@ -92,7 +114,7 @@ describe("delete-account — kimlik doğrulama", () => {
   });
 
   it("index.ts: silme yalnızca doğrulanmış kullanıcının kimliğiyle çağrılır (istekten id alınmaz)", () => {
-    expect(INDEX_SRC).toContain("deleteOwnAccount(service, user!.id)");
+    expect(INDEX_SRC).toContain('deleteOwnAccount(service, user!.id, user!.email || "")');
     expect(INDEX_SRC).not.toMatch(/req\.(json|text|url)|searchParams/);
   });
 });
@@ -100,39 +122,75 @@ describe("delete-account — kimlik doğrulama", () => {
 describe("delete-account — silme akışı", () => {
   it("önce abonelik bilgisini okur, sonra tabloları sırayla siler, en son auth hesabını", async () => {
     const { client, calls } = fakeService({ entitlement: { plan: "plus" } });
-    await deleteOwnAccount(client, "u1");
+    await deleteOwnAccount(client, "u1", "Me@Example.com");
     expect(calls).toEqual([
-      "select nexus_entitlements user_id=u1",
+      "select households created_by=u1",
+      "select nexus_entitlements email=me@example.com",
       "delete nexus_user_state user_id=u1",
       "delete nexus_devices user_id=u1",
-      "delete nexus_entitlements user_id=u1",
+      "delete nexus_entitlements email=me@example.com",
       "deleteUser u1",
     ]);
-    expect([...USER_TABLES]).toEqual(["nexus_user_state", "nexus_devices", "nexus_entitlements"]);
+    expect([...USER_TABLES]).toEqual(["nexus_user_state", "nexus_devices"]);
   });
 
-  it("yalnızca çağıranın kendi kimliğine dokunur", async () => {
+  it("kullanıcı tablolarına kimlikle, aboneliğe doğrulanmış e-postayla dokunur", async () => {
     const { client, calls } = fakeService();
-    await deleteOwnAccount(client, "u1");
+    await deleteOwnAccount(client, "u1", "me@example.com");
     expect(calls.length).toBeGreaterThan(0);
-    for (const c of calls) expect(c.endsWith("u1")).toBe(true);
+    for (const c of calls) expect(c.endsWith("u1") || c.endsWith("me@example.com")).toBe(true);
   });
 
   it("başarıda ok:true ve hadSubscription abonelik satırına göre", async () => {
     const withSub = await deleteOwnAccount(
-      fakeService({ entitlement: { plan: "plus", period_end: "x" } }).client,
+      fakeService({ entitlement: { status: "active", period_end: "x" } }).client,
       "u1",
+      "me@example.com",
     );
     expect(withSub).toEqual({ status: 200, body: { ok: true, hadSubscription: true } });
-    const without = await deleteOwnAccount(fakeService().client, "u1");
+    const without = await deleteOwnAccount(fakeService().client, "u1", "me@example.com");
     expect(without).toEqual({ status: 200, body: { ok: true, hadSubscription: false } });
   });
 
   it("auth silme başarısızsa 500 + delete_failed döner (yutulmaz, ok:true denmez)", async () => {
     const { client } = fakeService({ deleteUserError: "User not found" });
-    const r = await deleteOwnAccount(client, "u1");
+    const r = await deleteOwnAccount(client, "u1", "me@example.com");
     expect(r.status).toBe(500);
-    expect(r.body).toEqual({ error: "delete_failed", detail: "User not found" });
+    expect(r.body).toEqual({ error: "delete_failed" });
     expect(r.body.ok).toBeUndefined();
+  });
+
+  it("tablo silme hatasında auth hesabını silmez ve başarı göstermez", async () => {
+    const { client, calls } = fakeService({ tableError: "nexus_devices" });
+    const r = await deleteOwnAccount(client, "u1", "me@example.com");
+    expect(r).toEqual({
+      status: 500,
+      body: { error: "user_data_delete_failed", table: "nexus_devices" },
+    });
+    expect(calls).not.toContain("deleteUser u1");
+  });
+
+  it("abonelik okuma hatasında veya e-posta yoksa silme yapmaz", async () => {
+    const withError = fakeService({ lookupError: "failed" });
+    expect(await deleteOwnAccount(withError.client, "u1", "me@example.com")).toEqual({
+      status: 500,
+      body: { error: "entitlement_lookup_failed" },
+    });
+    expect(withError.calls).not.toContain("deleteUser u1");
+    const withoutEmail = fakeService();
+    expect(await deleteOwnAccount(withoutEmail.client, "u1", "")).toEqual({
+      status: 500,
+      body: { error: "account_email_missing" },
+    });
+    expect(withoutEmail.calls).toEqual([]);
+  });
+
+  it("kurduğu aile evi duruyorsa başka üyelerin verisini kaskadla silmez", async () => {
+    const { client, calls } = fakeService({ ownedHome: true });
+    expect(await deleteOwnAccount(client, "u1", "me@example.com")).toEqual({
+      status: 409,
+      body: { error: "owned_household" },
+    });
+    expect(calls).toEqual(["select households created_by=u1"]);
   });
 });
