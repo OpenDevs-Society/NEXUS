@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 // Issue #28: sürüm numarası üç yerde tutuluyor (desktop/package.json,
@@ -32,5 +32,28 @@ describe("sürüm tek kaynak tutarlılığı (issue #28)", () => {
     const [M, m, p] = pkg.version.split(".").map(Number);
     expect(versionCode).toBeGreaterThan(0);
     expect(versionCode).toBeGreaterThanOrEqual(M * 10000 + m * 100 + p - 10000); // 1.x öncesi geçmiş değerlere hoşgörü
+  });
+
+  // iOS: Info.plist CFBundleShortVersionString = $(MARKETING_VERSION),
+  // CFBundleVersion = $(CURRENT_PROJECT_VERSION). Uzun süre 1.0 (1) kaldığı için
+  // App Store/TestFlight derlemesi kendini yanlış sürümde bildiriyordu.
+  const pbxprojPath = join(root, "ios", "App", "App.xcodeproj", "project.pbxproj");
+  const pbxproj = existsSync(pbxprojPath) ? readFileSync(pbxprojPath, "utf8") : null;
+  const marketing = [...(pbxproj?.matchAll(/MARKETING_VERSION = ([0-9.]+);/g) ?? [])].map((m) => m[1]);
+  const projectVersions = [...(pbxproj?.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g) ?? [])].map((m) => Number(m[1]));
+
+  it(`ios MARKETING_VERSION eşit: ${pkg.version}`, () => {
+    if (!pbxproj) return; // iOS kabuğu olmayan klonda atlanır
+    expect(marketing.length).toBeGreaterThan(0);
+    for (const v of marketing) expect(v).toBe(pkg.version);
+  });
+
+  it("ios CURRENT_PROJECT_VERSION android versionCode ile aynı ve monoton", () => {
+    if (!pbxproj) return;
+    expect(projectVersions.length).toBeGreaterThan(0);
+    for (const v of projectVersions) {
+      expect(v).toBeGreaterThan(0);
+      expect(v).toBe(versionCode);
+    }
   });
 });

@@ -8,6 +8,8 @@
  *   1. desktop/package.json          → version (Electron/otomatik güncelleme)
  *   2. android/app/build.gradle      → versionName + versionCode (otomatik artar)
  *   3. app-version.js               → window.NEXUS_APP_VERSION ("Hakkında" satırı, güncelleme bandı)
+ *   3b. ios/App/App.xcodeproj/project.pbxproj → MARKETING_VERSION + CURRENT_PROJECT_VERSION
+ *      (Info.plist bu ikisini okur; iOS uzun süre 1.0 (1) olarak kaldı)
  *   4. www/public/downloads/current.json → sitenin indirme "acil durum freni"; her
  *      sürümde pinned:false olarak yeniden yazılır, böylece fren kapalı kalır. Site
  *      normalde releases/latest/download kullanır; elle pinned:true yapılırsa sitedeki
@@ -44,6 +46,7 @@ const pkgPath = resolve(ROOT, "desktop/package.json");
 const gradlePath = resolve(ROOT, "android/app/build.gradle");
 const settingsPath = resolve(ROOT, "src/app/app-version.js");
 const mirrorPath = resolve(ROOT, "www/public/downloads/current.json");
+const pbxprojPath = resolve(ROOT, "ios/App/App.xcodeproj/project.pbxproj");
 
 const current = JSON.parse(readFileSync(pkgPath, "utf8")).version;
 const gradle = readFileSync(gradlePath, "utf8");
@@ -89,6 +92,19 @@ function applyVersion(next) {
     writeFileSync(target, s.replace(settingsRe, `NEXUS_APP_VERSION = "${next}"`));
   }
 
+  // 3b) ios/App/App.xcodeproj/project.pbxproj — Info.plist bu iki değeri okur
+  //     (CFBundleShortVersionString = $(MARKETING_VERSION), CFBundleVersion =
+  //     $(CURRENT_PROJECT_VERSION)). iOS uzun süre 1.0 (1) olarak kaldı çünkü
+  //     bu betik ona hiç dokunmuyordu; artık her sürümde hizalanır.
+  //     CURRENT_PROJECT_VERSION android versionCode ile aynı monoton sayıyı taşır.
+  if (existsSync(pbxprojPath)) {
+    const pbx = readFileSync(pbxprojPath, "utf8");
+    const nextPbx = pbx
+      .replace(/CURRENT_PROJECT_VERSION = \d+;/g, `CURRENT_PROJECT_VERSION = ${nextCode};`)
+      .replace(/MARKETING_VERSION = [0-9.]+;/g, `MARKETING_VERSION = ${next};`);
+    if (nextPbx !== pbx) writeFileSync(pbxprojPath, nextPbx);
+  }
+
   // 4) www/public/downloads/current.json — acil durum freni. Site normalde
   //    releases/latest/download üzerinden her zaman en yeni yayınlanmış sürümü
   //    verir; bu dosya yalnız "pinned": true ise devreye girer. Her sürümde
@@ -113,11 +129,12 @@ function applyVersion(next) {
   console.log(`✓ android versionName         ${currentName} → ${next}`);
   console.log(`✓ android versionCode         ${currentCode} → ${nextCode}`);
   console.log(`✓ app-version.js NEXUS_APP_VERSION → ${next}`);
+  console.log(`✓ ios MARKETING_VERSION / CURRENT_PROJECT_VERSION → ${next} (${nextCode})`);
   console.log(`✓ downloads/current.json (site bakışı) → v${next}`);
 
   if (DO_COMMIT) {
     sh(
-      `git add desktop/package.json android/app/build.gradle src/app/app-version.js www/app-version.js www/public/downloads/current.json`,
+      `git add desktop/package.json android/app/build.gradle src/app/app-version.js www/app-version.js www/public/downloads/current.json ios/App/App.xcodeproj/project.pbxproj`,
     );
     sh(`git commit -m "release: v${next}"`);
     sh(`git tag -a v${next} -m "NEXUS v${next}"`);
