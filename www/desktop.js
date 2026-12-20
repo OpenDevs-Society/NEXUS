@@ -189,7 +189,7 @@
             '<i data-lucide="' + it[3] + '"></i><span>' + esc(it[1]) + "</span></a>";
         }).join("");
       }).join("") + "</nav>" +
-      '<a href="nexus-chat.html" class="nx-side-ai' + (page === "nexus-chat.html" ? " is-active" : "") + '"><span class="nx-side-ai-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#3F6FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nx-side-ai-dot" aria-hidden="true"></span></span><span class="nx-side-ai-txt"><b>NEXUS AI\'a sor</b><small>Sor · kontrol et</small></span><svg class="nx-side-ai-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' +
+      '<a href="nexus-chat.html" class="nx-side-ai' + (page === "nexus-chat.html" ? " is-active" : "") + '"><span class="nx-side-ai-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nx-side-ai-dot" aria-hidden="true"></span></span><span class="nx-side-ai-txt"><b>NEXUS AI\'a sor</b><small>Sor · kontrol et</small></span><svg class="nx-side-ai-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' +
       '<div class="nx-side-foot">' +
       '<a href="nexus-profile.html" class="nx-side-user">' + avatarHtml + '<span class="min-w-0"><b title="' + esc(name) + '">' + esc(name) + '</b><small>Profili görüntüle</small></span></a>' +
       '<button type="button" id="nx-side-upd" class="nx-side-upd" hidden></button>' +
@@ -528,24 +528,41 @@
     syncNavTop();
     window.addEventListener("resize", syncNavTop);
     window.addEventListener("load", syncNavTop);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var hit = items.filter(function (it) { return it.el === en.target; })[0];
-          if (hit) mark(hit.link);
-        });
-      }, { rootMargin: "-20% 0px -70% 0px" });
-      items.forEach(function (it) { io.observe(it.el); });
+    // Scroll-spy konum tabanlı: görünümün ~%35 çizgisini geçen son görünür bölüm vurgulanır.
+    // Önceki IntersectionObserver (%20–%30 bandı) sayfa sonundaki kısa bölümü (ör. "Hata Raporu")
+    // en alta inilse bile kesiştiremezdi; vurgu bir önceki bölümde takılı kalırdı. Sayfa en alta
+    // kaydırılınca son görünür bölüm zorla etkin yapılır.
+    var spyQueued = false;
+    function spy() {
+      var vis = items.filter(function (it) { return !it.link.hidden; });
+      if (!vis.length) return;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var docEl = document.documentElement;
+      var scrollTop = window.pageYOffset || docEl.scrollTop || 0;
+      var atBottom = docEl.scrollHeight - vh > 8 && scrollTop + vh >= docEl.scrollHeight - 8;
+      if (atBottom) { mark(vis[vis.length - 1].link); return; }
+      var line = vh * 0.35;
+      var current = vis[0];
+      vis.forEach(function (it) {
+        if (it.el.getBoundingClientRect().top <= line) current = it;
+      });
+      mark(current.link);
     }
+    function queueSpy() {
+      if (spyQueued) return;
+      spyQueued = true;
+      requestAnimationFrame(function () { spyQueued = false; spy(); });
+    }
+    window.addEventListener("scroll", queueSpy, { passive: true });
+    window.addEventListener("resize", queueSpy);
     // Gizli bölümler (ör. web'de Masaüstü Uygulaması, aramada eşleşmeyenler) listede de gizlenir
     function syncHidden() {
       items.forEach(function (it) { it.link.hidden = it.el.classList.contains("hidden") || it.el.hidden || getComputedStyle(it.el).display === "none"; });
     }
     syncHidden();
-    window.addEventListener("load", syncHidden);
+    window.addEventListener("load", function () { syncHidden(); spy(); });
     var search = document.getElementById("settings-search");
-    if (search) search.addEventListener("input", function () { setTimeout(syncHidden, 0); });
+    if (search) search.addEventListener("input", function () { setTimeout(function () { syncHidden(); spy(); }, 0); });
   }
 
   function init() {

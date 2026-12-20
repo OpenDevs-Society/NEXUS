@@ -931,10 +931,11 @@ html.dark body input:not([type=checkbox]):not([type=radio]):not([type=range]):fo
 /* Koyu tema: anahtar topuzu beyaz ve net */
 html.dark .slider:before, html.dark .toggle-dot, html.dark [class*="peer-checked:after"]::after { background-color: #fff !important; }
 
-/* 4) Masaüstü: liste/form sayfaları 1080px'e gerilmesin. Geniş panolar (desktop.js WIDE)
-      1080px'te kalır; diğer tüm sayfalar okunur 820px sütunda ortalanır. Başlık ve alt
-      eylem çubuğu aynı değişkeni kullandığı için hizalı kalır. */
-html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: 820px; }
+/* 4) Masaüstü: liste/form sayfaları geniş panolar kadar gerilmesin. Geniş panolar (desktop.js
+      WIDE) akıcı taban/tavan kullanır; diğer sayfalar okunur sütunda kalır ama o da akıcı:
+      820px taban, ekran büyüdükçe 1120px tavana kadar. Başlık ve alt eylem çubuğu aynı
+      değişkeni kullandığı için hizalı kalır. */
+html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(820px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1120px); }
 /* Masaüstünde dolu birincil butonlar tam genişliğe yayılmasın (formlar ve alt çubuk). */
 html.nx-desk:not(.nx-desk-auth) :is(button, a):is([class~="w-full"]):is([class~="bg-[#4C7DFF]"], [class~="bg-[var(--nx-accent,#4C7DFF)]"], [class~="bg-nexus-primary"], [class~="bg-nexus-purple"], [class~="bg-nexusPurple"], .nexus-cta, .nexus-gradient-bg, .gradient-button) {
   max-width: 360px; margin-left: auto; margin-right: auto;
@@ -1147,8 +1148,9 @@ html.nx-desk[data-nx-page="pair"] .nx-pair-methods > .nx-pair-method--qr { order
 /* 32) Oda Konforu: iklim cihazı satırında satır içi aç/kapat (yalnızca anahtar yeteneği olan cihazlarda). */
 .nx-pwr.nx-pwr--inline { position: relative; top: auto; right: auto; flex: none; width: 40px; height: 40px; }
 
-/* 33) Masaüstü ayar listeleri: etiket ile anahtar arası göz takibini koparmasın; ayar türü sayfalar 720 px. */
-html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth):is([data-nx-page="settings"], [data-nx-page="account-security"], [data-nx-page="instant-notifications"], [data-nx-page="privacy-mode"], [data-nx-page="dnd"]) { --page-max: 720px; }
+/* 33) Masaüstü ayar listeleri: etiket ile anahtar arası göz takibini koparmasın; ayar türü
+      sayfalar 720 px tabandan başlar, geniş ekranda 960 px tavana kadar akıcı büyür. */
+html.nx-desk:not(.nx-desk-wide):not(.nx-desk-auth):is([data-nx-page="settings"], [data-nx-page="account-security"], [data-nx-page="instant-notifications"], [data-nx-page="privacy-mode"], [data-nx-page="dnd"]) { --page-max: clamp(720px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 960px); }
 
 /* 34) Ev: üst durum şeridi ve oda başlıkları */
 .nx-status-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 20px; padding: 0 20px; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
@@ -1166,10 +1168,11 @@ html.nx-desk .nx-status-strip { margin-left: 0; margin-right: 0; padding: 0; -we
 html.dark .nx-room-head { color: #CBD5E1; }
 html.dark .nx-room-head span { color: #CBD5E1; background: rgba(255,255,255,.1); }
 
-/* 35) Masaüstü iki bölmeli ayarlar: solda bölüm listesi (yapışkan), sağda en fazla ~720 px içerik. */
+/* 35) Masaüstü iki bölmeli ayarlar: solda bölüm listesi (yapışkan), sağda akıcı içerik
+      (1fr sütun; page-max 1000 px tabandan 1132 px tavana büyüdükçe içerik ~748→880 px). */
 .nx-pane-nav { display: none; }
-html.nx-desk.nx-two-pane:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: 1000px; }
-html.nx-desk.nx-two-pane main { display: grid !important; grid-template-columns: 220px minmax(0, 720px); column-gap: 32px; align-items: start; justify-content: center; }
+html.nx-desk.nx-two-pane:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(1000px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1132px); }
+html.nx-desk.nx-two-pane main { display: grid !important; grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; align-items: start; justify-content: center; }
 /* main'in overflow-y:auto'su içeriği sığdığı için kaymayan bir "scrollport" oluşturuyordu;
    sticky buna göre konumlandığı için pane nav document kayınca onunla birlikte kaçıyordu.
    İki bölmeli düzende overflow nötrlenir: asıl kaydıran document olur, nav ona yapışır. */
@@ -1424,7 +1427,7 @@ html.dark .nx-scene-meta { background: rgba(255,255,255,.04); border-color: rgba
 html.dark .nx-scene-meta__row span { color: #94a3b8; }
 html.dark .nx-scene-meta__row b { color: #f1f5f9; }
 html.dark .nx-scene-meta__row + .nx-scene-meta__row { border-top-color: rgba(255,255,255,.1); }
-html.nx-desk.nx-scene-page:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: 960px; }
+html.nx-desk.nx-scene-page:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(960px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1240px); }
 html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child) {
   display: grid !important; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: 28px; row-gap: 0; align-content: start; align-items: start;
 }
@@ -1529,3 +1532,67 @@ html.nx-desk[data-nx-page="device-updates"] footer.shrink-0[class*="pb-[34px]"] 
 html.nx-desk[data-nx-page="device-updates"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
   width: 100% !important; min-width: 0; max-width: none; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0; padding-right: 0;
 }
+
+/* 7) Alt CTA butonları — kural 26'nın sağa yaslı hapı: kullanıcı bulgusu, buton ekranın sağ
+      altına kayıyor ve konumu kopuk görünüyor. Aşağıdaki her blok YALNIZCA kendi sayfasını
+      kapsar (data-nx-page seçicisi); bir sayfanın kuralı diğerlerini etkilemez ve listeden
+      tek tek çıkarılabilir. Desen device-updates düzeltmesiyle aynı: buton mobildeki gibi
+      içerik sütunu boyunca tam genişlik olur (kural 4'ün 360px sınırı da sayfa kapsamında
+      kaldırılır). */
+
+/* pair — Cihaz Ekle ("Tarama Merkezini Aç") */
+html.nx-desk[data-nx-page="pair"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="pair"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* ai-protect — AI Koruma ("Derin Tarama Başlat") */
+html.nx-desk[data-nx-page="ai-protect"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="ai-protect"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* cleaning-start — Temizlik ("Temizliği Başlat") */
+html.nx-desk[data-nx-page="cleaning-start"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="cleaning-start"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* guest-mode — Misafir Modu */
+html.nx-desk[data-nx-page="guest-mode"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="guest-mode"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* home-health — Ev Sağlığı Özeti */
+html.nx-desk[data-nx-page="home-health"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="home-health"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* leave-home-summary — Evden Çıkış Özeti */
+html.nx-desk[data-nx-page="leave-home-summary"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="leave-home-summary"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* lighting-master — Aydınlatma ("Sahneyi Kaydet ve Uygula") */
+html.nx-desk[data-nx-page="lighting-master"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="lighting-master"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* movie-mode — Film Modu */
+html.nx-desk[data-nx-page="movie-mode"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="movie-mode"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* room-comfort — Oda Konforu ("Tümünü Optimize Et") */
+html.nx-desk[data-nx-page="room-comfort"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="room-comfort"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* welcome-home — Hoş Geldin ("Senaryoyu Başlat") */
+html.nx-desk[data-nx-page="welcome-home"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="welcome-home"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0 !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+}
+/* sleep-prep — Uyku Hazırlığı: sabit alt barda İptal + birincil buton satırı; mobildeki
+   1:2 oranlı tam genişlik satır geri verilir (kural 26'nın hap boyutları kaldırılır). */
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex { justify-content: flex-start !important; }
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-cancel-btn { flex: 1 1 0 !important; min-width: 0 !important; }
+html.nx-desk[data-nx-page="sleep-prep"] footer.shrink-0[class*="pb-[34px]"] > div.flex > #footer-done-btn { flex: 2 2 0 !important; min-width: 0 !important; }

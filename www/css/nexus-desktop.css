@@ -1,12 +1,15 @@
 /* NEXUS — masaüstü düzeni (yalnızca html.nx-desk; telefon görünümü etkilenmez) */
 html.nx-desk {
   --side: 264px;
-  --page-max: 1080px;
+  /* Akıcı içerik sütunu: taban 1080px; ekran büyüdükçe yan boşluklar 32px'e inene kadar
+     büyür, tavan 1400px. Genişlik tüm sayfalarda aynı değişkenden gelir (geçişlerde sütun
+     kaymasın); sabit değil akıcı olduğu için büyük ekranlarda boşluk kalmaz. */
+  --page-max: clamp(1080px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1400px);
   --gutter: 40px;
 }
 /* İçerik sütunu TÜM sayfalarda aynı genişliktedir. Eskiden "geniş" sayfalarda
    1180px, diğerlerinde 860px idi; ekran değiştikçe sütun daralıp genişliyor,
-   içerik yana kayıyordu. Tek genişlik = geçişlerde sabit sütun. */
+   içerik yana kayıyordu. Tek değişken = geçişlerde sabit sütun (artık akıcı, yukarıdaki clamp). */
 
 /* ---------- Sol menü ---------- */
 .nx-side { display: none; }
@@ -36,10 +39,10 @@ body.nx-desk-auth {
 html.nx-desk.dark .nx-side { background: #0b1222; border-right-color: rgba(148, 163, 184, 0.14); }
 .nx-side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 14px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
 html.dark .nx-side-brand { color: #f8fafc; }
-/* Marka logosu vurgu renginden bağımsızdır: ekranlardaki SVG logo ile aynı sabit
-   marka gradyanı kullanılır (kullanıcı vurgu rengi değiştirse de logo mavi kalır). */
+/* Marka logosu vurgu renginden bağımsızdır: www/public/icon.svg ile aynı sabit
+   marka gradyanı kullanılır (kullanıcı vurgu rengi değiştirse de logo mor-mavi kalır). */
 .nx-side-logo { width: 34px; height: 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #6f9bff, #5b8dff 55%, #8b7bff); box-shadow: 0 6px 16px rgba(91, 141, 255, 0.35); }
+  background: linear-gradient(135deg, #8b7bff, #5b8dff 55%, #8b7bff); box-shadow: 0 6px 16px rgba(91, 141, 255, 0.35); }
 .nx-side-logo svg { width: 22px; height: 22px; }
 /* NEXUS AI — marka kartı: kenar çubuğuyla uyumlu açık vurgu zemini (koyu lacivert blok menüde fazla ağır duruyordu), logo rozeti, canlı durum noktası */
 .nx-side-ai { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 6px 12px 6px 5px; margin: 0 0 12px; border-radius: 12px; text-decoration: none; color: #0f172a;
@@ -50,9 +53,9 @@ html.dark .nx-side-brand { color: #f8fafc; }
 .nx-side-ai::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   display: none; }
 @keyframes nx-side-ai-shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-.nx-side-ai-ico { width: 34px; height: 34px; flex: none; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
-  background: #ffffff; box-shadow: 0 4px 10px -6px rgba(var(--nx-accent-rgbc,76,125,255),0.6); }
-.nx-side-ai-ico svg { width: 24px; height: 24px; }
+.nx-side-ai-ico { width: 34px; height: 34px; flex: none; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #8b7bff, #5b8dff 55%, #8b7bff); box-shadow: 0 6px 16px rgba(91, 141, 255, 0.35); }
+.nx-side-ai-ico svg { width: 22px; height: 22px; }
 .nx-side-ai-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .nx-side-ai-txt b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx-side-ai-txt small { font-size: 11.5px; font-weight: 500; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -67,8 +70,7 @@ html.dark .nx-side-ai { color: #f8fafc; background: linear-gradient(135deg, rgba
 html.dark .nx-side-ai-txt small { color: #94a3b8; }
 html.dark .nx-side-ai-dot { border-color: #0b1222; }
 html.dark .nx-side-ai-arrow { color: #a5b8ff; }
-html.dark .nx-side-ai-ico { background: rgba(var(--nx-accent-rgbc,76,125,255),0.16); box-shadow: none; }
-html.dark .nx-side-ai-ico svg path { stroke: #9db8ff; }
+/* AI kartı logosu da marka gradyanını korur: koyu temada renk değiştirmez (.nx-side-logo ile aynı sabit marka). */
 .nx-side-ai:hover .nx-side-ai-arrow { transform: translateX(3px); }
 .nx-side-ai:active { transform: scale(0.98); }
 .nx-side-ai.is-active { outline: 2px solid rgba(var(--nx-accent-rgbc,76,125,255),0.55); outline-offset: 2px; }
@@ -87,7 +89,7 @@ html.dark .nx-side-upd.is-available::after { border-color: #0f172a; }
 @keyframes nxUpdPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .nx-side-upd.is-available::after { animation: none; } }
 .nx-side-ai.is-active { outline: 2px solid rgba(var(--nx-accent-rgbc,76,125,255),0.45); outline-offset: 2px; }
-.nx-side-ai svg { width: 18px; height: 18px; }
+.nx-side-ai .nx-side-ai-arrow { width: 18px; height: 18px; }
 /* Kısa pencerelerde bağlantı listesi kendi içinde ince kaydırma çubuğuyla iner;
    marka, AI kartı ve kullanıcı ayakları her zaman yerinde kalır. */
 .nx-side-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }
@@ -553,7 +555,7 @@ html.nx-desk .nx-side { transition: width .2s ease; }
 html.nx-desk:not(.nx-desk-auth) body { transition: padding-left .2s ease; }
 @media (prefers-reduced-motion: reduce) { html.nx-desk .nx-side, html.nx-desk:not(.nx-desk-auth) body { transition: none; } }
 
-html.nx-desk.nx-side-collapsed { --side: 72px; --page-max: 1320px; }
+html.nx-desk.nx-side-collapsed { --side: 72px; --page-max: clamp(1320px, calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1560px); }
 html.nx-desk.nx-side-collapsed .nx-side { padding: 20px 12px 14px; }
 html.nx-desk.nx-side-collapsed .nx-side-brand { justify-content: center; padding: 4px 0 46px; gap: 0; }
 html.nx-desk.nx-side-collapsed .nx-side-brand > span:not(.nx-side-logo) { display: none; }
