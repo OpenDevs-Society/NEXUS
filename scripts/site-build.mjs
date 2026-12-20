@@ -24,11 +24,22 @@ const LANG_FLAG = {
   sr: 'rs', sv: 'se', sw: 'tz', ta: 'in', te: 'in', th: 'th', tr: 'tr', uk: 'ua', ur: 'pk', vi: 'vn',
   'zh-Hans': 'cn', 'zh-Hant': 'tw', zu: 'za',
 };
+// Bir bayrağı kaç dil kullanıyor: 1'den fazlaysa o diller için bayrak yerine küre çizilir.
+const FLAG_COUNTS = Object.values(LANG_FLAG).reduce((m, c) => {
+  m[c] = (m[c] || 0) + 1;
+  return m;
+}, {});
 function langFlag(l) {
   const c = LANG_FLAG[l];
-  return c
-    ? `<img class="lang-flag" src="/assets/flags/${c}.svg" alt="" width="20" height="15" loading="lazy" decoding="async">`
-    : '';
+  if (!c) return '';
+  // Aynı bayrağı paylaşan diller listede birbirinden ayırt edilemiyordu: Hindistan
+  // bayrağı 8 dilde (gu, hi, kn, ml, mr, pa, ta, te) tekrar ediyordu. Çakışan bayrak
+  // yerine nötr bir küre çizilir; dil adı ve kodu satırda yazılı olduğu için anlam
+  // kaybı olmaz, yalnızca yanıltıcı tekrar kalkar.
+  if (FLAG_COUNTS[c] > 1) {
+    return `<svg class="lang-flag lang-flag-shared" viewBox="0 0 24 24" width="20" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>`;
+  }
+  return `<img class="lang-flag" src="/assets/flags/${c}.svg" alt="" width="20" height="15" loading="lazy" decoding="async">`;
 }
 import { extractKeys, uiFor } from './site-ui.mjs';
 import { LEGAL_DOCS, getLegalDoc as getSiteLegalDoc } from './site-legal-content.mjs';
@@ -69,7 +80,7 @@ function getLegalDoc(name, lang = 'en') {
   }
   return getSiteLegalDoc(name, lang);
 }
-import { siApple, siLinux, siRaspberrypi } from 'simple-icons';
+import { siApple, siLinux, siRaspberrypi, siShelly, siTasmota, siEsphome, siPhilipshue, siHomeassistant, siTplink, siLifx, siZigbee, siMqtt } from 'simple-icons';
 
 /* --- Platform logoları: resmi logo biçimleri (simple-icons) ---
    Apple ve Raspberry Pi kendi marka renkleriyle; Tux'un simple-icons marka
@@ -174,23 +185,17 @@ const BRAND_LOGOS = {
 
 function getBrandLogo(name) {
   const n = String(name || '').toLowerCase();
-  if (n.includes('shelly')) return BRAND_LOGOS.shelly;
-  if (n.includes('tasmota')) return BRAND_LOGOS.tasmota;
-  if (n.includes('wled')) return BRAND_LOGOS.wled;
-  if (n.includes('esphome')) return BRAND_LOGOS.esphome;
-  if (n.includes('hue') || n.includes('philips')) return BRAND_LOGOS.philipshue;
-  if (n.includes('home assistant')) return BRAND_LOGOS.homeassistant;
-  if (n.includes('tuya')) return BRAND_LOGOS.tuya;
-  if (n.includes('wol') || n.includes('wake-on-lan') || n.includes('wake on lan')) return BRAND_LOGOS.wol;
-  if (n.includes('sonoff')) return BRAND_LOGOS.sonoff;
-  if (n.includes('tp-link') || n.includes('kasa')) return BRAND_LOGOS.tplink;
-  if (n.includes('yeelight')) return BRAND_LOGOS.yeelight;
-  if (n.includes('wiz')) return BRAND_LOGOS.wiz;
-  if (n.includes('lifx')) return BRAND_LOGOS.lifx;
-  if (n.includes('govee')) return BRAND_LOGOS.govee;
-  if (n.includes('matter')) return BRAND_LOGOS.matter;
-  if (n.includes('zigbee')) return BRAND_LOGOS.zigbee;
-  if (n.includes('mqtt')) return BRAND_LOGOS.mqtt;
+  const official = n.includes('shelly') ? siShelly
+    : n.includes('tasmota') ? siTasmota
+    : n.includes('esphome') ? siEsphome
+    : n.includes('hue') || n.includes('philips') ? siPhilipshue
+    : n.includes('home assistant') ? siHomeassistant
+    : n.includes('tp-link') || n.includes('kasa') ? siTplink
+    : n.includes('lifx') ? siLifx
+    : n.includes('zigbee') ? siZigbee
+    : n.includes('mqtt') ? siMqtt : null;
+  if (official) return `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><path fill="#${official.hex}" d="${official.path}"/></svg>`;
+  // Resmî vektör yoksa başka bir markanın logosunu andıran çizim gösterme.
   return icon('plug');
 }
 
@@ -383,6 +388,7 @@ html[data-theme=dark] .nav a.active{
   color:var(--text-2);font:600 13px/1.2 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0}
 .lang-btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lang-flag{width:20px;height:15px;border-radius:3px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px rgba(128,128,128,.28)}
+.lang-flag-shared{color:#94a3b8;box-shadow:none;border-radius:0}
 .lang-btn .lang-flag{margin-right:2px}
 .lang-btn span{flex:1}
 .lang-btn small{flex-shrink:0;white-space:nowrap;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
