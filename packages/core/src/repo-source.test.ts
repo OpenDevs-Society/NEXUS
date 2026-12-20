@@ -94,6 +94,34 @@ describe("tek kaynak aynası (src/app → www) ve depo hijyeni", () => {
     );
   });
 
+  // Tam ayna bekçisi: www dışındaki üç kabuk da (masaüstü, Android, iOS) aynı
+  // kaynaktan beslenir. Bu test yokken Android aynası 30 dosya geride kaldı
+  // (auth.js hidrasyonu, maskable ikonlar, nexus-ui.css) ve kimse fark etmedi.
+  const SHELLS: Array<[string, string]> = [
+    ["desktop/app", join(ROOT, "desktop", "app")],
+    ["android/app/src/main/assets/public", join(ROOT, "android", "app", "src", "main", "assets", "public")],
+    ["ios/App/App/public", join(ROOT, "ios", "App", "App", "public")],
+  ];
+
+  for (const [label, dir] of SHELLS) {
+    it(`${label} kabuğu src/app ile bayt özdeş`, () => {
+      if (!existsSync(dir)) return; // kabuk bu klonda yoksa atlanır
+      const missing: string[] = [];
+      const stale: string[] = [];
+      for (const name of APP_FILES) {
+        if (LOCAL_ONLY.has(name)) continue;
+        const target = join(dir, name);
+        if (!existsSync(target)) {
+          missing.push(name);
+          continue;
+        }
+        if (sha256(join(APP, name)) !== sha256(target)) stale.push(name);
+      }
+      expect(missing, `${label} içinde eksik dosyalar — \`node scripts/sync-www.mjs\``).toEqual([]);
+      expect(stale, `${label} içinde bayt farkı — \`node scripts/sync-www.mjs\``).toEqual([]);
+    });
+  }
+
   it("scripts/ klasörü geçici analiz ve ikili çöp biriktirmiyor", () => {
     if (!existsSync(SCRIPTS)) return;
     const junk = topLevelFiles(SCRIPTS).filter(

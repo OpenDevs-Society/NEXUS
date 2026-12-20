@@ -127,4 +127,40 @@ if (fs.existsSync(path.join(ROOT, "ios", "App", "App"))) {
   }
   console.log(`iOS kabuğu güncellendi: ${i} dosya (ios/App/App/public)`);
 }
+
+// Android kabuğu (tek kaynak ilkesi): aynı içerik android/app/src/main/assets/public'e
+// aynalanır. Normalde `cap sync android` yapar; ama o Capacitor CLI + Android toolchain
+// ister ve CI/Windows makinelerinde her zaman çalışmıyor. Bu adım olmadan Android aynası
+// sessizce bayatlıyordu (30 dosya geride kaldı: auth.js hidrasyonu, maskable ikonlar,
+// nexus-ui.css). Sil-kopyala: eski varlık kalıntısı bırakmaz.
+const ANDROID_PUBLIC = path.join(ROOT, "android", "app", "src", "main", "assets", "public");
+if (fs.existsSync(path.join(ROOT, "android", "app", "src", "main", "assets"))) {
+  fs.rmSync(ANDROID_PUBLIC, { recursive: true, force: true });
+  fs.mkdirSync(ANDROID_PUBLIC, { recursive: true });
+  let a = 0;
+  for (const name of fs.readdirSync(WWW)) {
+    if (name === "public") continue; // tanıtım sitesi Android paketine girmez
+    a += copy(path.join(WWW, name), path.join(ANDROID_PUBLIC, name));
+  }
+  console.log(`Android kabuğu güncellendi: ${a} dosya (android/app/src/main/assets/public)`);
+}
+
+// Masaüstü kabuğu (tek kaynak ilkesi): desktop/app, Electron'un yüklediği kopyadır.
+// Yalnız varlıklar (ikon/logo/manifest) aynalanır; HTML/JS oradan da aynı kaynaktan
+// gelir, ama desktop.js gibi kabuğa özel dosyalar korunur.
+const DESKTOP_APP = path.join(ROOT, "desktop", "app");
+if (fs.existsSync(DESKTOP_APP)) {
+  let d = 0;
+  const assetDirs = ["icons", "css", "fonts", "assets", "js"];
+  for (const dir of assetDirs) {
+    const from = path.join(WWW, dir);
+    if (!fs.existsSync(from)) continue;
+    d += copy(from, path.join(DESKTOP_APP, dir));
+  }
+  for (const name of fs.readdirSync(WWW)) {
+    if (!/\.(png|webp|svg|ico|webmanifest)$/i.test(name)) continue;
+    d += copy(path.join(WWW, name), path.join(DESKTOP_APP, name));
+  }
+  console.log(`Masaüstü varlıkları güncellendi: ${d} dosya (desktop/app)`);
+}
 console.log(`www güncellendi: ${n} dosya kopyalandı`);
