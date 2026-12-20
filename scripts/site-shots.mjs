@@ -30,7 +30,7 @@ const MIME = {
 const server = http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || "/").split("?")[0]);
-    const data = await readFile(join(ROOT, p.replace(/^\//, "")));
+    const data = await readFile(join(ROOT, "www", p.replace(/^\//, "")));
     res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" });
     res.end(data);
   } catch {
@@ -104,7 +104,12 @@ const SAMPLE_HOME = {
 // ikinci argümanla (SEED_ARG) geçilir.
 const seedFn = (h) => {
   localStorage.setItem("nexusLanguage", h.lang);
+  localStorage.setItem("nexusLanguageManual", "1");
   localStorage.setItem("nexusCurrentUser", "shots@nexus.local");
+  localStorage.setItem("nexusEverLoggedIn", "1");
+  localStorage.setItem("shots@nexus.local_nexusUserEmail", "shots@nexus.local");
+  localStorage.setItem("shots@nexus.local_nexusUserName", "NEXUS");
+  localStorage.setItem("shots@nexus.local_nexusNotifSetupDone", "1");
   localStorage.setItem("shots@nexus.local_nexusOnboarded", "true");
   localStorage.setItem("shots@nexus.local_nexusPairedDevices", JSON.stringify(h.devices));
   localStorage.setItem("shots@nexus.local_nexusHousehold", JSON.stringify([{ name: "Ev", rooms: h.rooms }]));
@@ -136,6 +141,12 @@ async function shoot(context, p, outDir, tag) {
     }
   });
   const body = (await pg.evaluate(() => document.body.innerText)).toLowerCase();
+  if (body.trim().length < 20) {
+    console.error(`✗ ${tag} ${p.name}: boş sayfa yakalandı (metin < 20 karakter) — ${p.path}`);
+    process.exitCode = 1;
+    await pg.close();
+    return false;
+  }
   const bad = BANNED.filter((b) => body.includes(b));
   if (bad.length) {
     console.error(`✗ ${tag} ${p.name}: kaynakta hata/boş durum var (${bad.join(" | ")}) — ${p.path}`);
