@@ -56,6 +56,11 @@
 <script src="auth.js"></script>
   <script src="theme.js"></script>
 <script src="data.js"></script>
+<!-- Fiyat tek kaynağı: PRICES tablosu cloud-sync.js içinde tanımlıdır. Bu sayfa
+     onu yükler; böylece ayrı bir yedek fiyat tablosu tutulmaz ve fiyat değişince
+     iki yerde güncelleme unutulmaz. -->
+<script src="cloud-config.js"></script>
+<script src="cloud-sync.js"></script>
 </head>
 <body class="flex flex-col items-center p-6 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
 <!-- BEGIN: Navigation Bar -->
@@ -81,15 +86,15 @@
 <div class="w-16 h-16 mx-auto mb-4"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXUS logo" role="img" class="w-full h-full">
   <defs>
     <linearGradient id="nxlogo" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6f9bff"/><stop offset="0.55" stop-color="#5b8dff"/><stop offset="1" stop-color="#8b7bff"/>
+      <stop stop-color="#8b7bff"/><stop offset="0.55" stop-color="#5b8dff"/><stop offset="1" stop-color="#8b7bff"/>
     </linearGradient>
-    <linearGradient id="nxsheen" x1="16" y1="1" x2="16" y2="17" gradientUnits="userSpaceOnUse">
+    <linearGradient id="nxsheen" x1="16" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse">
       <stop stop-color="#ffffff" stop-opacity="0.30"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxlogo)"/>
-  <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxsheen)"/>
-  <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+  <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxlogo)"/>
+  <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxsheen)"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.75"/>
   <path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
 <h1 class="text-[28px] leading-tight font-extrabold text-black dark:text-white mb-2">NEXUS AI Plus</h1>
@@ -104,16 +109,16 @@
 <div class="absolute -top-3 left-1/2 -translate-x-1/2 nx-accent-contrast text-white text-xs font-bold px-3 py-1 rounded-full">Popüler</div>
 <h3 class="text-xl font-bold text-black dark:text-white dark:text-white">Yıllık</h3>
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">7 gün ücretsiz deneme</p>
-<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pa-price">₺3.999,99</div>
-<div class="text-gray-400 text-sm" id="pa-sub">₺333,33/ay</div>
+<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pa-price">—</div>
+<div class="text-gray-400 text-sm" id="pa-sub">—</div>
 <button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Yıllık'); ctaAction();">Ücretsiz Dene</button>
 </div>
 <!-- Monthly Plan -->
 <div role="button" tabindex="0" id="plan-monthly" onclick="selectPlan('Aylık')" class="bg-white dark:bg-slate-800 dark:bg-slate-800 border-2 border-gray-100 rounded-3xl p-5 text-center flex flex-col justify-center shadow-sm cursor-pointer transition-all" data-plan="Aylık">
 <h3 class="text-xl font-bold text-black dark:text-white dark:text-white">Aylık</h3>
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">3 gün ücretsiz deneme</p>
-<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pm-price">₺499,99</div>
-<div class="text-gray-400 text-sm" id="pm-sub">/ay</div>
+<div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pm-price">—</div>
+<div class="text-gray-400 text-sm" id="pm-sub">—</div>
 <button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Aylık'); ctaAction();">Ücretsiz Dene</button>
 </div>
 </section>
@@ -122,7 +127,7 @@
 <h3 class="text-xl font-bold text-black dark:text-white">NEXUS Family</h3>
 <p class="text-gray-600 dark:text-gray-300 text-sm mt-1">Ev halkın için tek abonelik (6 kişiye kadar): NEXUS+'taki her şey ve ortak AI kredi havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.</p>
 <div class="flex items-end justify-between mt-4">
-<div><span class="text-2xl font-bold text-black dark:text-white" id="fam-price">₺5.999,99</span><span class="text-gray-400 text-sm" id="fam-sub">/yıl</span></div>
+<div><span class="text-2xl font-bold text-black dark:text-white" id="fam-price">—</span><span class="text-gray-400 text-sm" id="fam-sub">—</span></div>
 <button type="button" id="fam-cta" class="nx-plan-cta" onclick="openFamilyCheckout()">Aileyi Başlat</button>
 </div>
 </section>
@@ -235,24 +240,30 @@
 <script>
   let selectedPlan = nexusGetItem('nexusSelectedPlan') || 'Yıllık';
 
-  // Para birimi: Türkçe arayüz TL, diğer diller USD (Whop'ta ayrı planlar). Fiyat tek kaynaktan gelir (cloud-sync.js).
+  // Para birimi: Türkçe arayüz TL, diğer diller USD (Whop'ta ayrı planlar).
+  // Fiyat tek kaynaktan gelir: cloud-sync.js PRICES tablosu (bu sayfada yüklenir).
   function money() {
     var c = window.nexusCloud;
-    return c && c.prices ? c.prices() : { 'Yıllık': '₺3.999,99', 'Aylık': '₺499,99', perYear: '/yıl', perMonth: '/ay', perMonthOfYear: '₺333,33', 'AileYıllık': '₺5.999,99', 'AileAylık': '₺749,99' };
+    return c && c.prices ? c.prices() : {};
   }
   function planPriceText(plan) { var m = money(); return plan === 'Yıllık' ? m['Yıllık'] + m.perYear : m['Aylık'] + m.perMonth; }
   function applyPrices() {
     var m = money();
-    document.getElementById('pa-price').textContent = m['Yıllık'];
-    document.getElementById('pa-sub').textContent = m.perMonthOfYear + m.perMonth;
-    document.getElementById('pm-price').textContent = m['Aylık'];
-    document.getElementById('pm-sub').textContent = m.perMonth;
-    var famPrice = document.getElementById('fam-price');
-    if (famPrice && m['AileYıllık']) famPrice.textContent = m['AileYıllık'];
-    var famSub = document.getElementById('fam-sub');
-    if (famSub) famSub.textContent = m.perYear;
+    // Fiyat kaynağı yüklenemediyse (çevrimdışı ilk açılış) metni bozmuyoruz:
+    // yalnızca gerçekten gelen değerleri yazıyoruz, aksi halde "undefined" görünürdü.
+    var set = function (id, value) {
+      if (!value) return;
+      var el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    set('pa-price', m['Yıllık']);
+    set('pa-sub', m.perMonthOfYear && m.perMonth ? m.perMonthOfYear + m.perMonth : '');
+    set('pm-price', m['Aylık']);
+    set('pm-sub', m.perMonth);
+    set('fam-price', m['AileYıllık']);
+    set('fam-sub', m.perYear);
     var legalEl = document.getElementById('legal-line');
-    if (legalEl) {
+    if (legalEl && m['Yıllık']) {
       var tpl = window.nexusT
         ? nexusT('7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.', '7 days free, then just {0} per year. Cancel anytime.')
         : '7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.';

@@ -1294,7 +1294,7 @@
   };
   var PRICES = {
     TRY: { "Yıllık": "₺3.999,99", "Aylık": "₺499,99", perYear: "/yıl", perMonth: "/ay", perMonthOfYear: "₺333,33", "AileYıllık": "₺5.999,99", "AileAylık": "₺749,99" },
-    USD: { "Yıllık": "$89.99", "Aylık": "$11.99", perYear: "/year", perMonth: "/month", perMonthOfYear: "$7.50", "AileYıllık": "$134,99", "AileAylık": "$17,99" },
+    USD: { "Yıllık": "$89.99", "Aylık": "$11.99", perYear: "/year", perMonth: "/month", perMonthOfYear: "$7.50", "AileYıllık": "$134.99", "AileAylık": "$17.99" },
   };
   var MANAGE_URL = "https://whop.com/@me/settings/memberships/";
 
