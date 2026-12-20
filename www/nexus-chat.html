@@ -122,15 +122,15 @@
 <div class="flex items-center gap-2" data-purpose="logo-container"><div class="w-8 h-8 flex shrink-0"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXUS logo" role="img" class="w-full h-full">
   <defs>
     <linearGradient id="nxlogo" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6f9bff"/><stop offset="0.55" stop-color="#5b8dff"/><stop offset="1" stop-color="#8b7bff"/>
+      <stop stop-color="#8b7bff"/><stop offset="0.55" stop-color="#5b8dff"/><stop offset="1" stop-color="#8b7bff"/>
     </linearGradient>
-    <linearGradient id="nxsheen" x1="16" y1="1" x2="16" y2="17" gradientUnits="userSpaceOnUse">
+    <linearGradient id="nxsheen" x1="16" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse">
       <stop stop-color="#ffffff" stop-opacity="0.30"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxlogo)"/>
-  <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxsheen)"/>
-  <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity="0.22"/>
+  <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxlogo)"/>
+  <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxsheen)"/>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.75"/>
   <path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
 <span class="font-bold text-lg tracking-tight">NEXUS AI</span></div>
@@ -218,11 +218,11 @@
         </svg>
       </button>
 
-      <input id="chat-file" type="file" accept="image/*" class="hidden" onchange="handleAttachment(event)"/>
-      <input id="chat-camera" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleAttachment(event)"/>
+      <input id="chat-file" type="file" accept="image/*" aria-label="Fotoğraf ekle" class="hidden" onchange="handleAttachment(event)"/>
+      <input id="chat-camera" type="file" accept="image/*" capture="environment" aria-label="Kamera" class="hidden" onchange="handleAttachment(event)"/>
       <!-- self-stretch: satır yüksekliğini (32px) doldurur → yazı alanının dokunma kutu 20px'ten
            32px'e çıkar; metin/yer tutucu dikeyde ortalanmış kalır, görsel değişmez. -->
-      <input id="chat-input" class="flex-grow self-stretch border-none focus:ring-0 text-sm font-medium text-gray-700 bg-transparent placeholder-gray-500" placeholder="Nasıl yardımcı olabilirim?" type="text" onkeypress="handleKeyPress(event)"/>
+      <input id="chat-input" class="flex-grow self-stretch border-none focus:ring-0 text-sm font-medium text-gray-700 bg-transparent placeholder-gray-500" placeholder="Nasıl yardımcı olabilirim?" aria-label="Nasıl yardımcı olabilirim?" type="text" onkeypress="handleKeyPress(event)"/>
 
       <div class="flex items-center space-x-4 pr-1">
         <!-- Sesli yanıt aç/kapa: motor yoksa düğme gizli kalır (nexus-speech.js available()) -->
@@ -369,7 +369,7 @@
     const messages = document.getElementById('chat-messages');
     const aiResponse = document.createElement('div');
     aiResponse.className = 'flex justify-start mb-4 w-full';
-    aiResponse.innerHTML = '<div class="flex items-end gap-2.5 max-w-[92%]"><div class="w-7 h-7 shrink-0 mb-1 shadow-sm rounded-xl overflow-hidden"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxlogo)"/><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxsheen)"/><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ai-bubble px-5 py-3.5 rounded-3xl rounded-bl-sm text-[15px] font-medium tracking-tight">' + escapeHtml(reply) + (widgetHtml || '') + '</div></div>';
+    aiResponse.innerHTML = '<div class="flex items-end gap-2.5 max-w-[92%]"><div class="w-7 h-7 shrink-0 mb-1 shadow-sm rounded-xl overflow-hidden"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxlogo)"/><rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxsheen)"/><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ai-bubble px-5 py-3.5 rounded-3xl rounded-bl-sm text-[15px] font-medium tracking-tight">' + escapeHtml(reply) + (widgetHtml || '') + '</div></div>';
     messages.appendChild(aiResponse);
     return aiResponse;
   }
@@ -444,7 +444,7 @@
     // Show processing
     const aiProcessing = document.createElement('div');
     aiProcessing.className = 'flex justify-start mb-4 w-full ai-msg';
-    aiProcessing.innerHTML = '<div class="flex items-end gap-2.5 max-w-[92%]"><div class="w-7 h-7 shrink-0 mb-1 shadow-sm rounded-xl overflow-hidden"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxlogo)"/><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#nxsheen)"/><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ai-bubble px-5 py-3.5 rounded-3xl rounded-bl-sm text-[14px] flex gap-1 items-center"><span class="w-2 h-2 bg-purple-300 rounded-full animate-bounce"></span><span class="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span><span class="w-2 h-2 bg-[#4C7DFF] rounded-full animate-bounce" style="animation-delay: 0.2s"></span></div></div>';
+    aiProcessing.innerHTML = '<div class="flex items-end gap-2.5 max-w-[92%]"><div class="w-7 h-7 shrink-0 mb-1 shadow-sm rounded-xl overflow-hidden"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxlogo)"/><rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxsheen)"/><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ai-bubble px-5 py-3.5 rounded-3xl rounded-bl-sm text-[14px] flex gap-1 items-center"><span class="w-2 h-2 bg-purple-300 rounded-full animate-bounce"></span><span class="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></span><span class="w-2 h-2 bg-[#4C7DFF] rounded-full animate-bounce" style="animation-delay: 0.2s"></span></div></div>';
     messages.appendChild(aiProcessing);
     scrollToBottom();
 

@@ -52,9 +52,9 @@
           <div id="password-section" class="hidden px-5 pb-5">
             <div class="space-y-3 pt-4">
               <p id="password-oauth-hint" class="hidden text-xs text-slate-600 dark:text-slate-300 leading-relaxed rounded-2xl bg-slate-50 dark:bg-slate-800 px-4 py-3">Bu hesap Google ile açıldı, içinde henüz bir şifre yok. İlk şifreni burada belirleyebilirsin; bundan sonra e-posta ve şifreyle de giriş yapabilirsin.</p>
-              <input id="current-password" data-enter="savePassword" enterkeyhint="done" type="password" placeholder="Mevcut şifre" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
-              <input id="new-password" data-enter="savePassword" enterkeyhint="done" type="password" placeholder="Yeni şifre" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
-              <input id="confirm-password" data-enter="savePassword" enterkeyhint="done" type="password" placeholder="Yeni şifre tekrar" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
+              <input id="current-password" data-enter="savePassword" enterkeyhint="done" type="password" placeholder="Mevcut şifre" aria-label="Mevcut şifre" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
+              <input id="new-password" data-enter="savePassword" enterkeyhint="done" type="password" placeholder="Yeni şifre" aria-label="Yeni şifre" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
+              <input id="confirm-password" data-enter="savePassword" enterkeyhint="done" type="password" placeholder="Yeni şifre tekrar" aria-label="Yeni şifre tekrar" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
               <p id="password-error" class="hidden text-xs text-rose-500"></p>
               <button type="button" onclick="savePassword()" id="password-save-btn" class="w-full rounded-2xl bg-slate-900 text-white py-3 text-sm font-bold">Şifreyi Güncelle</button>
               <button type="button" onclick="sendRecoveryLink()" id="password-recovery-btn" class="hidden w-full rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 py-3 text-sm font-bold">Şifre belirleme bağlantısını e-postama gönder</button>
@@ -73,7 +73,7 @@
           <div id="email-section" class="hidden px-5 pb-5">
             <div class="space-y-3 pt-4">
               <p id="email-current" class="text-xs text-slate-500">Mevcut adres: —</p>
-              <input id="new-account-email" data-enter="saveAccountEmail" enterkeyhint="done" type="email" placeholder="Yeni e-posta adresi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
+              <input id="new-account-email" data-enter="saveAccountEmail" enterkeyhint="done" type="email" placeholder="Yeni e-posta adresi" aria-label="Yeni e-posta adresi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
               <p id="email-error" class="hidden text-xs text-rose-500"></p>
               <button type="button" onclick="saveAccountEmail()" class="w-full rounded-2xl bg-slate-900 text-white py-3 text-sm font-bold">Doğrulama Bağlantısı Gönder</button>
               <p class="text-xs text-slate-400 leading-relaxed">Doğrulama bağlantısı yeni adresine gider; bağlantıyı onaylayana kadar girişte eski adresin geçerli kalır.</p>
@@ -113,7 +113,7 @@
               <a id="two-factor-open" class="hidden h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold inline-flex items-center">Kimlik uygulamasında aç</a>
             </div>
             <p id="two-factor-warn" role="status" class="nx-notice nx-notice--warn hidden">Kimlik uygulamasına erişimini kaybedersen girişte kod isteneceği için hesabına giremezsin. Bu anahtarı güvenli bir yere kaydet.</p>
-            <input id="two-factor-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 haneli kod" class="w-full h-12 px-4 rounded-2xl bg-slate-50 text-slate-900 tracking-[0.3em]"/>
+            <input id="two-factor-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 haneli kod" aria-label="6 haneli kod" class="w-full h-12 px-4 rounded-2xl bg-slate-50 text-slate-900 tracking-[0.3em]"/>
             <p id="two-factor-error" class="hidden text-sm text-red-500"></p>
             <div class="flex gap-2">
               <button type="button" onclick="cancelTwoFactor()" class="flex-1 h-12 rounded-2xl bg-slate-100 font-semibold">İptal</button>
@@ -132,8 +132,8 @@
           </button>
           <div id="recovery-section" class="hidden px-5 pb-5">
             <div class="space-y-3 pt-4">
-              <input id="recovery-email" data-enter="saveRecoveryMethods" enterkeyhint="done" type="email" placeholder="E-posta adresi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
-              <input id="recovery-phone" data-enter="saveRecoveryMethods" enterkeyhint="done" type="tel" placeholder="+90 5XX XXX XX XX" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
+              <input id="recovery-email" data-enter="saveRecoveryMethods" enterkeyhint="done" type="email" placeholder="E-posta adresi" aria-label="E-posta adresi" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
+              <input id="recovery-phone" data-enter="saveRecoveryMethods" enterkeyhint="done" type="tel" placeholder="+90 5XX XXX XX XX" aria-label="Telefon numarası" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-[#4C7DFF] focus:ring-0">
               <button type="button" onclick="saveRecoveryMethods()" class="w-full rounded-2xl bg-slate-900 text-white py-3 text-sm font-bold">Kurtarma Bilgilerini Kaydet</button>
             </div>
           </div>
@@ -768,6 +768,8 @@
             headers: { Authorization: 'Bearer ' + session.accessToken },
           });
           if (res.status === 404) throw new Error('function-missing');
+          if (res.status === 409) throw new Error('owned-household');
+          if (res.status === 401 || res.status === 403) throw new Error('session-expired');
           if (!res.ok) throw new Error('server');
           var out = await res.json().catch(function () { return {}; });
           // Hesap sunucuda silindi: cihazdaki oturum kaydı da bırakılmaz.
@@ -786,11 +788,9 @@
         btn.disabled = false;
         btn.dataset.stage = '';
         btn.textContent = 'Hesabımı Sil';
-        if (String(err.message) === 'no-session') {
-          showSecurityToast('Bu cihazdaki NEXUS verilerini silmek için Ayarlar → Çıkış Yap yeterli; bulut hesabı yok.', false);
-        } else {
-          showSecurityToast('Hesap silme fonksiyonu henüz dağıtılmadı. Şimdilik çıkış yapabilirsin.', true);
-        }
+        var reason = String(err && err.message || '');
+        var messages = { 'no-session': 'Bu cihazdaki NEXUS verilerini silmek için Ayarlar → Çıkış Yap yeterli; bulut hesabı yok.', 'function-missing': 'Hesap silme fonksiyonu henüz dağıtılmadı. Şimdilik çıkış yapabilirsin.', 'owned-household': 'Önce oluşturduğun aile evini sil veya sahipliğini devret, sonra tekrar dene.', 'session-expired': 'Oturumun süresi dolmuş. Yeniden giriş yapıp tekrar dene.' };
+        showSecurityToast(messages[reason] || (err instanceof TypeError ? 'Hesap silinemedi. Bağlantını kontrol edip tekrar dene.' : 'Hesap silinemedi. Lütfen biraz sonra tekrar dene.'), reason !== 'no-session');
       }
     };
 

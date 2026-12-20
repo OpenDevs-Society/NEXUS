@@ -1,7 +1,7 @@
 /* NEXUS — English dictionary (auto-generated from the Turkish UI). Key: Turkish text, value: English. */
 window.NEXUS_EN = {
   text: {
-    "Français": "French",
+    Français: "French",
     "Test bildirimi": "Test notification",
     "NEXUS kanal denemesi — bunu görüyorsan kanal çalışıyor.":
       "NEXUS channel test — if you see this, the channel is working.",
@@ -468,6 +468,7 @@ window.NEXUS_EN = {
       "Only HTTPS is accepted; each event is sent as {source, id, title, detail, ts}.",
     "Bot anahtarı": "Bot token",
     "Sohbet ID": "Chat ID",
+    "Sohbet mesajı": "Chat message",
     "Bot anahtarı yalnızca bu cihazda kalır": "The bot token stays on this device only",
     "Anahtar buluta yüklenmez; diğer cihazlarda tekrar girmen gerekir.":
       "The token is never uploaded to the cloud; re-enter it on other devices.",
@@ -720,12 +721,12 @@ window.NEXUS_EN = {
     "Ağ İşlemleri": "Network Actions",
     "Yeni cihazları ara": "Search for new devices",
     "Uzak erişim adresi": "Remote access address",
-    "Siparişlerim": "My Orders",
+    Siparişlerim: "My Orders",
     "Ödeme geçmişi (Siparişlerim)": "Payment history (My Orders)",
     "Faturalandırmayı yönet": "Manage billing",
     "Siparişle ilgili sorun mu var? Geri bildirim gönder": "Problem with an order? Send feedback",
-    "Hazır olanlar çalışır durumda; hazır olmayanlar \"Yakında\" olarak işaretlidir.":
-      "Ready items work now; items that are not ready are marked \"Coming soon\".",
+    'Hazır olanlar çalışır durumda; hazır olmayanlar "Yakında" olarak işaretlidir.':
+      'Ready items work now; items that are not ready are marked "Coming soon".',
     "Apple Watch Desteği Yakında": "Apple Watch Support Coming Soon",
     "NEXUS henüz Apple Watch uygulaması içermiyor. Yayınlandığında bileğinden senaryoları çalıştırıp kritik uyarıları görebileceksin.":
       "NEXUS does not include an Apple Watch app yet. Once released, you will be able to run scenarios and see critical alerts from your wrist.",
@@ -757,6 +758,14 @@ window.NEXUS_EN = {
       "To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.",
     "Hesap silme fonksiyonu henüz dağıtılmadı. Şimdilik çıkış yapabilirsin.":
       "The server-side account deletion isn't deployed yet. You can sign out for now.",
+    "Oturumun süresi dolmuş. Yeniden giriş yapıp tekrar dene.":
+      "Your session has expired. Sign in again and retry.",
+    "Hesap silinemedi. Bağlantını kontrol edip tekrar dene.":
+      "The account could not be deleted. Check your connection and retry.",
+    "Hesap silinemedi. Lütfen biraz sonra tekrar dene.":
+      "The account could not be deleted. Please try again later.",
+    "Önce oluşturduğun aile evini sil veya sahipliğini devret, sonra tekrar dene.":
+      "Delete the family home you created or transfer its ownership, then try again.",
     /* --- /düzenleme bloğu --- */
     "! Rahatsız etme modunu açtım, hiçbir bildirim seni rahatsız etmeyecek. [ACTION: ENABLE_DND]":
       "! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]",
@@ -867,57 +876,66 @@ window.NEXUS_EN = {
     "Kamera eklediğinde gizlilik modu her kamera için burada görünür.":
       "Once you add a camera, its privacy mode appears here.",
     "Bu senaryoyu uygulayacak uygun cihaz yok": "No suitable device to run this scenario",
-    "Uygulamalar": "Apps",
+    Uygulamalar: "Apps",
     "Cihaz Kataloğu": "Device Catalog",
     "NEXUS - Cihaz Kataloğu": "NEXUS - Device Catalog",
     "Asistan Ayarları": "Assistant Settings",
     "NEXUS — Asistan Ayarları": "NEXUS — Assistant Settings",
     "Ayda 2.000 NEXUS AI yanıtı": "2,000 NEXUS AI replies a month",
-    "Bugün henüz bir olay yok. Senaryo, otomasyon ve cihaz olayları gerçekleştikçe burada görünür.": "No events yet today. Scene, automation and device events will appear here as they happen.",
-    "Gerekli": "Required",
+    "Bugün henüz bir olay yok. Senaryo, otomasyon ve cihaz olayları gerçekleştikçe burada görünür.":
+      "No events yet today. Scene, automation and device events will appear here as they happen.",
+    Gerekli: "Required",
     "Yıllık: dahil": "Annual: included",
     "Aylık: dahil": "Monthly: included",
     "3 gün": "3 days",
     "Henüz çalıştırılmadı": "Not run yet",
-    "Başlatma": "Start",
+    Başlatma: "Start",
     "Bu sayfadan ya da NEXUS AI'dan": "From this page or NEXUS AI",
     "Son çalışma": "Last run",
     "Ağı tara": "Scan network",
     "Otomatik bul": "Find automatically",
-    "Kamerayla": "With camera",
+    Kamerayla: "With camera",
     "Telefonla tara": "Scan with phone",
+    "Telefon numarası": "Phone number",
     "Elle gir": "Enter manually",
-    "Kategoriler": "Categories",
-    "Işıklar": "Lights",
+    Kategoriler: "Categories",
+    Işıklar: "Lights",
     "Işıkları kapat": "Turn off the lights",
     "Klimayı 21°C yap": "Set the AC to 21°C",
     "Perdeleri kapat": "Close the curtains",
     "Akşam 7'de salon ışıklarını aç": "Turn on the living room lights at 7 pm",
     "Tamam, her akşam 19:00'da açacağım.": "Sure, I'll turn them on every evening at 19:00.",
     "Sürüm bilgisi yok": "No version info",
-    "Sürüm bilgisi yalnızca destekleyen cihazlardan okunur; diğerlerinde güncellemeyi cihazın kendi uygulaması yapar.": "Version info is read only from devices that support it; for the others, updates are handled by the device's own app.",
-    "Oturum açık değil: evler yalnızca bu cihazda.": "Not signed in: homes are kept on this device only.",
+    "Sürüm bilgisi yalnızca destekleyen cihazlardan okunur; diğerlerinde güncellemeyi cihazın kendi uygulaması yapar.":
+      "Version info is read only from devices that support it; for the others, updates are handled by the device's own app.",
+    "Oturum açık değil: evler yalnızca bu cihazda.":
+      "Not signed in: homes are kept on this device only.",
     "İzin ver": "Allow",
     "Kod gir": "Enter code",
-    "Albümden": "From album",
-    "Kodu kopyaladıysan yapıştırabilirsin; boşluk ve tireler yok sayılır.": "You can paste a copied code; spaces and dashes are ignored.",
+    Albümden: "From album",
+    "Kodu kopyaladıysan yapıştırabilirsin; boşluk ve tireler yok sayılır.":
+      "You can paste a copied code; spaces and dashes are ignored.",
     "Henüz ölçüm yok": "No readings yet",
-    "Güç ölçen bir priz ya da sayaç eklediğinde anlık tüketim ve geçmiş burada görünür.": "Once you add a power-metering plug or meter, live consumption and history appear here.",
+    "Güç ölçen bir priz ya da sayaç eklediğinde anlık tüketim ve geçmiş burada görünür.":
+      "Once you add a power-metering plug or meter, live consumption and history appear here.",
     "Ölçen priz ekle": "Add a metering plug",
-    "Özet": "Summary",
+    Özet: "Summary",
     "Seçili:": "Selected:",
-    "Hedef": "Target",
+    Hedef: "Target",
     "Işıklar açık": "Lights on",
     "Işıklar kapalı": "Lights off",
     "Bugün {0}/{1} yanıt kaldı": "{0}/{1} replies left today",
     "Bu ay {0}/{1} yanıt kaldı": "{0}/{1} replies left this month",
     "Canlı görüntü cihaz uygulamasında": "Live view is in the device's own app",
-    "Yönet": "Manage",
+    Yönet: "Manage",
     "Ne yapacak": "What it will do",
-    "Endişelenme, hesabını kurtarmana yardımcı olacağız. E-posta adresine bir sıfırlama bağlantısı gönderelim.": "Don't worry, we'll help you recover your account. We'll send a reset link to your email address.",
+    "Endişelenme, hesabını kurtarmana yardımcı olacağız. E-posta adresine bir sıfırlama bağlantısı gönderelim.":
+      "Don't worry, we'll help you recover your account. We'll send a reset link to your email address.",
     "Şifre tekrarı": "Confirm password",
-    "Misafire geçici erişim verince misafir modu burada hazırlanır.": "Guest mode is set up here once you give a guest temporary access.",
-    "Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.": "Device, energy and plan events are listed here as they happen.",
+    "Misafire geçici erişim verince misafir modu burada hazırlanır.":
+      "Guest mode is set up here once you give a guest temporary access.",
+    "Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.":
+      "Device, energy and plan events are listed here as they happen.",
     "Aç / Kapat": "Turn on / off",
     "Işık, perde, klima veya kilit gibi uyumlu bir cihaz eklediğinde burada listelenir.":
       "Once you add a compatible device such as a light, curtain, air conditioner or lock, it is listed here.",
@@ -1066,10 +1084,10 @@ window.NEXUS_EN = {
       "Couldn't reach the search service; the address you typed will be used.",
     "Aramanla eşleşen cihaz bulunamadı.": "No device matches your search.",
     "Listeden seç": "Choose from the list",
+    "Listeye ekle": "Add to list",
     "NEXUS'un bağlanabildiği tüm cihaz türleri tek sayfada":
       "Every device type NEXUS can connect to, on one page",
-    "Bu uygulamada eklenebilen cihaz türü bulunamadı.":
-      "No device types can be added in this app.",
+    "Bu uygulamada eklenebilen cihaz türü bulunamadı.": "No device types can be added in this app.",
     "Aramaya odaklan": "Focus search",
     "Aranıyor…": "Searching…",
     "Araç ekranında NEXUS simgesine dokun; favori kartların otomatik gelir.":
@@ -1579,6 +1597,7 @@ window.NEXUS_EN = {
     "Ev Sahibi": "Home Owner",
     "Ev Sağlığı Özeti": "Home Health Summary",
     "Ev Seçimi": "Choose Home",
+    "Ev adı": "Home name",
     "Ev seçiciyi kapat": "Close home selector",
     "Ev Yönetimi": "Home Management",
     "Ev ayarlarını değiştir": "Change home settings",
@@ -1656,6 +1675,7 @@ window.NEXUS_EN = {
     // 30 Eki 2026 aile seti: pano, yanıt/tepki, okundu, oda izinleri, haftalık özet
     "Ev Panosu": "Home Board",
     "Oda Erişimi": "Room Access",
+    "Oda adı": "Room name",
     "Tüm odalar": "All rooms",
     Yanıtla: "Reply",
     "Haftalık Özet": "Weekly Summary",
@@ -2527,17 +2547,26 @@ window.NEXUS_EN = {
     "TV / Bilgisayar": "TV / Computer",
     "LED Şerit / Işık Paneli": "LED Strip / Light Panel",
     "Uyandırma cihazı olarak ekle": "Add as a wake-up device",
-    "Bu adreste bir cihaz var ama NEXUS protokolü konuşmuyor.": "There is a device at this address, but it does not speak a NEXUS protocol.",
+    "Bu adreste bir cihaz var ama NEXUS protokolü konuşmuyor.":
+      "There is a device at this address, but it does not speak a NEXUS protocol.",
     "Bu cihaz zaten ekli.": "This device is already added.",
     "Eşleştir ve ekle": "Pair and add",
-    "Eşleştirme kodu geçersiz. 11 haneli kodu ya da MT: ile başlayan QR içeriğini gir.": "The pairing code is not valid. Enter the 11-digit code or the QR content that starts with MT:.",
-    "Bu kodu NEXUS masaüstü uygulamasında gir. Cihaz Wi-Fi ile bağlıysa yerel ağdan IP adresiyle de ekleyebilirsin.": "Enter this code in the NEXUS desktop app. If the device is on Wi-Fi, you can also add it from your local network by its IP address.",
-    "Cihaz aynı ağda aranıyor ve eşleştiriliyor. Bu bir dakikayı bulabilir; cihazın açık ve eşleştirme modunda olması gerekir.": "The device is being searched for on the same network and paired. This can take up to a minute; the device must be on and in pairing mode.",
-    "Cihaz bulunamadı ya da eşleştirilemedi. Aynı ağda, açık ve eşleştirme modunda olduğundan emin ol.": "The device was not found or could not be paired. Make sure it is on the same network, powered on and in pairing mode.",
-    "Cihaz bulunamadı. Aynı ağda, açık ve eşleştirme modunda olduğundan emin ol. Bilgisayarın güvenlik duvarı yerel ağdaki cihazların yanıtını engelliyor olabilir.": "The device was not found. Make sure it is on the same network, powered on and in pairing mode. Your computer's firewall may be blocking replies from devices on the local network.",
-    "Cihaz eşleştirilemedi. Eşleştirme kodunu ve cihazın eşleştirme modunda olduğunu kontrol et.": "The device could not be paired. Check the pairing code and that the device is in pairing mode.",
-    "Cihaz eşleşti ama NEXUS'un kontrol edebileceği bir işlevi yok.": "The device paired but has no function NEXUS can control.",
-    "Cihaz yanıt vermedi. Açık ve aynı ağda olduğundan emin ol.": "The device did not respond. Make sure it is on and on the same network.",
+    "Eşleştirme kodu geçersiz. 11 haneli kodu ya da MT: ile başlayan QR içeriğini gir.":
+      "The pairing code is not valid. Enter the 11-digit code or the QR content that starts with MT:.",
+    "Bu kodu NEXUS masaüstü uygulamasında gir. Cihaz Wi-Fi ile bağlıysa yerel ağdan IP adresiyle de ekleyebilirsin.":
+      "Enter this code in the NEXUS desktop app. If the device is on Wi-Fi, you can also add it from your local network by its IP address.",
+    "Cihaz aynı ağda aranıyor ve eşleştiriliyor. Bu bir dakikayı bulabilir; cihazın açık ve eşleştirme modunda olması gerekir.":
+      "The device is being searched for on the same network and paired. This can take up to a minute; the device must be on and in pairing mode.",
+    "Cihaz bulunamadı ya da eşleştirilemedi. Aynı ağda, açık ve eşleştirme modunda olduğundan emin ol.":
+      "The device was not found or could not be paired. Make sure it is on the same network, powered on and in pairing mode.",
+    "Cihaz bulunamadı. Aynı ağda, açık ve eşleştirme modunda olduğundan emin ol. Bilgisayarın güvenlik duvarı yerel ağdaki cihazların yanıtını engelliyor olabilir.":
+      "The device was not found. Make sure it is on the same network, powered on and in pairing mode. Your computer's firewall may be blocking replies from devices on the local network.",
+    "Cihaz eşleştirilemedi. Eşleştirme kodunu ve cihazın eşleştirme modunda olduğunu kontrol et.":
+      "The device could not be paired. Check the pairing code and that the device is in pairing mode.",
+    "Cihaz eşleşti ama NEXUS'un kontrol edebileceği bir işlevi yok.":
+      "The device paired but has no function NEXUS can control.",
+    "Cihaz yanıt vermedi. Açık ve aynı ağda olduğundan emin ol.":
+      "The device did not respond. Make sure it is on and on the same network.",
     "Anahtar ve Röle": "Switches and Relays",
     "Perde ve Panjur": "Curtains and Shutters",
     "Paket gönderilemedi": "Failed to send packet",
@@ -3002,13 +3031,16 @@ window.NEXUS_EN = {
     "Bu ekranı iPhone'daki NEXUS uygulamasında aç; senaryoların aşağıda listelenir ve her biri için Siri kestirmesi kurabilirsin.":
       "Open this screen in the NEXUS app on your iPhone; your scenes are listed below and you can set up a Siri shortcut for each one.",
     "1. Senaryo bağlantısını kopyala": "1. Copy the scene link",
-    "Bu bağlantı NEXUS'u açar ve senaryoyu hemen çalıştırır.": "This link opens NEXUS and runs the scene right away.",
+    "Bu bağlantı NEXUS'u açar ve senaryoyu hemen çalıştırır.":
+      "This link opens NEXUS and runs the scene right away.",
     "2. Kestirmeler'de yeni kestirme oluştur": "2. Create a new shortcut in Shortcuts",
-    "\"Eylem Ekle\" › \"URL'leri Aç\" eylemini seç ve kopyaladığın bağlantıyı yapıştır.":
-      "Choose \"Add Action\" › \"Open URLs\" and paste the link you copied.",
+    '"Eylem Ekle" › "URL\'leri Aç" eylemini seç ve kopyaladığın bağlantıyı yapıştır.':
+      'Choose "Add Action" › "Open URLs" and paste the link you copied.',
     "Kestirmeler uygulamasını aç": "Open the Shortcuts app",
-    "Cihazlarına uyan hazır otomasyonlardan birini tek dokunuşla ekle.": "Add a ready-made automation that fits your devices with one tap.",
-    "Belirli bir saatte; her gün, hafta içi ya da hafta sonu": "At a set time; every day, on weekdays or at weekends",
+    "Cihazlarına uyan hazır otomasyonlardan birini tek dokunuşla ekle.":
+      "Add a ready-made automation that fits your devices with one tap.",
+    "Belirli bir saatte; her gün, hafta içi ya da hafta sonu":
+      "At a set time; every day, on weekdays or at weekends",
     "Gün Doğumu / Batımı": "Sunrise / Sunset",
     "Ev konumuna göre güneş doğarken ya da batarken": "At sunrise or sunset for your home location",
     "Cihaz ve Sensör": "Devices & Sensors",
@@ -3016,48 +3048,67 @@ window.NEXUS_EN = {
     "Hareket sensörü bir hareket algıladığında": "When a motion sensor detects movement",
     "Kapı veya Pencere Açıldığında": "When a Door or Window Opens",
     "Kapı/pencere sensörü açıldığında": "When a door/window sensor opens",
-    "Duman, su baskını ya da gaz sensörü uyardığında": "When a smoke, flood or gas sensor raises an alarm",
-    "Cihaz ve sensör tetikleyicileri, uygun bir cihaz ekleyince burada görünür.": "Device and sensor triggers appear here once you add a suitable device.",
+    "Duman, su baskını ya da gaz sensörü uyardığında":
+      "When a smoke, flood or gas sensor raises an alarm",
+    "Cihaz ve sensör tetikleyicileri, uygun bir cihaz ekleyince burada görünür.":
+      "Device and sensor triggers appear here once you add a suitable device.",
     "Ev ve Çevre": "Home & Surroundings",
-    "Sıcaklık, rüzgâr ya da yağış bir eşiği geçtiğinde": "When temperature, wind or rain passes a threshold",
+    "Sıcaklık, rüzgâr ya da yağış bir eşiği geçtiğinde":
+      "When temperature, wind or rain passes a threshold",
     "Tüm ışıkları aç": "Turn on all lights",
     "Akşam yemeği": "Dinner",
     "Perdeleri aç": "Open the curtains",
     "Kapıları kilitle": "Lock the doors",
     "Bütün ışıkları tam parlaklıkta açar.": "Turns on every light at full brightness.",
     "Bütün ışıkları kapatır.": "Turns off every light.",
-    "Işıkları tam parlaklıkta, gün ışığı tonunda açar.": "Turns lights on at full brightness in a daylight tone.",
-    "Işıkları %85 nötr tona getirir, TV'yi kapatır.": "Sets lights to 85% in a neutral tone and turns off the TV.",
+    "Işıkları tam parlaklıkta, gün ışığı tonunda açar.":
+      "Turns lights on at full brightness in a daylight tone.",
+    "Işıkları %85 nötr tona getirir, TV'yi kapatır.":
+      "Sets lights to 85% in a neutral tone and turns off the TV.",
     "Işıkları %40 sıcak tona getirir.": "Sets lights to 40% in a warm tone.",
     "Her akşam 19:30": "Every evening 19:30",
-    "Klimayı açıp 20°'ye, termostatı 20°'ye ayarlar.": "Turns the AC on at 20° and sets the thermostat to 20°.",
+    "Klimayı açıp 20°'ye, termostatı 20°'ye ayarlar.":
+      "Turns the AC on at 20° and sets the thermostat to 20°.",
     "Termostatı 24° konfor ayarına getirir.": "Sets the thermostat to a 24° comfort setting.",
     "Hafta içi 06:30": "Weekdays 06:30",
     "Bütün perde ve panjurları açar.": "Opens every curtain and blind.",
     "Her gün gün doğumunda": "Every day at sunrise",
     "Bütün perde ve panjurları kapatır.": "Closes every curtain and blind.",
     "Her gün gün batımında": "Every day at sunset",
-    "Bütün akıllı kilitleri kilitler (kilit hiçbir zaman açılmaz).": "Locks every smart lock (locks are never unlocked).",
-    "Işıkları ve TV'yi kapatır; prizlere ve klimaya dokunmaz.": "Turns off lights and the TV; leaves plugs and the AC alone.",
+    "Bütün akıllı kilitleri kilitler (kilit hiçbir zaman açılmaz).":
+      "Locks every smart lock (locks are never unlocked).",
+    "Işıkları ve TV'yi kapatır; prizlere ve klimaya dokunmaz.":
+      "Turns off lights and the TV; leaves plugs and the AC alone.",
     "Bir cihazı aç ya da kapat": "Turn a device on or off",
     "Seçtiğin tek cihaza komut gönderir.": "Sends a command to the one device you pick.",
     "Hangi cihaz?": "Which device?",
-    "Açılsın": "Turn on",
-    "Kapansın": "Turn off",
+    Açılsın: "Turn on",
+    Kapansın: "Turn off",
     "Kontrol edilecek cihazı seç.": "Choose the device to control.",
-    "Sensörlerinin ölçtüğü hava kalitesini, sıcaklığı ve nemi gör; arıtıcını yönet.": "See the air quality, temperature and humidity your sensors measure, and control your purifier.",
-    "Işıkları, perdeleri ve klimayı güne başlarken tek dokunuşla hazırla.": "Get lights, curtains and the AC ready for the day with one tap.",
-    "Eve girerken ışıkları, perdeleri ve iklimi birlikte aç.": "Turn on lights, curtains and climate together when you get home.",
-    "Uzun süre evde yokken cihazlarını güvenli ve tasarruflu konuma al.": "Put your devices into a safe, energy-saving state while you are away for long.",
-    "Işıkları kıs, perdeleri kapat ve TV'yi aç.": "Dim the lights, close the curtains and turn on the TV.",
-    "Robot süpürgeni başlat ya da şarj istasyonuna gönder.": "Start your robot vacuum or send it back to its dock.",
-    "Kapıyı kilitle, perdeleri kapat ve evi geceye hazırla.": "Lock the door, close the curtains and get the house ready for the night.",
-    "Eklediğin kameraların durumunu ve gizlilik ayarını tek ekranda gör.": "See the status and privacy setting of your cameras on one screen.",
-    "Evdeyken kameraların için gizlilik modunu tek yerden aç ya da kapat.": "Turn privacy mode for your cameras on or off from one place while you are home.",
+    "Sensörlerinin ölçtüğü hava kalitesini, sıcaklığı ve nemi gör; arıtıcını yönet.":
+      "See the air quality, temperature and humidity your sensors measure, and control your purifier.",
+    "Işıkları, perdeleri ve klimayı güne başlarken tek dokunuşla hazırla.":
+      "Get lights, curtains and the AC ready for the day with one tap.",
+    "Eve girerken ışıkları, perdeleri ve iklimi birlikte aç.":
+      "Turn on lights, curtains and climate together when you get home.",
+    "Uzun süre evde yokken cihazlarını güvenli ve tasarruflu konuma al.":
+      "Put your devices into a safe, energy-saving state while you are away for long.",
+    "Işıkları kıs, perdeleri kapat ve TV'yi aç.":
+      "Dim the lights, close the curtains and turn on the TV.",
+    "Robot süpürgeni başlat ya da şarj istasyonuna gönder.":
+      "Start your robot vacuum or send it back to its dock.",
+    "Kapıyı kilitle, perdeleri kapat ve evi geceye hazırla.":
+      "Lock the door, close the curtains and get the house ready for the night.",
+    "Eklediğin kameraların durumunu ve gizlilik ayarını tek ekranda gör.":
+      "See the status and privacy setting of your cameras on one screen.",
+    "Evdeyken kameraların için gizlilik modunu tek yerden aç ya da kapat.":
+      "Turn privacy mode for your cameras on or off from one place while you are home.",
     "Bugün hangi otomasyonun ne zaman çalışacağını gör.": "See which automation runs when today.",
     "Ev halkıyla notları ve yapılacakları paylaş.": "Share notes and to-dos with your household.",
-    "Sensörlerinin ölçtüğü hava, nem ve sıcaklıktan evinin sağlık özetini gör.": "See your home's health summary from the air, humidity and temperature your sensors measure.",
-    "Eklediğin cihazların yerel ağdan ulaşılabilir olup olmadığını kontrol et.": "Check whether your devices can be reached over your local network.",
+    "Sensörlerinin ölçtüğü hava, nem ve sıcaklıktan evinin sağlık özetini gör.":
+      "See your home's health summary from the air, humidity and temperature your sensors measure.",
+    "Eklediğin cihazların yerel ağdan ulaşılabilir olup olmadığını kontrol et.":
+      "Check whether your devices can be reached over your local network.",
     "Yeni bir otomasyon oluşturmak istiyorum.": "I want to create a new automation.",
     "Yeni bir tıkla ve çalıştır senaryosu oluşturmak istiyorum.":
       "I want to create a new tap-to-run scenario.",
@@ -3532,7 +3583,8 @@ window.NEXUS_EN = {
     "Güvenlik modu Evde olunca": "When security mode is At home",
     "Güvenlik modu Dışarıda olunca": "When security mode is Away",
     "Güvenlik modu Gece olunca": "When security mode is Night",
-    "Güvenlik modu (Evde/Dışarıda/Gece) değiştiğinde": "When the security mode (At home/Away/Night) changes",
+    "Güvenlik modu (Evde/Dışarıda/Gece) değiştiğinde":
+      "When the security mode (At home/Away/Night) changes",
     "Yalnızca NEXUS modunu değiştirir; cihazlara dokunmaz.":
       "Only changes the NEXUS mode; it does not touch devices.",
     "Mod değişince çalışır (uygulama açıkken). Bu mod NEXUS içinde bir anahtardır; gerçek bir alarm paneline bağlanmaz ve cihazları kendiliğinden kilitlemez.":
@@ -3557,8 +3609,8 @@ window.NEXUS_EN = {
     "Yazı boyutu": "Font size",
     "Uygulamadaki yazıların boyutunu seç. Erişilebilirlik Modu açıksa onun ölçeği geçerli kalır.":
       "Choose the size of text in the app. If Accessibility Mode is on, its scale takes precedence.",
-    "Küçük": "Small",
-    "Büyük": "Large",
+    Küçük: "Small",
+    Büyük: "Large",
     "Uygulama içi bildirim sesi": "In-app notification sound",
     "Uygulama açıkken çalan bildirim sesi. Telefonun bildirim sesi işletim sistemi ayarlarından değişir.":
       "The notification sound played while the app is open. Your phone's notification sound is changed in OS settings.",
@@ -3577,20 +3629,23 @@ window.NEXUS_EN = {
     "Evden çıkınca": "When leaving home",
     "Konum tetikleyicisi yalnızca mobil uygulamada çalışır; bu cihazda kurulamaz.":
       "The location trigger only works in the mobile app; it cannot be set up on this device.",
-    "Konum tetikleyicisi yalnızca mobil uygulamada çalışır.": "The location trigger only works in the mobile app.",
+    "Konum tetikleyicisi yalnızca mobil uygulamada çalışır.":
+      "The location trigger only works in the mobile app.",
     "Ev konumu seçilmedi. Önce": "No home location selected. First",
     "Ev konumuna göre çalışır. Yalnızca uygulama açıkken denetlenir (arka planda konum izlenmez); yaklaşık dakikada bir okunur.":
       "Works relative to your home location. It is only checked while the app is open (location is not tracked in the background); read about once a minute.",
     "Konum izni verildi.": "Location permission granted.",
     "Konum servisi bu cihazda kullanılamıyor.": "Location service is not available on this device.",
-    "Konum izni verilmedi, tetikleyici çalışmaz.": "Location permission not granted; the trigger will not run.",
+    "Konum izni verilmedi, tetikleyici çalışmaz.":
+      "Location permission not granted; the trigger will not run.",
     "Konum izni ver": "Allow location",
     "Şu moda geçince çalışsın:": "Run when the mode changes to:",
     saat: "hour",
     dakika: "minute",
     Doğrulandı: "Verified",
     "Henüz doğrulanmadı": "Not yet verified",
-    "Bu bağlantı türü henüz gerçek bir cihazla denenmedi.": "This connection type has not been tested with a real device yet.",
+    "Bu bağlantı türü henüz gerçek bir cihazla denenmedi.":
+      "This connection type has not been tested with a real device yet.",
     "Uygulama İçi Bildirim Sesi": "In-App Notification Sound",
     Yumuşak: "Soft",
     "Yedekle ve Geri Yükle": "Backup & Restore",
@@ -3884,9 +3939,18 @@ window.NEXUS_EN = {
     ["^1 saat$", "1 hour"],
     ["^(\\d+) saat$", "$1 hours"],
     ["^(.+) ve (\\d+) bölüm daha eklendi$", "$1 and $2 more parts added"],
-    ["^(\\S+) adresindeki cihazın MAC adresi \\(([0-9a-f:]+)\\) otomatik okundu\\. Bilgisayar ya da TV ise uykudayken uyandırmak için ekleyebilirsin\\. Cihazın ayarlarında Wake-on-LAN açık olmalı\\.$", "The MAC address ($2) of the device at $1 was read automatically. If it is a computer or TV, you can add it to wake it from sleep. Wake-on-LAN must be enabled in the device settings."],
-    ["^(.+) eklendi\\. Ana sayfadaki düğme uyandırma paketi gönderir\\.$", "$1 added. The button on the home page sends a wake-up packet."],
-    ["^(\\S+) adresindeki Tuya cihazının kimliği ve sürümü otomatik okundu\\. Eklemek için yalnızca yerel anahtarı \\(Tuya IoT hesabından\\) gir\\. Anahtar yalnızca bu cihazda saklanır\\.$", "The Tuya device at $1 was identified automatically (ID and version). To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device."],
+    [
+      "^(\\S+) adresindeki cihazın MAC adresi \\(([0-9a-f:]+)\\) otomatik okundu\\. Bilgisayar ya da TV ise uykudayken uyandırmak için ekleyebilirsin\\. Cihazın ayarlarında Wake-on-LAN açık olmalı\\.$",
+      "The MAC address ($2) of the device at $1 was read automatically. If it is a computer or TV, you can add it to wake it from sleep. Wake-on-LAN must be enabled in the device settings.",
+    ],
+    [
+      "^(.+) eklendi\\. Ana sayfadaki düğme uyandırma paketi gönderir\\.$",
+      "$1 added. The button on the home page sends a wake-up packet.",
+    ],
+    [
+      "^(\\S+) adresindeki Tuya cihazının kimliği ve sürümü otomatik okundu\\. Eklemek için yalnızca yerel anahtarı \\(Tuya IoT hesabından\\) gir\\. Anahtar yalnızca bu cihazda saklanır\\.$",
+      "The Tuya device at $1 was identified automatically (ID and version). To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device.",
+    ],
     ["^(\\S+) · yalnızca yerel anahtar gerekir$", "$1 · only the local key is needed"],
     ["^Giriş yapılamadı: (.+)$", "Sign-in failed: $1"],
     ["^Davet e-postası gönderildi: (.+)$", "Invitation email sent: $1"],

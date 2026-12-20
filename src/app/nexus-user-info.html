@@ -85,7 +85,7 @@
 </svg>
 </div>
 </button>
-<input accept="image/*" class="hidden" id="avatar-input" onchange="changeAvatar(this)" type="file"/>
+<input accept="image/*" class="hidden" id="avatar-input" aria-label="Profil fotoğrafı" onchange="changeAvatar(this)" type="file"/>
 <!-- Row 2: Username (düzenleme sheet'i açar) -->
 <button class="settings-row w-full flex items-center justify-between px-6 border-b border-gray-100 hover:bg-gray-50 active:bg-gray-50 transition-colors text-left" onclick="openSheet('name')">
 <span class="text-[17px] font-medium text-gray-800 flex-shrink-0">Kullanıcı Adı</span>
@@ -135,7 +135,7 @@
 <!-- Ülke arama -->
 <div class="bg-white rounded-2xl flex items-center px-4 py-3 gap-3 mb-3 shadow-sm" data-purpose="tz-search-box">
 <svg class="w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35" stroke-linecap="round"></path></svg>
-<input class="flex-grow border-none focus:ring-0 p-0 text-[16px] text-slate-800 font-medium bg-transparent min-w-0" id="tz-search" oninput="renderTzList(this.value)" placeholder="Ülke ara" type="text"/>
+<input class="flex-grow border-none focus:ring-0 p-0 text-[16px] text-slate-800 font-medium bg-transparent min-w-0" id="tz-search" oninput="renderTzList(this.value)" placeholder="Ülke ara" aria-label="Ülke ara" type="text"/>
 </div>
 <!-- Tüm ülkeler (gerçek IANA saat dilimleriyle, script doldurur) -->
 <div class="nx-full-card space-y-1" id="tz-list"></div>

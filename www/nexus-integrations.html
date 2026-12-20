@@ -266,7 +266,7 @@
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <i class="w-5 h-5 text-slate-400" data-lucide="search"></i>
         </div>
-        <input id="catalog-search" type="text" class="catalog-search-pill w-full rounded-full py-3 pl-11 pr-4 text-sm font-medium text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#4C7DFF] transition-shadow" placeholder="Cihaz ara" />
+        <input id="catalog-search" type="text" class="catalog-search-pill w-full rounded-full py-3 pl-11 pr-4 text-sm font-medium text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-[#4C7DFF] transition-shadow" placeholder="Cihaz ara" aria-label="Cihaz ara" />
       </div>
     </div>
   </div>
@@ -287,7 +287,7 @@
         <p class="text-sm text-slate-500 mt-2">Cihazınızın üzerindeki 8 haneli kodu girin.</p>
       </div>
       <div class="mb-6">
-        <input type="text" id="setup-code-input" data-enter="submitCode" enterkeyhint="go" class="w-full text-center text-3xl tracking-[0.2em] font-bold text-slate-800 border-none bg-slate-50 rounded-2xl py-4 focus:ring-2 focus:ring-[#4C7DFF]" placeholder="00000000" maxlength="8" autocomplete="off" />
+        <input type="text" id="setup-code-input" data-enter="submitCode" enterkeyhint="go" class="w-full text-center text-3xl tracking-[0.2em] font-bold text-slate-800 border-none bg-slate-50 rounded-2xl py-4 focus:ring-2 focus:ring-[#4C7DFF]" placeholder="00000000" aria-label="Kurulum kodu" maxlength="8" autocomplete="off" />
       </div>
       <div class="flex gap-3">
         <button class="flex-1 py-3.5 rounded-2xl font-bold text-slate-600 bg-slate-100 active:bg-slate-200 transition-colors" onclick="closeCodeModal()">İptal</button>
