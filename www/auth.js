@@ -105,6 +105,16 @@
   }
 
   // Veri İzolasyon (Ön-ek / Prefix) Fonksiyonları
+  // İlk boyama hidrasyonu: depodan okunan değerler (hane adı) ilk boyadan ÖNCE uygulanır —
+  // "yanlış değer görünüp sonra düzelmesi" önlenir. Sayfalar header'dan hemen sonra
+  // window.nxHydrateEarly() çağırır; sayfa sonu script'leri asıl render'ı yine yapar.
+  window.nxHydrateEarly = function () {
+    try {
+      var name = (typeof window.getPrimaryHouseholdName === 'function' ? window.getPrimaryHouseholdName() : null) || 'Evim';
+      document.querySelectorAll('[data-bind="householdName"]').forEach(function (el) { el.textContent = name; });
+    } catch (e) {}
+  };
+
   window.nexusGetItem = function(key) {
     if (isPreviewMode) {
       if (key === CURRENT_USER_KEY) return 'preview';

@@ -48,6 +48,7 @@ window.NEXUS_EN = {
     "Ses Efektleri": "Sound Effects",
     Titreşim: "Vibration",
     Animasyonlar: "Animations",
+    "Kaydırma Çubukları": "Scrollbars",
     "Uyarı kategorileri, sessiz saatler ve dışa dönük kanallar.":
       "Alert categories, quiet hours and outbound channels.",
     "Görünüm ve Genel": "Appearance & General",

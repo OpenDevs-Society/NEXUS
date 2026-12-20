@@ -1213,6 +1213,19 @@ window.nexusCopy = function (text) {
 })();
 
 // ---------- Ortak bildirim şeridi (toast) ----------
+// Kaydırma çubuğu tercihi: varsayılan GİZLİ (çubuk görünmeden kaydırma yapılır);
+// Ayarlar > Ses ve Hareket > "Kaydırma Çubukları" anahtarıyla görünür yapılır.
+(function () {
+  function applyScrollbarPref() {
+    var hide = true;
+    try { hide = nexusGetItem('nexusHideScrollbars') !== 'false'; } catch (e) {}
+    document.documentElement.classList.toggle('nx-hide-scrollbars', hide);
+  }
+  applyScrollbarPref();
+  window.addEventListener('nexusScrollbarChanged', applyScrollbarPref);
+  window.addEventListener('themeChanged', applyScrollbarPref); // kullanıcı değişince önek de değişir
+  window.nxApplyScrollbarPref = applyScrollbarPref;
+})();
 // Tüm ekranlar aynı yerde ve aynı görünümde gösterir: üst orta (alt gezinme ve eylem çubuklarıyla çakışmaz),
 // masaüstünde içerik alanının ortası, hata kırmızı / başarı yeşil simge / bilgi mavi simge, ekran okuyucuya duyurulur.
 // nexusToast(metin, { type: 'success' | 'error' | 'info', duration: ms, key: 'aynı-anahtarlı-öncekini-değiştir' })
@@ -1231,12 +1244,13 @@ window.nexusCopy = function (text) {
     s.textContent =
       '#nx-toast-host{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;transform:translateX(-50%);z-index:2147482000;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,420px);pointer-events:none}' +
       'html.nx-desk #nx-toast-host{left:calc(var(--side,0px) + (100vw - var(--side,0px)) / 2)}' +
-      '.nx-toast-item{display:flex;align-items:center;gap:10px;max-width:100%;box-sizing:border-box;padding:11px 16px;border-radius:16px;background:rgba(15,23,42,.95);color:#fff;font:600 14px/1.35 Inter,system-ui,sans-serif;text-align:left;box-shadow:0 14px 30px -12px rgba(2,6,23,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:nx-toast-in .22s ease both;overflow-wrap:anywhere}' +
+      '.nx-toast-item{display:flex;align-items:center;gap:10px;max-width:100%;box-sizing:border-box;padding:11px 16px;border-radius:16px;background:rgba(255,255,255,.97);color:#0f172a;font:600 14px/1.35 Inter,system-ui,sans-serif;text-align:left;box-shadow:0 14px 30px -12px rgba(2,6,23,.25),0 0 0 1px rgba(15,23,42,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:nx-toast-in .22s ease both;overflow-wrap:anywhere}' +
       '.nx-toast-item.is-out{animation:nx-toast-out .2s ease both}' +
       '.nx-toast-item svg{width:18px;height:18px;flex:none}' +
-      '.nx-toast-item.is-success svg{color:#34d399}.nx-toast-item.is-info svg{color:#93b4ff}' +
-      '.nx-toast-item.is-error{background:rgba(190,18,60,.96)}.nx-toast-item.is-error svg{color:#fff}' +
-      'html.dark .nx-toast-item{background:rgba(30,41,59,.96);box-shadow:0 14px 30px -12px rgba(0,0,0,.65),0 0 0 1px rgba(148,163,184,.28)}' +
+      '.nx-toast-item.is-success svg{color:#059669}.nx-toast-item.is-info svg{color:#3358D4}' +
+      '.nx-toast-item.is-error{background:rgba(190,18,60,.96);color:#fff}.nx-toast-item.is-error svg{color:#fff}' +
+      'html.dark .nx-toast-item{background:rgba(30,41,59,.96);color:#f8fafc;box-shadow:0 14px 30px -12px rgba(0,0,0,.65),0 0 0 1px rgba(148,163,184,.28)}' +
+      'html.dark .nx-toast-item.is-success svg{color:#34d399}html.dark .nx-toast-item.is-info svg{color:#93b4ff}' +
       'html.dark .nx-toast-item.is-error{background:rgba(159,18,57,.97)}' +
       '@keyframes nx-toast-in{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}' +
       '@keyframes nx-toast-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px) scale(.98)}}' +
@@ -1304,7 +1318,8 @@ window.nexusCopy = function (text) {
   // STANDARDIZASYON: sayfa başlığı artık tüm sayfalarda ve tüm platformlarda HER ZAMAN görünür
   // (desktop.js stickyHeader() her platformda yapışkan + zemin boyama uygular). Kaydırınca
   // gizlenme davranışı kapatıldı; geri almak için aşağıdaki bayrağı true yapın.
-  var NX_HDR_AUTOHIDE_ENABLED = false;
+  var NX_HDR_AUTOHIDE_ENABLED = true;
+  window.__nxHdrAutoHide = NX_HDR_AUTOHIDE_ENABLED;
   if (!NX_HDR_AUTOHIDE_ENABLED) return;
   var STEP = 28; // bu kadar piksellik aynı yönde kaydırma birikmeden durum değişmez (titreme önlenir)
 
@@ -1321,7 +1336,7 @@ window.nexusCopy = function (text) {
     var list = document.querySelectorAll('header');
     for (var i = 0; i < list.length; i++) {
       var h = list[i], r = h.getBoundingClientRect();
-      if (!h.offsetHeight || h.offsetHeight > 220 || r.top + (window.scrollY || 0) > 8) continue;
+      if (!h.offsetHeight || h.offsetHeight > 220 || r.top + (window.scrollY || 0) > 40) continue;
       // İçeriğin üstüne bindirilmiş başlıklar (harita: saydam geçişli) kendi tasarımıyla kalır
       if (getComputedStyle(h).position === 'absolute') continue;
       // Gizli paneller / açılır sayfalar içindeki başlıklar değil, sayfanın kendi başlığı
@@ -1370,9 +1385,14 @@ window.nexusCopy = function (text) {
       var H = Math.max(1, bd.el === document.documentElement ? document.documentElement.scrollHeight : bd.el.offsetHeight);
       var t = Math.min(1, Math.max(0, y / H));
       var c = [0, 1, 2].map(function (i) { return Math.round(bd.from[i] + (bd.to[i] - bd.from[i]) * t); });
-      var bg = 'rgba(' + c.join(',') + ',0.96)';
+      var bg = 'rgba(' + c.join(',') + ',1)';
+      // Tam opak: kayan içerik başlığın altından soluk görünmesin; bulanıklık da kalksın (bant hissi).
+      h.style.backdropFilter = 'none'; h.style.webkitBackdropFilter = 'none';
       h.style.background = bg;
-      if (h.__nxAutoTabs) h.__nxAutoTabs.style.background = bg;
+      if (h.__nxAutoTabs) {
+        h.__nxAutoTabs.style.backdropFilter = 'none'; h.__nxAutoTabs.style.webkitBackdropFilter = 'none';
+        h.__nxAutoTabs.style.background = bg;
+      }
     }
     function schedulePaint() { if (!raf) raf = requestAnimationFrame(paint); }
     function set(hide, inner) {

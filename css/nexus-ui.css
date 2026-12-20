@@ -1325,7 +1325,7 @@ html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="energy
 html.nx-desk.nx-energy-empty[data-nx-page="energy"] main:has(> [data-purpose="energy-empty"]:not([hidden])) > [data-purpose="energy-history"] { display: none !important; }
 
 /* 44) Cihaz Ekle: radar 120 px ve ortasında radar ikonu (logo değil); üç yöntem eşit kartlar.
-       Masaüstünde QR ikincil yol: "Telefonla tara" ve çerçeveli, dolgusuz kart. */
+       Üç yöntem her platformda aynı kart stilinde (QR da dolu kart; kesik çizgi uyumsuzdu). */
 .nx-pair-method { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; min-height: 112px; padding: 14px 8px; border-radius: 20px; background: rgba(255,255,255,.92); border: 1px solid rgba(148,163,184,.25); box-shadow: 0 6px 18px rgba(15,23,42,.05); text-align: center; color: inherit; text-decoration: none; cursor: pointer; transition: transform .15s ease; }
 .nx-pair-method:active { transform: scale(.97); }
 .nx-pair-method:focus-visible { outline: 2px solid var(--nx-primary, #4C7DFF); outline-offset: 2px; }
@@ -1339,7 +1339,7 @@ html.dark .nx-pair-method__sub { color: #cbd5e1; }
 .nx-d-only { display: none; }
 html.nx-desk .nx-d-only { display: inline; }
 html.nx-desk .nx-m-only { display: none; }
-html.nx-desk[data-nx-page="pair"] .nx-pair-method--qr { background: transparent; box-shadow: none; border-style: dashed; }
+/* QR kartı diğer iki yöntemle aynı stilde kalır (masaüstünde kesik çizgi/dolgusuz görünüm kaldırıldı). */
 
 /* 45) Cihaz Kataloğu: telefonda arama tam genişlikte ayrı satırda; ızgara minmax(96px), 64 px görsel, 12/500 etiket.
        Masaüstünde solda kategori filtresi (Tümü + kategoriler, sayılarıyla). */
@@ -1501,3 +1501,31 @@ html.dark .nx-today__time, html.dark .nx-today__txt small, html.dark .nx-today__
 /* overflow-x: clip - hidden gibi yatay tasmayi keser AMA kaydirma kapsayicisi olusturmaz;
    icindeki position: sticky basligin calismasini bozmaz (pair/device saricilari). ASCII sadece. */
 .nx-clip-x { overflow-x: clip; }
+
+/* >>> Tur 7 (2026-12-20) kullanıcı bulguları >>> */
+/* 1) Derlenmemiş keyfi degrade çipleri: tailwind.css içinde from-[#4C7DFF] üretilmemişti; çip
+      zemini boş kalıyor, beyaz simge/harf AÇIK temada görünmez oluyordu (koyuda kart zemini
+      koyu olduğu için okunuyordu). Tüm kullanımlar aynı çift: from-[#4C7DFF] + to-[#22D3EE]. */
+[class*="from-[#4C7DFF]"][class*="to-[#22D3EE]"] {
+  background-image: linear-gradient(to bottom right, #4C7DFF, #22D3EE) !important;
+}
+/* 2) Kaydırma çubuğu tercihi: html.nx-hide-scrollbars iken çubuklar görünmez, kaydırma çalışır.
+      Varsayılan gizli; Ayarlar > Ses ve Hareket > "Kaydırma Çubukları" anahtarıyla açılır. */
+html.nx-hide-scrollbars, html.nx-hide-scrollbars * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+html.nx-hide-scrollbars::-webkit-scrollbar, html.nx-hide-scrollbars *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+/* 3) Profil menüsü (koyu tema): ayraçlar divide-slate-50 ile neredeyse beyaz kalıyordu; hepsi aynı ince ton. */
+html.dark [data-purpose="menu-options"] li { border-color: rgba(148, 163, 184, 0.16) !important; }
+/* 4) NEXUS Plus aile kartı: CTA width:100% fiyat/süre metninin üstüne biniyordu; içerik kadar yer kaplasın. */
+html.nx-desk[data-nx-page="plus"] [data-purpose="family-card"] .nx-plan-cta {
+  width: auto; flex: none; margin-top: 0; padding: 0 22px; white-space: nowrap; align-self: center;
+}
+/* 5) Cihaz Kataloğu arama çubuğu: kural 17 her platformda tam genişlik yapıyordu (masaüstünde dev hap).
+      Telefonda ayrı satır kalsın; masaüstünde başlıkla aynı satırda, makul genişlikte. */
+html.nx-desk body .catalog-toolbar > .flex { flex-wrap: nowrap !important; row-gap: 0 !important; }
+html.nx-desk body .catalog-toolbar > .flex > .relative { width: min(340px, 42%) !important; max-width: 340px !important; flex: 0 1 auto !important; }
+/* 6) Cihaz Güncellemesi: kural 26 buradaki birincil eylemi sağa yaslı mini düğmeye çeviriyordu
+      (kullanıcı bulgusu: buton konumu kopuk). Bu sayfada düğme mobildeki gibi tam sütun genişliğinde. */
+html.nx-desk[data-nx-page="device-updates"] footer.shrink-0[class*="pb-[34px]"] { align-items: stretch !important; }
+html.nx-desk[data-nx-page="device-updates"] footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
+  width: 100% !important; min-width: 0; max-width: none; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0; padding-right: 0;
+}

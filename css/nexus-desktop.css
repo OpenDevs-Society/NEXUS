@@ -344,8 +344,10 @@ html.nx-desk[data-nx-page="pair"] main > section:first-child > .relative.w-64 { 
 html.nx-desk[data-nx-page="pair"] main > section:first-child .w-24 { width: 72px; height: 72px; }
 html.nx-desk[data-nx-page="pair"] main > section:first-child .w-16 { width: 48px; height: 48px; }
 html.nx-desk[data-nx-page="pair"] main > section:first-child .absolute.top-4 { top: 0; }
-/* Keşfet: kartlar iki sütun */
-html.nx-desk[data-nx-page="discover"] main { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+/* Keşfet: gruplar (h3 + .nx-disc-row) tek sütun tam genişlikte akar; kartlar grubun kendi
+   ızgarasında (auto-fill minmax 300px) satırı doldurur. Eskiden main iki sütundu ve her grup
+   yalnızca bir hücreyi doldurup sağ tarafı boş bırakıyordu (kullanıcı bulgusu: sağda büyük boşluk). */
+html.nx-desk[data-nx-page="discover"] main { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
 html.nx-desk[data-nx-page="discover"] main > * { margin: 0 !important; }
 html.nx-desk[data-nx-page="discover"] main > h3 { grid-column: 1 / -1; padding-top: 8px; }
 /* Kameralar: önizlemeler iki sütun */
@@ -567,3 +569,15 @@ html.nx-desk.nx-side-collapsed .nx-side-user > span.min-w-0 { display: none; } /
 
 /* ---------- Üst başlık ---------- */
 /* Üst başlık masaüstünde de telefondaki gibi kaydırınca tamamen gizlenir (theme.js + nexus-ui.css .nx-hdr-auto). */
+
+/* Ev Seçimi paneli (discover/home/smart): masaüstünde tam genişlik şerit değil, ortalanmış kart.
+   Ortalama margin-left ile yapılır; translate/transform ÖZELLİĞİNE DOKUNULMAZ (Tailwind v4
+   -translate-y-full aç/kapa durumu translate özelliğini kullanır, ezilirse panel hep açık kalır). */
+html.nx-desk #home-selector-modal {
+  left: 50%; right: auto;
+  width: min(460px, calc(100vw - var(--side, 0px) - 48px));
+  margin-left: calc(min(460px, calc(100vw - var(--side, 0px) - 48px)) / -2);
+  border-radius: 0 0 24px 24px;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+}

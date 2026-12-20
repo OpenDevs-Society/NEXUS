@@ -85,7 +85,7 @@
 <!-- Home Selector -->
 <button onclick="toggleHomeSelector()" class="flex items-center gap-2 py-1 pr-2 text-[#4C7DFF] active:scale-95 transition-transform" data-purpose="home-selector">
   <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-  <span class="max-w-[8rem] truncate text-lg font-bold tracking-tight leading-none text-slate-900 dark:text-white" data-bind="householdName" style="direction: rtl; text-align: left;">Evim</span>
+  <span class="max-w-[8rem] truncate text-lg font-bold tracking-tight leading-none text-slate-900 dark:text-white" data-bind="householdName">Evim</span>
   <svg class="w-4 h-4 flex-shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
 </button>
 </div>
@@ -236,6 +236,57 @@
 <!-- Extra Smart Home Kartları (varsa 2'li akar) -->
 <div id="extra-smart-home-grid" class="contents" style="display: contents;"></div>
 </div>
+<script>
+// İLK BOYAMA hidrasyonu: favori kart değerleri depodan senkron okunup ilk boyadan önce
+// uygulanır — "yanlış değer görünüp sonra düzelmesi" önlenir. Asıl render syncCards()
+// (sayfa sonu) tarafından yapılır; bu yalnız erken boyama içindir, değerler aynı kaynaktan.
+(function () {
+  function g(k) { try { return window.nexusGetItem ? window.nexusGetItem(k) : null; } catch (e) { return null; } }
+  if (window.nxHydrateEarly) window.nxHydrateEarly();
+  // Enerji kartı
+  var eEl = document.getElementById('energy-today');
+  if (eEl) {
+    var map = {}; try { map = JSON.parse(g('nexusEnergyEnabledMap') || '{}'); } catch (e) {}
+    var n = 0; Object.keys(map).forEach(function (k) { if (map[k]) n++; });
+    eEl.textContent = n > 0 ? n + ' strateji etkin' : 'Strateji yok';
+    eEl.classList.toggle('nx-fav-empty', !(n > 0));
+  }
+  // DND kartı (syncCards'taki renderDndCard ile aynı kurallar)
+  var dEl = document.getElementById('dnd-state');
+  if (dEl) {
+    var st = g('nexusDndState'), sch = g('nexusDndSchedule'), end = parseInt(g('nexusDndEndTime') || '0', 10);
+    var txt = 'Kapalı', act = false;
+    if (st && st !== 'Kapalı') {
+      if (end) {
+        var rem = end - Date.now();
+        if (rem > 0) { var tm = Math.ceil(rem / 60000); txt = Math.floor(tm / 60) + ':' + String(tm % 60).padStart(2, '0') + ' kaldı'; act = true; }
+      } else { txt = st; act = true; }
+    }
+    if (!act && sch) { try { var s2 = JSON.parse(sch); if (s2.start && s2.end) { txt = s2.start + ' - ' + s2.end + ' Planlı'; act = true; } } catch (e) {} }
+    dEl.textContent = txt;
+    dEl.classList.toggle('text-[#FF3B5C]', act);
+    dEl.classList.toggle('font-semibold', act);
+    dEl.classList.toggle('text-slate-400', !act);
+  }
+  // AI Koruma kartı
+  var aEl = document.getElementById('ai-protect-state');
+  if (aEl) {
+    var as = null; try { as = JSON.parse(g('nexusAiProtectStatus') || 'null'); } catch (e) {}
+    var t = window.nexusT || function (x) { return x; };
+    if (as && as.enabled) { aEl.textContent = t('Aktif · ' + (as.threats || 0) + ' olay', 'Active · ' + (as.threats || 0) + ' events'); aEl.classList.remove('nx-fav-empty'); }
+    else { aEl.textContent = t('Henüz açılmadı', 'Not turned on yet'); aEl.classList.add('nx-fav-empty'); }
+  }
+  // Hava durumu: son başarılı satır önbellekten ANINDA gösterilir; ağ cevabı gelince
+  // syncCards sessizce günceller. Önbellek yoksa ilk durum metni kalır.
+  var wEl = document.getElementById('weather-location');
+  var wCached = g('nexusWeatherLineCache');
+  if (wEl && wCached && g('nexusWeatherLocation')) {
+    wEl.textContent = wCached;
+    wEl.classList.remove('nx-fav-empty');
+    wEl.setAttribute('data-hydrated', '1');
+  }
+})();
+</script>
 
 <!-- BEGIN: Devices Section (Kategori Ayrımı: Cihazlar) -->
 <section class="mt-8" id="devices-section" data-purpose="devices-section">
@@ -347,19 +398,25 @@
               // Seçilen konumun adını da göster (kısaltılmış); koordinat asla gösterilmez
               var shortLoc = (loc || '').split(',')[0].trim();
               if (looksLikeCoords(shortLoc) || looksLikeCoords(loc)) shortLoc = '';
-              weatherEl.textContent = temp + (tF ? '°F ' : '°C ') + desc + (shortLoc ? ' · ' + shortLoc : '');
+              var wLine = temp + (tF ? '°F ' : '°C ') + desc + (shortLoc ? ' · ' + shortLoc : '');
+              weatherEl.textContent = wLine;
+              weatherEl.removeAttribute('data-hydrated');
+              try { nexusSetItem('nexusWeatherLineCache', wLine); } catch (e) {}
             } else {
-              weatherEl.textContent = 'Veri alınamadı';
+              if (!nexusGetItem('nexusWeatherLineCache')) weatherEl.textContent = 'Veri alınamadı';
             }
           });
       }
       if (loc && weatherEl) {
-        weatherEl.textContent = "Yükleniyor...";
+        // Önbellekte son başarılı satır varsa "Yükleniyor..." gösterme — hidrate scripti
+        // zaten değeri yazdı; ağ cevabı gelince sessizce güncellenir.
+        var wCached2 = nexusGetItem('nexusWeatherLineCache');
+        if (!wCached2 && weatherEl.getAttribute('data-hydrated') !== '1') weatherEl.textContent = "Yükleniyor...";
         var coords = null;
         try { coords = JSON.parse(nexusGetItem('nexusWeatherCoords') || 'null'); } catch(e) {}
         if (coords && isFinite(coords.lat) && isFinite(coords.lon)) {
           showForecast(coords.lat, coords.lon)
-            .catch(function(err) { weatherEl.textContent = "Bağlantı Hatası"; });
+            .catch(function(err) { if (!nexusGetItem('nexusWeatherLineCache')) weatherEl.textContent = "Bağlantı Hatası"; });
         } else {
           fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(loc) + '&count=1&language=tr&format=json')
             .then(function(res) { return res.json(); })
@@ -370,7 +427,7 @@
               weatherEl.textContent = "Konum Bulunamadı";
             })
             .catch(function(err) {
-              weatherEl.textContent = "Bağlantı Hatası";
+              if (!nexusGetItem('nexusWeatherLineCache')) weatherEl.textContent = "Bağlantı Hatası";
             });
         }
       }

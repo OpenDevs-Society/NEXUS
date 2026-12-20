@@ -171,6 +171,15 @@
     aiHistory.addEventListener('change', function () {
       nexusSetItem('nexusAiHistory', aiHistory.checked ? 'true' : 'false');
     });
+    // Kaydırma çubukları: işaretli = görünür. Varsayılan gizli (theme.js html.nx-hide-scrollbars).
+    var scrollbars = document.getElementById('toggle-scrollbars');
+    if (scrollbars) {
+      scrollbars.checked = nexusGetItem('nexusHideScrollbars') === 'false';
+      scrollbars.addEventListener('change', function () {
+        nexusSetItem('nexusHideScrollbars', scrollbars.checked ? 'false' : 'true');
+        window.dispatchEvent(new Event('nexusScrollbarChanged'));
+      });
+    }
 
     // Arka Plan Otomasyonu: yalnızca Android yerel uygulamada görünür; anahtar
     // NexusKeepAlivePlugin üzerinden ön plan servisini başlatır/durdurur.

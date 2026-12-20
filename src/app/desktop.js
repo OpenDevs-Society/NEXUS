@@ -366,8 +366,12 @@
     if (header.offsetHeight > 220) return; // kahraman başlıklar (harita vb.) kendi tasarımıyla kalır
     // Önceki çağrıda yazdığımız zemin rengini sıfırla: tema (açık/koyu) değişince eski renk kalmasın
     var prevTabs = header.__nxAutoTabs;
-    if (header.__nxAutoBg) { header.style.background = ""; header.style.backdropFilter = ""; header.style.webkitBackdropFilter = ""; header.__nxAutoBg = false; }
-    if (prevTabs) { prevTabs.style.background = ""; prevTabs.style.backdropFilter = ""; prevTabs.style.webkitBackdropFilter = ""; header.__nxAutoTabs = null; }
+    // Otomatik gizlenen başlığın zemini theme.js boyar (opak, kaydırma konumuna göre);
+    // burada sıfırlamak/boyamak yarı saydam bant yaratırdı.
+    if (!header.__nxHdrAuto) {
+      if (header.__nxAutoBg) { header.style.background = ""; header.style.backdropFilter = ""; header.style.webkitBackdropFilter = ""; header.__nxAutoBg = false; }
+      if (prevTabs) { prevTabs.style.background = ""; prevTabs.style.backdropFilter = ""; prevTabs.style.webkitBackdropFilter = ""; header.__nxAutoTabs = null; }
+    }
     if (!header.__nxThemeWatch && window.MutationObserver) {
       header.__nxThemeWatch = true;
       new MutationObserver(function () { stickyHeader(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
@@ -423,14 +427,17 @@
       tabs.style.position = "sticky";
       tabs.style.top = header.offsetHeight + "px";
       tabs.style.zIndex = "29";
-      // Sekme çubuğu başlıkla aynı zemini alır (degrade sayfada aynı yarı saydam ton), aradan çizgi görünmesin
-      var tm = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(pageBg);
-      if (gradientBody && tm) {
-        tabs.style.background = "rgba(" + tm[1] + "," + tm[2] + "," + tm[3] + ",0.22)";
-        tabs.style.backdropFilter = "blur(14px)";
-        tabs.style.webkitBackdropFilter = "blur(14px)";
-      } else tabs.style.background = pageBg;
       header.__nxAutoTabs = tabs;
+      // Zemin boyası: otomatik gizleme aktifken theme.js boyar (opak); burada boyanmaz.
+      if (!header.__nxHdrAuto) {
+        // Sekme çubuğu başlıkla aynı zemini alır (degrade sayfada aynı yarı saydam ton), aradan çizgi görünmesin
+        var tm = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(pageBg);
+        if (gradientBody && tm) {
+          tabs.style.background = "rgba(" + tm[1] + "," + tm[2] + "," + tm[3] + ",0.22)";
+          tabs.style.backdropFilter = "blur(14px)";
+          tabs.style.webkitBackdropFilter = "blur(14px)";
+        } else tabs.style.background = pageBg;
+      }
     }
 
     // Kaydırınca gizlenme/geri gelme ve zemin rengi theme.js'tedir (tüm ekranlarda aynı davranış).
