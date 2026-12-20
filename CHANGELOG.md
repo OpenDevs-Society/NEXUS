@@ -11,6 +11,9 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 - a11y: 26 etiketsiz form alanına `aria-label` eklendi (WCAG 3.3.2); 5 yeni sözlük anahtarı (`Telefon numarası`, `Listeye ekle`, `Sohbet mesajı`, `Ev adı`, `Oda adı`)
 
 ### 🛠 Maintenance
+- sync: `sync-www.mjs` artık Android (`android/app/src/main/assets/public`) ve masaüstü (`desktop/app`) kabuklarını da aynalıyor; Android aynası `cap sync` toolchain'i olmadan güncel kalıyor
+- test: `repo-source.test.ts` desktop/android/ios kabukları için bayt özdeşlik bekçisi kazandı (5 → 8 test)
+- preview: `live-preview.mjs` açılışta bayat kabuk varsa uyarı basıyor
 - version: `bump-version.mjs` artık `ios/App/App.xcodeproj/project.pbxproj` dosyasını da güncelliyor ve commit listesine ekliyor
 - test: `version-consistency.test.ts` iOS `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` bekçisini kazandı
 - repo: `.gitignore`'a `dist-store/`, `desktop/matter-probe/`, `scripts/translation-manifest.json` eklendi
