@@ -1179,8 +1179,6 @@ function startGoogleAuth(customUrl) {
         "Content-Type": "application/json",
         "Access-Control-Allow-Origin": "*",
       });
-      res.end(JSON.stringify({ ok: true }));
-
       if (token) {
         deliverOAuth(token);
         if (win && !win.isDestroyed()) {
@@ -1189,6 +1187,7 @@ function startGoogleAuth(customUrl) {
           if (typeof win.flashFrame === "function") win.flashFrame(true);
         }
       }
+      res.end(JSON.stringify({ ok: true, delivered: Boolean(token) }));
       setTimeout(() => {
         if (loopbackServer) {
           try {
@@ -1250,29 +1249,46 @@ function startGoogleAuth(customUrl) {
     <div class="icon" id="oauth-icon">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
-    <h1 id="oauth-title">Giriş Başarılı!</h1>
-    <p id="oauth-msg">NEXUS masaüstü uygulamasına aktarılıyor. Bu sekmeyi kapatabilirsin.</p>
+    <h1 id="oauth-title">Giriş doğrulanıyor…</h1>
+    <p id="oauth-msg">Oturum NEXUS masaüstü uygulamasına aktarılıyor.</p>
   </div>
   <script>
     (function() {
-      var raw = (location.hash || "").replace(/^#/, "") || (location.search || "").replace(/^\?/, "");
-      if (raw) {
-        var hasError = /(?:^|&)error=/.test(raw) && !/(?:^|&)access_token=/.test(raw);
-        if (hasError) {
-          var h = document.getElementById("oauth-title");
-          var p = document.getElementById("oauth-msg");
-          var ic = document.getElementById("oauth-icon");
-          if (h) h.textContent = "Giriş Tamamlanamadı";
-          if (p) p.textContent = "NEXUS masaüstü uygulamasına dönüp yeniden deneyebilirsiniz.";
-          if (ic) {
-            ic.style.background = "rgba(239, 68, 68, 0.15)";
-            ic.style.color = "#ef4444";
-          }
+      var h = document.getElementById("oauth-title");
+      var p = document.getElementById("oauth-msg");
+      var ic = document.getElementById("oauth-icon");
+      function fail(title, msg) {
+        if (h) h.textContent = title;
+        if (p) p.textContent = msg;
+        if (ic) {
+          ic.style.background = "rgba(239, 68, 68, 0.15)";
+          ic.style.color = "#ef4444";
         }
-        fetch("/__oauth_token?" + raw).then(function() {
-          setTimeout(function() { window.close(); }, 1200);
-        }).catch(function() {});
       }
+      var raw = (location.hash || "").replace(/^#/, "") || (location.search || "").replace(/^\?/, "");
+      if (!raw) {
+        fail("Oturum bilgisi alınamadı", "Tarayıcı dönüşünde belirteç bulunamadı. NEXUS masaüstü uygulamasına dönüp yeniden deneyin.");
+        return;
+      }
+      var hasError = /(?:^|&)error=/.test(raw) && !/(?:^|&)access_token=/.test(raw);
+      if (hasError) {
+        fail("Giriş Tamamlanamadı", "NEXUS masaüstü uygulamasına dönüp yeniden deneyebilirsiniz.");
+      }
+      fetch("/__oauth_token?" + raw)
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (hasError) return;
+          if (data && data.delivered) {
+            if (h) h.textContent = "Giriş Başarılı!";
+            if (p) p.textContent = "NEXUS masaüstü uygulamasına aktarıldı. Bu sekmeyi kapatabilirsin.";
+            setTimeout(function() { window.close(); }, 1200);
+          } else {
+            fail("Oturum aktarılamadı", "Google dönüşü beklenen belirteci taşımıyor. Yeniden giriş yapmayı deneyin.");
+          }
+        })
+        .catch(function() {
+          fail("Uygulamaya bağlanılamadı", "NEXUS masaüstü uygulaması açıkken girişi yeniden başlatın.");
+        });
     })();
   </script>
 </body>

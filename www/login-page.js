@@ -36,16 +36,26 @@ function googleLogin() {
       // Masaüstü uygulamasında Google OAuth penceresinden dönüş
       if (window.nexusDesktop && typeof window.nexusDesktop.onOAuthCallback === 'function') {
         window.nexusDesktop.onOAuthCallback(function (hash) {
-          if (!hash) return;
+          if (!hash) {
+            showOAuthError('Google oturum bilgisi alınamadı. Lütfen yeniden dene.');
+            return;
+          }
           var cbError = cloud.hashError(hash);
           if (cbError) {
             showOAuthError(cbError);
             return;
           }
+          var g = document.getElementById('google-login-btn');
+          if (g) g.disabled = true;
           cloud.completeOAuthFromHash(hash).then(function (session) {
-            if (!session) return;
+            if (!session) {
+              if (g) g.disabled = false;
+              showOAuthError('Google oturumu doğrulanamadı. Lütfen yeniden dene.');
+              return;
+            }
             return afterCloudSession(session);
           }).catch(function (err) {
+            if (g) g.disabled = false;
             showOAuthError('Giriş yapılamadı: ' + ((err && err.message) || err));
           });
         });
