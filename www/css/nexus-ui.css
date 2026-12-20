@@ -1126,8 +1126,11 @@ html.nx-desk[data-nx-page="chat"] #chat-messages { padding-left: max(16px, calc(
 html.nx-desk[data-nx-page="chat"] .nx-chat-card,
 html.nx-desk[data-nx-page="chat"] #assistant-modes { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
 
-/* 28) Plus (masaüstü): plan kartları ve özellik kartı aynı genişlikte, planlar önce. */
-html.nx-desk[data-nx-page="plus"] :is([data-purpose="subscription-plans"], [data-purpose="features-card"], [data-purpose="footer-navigation"]) { width: 100%; max-width: 560px !important; margin-left: auto; margin-right: auto; }
+/* 28) Plus (masaüstü): plan kartları, AİLE KARTI ve özellik kartı aynı genişlikte, planlar önce.
+      family-card listeye dahil: sütun kuralı (body > .nx-desk-col width:100% !important) mobil
+      max-w-md'yi ezip kartı tüm sütuna geriyordu — fiyat sol uçta, buton sağ uçta kalıp ortası
+      boş "düz" kart görünüyordu (kullanıcı bulgusu). Artık kardeş kartlarla aynı 560px merkezde. */
+html.nx-desk[data-nx-page="plus"] :is([data-purpose="subscription-plans"], [data-purpose="family-card"], [data-purpose="features-card"], [data-purpose="footer-navigation"]) { width: 100%; max-width: 560px !important; margin-left: auto; margin-right: auto; }
 
 /* 29) Enerji (masaüstü): kartlar alt alta mobil liste gibi dizilmesin. Üstte anlık tüketim ve izleme planı
        yan yana, altında tam genişlik geçmiş grafiği ve strateji listesi. */
