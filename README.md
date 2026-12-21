@@ -11,6 +11,10 @@ vendor cloud, no subscription required. Windows · Linux · macOS · Android. iO
 > actually run, honest energy numbers. Anything not supported yet is clearly
 > labelled in the UI.
 
+### Other languages
+
+- [Polski](docs/translations/README.pl.md) ([FAQ](docs/translations/FAQ.pl.md))
+
 <p align="center">
   <img src="www/public/images/shots/en/home.png" width="200" alt="Home (mobile)"/>
   <img src="www/public/images/shots/en/scenes.png" width="200" alt="Scenes (mobile)"/>
