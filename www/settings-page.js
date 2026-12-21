@@ -89,16 +89,21 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-purpose="settings-card"]'));
     function norm(s) { return String(s || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim(); }
     var jumpBar = document.getElementById('settings-jump');
+    var masonry = document.querySelector('.nx-settings-masonry');
+    var logoutWrap = document.querySelector('.nx-settings-logout');
+    var activeCat = 'all';
     if (jumpBar) {
       jumpBar.addEventListener('click', function (e) {
-        var btn = e.target.closest ? e.target.closest('button[data-jump]') : null;
+        var btn = e.target.closest ? e.target.closest('button[data-filter]') : null;
         if (!btn) return;
-        var target = document.querySelector(btn.getAttribute('data-jump'));
-        if (!target) return;
-        jumpBar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-        if (typeof target.scrollIntoView === 'function') {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        activeCat = btn.getAttribute('data-filter') || 'all';
+        jumpBar.querySelectorAll('button').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        apply();
+        if (window.nexusSyncPaneNav) window.nexusSyncPaneNav();
         if (jumpBar.scrollWidth > jumpBar.clientWidth && typeof jumpBar.scrollTo === 'function') {
           jumpBar.scrollTo({
             left: Math.max(0, btn.offsetLeft - (jumpBar.clientWidth - btn.offsetWidth) / 2),
@@ -111,11 +116,15 @@
       var q = norm(input.value);
       var shown = 0;
       cards.forEach(function (card) {
-        var match = !q || norm(card.textContent).indexOf(q) !== -1;
+        var catOk = !!q || activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+        var textOk = !q || norm(card.textContent).indexOf(q) !== -1;
+        var match = catOk && textOk;
         card.classList.toggle('nx-search-hidden', !match);
         card.style.display = match ? '' : 'none';
         if (match && !card.classList.contains('hidden')) shown++;
       });
+      if (logoutWrap) logoutWrap.style.display = (q || activeCat === 'all' || activeCat === 'account') ? '' : 'none';
+      if (masonry) masonry.classList.toggle('nx-masonry-single', !q && activeCat !== 'all' && shown <= 1);
       if (jumpBar) jumpBar.classList.toggle('hidden', !!q);
       empty.classList.toggle('hidden', !q || shown > 0);
     }

@@ -1439,6 +1439,10 @@ function renderDevices() {
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path></svg>
                     İlk cihazını ekle
                 </a>
+                <button type="button" class="nx-empty__demo" onclick="window.nexusOpenDemoHome && window.nexusOpenDemoHome()">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    Örnek Evi İncele (Demo)
+                </button>
                 <a href="nexus-pair.html#ha-direct-section" class="nx-empty__link">Home Assistant ile bağla</a>
             </div>
         </div>`;

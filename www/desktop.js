@@ -743,7 +743,7 @@
   });
 
   // Geniş ekran yardımcı paneli (kısa sayfaların sağındaki boşluğu gerçek içerikle doldurur)
-  if (isDesk() && !isAuthPage()) {
+  if ((isDesk() || isTab()) && !isAuthPage()) {
     var railScript = document.createElement("script");
     railScript.src = "desktop-rail.js";
     (document.head || root).appendChild(railScript);

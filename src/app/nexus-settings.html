@@ -54,19 +54,17 @@
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" stroke-linecap="round" stroke-linejoin="round"></path><path d="m6 6 12 12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     </button>
   </div>
-  <nav class="nx-mob-jump" id="settings-jump" aria-label="Bölümler">
-    <button type="button" data-jump="#account-settings-card" class="is-active">Hesap ve Güvenlik</button>
-    <button type="button" data-jump="#ai-settings">Yapay Zeka Ayarları</button>
-    <button type="button" data-jump="#sound-motion-settings">Ses ve Hareket</button>
-    <button type="button" data-jump="#notifications-settings">Bildirimler</button>
-    <button type="button" data-jump="#appearance-settings">Görünüm ve Genel</button>
-    <button type="button" data-jump="#backup-settings">Yedekle ve Geri Yükle</button>
-    <button type="button" data-jump="#remote-hosts-settings-link">Uzak Erişim Adresi</button>
-    <button type="button" data-jump="#error-log-settings">Hata Raporu</button>
+  <nav class="nx-mob-jump" id="settings-jump" role="tablist" aria-label="Bölümler">
+    <button type="button" role="tab" aria-selected="true" data-filter="all" class="is-active">Tümü</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="account">Hesap ve Cihaz</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="ai">Yapay Zeka</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="appearance">Görünüm ve Ses</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="notifications">Bildirimler</button>
+    <button type="button" role="tab" aria-selected="false" data-filter="system">Yedek ve Sistem</button>
   </nav>
   <p id="settings-search-empty" class="hidden text-center text-sm text-slate-500 py-6">Bu aramayla eşleşen ayar yok.</p>
   <div class="nx-settings-masonry">
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="account-settings-card">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="account" id="account-settings-card">
     <a href="nexus-user-info.html" class="flex items-center justify-between px-5 py-5 active:bg-gray-50 cursor-pointer">
       <span class="flex items-center gap-4 min-w-0"><svg class="h-6 w-6 shrink-0 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="text-[16px] text-gray-800 font-medium">Kişisel Bilgiler</span></span>
       <svg class="h-6 w-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -88,7 +86,7 @@
     </a>
   </section>
 
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="ai">
     <div class="px-5 py-4 border-b border-gray-100" id="ai-settings">
       <h2 class="text-base font-bold text-slate-900">Yapay Zeka Ayarları</h2>
       <p class="text-sm text-slate-500 mt-1">Asistan davranışı ve akıllı öneriler burada yönetilir.</p>
@@ -120,7 +118,7 @@
     </a>
   </section>
 
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="appearance">
     <div class="px-5 py-4 border-b border-gray-100" id="sound-motion-settings">
       <h2 class="text-base font-bold text-slate-900">Ses ve Hareket</h2>
       <p class="text-sm text-slate-500 mt-1">Uygulama sesleri, titreşim ve hareketli efektler.</p>
@@ -166,7 +164,7 @@
     </div>
   </section>
 
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="notifications">
     <div class="px-5 py-4 border-b border-gray-100" id="notifications-settings">
       <h2 class="text-base font-bold text-slate-900">Bildirimler</h2>
       <p class="text-sm text-slate-500 mt-1">Uyarı kategorileri, sessiz saatler ve dışa dönük kanallar.</p>
@@ -200,7 +198,7 @@
     </a>
   </section>
 
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="error-log-settings">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="system" id="error-log-settings">
     <div class="px-5 py-3.5 border-b border-gray-100">
       <h2 class="text-base font-bold text-slate-900">Hata Raporu</h2>
       <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Varsayılan kapalıdır; açarsan yalnızca anonim hata kayıtları gönderilir (cihaz adları ve IP asla paylaşılmaz).</p>
@@ -214,7 +212,7 @@
     </div>
   </section>
 
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="appearance">
     <div class="px-5 py-4 border-b border-gray-100" id="appearance-settings">
       <h2 class="text-base font-bold text-slate-900">Görünüm ve Genel</h2>
       <p class="text-sm text-slate-500 mt-1">Tema, birimler ve dil.</p>
@@ -266,7 +264,7 @@
     
   </section>
 
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="backup-settings">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="system" id="backup-settings">
     <div class="px-5 py-4 border-b border-gray-100">
       <h2 class="text-base font-bold text-slate-900">Yedekle ve Geri Yükle</h2>
       <p class="text-sm text-slate-500 mt-1">Cihaz listesi, otomasyonlar, senaryolar ve ayarlar bir dosyaya kaydedilir. Cihaz parolaları, yerel anahtarlar, Telegram anahtarı ve oturum bilgisi yedeğe girmez.</p>
@@ -283,7 +281,7 @@
     
   </section>
 
-  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" id="remote-hosts-settings-link">
+  <section class="bg-white rounded-3xl overflow-hidden shadow-sm" data-purpose="settings-card" data-cat="account" id="remote-hosts-settings-link">
     <a href="nexus-settings-remote.html" class="flex items-center justify-between gap-3 px-5 py-5 active:bg-gray-50">
       <span class="flex items-center gap-3.5 min-w-0">
         <span class="w-11 h-11 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0">
@@ -295,7 +293,7 @@
     </a>
   </section>
 
-  <section id="desktop-app-section" class="bg-white rounded-3xl overflow-hidden shadow-sm hidden" data-purpose="settings-card">
+  <section id="desktop-app-section" class="bg-white rounded-3xl overflow-hidden shadow-sm hidden" data-purpose="settings-card" data-cat="system">
     <div class="px-5 py-4 border-b border-gray-100">
       <h2 class="text-base font-bold text-slate-900">Masaüstü Uygulaması</h2>
       <p class="text-sm text-slate-500 mt-1">Sürümü görüntüle, yeni sürümü buradan kontrol et ve yükle.</p>

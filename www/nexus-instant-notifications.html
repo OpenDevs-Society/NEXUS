@@ -61,12 +61,13 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" stroke-linecap="round" stroke-linejoin="round"/><path d="m6 6 12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-      <nav class="nx-mob-jump" id="notif-jump" aria-label="Bölümler">
-        <button type="button" data-jump="#notif-sec-critical" class="is-active">Kritik Uyarılar</button>
-        <button type="button" data-jump="#notif-sec-daily">Günlük Bilgilendirme</button>
-        <button type="button" data-jump="#notif-sec-quiet">Sessiz Saatler</button>
-        <button type="button" data-jump="#notif-sec-sound">Ses ve Titreşim</button>
-        <button type="button" data-jump="#notif-sec-channels">Dışa Dönük Kanallar</button>
+      <nav class="nx-mob-jump" id="notif-jump" role="tablist" aria-label="Bölümler">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="is-active">Tümü</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="notif-sec-critical">Acil ve Güvenlik</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="notif-sec-daily">Günlük</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="notif-sec-quiet">Sessiz Saatler</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="notif-sec-sound">Ses ve Titreşim</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="notif-sec-channels">Kanallar</button>
       </nav>
       <p id="notif-search-empty" class="hidden text-center text-sm text-slate-500 py-6">Bu aramayla eşleşen bildirim ayarı yok.</p>
       <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100/50 flex items-center justify-between">
@@ -452,21 +453,22 @@
       var empty = document.getElementById('notif-search-empty');
       var jumpBar = document.getElementById('notif-jump');
       var main = document.querySelector('main');
+      var masonry = document.querySelector('.nx-notif-masonry');
+      var activeSec = 'all';
       if (jumpBar) {
         jumpBar.addEventListener('click', function (e) {
-          var btn = e.target.closest ? e.target.closest('button[data-jump]') : null;
+          var btn = e.target.closest ? e.target.closest('button[data-filter]') : null;
           if (!btn) return;
-          var target = document.querySelector(btn.getAttribute('data-jump'));
-          if (!target) return;
-          jumpBar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-          if (typeof target.scrollIntoView === 'function') {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          activeSec = btn.getAttribute('data-filter') || 'all';
+          jumpBar.querySelectorAll('button').forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          applySearch();
+          if (window.nexusSyncPaneNav) window.nexusSyncPaneNav();
           if (jumpBar.scrollWidth > jumpBar.clientWidth && typeof jumpBar.scrollTo === 'function') {
-            jumpBar.scrollTo({
-              left: Math.max(0, btn.offsetLeft - (jumpBar.clientWidth - btn.offsetWidth) / 2),
-              behavior: 'smooth'
-            });
+            jumpBar.scrollTo({ left: Math.max(0, btn.offsetLeft - (jumpBar.clientWidth - btn.offsetWidth) / 2), behavior: 'smooth' });
           }
         });
       }
@@ -488,23 +490,27 @@
           if (mOk) shown++;
         }
         main.querySelectorAll('[id^="notif-sec-"]').forEach(function (grp) {
+          var catOk = !!q || activeSec === 'all' || grp.id === activeSec;
           var rows = grp.querySelectorAll('.notification-row, .channel-row');
           var any = false;
           if (rows.length) {
             rows.forEach(function (row) {
-              var ok = !q || norm(row.textContent).indexOf(q) !== -1;
+              var ok = catOk && (!q || norm(row.textContent).indexOf(q) !== -1);
               row.style.display = ok ? '' : 'none';
               if (ok) any = true;
             });
-            grp.querySelectorAll('section > div[class*="h-[1px]"]').forEach(function (d) {
-              d.style.display = q ? 'none' : '';
-            });
+            grp.querySelectorAll('section > div[class*="h-[1px]"]').forEach(function (d) { d.style.display = q ? 'none' : ''; });
           } else {
-            any = !q || norm(grp.textContent).indexOf(q) !== -1;
+            any = catOk && (!q || norm(grp.textContent).indexOf(q) !== -1);
           }
+          grp.classList.toggle('nx-cat-hidden', !any);
           grp.style.display = any ? '' : 'none';
           if (any) shown++;
         });
+        if (masonry) {
+          masonry.classList.toggle('nx-notif-single', !q && activeSec !== 'all');
+          masonry.classList.toggle('nx-cat-hidden', !q && activeSec === 'notif-sec-channels');
+        }
         if (jumpBar) jumpBar.classList.toggle('hidden', !!q);
         if (empty) empty.classList.toggle('hidden', !q || shown > 0);
       }

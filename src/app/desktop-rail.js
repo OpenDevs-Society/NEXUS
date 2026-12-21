@@ -255,7 +255,9 @@
 
   function mount() {
     var cfg = PAGES[page];
-    if (!cfg || !root.classList.contains("nx-desk") || root.classList.contains("nx-desk-auth")) return;
+    var isDesk = root.classList.contains("nx-desk");
+    var isTab = root.classList.contains("nx-tab");
+    if (!cfg || (!isDesk && !isTab) || root.classList.contains("nx-desk-auth")) return;
     var main = document.querySelector("body main");
     if (!main || main.querySelector(":scope > .nx-rail")) return;
     main.classList.add("nx-has-rail");

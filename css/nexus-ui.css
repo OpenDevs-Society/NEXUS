@@ -211,8 +211,22 @@ button.nx-reset {
   transition: transform .15s ease, background .15s ease;
 }
 .nx-empty__cta:active { transform: scale(0.97); background: var(--nx-primary-press); }
-.nx-empty__actions { display: flex; flex-direction: column; align-items: center; gap: 6px; grid-column: 3; grid-row: 1 / -1; align-self: center; }
+.nx-empty__actions { display: flex; flex-direction: column; align-items: center; gap: 8px; grid-column: 3; grid-row: 1 / -1; align-self: center; }
 .nx-empty__actions .nx-empty__cta { margin-top: 0; white-space: nowrap; }
+.nx-empty__demo {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 15px; border-radius: 9999px; white-space: nowrap;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  background: rgba(var(--nx-accent-rgbc,76,125,255),0.10); color: var(--nx-accent-text, #2452D9);
+  border: 1px solid rgba(var(--nx-accent-rgbc,76,125,255),0.24);
+  transition: transform .14s ease, background .15s ease;
+}
+.nx-empty__demo:hover { background: rgba(var(--nx-accent-rgbc,76,125,255),0.16); }
+.nx-empty__demo:active { transform: scale(0.97); }
+html.dark .nx-empty__demo {
+  background: rgba(var(--nx-accent-rgbc,76,125,255),0.18); color: #a9c0ff;
+  border-color: rgba(111,155,255,0.34);
+}
 .nx-empty__link { font-size: 12.5px; font-weight: 700; color: var(--nx-primary); white-space: nowrap; text-decoration: none; }
 .nx-empty__link:hover { text-decoration: underline; }
 
@@ -1166,11 +1180,12 @@ html:not(.dark) .nx-text-link { color: #3358D4 !important; }
 #tab-smart > [data-purpose="empty-state-card"] button { grid-column: 3; grid-row: 1 / span 2; padding: 10px 18px !important; }
 html.dark #tab-smart > [data-purpose="empty-state-card"] > div:first-child { background: rgba(51,102,240,.18); }
 
-/* 15) Sohbet: karşılama başlığı dar ekranda 4 satıra çıkmasın; mod çiplerinde devamı olduğunu gösteren geçiş. */
+/* 15) Sohbet: karşılama başlığı dar ekranda 4 satıra çıkmasın; mod çiplerinde devamı olduğunu gösteren yumuşak geçiş. */
 .nx-greeting { font-size: clamp(22px, 6.2vw, 30px) !important; }
 #assistant-modes {
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent 100%);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent 100%);
+  padding: 2px 28px 10px 2px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 44px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 44px), transparent 100%);
 }
 html:not([style*="--nx-accent"]) .nx-mode.is-on { background: var(--nx-fill); border-color: var(--nx-fill); }
 
@@ -1895,6 +1910,12 @@ html.nx-desk #summary-overlay > div { margin: auto; border-radius: 2rem; }
 }
 .nx-mob-jump::-webkit-scrollbar { display: none; }
 html.nx-desk .nx-mob-jump { display: none !important; }
+html.nx-desk #settings-jump,
+html.nx-desk #notif-jump {
+  display: flex !important; flex-wrap: wrap; overflow: visible; padding: 0 0 2px; gap: 8px;
+}
+html.nx-desk #settings-jump.hidden,
+html.nx-desk #notif-jump.hidden { display: none !important; }
 .nx-mob-jump button, .nx-mob-jump a {
   flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 0 13px; border-radius: 9999px;
   font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
