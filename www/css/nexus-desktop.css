@@ -1464,17 +1464,20 @@ html.nx-desk:not(.nx-desk-auth).nx-chat-hist-open[data-nx-page="chat"] body { pa
 html.nx-desk:not(.nx-desk-auth).nx-chat-hist-open[data-nx-page="chat"] :is(.nx-desk-top, .nx-desk-bottom) { left: calc(var(--side) + var(--chat-hist)) !important; }
 html.nx-desk:not(.nx-desk-auth).nx-chat-hist-closed[data-nx-page="chat"] body { padding-left: var(--side) !important; }
 html.nx-desk:not(.nx-desk-auth).nx-chat-hist-closed[data-nx-page="chat"] :is(.nx-desk-top, .nx-desk-bottom) { left: var(--side) !important; }
-html.nx-desk[data-nx-page="chat"] #nx-chat-hist-toggle {
+html.nx-desk[data-nx-page="chat"] #nx-chat-hist-toggle,
+html.nx-desk[data-nx-page="chat"] #nx-chat-new-btn {
   display: inline-flex; align-items: center; justify-content: center;
   width: 34px; height: 34px; padding: 0; border-radius: 9999px;
   color: inherit; background: transparent; border: 0; cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 html.nx-desk[data-nx-page="chat"] #nx-chat-hist-toggle:hover,
+html.nx-desk[data-nx-page="chat"] #nx-chat-new-btn:hover,
 html.nx-desk[data-nx-page="chat"] header[data-purpose="app-header"] a[href="nexus-menu.html"]:hover {
   background: rgba(15, 23, 42, 0.06);
 }
 html.nx-desk.dark[data-nx-page="chat"] #nx-chat-hist-toggle:hover,
+html.nx-desk.dark[data-nx-page="chat"] #nx-chat-new-btn:hover,
 html.nx-desk.dark[data-nx-page="chat"] header[data-purpose="app-header"] a[href="nexus-menu.html"]:hover {
   background: rgba(255, 255, 255, 0.08);
 }
@@ -1489,9 +1492,6 @@ html.nx-desk.dark[data-nx-page="chat"] #nx-chat-hist-toggle[aria-expanded="true"
 html.nx-desk[data-nx-page="chat"] header[data-purpose="app-header"] a[href="nexus-menu.html"] {
   width: 34px; height: 34px; padding: 0; border-radius: 9999px;
   transition: background-color 0.15s ease;
-}
-html.nx-desk.dark[data-nx-page="chat"] #nx-chat-new-btn {
-  color: #cbd5e1 !important; background: rgba(30, 41, 59, 0.88) !important; border-color: rgba(148, 163, 184, 0.24) !important;
 }
 html:not(.nx-desk) #nx-chat-hist-toggle { display: none !important; }
 /* Kısa masaüstü pencerelerde (ör. 1024×576) sohbet öneri çipleri ve mod şeridi tek, sakin hiyerarşide kalır */
