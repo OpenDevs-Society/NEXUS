@@ -14,6 +14,8 @@ import { chromium } from "playwright";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_TR = join(ROOT, "www", "public", "images", "shots");
 const OUT_EN = join(ROOT, "www", "public", "images", "shots", "en");
+const OUT_TR_DARK = join(OUT_TR, "dark");
+const OUT_EN_DARK = join(OUT_EN, "dark");
 const PORT = 4833;
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -41,6 +43,8 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
 mkdirSync(OUT_TR, { recursive: true });
 mkdirSync(OUT_EN, { recursive: true });
+mkdirSync(OUT_TR_DARK, { recursive: true });
+mkdirSync(OUT_EN_DARK, { recursive: true });
 
 // Hava durumu kartı ağ isteğini beklemesin: açık-meteo'ya kısa süre tanınır.
 const PAGES = [
@@ -81,21 +85,21 @@ const SAMPLE_HOME = {
   tr: {
     rooms: ["Salon", "Yatak Odası", "Mutfak"],
     devices: [
-      { id: "paired-0", name: "Salon Ampulü", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Salon" },
-      { id: "paired-1", name: "Tavan Lambası", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Salon" },
-      { id: "paired-2", name: "Yatak Odası Lambası", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Yatak Odası" },
-      { id: "paired-3", name: "Mutfak Prizi", host: "192.168.1.24", icon: "plug", img: "generic-smart-plug.png", room: "Mutfak" },
-      { id: "paired-4", name: "Salon Hoparlörü", host: "192.168.1.25", icon: "speaker", img: "generic-smart-speaker.png", room: "Salon" },
+      { id: "paired-0", name: "Salon Ampulü", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Salon", state: { switch: true, brightness: 85 } },
+      { id: "paired-1", name: "Tavan Lambası", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Salon", state: { switch: true, brightness: 70 } },
+      { id: "paired-2", name: "Yatak Odası Lambası", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Yatak Odası", state: { switch: false, brightness: 50 } },
+      { id: "paired-3", name: "Mutfak Prizi", host: "192.168.1.24", icon: "plug", img: "generic-smart-plug.png", room: "Mutfak", state: { switch: true } },
+      { id: "paired-4", name: "Salon Hoparlörü", host: "192.168.1.25", icon: "speaker", img: "generic-smart-speaker.png", room: "Salon", state: { switch: false } },
     ],
   },
   en: {
     rooms: ["Living Room", "Bedroom", "Kitchen"],
     devices: [
-      { id: "paired-0", name: "Living Room Light", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Living Room" },
-      { id: "paired-1", name: "Ceiling Light", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Living Room" },
-      { id: "paired-2", name: "Bedroom Lamp", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Bedroom" },
-      { id: "paired-3", name: "Kitchen Plug", host: "192.168.1.24", icon: "plug", img: "generic-smart-plug.png", room: "Kitchen" },
-      { id: "paired-4", name: "Living Room Speaker", host: "192.168.1.25", icon: "speaker", img: "generic-smart-speaker.png", room: "Living Room" },
+      { id: "paired-0", name: "Living Room Light", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Living Room", state: { switch: true, brightness: 85 } },
+      { id: "paired-1", name: "Ceiling Light", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Living Room", state: { switch: true, brightness: 70 } },
+      { id: "paired-2", name: "Bedroom Lamp", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Bedroom", state: { switch: false, brightness: 50 } },
+      { id: "paired-3", name: "Kitchen Plug", host: "192.168.1.24", icon: "plug", img: "generic-smart-plug.png", room: "Kitchen", state: { switch: true } },
+      { id: "paired-4", name: "Living Room Speaker", host: "192.168.1.25", icon: "speaker", img: "generic-smart-speaker.png", room: "Living Room", state: { switch: false } },
     ],
   },
 };
@@ -105,18 +109,24 @@ const SAMPLE_HOME = {
 const seedFn = (h) => {
   localStorage.setItem("nexusLanguage", h.lang);
   localStorage.setItem("nexusLanguageManual", "1");
+  localStorage.setItem("nexusThemeSystem", "false");
+  localStorage.setItem("nexusDarkMode", h.dark ? "true" : "false");
   localStorage.setItem("nexusCurrentUser", "shots@nexus.local");
   localStorage.setItem("nexusEverLoggedIn", "1");
+  localStorage.setItem("shots@nexus.local_nexusThemeSystem", "false");
+  localStorage.setItem("shots@nexus.local_nexusDarkMode", h.dark ? "true" : "false");
   localStorage.setItem("shots@nexus.local_nexusUserEmail", "shots@nexus.local");
   localStorage.setItem("shots@nexus.local_nexusUserName", "NEXUS");
   localStorage.setItem("shots@nexus.local_nexusNotifSetupDone", "1");
   localStorage.setItem("shots@nexus.local_nexusOnboarded", "true");
   localStorage.setItem("shots@nexus.local_nexusPairedDevices", JSON.stringify(h.devices));
-  localStorage.setItem("shots@nexus.local_nexusHousehold", JSON.stringify([{ name: "Ev", rooms: h.rooms }]));
+  localStorage.setItem("shots@nexus.local_nexusHousehold", JSON.stringify([{ name: h.lang === "tr" ? "Evim" : "My Home", rooms: h.rooms }]));
 };
 const SEED_ARG = {
-  tr: { lang: "tr", devices: SAMPLE_HOME.tr.devices, rooms: SAMPLE_HOME.tr.rooms },
-  en: { lang: "en", devices: SAMPLE_HOME.en.devices, rooms: SAMPLE_HOME.en.rooms },
+  tr: { lang: "tr", dark: false, devices: SAMPLE_HOME.tr.devices, rooms: SAMPLE_HOME.tr.rooms },
+  en: { lang: "en", dark: false, devices: SAMPLE_HOME.en.devices, rooms: SAMPLE_HOME.en.rooms },
+  trDark: { lang: "tr", dark: true, devices: SAMPLE_HOME.tr.devices, rooms: SAMPLE_HOME.tr.rooms },
+  enDark: { lang: "en", dark: true, devices: SAMPLE_HOME.en.devices, rooms: SAMPLE_HOME.en.rooms },
 };
 
 const browser = await chromium.launch();
@@ -184,12 +194,43 @@ const ctxEn = await browser.newContext({
   isMobile: true,
   hasTouch: true,
   locale: "en-US",
+  colorScheme: "light",
 });
 await ctxEn.addInitScript(seedFn, SEED_ARG.en);
 
 console.log("→ İngilizce ekran görüntüleri yakalanıyor…");
 for (const p of PAGES) await shoot(ctxEn, p, OUT_EN, "EN");
 await ctxEn.close();
+
+// 3. Türkçe Koyu Tema Ekran Görüntüleri
+const ctxTrDark = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  deviceScaleFactor: 2,
+  isMobile: true,
+  hasTouch: true,
+  locale: "tr-TR",
+  colorScheme: "dark",
+});
+await ctxTrDark.addInitScript(seedFn, SEED_ARG.trDark);
+
+console.log("→ Türkçe (koyu tema) ekran görüntüleri yakalanıyor…");
+for (const p of PAGES) await shoot(ctxTrDark, p, OUT_TR_DARK, "TR-DARK");
+await ctxTrDark.close();
+
+// 4. İngilizce Koyu Tema Ekran Görüntüleri
+const ctxEnDark = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  deviceScaleFactor: 2,
+  isMobile: true,
+  hasTouch: true,
+  locale: "en-US",
+  colorScheme: "dark",
+});
+await ctxEnDark.addInitScript(seedFn, SEED_ARG.enDark);
+
+console.log("→ İngilizce (koyu tema) ekran görüntüleri yakalanıyor…");
+for (const p of PAGES) await shoot(ctxEnDark, p, OUT_EN_DARK, "EN-DARK");
+await ctxEnDark.close();
 
 await browser.close();
 server.close();

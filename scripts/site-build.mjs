@@ -368,72 +368,93 @@ html[data-theme=dark] .nav a.active{
   .nav-controls{gap:4px}
 }
 
-/* Dil Değiştirici: 68 dil için buzlu cam, kompakt, sade ve okunaklı açılır panel */
+/* Dil Değiştirici: 68 dil için buzlu cam, 3 sütunlu ferah popover (mobilde alt çekmece) */
 .lang-switch{position:relative}
 .lang-switch summary{list-style:none;display:inline-flex;align-items:center;gap:7px;height:38px;box-sizing:border-box;
-  padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);
+  padding:0 11px 0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);
   font:700 12px/1 Inter,sans-serif;letter-spacing:.03em;cursor:pointer;user-select:none;box-shadow:var(--shadow);
   transition:border-color .15s ease,color .15s ease,box-shadow .15s ease,background .15s ease}
 .lang-switch summary::-webkit-details-marker{display:none}
 .lang-switch summary:hover,.lang-switch[open] summary{border-color:color-mix(in srgb,var(--brand) 60%,var(--border));color:var(--text);background:var(--surface-2)}
-.lang-switch[open] summary{box-shadow:0 0 0 3px rgba(76,125,255,.12)}
+.lang-switch[open] summary{box-shadow:0 0 0 3px rgba(76,125,255,.14)}
 .lang-switch .lang-code{line-height:1}
 .lang-switch .lang-caret{width:11px;height:11px;opacity:.65;flex-shrink:0;transition:transform .18s ease}
 .lang-switch[open] .lang-caret{transform:rotate(180deg);opacity:1}
-.lang-switch:not([open]) .lang-menu{display:none !important}
+.lang-switch:not([open]) .lang-menu,.lang-switch:not([open]) .lang-backdrop{display:none !important}
+.lang-backdrop{display:none}
 .lang-menu{position:absolute;right:0;left:auto;transform:translateX(var(--lang-shift,0px));top:calc(100% + 10px);z-index:200;
-  width:min(440px,calc(100vw - 24px));max-height:min(62vh,430px);display:flex;flex-direction:column;overflow:hidden;
-  background:var(--surface);
-  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);border-radius:16px;
-  box-shadow:0 22px 54px rgba(15,23,42,.16),0 4px 14px rgba(15,23,42,.06);
+  width:min(560px,calc(100vw - 24px));max-height:min(68vh,470px);display:flex;flex-direction:column;overflow:hidden;
+  background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);border-radius:20px;
+  box-shadow:0 26px 64px -12px rgba(15,23,42,.22),0 4px 16px rgba(15,23,42,.08);
   animation:langMenuIn .16s cubic-bezier(.16,1,.3,1)}
 html[data-theme=dark] .lang-menu{
-  background:var(--surface);
-  border-color:rgba(148,163,184,.18);
-  box-shadow:0 24px 60px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.04) inset}
+  background:rgba(15,23,42,.95);
+  border-color:rgba(148,163,184,.22);
+  box-shadow:0 28px 68px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.05) inset}
 @keyframes langMenuIn{from{opacity:0;transform:translateX(var(--lang-shift,0px)) translateY(-6px) scale(.985)}to{opacity:1;transform:translateX(var(--lang-shift,0px)) translateY(0) scale(1)}}
-.lang-menu-head{padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
-.lang-menu-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 11.5px/1.2 Inter,sans-serif;letter-spacing:.02em;color:var(--muted);padding:0 4px}
-.lang-menu-count{font:600 11px/1.2 Inter,sans-serif;color:var(--muted);opacity:.78;font-variant-numeric:tabular-nums}
+.lang-menu-head{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;border-bottom:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
+.lang-menu-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+.lang-menu-brand{display:inline-flex;align-items:center;gap:8px;font:700 13.5px/1.2 Inter,sans-serif;color:var(--text)}
+.lang-menu-brand svg{width:15px;height:15px;color:var(--brand);flex-shrink:0}
+.lang-menu-right{display:inline-flex;align-items:center;gap:8px}
+.lang-menu-count{font:700 11px/1 Inter,sans-serif;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-variant-numeric:tabular-nums}
+html[data-theme=dark] .lang-menu-count{background:rgba(91,141,255,.18);color:#93c5fd}
+.lang-close{width:28px;height:28px;border-radius:999px;border:0;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
+.lang-close:hover{background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--text)}
+.lang-close svg{width:14px;height:14px}
 .lang-search-wrap{position:relative;display:flex;align-items:center}
-.lang-search-ico{position:absolute;left:11px;width:14px;height:14px;color:var(--muted);opacity:.8;pointer-events:none}
-.lang-search{width:100%;height:34px;box-sizing:border-box;padding:0 12px 0 32px;border-radius:10px;
+.lang-search-ico{position:absolute;left:12px;width:15px;height:15px;color:var(--muted);opacity:.85;pointer-events:none}
+.lang-search{width:100%;height:40px;box-sizing:border-box;padding:0 36px 0 36px;border-radius:12px;
   border:1px solid color-mix(in srgb,var(--border) 95%,transparent);
-  background:color-mix(in srgb,var(--surface-2) 75%,transparent);color:var(--text);
-  font:500 12.5px/1 Inter,sans-serif;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+  background:color-mix(in srgb,var(--surface-2) 80%,transparent);color:var(--text);
+  font:500 13px/1 Inter,sans-serif;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.lang-search::-webkit-search-cancel-button{display:none}
 .lang-search::placeholder{color:var(--muted);opacity:.85}
-.lang-search:focus{border-color:color-mix(in srgb,var(--brand) 65%,var(--border));box-shadow:0 0 0 2px rgba(76,125,255,.12);background:var(--surface)}
-.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;
-  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent;flex:1;min-height:0;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 20px),transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 20px),transparent 100%)}
+.lang-search:focus{border-color:color-mix(in srgb,var(--brand) 70%,var(--border));box-shadow:0 0 0 3px rgba(76,125,255,.14);background:var(--surface)}
+.lang-search-clear{position:absolute;right:8px;width:24px;height:24px;border-radius:999px;border:0;background:color-mix(in srgb,var(--text) 10%,transparent);
+  color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.lang-search-clear[hidden]{display:none !important}
+.lang-search-clear svg{width:12px;height:12px}
+.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:10px 14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent;flex:1;min-height:0}
 .lang-list::-webkit-scrollbar{width:5px}
-.lang-list::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+.lang-list::-webkit-scrollbar-track{background:transparent;margin:8px 0}
 .lang-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:999px}
 .lang-list::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.6)}
-.lang-btn{display:flex;align-items:center;gap:9px;min-height:36px;padding:6px 9px;border-radius:9px;border:1px solid transparent;
-  color:var(--text-2);font:500 13px/1.25 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0;
-  transition:background .12s ease,border-color .12s ease,color .12s ease}
+.lang-btn{display:flex;align-items:center;gap:10px;min-height:46px;padding:7px 10px;border-radius:12px;border:1px solid transparent;
+  background:color-mix(in srgb,var(--surface-2) 45%,transparent);color:var(--text);font:600 13px/1.2 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0;
+  transition:background .14s ease,border-color .14s ease,transform .12s ease}
 .lang-btn[hidden]{display:none !important}
-.lang-flag{width:20px;height:14px;border-radius:3px;object-fit:cover;flex-shrink:0;display:block;box-shadow:inset 0 0 0 1px rgba(15,23,42,.1),0 1px 1.5px rgba(0,0,0,.05)}
+.lang-flag{width:22px;height:16px;border-radius:4px;object-fit:cover;flex-shrink:0;display:block;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12),0 1px 2px rgba(0,0,0,.06)}
 .lang-flag-shared{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border);box-shadow:none}
-.lang-flag-shared svg{width:11px;height:11px;display:block}
-.lang-btn span:not(.lang-flag){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lang-btn small{flex-shrink:0;white-space:nowrap;font:600 10px/1 Inter,sans-serif;letter-spacing:.03em;color:var(--muted);opacity:.65;padding:0 1px}
-.lang-btn:hover:not(.active){background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text)}
-.lang-btn:hover:not(.active) small{opacity:.95;color:var(--text-2)}
-.lang-btn.active{background:rgba(76,125,255,.11);border-color:rgba(76,125,255,.26);color:var(--brand-ink,#2b5be0) !important;font-weight:600;cursor:default}
-html[data-theme=dark] .lang-btn.active{background:rgba(91,141,255,.18);border-color:rgba(91,141,255,.34);color:#c7dcff !important}
-.lang-check{width:14px;height:14px;flex-shrink:0;color:var(--brand,#4C7DFF);display:block}
-html[data-theme=dark] .lang-check{color:#8ab4ff}
-.lang-btn.active .lang-flag-shared{background:rgba(76,125,255,.14);border-color:rgba(76,125,255,.3);color:var(--brand,#4C7DFF)}
-.lang-empty{padding:24px 16px;text-align:center;color:var(--muted);font:500 13px/1.4 Inter,sans-serif}
-@media(pointer:coarse){.lang-btn{min-height:42px}}
+.lang-flag-shared svg{width:12px;height:12px;display:block}
+.lang-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lang-native{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px/1.2 Inter,sans-serif;color:inherit}
+.lang-btn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.03em;color:var(--muted);opacity:.78}
+.lang-btn:hover:not(.active){background:var(--surface-2);border-color:color-mix(in srgb,var(--brand) 30%,var(--border));transform:translateY(-1px)}
+.lang-btn.active{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border-color:color-mix(in srgb,var(--brand) 42%,transparent);color:var(--brand) !important;cursor:default}
+html[data-theme=dark] .lang-btn{background:rgba(30,41,59,.55)}
+html[data-theme=dark] .lang-btn:hover:not(.active){background:rgba(51,65,85,.72)}
+html[data-theme=dark] .lang-btn.active{background:rgba(91,141,255,.20);border-color:rgba(91,141,255,.45);color:#c7dcff !important}
+.lang-check-wrap{width:18px;height:18px;border-radius:999px;background:var(--brand);color:#fff;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.lang-check{width:11px;height:11px;display:block}
+.lang-btn.active .lang-flag-shared{background:rgba(76,125,255,.16);border-color:rgba(76,125,255,.35);color:var(--brand,#4C7DFF)}
+.lang-empty{padding:28px 16px;text-align:center;color:var(--muted);font:500 13px/1.5 Inter,sans-serif}
+@media(pointer:coarse){.lang-btn{min-height:48px}}
 @media(max-width:600px){
+  html.nx-lang-open .hd,
+  .hd:has(.lang-switch[open]){backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--surface) !important}
   .lang-switch{position:static}
-  .lang-menu{position:fixed;left:12px;right:12px;top:var(--lang-top,64px);width:auto;max-height:calc(100dvh - var(--lang-top,64px) - 14px);transform:none;animation:none}
+  .lang-backdrop{display:block;position:fixed;inset:0;z-index:198;background:rgba(15,23,42,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .lang-menu{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-height:78dvh;border-radius:24px 24px 0 0;transform:none;animation:langSheetIn .22s cubic-bezier(.16,1,.3,1);
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  .lang-menu-head::before{content:"";display:block;width:40px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--muted) 40%,transparent);margin:0 auto 4px}
+  .lang-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 14px 18px}
 }
-@media(max-width:420px){.lang-list{grid-template-columns:1fr;gap:2px}}
+@keyframes langSheetIn{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:360px){.lang-list{grid-template-columns:1fr}}
 /* Tema Değiştirici */
 .theme-t{border:1px solid var(--border);background:var(--surface);color:var(--text-2);
   border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;
@@ -514,61 +535,64 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.035em;margi
   .trust li{width:fit-content;max-width:100%}
 }
 
-/* Telefon Ön İzleme - Ekrana Tam Sığan ve Asla Kesilmeyen Gerçek Mockup */
-.phone-wrapper{position:relative;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.phone-glow{position:absolute;inset:-8% -8%;background:var(--brand-grad);filter:blur(50px);opacity:.3;
-  border-radius:60px;z-index:0;pointer-events:none;animation:glowPulse 4s ease-in-out infinite}
-@keyframes glowPulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.45;transform:scale(1.04)}}
+/* Telefon Ön İzleme - Amiral Gemisi Kasa, Gerçek Güncel Ekranlar ve Etkileşimli Şerit */
+.phone-wrapper{position:relative;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.phone-glow{position:absolute;inset:-6% -10%;background:var(--brand-grad);filter:blur(58px);opacity:.26;
+  border-radius:64px;z-index:0;pointer-events:none;animation:glowPulse 4s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.22;transform:scale(1)}50%{opacity:.38;transform:scale(1.03)}}
 
 .phone-case{
   position:relative;z-index:2;
-  /* Aynı kasa; yükseklik ekrana sığsın diye genişlik viewport'tan türetilir (390/844 + çerçeve). */
-  width:min(236px, 52vw, calc((100dvh - var(--header-h) - 64px) * 390 / 920));
+  width:min(276px, 56vw, calc((100dvh - var(--header-h) - 134px) * 390 / 844));
   max-width:86vw;
-  background:linear-gradient(145deg, #252834 0%, #13151b 50%, #0a0b0e 100%);
-  border:2.5px solid rgba(255,255,255,.18);
-  border-radius:42px;
-  padding:7px;
-  box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 24px 48px -12px rgba(0,0,0,.6), 0 0 40px rgba(76,125,255,.16);
+  background:linear-gradient(155deg, #323746 0%, #171a23 48%, #0c0e14 100%);
+  border:2px solid rgba(255,255,255,.22);
+  border-radius:46px;
+  padding:8px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.65), 0 28px 60px -14px rgba(15,23,42,.52), 0 0 46px rgba(76,125,255,.18), inset 0 1px 0 rgba(255,255,255,.22);
   user-select:none;
   cursor:default;
   transition:box-shadow .3s ease;
   animation:none;
 }
+/* Yan donanım düğmeleri (güç ve ses) */
+.phone-case::before{content:"";position:absolute;right:-4px;top:24%;width:3px;height:52px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#475569,#1e293b);pointer-events:none}
+.phone-case::after{content:"";position:absolute;left:-4px;top:20%;width:3px;height:30px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,#475569,#1e293b);box-shadow:0 40px 0 #334155;pointer-events:none}
 .phone-case.previewing{cursor:default}
 
 @media(max-width:959px){
-  .phone-case{width:min(210px, 56vw, calc((100dvh - var(--header-h) - 48px) * 390 / 920));border-radius:38px;padding:6px}
-  .phone-inner-screen{border-radius:22px}
+  .phone-case{width:min(252px, 68vw, calc((100dvh - var(--header-h) - 110px) * 390 / 844));border-radius:42px;padding:7px}
+  .phone-inner-screen{border-radius:35px}
 }
 
 .phone-inner-screen{
   position:relative;width:100%;
   aspect-ratio:390 / 844;
-  /* Ekran köşesi kasa kadar yuvarlak olursa sağdaki AI yaprağı kesilir (ölçüldü). */
-  border-radius:24px;overflow:hidden;
+  border-radius:38px;overflow:hidden;
   background:#ECE9FD;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);
 }
+html[data-theme=dark] .phone-inner-screen{background:#0F172A}
 
 /* Dinamik Ada */
 .phone-island{
-  position:absolute;top:5px;left:50%;transform:translateX(-50%);
-  width:min(64px, 28%);height:15px;background:#000;border-radius:14px;z-index:40;
+  position:absolute;top:7px;left:50%;transform:translateX(-50%);
+  width:min(66px, 26%);height:17px;background:#050608;border-radius:99px;z-index:40;
   display:flex;align-items:center;justify-content:space-between;padding:0 7px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.06);
+  box-shadow:0 0 0 1px rgba(255,255,255,.07);
   pointer-events:none;
 }
-.island-camera{width:7px;height:7px;border-radius:50%;background:#090d16;box-shadow:inset 0 0 2px #3b82f6}
-.island-sensor{width:5px;height:5px;border-radius:50%;background:#090d16}
+.island-camera{width:7px;height:7px;border-radius:50%;background:#0c1424;box-shadow:inset 0 0 2px #3b82f6}
+.island-sensor{width:4.5px;height:4.5px;border-radius:50%;background:#090d16}
 
 /* Ekran Slaytları */
 .shot-slide{
   position:absolute;inset:0;opacity:0;
-  transform:scale(.97);
-  transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1);
+  transform:scale(.98);
+  transition:opacity .38s cubic-bezier(.16,1,.3,1),transform .38s cubic-bezier(.16,1,.3,1);
   pointer-events:none;
 }
-.shot-slide img{width:100%;height:100%;object-fit:fill;display:block}
+.shot-slide img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .shot-slide.active{opacity:1;transform:scale(1);pointer-events:auto}
 
 /* Canli onizleme (telefonun icinde gercek uygulama).
@@ -612,7 +636,16 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.035em;margi
 .phone-screen-content{position:absolute;inset:0;z-index:8;display:block}
 
 /* Gerçekçi Ekran Başlık Hapı & Minimalist Sayfalama */
-.phone-bottom-bar{display:none}
+.phone-bottom-bar{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.phone-ctrl-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);box-shadow:var(--shadow)}
+.phone-step-btn{width:28px;height:28px;border-radius:999px;border:0;background:transparent;color:var(--text-2);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
+.phone-step-btn:hover{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+.phone-step-btn svg{width:15px;height:15px}
+.phone-ctrl-label{display:inline-flex;align-items:center;gap:6px;padding:0 6px;font:700 12.5px/1 Inter,sans-serif;color:var(--text);white-space:nowrap}
+.phone-ctrl-num{font:700 11px/1 Inter,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums;opacity:.85}
 .phone-nav-row{
   display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
 }
@@ -1119,11 +1152,13 @@ html[data-theme=dark] #nxAuthModal.nx-account-open .nx-modal-card{
 }
 .nx-auth-btn.logged-in:hover{background:color-mix(in srgb,var(--brand) 8%,transparent);border-color:transparent;color:var(--text)}
 @media(max-width:520px){
-  .nx-auth-btn{width:38px;padding:0;justify-content:center}
+  .gh-link{width:36px;height:36px}
+  .nx-auth-btn{width:36px;height:36px;padding:0;justify-content:center}
   .nx-auth-btn .nx-nav-label{display:none}
-  .lang-switch summary{height:34px;padding:0 10px}
-  .theme-t{width:34px;height:34px}
+  .lang-switch summary{height:36px;padding:0 9px}
+  .theme-t{width:36px;height:36px}
 }
+#nxNavAuthAvatar{display:inline-flex;align-items:center;justify-content:center;line-height:0;flex-shrink:0}
 .nx-nav-label{
   max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;
   vertical-align:middle;line-height:1.2;
@@ -1418,16 +1453,25 @@ a.nx-account-item{text-decoration:none;color:inherit;box-sizing:border-box}
 function pageJs() {
   return `
 window.nxU=window.nxU||function(k){var d=window.nxUi;return (d&&d[k])||k};
+function nxSyncPhoneTheme(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.querySelectorAll('.shot-slide img[data-dark]').forEach(function(img){
+    var target=dark?img.getAttribute('data-dark'):img.getAttribute('data-light');
+    if(target && img.getAttribute('src')!==target) img.setAttribute('src',target);
+  });
+}
 function nxToggleTheme(){
   var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
   document.documentElement.setAttribute('data-theme',d);
   try{localStorage.setItem('nx-site-theme',d)}catch(e){}
+  nxSyncPhoneTheme();
 }
 
 // Dil menüsü: konumu ekrana sığdırır, arama filtresi ve klavye gezinmesini yönetir
 function nxFilterLangMenu(d, q){
   if(!d)return;
-  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count');
+  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
+  if(clr)clr.hidden=!term;
   if(!list)return;
   var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
   for(var i=0;i<total;i++){
@@ -1437,16 +1481,15 @@ function nxFilterLangMenu(d, q){
     if(ok)shown++;
   }
   if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
-  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='0 — "'+q.trim()+'"'}
+  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='“'+q.trim()+'” — 0'}
 }
 document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
+  document.documentElement.classList.toggle('nx-lang-open',!!d.open);
   var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
   if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
   if(m){
-    var sum=d.querySelector('summary');
-    if(innerWidth<=600&&sum){
-      m.style.setProperty('--lang-top',Math.max(12,Math.round(sum.getBoundingClientRect().bottom+8))+'px');
+    if(innerWidth<=600){
       m.style.setProperty('--lang-shift','0px');
     }else{
       m.style.setProperty('--lang-shift','0px');
@@ -1468,8 +1511,22 @@ document.addEventListener('input',function(ev){
   var inp=ev.target;if(!inp||!inp.classList||!inp.classList.contains('lang-search'))return;
   nxFilterLangMenu(inp.closest('.lang-switch'),inp.value);
 });
-// Dil menüsü: dışarı tıklayınca veya Esc/Enter ile kontrol edilir
-document.addEventListener('click',function(ev){var d=document.querySelector('.lang-switch[open]');if(d&&!d.contains(ev.target))d.removeAttribute('open')});
+// Dil menüsü: dışarı, kapat düğmesi, temizle düğmesi veya Esc/Enter ile kontrol edilir
+document.addEventListener('click',function(ev){
+  var clr=ev.target.closest?ev.target.closest('.lang-search-clear'):null;
+  if(clr){
+    var sw=clr.closest('.lang-switch'),inp=sw&&sw.querySelector('.lang-search');
+    if(inp){inp.value='';nxFilterLangMenu(sw,'');inp.focus();}
+    return;
+  }
+  var cls=ev.target.closest?ev.target.closest('.lang-close,.lang-backdrop'):null;
+  if(cls){
+    var swc=cls.closest('.lang-switch');
+    if(swc){swc.removeAttribute('open');var sm=swc.querySelector('summary');if(sm)sm.focus();}
+    return;
+  }
+  var d=document.querySelector('.lang-switch[open]');if(d&&!d.contains(ev.target))d.removeAttribute('open');
+});
 document.addEventListener('keydown',function(ev){
   var d=document.querySelector('.lang-switch[open]');if(!d)return;
   var inp=d.querySelector('.lang-search');
@@ -2048,7 +2105,7 @@ function nxUpdateNavAuth(){
     label.textContent = isTr ? 'Giriş Yap' : nxU('Sign In');
     label.title = '';
     if(avatarWrap){
-      avatarWrap.innerHTML='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0-8 0 4 4 0 0 0 8 0"/></svg>';
+      avatarWrap.innerHTML='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0"/></svg>';
     }
   }
 }
@@ -2832,6 +2889,17 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   /* Koşulsuz başlangıç: IO arka plan sekmesinde ertelenirse bile tanıtım kalksın.
      nxShotTick zaten document.hidden ve görünüm kontrolü yapıyor. */
+  nxSyncPhoneTheme();
+  var phoneCaseEl=document.getElementById('phoneMockup');
+  if(phoneCaseEl){
+    var touchX0=null;
+    phoneCaseEl.addEventListener('touchstart',function(e){ if(e.touches&&e.touches.length===1) touchX0=e.touches[0].clientX; },{passive:true});
+    phoneCaseEl.addEventListener('touchend',function(e){
+      if(touchX0===null||!e.changedTouches||!e.changedTouches.length)return;
+      var dx=e.changedTouches[0].clientX-touchX0; touchX0=null;
+      if(Math.abs(dx)>36){ if(dx<0) nxNextShot(); else nxPrevShot(); }
+    },{passive:true});
+  }
   nxStartShotTimer();
 
   /* OAuth / Google girişi, e-posta doğrulama ve şifre sıfırlama dönüşleri.
@@ -2964,70 +3032,6 @@ document.addEventListener('DOMContentLoaded',function(){
     if(v.indexOf('v')===0)v=v.slice(1);
     if(!v)return;
     document.querySelectorAll('[data-nexus-ver]').forEach(function(el){el.textContent='v'+v;});
-  }
-  /* Katkıcı sıralaması sürüm akışından BAĞIMSIZ: releases API'si yavaşsa/erişilemezse
-     de topluluk tablosu çalışır (bu yüzden fetch nxApplyVer'in içinde değil). */
-  /* Önce yayın sırasında üretilen /assets/contributors.json (commit + issue + yorum katkıları);
-     yoksa canlı GitHub API'sine (yalnız commit sayar) düşülür. */
-  fetch('/assets/contributors.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){
-    if(j&&Array.isArray(j.people)&&j.people.length) return j.people;
-    return fetch('https://api.github.com/repos/Enard52/NEXUS/contributors?per_page=100').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
-  }).then(function(list){
-      var box=document.getElementById('nx-contrib'); if(!box) return;
-      var empty=document.getElementById('nx-contrib-empty');
-      var more=document.getElementById('nx-contrib-more');
-      if(!Array.isArray(list)) list=[];
-      /* Sıralama sözleşmesi: KATKI SAYISINA GÖRE AZALAN (en çok katkı en üstte).
-         Sahip ve yetkililer sıralamanın DIŞINDA tutulur (yalnız contrib-note metninde
-         anılırlar — rekabet adil kalsın); botlar listeye girmez. Her çipteki sayı
-         rozeti "kaç commit'i geçmeliyim" sorusunun cevabını görünür kılar. */
-      var people=list.filter(function(u){
-        var l=String((u&&u.login)||'');
-        if(!l) return false;
-        if(l==='Enard52') return false;
-        if(u.type==='Bot'||/\[bot\]$/i.test(l)||/bot$/i.test(l)) return false;
-        return true;
-      }).sort(function(a,b){ return (b&&b.contributions||0)-(a&&a.contributions||0); });
-      var TR=document.documentElement.lang==='tr';
-      var LIMIT=12, UNIT=TR?'katkı':'contributions';
-      var SEE_ALL=TR?'Tüm sıralamayı gör':'Show the full ranking';
-      function chip(u){
-        var login=String(u.login||'');
-        var page=String(u.html_url||'');
-        if(page.indexOf('https://github.com/')!==0) page='https://github.com/'+login;
-        var av=String(u.avatar_url||'');
-        var a=document.createElement('a');
-        a.href=page; a.target='_blank'; a.rel='noopener';
-        var n=parseInt(u.contributions,10);
-        var parts=[];
-        if(u.commits>0) parts.push(u.commits+(TR?' commit':' commits'));
-        if(u.issues>0) parts.push(u.issues+(TR?' issue':' issues'));
-        if(u.comments>0) parts.push(u.comments+(TR?' yorum':' comments'));
-        a.title='@'+login+(n>0?' · '+n+' '+UNIT:'')+(parts.length>1?' ('+parts.join(' + ')+')':'');
-        a.className='contrib-chip';
-        var img=document.createElement('img'); img.src=av; img.alt='@'+login; img.width=88; img.height=88; img.loading='lazy';
-        var name=document.createElement('span'); name.className='contrib-login'; name.textContent='@'+login;
-        var cnt=document.createElement('span'); cnt.className='contrib-role is-count'; cnt.textContent=(n>0?n.toLocaleString('en-US'):'0')+' '+UNIT;
-        a.appendChild(img); a.appendChild(name); a.appendChild(cnt);
-        return a;
-      }
-      var shown=0;
-      function render(upto){
-        while(shown<upto && shown<people.length){ box.appendChild(chip(people[shown])); shown++; }
-        var rest=people.length-shown;
-        if(more){ if(rest>0){ more.hidden=false; more.textContent=SEE_ALL+' ('+rest+')'; } else { more.hidden=true; } }
-        if(empty) empty.hidden=people.length>0;
-      }
-      render(LIMIT);
-      if(more) more.addEventListener('click', function(){ render(people.length); });
-    });
-  /* Yıldız sayacı: footer rozeti ve topluluk CTA'sındaki canlı sosyal kanıt.
-     Sayaç öğesi olmayan sayfada istek atılmaz. */
-  if(document.querySelector('[data-nx-stars]')){
-    fetch('https://api.github.com/repos/Enard52/NEXUS').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){
-      if(!j||typeof j.stargazers_count!=='number') return;
-      document.querySelectorAll('[data-nx-stars]').forEach(function(el){el.textContent=j.stargazers_count.toLocaleString('en-US');});
-    });
   }
   Promise.all([
     fetch('https://api.github.com/repos/Enard52/nexus-releases/releases/latest').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
@@ -3387,7 +3391,7 @@ function renderHeader(c, currentPath = '') {
       const { native, en } = langNames(l);
       const q = esc(`${l} ${native} ${en}`.toLowerCase());
       if (l === c.lang) {
-        return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span>${esc(native)}</span><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>`;
+        return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span><span class="lang-check-wrap" aria-hidden="true"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>`;
       }
       const href =
         l === 'en'
@@ -3397,7 +3401,7 @@ function renderHeader(c, currentPath = '') {
           : pathPart
             ? `/${l}/${pathPart}?lang=${l}`
             : `/${l}/?lang=${l}`;
-      return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span>${esc(native)}</span><small>${lUpper}</small></a>`;
+      return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span></a>`;
     })
     .join('');
 
@@ -3421,18 +3425,22 @@ function renderHeader(c, currentPath = '') {
     <div class="nav-controls">
       <a class="gh-link" href="https://github.com/Enard52/NEXUS" target="_blank" rel="noopener" aria-label="${isTr ? 'GitHub deposu' : tx('GitHub repository')}" title="${isTr ? "Kaynak kodu GitHub'da" : tx('Source on GitHub')}">${icon('github')}</a>
       <details class="lang-switch">
-        <summary aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">${langFlag(c.lang).replace(' loading="lazy"', '')}<span class="lang-code">${c.lang.toUpperCase()}</span><svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">${langFlag(c.lang).replace(' loading="lazy"', '')}<span class="lang-code">${c.lang.toUpperCase()}</span><svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="lang-backdrop" aria-hidden="true"></div>
         <div class="lang-menu" role="region" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">
           <div class="lang-menu-head">
-            <div class="lang-menu-title"><span>${isTr ? 'Dil seçimi' : tx('Language selection')}</span><span class="lang-menu-count">${SITE_LANGS.length}</span></div>
-            <div class="lang-search-wrap"><svg class="lang-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="lang-search" autocomplete="off" spellcheck="false" placeholder="${esc(searchPh)}" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}"></div>
+            <div class="lang-menu-title">
+              <span class="lang-menu-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>${isTr ? 'Dil seçimi' : tx('Language selection')}</span></span>
+              <span class="lang-menu-right"><span class="lang-menu-count">${SITE_LANGS.length}</span><button type="button" class="lang-close" aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+            </div>
+            <div class="lang-search-wrap"><svg class="lang-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="lang-search" autocomplete="off" spellcheck="false" placeholder="${esc(searchPh)}" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}"><button type="button" class="lang-search-clear" hidden aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
           </div>
           <div class="lang-list">${langBtns}</div>
           <div class="lang-empty" hidden></div>
         </div>
       </details>
       <button class="nx-auth-btn" id="nxNavAuthBtn" onclick="nxOpenAuthModal()" aria-label="${isTr ? 'Giriş Yap veya Hesap' : tx('Sign In or Account')}">
-        <span id="nxNavAuthAvatar"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0-8 0 4 4 0 0 0 8 0"/></svg></span>
+        <span id="nxNavAuthAvatar"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0"/></svg></span>
         <span id="nxNavAuthLabel" class="nx-nav-label">${isTr ? 'Giriş Yap' : tx('Sign In')}</span>
       </button>
       <button class="theme-t" onclick="nxToggleTheme()" aria-label="${isTr ? 'Tema değiştir' : tx('Toggle theme')}" title="${isTr ? 'Karanlık/Aydınlık Tema' : tx('Toggle theme')}">
@@ -3496,10 +3504,20 @@ function renderHero(c, hasShots) {
             <span class="island-sensor"></span>
           </div>
           <div class="phone-screen-content">
-            ${shots.map((s, i) => `<div class="shot-slide${i === 0 ? ' active' : ''}" data-shot="${s.file}" data-label="${esc(s.label)}"><img src="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" alt="${esc(c.hero.shotAlt)} — ${esc(s.label)}" width="390" height="844" loading="lazy"></div>`).join('\n            ')}
+            ${shots.map((s, i) => `<div class="shot-slide${i === 0 ? ' active' : ''}" data-shot="${s.file}" data-label="${esc(s.label)}"><img src="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-light="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-dark="/images/shots/${isTr ? '' : 'en/'}dark/${s.file}.png" alt="${esc(c.hero.shotAlt)} — ${esc(s.label)}" width="390" height="844"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n            ')}
           </div>
           <div class="phone-home-indicator"></div>
           <div class="phone-glass-shine"></div>
+        </div>
+      </div>
+      <div class="phone-bottom-bar" aria-label="${isTr ? 'NEXUS ekranları' : tx('NEXUS screens')}">
+        <div class="phone-ctrl-pill">
+          <button type="button" class="phone-step-btn" onclick="nxPrevShot()" aria-label="${esc(shots[shots.length - 1].label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span class="phone-ctrl-label"><span id="phoneSlideTitle">${esc(shots[0].label)}</span><span class="phone-ctrl-num" id="phoneSlideNum">1/${shots.length}</span></span>
+          <button type="button" class="phone-step-btn" onclick="nxNextShot()" aria-label="${esc(shots[1].label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="phone-dots" role="tablist" aria-label="${isTr ? 'NEXUS ekranları' : tx('NEXUS screens')}">
+          ${shots.map((s, i) => `<button type="button" role="tab" class="phone-dot${i === 0 ? ' active' : ''}" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="${esc(s.label)}" onclick="nxShowShot(${i});nxHoldShotTimer(8000)"></button>`).join('')}
         </div>
       </div>
       <span id="phonePreviewNote" class="sr-only">${isTr ? 'NEXUS arayüz ekranları' : tx('NEXUS interface screens')}</span>
@@ -3780,49 +3798,7 @@ function renderFooter(c) {
       return `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(l)}</a>`;
     }).join('')}</div>`;
 
-  const contrib = c.lang === 'tr'
-    ? {
-        h: 'Toplulukla inşa edildi', p: 'NEXUS açık kaynaklıdır — her katkı algılanır.',
-        note: 'Projeyi yürüten <a href="https://github.com/Enard52" target="_blank" rel="noopener">@Enard52</a> (sahip) bu sıralamada <b>yer almaz</b> — sıralama, topluluk arasındaki dostane yarıştır.',
-        empty: 'Henüz topluluk katkıcısı yok — ilk sen ol.',
-        emptyLink: 'İlk görevini seç',
-        more: 'Tüm sıralamayı gör', unit: 'katkı',
-        starCta: "Projeyi beğendiysen GitHub'da yıldız ver",
-        starSub: 'Yıldız, yeni katkıcıların en büyük motivasyonudur',
-        starBtn: 'Yıldız Ver',
-      }
-    : {
-        h: tx('Built with the community'), p: tx('NEXUS is open source — every contribution is credited.'),
-        note: tx('Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.')
-          .replace('{0}', '<a href="https://github.com/Enard52" target="_blank" rel="noopener">@Enard52</a>'),
-        empty: tx('No community contributors yet — be the first.'),
-        emptyLink: tx('Pick a good first issue'),
-        more: tx('Show the full ranking'), unit: tx('commits'),
-        starCta: tx('If NEXUS is useful to you, star it on GitHub'),
-        starSub: tx('A star is the biggest motivation for new contributors'),
-        starBtn: tx('Star on GitHub'),
-      };
-  const contribHtml = `<section id="community">
-  <div class="wrap">
-    <div class="sec-head center rv"><h2>${esc(contrib.h)}</h2><p>${esc(contrib.p)}</p></div>
-    <div class="star-cta rv">
-      <a class="star-btn" href="https://github.com/Enard52/NEXUS/stargazers" target="_blank" rel="noopener" aria-label="${esc(contrib.starBtn)}">
-        <span class="star-glyph" aria-hidden="true">★</span><span>${esc(contrib.starBtn)}</span>
-      </a>
-      <div class="star-cta-txt">
-        <p class="star-cta-title">${esc(contrib.starCta)}</p>
-        <p class="star-cta-sub">${esc(contrib.starSub)} · <span class="star-count"><span data-nx-stars>—</span> ★</span></p>
-      </div>
-    </div>
-    <div id="nx-contrib" class="contrib-row"></div>
-    <button id="nx-contrib-more" type="button" class="contrib-more" hidden></button>
-    <div id="nx-contrib-empty" class="contrib-empty" hidden>
-      <p>${esc(contrib.empty)} <a href="https://github.com/Enard52/NEXUS/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" target="_blank" rel="noopener">${esc(contrib.emptyLink)} →</a></p>
-    </div>
-    <p class="contrib-note">${contrib.note}</p>
-  </div>
-</section>`;
-  return contribHtml + `<footer class="ft">
+  return `<footer class="ft">
   <div class="wrap">
     <div class="ft-grid">
       <div class="ft-brand">

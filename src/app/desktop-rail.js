@@ -18,7 +18,7 @@
       links: [["nexus-messages.html", T("Mesaj Merkezi", "Message Center")], ["nexus-room-scenes.html", T("Oda Senaryoları", "Room scenes")], ["nexus-account-security.html", T("Hesap ve Güvenlik", "Account & security")]]
     },
     "logs": {
-      how: [T("Cihazlarda yapılan işlemler ve uyarılar burada kayıt altına alınır.", "Actions and alerts from your devices are recorded here."), T("Kayıtlar yalnızca bu cihazda saklanır.", "Records are stored on this device only.")],
+      how: [T("Cihazlarda yapılan işlemler ve uyarılar burada kayıt altına alınır.", "Actions and alerts from your devices are recorded here."), T("Kayıtlar yalnızca bu cihazda saklanır.", "Records are stored on this device only."), T("Sahne ve otomasyon geçmişini buradan geriye dönük inceleyebilirsin.", "Review past scene and automation runs here anytime.")],
       links: [["nexus-messages.html", T("Mesaj Merkezi", "Message Center")], ["nexus-home-health.html", T("Ev Sağlığı Özeti", "Home health summary")], ["nexus-settings.html", T("Ayarlar", "Settings")]]
     },
     "messages": {
@@ -26,19 +26,19 @@
       links: [["nexus-logs.html", T("Kayıtlar", "Logs")], ["nexus-instant-notifications.html", T("Anlık Bildirimler", "Instant notifications")], ["nexus-settings.html", T("Ayarlar", "Settings")]]
     },
     "services": {
-      how: [T("Üçüncü taraf hizmetleri ve cihaz bağlantılarını buradan yönetirsin.", "Manage third-party services and device connections here."), T("Bağlantı kimlik bilgileri yalnızca bu cihazda tutulur.", "Connection credentials are kept on this device only.")],
+      how: [T("Üçüncü taraf hizmetleri ve cihaz bağlantılarını buradan yönetirsin.", "Manage third-party services and device connections here."), T("Bağlantı kimlik bilgileri yalnızca bu cihazda tutulur.", "Connection credentials are kept on this device only."), T("Home Assistant ile yerel ağdaki tüm varlıklarını ücretsiz bağlayabilirsin.", "Connect your local Home Assistant entities for free.")],
       links: [["nexus-home-network.html", T("Ev Ağı", "Home network")], ["nexus-homekit.html", T("HomeKit Bilgileri", "HomeKit info")], ["nexus-settings-remote.html", T("Uzak Erişim Adresi", "Remote access address")]]
     },
     "orders": {
-      how: [T("Satın alımların ve abonelik işlemlerin burada listelenir.", "Your purchases and subscription actions are listed here."), T("Henüz sipariş yoksa liste boş görünür.", "The list is empty until you have an order.")],
+      how: [T("Satın alımların ve abonelik işlemlerin burada listelenir.", "Your purchases and subscription actions are listed here."), T("Henüz sipariş yoksa liste boş görünür.", "The list is empty until you have an order."), T("Plan değişiklikleri ve faturalar Plan ve Ödeme ekranından yönetilir.", "Manage plan changes and billing from Plan & billing.")],
       links: [["nexus-billing.html", T("Plan ve Ödeme", "Plan & billing")], ["nexus-feedback.html", T("Geri Bildirim", "Feedback")], ["nexus-account-security.html", T("Hesap ve Güvenlik", "Account & security")]]
     },
     "skills": {
-      how: [T("Tıkla ve çalıştır ile sık kullandığın senaryoları tek dokunuşla başlat.", "Run your favourite scenes with a single tap."), T("Senaryolar kayıtlı cihazlarını kullanır.", "Scenes use your registered devices.")],
+      how: [T("Tıkla ve çalıştır ile sık kullandığın senaryoları tek dokunuşla başlat.", "Run your favourite scenes with a single tap."), T("Senaryolar kayıtlı cihazlarını kullanır.", "Scenes use your registered devices."), T("İstersen NEXUS AI sohbetinden sesle veya yazarak da tetikleyebilirsin.", "You can also trigger them by voice or text in NEXUS AI.")],
       links: [["nexus-smart.html", T("Akıllı", "Smart")], ["nexus-pair.html", T("Cihaz Ekle", "Add device")], ["nexus-logs.html", T("Kayıtlar", "Logs")]]
     },
     "profile": {
-      how: [T("Profil bilgilerin ve tercihlerin bu hesaba bağlıdır.", "Your profile and preferences belong to this account.")],
+      how: [T("Profil bilgilerin ve tercihlerin bu hesaba bağlıdır.", "Your profile and preferences belong to this account."), T("Ücretsiz hesap açarak ayarlarını ve cihazlarını güvenle yedekleyebilirsin.", "Create a free account to back up your settings and devices."), T("Ev Yönetimi'nden ailenle cihaz kontrolünü paylaşabilirsin.", "Share device control with family members in Home management.")],
       links: [["nexus-account-security.html", T("Hesap ve Güvenlik", "Account & security")], ["nexus-billing.html", T("Plan ve Ödeme", "Plan & billing")], ["nexus-settings.html", T("Ayarlar", "Settings")], ["nexus-household.html", T("Ev Yönetimi", "Home management")]]
     },
     "menu": {
@@ -50,82 +50,82 @@
       links: [["nexus-energy-devices.html", T("Enerji Cihazları", "Energy devices")], ["nexus-home-health.html", T("Ev Sağlığı Özeti", "Home health summary")], ["nexus-room-comfort.html", T("İklim Konfor Paneli", "Climate comfort panel")]]
     },
     "energy-devices": {
-      how: [T("Enerji izleme için güç ölçebilen bir priz veya sayaç gerekir.", "Energy monitoring needs a smart plug or meter that reports power."), T("Yeni cihaz eklediğinde burada listelenir.", "New devices appear here once added.")],
+      how: [T("Enerji izleme için güç ölçebilen bir priz veya sayaç gerekir.", "Energy monitoring needs a smart plug or meter that reports power."), T("Yeni cihaz eklediğinde burada listelenir.", "New devices appear here once added."), T("AI Enerji Tasarrufu stratejileriyle gereksiz tüketimi otomatik azaltabilirsin.", "Use AI Energy Saving strategies to cut standby waste automatically.")],
       links: [["nexus-energy.html", T("AI Enerji Tasarrufu", "AI energy saving")], ["nexus-pair.html", T("Cihaz Ekle", "Add device")], ["nexus-air-quality.html", T("Hava Kalitesi", "Air quality")]]
     },
     "room-scenes": {
-      how: [T("Oda senaryoları, aynı odadaki cihazları birlikte yönetir.", "Room scenes control all devices in a room together."), T("Önce Ev Yönetimi'nden oda ekle.", "Add rooms first in Home management.")],
+      how: [T("Oda senaryoları, aynı odadaki cihazları birlikte yönetir.", "Room scenes control all devices in a room together."), T("Önce Ev Yönetimi'nden oda ekle.", "Add rooms first in Home management."), T("Oda bazlı sahneleri tek dokunuşla ya da NEXUS AI ile başlatabilirsin.", "Run room scenes in one tap or via NEXUS AI.")],
       links: [["nexus-household.html", T("Ev Yönetimi", "Home management")], ["nexus-smart.html", T("Akıllı", "Smart")], ["nexus-skills.html", T("Tıkla ve Çalıştır", "Tap to run")]]
     },
     "smart-app-detail": {
-      how: [T("Uygulama, bağlı cihazlarına kısayollar ve senaryolar sunar.", "The app offers shortcuts and scenes for your connected devices."), T("Cihaz yoksa önce bir cihaz ekle.", "Add a device first if you have none.")],
+      how: [T("Uygulama, bağlı cihazlarına kısayollar ve senaryolar sunar.", "The app offers shortcuts and scenes for your connected devices."), T("Cihaz yoksa önce bir cihaz ekle.", "Add a device first if you have none."), T("Tüm akıllı modlar yerel ağındaki gerçek cihaz durumlarıyla çalışır.", "All smart modes operate directly on your real local devices.")],
       links: [["nexus-smart.html", T("Akıllı", "Smart")], ["nexus-pair.html", T("Cihaz Ekle", "Add device")], ["nexus-skills.html", T("Tıkla ve Çalıştır", "Tap to run")]]
     },
     "multi-video": {
-      how: [T("Birden çok kamerayı yan yana izlemek için kamera eklemelisin.", "Add cameras to watch several feeds side by side."), T("Görüntüler yalnızca yerel ağında akar.", "Streams stay on your local network.")],
+      how: [T("Birden çok kamerayı yan yana izlemek için kamera eklemelisin.", "Add cameras to watch several feeds side by side."), T("Görüntüler yalnızca yerel ağında akar.", "Streams stay on your local network."), T("Evdeyken Gizlilik Modu ile desteklenen kameraları tek dokunuşla kapatabilirsin.", "Use Privacy Mode to pause supported cameras in one tap while home.")],
       links: [["nexus-pair.html", T("Cihaz Ekle", "Add device")], ["nexus-home-network.html", T("Ev Ağı", "Home network")], ["nexus-logs.html", T("Kayıtlar", "Logs")]]
     }
   };
 
   // Senaryo/mod sayfalarının her birine özel rehber ve ilgili bağlantılar.
   PAGES["leave-home-summary"] = {
-    how: [T("Açık kalan ışık, priz ve iklim cihazları tek ekranda listelenir.", "Open lights, plugs, and climate devices are listed together."), T("Kilit ve sensör durumunu çıkmadan önce hızlıca kontrol et.", "Check locks and sensors quickly before you step out.")],
+    how: [T("Açık kalan ışık, priz ve iklim cihazları tek ekranda listelenir.", "Open lights, plugs, and climate devices are listed together."), T("Kilit ve sensör durumunu çıkmadan önce hızlıca kontrol et.", "Check locks and sensors quickly before you step out."), T("İstersen Evden Çıkış sahnesiyle tüm açık cihazları tek dokunuşla kapat.", "Turn off every open device at once with the Leave Home scene.")],
     links: [["nexus-away-home.html", T("Evden Uzakta", "Away mode")], ["nexus-night-security.html", T("Gece Güvenliği", "Night security")], ["nexus-logs.html", T("Günlükler", "Logs")]]
   };
   PAGES["cleaning-start"] = {
-    how: [T("Robot süpürgeyi tek dokunuşla başlatabilir veya şarja gönderebilirsin.", "Start your robot vacuum or send it back to charge in one tap."), T("Evden Çıkış rutiniyle birlikte çalıştırmayı deneyebilirsin.", "Try running it together with your leave-home routine.")],
+    how: [T("Robot süpürgeyi tek dokunuşla başlatabilir veya şarja gönderebilirsin.", "Start your robot vacuum or send it back to charge in one tap."), T("Evden Çıkış rutiniyle birlikte çalıştırmayı deneyebilirsin.", "Try running it together with your leave-home routine."), T("Temizlik geçmişi ve uyarılar Günlükler ekranına otomatik işlenir.", "Cleaning history and alerts are logged automatically in Logs.")],
     links: [["nexus-home-schedule.html", T("Ev Planı", "Home schedule")], ["nexus-leave-home-summary.html", T("Evden Çıkış Özeti", "Leave home summary")], ["nexus-logs.html", T("Günlükler", "Logs")]]
   };
   PAGES["guest-mode"] = {
-    how: [T("Misafirlerine yalnızca ortak alan cihazları için geçici erişim ver.", "Give guests temporary access to shared-area devices only."), T("Giriş aydınlatması ve iklim ayarlarını karşılama moduna al.", "Prepare entry lighting and climate for welcoming guests.")],
+    how: [T("Misafirlerine yalnızca ortak alan cihazları için geçici erişim ver.", "Give guests temporary access to shared-area devices only."), T("Giriş aydınlatması ve iklim ayarlarını karşılama moduna al.", "Prepare entry lighting and climate for welcoming guests."), T("Misafirler ayrıldığında Gizlilik Modu ve erişimleri tek yerden sıfırla.", "Reset privacy and guest permissions in one place once guests leave.")],
     links: [["nexus-household.html", T("Ev Yönetimi", "Home management")], ["nexus-room-scenes.html", T("Oda Sahneleri", "Room scenes")], ["nexus-privacy-mode.html", T("Gizlilik Modu", "Privacy mode")]]
   };
   PAGES["sleep-prep"] = {
-    how: [T("Işıkları yumuşakça kıs, perdeleri kapat ve sessiz saatleri başlat.", "Dim lights softly, close blinds, and start quiet hours."), T("Gece Güvenliği ile birlikte uyku rutinini tamamla.", "Pair with Night Security to complete your bedtime routine.")],
+    how: [T("Işıkları yumuşakça kıs, perdeleri kapat ve sessiz saatleri başlat.", "Dim lights softly, close blinds, and start quiet hours."), T("Gece Güvenliği ile birlikte uyku rutinini tamamla.", "Pair with Night Security to complete your bedtime routine."), T("Kritik güvenlik uyarıları sessiz saatlerde de iletilmeye devam eder.", "Critical security alerts continue to arrive during quiet hours.")],
     links: [["nexus-night-security.html", T("Gece Güvenliği", "Night security")], ["nexus-dnd.html", T("Rahatsız Etme", "Do Not Disturb")], ["nexus-instant-notifications.html", T("Anlık Bildirimler", "Instant notifications")]]
   };
   PAGES["away-home"] = {
-    how: [T("Uzun süre evde yokken gereksiz enerji tüketimini azalt.", "Reduce unnecessary energy use while you are away."), T("Güvenlik uyarılarını ve kameraları aktif tut.", "Keep security alerts and cameras active.")],
+    how: [T("Uzun süre evde yokken gereksiz enerji tüketimini azalt.", "Reduce unnecessary energy use while you are away."), T("Güvenlik uyarılarını ve kameraları aktif tut.", "Keep security alerts and cameras active."), T("Döndüğünde Eve Geldim sahnesiyle tüm ortamı anında geri hazırla.", "Restore your home instantly with Welcome Home when you return.")],
     links: [["nexus-ai-protect.html", T("AI Koruma", "AI Protect")], ["nexus-multi-video.html", T("Kameralar", "Cameras")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
   };
   PAGES["good-morning"] = {
-    how: [T("Işık, perde ve klimayı güne başlarken birlikte hazırla.", "Prepare lights, blinds, and climate together to start your day."), T("Ev Planı ile hafta içi belirli bir saate zamanla.", "Schedule it for a set weekday time in Home Schedule.")],
+    how: [T("Işık, perde ve klimayı güne başlarken birlikte hazırla.", "Prepare lights, blinds, and climate together to start your day."), T("Ev Planı ile hafta içi belirli bir saate zamanla.", "Schedule it for a set weekday time in Home Schedule."), T("NEXUS AI'a \"Günaydın\" diyerek tek komutla da başlatabilirsin.", "You can also trigger it with one phrase in NEXUS AI.")],
     links: [["nexus-home-schedule.html", T("Ev Planı", "Home schedule")], ["nexus-room-comfort.html", T("Oda Konforu", "Room comfort")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
   };
   PAGES["leave-home"] = {
-    how: [T("Çıkmadan önce açık cihazları tek dokunuşla kapat.", "Turn off open devices in one tap before leaving."), T("Kapı kilitleri ve sensörler Evden Çıkış Özeti'nde listelenir.", "Locks and sensors appear in Leave Home Summary.")],
+    how: [T("Çıkmadan önce açık cihazları tek dokunuşla kapat.", "Turn off open devices in one tap before leaving."), T("Kapı kilitleri ve sensörler Evden Çıkış Özeti'nde listelenir.", "Locks and sensors appear in Leave Home Summary."), T("AI Koruma ile evden çıktığında güvenlik uyarılarını devreye alabilirsin.", "Enable security alerts when stepping out with AI Protect.")],
     links: [["nexus-leave-home-summary.html", T("Evden Çıkış Özeti", "Leave home summary")], ["nexus-away-home.html", T("Evden Uzakta", "Away mode")], ["nexus-ai-protect.html", T("AI Koruma", "AI Protect")]]
   };
   PAGES["night-security"] = {
-    how: [T("Kapı kilitlerini, dış ışıkları ve kameraları geceye hazırla.", "Ready locks, outdoor lights, and cameras for the night."), T("Kritik güvenlik uyarıları sessiz saatleri aşar.", "Critical security alerts bypass quiet hours.")],
+    how: [T("Kapı kilitlerini, dış ışıkları ve kameraları geceye hazırla.", "Ready locks, outdoor lights, and cameras for the night."), T("Kritik güvenlik uyarıları sessiz saatleri aşar.", "Critical security alerts bypass quiet hours."), T("Tüm gece olayları Günlükler ve Mesaj Merkezi'nde kayıtlı kalır.", "All overnight events stay recorded in Logs and Message Center.")],
     links: [["nexus-multi-video.html", T("Kameralar", "Cameras")], ["nexus-ai-protect.html", T("AI Koruma", "AI Protect")], ["nexus-instant-notifications.html", T("Anlık Bildirimler", "Instant notifications")]]
   };
   PAGES["sleep-mode"] = {
-    how: [T("Gece boyunca düşük ışık ve sessiz bildirim düzenine geç.", "Switch to low lighting and quiet notifications overnight."), T("Sabah Günaydın rutiniyle evi yeniden hazırla.", "Wake the home back up with Good Morning.")],
+    how: [T("Gece boyunca düşük ışık ve sessiz bildirim düzenine geç.", "Switch to low lighting and quiet notifications overnight."), T("Sabah Günaydın rutiniyle evi yeniden hazırla.", "Wake the home back up with Good Morning."), T("Rahatsız Etme saatlerini Anlık Bildirimler'den dilediğin gibi özelleştir.", "Customize quiet hours anytime in Instant Notifications.")],
     links: [["nexus-sleep-prep.html", T("Uyku Hazırlığı", "Sleep prep")], ["nexus-dnd.html", T("Rahatsız Etme", "Do Not Disturb")], ["nexus-good-morning.html", T("Günaydın", "Good morning")]]
   };
   PAGES["room-comfort"] = {
-    how: [T("Oda bazlı klima ve ısıtma ayarlarını tek panelden yönet.", "Manage air conditioning and heating room by room."), T("Hava kalitesi ve nem verileri sensör eklendiğinde görünür.", "Air quality and humidity appear once a sensor is connected.")],
+    how: [T("Oda bazlı klima ve ısıtma ayarlarını tek panelden yönet.", "Manage air conditioning and heating room by room."), T("Hava kalitesi ve nem verileri sensör eklendiğinde görünür.", "Air quality and humidity appear once a sensor is connected."), T("AI Enerji Tasarrufu ile konforu koruyarak tüketimi dengeleyebilirsin.", "Balance comfort and efficiency with AI Energy Saving.")],
     links: [["nexus-air-quality.html", T("Hava Kalitesi", "Air quality")], ["nexus-home-health.html", T("Ev Sağlığı Özeti", "Home health summary")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
   };
   PAGES["board"] = {
-    how: [T("Ev panosu, evdekilerle paylaştığın notlar ve görevler içindir.", "The home board is for notes and tasks you share with your household."), T("Üyeleri Ev Yönetimi'nden davet edebilirsin.", "You can invite members from Home management.")],
+    how: [T("Ev panosu, evdekilerle paylaştığın notlar ve görevler içindir.", "The home board is for notes and tasks you share with your household."), T("Üyeleri Ev Yönetimi'nden davet edebilirsin.", "You can invite members from Home management."), T("Tamamlanan görevler ve yeni notlar tüm ev üyeleriyle anında paylaşılır.", "Completed tasks and notes sync across household members.")],
     links: [["nexus-household.html", T("Ev Yönetimi", "Home management")], ["nexus-messages.html", T("Mesaj Merkezi", "Message Center")], ["nexus-menu.html", T("NEXUS AI Menüsü", "NEXUS AI menu")]]
   };
   PAGES["account-security"] = {
-    how: [T("Hesap güvenliği ayarların yalnızca bu hesabı etkiler.", "Account security settings only affect this account."), T("Şüpheli bir durum fark edersen şifreni değiştir.", "If you notice anything suspicious, change your password.")],
+    how: [T("Hesap güvenliği ayarların yalnızca bu hesabı etkiler.", "Account security settings only affect this account."), T("Şüpheli bir durum fark edersen şifreni değiştir.", "If you notice anything suspicious, change your password."), T("Oturumlarını ve e-posta ayarlarını buradan yönetebilirsin.", "Manage active sessions and email settings from here.")],
     links: [["nexus-profile.html", T("Profil", "Profile")], ["nexus-settings.html", T("Ayarlar", "Settings")], ["nexus-feedback.html", T("Geri Bildirim", "Feedback")]]
   };
   PAGES["home-health"] = {
-    how: [T("Ev sağlığı özeti sıcaklık, nem ve hava kalitesi sensörlerinden gerçek ölçümlerle oluşur.", "Home health summary builds from real temperature, humidity, and air quality sensors."), T("Sensör yoksa tahmini ya da örnek skor üretilmez.", "No estimated or sample score is shown without sensors.")],
+    how: [T("Ev sağlığı özeti sıcaklık, nem ve hava kalitesi sensörlerinden gerçek ölçümlerle oluşur.", "Home health summary builds from real temperature, humidity, and air quality sensors."), T("Sensör yoksa tahmini ya da örnek skor üretilmez.", "No estimated or sample score is shown without sensors."), T("Uyumlu bir termostat veya hava sensörü eklediğinde özet otomatik açılır.", "The summary unlocks automatically once a compatible sensor is added.")],
     links: [["nexus-air-quality.html", T("Hava Kalitesi", "Air quality")], ["nexus-room-comfort.html", T("Oda Konforu", "Room comfort")], ["nexus-pair.html", T("Cihaz Ekle", "Add device")]]
   };
   PAGES["privacy-mode"] = {
-    how: [T("Gizlilik modu evdeyken desteklenen kameraları tek dokunuşla kapatır.", "Privacy mode turns off supported cameras in one tap while you are home."), T("Kamera canlı akışları yerel ağında kalır.", "Camera live feeds stay on your local network.")],
+    how: [T("Gizlilik modu evdeyken desteklenen kameraları tek dokunuşla kapatır.", "Privacy mode turns off supported cameras in one tap while you are home."), T("Kamera canlı akışları yerel ağında kalır.", "Camera live feeds stay on your local network."), T("Evden ayrıldığında AI Koruma kameraları otomatik yeniden devreye alabilir.", "AI Protect can re-enable cameras automatically when you leave.")],
     links: [["nexus-multi-video.html", T("Kameralar", "Cameras")], ["nexus-night-security.html", T("Gece Güvenliği", "Night security")], ["nexus-ai-protect.html", T("AI Koruma", "AI Protect")]]
   };
   PAGES["lighting-master"] = {
-    how: [T("Aydınlatma cihazlarını oda bazlı parlaklık, renk sıcaklığı ve vurgu renkleriyle tek ekrandan yönet.", "Manage room brightness, color temperature, and accent colors for your lights in one place."), T("Uyumlu ampul, dimmer veya LED şerit eklendiğinde canlı kontroller açılır.", "Live controls unlock automatically once a compatible bulb, dimmer, or LED strip is added.")],
+    how: [T("Aydınlatma cihazlarını oda bazlı parlaklık, renk sıcaklığı ve vurgu renkleriyle tek ekrandan yönet.", "Manage room brightness, color temperature, and accent colors for your lights in one place."), T("Uyumlu ampul, dimmer veya LED şerit eklendiğinde canlı kontroller açılır.", "Live controls unlock automatically once a compatible bulb, dimmer, or LED strip is added."), T("Oda Sahneleri ile akşam, okuma veya sinema ışık düzenlerini kaydedebilirsin.", "Save evening, reading, or cinema lighting presets in Room Scenes.")],
     links: [["nexus-room-scenes.html", T("Oda Sahneleri", "Room scenes")], ["nexus-pair.html", T("Cihaz Ekle", "Add device")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
   };
   PAGES["siri-shortcuts"] = {

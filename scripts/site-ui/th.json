@@ -188,15 +188,6 @@
   "01 • LAN SCAN": "01 • สแกน LAN",
   "02 • INSTANT PAIR": "02 • จับคู่ทันที",
   "03 • LOCAL RUN": "03 • ทำงานในเครื่อง",
-  "Built with the community": "สร้างร่วมกับคอมมูนิตี้",
-  "NEXUS is open source — every contribution is credited.": "NEXUS เป็นโอเพนซอร์ส — ทุกการมีส่วนร่วมได้รับการให้เครดิต",
-  "No community contributors yet — be the first.": "ยังไม่มีผู้ร่วมพัฒนาจากคอมมูนิตี้ — มาเป็นคนแรกกันเลย",
-  "Pick a good first issue": "เลือก issue แรกที่เหมาะสม",
-  "Show the full ranking": "แสดงอันดับทั้งหมด",
-  "commits": "คอมมิต",
-  "If NEXUS is useful to you, star it on GitHub": "ถ้า NEXUS มีประโยชน์กับคุณ ช่วยกดดาวบน GitHub",
-  "A star is the biggest motivation for new contributors": "ดาวดวงเดียวคือแรงบันดาลใจที่ยิ่งใหญ่สำหรับผู้ร่วมพัฒนาใหม่",
-  "Star on GitHub": "กดดาวบน GitHub",
   "Unlimited devices and rooms": "อุปกรณ์และห้องไม่จำกัด",
   "Local automations and scenes": "ระบบอัตโนมัติและฉากในเครื่อง",
   "30 AI commands a day": "คำสั่ง AI 30 ครั้งต่อวัน",
@@ -205,6 +196,5 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "ให้ NEXUS AI ตั้งค่าฉากและตอบด้วยภาษาที่เข้าใจง่าย",
   "One account, valid on every device": "บัญชีเดียว ใช้ได้ทุกอุปกรณ์",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
-  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
 }

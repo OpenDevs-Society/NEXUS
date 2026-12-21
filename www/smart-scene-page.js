@@ -491,9 +491,11 @@
     }
     var sec = document.createElement('section');
     sec.className = 'nx-scene-meta';
+    var playIco = '<span style="width:32px;height:32px;border-radius:10px;background:rgba(76,125,255,0.12);color:var(--nx-accent,#4C7DFF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>';
+    var clkIco = '<span style="width:32px;height:32px;border-radius:10px;background:rgba(139,92,246,0.12);color:#7c3aed;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>';
     sec.innerHTML =
-      '<div class="nx-scene-meta__row"><span>' + T('Başlatma', 'Start') + '</span><b>' + T("Bu sayfadan ya da NEXUS AI'dan", 'From this page or NEXUS AI') + '</b></div>' +
-      '<div class="nx-scene-meta__row"><span>' + T('Son çalışma', 'Last run') + '</span><b data-no-i18n>' + when + '</b></div>';
+      '<div class="nx-scene-meta__row"><span style="display:inline-flex;align-items:center;gap:10px;">' + playIco + '<span>' + T('Başlatma', 'Start') + '</span></span><b>' + T("Bu sayfadan ya da NEXUS AI'dan", 'From this page or NEXUS AI') + '</b></div>' +
+      '<div class="nx-scene-meta__row"><span style="display:inline-flex;align-items:center;gap:10px;">' + clkIco + '<span>' + T('Son çalışma', 'Last run') + '</span></span><b data-no-i18n>' + when + '</b></div>';
     main.appendChild(sec);
   }
 

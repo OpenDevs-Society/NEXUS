@@ -188,15 +188,6 @@
   "01 • LAN SCAN": "01 • ΣΑΡΩΣΗ LAN",
   "02 • INSTANT PAIR": "02 • ΑΜΕΣΗ ΣΥΖΕΥΞΗ",
   "03 • LOCAL RUN": "03 • ΤΟΠΙΚΗ ΕΚΤΕΛΕΣΗ",
-  "Built with the community": "Χτισμένο μαζί με την κοινότητα",
-  "NEXUS is open source — every contribution is credited.": "Το NEXUS είναι ανοιχτού κώδικα — κάθε συνεισφορά αναγνωρίζεται.",
-  "No community contributors yet — be the first.": "Δεν υπάρχουν ακόμη συνεισφέροντες από την κοινότητα — γίνε ο πρώτος.",
-  "Pick a good first issue": "Διάλεξε ένα καλό πρώτο θέμα",
-  "Show the full ranking": "Εμφάνιση πλήρους κατάταξης",
-  "commits": "commits",
-  "If NEXUS is useful to you, star it on GitHub": "Αν το NEXUS σού είναι χρήσιμο, δώσ’ του ένα αστέρι στο GitHub",
-  "A star is the biggest motivation for new contributors": "Ένα αστέρι είναι το μεγαλύτερο κίνητρο για νέους συνεισφέροντες",
-  "Star on GitHub": "Αστέρι στο GitHub",
   "Unlimited devices and rooms": "Απεριόριστες συσκευές και δωμάτια",
   "Local automations and scenes": "Τοπικοί αυτοματισμοί και σκηνές",
   "30 AI commands a day": "30 εντολές AI την ημέρα",
@@ -205,6 +196,5 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "Ζήτα από το NEXUS AI να ορίζει σκηνές και να απαντά σε απλή γλώσσα",
   "One account, valid on every device": "Ένας λογαριασμός, έγκυρος σε κάθε συσκευή",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
-  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
 }

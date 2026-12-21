@@ -1,14 +1,23 @@
 window.nxU=window.nxU||function(k){var d=window.nxUi;return (d&&d[k])||k};
+function nxSyncPhoneTheme(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.querySelectorAll('.shot-slide img[data-dark]').forEach(function(img){
+    var target=dark?img.getAttribute('data-dark'):img.getAttribute('data-light');
+    if(target && img.getAttribute('src')!==target) img.setAttribute('src',target);
+  });
+}
 function nxToggleTheme(){
   var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
   document.documentElement.setAttribute('data-theme',d);
   try{localStorage.setItem('nx-site-theme',d)}catch(e){}
+  nxSyncPhoneTheme();
 }
 
 // Dil menüsü: konumu ekrana sığdırır, arama filtresi ve klavye gezinmesini yönetir
 function nxFilterLangMenu(d, q){
   if(!d)return;
-  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count');
+  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
+  if(clr)clr.hidden=!term;
   if(!list)return;
   var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
   for(var i=0;i<total;i++){
@@ -18,16 +27,15 @@ function nxFilterLangMenu(d, q){
     if(ok)shown++;
   }
   if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
-  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='0 — "'+q.trim()+'"'}
+  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='“'+q.trim()+'” — 0'}
 }
 document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
+  document.documentElement.classList.toggle('nx-lang-open',!!d.open);
   var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
   if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
   if(m){
-    var sum=d.querySelector('summary');
-    if(innerWidth<=600&&sum){
-      m.style.setProperty('--lang-top',Math.max(12,Math.round(sum.getBoundingClientRect().bottom+8))+'px');
+    if(innerWidth<=600){
       m.style.setProperty('--lang-shift','0px');
     }else{
       m.style.setProperty('--lang-shift','0px');
@@ -49,8 +57,22 @@ document.addEventListener('input',function(ev){
   var inp=ev.target;if(!inp||!inp.classList||!inp.classList.contains('lang-search'))return;
   nxFilterLangMenu(inp.closest('.lang-switch'),inp.value);
 });
-// Dil menüsü: dışarı tıklayınca veya Esc/Enter ile kontrol edilir
-document.addEventListener('click',function(ev){var d=document.querySelector('.lang-switch[open]');if(d&&!d.contains(ev.target))d.removeAttribute('open')});
+// Dil menüsü: dışarı, kapat düğmesi, temizle düğmesi veya Esc/Enter ile kontrol edilir
+document.addEventListener('click',function(ev){
+  var clr=ev.target.closest?ev.target.closest('.lang-search-clear'):null;
+  if(clr){
+    var sw=clr.closest('.lang-switch'),inp=sw&&sw.querySelector('.lang-search');
+    if(inp){inp.value='';nxFilterLangMenu(sw,'');inp.focus();}
+    return;
+  }
+  var cls=ev.target.closest?ev.target.closest('.lang-close,.lang-backdrop'):null;
+  if(cls){
+    var swc=cls.closest('.lang-switch');
+    if(swc){swc.removeAttribute('open');var sm=swc.querySelector('summary');if(sm)sm.focus();}
+    return;
+  }
+  var d=document.querySelector('.lang-switch[open]');if(d&&!d.contains(ev.target))d.removeAttribute('open');
+});
 document.addEventListener('keydown',function(ev){
   var d=document.querySelector('.lang-switch[open]');if(!d)return;
   var inp=d.querySelector('.lang-search');
@@ -629,7 +651,7 @@ function nxUpdateNavAuth(){
     label.textContent = isTr ? 'Giriş Yap' : nxU('Sign In');
     label.title = '';
     if(avatarWrap){
-      avatarWrap.innerHTML='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0-8 0 4 4 0 0 0 8 0"/></svg>';
+      avatarWrap.innerHTML='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0"/></svg>';
     }
   }
 }
@@ -1410,6 +1432,17 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   /* Koşulsuz başlangıç: IO arka plan sekmesinde ertelenirse bile tanıtım kalksın.
      nxShotTick zaten document.hidden ve görünüm kontrolü yapıyor. */
+  nxSyncPhoneTheme();
+  var phoneCaseEl=document.getElementById('phoneMockup');
+  if(phoneCaseEl){
+    var touchX0=null;
+    phoneCaseEl.addEventListener('touchstart',function(e){ if(e.touches&&e.touches.length===1) touchX0=e.touches[0].clientX; },{passive:true});
+    phoneCaseEl.addEventListener('touchend',function(e){
+      if(touchX0===null||!e.changedTouches||!e.changedTouches.length)return;
+      var dx=e.changedTouches[0].clientX-touchX0; touchX0=null;
+      if(Math.abs(dx)>36){ if(dx<0) nxNextShot(); else nxPrevShot(); }
+    },{passive:true});
+  }
   nxStartShotTimer();
 
   /* OAuth / Google girişi, e-posta doğrulama ve şifre sıfırlama dönüşleri.
@@ -1542,70 +1575,6 @@ document.addEventListener('DOMContentLoaded',function(){
     if(v.indexOf('v')===0)v=v.slice(1);
     if(!v)return;
     document.querySelectorAll('[data-nexus-ver]').forEach(function(el){el.textContent='v'+v;});
-  }
-  /* Katkıcı sıralaması sürüm akışından BAĞIMSIZ: releases API'si yavaşsa/erişilemezse
-     de topluluk tablosu çalışır (bu yüzden fetch nxApplyVer'in içinde değil). */
-  /* Önce yayın sırasında üretilen /assets/contributors.json (commit + issue + yorum katkıları);
-     yoksa canlı GitHub API'sine (yalnız commit sayar) düşülür. */
-  fetch('/assets/contributors.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){
-    if(j&&Array.isArray(j.people)&&j.people.length) return j.people;
-    return fetch('https://api.github.com/repos/Enard52/NEXUS/contributors?per_page=100').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
-  }).then(function(list){
-      var box=document.getElementById('nx-contrib'); if(!box) return;
-      var empty=document.getElementById('nx-contrib-empty');
-      var more=document.getElementById('nx-contrib-more');
-      if(!Array.isArray(list)) list=[];
-      /* Sıralama sözleşmesi: KATKI SAYISINA GÖRE AZALAN (en çok katkı en üstte).
-         Sahip ve yetkililer sıralamanın DIŞINDA tutulur (yalnız contrib-note metninde
-         anılırlar — rekabet adil kalsın); botlar listeye girmez. Her çipteki sayı
-         rozeti "kaç commit'i geçmeliyim" sorusunun cevabını görünür kılar. */
-      var people=list.filter(function(u){
-        var l=String((u&&u.login)||'');
-        if(!l) return false;
-        if(l==='Enard52') return false;
-        if(u.type==='Bot'||/[bot]$/i.test(l)||/bot$/i.test(l)) return false;
-        return true;
-      }).sort(function(a,b){ return (b&&b.contributions||0)-(a&&a.contributions||0); });
-      var TR=document.documentElement.lang==='tr';
-      var LIMIT=12, UNIT=TR?'katkı':'contributions';
-      var SEE_ALL=TR?'Tüm sıralamayı gör':'Show the full ranking';
-      function chip(u){
-        var login=String(u.login||'');
-        var page=String(u.html_url||'');
-        if(page.indexOf('https://github.com/')!==0) page='https://github.com/'+login;
-        var av=String(u.avatar_url||'');
-        var a=document.createElement('a');
-        a.href=page; a.target='_blank'; a.rel='noopener';
-        var n=parseInt(u.contributions,10);
-        var parts=[];
-        if(u.commits>0) parts.push(u.commits+(TR?' commit':' commits'));
-        if(u.issues>0) parts.push(u.issues+(TR?' issue':' issues'));
-        if(u.comments>0) parts.push(u.comments+(TR?' yorum':' comments'));
-        a.title='@'+login+(n>0?' · '+n+' '+UNIT:'')+(parts.length>1?' ('+parts.join(' + ')+')':'');
-        a.className='contrib-chip';
-        var img=document.createElement('img'); img.src=av; img.alt='@'+login; img.width=88; img.height=88; img.loading='lazy';
-        var name=document.createElement('span'); name.className='contrib-login'; name.textContent='@'+login;
-        var cnt=document.createElement('span'); cnt.className='contrib-role is-count'; cnt.textContent=(n>0?n.toLocaleString('en-US'):'0')+' '+UNIT;
-        a.appendChild(img); a.appendChild(name); a.appendChild(cnt);
-        return a;
-      }
-      var shown=0;
-      function render(upto){
-        while(shown<upto && shown<people.length){ box.appendChild(chip(people[shown])); shown++; }
-        var rest=people.length-shown;
-        if(more){ if(rest>0){ more.hidden=false; more.textContent=SEE_ALL+' ('+rest+')'; } else { more.hidden=true; } }
-        if(empty) empty.hidden=people.length>0;
-      }
-      render(LIMIT);
-      if(more) more.addEventListener('click', function(){ render(people.length); });
-    });
-  /* Yıldız sayacı: footer rozeti ve topluluk CTA'sındaki canlı sosyal kanıt.
-     Sayaç öğesi olmayan sayfada istek atılmaz. */
-  if(document.querySelector('[data-nx-stars]')){
-    fetch('https://api.github.com/repos/Enard52/NEXUS').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){
-      if(!j||typeof j.stargazers_count!=='number') return;
-      document.querySelectorAll('[data-nx-stars]').forEach(function(el){el.textContent=j.stargazers_count.toLocaleString('en-US');});
-    });
   }
   Promise.all([
     fetch('https://api.github.com/repos/Enard52/nexus-releases/releases/latest').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),

@@ -188,15 +188,6 @@
   "01 • LAN SCAN": "01 • የLAN ቅኝት",
   "02 • INSTANT PAIR": "02 • ፈጣን ማጣመር",
   "03 • LOCAL RUN": "03 • የአካባቢ ሩጫ",
-  "Built with the community": "ከማኅበረሰቡ ጋር የተሠራ",
-  "NEXUS is open source — every contribution is credited.": "NEXUS ክፍት ምንጭ ነው — እያንዳንዱ አስተዋጽኦ እውቅና ያገኛል።",
-  "No community contributors yet — be the first.": "እስካሁን ምንም የማኅበረሰብ አስተዋጽኦ አበርካች የለም — የመጀመሪያው ይሁኑ።",
-  "Pick a good first issue": "ጥሩ የመጀመሪያ ጉዳይ ይምረጡ",
-  "Show the full ranking": "ሙሉ ደረጃውን አሳይ",
-  "commits": "ኮሚቶች",
-  "If NEXUS is useful to you, star it on GitHub": "NEXUS ጠቃሚ ከሆነልዎ በGitHub ላይ ኮከብ ይስጡት",
-  "A star is the biggest motivation for new contributors": "ኮከብ ለአዳዲስ አስተዋጽኦ አበርካቾች ትልቁ ማበረታቻ ነው",
-  "Star on GitHub": "በGitHub ኮከብ ስጥ",
   "Unlimited devices and rooms": "ያልተገደቡ መሣሪያዎች እና ክፍሎች",
   "Local automations and scenes": "የአካባቢ አውቶሜሽኖች እና ትዕይንቶች",
   "30 AI commands a day": "በቀን 30 የAI ትዕዛዞች",
@@ -205,6 +196,5 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "NEXUS AIን ትዕይንቶችን እንዲያዘጋጅ እና በግልጽ ቋንቋ እንዲመልስ ይጠይቁ",
   "One account, valid on every device": "አንድ መለያ፣ በሁሉም መሣሪያ የሚሠራ",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
-  "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors.": "Maintainer {0} (owner) is kept out of this ranking — the board is a friendly race among contributors."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
 }
