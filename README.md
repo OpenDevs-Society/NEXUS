@@ -62,7 +62,7 @@ with a navigation sidebar, tray mode and background automation worker:
 | Android                          | Signed APK from the same releases page                                                                                                                                                                                                                                            |
 | macOS                            | .dmg / .zip from the same releases page                                                                                                                                                                                                                                           |
 | iOS                              | Unsigned `.ipa` for sideloading with a free Apple ID (AltStore / Sideloadly), attached to a release when built; or build from source — see [docs/BUILD-ALL-PLATFORMS.md](docs/BUILD-ALL-PLATFORMS.md). Push notifications need a paid Apple account and are not available on iOS. |
-| Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — account, downloads & billing                                                                                                                                                                                     |
+| Web                              | [nexus-ai.app](https://nexus-ai.app) — marketing site, account, downloads & billing                                                                                                                                                                                     |
 
 ## Architecture (single source, three shells)
 
@@ -73,10 +73,10 @@ src/app (single source)                generated copies — never edit by hand
 │  controls, lan-connectors,     →  android assets (cap sync)  → Capacitor APK (signed)
 │  automation-engine.js)
 ├─ css/            design system + shell metrics (--nx-header-h/--nx-nav-h)
-├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
+├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-ai.app
 ├─ supabase/       Edge Functions + migrations (accounts, billing webhooks, invites)
 ├─ scripts/        build/verify tooling (measure-layout, verify-site, site-*, legal-pdf…)
-├─ packages/       unit-tested modules (vitest: 1200+ tests) — mirror & hygiene guards included
+├─ packages/       unit-tested modules (vitest: 2700+ tests) — mirror & hygiene guards included
 └─ desktop/        Electron main/preload (tray mode, auto-update, automation worker)
 ```
 
@@ -115,7 +115,7 @@ Android builds land in
 - `docs/USABILITY.md` — usability audit results and next quick wins
 - `ROADMAP.md` — what is done, in progress, and what the community can take
 - `docs/CONNECTORS.md` — generated connector support matrix (transport, tests, hardware-verification status; `node scripts/gen-connector-matrix.mjs`)
-- `docs/COMPATIBILITY.md` — device compatibility and real-device reports (file a [device report](https://github.com/Enard52/NEXUS/issues/new?template=device_report.yml))
+- `docs/COMPATIBILITY.md` — device compatibility and real-device reports (file a [device report](https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml))
 - `docs/REMOTE-ACCESS.md` — reach your home from outside with a free VPN
 - `GOVERNANCE.md` — how decisions and reviews work
 - `CLAUDE.md` — contributor rules (honesty, secrets, single-source pricing)

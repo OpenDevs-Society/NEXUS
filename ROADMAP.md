@@ -22,8 +22,9 @@ hardware yet** — see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and
 - Device credentials stay on the device; on desktop they are encrypted with the operating-system keychain
 - Local error log you can read and copy, adjustable sync interval, headers that hide while scrolling
 - Backup and restore of local settings, automations and the device list (no secrets are ever exported)
-- Automated checks on every change: typecheck, 2000+ tests, format, dependency audit, secret scan, UI states and
+- Automated checks on every change: typecheck, 2700+ tests, format, dependency audit, secret scan, UI states and
   accessibility checks
+- Dedicated tablet / iPad layouts, desktop & tablet category filter tabs, isolated interactive Demo Home preview, and updated 68-language marketing site
 - Release checksums (SHA-256) for every platform; build provenance for Android
 
 ## Built, waiting for real-world testing
@@ -44,7 +45,6 @@ to end yet.
 | **Test push**          | Closed-app notification on a phone or browser                                                               | A phone                   |
 | New brands             | Open a [device support request][device-support] or write a connector                                        | Code, ideally the device  |
 | Translations           | Add or fix languages                                                                                        | Code-only                 |
-| Tablet / landscape     | Layouts for tablets, iPad PWA, 2-in-1                                                                       | Code-only                 |
 | Background location    | Arrive/leave triggers while the app is closed (needs background-location permission and review)             | Code, a phone to test     |
 | Windows arm64 build    | Add an arm64 Windows installer without breaking the x64 auto-update manifest, and test it on arm64 hardware | An arm64 Windows device   |
 | CSP hardening          | Remove `unsafe-inline` by moving inline scripts/styles to files and checking every screen for violations    | Code-only                 |
@@ -52,8 +52,8 @@ to end yet.
 | Matter                 | Open-source SDK, long term                                                                                  | Experience with Matter    |
 | Screen-reader pass     | Manual accessibility testing with real assistive tech                                                       | A screen reader           |
 
-[device-report]: https://github.com/Enard52/NEXUS/issues/new?template=device_report.yml
-[device-support]: https://github.com/Enard52/NEXUS/issues/new?template=device_support.yml
+[device-report]: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml
+[device-support]: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_support.yml
 
 ## How to take something
 
