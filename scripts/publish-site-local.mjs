@@ -5,7 +5,7 @@
  * web-deploy.yml'nin "site" adımını locally tekrarlar:
  *   Enard52/Enard52.github.io deposunu klonlar/pull eder → www/public içeriğini
  *   kopyalar (`.git` hariç) → commit → push. Cloudflare Pages siteyi otomatik
- *   derleyip nexus-smarthome.pages.dev'e taşır (site depo bağlantısı zaten kurulu).
+ *   derleyip nexus-ai.app'e taşır (site depo bağlantısı zaten kurulu).
  *
  * Gereksinim: `gh auth login` yapılmış olmalı (gh git credential'ı devreder).
  * Kullanım:  node scripts/publish-site-local.mjs
@@ -75,5 +75,5 @@ const short = sh("git rev-parse --short HEAD").slice(0, 7);
 sh(`git commit -m "site: yerel yayin (Actions kapali; kaynak ${short})"`, { cwd: TMP });
 sh("git push", { cwd: TMP });
 rmSync(TMP, { recursive: true, force: true });
-console.log("✓ Site deposuna gönderildi. Cloudflare Pages 1-2 dk içinde nexus-smarthome.pages.dev'i günceller.");
+console.log("✓ Site deposuna gönderildi. Cloudflare Pages 1-2 dk içinde nexus-ai.app'i günceller.");
 console.log("  (Actions açılınca web-deploy.yml aynen çalışmaya devam eder — bu betik yalnız geçici.)");

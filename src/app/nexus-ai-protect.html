@@ -35,14 +35,17 @@
     </header>
 
     <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-8">
-      <section class="bg-white rounded-[2rem] p-6 nexus-card-shadow relative overflow-hidden flex flex-col items-center justify-center text-center mt-4">
-        <div class="absolute w-40 h-40 bg-emerald-100 rounded-full blur-3xl opacity-50"></div>
-        <div class="relative w-24 h-24 rounded-full bg-emerald-50 flex items-center justify-center mb-4">
-            <i data-lucide="shield-check" class="text-5xl text-emerald-500"></i>
-            <span class="absolute top-2 right-2 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full animate-pulse"></span>
+      <section class="space-y-3" style="display:flex;flex-direction:column;">
+        <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Tarama Durumu</h3>
+        <div class="bg-white rounded-[2rem] p-6 nexus-card-shadow relative overflow-hidden flex-1 flex flex-col items-center justify-center text-center">
+          <div class="absolute w-40 h-40 bg-emerald-100 rounded-full blur-3xl opacity-50"></div>
+          <div class="relative w-24 h-24 rounded-full bg-emerald-50 flex items-center justify-center mb-4">
+              <i data-lucide="shield-check" class="text-5xl text-emerald-500"></i>
+              <span class="absolute top-2 right-2 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full animate-pulse"></span>
+          </div>
+          <h2 id="ai-protect-title" class="text-2xl font-extrabold text-slate-900 relative">Koruma Kurulmadı</h2>
+          <p id="ai-protect-subtitle" class="text-sm font-medium text-slate-500 mt-2 relative">Koruma başlatılınca durum burada görünür.</p>
         </div>
-        <h2 id="ai-protect-title" class="text-2xl font-extrabold text-slate-900 relative">Koruma Kurulmadı</h2>
-        <p id="ai-protect-subtitle" class="text-sm font-medium text-slate-500 mt-2 relative">Koruma başlatılınca durum burada görünür.</p>
       </section>
 
       <section class="space-y-3">
@@ -55,7 +58,27 @@
         </div>
       </section>
 
-
+      <section class="space-y-3" style="grid-column: 1 / -1;">
+        <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Güvenlik Araçları</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <a href="nexus-night-security.html" class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-center gap-3 active:scale-[0.98] transition-transform">
+            <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-slate-900 leading-tight">Gece Güvenliği</span><span class="block text-xs text-slate-500 mt-0.5">Gece kilitleme akışı</span></span>
+          </a>
+          <a href="nexus-multi-video.html" class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-center gap-3 active:scale-[0.98] transition-transform">
+            <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0"><i data-lucide="cctv" class="w-5 h-5"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-slate-900 leading-tight">Kameralar</span><span class="block text-xs text-slate-500 mt-0.5">Canlı durum ve gizlilik</span></span>
+          </a>
+          <a href="nexus-privacy-mode.html" class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-center gap-3 active:scale-[0.98] transition-transform">
+            <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"><i data-lucide="eye-off" class="w-5 h-5"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-slate-900 leading-tight">Gizlilik Modu</span><span class="block text-xs text-slate-500 mt-0.5">Tek dokunuşla kapat</span></span>
+          </a>
+          <a href="nexus-logs.html" class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-center gap-3 active:scale-[0.98] transition-transform">
+            <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i data-lucide="scroll-text" class="w-5 h-5"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold text-slate-900 leading-tight">Günlükler</span><span class="block text-xs text-slate-500 mt-0.5">Tüm olay geçmişi</span></span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="shrink-0 pb-[34px] px-6 pt-4 bg-white/40 backdrop-blur-md border-t border-white/40">

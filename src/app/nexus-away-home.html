@@ -15,7 +15,7 @@
     .active-scale:active { transform: scale(0.96); }
   </style>
   <script src="auth.js"></script>
-  <script src="theme.js"></script><script src="nexus-dialog.js"></script><script src="smart-scene-page.js"></script>
+  <script src="theme.js"></script>
 </head>
 <body data-scene-page="away-home" data-scene-title="Evden Uzakta" data-complete-href="nexus-home.html">
   <div class="w-full min-h-screen flex flex-col bg-[#ECE9FD] transition-colors duration-300">
@@ -38,7 +38,7 @@
         <p class="text-sm font-medium text-slate-500 mt-2 relative">Bu senaryo aktifleştiğinde ilgili cihazlar otomatik olarak ayarlanır.</p>
       </section>
 
-      <section class="space-y-3 mt-4">
+      <footer class="space-y-3 mt-4 px-0">
         <div class="bg-white/90 backdrop-blur-xl border border-white/60 rounded-[1.6rem] p-4 flex items-center justify-between">
           <div class="flex items-center gap-3">
              <div class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 flex items-center justify-center text-[#4C7DFF]">
@@ -51,10 +51,11 @@
           </div>
           <button class="bg-[#4C7DFF] text-white px-4 py-2 rounded-xl text-xs font-bold active-scale">Çalıştır</button>
         </div>
-      </section>
+      </footer>
     </main>
   </div>
 
+  <script src="nexus-dialog.js"></script><script src="smart-scene-page.js"></script>
   <script src="js/lucide.js"></script>
 <script data-purpose="icon-initialization">
     if (typeof lucide !== 'undefined') lucide.createIcons();

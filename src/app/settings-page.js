@@ -368,8 +368,9 @@
     var reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'nx-reset text-xs font-bold';
-    reset.style.cssText = 'min-height:44px;padding:0 14px;border-radius:9999px;background:rgba(var(--nx-accent-rgbc,76,125,255),.10);color:var(--nx-accent-text,#3358D4);cursor:pointer';
-    reset.textContent = 'Varsayılana dön (mavi)';
+    reset.style.cssText = 'display:inline-flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:9999px;border:1px solid rgba(var(--nx-accent-rgbc,76,125,255),.28);background:rgba(var(--nx-accent-rgbc,76,125,255),.08);color:var(--nx-accent-text,#3358D4);cursor:pointer;transition:background-color .15s ease';
+    reset.innerHTML = '<svg style="width:14px;height:14px;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+    reset.appendChild(document.createTextNode('Varsayılana dön (mavi)'));
     reset.hidden = cur === 'blue';
     reset.onclick = function () { setAccentValue('blue'); };
     host.appendChild(reset);
@@ -405,13 +406,33 @@
     window.nexusOpenLanguagePicker();
   }
 
+  function isSignedInAccount() {
+    var u = String(localStorage.getItem('nexusCurrentUser') || '').trim().toLowerCase();
+    return !!u && u !== 'demo' && u !== 'guest' && u !== 'misafir';
+  }
+
+  function syncAuthActionBtn() {
+    var btn = document.getElementById('logout-btn');
+    if (!btn) return;
+    var T = window.nexusT || function (tr) { return tr; };
+    if (isSignedInAccount()) return;
+    btn.className = 'w-full inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white border border-transparent py-4 rounded-2xl text-base active:scale-[0.98] transition-transform font-bold shadow-sm';
+    btn.innerHTML = '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path stroke-linecap="round" stroke-linejoin="round" d="m10 17 5-5-5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3"/></svg><span></span>';
+    btn.querySelector('span').textContent = T('Oturum Aç', 'Sign In');
+  }
+
   function logout() {
+    if (!isSignedInAccount()) {
+      window.location.href = 'nexus-login.html';
+      return;
+    }
     if(typeof nexusLogout === 'function') {
       nexusLogout();
     } else {
       window.location.href = 'index.html';
     }
   }
+  syncAuthActionBtn();
 
   refreshThemeLabel();
   refreshTempLabel();
@@ -423,9 +444,8 @@
   // Yalnızca Electron köprüsü (window.nexusDesktop.updates) varsa görünür.
   (function () {
     var api = window.nexusDesktop && window.nexusDesktop.updates;
-    if (!api) return;
+    if (!api || typeof window.nexusDesktop.info !== 'function') return;
     var T = window.nexusT || function (tr) { return tr; };
-    document.getElementById('desktop-app-section').classList.remove('hidden');
 
     var statusEl = document.getElementById('update-status');
     var cardEl = document.getElementById('update-card');
@@ -436,8 +456,10 @@
     var pctEl = document.getElementById('update-percent');
 
     window.nexusDesktop.info().then(function (info) {
-      document.getElementById('app-version').textContent = info && info.version ? info.version : '—';
-    });
+      if (!info || !info.version) return;
+      document.getElementById('desktop-app-section').classList.remove('hidden');
+      document.getElementById('app-version').textContent = info.version;
+    }).catch(function () {});
 
     var ICON_BY_STATE = {
       checking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>',

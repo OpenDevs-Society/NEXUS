@@ -67,12 +67,47 @@
     }
   };
 
-  // Senaryo adımı sayfaları: aynı şablon (kayıtlı cihazlarla çalışır; ilgili sayfalara hızlı geçiş).
-  var SCENE = {
-    how: [T("Senaryo yalnızca kayıtlı cihazlarını kullanır.", "A scene only uses your registered devices."), T("Cihaz yoksa önce bir cihaz ekle, sonra senaryoyu çalıştır.", "If you have no devices, add one first, then run the scene."), T("Çalışan işlemler Kayıtlar'da görünür.", "Actions that run appear in Logs.")],
-    links: [["nexus-skills.html", T("Tıkla ve Çalıştır", "Tap to run")], ["nexus-smart.html", T("Akıllı", "Smart")], ["nexus-logs.html", T("Kayıtlar", "Logs")]]
+  // Senaryo/mod sayfalarının her birine özel rehber ve ilgili bağlantılar.
+  PAGES["leave-home-summary"] = {
+    how: [T("Açık kalan ışık, priz ve iklim cihazları tek ekranda listelenir.", "Open lights, plugs, and climate devices are listed together."), T("Kilit ve sensör durumunu çıkmadan önce hızlıca kontrol et.", "Check locks and sensors quickly before you step out.")],
+    links: [["nexus-away-home.html", T("Evden Uzakta", "Away mode")], ["nexus-night-security.html", T("Gece Güvenliği", "Night security")], ["nexus-logs.html", T("Günlükler", "Logs")]]
   };
-  ["leave-home-summary", "cleaning-start", "guest-mode", "sleep-prep", "away-home", "good-morning", "leave-home", "night-security", "sleep-mode", "room-comfort"].forEach(function (k) { PAGES[k] = SCENE; });
+  PAGES["cleaning-start"] = {
+    how: [T("Robot süpürgeyi tek dokunuşla başlatabilir veya şarja gönderebilirsin.", "Start your robot vacuum or send it back to charge in one tap."), T("Evden Çıkış rutiniyle birlikte çalıştırmayı deneyebilirsin.", "Try running it together with your leave-home routine.")],
+    links: [["nexus-home-schedule.html", T("Ev Planı", "Home schedule")], ["nexus-leave-home-summary.html", T("Evden Çıkış Özeti", "Leave home summary")], ["nexus-logs.html", T("Günlükler", "Logs")]]
+  };
+  PAGES["guest-mode"] = {
+    how: [T("Misafirlerine yalnızca ortak alan cihazları için geçici erişim ver.", "Give guests temporary access to shared-area devices only."), T("Giriş aydınlatması ve iklim ayarlarını karşılama moduna al.", "Prepare entry lighting and climate for welcoming guests.")],
+    links: [["nexus-household.html", T("Ev Yönetimi", "Home management")], ["nexus-room-scenes.html", T("Oda Sahneleri", "Room scenes")], ["nexus-privacy-mode.html", T("Gizlilik Modu", "Privacy mode")]]
+  };
+  PAGES["sleep-prep"] = {
+    how: [T("Işıkları yumuşakça kıs, perdeleri kapat ve sessiz saatleri başlat.", "Dim lights softly, close blinds, and start quiet hours."), T("Gece Güvenliği ile birlikte uyku rutinini tamamla.", "Pair with Night Security to complete your bedtime routine.")],
+    links: [["nexus-night-security.html", T("Gece Güvenliği", "Night security")], ["nexus-dnd.html", T("Rahatsız Etme", "Do Not Disturb")], ["nexus-instant-notifications.html", T("Anlık Bildirimler", "Instant notifications")]]
+  };
+  PAGES["away-home"] = {
+    how: [T("Uzun süre evde yokken gereksiz enerji tüketimini azalt.", "Reduce unnecessary energy use while you are away."), T("Güvenlik uyarılarını ve kameraları aktif tut.", "Keep security alerts and cameras active.")],
+    links: [["nexus-ai-protect.html", T("AI Koruma", "AI Protect")], ["nexus-multi-video.html", T("Kameralar", "Cameras")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
+  };
+  PAGES["good-morning"] = {
+    how: [T("Işık, perde ve klimayı güne başlarken birlikte hazırla.", "Prepare lights, blinds, and climate together to start your day."), T("Ev Planı ile hafta içi belirli bir saate zamanla.", "Schedule it for a set weekday time in Home Schedule.")],
+    links: [["nexus-home-schedule.html", T("Ev Planı", "Home schedule")], ["nexus-room-comfort.html", T("Oda Konforu", "Room comfort")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
+  };
+  PAGES["leave-home"] = {
+    how: [T("Çıkmadan önce açık cihazları tek dokunuşla kapat.", "Turn off open devices in one tap before leaving."), T("Kapı kilitleri ve sensörler Evden Çıkış Özeti'nde listelenir.", "Locks and sensors appear in Leave Home Summary.")],
+    links: [["nexus-leave-home-summary.html", T("Evden Çıkış Özeti", "Leave home summary")], ["nexus-away-home.html", T("Evden Uzakta", "Away mode")], ["nexus-ai-protect.html", T("AI Koruma", "AI Protect")]]
+  };
+  PAGES["night-security"] = {
+    how: [T("Kapı kilitlerini, dış ışıkları ve kameraları geceye hazırla.", "Ready locks, outdoor lights, and cameras for the night."), T("Kritik güvenlik uyarıları sessiz saatleri aşar.", "Critical security alerts bypass quiet hours.")],
+    links: [["nexus-multi-video.html", T("Kameralar", "Cameras")], ["nexus-ai-protect.html", T("AI Koruma", "AI Protect")], ["nexus-instant-notifications.html", T("Anlık Bildirimler", "Instant notifications")]]
+  };
+  PAGES["sleep-mode"] = {
+    how: [T("Gece boyunca düşük ışık ve sessiz bildirim düzenine geç.", "Switch to low lighting and quiet notifications overnight."), T("Sabah Günaydın rutiniyle evi yeniden hazırla.", "Wake the home back up with Good Morning.")],
+    links: [["nexus-sleep-prep.html", T("Uyku Hazırlığı", "Sleep prep")], ["nexus-dnd.html", T("Rahatsız Etme", "Do Not Disturb")], ["nexus-good-morning.html", T("Günaydın", "Good morning")]]
+  };
+  PAGES["room-comfort"] = {
+    how: [T("Oda bazlı klima ve ısıtma ayarlarını tek panelden yönet.", "Manage air conditioning and heating room by room."), T("Hava kalitesi ve nem verileri sensör eklendiğinde görünür.", "Air quality and humidity appear once a sensor is connected.")],
+    links: [["nexus-air-quality.html", T("Hava Kalitesi", "Air quality")], ["nexus-home-health.html", T("Ev Sağlığı Özeti", "Home health summary")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
+  };
   PAGES["board"] = {
     how: [T("Ev panosu, evdekilerle paylaştığın notlar ve görevler içindir.", "The home board is for notes and tasks you share with your household."), T("Üyeleri Ev Yönetimi'nden davet edebilirsin.", "You can invite members from Home management.")],
     links: [["nexus-household.html", T("Ev Yönetimi", "Home management")], ["nexus-messages.html", T("Mesaj Merkezi", "Message Center")], ["nexus-menu.html", T("NEXUS AI Menüsü", "NEXUS AI menu")]]
@@ -81,40 +116,138 @@
     how: [T("Hesap güvenliği ayarların yalnızca bu hesabı etkiler.", "Account security settings only affect this account."), T("Şüpheli bir durum fark edersen şifreni değiştir.", "If you notice anything suspicious, change your password.")],
     links: [["nexus-profile.html", T("Profil", "Profile")], ["nexus-settings.html", T("Ayarlar", "Settings")], ["nexus-feedback.html", T("Geri Bildirim", "Feedback")]]
   };
+  PAGES["home-health"] = {
+    how: [T("Ev sağlığı özeti sıcaklık, nem ve hava kalitesi sensörlerinden gerçek ölçümlerle oluşur.", "Home health summary builds from real temperature, humidity, and air quality sensors."), T("Sensör yoksa tahmini ya da örnek skor üretilmez.", "No estimated or sample score is shown without sensors.")],
+    links: [["nexus-air-quality.html", T("Hava Kalitesi", "Air quality")], ["nexus-room-comfort.html", T("Oda Konforu", "Room comfort")], ["nexus-pair.html", T("Cihaz Ekle", "Add device")]]
+  };
+  PAGES["privacy-mode"] = {
+    how: [T("Gizlilik modu evdeyken desteklenen kameraları tek dokunuşla kapatır.", "Privacy mode turns off supported cameras in one tap while you are home."), T("Kamera canlı akışları yerel ağında kalır.", "Camera live feeds stay on your local network.")],
+    links: [["nexus-multi-video.html", T("Kameralar", "Cameras")], ["nexus-night-security.html", T("Gece Güvenliği", "Night security")], ["nexus-ai-protect.html", T("AI Koruma", "AI Protect")]]
+  };
+  PAGES["lighting-master"] = {
+    how: [T("Aydınlatma cihazlarını oda bazlı parlaklık, renk sıcaklığı ve vurgu renkleriyle tek ekrandan yönet.", "Manage room brightness, color temperature, and accent colors for your lights in one place."), T("Uyumlu ampul, dimmer veya LED şerit eklendiğinde canlı kontroller açılır.", "Live controls unlock automatically once a compatible bulb, dimmer, or LED strip is added.")],
+    links: [["nexus-room-scenes.html", T("Oda Sahneleri", "Room scenes")], ["nexus-pair.html", T("Cihaz Ekle", "Add device")], ["nexus-energy.html", T("AI Enerji Tasarrufu", "AI Energy Saving")]]
+  };
   PAGES["siri-shortcuts"] = {
     how: [T("Siri Kısayolları senaryolarını sesle çalıştırmanı sağlar.", "Siri Shortcuts let you run your scenes by voice."), T("Yalnızca Apple cihazlarında kullanılabilir.", "Available on Apple devices only.")],
     links: [["nexus-homekit.html", T("HomeKit Bilgileri", "HomeKit info")], ["nexus-skills.html", T("Tıkla ve Çalıştır", "Tap to run")], ["nexus-settings.html", T("Ayarlar", "Settings")]]
   };
 
   // Kendi 2 sütunlu masaüstü düzeni olan sayfalar (nexus-desktop.css) panel almaz: çakışma olmasın.
-  ["billing", "menu", "messages", "multi-video", "air-quality", "account-security"].forEach(function (k) { delete PAGES[k]; });
+  ["billing", "menu", "messages", "air-quality", "account-security"].forEach(function (k) { delete PAGES[k]; });
 
-  function deviceCount() {
-    try { var a = JSON.parse((window.nexusGetItem ? window.nexusGetItem("nexusPairedDevices") : localStorage.getItem("nexusPairedDevices")) || "[]"); return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; }
+  function readList(key) {
+    try {
+      var raw = window.nexusGetItem ? window.nexusGetItem(key) : localStorage.getItem(key);
+      var a = JSON.parse(raw || "[]");
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
   function build(cfg) {
     var rail = el("aside", "nx-rail");
     rail.setAttribute("aria-label", T("Yardımcı bilgiler", "Helpful info"));
-    var n = deviceCount();
-    var st = el("section", "nx-rail-card");
-    st.appendChild(el("h3", "", T("Genel Durum", "Overview")));
-    st.appendChild(el("p", "nx-rail-big", String(n)));
-    st.appendChild(el("p", "nx-rail-sub", n ? T("kayıtlı cihaz", "registered devices") : T("Henüz kayıtlı cihaz yok", "No registered devices yet")));
-    if (!n) { var cta = el("a", "nx-rail-cta", ""); cta.href = "nexus-pair.html"; cta.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>' + T("Cihaz Ekle", "Add device") + '</span>'; st.appendChild(cta); }
-    rail.appendChild(st);
+    var devices = readList("nexusPairedDevices");
+    var scenes = readList("nexusQuickScenes").length + readList("nexusAutomations").length;
+    var roomSet = {};
+    devices.forEach(function (d) { if (d && d.room) roomSet[String(d.room)] = true; });
+    readList("nexusHousehold").forEach(function (h) { if (h && Array.isArray(h.rooms)) h.rooms.forEach(function (r) { if (r) roomSet[String(r)] = true; }); });
+    var rooms = Object.keys(roomSet).length;
+
+    if (devices.length > 0 || rooms > 0 || scenes > 0) {
+      var st = el("section", "nx-rail-card");
+      var stH = el("h3", "", "");
+      stH.style.cssText = "display:flex;align-items:center;gap:7px;";
+      stH.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--nx-accent,#4C7DFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span></span>';
+      stH.lastChild.textContent = T("Özet", "Summary");
+      st.appendChild(stH);
+      var stats = el("div", "nx-rail-stats");
+      [[devices.length, T("Cihaz", "Devices")], [rooms, T("Oda", "Rooms")], [scenes, T("Sahne", "Scenes")]].forEach(function (pair) {
+        var box = el("div", "nx-rail-stat");
+        box.appendChild(el("b", "", String(pair[0])));
+        box.appendChild(el("span", "", pair[1]));
+        stats.appendChild(box);
+      });
+      st.appendChild(stats);
+      if (devices.length) {
+        var list = el("ul", "nx-rail-devs");
+        devices.slice(0, 3).forEach(function (d) {
+          var li = el("li", "");
+          li.appendChild(el("span", "", (d && d.name) || T("Cihaz", "Device")));
+          if (d && d.room) li.appendChild(el("small", "", String(d.room)));
+          list.appendChild(li);
+        });
+        st.appendChild(list);
+      }
+      rail.appendChild(st);
+    }
     if (cfg.how && cfg.how.length) {
       var h = el("section", "nx-rail-card");
-      h.appendChild(el("h3", "", T("Bilmen Gerekenler", "Good to know")));
+      var hh = el("h3", "", "");
+      hh.style.cssText = "display:flex;align-items:center;gap:7px;";
+      hh.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--nx-accent,#4C7DFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span></span>';
+      hh.lastChild.textContent = T("Bilmen Gerekenler", "Good to know");
+      h.appendChild(hh);
       var ul = el("ul", "nx-rail-list");
-      cfg.how.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+      cfg.how.forEach(function (t) {
+        var li = el("li", "");
+        li.style.cssText = "display:flex;align-items:flex-start;gap:8px;";
+        li.innerHTML = '<span style="width:6px;height:6px;border-radius:9999px;background:var(--nx-accent,#4C7DFF);margin-top:6px;flex-shrink:0;opacity:.75;"></span><span></span>';
+        li.lastChild.textContent = t;
+        ul.appendChild(li);
+      });
       h.appendChild(ul); rail.appendChild(h);
     }
+    var LINK_ICO = {
+      "nexus-household.html": '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/>',
+      "nexus-room-scenes.html": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+      "nexus-privacy-mode.html": '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13 13 0 0 1-1.67 2.68"/><path d="m2 2 20 20"/>',
+      "nexus-logs.html": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8M8 17h5"/>',
+      "nexus-messages.html": '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+      "nexus-instant-notifications.html": '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+      "nexus-dnd.html": '<path d="M8.7 3A6 6 0 0 1 18 8"/><path d="M17 17H3s3-2 3-9"/><path d="m2 2 20 20"/>',
+      "nexus-energy.html": '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+      "nexus-air-quality.html": '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>',
+      "nexus-home-health.html": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      "nexus-home-network.html": '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+      "nexus-ai-protect.html": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+      "nexus-night-security.html": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+      "nexus-multi-video.html": '<rect x="2" y="7" width="15" height="10" rx="2"/><path d="m17 10 5-3v10l-5-3"/>',
+      "nexus-home-schedule.html": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+      "nexus-settings.html": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/>',
+      "nexus-billing.html": '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+      "nexus-orders.html": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>',
+      "nexus-pair.html": '<circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>',
+      "nexus-smart.html": '<path d="m12 3-1.9 5.8L4.3 10.7l5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9Z"/>',
+      "nexus-skills.html": '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      "nexus-homekit.html": '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2"/>',
+      "nexus-settings-remote.html": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      "nexus-account-security.html": '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      "nexus-feedback.html": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      "nexus-menu.html": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+      "nexus-device-updates.html": '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/>'
+    };
+    var DEFAULT_ICO = '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>';
     if (cfg.links && cfg.links.length) {
       var l = el("section", "nx-rail-card");
-      l.appendChild(el("h3", "", T("İlgili Sayfalar", "Related pages")));
-      cfg.links.forEach(function (p) { var a = el("a", "nx-rail-link", p[1]); a.href = p[0]; l.appendChild(a); });
+      var lh = el("h3", "", "");
+      lh.style.cssText = "display:flex;align-items:center;gap:7px;";
+      lh.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--nx-accent,#4C7DFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span></span>';
+      lh.lastChild.textContent = T("İlgili Sayfalar", "Related pages");
+      l.appendChild(lh);
+      cfg.links.forEach(function (p) {
+        var a = el("a", "nx-rail-link", "");
+        a.href = p[0];
+        a.style.cssText = "display:flex;align-items:center;gap:10px;";
+        a.innerHTML =
+          '<span style="width:28px;height:28px;border-radius:8px;background:rgba(var(--nx-accent-rgbc,76,125,255),0.10);color:var(--nx-accent,#4C7DFF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LINK_ICO[p[0]] || DEFAULT_ICO) + '</svg></span>' +
+          '<span style="flex:1;min-width:0;"></span>' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.4;flex-shrink:0;" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+        a.children[1].textContent = p[1];
+        l.appendChild(a);
+      });
       rail.appendChild(l);
     }
     return rail;

@@ -107,19 +107,47 @@
       color: #ffffff;
       box-shadow: 0 4px 16px rgba(var(--nx-accent-rgbc,76,125,255),0.28);
     }
+    .nx-chat-new-btn {
+      height: 36px;
+      padding: 0 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      color: #334155;
+      white-space: nowrap;
+    }
+    html.dark .nx-chat-new-btn {
+      background: rgba(30, 41, 59, 0.90);
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+    }
+    .nx-chat-plus-btn {
+      height: 36px;
+      padding: 0 14px;
+      background: linear-gradient(135deg, #8b7bff 0%, #4C7DFF 100%);
+      box-shadow: 0 4px 12px rgba(91, 141, 255, 0.30);
+      white-space: nowrap;
+    }
+    @media (max-width: 460px) {
+      .nx-chat-new-btn { width: 34px; height: 34px; padding: 0; gap: 0; }
+      .nx-chat-new-btn span { display: none; }
+      .nx-chat-plus-btn { height: 34px; padding: 0 11px; font-size: 11.5px; }
+      #chat-input { font-size: 13px; }
+      #chat-speech, #chat-voice, #chat-send { width: 32px; height: 32px; }
+    }
   </style>
 </head>
 <body class="bg-dashboard-gradient text-gray-900 overflow-hidden h-[100dvh] flex flex-col">
 <!-- BEGIN: MainHeader -->
-<header class="flex items-center justify-between px-4 pt-12 pb-4 nx-hdr-blend" data-purpose="app-header">
-<!-- Back Button -->
-<a href="javascript:void(0)" onclick="window.history.length > 1 ? history.back() : window.location.href='nexus-home.html'" aria-label="Geri" class="p-1 -ml-1">
+<header class="flex items-center justify-between gap-2 px-4 pt-12 pb-4 nx-hdr-blend" data-purpose="app-header">
+<!-- Left: Back + Brand -->
+<div class="flex items-center gap-2 min-w-0">
+<a href="javascript:void(0)" onclick="window.history.length > 1 ? history.back() : window.location.href='nexus-home.html'" aria-label="Geri" class="p-1 -ml-1 shrink-0">
 <svg class="h-7 w-7 text-slate-700" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
 </a>
 <!-- Logo and Title -->
-<div class="flex items-center gap-2" data-purpose="logo-container"><div class="w-8 h-8 flex shrink-0"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXUS logo" role="img" class="w-full h-full">
+<div class="flex items-center gap-2 min-w-0" data-purpose="logo-container"><div class="w-8 h-8 flex shrink-0"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXUS logo" role="img" class="w-full h-full">
   <defs>
     <linearGradient id="nxlogo" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
       <stop stop-color="#8b7bff"/><stop offset="0.55" stop-color="#5b8dff"/><stop offset="1" stop-color="#8b7bff"/>
@@ -133,16 +161,23 @@
   <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.75"/>
   <path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
-<span class="font-bold text-lg tracking-tight">NEXUS AI</span></div>
+<span class="font-bold text-base sm:text-lg tracking-tight whitespace-nowrap">NEXUS AI</span></div>
+</div>
 <!-- Actions -->
-<div class="flex items-center gap-2">
-<button type="button" id="nx-chat-hist-toggle" aria-expanded="false" aria-controls="nx-chat-hist" aria-label="Sohbet geçmişi">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l4 2"/></svg>
-<span>Geçmiş</span>
+<div class="flex items-center gap-2 shrink-0">
+<a href="nexus-chat.html" id="nx-chat-new-btn" aria-label="Yeni sohbet" title="Yeni sohbet" class="nx-chat-new-btn inline-flex items-center justify-center gap-1 rounded-full font-semibold text-[13px] active:scale-95 transition-transform">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+<span>Yeni</span>
+</a>
+<a href="nexus-plus.html" aria-label="NEXUS+" class="nx-chat-plus-btn inline-flex items-center justify-center gap-1.5 text-white text-xs font-bold tracking-wide rounded-full shadow-sm active:scale-95 transition-transform">
+<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z"/></svg>
+<span>Plus</span>
+</a>
+<button type="button" id="nx-chat-hist-toggle" aria-expanded="false" aria-controls="nx-chat-hist" aria-label="Sohbet geçmişi" title="Sohbet geçmişi" class="p-1 inline-flex items-center justify-center rounded-full">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l4 2"/></svg>
 </button>
-<a href="nexus-plus.html" class="nx-tap bg-nexus-plus-bg text-white text-xs font-medium px-3 py-1 rounded-full">Plus</a>
 <!-- Hamburger uygulamanın başka hiçbir yerinde yok; bu bağlantı sohbet geçmişi ve asistan ayarlarını açar -->
-<a href="nexus-menu.html" aria-label="Asistan Ayarları" class="p-1 inline-flex items-center justify-center rounded-full">
+<a href="nexus-menu.html" aria-label="Asistan Ayarları" title="Asistan Ayarları" class="p-1 inline-flex items-center justify-center rounded-full">
 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
 <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="2" y1="14" x2="6" y2="14"></line><line x1="10" y1="8" x2="14" y2="8"></line><line x1="18" y1="16" x2="22" y2="16"></line>
 </svg>
@@ -234,8 +269,8 @@
         <button id="chat-speech" class="nx-tap w-9 h-9 flex items-center justify-center shrink-0 text-gray-600 hover:text-gray-800 transition-colors hidden" aria-label="Sesli yanıt" aria-pressed="false" onclick="nxSpeechToggle()">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
         </button>
-        <!-- Mic: sesli giriş (tarayıcı konuşma tanıması veya MediaRecorder + Worker Whisper) -->
-        <button id="chat-mic" class="nx-tap w-9 h-9 flex items-center justify-center shrink-0 text-gray-600 hover:text-gray-800 transition-colors" aria-label="Sesle yaz" aria-pressed="false" onclick="nxVoiceToggle()">
+        <!-- Mic: canlı karşılıklı sesli sohbet (dikte kaldırıldı) -->
+        <button id="chat-mic" class="nx-tap w-9 h-9 flex items-center justify-center shrink-0 text-gray-600 hover:text-gray-800 transition-colors" aria-label="Sesli sohbet" aria-pressed="false" onclick="nxVoiceToggle()">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
         </button>
         <!-- Send Button -->
@@ -298,8 +333,15 @@
   function renderModes() {
     var M = window.nexusAssistant && window.nexusAssistant.modes, host = document.getElementById('assistant-modes');
     if (!M || !host) return;
+    var modeIcons = {
+      chat: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      device: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>',
+      scenario: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z"/></svg>',
+      automation: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+    };
     host.innerHTML = M.list().map(function (m) {
-      return '<button type="button" role="radio" aria-checked="' + (M.get() === m.id) + '" class="nx-mode' + (M.get() === m.id ? ' is-on' : '') + '" data-mode="' + m.id + '">' + escapeHtml(m.label) + '</button>';
+      var ico = modeIcons[m.id] || '';
+      return '<button type="button" role="radio" aria-checked="' + (M.get() === m.id) + '" class="nx-mode inline-flex items-center gap-1.5' + (M.get() === m.id ? ' is-on' : '') + '" data-mode="' + m.id + '">' + ico + '<span>' + escapeHtml(m.label) + '</span></button>';
     }).join('');
     var on = host.querySelector('.is-on');
     if (on) host.scrollLeft = Math.max(0, on.offsetLeft - 16);
@@ -505,8 +547,9 @@
 
       var bubbleEl = appendAiBubble(cleanText, finalWidget);
       persistMessage('ai', cleanText); // Save clean text to history
-      // Sesli yanıt açıksa yanıtı seslendir (Piper varsa Piper, yoksa tarayıcı sesi)
-      if (window.nexusSpeech && window.nexusSpeech.enabled()) window.nexusSpeech.speak(cleanText);
+      // Canlı sesli sohbet açıksa yanıtı doğal sesle oku ve bitince tekrar dinlemeye dön; değilse sesli yanıt tercihine uy
+      if (window.nxVoiceCallActive && typeof window.nxVoiceOnAiReply === 'function') window.nxVoiceOnAiReply(cleanText);
+      else if (window.nexusSpeech && window.nexusSpeech.enabled()) window.nexusSpeech.speak(cleanText);
       // Yanıt geldi: kısa iki nota onay (hata notu ayrıca 'error' çalar)
       if (window.nexusFeedback) window.nexusFeedback.play('success');
       scrollToBottom();
@@ -756,7 +799,7 @@
     }
     var savedPref = null;
     try { savedPref = localStorage.getItem('nexusChatHistOpen'); } catch (e) {}
-    var initialOpen = window.innerWidth >= 1200 ? savedPref !== '0' : savedPref === '1';
+    var initialOpen = savedPref === '1';
     syncHist(initialOpen);
     if (toggleBtn) {
       toggleBtn.addEventListener('click', function () {
@@ -768,7 +811,7 @@
     window.addEventListener('resize', function () {
       var pref = null;
       try { pref = localStorage.getItem('nexusChatHistOpen'); } catch (e) {}
-      if (pref === null) syncHist(window.innerWidth >= 1200);
+      if (pref === null) syncHist(false);
     });
   })();
 </script>

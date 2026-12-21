@@ -48,7 +48,7 @@
   </style>
 </head>
 <body class="text-slate-900 dark:text-slate-50">
-  <header class="shrink-0 pt-14 pb-4 px-4 flex items-center gap-1.5">
+  <header class="shrink-0 pt-14 pb-4 px-4 flex items-center gap-1.5 relative z-20 bg-[#ece9fd] dark:bg-slate-900 border-b border-slate-200/70 dark:border-slate-800">
     <a aria-label="Geri" class="p-1 -ml-1 text-slate-700 dark:text-slate-200" href="nexus-household.html">
       <i class="w-7 h-7" data-lucide="chevron-left"></i>
     </a>
@@ -65,8 +65,8 @@
     <select id="home-select" aria-label="Ev seç" class="hidden max-w-[9rem] rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50"></select>
   </header>
 
-  <div class="shrink-0 px-5 pb-2">
-    <div class="nx-notice">
+  <div class="shrink-0 px-5 pt-3 pb-2 relative z-10">
+    <div class="nx-notice" style="padding: 8px 14px; font-size: 12.5px; line-height: 1.4;">
       Mesajlar şifreli olarak gönderilir ve saklanır. Bu evin üyeleri dışında kimse okuyamaz; ev silinirse mesajlar da silinir.
     </div>
     <div id="state-banner" class="nx-notice nx-notice--warn mt-2 hidden" aria-live="polite"></div>

@@ -9,7 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = process.argv[2];
-const BASE = "https://nexus-smarthome.pages.dev";
+const BASE = "https://nexus-ai.app";
 const TODAY = "2026-10-25";
 const SUPPORT_EMAIL = "nexus.smarthome.app@gmail.com";
 

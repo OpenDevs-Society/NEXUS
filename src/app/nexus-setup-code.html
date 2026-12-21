@@ -290,49 +290,110 @@
       <div class="title">Cihaz Kurulumu</div>
     </div>
 
-    <!-- Konu simgesi: kurulum kodu (uygulama logosu içerik ikonu olarak kullanılmaz) -->
-    <div class="icon-wrap">
-      <div class="nx-code-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+    <!-- Masaüstü 2 sütunlu kapsayıcı (mobilde display:contents, görünüm aynı kalır) -->
+    <div class="nx-setup-grid">
+      <div class="nx-setup-card">
+        <!-- Konu simgesi: kurulum kodu (uygulama logosu içerik ikonu olarak kullanılmaz) -->
+        <div class="icon-wrap">
+          <div class="nx-code-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+          </div>
+        </div>
+
+        <p class="instruction">
+          Lütfen cihazınızın üzerindeki 8 haneli<br>
+          kurulum kodunu girin
+        </p>
+
+        <div class="mt-2 text-center h-4 z-10 relative">
+          <span id="error-message" class="text-rose-500 dark:text-rose-400 text-sm font-semibold opacity-0 transition-opacity">Kod 8 haneli olmalıdır.</span>
+        </div>
+
+        <div class="code-container">
+          <div class="code-row" id="digit-boxes">
+            <div class="digit active"></div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+          </div>
+          <input type="text" class="code-input" id="setup-code-input" enterkeyhint="go" inputmode="numeric" maxlength="8" autocomplete="one-time-code" spellcheck="false" autocorrect="off" aria-label="Kurulum kodu">
+        </div>
+
+        <p class="paste-hint">Kodu kopyaladıysan yapıştırabilirsin; boşluk ve tireler yok sayılır.</p>
+
+        <!-- Buttons moved up here -->
+        <div class="button-area">
+          <button class="verify-btn inline-flex items-center justify-center gap-2" id="verify-btn" onclick="confirmSetupCode()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Cihazı Doğrula</button>
+
+          <a class="qr-link nx-tap-t" href="nexus-scan.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span>Veya QR Kodunu Tara</span>
+          </a>
+        </div>
       </div>
-    </div>
 
-    <p class="instruction">
-      Lütfen cihazınızın üzerindeki 8 haneli<br>
-      kurulum kodunu girin
-    </p>
-
-    <div class="mt-2 text-center h-4 z-10 relative">
-      <span id="error-message" class="text-rose-500 dark:text-rose-400 text-sm font-semibold opacity-0 transition-opacity">Kod 8 haneli olmalıdır.</span>
-    </div>
-
-    <div class="code-container">
-      <div class="code-row" id="digit-boxes">
-        <div class="digit active"></div>
-        <div class="digit"></div>
-        <div class="digit"></div>
-        <div class="digit"></div>
-        <div class="digit"></div>
-        <div class="digit"></div>
-        <div class="digit"></div>
-        <div class="digit"></div>
-      </div>
-      <input type="text" class="code-input" id="setup-code-input" enterkeyhint="go" inputmode="numeric" maxlength="8" autocomplete="one-time-code" spellcheck="false" autocorrect="off" aria-label="Kurulum kodu">
-    </div>
-
-    <p class="paste-hint">Kodu kopyaladıysan yapıştırabilirsin; boşluk ve tireler yok sayılır.</p>
-
-    <!-- Buttons moved up here -->
-    <div class="button-area">
-      <button class="verify-btn inline-flex items-center justify-center gap-2" id="verify-btn" onclick="confirmSetupCode()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Cihazı Doğrula</button>
-
-      <a class="qr-link nx-tap-t" href="nexus-scan.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
-        <span>Veya QR Kodunu Tara</span>
-      </a>
+      <!-- Masaüstü yardımcı rehber sütunu (mobilde gizli) -->
+      <aside class="nx-setup-guide" aria-label="Kurulum Kodu Rehberi">
+        <div class="nx-setup-guide-card">
+          <h2 class="nx-setup-guide-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Kurulum Kodu Rehberi</span>
+          </h2>
+          <ul class="nx-setup-tips">
+            <li>
+              <span class="nx-setup-tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg></span>
+              <div>
+                <strong>Kodu nerede bulursun?</strong>
+                <span>Cihazın arkasındaki etikette, kutuda veya kullanım kılavuzunda 8 haneli kod yer alır.</span>
+              </div>
+            </li>
+            <li>
+              <span class="nx-setup-tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              <div>
+                <strong>Kopyala ve yapıştır</strong>
+                <span>Tireli veya boşluklu biçimdeki 8 haneli kodu doğrudan kutuya yapıştırabilirsin.</span>
+              </div>
+            </li>
+            <li>
+              <span class="nx-setup-tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+              <div>
+                <strong>Yerel ağ eşleştirmesi</strong>
+                <span>Doğrulama sonrası NEXUS seni cihazın için uygun yerel ağ bağlantı adımına yönlendirir.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="nx-setup-guide-card">
+          <h2 class="nx-setup-guide-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            <span>Diğer Ekleme Yöntemleri</span>
+          </h2>
+          <div class="nx-setup-links">
+            <a class="nx-setup-link" href="nexus-scan.html">
+              <span class="nx-setup-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M20 14v6h-6"/></svg></span>
+              <span>QR Kodunu Tara</span>
+              <svg class="nx-setup-link-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="nx-setup-link" href="nexus-pair.html">
+              <span class="nx-setup-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>
+              <span>Home Assistant ve Yerel Ağ</span>
+              <svg class="nx-setup-link-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="nx-setup-link" href="nexus-integrations.html">
+              <span class="nx-setup-link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span>Cihaz Kataloğu</span>
+              <svg class="nx-setup-link-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
 
   </div>

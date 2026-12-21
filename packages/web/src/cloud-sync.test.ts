@@ -654,7 +654,7 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     expect(result.session).toBe(null);
     expect(calls[0].url).toContain("/auth/v1/signup?redirect_to=");
     const target = decodeURIComponent(calls[0].url);
-    expect(target).toContain("https://nexus-smarthome.pages.dev/");
+    expect(target).toContain("https://nexus-ai.app/");
     // Site kökü hash'i işler; ayrı bir HTML sayfasına dönülmez (canlıda 404'tü).
     expect(target).not.toContain(".html");
     expect(JSON.parse(String(calls[0].body)).data).toEqual({ name: "Ayşe", lang: "tr" });
@@ -675,7 +675,7 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     await cloud.recover("a@b.co");
     expect(calls[0].url).toContain("/auth/v1/recover?redirect_to=");
     const target = decodeURIComponent(calls[0].url);
-    expect(target).toContain("https://nexus-smarthome.pages.dev/");
+    expect(target).toContain("https://nexus-ai.app/");
     // Eski /nexus-forgot-password.html canlıda 404'tü; kök #type=recovery'yi işler.
     expect(target).not.toContain(".html");
     expect(JSON.parse(String(calls[0].body))).toEqual({ email: "a@b.co" });
@@ -808,9 +808,7 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     expect(auth.pathname).toBe("/auth/v1/authorize");
     expect(auth.searchParams.get("provider")).toBe("google");
     // Supabase yalnız site alan adına dönüşe izin verir; doğrudan özel şema kullanılmaz.
-    expect(auth.searchParams.get("redirect_to")).toBe(
-      "https://nexus-smarthome.pages.dev/app-auth.html",
-    );
+    expect(auth.searchParams.get("redirect_to")).toBe("https://nexus-ai.app/app-auth.html");
   });
 
   it("mobil uygulamada Browser eklentisi yoksa düğme gösterilmez", () => {

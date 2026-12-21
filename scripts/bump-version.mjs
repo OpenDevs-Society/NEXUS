@@ -23,7 +23,7 @@
  *   node scripts/bump-version.mjs --notes 1.0.14  # GitHub sürüm notu taslağını yazdır
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

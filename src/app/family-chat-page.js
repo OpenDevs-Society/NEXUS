@@ -126,8 +126,34 @@
     }
 
     function emptyState(title, body, actionHtml) {
-      listEl.innerHTML = '<div class="mx-auto mt-10 max-w-xs text-center"><div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF]"><i class="w-7 h-7" data-lucide="message-circle"></i></div>' +
-        '<p class="text-lg font-bold">' + esc(title) + '</p><p class="mt-1 text-sm text-slate-500 dark:text-slate-400">' + esc(body) + '</p>' + (actionHtml || "") + '</div>';
+      var T = window.nexusT || function (tr) { return tr; };
+      listEl.innerHTML =
+        '<div class="nx-fc-empty-grid">' +
+          '<div class="nx-empty nx-empty--hero">' +
+            '<div class="nx-empty__icon"><i class="w-7 h-7" data-lucide="message-circle"></i></div>' +
+            '<p class="nx-empty__title">' + esc(title) + '</p>' +
+            '<p class="nx-empty__text">' + esc(body) + '</p>' +
+            (actionHtml || "") +
+          '</div>' +
+          '<aside class="nx-fc-side" aria-label="' + esc(T("Aile Sohbeti Özellikleri", "Family Chat Features")) + '">' +
+            '<div class="nx-fc-side-card">' +
+              '<h3 class="nx-fc-side-title"><i class="w-4 h-4" data-lucide="shield-check"></i><span>' + esc(T("Aile Sohbeti Özellikleri", "Family Chat Features")) + '</span></h3>' +
+              '<ul class="nx-fc-side-list">' +
+                '<li><span class="nx-fc-side-ico"><i class="w-4 h-4" data-lucide="lock"></i></span><div><strong>' + esc(T("Şifreli ev içi mesajlaşma", "Encrypted household chat")) + '</strong><span>' + esc(T("Mesajlar yalnızca aynı evin üyeleri tarafından okunur.", "Messages can only be read by members of the same home.")) + '</span></div></li>' +
+                '<li><span class="nx-fc-side-ico"><i class="w-4 h-4" data-lucide="chart-column"></i></span><div><strong>' + esc(T("Haftalık etkinlik özeti", "Weekly activity summary")) + '</strong><span>' + esc(T("Son 7 günün ev olaylarını sohbet üstünden tek tıkla gör.", "View the last 7 days of home events right from chat.")) + '</span></div></li>' +
+                '<li><span class="nx-fc-side-ico"><i class="w-4 h-4" data-lucide="clipboard-list"></i></span><div><strong>' + esc(T("Ev Panosu ile bağlantılı", "Connected to Home Board")) + '</strong><span>' + esc(T("Notlar ve ortak görevler için Ev Panosu'na hızlıca geç.", "Switch to Home Board quickly for shared notes and tasks.")) + '</span></div></li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="nx-fc-side-card">' +
+              '<h3 class="nx-fc-side-title"><i class="w-4 h-4" data-lucide="compass"></i><span>' + esc(T("Hızlı Geçiş", "Quick Links")) + '</span></h3>' +
+              '<div class="nx-fc-side-links">' +
+                '<a href="nexus-household.html"><i class="w-4 h-4" data-lucide="home"></i><span>' + esc(T("Ev Yönetimi", "Home management")) + '</span></a>' +
+                '<a href="nexus-board.html"><i class="w-4 h-4" data-lucide="clipboard-list"></i><span>' + esc(T("Ev Panosu", "Home Board")) + '</span></a>' +
+                '<a href="nexus-messages.html"><i class="w-4 h-4" data-lucide="bell"></i><span>' + esc(T("Mesaj Merkezi", "Message Center")) + '</span></a>' +
+              '</div>' +
+            '</div>' +
+          '</aside>' +
+        '</div>';
       lucide.createIcons();
       composer.classList.add("hidden");
       composer.classList.remove("flex");
@@ -137,7 +163,19 @@
     var baseBanner = "", bannerTimer = 0;
     function showBanner(text) {
       if (!text) { banner.classList.add("hidden"); banner.textContent = ""; return; }
-      banner.textContent = text;
+      banner.textContent = "";
+      var span = document.createElement("span");
+      span.className = "min-w-0 flex-1";
+      span.textContent = text;
+      banner.appendChild(span);
+      if (text.indexOf("henüz başka üye yok") !== -1) {
+        var cta = document.createElement("a");
+        cta.href = "nexus-household.html";
+        cta.className = "nx-notice__btn shrink-0";
+        cta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>';
+        cta.appendChild(document.createTextNode("Üye davet et"));
+        banner.appendChild(cta);
+      }
       banner.classList.remove("hidden");
     }
     function setBanner(text, sticky) {
@@ -437,7 +475,7 @@
       HC.status().then(function (st) {
         if (!st.ok) {
           if (st.reason === "cloud-off") emptyState("Bulut bağlantısı kapalı", "Aile sohbeti mesajları sunucuda saklar; bu sürümde bulut kapalı olduğu için kullanılamıyor.");
-          else emptyState("Oturum açık değil", "Aile sohbeti için oturum açmalısın.", '<button class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#4C7DFF] px-5 py-3 font-bold text-white" onclick="location.href=\'nexus-login.html\'"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Oturum Aç</button>');
+          else emptyState("Aile Sohbeti seni bekliyor", "Ev üyelerinle şifreli mesajlaş, haftalık özeti gör.", '<ul class="nx-guest-benefits" style="margin-left:auto;margin-right:auto;"><li><span>1</span><span>Mesajlar tüm ev üyelerine anında ulaşır.</span></li><li><span>2</span><span>Hesabınla her cihazdan aynı sohbeti açarsın.</span></li></ul><div class="nx-guest-actions" style="margin-left:auto;margin-right:auto;"><a href="nexus-login.html" class="is-primary">Oturum Aç</a><a href="nexus-register.html" class="is-ghost">Hesap Oluştur</a></div>');
           return;
         }
         me = st.userId;
@@ -453,13 +491,17 @@
           }
           var wanted = qs("home");
           var home = homes.filter(function (h) { return h.id === wanted; })[0] || homes[0];
-          if (homes.length > 1) {
-            select.innerHTML = homes.map(function (h) { return '<option value="' + esc(h.id) + '"' + (h.id === home.id ? " selected" : "") + ">" + esc(h.name) + "</option>"; }).join("");
+          var selectable = homes.filter(function (h) { return h && h.id && String(h.name || "").trim(); });
+          if (selectable.length > 1) {
+            select.innerHTML = selectable.map(function (h) { return '<option value="' + esc(h.id) + '"' + (h.id === home.id ? " selected" : "") + ">" + esc(String(h.name).trim()) + "</option>"; }).join("");
             select.classList.remove("hidden");
-            select.addEventListener("change", function () {
+            select.onchange = function () {
               var next = HC.homes().filter(function (h) { return h.id === select.value; })[0];
               if (next) openHome(next);
-            });
+            };
+          } else {
+            select.classList.add("hidden");
+            select.innerHTML = "";
           }
           if (home.members.length < 2) setBanner("Bu evde henüz başka üye yok. Üye davet ettiğinde onlarla yazışabilirsin.", true);
           openHome(home);

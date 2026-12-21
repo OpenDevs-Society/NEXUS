@@ -64,17 +64,22 @@
 <h1 class="text-[28px] font-bold leading-tight tracking-tight mb-1 text-center">AI Enerji Tasarrufu</h1>
 <p class="text-slate-500 text-sm mb-6 text-center">Cihazlarına dair içgörüler edin, stratejilerle otomatik tasarruf et.</p>
 <!-- Ölçüm yokken tek boş durum: anlık tüketim ve geçmiş kartlarının yerine tek "Priz ekle" kartı -->
-<section class="bg-white rounded-3xl card-shadow p-5 mb-6 text-center" data-purpose="energy-empty" id="energy-empty" hidden>
-<div class="w-12 h-12 mx-auto rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center"><i class="w-6 h-6" data-lucide="plug-zap"></i></div>
+<section class="bg-white rounded-3xl card-shadow p-6 mb-6 text-center" data-purpose="energy-empty" id="energy-empty" hidden>
+<div class="nx-empty__icon" style="margin:0 auto 18px;"><i class="w-7 h-7" data-lucide="plug-zap"></i></div>
 <h2 class="text-lg font-bold mt-3">Henüz ölçüm yok</h2>
 <p class="text-sm text-slate-500 mt-1">Güç ölçen bir priz ya da sayaç eklediğinde anlık tüketim ve geçmiş burada görünür.</p>
+<div class="nx-empty__chips-row" style="margin-top:12px;">
+<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="zap" class="w-3.5 h-3.5"></i>Anlık tüketim</span>
+<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="battery-charging" class="w-3.5 h-3.5"></i>Günlük kWh</span>
+<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>Haftalık trend</span>
+</div>
 <a class="nx-tap inline-flex items-center justify-center gap-2 mt-4 px-5 min-h-[44px] rounded-full bg-[#4C7DFF] text-white text-sm font-bold" href="nexus-pair.html"><i class="w-4 h-4" data-lucide="plus"></i>Priz ekle</a>
 </section>
 <!-- Masaüstü metrik karoları: yalnızca gerçek ölçümlerden; değer yoksa "—" -->
 <section class="nx-energy-metrics" data-purpose="energy-metrics" id="energy-metrics" aria-label="Özet">
-<div class="nx-metric"><p class="nx-metric__label">Anlık Tüketim</p><p class="nx-metric__value"><b id="m-live">—</b> <span>W</span></p></div>
-<div class="nx-metric"><p class="nx-metric__label">Bugün</p><p class="nx-metric__value"><b id="m-today">—</b> <span>kWh</span></p></div>
-<div class="nx-metric"><p class="nx-metric__label">Son 7 gün</p><p class="nx-metric__value"><b id="m-week">—</b> <span>kWh</span></p></div>
+<div class="nx-metric flex items-center justify-between gap-3"><div class="min-w-0"><p class="nx-metric__label">Anlık Tüketim</p><p class="nx-metric__value"><b id="m-live">—</b> <span>W</span></p></div><span class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0"><i class="w-5 h-5" data-lucide="zap"></i></span></div>
+<div class="nx-metric flex items-center justify-between gap-3"><div class="min-w-0"><p class="nx-metric__label">Bugün</p><p class="nx-metric__value"><b id="m-today">—</b> <span>kWh</span></p></div><span class="w-11 h-11 rounded-2xl bg-[#4C7DFF]/10 dark:bg-[#4C7DFF]/20 text-[#4C7DFF] flex items-center justify-center shrink-0"><i class="w-5 h-5" data-lucide="battery-charging"></i></span></div>
+<div class="nx-metric flex items-center justify-between gap-3"><div class="min-w-0"><p class="nx-metric__label">Son 7 gün</p><p class="nx-metric__value"><b id="m-week">—</b> <span>kWh</span></p></div><span class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0"><i class="w-5 h-5" data-lucide="bar-chart-3"></i></span></div>
 </section>
 <!-- Anlık tüketim özeti: gerçek ölçüm; güç ölçen cihaz yoksa dürüst boş durum.
      Aylık kWh tasarrufu uydurulmaz (ölçüm sayaç entegrasyonu yok). -->
@@ -90,8 +95,13 @@
 </section>
 <!-- Tüketim geçmişi: yalnızca bu cihazda, gerçek güç okumalarından birikir; ölçüm yoksa dürüst boş durum. -->
 <section class="bg-white rounded-3xl card-shadow p-5 mb-6" data-purpose="energy-history" aria-labelledby="eh-title">
-<h2 class="text-lg font-bold mb-1" id="eh-title">Tüketim Geçmişi</h2>
-<p class="text-xs text-slate-400 mb-3">Son 7 gün · yalnızca bu cihazdaki gerçek ölçümlerden</p>
+<div class="flex items-center gap-3 mb-2">
+<span class="w-9 h-9 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center shrink-0"><i class="w-5 h-5" data-lucide="activity"></i></span>
+<div class="min-w-0">
+<h2 class="text-lg font-bold leading-tight" id="eh-title">Tüketim Geçmişi</h2>
+<p class="text-xs text-slate-400">Son 7 gün · yalnızca bu cihazdaki gerçek ölçümlerden</p>
+</div>
+</div>
 <p class="text-sm text-slate-500" id="eh-empty">Henüz kayıtlı ölçüm yok. Güç ölçen bir cihaz ekleyip bu sayfayı açtığında okumalar burada birikir.</p>
 <div id="eh-body" style="display:none">
 <div id="eh-chart" style="color:#4C7DFF"></div>

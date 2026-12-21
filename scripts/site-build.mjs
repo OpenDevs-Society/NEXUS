@@ -368,62 +368,72 @@ html[data-theme=dark] .nav a.active{
   .nav-controls{gap:4px}
 }
 
-/* Dil Değiştirici: 68 dil için arama kutulu, düzenli ve okunaklı açılır panel */
+/* Dil Değiştirici: 68 dil için buzlu cam, kompakt, sade ve okunaklı açılır panel */
 .lang-switch{position:relative}
 .lang-switch summary{list-style:none;display:inline-flex;align-items:center;gap:7px;height:38px;box-sizing:border-box;
   padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);
   font:700 12px/1 Inter,sans-serif;letter-spacing:.03em;cursor:pointer;user-select:none;box-shadow:var(--shadow);
   transition:border-color .15s ease,color .15s ease,box-shadow .15s ease,background .15s ease}
 .lang-switch summary::-webkit-details-marker{display:none}
-.lang-switch summary:hover,.lang-switch[open] summary{border-color:var(--brand);color:var(--text);background:var(--surface-2)}
-.lang-switch[open] summary{box-shadow:0 0 0 3px rgba(76,125,255,.15)}
+.lang-switch summary:hover,.lang-switch[open] summary{border-color:color-mix(in srgb,var(--brand) 60%,var(--border));color:var(--text);background:var(--surface-2)}
+.lang-switch[open] summary{box-shadow:0 0 0 3px rgba(76,125,255,.12)}
 .lang-switch .lang-code{line-height:1}
-.lang-switch .lang-caret{width:11px;height:11px;opacity:.7;flex-shrink:0;transition:transform .18s ease}
+.lang-switch .lang-caret{width:11px;height:11px;opacity:.65;flex-shrink:0;transition:transform .18s ease}
 .lang-switch[open] .lang-caret{transform:rotate(180deg);opacity:1}
 .lang-switch:not([open]) .lang-menu{display:none !important}
-.lang-menu{position:absolute;right:0;left:auto;transform:translateX(var(--lang-shift,0px));top:calc(100% + 10px);z-index:80;
-  width:min(520px,calc(100vw - 24px));max-height:min(70vh,500px);display:flex;flex-direction:column;overflow:hidden;
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;
-  box-shadow:0 22px 48px rgba(15,23,42,.18),0 4px 12px rgba(15,23,42,.06);
+.lang-menu{position:absolute;right:0;left:auto;transform:translateX(var(--lang-shift,0px));top:calc(100% + 10px);z-index:200;
+  width:min(440px,calc(100vw - 24px));max-height:min(62vh,430px);display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);border-radius:16px;
+  box-shadow:0 22px 54px rgba(15,23,42,.16),0 4px 14px rgba(15,23,42,.06);
   animation:langMenuIn .16s cubic-bezier(.16,1,.3,1)}
-html[data-theme=dark] .lang-menu{box-shadow:0 24px 56px rgba(0,0,0,.55),0 0 0 1px rgba(148,163,184,.12)}
-@keyframes langMenuIn{from{opacity:0;transform:translateX(var(--lang-shift,0px)) translateY(-6px) scale(.98)}to{opacity:1;transform:translateX(var(--lang-shift,0px)) translateY(0) scale(1)}}
-.lang-menu-head{padding:12px 12px 10px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;gap:8px;flex-shrink:0}
-.lang-menu-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 12px/1.2 Inter,sans-serif;color:var(--muted);padding:0 2px}
-.lang-menu-count{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font:700 11px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}
+html[data-theme=dark] .lang-menu{
+  background:var(--surface);
+  border-color:rgba(148,163,184,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.04) inset}
+@keyframes langMenuIn{from{opacity:0;transform:translateX(var(--lang-shift,0px)) translateY(-6px) scale(.985)}to{opacity:1;transform:translateX(var(--lang-shift,0px)) translateY(0) scale(1)}}
+.lang-menu-head{padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.lang-menu-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 11.5px/1.2 Inter,sans-serif;letter-spacing:.02em;color:var(--muted);padding:0 4px}
+.lang-menu-count{font:600 11px/1.2 Inter,sans-serif;color:var(--muted);opacity:.78;font-variant-numeric:tabular-nums}
 .lang-search-wrap{position:relative;display:flex;align-items:center}
-.lang-search-ico{position:absolute;left:11px;width:15px;height:15px;color:var(--muted);pointer-events:none}
-.lang-search{width:100%;height:36px;box-sizing:border-box;padding:0 12px 0 34px;border-radius:11px;border:1px solid var(--border);
-  background:var(--surface-2);color:var(--text);font:500 13px/1 Inter,sans-serif;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
-.lang-search::placeholder{color:var(--muted)}
-.lang-search:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(76,125,255,.16);background:var(--surface)}
-.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
-  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.45) transparent;flex:1;min-height:0}
-.lang-list::-webkit-scrollbar{width:6px}
+.lang-search-ico{position:absolute;left:11px;width:14px;height:14px;color:var(--muted);opacity:.8;pointer-events:none}
+.lang-search{width:100%;height:34px;box-sizing:border-box;padding:0 12px 0 32px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);
+  background:color-mix(in srgb,var(--surface-2) 75%,transparent);color:var(--text);
+  font:500 12.5px/1 Inter,sans-serif;outline:none;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.lang-search::placeholder{color:var(--muted);opacity:.85}
+.lang-search:focus{border-color:color-mix(in srgb,var(--brand) 65%,var(--border));box-shadow:0 0 0 2px rgba(76,125,255,.12);background:var(--surface)}
+.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent;flex:1;min-height:0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 20px),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 20px),transparent 100%)}
+.lang-list::-webkit-scrollbar{width:5px}
 .lang-list::-webkit-scrollbar-track{background:transparent;margin:6px 0}
-.lang-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.45);border-radius:999px}
-.lang-list::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.7)}
-.lang-btn{display:flex;align-items:center;gap:9px;min-height:40px;padding:7px 10px;border-radius:11px;border:1px solid transparent;
-  color:var(--text-2);font:600 13px/1.25 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0;
+.lang-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:999px}
+.lang-list::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.6)}
+.lang-btn{display:flex;align-items:center;gap:9px;min-height:36px;padding:6px 9px;border-radius:9px;border:1px solid transparent;
+  color:var(--text-2);font:500 13px/1.25 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0;
   transition:background .12s ease,border-color .12s ease,color .12s ease}
 .lang-btn[hidden]{display:none !important}
-.lang-flag{width:22px;height:16px;border-radius:4px;object-fit:cover;flex-shrink:0;display:block;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12),0 1px 2px rgba(0,0,0,.06)}
+.lang-flag{width:20px;height:14px;border-radius:3px;object-fit:cover;flex-shrink:0;display:block;box-shadow:inset 0 0 0 1px rgba(15,23,42,.1),0 1px 1.5px rgba(0,0,0,.05)}
 .lang-flag-shared{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border);box-shadow:none}
-.lang-flag-shared svg{width:13px;height:13px;display:block}
+.lang-flag-shared svg{width:11px;height:11px;display:block}
 .lang-btn span:not(.lang-flag){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lang-btn small{flex-shrink:0;white-space:nowrap;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--muted);
-  background:var(--surface-2);border:1px solid var(--border);padding:3px 6px;border-radius:6px;line-height:1}
-.lang-btn:hover:not(.active){background:var(--surface-2);border-color:var(--border);color:var(--text)}
-.lang-btn.active{background:var(--brand-grad);border-color:transparent;color:#fff !important;cursor:default;box-shadow:0 6px 16px rgba(76,125,255,.28)}
-.lang-btn.active small{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.28);color:#fff}
-.lang-btn.active .lang-flag-shared{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff}
-.lang-empty{padding:24px 16px;text-align:center;color:var(--muted);font:600 13px/1.4 Inter,sans-serif}
-@media(pointer:coarse){.lang-btn{min-height:44px}}
+.lang-btn small{flex-shrink:0;white-space:nowrap;font:600 10px/1 Inter,sans-serif;letter-spacing:.03em;color:var(--muted);opacity:.65;padding:0 1px}
+.lang-btn:hover:not(.active){background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text)}
+.lang-btn:hover:not(.active) small{opacity:.95;color:var(--text-2)}
+.lang-btn.active{background:rgba(76,125,255,.11);border-color:rgba(76,125,255,.26);color:var(--brand-ink,#2b5be0) !important;font-weight:600;cursor:default}
+html[data-theme=dark] .lang-btn.active{background:rgba(91,141,255,.18);border-color:rgba(91,141,255,.34);color:#c7dcff !important}
+.lang-check{width:14px;height:14px;flex-shrink:0;color:var(--brand,#4C7DFF);display:block}
+html[data-theme=dark] .lang-check{color:#8ab4ff}
+.lang-btn.active .lang-flag-shared{background:rgba(76,125,255,.14);border-color:rgba(76,125,255,.3);color:var(--brand,#4C7DFF)}
+.lang-empty{padding:24px 16px;text-align:center;color:var(--muted);font:500 13px/1.4 Inter,sans-serif}
+@media(pointer:coarse){.lang-btn{min-height:42px}}
 @media(max-width:600px){
   .lang-switch{position:static}
   .lang-menu{position:fixed;left:12px;right:12px;top:var(--lang-top,64px);width:auto;max-height:calc(100dvh - var(--lang-top,64px) - 14px);transform:none;animation:none}
 }
-@media(max-width:460px){.lang-list{grid-template-columns:1fr;gap:4px}}
+@media(max-width:420px){.lang-list{grid-template-columns:1fr;gap:2px}}
 /* Tema Değiştirici */
 .theme-t{border:1px solid var(--border);background:var(--surface);color:var(--text-2);
   border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;
@@ -1440,9 +1450,15 @@ document.addEventListener('toggle',function(ev){
       m.style.setProperty('--lang-shift','0px');
     }else{
       m.style.setProperty('--lang-shift','0px');
-      var r=m.getBoundingClientRect(),s=0;
-      if(r.left<12)s=12-r.left;else if(r.right>innerWidth-12)s=innerWidth-12-r.right;
-      m.style.setProperty('--lang-shift',s+'px');
+      var navc=d.closest('.nav-controls'),s=0;
+      if(navc){
+        var nr=navc.getBoundingClientRect(),mr=m.getBoundingClientRect();
+        s=nr.right-mr.right;
+      }
+      var r=m.getBoundingClientRect();
+      if(r.left+s<12)s=12-r.left;
+      else if(r.right+s>innerWidth-12)s=innerWidth-12-r.right;
+      m.style.setProperty('--lang-shift',Math.round(s)+'px');
     }
     var list=d.querySelector('.lang-list');if(list)list.scrollTop=0;
   }
@@ -1790,7 +1806,7 @@ function nxGetAvatarHtml(isLarge){
     /* DIKKAT: bu satirlar pageJs() icindeki sabit metin (template literal) icinde
        yaziliyor; tek tirnak kacisi iki kere kacislanmali (\\'). Tek kere yazilinca
        uretilen site.js'te syntax hatasi olusuyor ve sitedeki TUM JavaScript oliyordu
-       (olculdu: canli nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
+       (olculdu: canli nexus-ai.app/assets/site.js "Unexpected string"). */
     return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" onerror="this.outerHTML=\\'' + nxUserSvgIcon.replace(/"/g, '&quot;') + '\\';">';
   }
   return nxUserSvgIcon;
@@ -3371,7 +3387,7 @@ function renderHeader(c, currentPath = '') {
       const { native, en } = langNames(l);
       const q = esc(`${l} ${native} ${en}`.toLowerCase());
       if (l === c.lang) {
-        return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span>${esc(native)}</span><small>${lUpper}</small></span>`;
+        return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span>${esc(native)}</span><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>`;
       }
       const href =
         l === 'en'
@@ -4104,7 +4120,7 @@ function renderCustomDialog(c) {
 </div>`;
 }
 
-const SITE_ORIGIN = 'https://nexus-smarthome.pages.dev';
+const SITE_ORIGIN = 'https://nexus-ai.app';
 
 /* Cloudflare Pages, about.html isteğini 308 ile /about'a yönendirir. Kanonik adres
    .html'li bırakılıyordu: arama motoru iki kopya görüyor, og:url da yanlış çıkıyordu.
@@ -4252,7 +4268,7 @@ if(location.hostname==='enard52.github.io'){
   var p=location.pathname;
   if(p.endsWith('/index.html')) p=p.slice(0,-10);
   else if(p.endsWith('.html')) p=p.slice(0,-5);
-  location.replace('https://nexus-smarthome.pages.dev'+p+location.search+location.hash);
+  location.replace('https://nexus-ai.app'+p+location.search+location.hash);
 }
 (function(){
   try{
@@ -4289,7 +4305,7 @@ if(location.hostname==='enard52.github.io'){
     }
     if(home) document.documentElement.setAttribute('data-home-lang','tr');
 
-    var isProd=(location.hostname==='nexus-smarthome.pages.dev'||location.hostname==='enard52.github.io');
+    var isProd=(location.hostname==='nexus-ai.app'||location.hostname==='enard52.github.io');
 
     // IP / Ülke tabanlı dinamik tespit (Cloudflare /cdn-cgi/trace)
     if(isProd && !manual && typeof fetch==='function'){
@@ -4577,14 +4593,92 @@ function renderLightRedirect(tr) {
 function renderSignInRedirect(tr, lang = (tr ? 'tr' : 'en')) {
   const home = lang === 'en' ? '/#downloads' : `/${lang}/#downloads`;
   const t = tr
-    ? { lang: 'tr', title: 'NEXUS kurulumu', h1: 'Giriş programda', p: 'Hesap, masaüstü programında ve Android uygulamasında açılır. Kurulum dosyaları ana sayfada.', link: 'Kurulumu indir' }
-    : { lang: lang, title: 'Get NEXUS', h1: 'Sign in from the app', p: 'Your account opens in the desktop program and the Android app. Installers are on the home page.', link: 'Download' };
-  return `<!DOCTYPE html><html lang="${t.lang}"${htmlDir(t.lang)} data-theme="dark"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>${t.title}</title><meta name="robots" content="noindex"/>
-<meta http-equiv="refresh" content="0;url=${home}"/>
-<style>:root{color-scheme:dark light}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#09090b;color:#e5e7eb;font:16px Inter,system-ui,sans-serif;text-align:center}main{padding:24px}h1{font-size:20px;margin:0 0 8px}p{margin:0;color:#9ca3af;font-size:14px}a{display:inline-block;margin-top:16px;min-height:44px;padding:12px 20px;border-radius:12px;background:#818cf8;color:#09090b;font-weight:700;text-decoration:none}</style>
-</head><body><main><h1>${t.h1}</h1><p>${t.p}</p><p><a href="${home}">${t.link}</a></p></main>
-<script>location.replace(${JSON.stringify(home)});</script></body></html>`;
+    ? { lang: 'tr', title: 'NEXUS — Uygulamadan Giriş', h1: 'NEXUS uygulamasına yönlendiriliyorsun', p: 'Hesabın masaüstü programı ve Android uygulamasında güvenle açılır. İndirme bölümüne yönlendiriliyorsun.', link: 'Kurulum dosyalarını gör' }
+    : { lang: lang, title: 'NEXUS — Sign In', h1: 'Taking you to NEXUS', p: 'Your account opens securely in the desktop and Android apps. Redirecting you to the downloads section.', link: 'View downloads' };
+  return `<!DOCTYPE html><html lang="${t.lang}"${htmlDir(t.lang)}>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>${t.title}</title>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"/>
+<link href="/fonts/inter/inter.css" rel="stylesheet"/>
+<meta http-equiv="refresh" content="1;url=${home}"/>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef1ff;
+    --bg-a: rgba(139,123,255,.22);
+    --bg-b: rgba(76,125,255,.18);
+    --card: rgba(255,255,255,.78);
+    --bd: rgba(15,23,42,.08);
+    --hi: rgba(255,255,255,.92);
+    --fg: #0b1020;
+    --fg2: #525d73;
+    --brand: #4C7DFF;
+    --brand2: #8b7bff;
+    --shadow: 0 30px 70px -20px rgba(30,41,82,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070912;
+      --bg-a: rgba(139,123,255,.20);
+      --bg-b: rgba(76,125,255,.16);
+      --card: rgba(17,22,38,.76);
+      --bd: rgba(148,163,184,.14);
+      --hi: rgba(255,255,255,.06);
+      --fg: #f3f6fc;
+      --fg2: #9ba6be;
+      --shadow: 0 34px 90px -24px rgba(0,0,0,.72);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--fg); -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(640px 420px at 18% 20%, var(--bg-a), transparent 65%),
+      radial-gradient(680px 460px at 84% 28%, var(--bg-b), transparent 65%),
+      var(--bg);
+  }
+  .card {
+    position: relative; width: 100%; max-width: 440px; text-align: center;
+    background: var(--card); backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid var(--bd); border-radius: 30px; padding: 36px 32px 32px;
+    box-shadow: var(--shadow), inset 0 1px 0 var(--hi); overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--brand2), var(--brand));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 11px; margin-bottom: 24px; }
+  .brand img { width: 36px; height: 36px; filter: drop-shadow(0 6px 16px rgba(76,125,255,.32)); }
+  .brand span { font-size: 17px; font-weight: 800; letter-spacing: .14em; }
+  .bar { width: 100%; height: 4px; border-radius: 99px; background: rgba(76,125,255,.16); overflow: hidden; margin: 0 0 22px; }
+  .bar i { display: block; width: 42%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand2), var(--brand)); animation: slide 1.15s ease-in-out infinite; }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; line-height: 1.25; }
+  p { color: var(--fg2); font-size: 14.5px; line-height: 1.6; margin-bottom: 24px; }
+  a.btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 48px; padding: 0 22px; border-radius: 14px; font-size: 14.5px; font-weight: 700;
+    text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--brand2), var(--brand));
+    box-shadow: 0 10px 24px -8px rgba(76,125,255,.5);
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><img src="/icon.svg" alt="NEXUS" width="36" height="36"/><span>NEXUS</span></div>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <h1>${t.h1}</h1>
+    <p>${t.p}</p>
+    <a class="btn" href="${home}">${t.link}</a>
+  </main>
+  <script>setTimeout(function(){location.replace(${JSON.stringify(home)});},700);</script>
+</body></html>`;
 }
 
 /* Mobil uygulamada Google girişi sistem tarayıcısında yapılır. Supabase yalnız
@@ -4592,7 +4686,7 @@ function renderSignInRedirect(tr, lang = (tr ? 'tr' : 'en')) {
    onları nexus://auth adresine taşır ve tarayıcı geçmişinde bırakmaz. */
 function renderAppAuth() {
   return `<!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -4602,41 +4696,149 @@ function renderAppAuth() {
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link href="/fonts/inter/inter.css" rel="stylesheet"/>
 <style>
-  :root { color-scheme: light dark; --bg:#fafafc; --fg:#0b1020; --fg2:#5a6172; --bd:#e6e8f0; --brand:#4C7DFF; --ok:#0f9d70; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0b0d14; --fg:#eef1f8; --fg2:#9aa3b5; --bd:#232838; } }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100dvh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
-         font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; -webkit-font-smoothing:antialiased; padding:24px; }
-  .box { max-width:520px; text-align:center; }
-  .mark { width:56px; height:56px; margin:0 auto 18px; display:block; }
-  .badge { width:44px; height:44px; margin:0 auto 16px; border-radius:50%; display:grid; place-items:center;
-           background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok); }
-  .badge svg { width:24px; height:24px; }
-  .badge.warn { background:color-mix(in srgb, #e11d48 12%, transparent); color:#e11d48; }
-  h1 { font-size:26px; font-weight:800; letter-spacing:-.02em; margin:0 0 10px; }
-  p { font-size:15px; line-height:1.65; color:var(--fg2); margin:0 0 24px; }
-  a.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 24px; border-radius:12px;
-          font-size:15px; font-weight:700; text-decoration:none; background:var(--brand); color:#fff; }
-  .hint { margin:18px 0 0; font-size:13px; color:var(--fg2); }
-  .hint a { color:var(--brand); font-weight:700; text-decoration:none; }
-  .hidden { display:none !important; }
+  :root {
+    color-scheme: light dark;
+    --bg: #eef1ff;
+    --bg-a: rgba(139, 123, 255, 0.22);
+    --bg-b: rgba(76, 125, 255, 0.18);
+    --bg-c: rgba(16, 185, 129, 0.10);
+    --card: rgba(255, 255, 255, 0.78);
+    --card-bd: rgba(15, 23, 42, 0.08);
+    --card-hi: rgba(255, 255, 255, 0.92);
+    --fg: #0b1020;
+    --fg2: #525d73;
+    --fg3: #7c879d;
+    --pill-bg: rgba(15, 23, 42, 0.045);
+    --pill-bd: rgba(15, 23, 42, 0.07);
+    --brand: #4C7DFF;
+    --brand2: #8b7bff;
+    --ok: #059669;
+    --err: #e11d48;
+    --shadow: 0 30px 70px -20px rgba(30, 41, 82, 0.18), 0 8px 24px -10px rgba(30, 41, 82, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070912;
+      --bg-a: rgba(139, 123, 255, 0.20);
+      --bg-b: rgba(76, 125, 255, 0.16);
+      --bg-c: rgba(16, 185, 129, 0.10);
+      --card: rgba(17, 22, 38, 0.76);
+      --card-bd: rgba(148, 163, 184, 0.14);
+      --card-hi: rgba(255, 255, 255, 0.06);
+      --fg: #f3f6fc;
+      --fg2: #9ba6be;
+      --fg3: #6e7991;
+      --pill-bg: rgba(255, 255, 255, 0.04);
+      --pill-bd: rgba(148, 163, 184, 0.12);
+      --ok: #10b981;
+      --err: #fb7185;
+      --shadow: 0 34px 90px -24px rgba(0, 0, 0, 0.72), 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; color: var(--fg);
+    background:
+      radial-gradient(640px 420px at 15% 18%, var(--bg-a), transparent 65%),
+      radial-gradient(680px 460px at 86% 24%, var(--bg-b), transparent 65%),
+      radial-gradient(560px 380px at 52% 90%, var(--bg-c), transparent 65%),
+      var(--bg);
+  }
+  .wrap { width: 100%; max-width: 460px; animation: cardIn .55s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes cardIn { from { opacity: .92; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .card {
+    position: relative; background: var(--card);
+    backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid var(--card-bd); border-radius: 30px; padding: 36px 32px 30px;
+    text-align: center; box-shadow: var(--shadow), inset 0 1px 0 var(--card-hi); overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--brand2), var(--brand), var(--ok)); opacity: .9;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 11px; margin-bottom: 28px; user-select: none; }
+  .brand img { width: 34px; height: 34px; filter: drop-shadow(0 6px 16px rgba(76,125,255,.34)); }
+  .brand span { font-size: 17px; font-weight: 800; letter-spacing: .14em; color: var(--fg); }
+  .orb {
+    width: 78px; height: 78px; margin: 0 auto 22px; border-radius: 26px;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, rgba(16,185,129,.20), rgba(5,150,105,.10));
+    border: 1px solid rgba(16,185,129,.34); color: var(--ok);
+    box-shadow: 0 12px 32px -8px rgba(16,185,129,.38);
+    animation: pop .45s cubic-bezier(.34,1.56,.64,1);
+  }
+  .orb.warn {
+    background: linear-gradient(145deg, rgba(225,29,72,.18), rgba(225,29,72,.08));
+    border-color: rgba(225,29,72,.32); color: var(--err);
+    box-shadow: 0 12px 32px -8px rgba(225,29,72,.30);
+  }
+  .orb svg { width: 34px; height: 34px; }
+  @keyframes pop { 0% { transform: scale(.84); } 100% { transform: scale(1); } }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -.025em; margin: 0 0 10px; line-height: 1.25; }
+  p.desc { font-size: 14.5px; line-height: 1.62; color: var(--fg2); max-width: 360px; margin: 0 auto 24px; }
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 22px;
+    padding: 8px; border-radius: 16px; background: var(--pill-bg); border: 1px solid var(--pill-bd);
+  }
+  .step {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 6px; border-radius: 11px; font-size: 12px; font-weight: 600; color: var(--fg3);
+  }
+  .step svg { width: 14px; height: 14px; flex-shrink: 0; opacity: .72; }
+  .step.done { color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+  .step.done svg { opacity: 1; }
+  .step.err { color: var(--err); background: color-mix(in srgb, var(--err) 11%, transparent); }
+  .step.err svg { opacity: 1; }
+  a.btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 48px; padding: 0 24px; border-radius: 14px; font-size: 14.5px; font-weight: 700;
+    text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--brand2), var(--brand));
+    box-shadow: 0 10px 24px -8px rgba(76,125,255,.52); transition: transform .16s ease, box-shadow .2s ease;
+  }
+  a.btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -8px rgba(76,125,255,.6); }
+  .hint { margin: 16px 0 0; font-size: 13px; color: var(--fg2); }
+  .hint a { color: var(--brand); font-weight: 700; text-decoration: none; }
+  .foot { margin-top: 16px; font-size: 12.5px; color: var(--fg3); display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .foot svg { width: 13px; height: 13px; opacity: .85; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
-  <main class="box">
-    <img class="mark" src="/icon.svg" alt="NEXUS" width="56" height="56"/>
-    <div id="ok" class="hidden">
-      <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-      <h1 id="ok-title">Giriş tamamlandı</h1>
-      <p id="ok-text">NEXUS uygulaması açılıyor. Açılmazsa aşağıdaki düğmeye dokun.</p>
-      <a class="btn" id="open-app" href="nexus://auth">NEXUS’u aç</a>
-      <p class="hint"><span id="no-app">Uygulama yüklü değil mi?</span> <a href="/tr/#downloads" id="download-link">Android sürümünü indir</a></p>
-    </div>
-    <div id="fail" class="hidden">
-      <div class="badge warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
-      <h1 id="fail-title">Giriş tamamlanamadı</h1>
-      <p id="fail-text">Bağlantının süresi dolmuş olabilir. NEXUS’a dönüp yeniden dene.</p>
-      <a class="btn" href="nexus://auth">NEXUS’a dön</a>
+  <main class="wrap">
+    <section class="card" aria-live="polite">
+      <div class="brand">
+        <img src="/icon.svg" alt="NEXUS" width="34" height="34"/>
+        <span>NEXUS</span>
+      </div>
+      <div id="ok" class="hidden">
+        <div class="orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h1 id="ok-title">Giriş tamamlandı</h1>
+        <p class="desc" id="ok-text">NEXUS uygulaması açılıyor. Açılmazsa aşağıdaki düğmeye dokun.</p>
+        <div class="steps" role="list">
+          <div class="step done" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg><span id="ok-s1">Google</span></div>
+          <div class="step done" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span id="ok-s2">Aktarım</span></div>
+          <div class="step done" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span id="ok-s3">Uygulama</span></div>
+        </div>
+        <a class="btn" id="open-app" href="nexus://auth">NEXUS’u aç</a>
+        <p class="hint"><span id="no-app">Uygulama yüklü değil mi?</span> <a href="/tr/#downloads" id="download-link">Android sürümünü indir</a></p>
+      </div>
+      <div id="fail" class="hidden">
+        <div class="orb warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h1 id="fail-title">Giriş tamamlanamadı</h1>
+        <p class="desc" id="fail-text">Bağlantının süresi dolmuş olabilir. NEXUS’a dönüp yeniden dene.</p>
+        <div class="steps" role="list">
+          <div class="step done" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg><span id="fl-s1">Google</span></div>
+          <div class="step err" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span id="fl-s2">Aktarım</span></div>
+          <div class="step" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span id="fl-s3">Uygulama</span></div>
+        </div>
+        <a class="btn" id="back-app" href="nexus://auth">NEXUS’a dön</a>
+      </div>
+    </section>
+    <div class="foot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span id="sec-note">Güvenli yönlendirme · Giriş bilgisi tarayıcı geçmişine kaydedilmez</span>
     </div>
   </main>
   <script>
@@ -4645,6 +4847,9 @@ function renderAppAuth() {
       document.documentElement.lang = tr ? 'tr' : 'en';
       function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
       function show(id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); }
+      set('sec-note', tr ? 'Güvenli yönlendirme · Giriş bilgisi tarayıcı geçmişine kaydedilmez' : 'Secure redirect · Sign-in data is never stored in browser history');
+      set('ok-s1', 'Google'); set('ok-s2', tr ? 'Aktarım' : 'Transfer'); set('ok-s3', tr ? 'Uygulama' : 'App');
+      set('fl-s1', 'Google'); set('fl-s2', tr ? 'Aktarım' : 'Transfer'); set('fl-s3', tr ? 'Uygulama' : 'App');
 
       var hash = location.hash && location.hash.length > 1 ? location.hash.slice(1) : '';
       var query = location.search && location.search.length > 1 ? location.search.slice(1) : '';
@@ -4660,6 +4865,7 @@ function renderAppAuth() {
       if (hasToken) {
         show('ok');
         if (tr) {
+          document.title = 'NEXUS — Giriş tamamlandı';
           set('ok-title', 'Giriş tamamlandı');
           set('ok-text', 'NEXUS uygulaması açılıyor. Açılmazsa aşağıdaki düğmeye dokun.');
           set('open-app', 'NEXUS’u aç');
@@ -4667,6 +4873,7 @@ function renderAppAuth() {
           set('download-link', 'Android sürümünü indir');
           document.getElementById('download-link').href = '/tr/#downloads';
         } else {
+          document.title = 'NEXUS — Signed in';
           set('ok-title', 'Signed in');
           set('ok-text', 'Opening the NEXUS app. If it does not open, tap the button below.');
           set('open-app', 'Open NEXUS');
@@ -4683,11 +4890,15 @@ function renderAppAuth() {
 
       show('fail');
       if (tr) {
+        document.title = 'NEXUS — Giriş tamamlanamadı';
         set('fail-title', 'Giriş tamamlanamadı');
         set('fail-text', 'Bağlantının süresi dolmuş olabilir. NEXUS’a dönüp yeniden dene.');
+        set('back-app', 'NEXUS’a dön');
       } else {
+        document.title = 'NEXUS — Sign-in failed';
         set('fail-title', 'Sign-in failed');
         set('fail-text', 'The link may have expired. Go back to NEXUS and try again.');
+        set('back-app', 'Return to NEXUS');
       }
       if (error) {
         var desc = params.get('error_description') || error;

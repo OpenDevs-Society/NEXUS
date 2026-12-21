@@ -65,10 +65,10 @@
 </div>
 <div>
 <button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" onclick="toggleFaq(this)">
-<span class="font-semibold pr-3">NEXUS AI puanları nedir?</span>
+<span class="font-semibold pr-3">NEXUS AI yanıt hakkı nedir?</span>
 <i class="w-5 h-5 text-slate-300 dark:text-slate-500 transition-transform flex-shrink-0" data-lucide="chevron-down"></i>
 </button>
-<p class="hidden px-5 pb-5 text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500">NEXUS AI ile yaptığınız her görüşme puan kullanır. Puanlar her gün yenilenir.</p>
+<p class="hidden px-5 pb-5 text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500">NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.</p>
 </div>
 <div>
 <button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" onclick="toggleFaq(this)">
@@ -116,6 +116,40 @@
 </div>
 <h3 class="font-bold text-lg mb-1">Teşekkürler!</h3>
 <p class="text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500">E-posta uygulamanda mesajın hazır; gönderdiğinde bize ulaşır. NEXUS'u birlikte daha iyi yapıyoruz.</p>
+</section>
+<!-- Quick Help Shortcuts -->
+<h2 class="text-lg font-bold mt-8 mb-3">Hızlı Yardım</h2>
+<section class="bg-white dark:bg-slate-800 rounded-3xl menu-container-shadow divide-y divide-slate-50 dark:divide-slate-700/50 overflow-hidden" data-purpose="quick-help-links">
+<a href="nexus-home-network.html" class="flex items-center justify-between p-4 active:bg-slate-50 dark:active:bg-slate-700/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-700/60 flex items-center justify-center text-[#4C7DFF] flex-shrink-0"><i class="w-5 h-5" data-lucide="wifi"></i></div>
+<div>
+<div class="font-semibold text-sm text-slate-800 dark:text-white">Ev Ağı</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Bağlantı ve yerel ağ ayarlarını kontrol et</div>
+</div>
+</div>
+<i class="w-5 h-5 text-slate-300 dark:text-slate-500 flex-shrink-0" data-lucide="chevron-right"></i>
+</a>
+<a href="nexus-settings.html#backup-settings" class="flex items-center justify-between p-4 active:bg-slate-50 dark:active:bg-slate-700/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-700/60 flex items-center justify-center text-[#4C7DFF] flex-shrink-0"><i class="w-5 h-5" data-lucide="hard-drive-download"></i></div>
+<div>
+<div class="font-semibold text-sm text-slate-800 dark:text-white">Yedekle ve Geri Yükle</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Cihaz ve ayar yedeğini yönet</div>
+</div>
+</div>
+<i class="w-5 h-5 text-slate-300 dark:text-slate-500 flex-shrink-0" data-lucide="chevron-right"></i>
+</a>
+<a href="nexus-settings.html#error-log-settings" class="flex items-center justify-between p-4 active:bg-slate-50 dark:active:bg-slate-700/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-700/60 flex items-center justify-center text-[#4C7DFF] flex-shrink-0"><i class="w-5 h-5" data-lucide="bug"></i></div>
+<div>
+<div class="font-semibold text-sm text-slate-800 dark:text-white">Hata Raporu</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Anonim hata paylaşımı ve günlükler</div>
+</div>
+</div>
+<i class="w-5 h-5 text-slate-300 dark:text-slate-500 flex-shrink-0" data-lucide="chevron-right"></i>
+</a>
 </section>
 </main>
 <!-- END: MainContent -->
@@ -168,7 +202,7 @@
       } else if (t.indexOf('cihazı ekle') !== -1 || t.indexOf('yeni cihazı') !== -1 || t.indexOf('qr') !== -1) {
         reply = 'Ana ekranın sağ üstündeki + butonuna dokun, "Tara" ile QR kodu okut ya da kurulum kodunu elle gir.';
       } else if (t.indexOf('puan') !== -1 || t.indexOf('limit') !== -1 || t.indexOf('abonelik') !== -1) {
-        reply = 'NEXUS AI puanların her gün yenilenir; şu an tüm özellikler ücretsiz.';
+        reply = 'NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.';
       } else if (t.indexOf('güvenli') !== -1 || t.indexOf('veri') !== -1 || t.indexOf('gizlilik') !== -1) {
         reply = "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin senkronize edilir; AI sohbetinde mesajın ve gerekli cihaz durumları AI servisine iletilir. İsteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan bildirim özeti yalnızca seçtiğin kanala gider.";
       } else if (t.indexOf('teşekk') !== -1 || t.indexOf('tamam') !== -1 || t.indexOf('oldu') !== -1) {

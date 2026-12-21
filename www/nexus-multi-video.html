@@ -51,9 +51,16 @@
       </section>
 
       <!-- Not: uygulama içinde video akışı yok; dürüst bilgi -->
-      <p class="text-center text-xs text-slate-400 px-6 pt-2 leading-relaxed">
-        Bu ekranda kamera cihazlarının gerçek durumu listelenir. Anlık görüntü verebilen kameralarda yavaş canlı görünüm sunulur; RTSP akışı için cihazının kendi uygulamasını kullanabilirsin.
-      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2" style="grid-column: 1 / -1;">
+        <a href="nexus-pair.html" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-start gap-3 active:scale-[0.99] transition-transform">
+          <span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center shrink-0"><i data-lucide="camera" class="w-5 h-5"></i></span>
+          <div><p class="text-sm font-bold text-slate-900">Uyumlu Kamera Ekleme</p><p class="text-xs text-slate-500 mt-0.5 leading-snug">Aynı Wi-Fi ağındaki desteklenen kameraları Cihaz Ekle bölümünden tanımlayabilirsin.</p></div>
+        </a>
+        <a href="nexus-privacy-mode.html" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-start gap-3 active:scale-[0.99] transition-transform">
+          <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"><i data-lucide="eye-off" class="w-5 h-5"></i></span>
+          <div><p class="text-sm font-bold text-slate-900">Gizlilik Modu</p><p class="text-xs text-slate-500 mt-0.5 leading-snug">Evdeyken kameralarını tek yerden kapatıp açabilirsin; canlı akış her zaman cihazın uygulamasında kalır.</p></div>
+        </a>
+      </div>
     </main>
 
   </div>

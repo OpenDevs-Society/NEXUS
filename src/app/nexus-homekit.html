@@ -73,7 +73,7 @@
     <main class="flex-grow px-5 pt-4 pb-10">
       <!-- Dürüst durum: masaüstünde yerleşik köprü var, web/telefonda yok -->
       <section
-        class="bg-white rounded-3xl menu-container-shadow p-5 mb-5"
+        class="bg-white rounded-3xl menu-container-shadow p-5 mb-5 flex flex-col h-full"
         data-purpose="bridge-status"
       >
         <div class="flex items-center gap-4 mb-4">
@@ -90,12 +90,32 @@
             </p>
           </div>
         </div>
-        <div class="hidden" data-purpose="kit-hero-desktop-wrap">
+        <div class="hidden flex-1 flex flex-col" data-purpose="kit-hero-desktop-wrap">
           <p class="text-sm text-slate-600 leading-relaxed" data-purpose="kit-hero-desktop">
             NEXUS, cihazlarına doğrudan kendi uygulamasından erişir;
             <strong>masaüstü sürümünde</strong> yerleşik bir HomeKit köprüsü Apple Ev'e gerçek
-            aksesuar yayınlar (aşağıdaki panelden başlat). Web/telefon sürümünde köprü yoktur.
+            aksesuar yayınlar. Web ve telefon sürümünde köprü yoktur.
           </p>
+          <ul class="mt-4 pt-4 space-y-2.5 text-sm text-slate-600 border-t border-slate-100">
+            <li class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-4 h-4" data-lucide="wifi"></i></span>
+              <span>Telefonun ve bilgisayarın aynı Wi-Fi ağında olmalı.</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-4 h-4" data-lucide="lightbulb"></i></span>
+              <span>Açma/kapama ve ışık parlaklığı doğrudan cihaza iletilir.</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-4 h-4" data-lucide="shield-check"></i></span>
+              <span>Bir kez kurulum koduyla eşleştirince kalıcı olarak çalışır.</span>
+            </li>
+          </ul>
+          <a
+            href="nexus-services.html"
+            class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#4C7DFF]"
+          >
+            <i class="w-4 h-4" data-lucide="plug"></i>Home Assistant köprüsüne göz at
+          </a>
         </div>
         <p class="text-sm text-slate-600 leading-relaxed" data-purpose="kit-hero-mobile">
           NEXUS, cihazlarına doğrudan kendi uygulamasından erişir; telefon/web sürümünde HomeKit
@@ -173,11 +193,25 @@
             <span class="min-w-0 flex-1"><span class="block text-sm font-bold leading-tight">Üçüncü Taraf Hizmetler</span><span class="block text-xs text-slate-500 mt-0.5">Home Assistant ve bağlı servisleri yönet</span></span>
             <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
           </a>
-          <a href="nexus-siri-shortcuts.html" class="bg-white rounded-2xl menu-container-shadow p-4 flex items-center gap-3 active:scale-[0.98] transition-transform">
+          <a id="kit-siri-card" href="nexus-siri-shortcuts.html" class="bg-white rounded-2xl menu-container-shadow p-4 flex items-center gap-3 active:scale-[0.98] transition-transform">
             <span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-5 h-5" data-lucide="mic"></i></span>
             <span class="min-w-0 flex-1"><span class="block text-sm font-bold leading-tight">Siri Kısayolları</span><span class="block text-xs text-slate-500 mt-0.5">Senaryolarını iPhone'da sesle çalıştır</span></span>
             <i class="w-4 h-4 text-slate-400 flex-shrink-0" data-lucide="chevron-right"></i>
           </a>
+          <script>
+            (function () {
+              var ua = navigator.userAgent || '';
+              var isiOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+              try {
+                var cap = window.Capacitor;
+                if (cap && typeof cap.getPlatform === 'function' && cap.getPlatform() === 'ios') isiOS = true;
+              } catch (e) {}
+              if (!isiOS) {
+                var card = document.getElementById('kit-siri-card');
+                if (card) card.remove();
+              }
+            })();
+          </script>
           <a href="nexus-home-network.html" class="bg-white rounded-2xl menu-container-shadow p-4 flex items-center gap-3 active:scale-[0.98] transition-transform">
             <span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-5 h-5" data-lucide="wifi"></i></span>
             <span class="min-w-0 flex-1"><span class="block text-sm font-bold leading-tight">Ev Ağı</span><span class="block text-xs text-slate-500 mt-0.5">Yerel ağdaki cihazların erişimini kontrol et</span></span>

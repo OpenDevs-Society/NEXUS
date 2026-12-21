@@ -1456,9 +1456,31 @@
         if (!d) {
           document.getElementById("device-title").textContent = "Cihaz";
           main.innerHTML =
-            '<div class="nx-empty mt-10"><p class="text-base font-bold">Cihaz bulunamadı</p>' +
-            '<p class="text-sm text-slate-500 mt-1 dark:text-slate-300">Kaldırılmış ya da başka bir hesapta olabilir.</p>' +
-            '<a href="nexus-home.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfaya dön</a></div>';
+            '<div class="nx-dev-notfound space-y-5">' +
+              '<div class="nx-empty nx-empty--hero">' +
+                '<div class="nx-empty__icon" aria-hidden="true"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/></svg></div>' +
+                '<p class="nx-empty__title">Cihaz bulunamadı</p>' +
+                '<p class="nx-empty__text">Kaldırılmış ya da başka bir hesapta olabilir. Ana sayfaya dönebilir veya yeni cihaz ekleyebilirsin.</p>' +
+                '<div class="nx-empty__actions">' +
+                  '<a href="nexus-home.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfaya dön</a>' +
+                  '<a href="nexus-pair.html" class="nx-empty__secondary inline-flex items-center gap-1.5"><i class="w-4 h-4 shrink-0" data-lucide="plus"></i>Cihaz Ekle</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="nx-dev-notfound-grid">' +
+                '<a href="nexus-pair.html" class="nx-dev-nf-card">' +
+                  '<span class="nx-dev-nf-ico" style="background:rgba(76,125,255,0.12);color:#4C7DFF;"><i class="w-5 h-5" data-lucide="circle-plus"></i></span>' +
+                  '<div><strong>Cihaz Ekle</strong><span>Home Assistant, yerel ağ veya katalogdan yeni cihaz bağla.</span></div>' +
+                '</a>' +
+                '<a href="nexus-home-network.html" class="nx-dev-nf-card">' +
+                  '<span class="nx-dev-nf-ico" style="background:rgba(16,185,129,0.12);color:#10b981;"><i class="w-5 h-5" data-lucide="wifi"></i></span>' +
+                  '<div><strong>Ev Ağı</strong><span>Yerel ağındaki bağlı cihazların erişim durumunu kontrol et.</span></div>' +
+                '</a>' +
+                '<a href="nexus-logs.html" class="nx-dev-nf-card">' +
+                  '<span class="nx-dev-nf-ico" style="background:rgba(245,158,11,0.14);color:#f59e0b;"><i class="w-5 h-5" data-lucide="scroll-text"></i></span>' +
+                  '<div><strong>Günlükler</strong><span>Son cihaz işlemlerini ve bağlantı kayıtlarını incele.</span></div>' +
+                '</a>' +
+              '</div>' +
+            '</div>';
           bar.classList.add("hidden");
           if (typeof lucide !== "undefined") lucide.createIcons();
           return;

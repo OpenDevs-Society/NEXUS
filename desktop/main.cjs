@@ -1206,88 +1206,398 @@ function startGoogleAuth(customUrl) {
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>NEXUS — Giriş Başarılı</title>
+  <title>NEXUS — Giriş</title>
+  <meta name="robots" content="noindex, nofollow"/>
   <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #eef1ff;
+      --bg-a: rgba(139, 123, 255, 0.22);
+      --bg-b: rgba(76, 125, 255, 0.18);
+      --bg-c: rgba(16, 185, 129, 0.10);
+      --card: rgba(255, 255, 255, 0.78);
+      --card-bd: rgba(15, 23, 42, 0.08);
+      --card-hi: rgba(255, 255, 255, 0.9);
+      --fg: #0b1020;
+      --fg2: #525d73;
+      --fg3: #7c879d;
+      --pill-bg: rgba(15, 23, 42, 0.045);
+      --pill-bd: rgba(15, 23, 42, 0.07);
+      --brand: #4C7DFF;
+      --brand2: #8b7bff;
+      --ok: #059669;
+      --err: #e11d48;
+      --shadow: 0 30px 70px -20px rgba(30, 41, 82, 0.18), 0 8px 24px -10px rgba(30, 41, 82, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070912;
+        --bg-a: rgba(139, 123, 255, 0.20);
+        --bg-b: rgba(76, 125, 255, 0.16);
+        --bg-c: rgba(16, 185, 129, 0.10);
+        --card: rgba(17, 22, 38, 0.76);
+        --card-bd: rgba(148, 163, 184, 0.14);
+        --card-hi: rgba(255, 255, 255, 0.06);
+        --fg: #f3f6fc;
+        --fg2: #9ba6be;
+        --fg3: #6e7991;
+        --pill-bg: rgba(255, 255, 255, 0.04);
+        --pill-bd: rgba(148, 163, 184, 0.12);
+        --ok: #10b981;
+        --err: #fb7185;
+        --shadow: 0 34px 90px -24px rgba(0, 0, 0, 0.72), 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+      }
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--fg);
+      background:
+        radial-gradient(640px 420px at 15% 18%, var(--bg-a), transparent 65%),
+        radial-gradient(680px 460px at 86% 24%, var(--bg-b), transparent 65%),
+        radial-gradient(560px 380px at 52% 90%, var(--bg-c), transparent 65%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+      animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0.92; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card {
+      position: relative;
+      background: var(--card);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--card-bd);
+      border-radius: 30px;
+      padding: 36px 32px 30px;
+      text-align: center;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--card-hi);
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand2), var(--brand), var(--ok));
+      opacity: 0.9;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 28px;
+      user-select: none;
+    }
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 6px 16px rgba(76, 125, 255, 0.34));
+    }
+    .brand span {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--fg);
+    }
+    .orb {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 22px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(139, 123, 255, 0.16), rgba(76, 125, 255, 0.12));
+      border: 1px solid rgba(76, 125, 255, 0.24);
+      color: var(--brand);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .orb.is-ok {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.20), rgba(5, 150, 105, 0.10));
+      border-color: rgba(16, 185, 129, 0.34);
+      color: var(--ok);
+      box-shadow: 0 12px 32px -8px rgba(16, 185, 129, 0.38);
+      animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .orb.is-err {
+      background: linear-gradient(145deg, rgba(225, 29, 72, 0.18), rgba(225, 29, 72, 0.08));
+      border-color: rgba(225, 29, 72, 0.32);
+      color: var(--err);
+      box-shadow: 0 12px 32px -8px rgba(225, 29, 72, 0.30);
+    }
+    @keyframes pop {
+      0% { transform: scale(0.84); }
+      100% { transform: scale(1); }
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(76, 125, 255, 0.2);
+      border-top-color: var(--brand);
+      border-right-color: var(--brand2);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    p.desc {
+      color: var(--fg2);
+      font-size: 14.5px;
+      line-height: 1.62;
+      max-width: 360px;
+      margin: 0 auto 24px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-bd);
+    }
+    .step {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg3);
+      transition: all 0.3s ease;
     }
-    .card {
-      background: #1e293b;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 24px;
-      padding: 40px 32px;
-      text-align: center;
-      max-width: 440px;
-      width: 100%;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    .step svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.72;
     }
-    .icon {
-      width: 64px;
-      height: 64px;
-      background: rgba(76, 125, 255, 0.15);
-      color: #4C7DFF;
-      border-radius: 20px;
+    .step.done {
+      color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 10%, transparent);
+    }
+    .step.done svg { opacity: 1; }
+    .step.active {
+      color: var(--brand);
+      background: color-mix(in srgb, var(--brand) 12%, transparent);
+    }
+    .step.active svg {
+      opacity: 1;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .step.err {
+      color: var(--err);
+      background: color-mix(in srgb, var(--err) 11%, transparent);
+    }
+    .step.err svg { opacity: 1; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 20px;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 14px;
+      border: 0;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand2), var(--brand));
+      box-shadow: 0 10px 24px -8px rgba(76, 125, 255, 0.52);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
-    h1 { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
-    p { color: #94a3b8; font-size: 15px; line-height: 1.5; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -8px rgba(76, 125, 255, 0.6); }
+    .btn:active { transform: translateY(0); }
+    .btn.hidden { display: none; }
+    .foot {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--fg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .foot svg { width: 13px; height: 13px; opacity: 0.85; }
+    .sub-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--fg3);
+      min-height: 16px;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="icon" id="oauth-icon">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  <main class="wrap">
+    <section class="card" aria-live="polite">
+      <div class="brand">
+        <svg viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="nxg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8b7bff"/><stop offset="0.55" stop-color="#5b8dff"/><stop offset="1" stop-color="#8b7bff"/>
+            </linearGradient>
+            <linearGradient id="nxs" x1="256" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffffff" stop-opacity="0.30"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="144" fill="url(#nxg)"/>
+          <rect width="512" height="512" rx="144" fill="url(#nxs)"/>
+          <rect x="24" y="24" width="464" height="464" rx="136" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="12"/>
+          <path d="M168 360V168L344 360V168" fill="none" stroke="#ffffff" stroke-width="41.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>NEXUS</span>
+      </div>
+
+      <div class="orb" id="oauth-icon">
+        <div class="spinner" aria-hidden="true"></div>
+      </div>
+
+      <h1 id="oauth-title">Giriş doğrulanıyor…</h1>
+      <p class="desc" id="oauth-msg">Google hesabın NEXUS masaüstü uygulamasına güvenle aktarılıyor.</p>
+
+      <div class="steps" role="list">
+        <div class="step done" id="st-1" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg><span id="st-1-t">Google</span></div>
+        <div class="step active" id="st-2" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg><span id="st-2-t">Aktarım</span></div>
+        <div class="step" id="st-3" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span id="st-3-t">Masaüstü</span></div>
+      </div>
+
+      <button type="button" class="btn hidden" id="oauth-close">Bu sekmeyi kapat</button>
+      <p class="sub-hint" id="oauth-hint"></p>
+    </section>
+
+    <div class="foot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span id="oauth-sec">Güvenli yerel bağlantı · Oturum yalnızca cihazına aktarılır</span>
     </div>
-    <h1 id="oauth-title">Giriş doğrulanıyor…</h1>
-    <p id="oauth-msg">Oturum NEXUS masaüstü uygulamasına aktarılıyor.</p>
-  </div>
+  </main>
+
   <script>
     (function() {
+      var tr = /^tr\\b/i.test(navigator.language || "");
+      document.documentElement.lang = tr ? "tr" : "en";
+      var L = tr ? {
+        titleInit: "Giriş doğrulanıyor…",
+        msgInit: "Google hesabın NEXUS masaüstü uygulamasına güvenle aktarılıyor.",
+        titleOk: "Giriş başarılı!",
+        msgOk: "Hesabın NEXUS masaüstü uygulamasına bağlandı. Uygulama penceresine dönebilirsin.",
+        hintOk: "Bu sekme birkaç saniye içinde otomatik kapanır.",
+        closeBtn: "Bu sekmeyi kapat",
+        st1: "Google", st2: "Aktarım", st3: "Masaüstü",
+        sec: "Güvenli yerel bağlantı · Oturum yalnızca cihazına aktarılır",
+        errNoTokenT: "Oturum bilgisi alınamadı",
+        errNoTokenM: "Tarayıcı dönüşünde giriş bilgisi bulunamadı. NEXUS masaüstü uygulamasına dönüp yeniden deneyebilirsin.",
+        errFailT: "Giriş tamamlanamadı",
+        errFailM: "Google ile giriş iptal edilmiş veya süresi dolmuş olabilir. NEXUS uygulamasına dönüp yeniden dene.",
+        errConnectT: "Uygulamaya ulaşılamadı",
+        errConnectM: "NEXUS masaüstü uygulaması açıkken girişi yeniden başlat."
+      } : {
+        titleInit: "Verifying sign-in…",
+        msgInit: "Securely connecting your Google account to the NEXUS desktop app.",
+        titleOk: "You’re signed in!",
+        msgOk: "Your account is connected to the NEXUS desktop app. You can return to the app window.",
+        hintOk: "This tab will close automatically in a moment.",
+        closeBtn: "Close this tab",
+        st1: "Google", st2: "Transfer", st3: "Desktop",
+        sec: "Secure local handoff · Session is transferred only to your device",
+        errNoTokenT: "Sign-in data missing",
+        errNoTokenM: "No sign-in information was returned. Go back to the NEXUS desktop app and try again.",
+        errFailT: "Sign-in couldn’t be completed",
+        errFailM: "Google sign-in may have been canceled or expired. Return to NEXUS and try again.",
+        errConnectT: "Couldn’t reach NEXUS",
+        errConnectM: "Make sure the NEXUS desktop app is open and start sign-in again."
+      };
+
       var h = document.getElementById("oauth-title");
       var p = document.getElementById("oauth-msg");
       var ic = document.getElementById("oauth-icon");
+      var hint = document.getElementById("oauth-hint");
+      var btn = document.getElementById("oauth-close");
+      var st2 = document.getElementById("st-2");
+      var st3 = document.getElementById("st-3");
+      var sec = document.getElementById("oauth-sec");
+
+      document.title = "NEXUS — " + (tr ? "Giriş" : "Sign In");
+      if (h) h.textContent = L.titleInit;
+      if (p) p.textContent = L.msgInit;
+      if (sec) sec.textContent = L.sec;
+      if (btn) {
+        btn.textContent = L.closeBtn;
+        btn.addEventListener("click", function() { window.close(); });
+      }
+      document.getElementById("st-1-t").textContent = L.st1;
+      document.getElementById("st-2-t").textContent = L.st2;
+      document.getElementById("st-3-t").textContent = L.st3;
+
+      var CHECK_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+      var ERR_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>';
+
       function fail(title, msg) {
         if (h) h.textContent = title;
         if (p) p.textContent = msg;
-        if (ic) {
-          ic.style.background = "rgba(239, 68, 68, 0.15)";
-          ic.style.color = "#ef4444";
-        }
+        if (ic) { ic.className = "orb is-err"; ic.innerHTML = ERR_SVG; }
+        if (st2) st2.className = "step err";
+        if (st3) st3.className = "step";
+        if (hint) hint.textContent = "";
       }
+
       var raw = (location.hash ? location.hash.slice(1) : "") || (location.search ? location.search.slice(1) : "");
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
       if (!raw) {
-        fail("Oturum bilgisi alınamadı", "Tarayıcı dönüşünde belirteç bulunamadı. NEXUS masaüstü uygulamasına dönüp yeniden deneyin.");
+        fail(L.errNoTokenT, L.errNoTokenM);
         return;
       }
       var hasError = /(?:^|&)error=/.test(raw) && !/(?:^|&)access_token=/.test(raw);
       if (hasError) {
-        fail("Giriş Tamamlanamadı", "NEXUS masaüstü uygulamasına dönüp yeniden deneyebilirsiniz.");
+        fail(L.errFailT, L.errFailM);
       }
       fetch("/__oauth_token?" + raw)
         .then(function(res) { return res.json(); })
         .then(function(data) {
           if (hasError) return;
           if (data && data.delivered) {
-            if (h) h.textContent = "Giriş Başarılı!";
-            if (p) p.textContent = "NEXUS masaüstü uygulamasına aktarıldı. Bu sekmeyi kapatabilirsin.";
-            setTimeout(function() { window.close(); }, 1200);
+            if (h) h.textContent = L.titleOk;
+            if (p) p.textContent = L.msgOk;
+            if (hint) hint.textContent = L.hintOk;
+            if (ic) { ic.className = "orb is-ok"; ic.innerHTML = CHECK_SVG; }
+            if (st2) st2.className = "step done";
+            if (st3) st3.className = "step done";
+            if (btn) btn.classList.remove("hidden");
+            document.title = "NEXUS — " + L.titleOk;
+            setTimeout(function() { window.close(); }, 1800);
           } else {
-            fail("Oturum aktarılamadı", "Google dönüşü beklenen belirteci taşımıyor. Yeniden giriş yapmayı deneyin.");
+            fail(L.errNoTokenT, L.errNoTokenM);
           }
         })
         .catch(function() {
-          fail("Uygulamaya bağlanılamadı", "NEXUS masaüstü uygulaması açıkken girişi yeniden başlatın.");
+          fail(L.errConnectT, L.errConnectM);
         });
     })();
   </script>

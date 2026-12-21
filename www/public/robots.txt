@@ -138,4 +138,4 @@ Disallow: /zu/login
 Disallow: /zu/light
 Disallow: /app-auth.html
 
-Sitemap: https://nexus-smarthome.pages.dev/sitemap.xml
+Sitemap: https://nexus-ai.app/sitemap.xml

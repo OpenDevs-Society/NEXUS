@@ -140,7 +140,15 @@
           return '<span class="nx-empty__chip">' + esc(t) + '</span>';
         }).join('') + '</div>'
       : '';
+    var guide = [
+      '<section class="nx-empty-guide" aria-label="Nasıl Çalışır?">',
+      '<div class="nx-empty-guide__card"><span class="nx-empty-guide__ico"><i data-lucide="plus-circle" class="w-4 h-4"></i></span><div><b>1. Cihazını ekle</b><span>Aynı Wi-Fi ağındaki uyumlu cihazları tanımla.</span></div></div>',
+      '<div class="nx-empty-guide__card"><span class="nx-empty-guide__ico"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></span><div><b>2. Tercihini belirle</b><span>Bu sayfa yalnızca gerçek cihaz verinle doldurulur.</span></div></div>',
+      '<div class="nx-empty-guide__card"><span class="nx-empty-guide__ico"><i data-lucide="sparkles" class="w-4 h-4"></i></span><div><b>3. Hızlıca yönet</b><span>Hazır olduğunda tüm kontroller burada açılır.</span></div></div>',
+      '</section>'
+    ].join('');
     main.innerHTML = [
+      '<div class="nx-empty-wrap">',
       '<section class="nx-empty nx-empty--page">',
       '<div class="nx-empty__icon" aria-hidden="true">',
       '<i data-lucide="' + String(config.icon).replace(/^lucide:/, '') + '" class="w-7 h-7"></i>',
@@ -149,7 +157,9 @@
       '<p class="nx-empty__text">' + config.text + '</p>',
       chips,
       '<a href="' + cta.href + '" class="nx-empty__cta"><i data-lucide="' + cta.icon + '" class="w-4 h-4"></i>' + cta.label + '</a>',
-      '</section>'
+      '</section>',
+      guide,
+      '</div>'
     ].join('');
     // Veri/cihaz yokken alttaki eylem düğmesi (Başlat, Bitir, Tamamla…) gösterilmez; dürüst adım "Cihaz ekle".
     Array.prototype.forEach.call(document.querySelectorAll('footer'), function (f) { f.remove(); });
@@ -187,9 +197,17 @@
       '<p class="text-xs font-medium text-slate-500 dark:text-slate-400">' + esc(st.text) + '</p></div>' + (rightHtml || '') + '</div>';
   }
 
-  function sectionHtml(title, rows, emptyText) {
-    return '<section class="space-y-3"><h3 class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">' + title + '</h3>' +
-      (rows.length ? rows.join('') : '<p class="text-sm text-slate-500 dark:text-slate-400 pl-1">' + emptyText + '</p>') + '</section>';
+  function sectionHtml(title, rows, emptyText, iconName, tintClass) {
+    var ico = iconName || 'info';
+    var tint = tintClass || 'bg-slate-100 dark:bg-slate-700/60 text-slate-500 dark:text-slate-300';
+    var body = rows.length
+      ? '<div class="space-y-3 flex-1">' + rows.join('') + '</div>'
+      : '<div class="flex-1 bg-white/95 dark:bg-slate-800/85 rounded-3xl p-5 nexus-shadow border border-white/60 dark:border-white/5 flex items-center gap-4">' +
+          '<div class="w-11 h-11 rounded-2xl ' + tint + ' flex items-center justify-center flex-shrink-0"><i data-lucide="' + ico + '" class="w-5 h-5"></i></div>' +
+          '<p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-snug">' + emptyText + '</p>' +
+        '</div>';
+    return '<div style="display:flex;flex-direction:column;gap:12px;"><h3 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">' + title + '</h3>' +
+      body + '</div>';
   }
 
   function renderLeaveSummary() {
@@ -204,11 +222,17 @@
       }
       if (kind === 'lock' || kind === 'contact' || kind === 'motion' || kind === 'alarm' || kind === 'camera') secRows.push(deviceRow(d, i, ''));
     });
-    main.innerHTML = '<div class="flex flex-col items-center text-center mt-2 mb-2"><h2 class="text-2xl font-extrabold tracking-tight">Çıkmadan önce</h2>' +
-      '<p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Cihazlarının son bilinen durumu. Okunmayan bir değer varsa "Durum okunmadı" yazar.</p></div>' +
-      '<div class="space-y-6">' +
-      sectionHtml('AÇIK GÖRÜNEN CİHAZLAR', openRows, 'Açık görünen cihaz yok.') +
-      sectionHtml('GÜVENLİK CİHAZLARI', secRows, 'Kilit, kapı sensörü veya kamera eklenmemiş.') + '</div>';
+    main.innerHTML = '<div class="max-w-4xl mx-auto w-full space-y-6">' +
+      '<div class="flex flex-col items-center text-center mt-2">' +
+        '<div class="w-14 h-14 rounded-2xl bg-[#4C7DFF]/12 text-[#4C7DFF] flex items-center justify-center mb-3"><i data-lucide="door-open" class="w-7 h-7"></i></div>' +
+        '<h2 class="text-2xl font-extrabold tracking-tight">Çıkmadan önce</h2>' +
+        '<p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1 max-w-md">Cihazlarının son bilinen durumu. Okunmayan bir değer varsa "Durum okunmadı" yazar.</p>' +
+      '</div>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">' +
+        sectionHtml('AÇIK GÖRÜNEN CİHAZLAR', openRows, 'Açık görünen cihaz yok.', 'power-off', 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400') +
+        sectionHtml('GÜVENLİK CİHAZLARI', secRows, 'Kilit, kapı sensörü veya kamera eklenmemiş.', 'shield', 'bg-[#4C7DFF]/10 text-[#4C7DFF]') +
+      '</div></div>';
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     Array.prototype.forEach.call(main.querySelectorAll('[data-off]'), function (b) {
       b.addEventListener('click', function () {
         try { NX.setField(parseInt(b.getAttribute('data-off'), 10), 'switch', false); } catch (e) {}

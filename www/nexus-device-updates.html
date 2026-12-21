@@ -67,6 +67,24 @@
       <section class="space-y-4">
         <h3 class="text-xl font-bold">Kontrol Geçmişi</h3>
         <div id="update-history" class="bg-white dark:bg-slate-900 rounded-[2rem] overflow-hidden shadow-nexus border border-slate-50 dark:border-slate-800"></div>
+        <div class="bg-white dark:bg-slate-900 rounded-[2rem] p-5 shadow-nexus border border-slate-50 dark:border-slate-800 space-y-3">
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white">Güvenli Güncelleme İpuçları</h4>
+          <ul class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+            <li class="flex items-center gap-2.5"><i data-lucide="wifi" class="w-4 h-4 text-[#4C7DFF] shrink-0"></i><span>Cihazların bu cihazla aynı Wi-Fi ağında olmalı.</span></li>
+            <li class="flex items-center gap-2.5"><i data-lucide="zap" class="w-4 h-4 text-emerald-500 shrink-0"></i><span>Güncelleme sırasında cihazın elektriğini kapatma.</span></li>
+          </ul>
+          <a href="nexus-home-network.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4C7DFF] pt-1">
+            <i data-lucide="wifi" class="w-3.5 h-3.5"></i>Ev Ağı durumunu kontrol et
+          </a>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-[2rem] p-5 shadow-nexus border border-slate-50 dark:border-slate-800 space-y-3">
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white">Desteklenen Güncelleme Protokolleri</h4>
+          <ul class="space-y-2.5 text-xs text-slate-500 dark:text-slate-400">
+            <li class="flex items-start gap-2.5"><i data-lucide="cpu" class="w-4 h-4 text-[#4C7DFF] shrink-0 mt-0.5"></i><span><strong class="text-slate-700 dark:text-slate-200">Shelly (Gen1 / Gen2):</strong> Sürüm bilgisi ve güncelleme durumu doğrudan yerel ağdan okunur.</span></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="home" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span><strong class="text-slate-700 dark:text-slate-200">Home Assistant:</strong> Bağlı cihazların durumu ve erişilebilirliği Ev Ağı üzerinden izlenir.</span></li>
+            <li class="flex items-start gap-2.5"><i data-lucide="smartphone" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i><span><strong class="text-slate-700 dark:text-slate-200">Katalog Cihazları:</strong> Sürüm yükseltmeleri üreticinin kendi uygulaması üzerinden yapılır.</span></li>
+          </ul>
+        </div>
       </section>
 
       <!-- "Otomatik kontrol bildirimi" anahtarı kaldırıldı: tercihi kaydediyordu ama hiçbir kod onu okumuyor,
@@ -163,18 +181,25 @@
       const list = document.getElementById('update-list');
       document.getElementById('device-total').textContent = devices.length + ' Cihaz';
 
+      const checkAllBtn = document.getElementById('check-all-btn');
+      const checkFooter = checkAllBtn ? checkAllBtn.closest('footer') : null;
+      const refreshBtn = document.getElementById('refresh-updates');
+
       if (!devices.length) {
-        list.innerHTML = '<div class="bg-white rounded-3xl p-5 shadow-nexus border border-slate-50 text-sm text-slate-500">Henüz kayıtlı cihaz yok. Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.</div>';
+        list.innerHTML = '<div class="nx-empty nx-empty--hero" style="padding:32px 24px;"><div class="nx-empty__icon" aria-hidden="true"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><p class="nx-empty__title">Henüz kayıtlı cihaz yok</p><p class="nx-empty__text">Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.</p><a href="nexus-pair.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Cihaz Ekle</a></div>';
         document.getElementById('update-count').textContent = 'Kontrol edilecek cihaz yok';
+        if (checkAllBtn) checkAllBtn.style.display = 'none';
+        if (checkFooter) checkFooter.style.display = 'none';
+        if (refreshBtn) refreshBtn.style.visibility = 'hidden';
         return;
       }
 
       document.getElementById('update-count').textContent = devices.length + ' cihaz kontrol bekliyor';
       // Toplu kontrol yalnız sürüm okunabilen cihaz varsa anlamlı; yoksa düğme gizlenir.
       var anyCheckable = devices.some(supportsFirmware);
-      document.getElementById('check-all-btn').style.display = anyCheckable ? '' : 'none';
-      var refreshBtn = document.getElementById('refresh-updates');
-      refreshBtn.style.visibility = anyCheckable ? '' : 'hidden';
+      if (checkAllBtn) checkAllBtn.style.display = anyCheckable ? '' : 'none';
+      if (checkFooter) checkFooter.style.display = anyCheckable ? '' : 'none';
+      if (refreshBtn) refreshBtn.style.visibility = anyCheckable ? '' : 'hidden';
       var refreshIcon = refreshBtn.querySelector('svg') || refreshBtn.querySelector('i');
       if (refreshIcon) refreshIcon.classList.toggle('nx-upd-spin', Object.keys(BUSY).some(function (k) { return BUSY[k]; }));
       var REFRESH_SVG = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>';

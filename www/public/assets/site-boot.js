@@ -2,7 +2,7 @@ if(location.hostname==='enard52.github.io'){
   var p=location.pathname;
   if(p.endsWith('/index.html')) p=p.slice(0,-10);
   else if(p.endsWith('.html')) p=p.slice(0,-5);
-  location.replace('https://nexus-smarthome.pages.dev'+p+location.search+location.hash);
+  location.replace('https://nexus-ai.app'+p+location.search+location.hash);
 }
 (function(){
   try{
@@ -39,7 +39,7 @@ if(location.hostname==='enard52.github.io'){
     }
     if(home) document.documentElement.setAttribute('data-home-lang','tr');
 
-    var isProd=(location.hostname==='nexus-smarthome.pages.dev'||location.hostname==='enard52.github.io');
+    var isProd=(location.hostname==='nexus-ai.app'||location.hostname==='enard52.github.io');
 
     // IP / Ülke tabanlı dinamik tespit (Cloudflare /cdn-cgi/trace)
     if(isProd && !manual && typeof fetch==='function'){

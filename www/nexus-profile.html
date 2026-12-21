@@ -108,6 +108,22 @@
         </a>
       </div>
       <!-- END: HeaderSection -->
+      <section id="guest-welcome" class="hidden mt-5 mb-5 rounded-3xl bg-white dark:bg-slate-900 p-5 menu-container-shadow border border-slate-100 dark:border-slate-800" style="margin-bottom: 16px;">
+        <p class="text-base font-extrabold">Hoş geldin! 👋</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Hesap oluşturursan cihazların, sahnelerin ve ev ayarların güvende kalır ve her cihazında seninle olur.</p>
+        <div class="nx-guest-actions" style="max-width:none;">
+          <a href="nexus-register.html" class="is-primary">Hesap Oluştur</a>
+          <a href="nexus-login.html" class="is-ghost">Oturum Aç</a>
+        </div>
+      </section>
+      <script>
+        (function () {
+          var u = String(localStorage.getItem('nexusCurrentUser') || '').trim().toLowerCase();
+          var guest = !u || u === 'demo' || u === 'guest' || u === 'misafir';
+          var el = document.getElementById('guest-welcome');
+          if (el && guest) el.classList.remove('hidden');
+        })();
+      </script>
       <!-- BEGIN: MenuList -->
       <section
         class="bg-white rounded-[32px] menu-container-shadow p-5"
@@ -127,7 +143,7 @@
               <i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i>
             </a>
           </li>
-          <!-- NEXUS AI Plus (Ana sayfa başlığındaki Plus rozeti buraya taşındı) -->
+          <!-- NEXUS+ (Ana sayfa başlığındaki Plus rozeti buraya taşındı) -->
           <li>
             <a
               class="flex items-center justify-between p-5 active:bg-slate-50 transition-colors"
@@ -135,7 +151,7 @@
             >
               <div class="flex items-center gap-4">
                 <i class="w-6 h-6 stroke-[1.5]" data-lucide="sparkles"></i>
-                <span class="text-[16px] font-medium">NEXUS AI Plus</span>
+                <span class="text-[16px] font-medium">NEXUS+</span>
               </div>
               <i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i>
             </a>

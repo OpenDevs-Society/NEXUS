@@ -141,11 +141,11 @@ export const tr = {
           "Günde 30 yerine ayda 2.000 NEXUS AI yanıtı",
           "NEXUS AI ile doğal dille senaryo kur ve evin hakkında soru sor",
           "Tek hesap, tüm NEXUS cihazlarında geçerli",
-          "3 gün (aylık) / 7 gün (yıllık) deneme; dönem sonunda iptal",
+          "Tüm planlarda 7 gün ücretsiz deneme; dönem sonunda iptal",
         ],
         cta: {
           label: "Ücretsiz denemeyi başlat",
-          monthlyLabel: "3 gün ücretsiz dene",
+          monthlyLabel: "7 gün ücretsiz dene",
           yearlyLabel: "7 gün ücretsiz dene",
           href: "https://whop.com/checkout/plan_fAMBHwTVE0hR2",
           yearlyHref: "https://whop.com/checkout/plan_UEXO1F5mjIgWB",

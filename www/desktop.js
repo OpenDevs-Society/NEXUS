@@ -392,6 +392,7 @@
       }
       var bottomAnchored = cs.bottom === "0px" || /bottom-0/.test(cls);
       if (bottomAnchored && (/sheet|rounded-t/.test(cls))) { el.classList.add("nx-desk-sheet"); return; }
+      if (el.classList.contains("qs-screen")) return;
       if (bottomAnchored) { el.classList.add("nx-desk-bottom"); return; }
       if (cs.top === "0px" && r.width >= window.innerWidth * 0.6) el.classList.add("nx-desk-top");
     });
@@ -558,7 +559,8 @@
     var main = document.querySelector("main");
     if (!main || main.querySelector(".nx-pane-nav")) return;
     var items = [];
-    Array.prototype.forEach.call(main.children, function (el, n) {
+    Array.prototype.forEach.call(main.querySelectorAll(":scope > *, :scope > .nx-settings-masonry > *, :scope > .nx-notif-masonry > *"), function (el, n) {
+      if (el.classList && (el.classList.contains("nx-settings-masonry") || el.classList.contains("nx-notif-masonry"))) return;
       if (/^(SCRIPT|STYLE)$/.test(el.tagName)) return;
       var h = el.querySelector("h2, h3");
       if (!h) return;

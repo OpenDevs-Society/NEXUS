@@ -164,12 +164,12 @@
 
         <div class="text-center mt-4">
           <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Cihaz ekleme merkezi</h2>
-          <p class="text-sm font-medium text-slate-500 mt-1 max-w-[280px] mx-auto dark:text-slate-300">Cihazlarını otomatik tarama, QR kod, kurulum kodu ya da manuel katalog ile ekleyebilirsin.</p>
+          <p id="pair-hero-sub" class="text-sm font-medium text-slate-500 mt-1 max-w-[280px] mx-auto dark:text-slate-300">Cihazlarını otomatik tarama, QR kod, kurulum kodu ya da manuel katalog ile ekleyebilirsin.</p>
         </div>
 
         <!-- Üç ekleme yolu ilk ekranda eşit kartlar: Ağı tara · QR · Kurulum kodu -->
         <div class="nx-pair-methods grid grid-cols-3 gap-3 w-full max-w-xl mt-5" data-purpose="pair-methods">
-          <button type="button" onclick="startAutoScan()" class="nx-pair-method">
+          <button type="button" id="pair-method-scan" onclick="startAutoScan()" class="nx-pair-method">
             <span class="nx-pair-method__icon"><i data-lucide="radar" aria-hidden="true"></i></span>
             <span class="nx-pair-method__title">Ağı tara</span>
             <span class="nx-pair-method__sub">Otomatik bul</span>
@@ -187,7 +187,7 @@
           </a>
         </div>
         <!-- Yakınındaki Cihazları Bul: radar sayfaya girince kendiliğinden tarar, bulunanlar burada listelenir -->
-        <div class="w-full max-w-xl mt-6">
+        <div id="pair-lan-radar-wrap" class="w-full max-w-xl mt-6">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2 min-w-0">
               <i data-lucide="radar" class="w-4 h-4 text-nexusCyan shrink-0"></i>
@@ -206,6 +206,26 @@
         </div>
       </section>
 
+
+      <section id="ha-direct-section" class="w-full max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/70 dark:border-slate-800 nexus-shadow p-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center shrink-0">
+            <i data-lucide="house" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Home Assistant ile Bağlan</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-300 mt-0.5">Kendi sunucundaki cihazları ücretsiz ekle ve yerel ağda kontrol et.</p>
+          </div>
+          <span class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">Ücretsiz</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="ha-direct-host" type="url" autocomplete="off" placeholder="http://homeassistant.local:8123" aria-label="Home Assistant adresi" style="min-height:44px;border:1px solid rgba(148,163,184,0.45);border-radius:12px;padding:0 12px;font-size:13px;" class="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
+          <input id="ha-direct-token" type="password" autocomplete="off" placeholder="Erişim jetonu" aria-label="Home Assistant erişim jetonu" style="min-height:44px;border:1px solid rgba(148,163,184,0.45);border-radius:12px;padding:0 12px;font-size:13px;" class="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
+        </div>
+        <button type="button" id="ha-direct-connect-btn" onclick="connectHaDirect()" class="nx-ha-connect-btn active:scale-[0.98] transition-transform">Home Assistant'a Bağlan</button>
+        <p id="ha-direct-status" class="hidden text-xs font-semibold"></p>
+        <div id="ha-list" class="space-y-2"></div>
+      </section>
 
       <section id="manual-catalog-section" class="glass-card bg-white/80 backdrop-blur-md rounded-[2.5rem] border border-white/60 nexus-shadow overflow-hidden">
         <button type="button" onclick="openCatalogCategory('all')" class="plain-card flex w-full items-center justify-between gap-3 p-6 text-left active:bg-slate-50 dark:border-slate-800">
@@ -244,5 +264,23 @@
 
   <script src="js/lucide.js"></script>
 <script src="pair-page.js"></script>
+<script>
+  (function () {
+    var canScan = !!(window.nexusLan && typeof window.nexusLan.usingNativeTransport === 'function' && window.nexusLan.usingNativeTransport());
+    if (canScan) return;
+    var scanBtn = document.getElementById('pair-method-scan');
+    var radarWrap = document.getElementById('pair-lan-radar-wrap');
+    var methods = document.querySelector('[data-purpose="pair-methods"]');
+    if (scanBtn) scanBtn.style.display = 'none';
+    if (radarWrap) radarWrap.style.display = 'none';
+    if (methods) { methods.classList.remove('grid-cols-3'); methods.classList.add('grid-cols-2'); }
+    var sub = document.getElementById('pair-hero-sub');
+    if (sub) {
+      sub.textContent = window.nexusT
+        ? nexusT('Cihazlarını QR kod, kurulum kodu, Home Assistant ya da manuel katalog ile ekleyebilirsin.', 'Add devices via QR code, setup code, Home Assistant, or the manual catalog.')
+        : 'Cihazlarını QR kod, kurulum kodu, Home Assistant ya da manuel katalog ile ekleyebilirsin.';
+    }
+  })();
+</script>
 </body>
 </html>

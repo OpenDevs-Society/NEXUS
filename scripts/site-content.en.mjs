@@ -141,11 +141,11 @@ export const en = {
           "2,000 NEXUS AI replies a month instead of 30 a day",
           "Ask NEXUS AI to set scenes and answer in plain language",
           "One account, valid on every NEXUS device",
-          "Free trial — 3 days monthly, 7 days yearly; cancel at period end",
+          "7-day free trial on all plans; cancel at period end",
         ],
         cta: {
           label: "Start your free trial",
-          monthlyLabel: "Start 3-day free trial",
+          monthlyLabel: "Start 7-day free trial",
           yearlyLabel: "Start 7-day free trial",
           href: "https://whop.com/checkout/plan_HIySYESquBqlg",
           yearlyHref: "https://whop.com/checkout/plan_XlA3SacShoiJU",

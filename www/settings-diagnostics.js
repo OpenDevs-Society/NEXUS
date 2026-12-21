@@ -49,10 +49,9 @@
         input.value = map[h] ? map[h].replace(/^http:\/\//i, '') : '';
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'nx-reset mt-3 inline-flex items-center justify-center min-h-[40px] px-5 rounded-full text-sm font-bold cursor-pointer';
-        // Hap düğme: açık vurgu zemin + vurgu rengi çerçeve (sayfa içi diğer eylem düğmeleriyle aynı dil)
-        btn.style.cssText = 'color:var(--nx-accent,#4C7DFF);background:rgba(76,125,255,.10);border:1px solid rgba(76,125,255,.35)';
-        btn.textContent = nexusT('Kaydet', 'Save');
+        btn.className = 'mt-3 inline-flex items-center justify-center gap-2 min-h-[42px] px-6 rounded-xl bg-[#4C7DFF] hover:bg-[#3F6FFF] text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-all cursor-pointer';
+        btn.innerHTML = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>';
+        btn.appendChild(document.createTextNode(nexusT('Kaydet', 'Save')));
         btn.addEventListener('click', function () {
           var v = input.value.trim();
           if (v && !lan.normalize(v)) { say(nexusT('Adres geçerli değil. Örnek: 100.64.0.5:8123', 'The address is not valid. Example: 100.64.0.5:8123'), true); return; }

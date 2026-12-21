@@ -232,7 +232,11 @@
         plusSvg.className.baseVal = 'w-4 h-4 shrink-0';
         plusSvg.innerHTML = '<path stroke-linecap="round" d="M12 5v14M5 12h14"/>';
         cta.insertBefore(plusSvg, cta.firstChild);
-        cta.classList.add('inline-flex', 'items-center', 'justify-center', 'gap-2');
+        cta.classList.add('inline-flex', 'items-center', 'justify-center', 'gap-1.5', 'whitespace-nowrap', 'shrink-0');
+      }
+      if (cta.style) {
+        cta.style.whiteSpace = 'nowrap';
+        cta.style.flexShrink = '0';
       }
       cta.setAttribute('data-no-device', '1');
     }
@@ -395,8 +399,15 @@
           ? '<a href="nexus-pair.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Cihaz ekle</a>'
           : '';
         sec.innerHTML = head + '<div class="nx-empty">' +
+          '<div class="nx-empty__icon" aria-hidden="true"><i data-lucide="layers" class="w-6 h-6"></i></div>' +
           '<p class="nx-empty__title">Bu senaryoyu uygulayacak uygun cihaz yok</p>' +
           '<p class="nx-empty__text">Işık, perde, klima veya kilit gibi uyumlu bir cihaz eklediğinde burada listelenir.</p>' +
+          '<div class="nx-empty__chips">' +
+            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>Işık</span>' +
+            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="blinds" class="w-3.5 h-3.5"></i>Perde</span>' +
+            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="air-vent" class="w-3.5 h-3.5"></i>Klima</span>' +
+            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Kilit</span>' +
+          '</div>' +
           add + '</div>';
       }
       hero.parentNode.insertBefore(sec, hero.nextSibling);
@@ -423,9 +434,16 @@
           '<div class="flex-1 min-w-0"><h4 class="text-[15px] font-bold text-slate-900 dark:text-white truncate">' + NX.escapeHtml(r.d.name) + '</h4>' +
           '<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">' + NX.escapeHtml(r.text) + '</p></div></div>';
       };
-      var empty = '<div class="bg-white dark:bg-slate-800 rounded-3xl p-5 text-center">' +
-        '<p class="text-sm font-bold text-slate-900 dark:text-white">Bu senaryoyu uygulayacak uygun cihaz yok</p>' +
-        '<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Işık, perde, klima veya kilit gibi uyumlu bir cihaz eklediğinde burada listelenir.</p></div>';
+      var empty = '<div class="nx-empty nx-empty--hero" style="padding:28px 24px;">' +
+        '<div class="nx-empty__icon" aria-hidden="true"><i data-lucide="layers" class="w-6 h-6"></i></div>' +
+        '<p class="nx-empty__title">Bu senaryoyu uygulayacak uygun cihaz yok</p>' +
+        '<p class="nx-empty__text">Işık, perde, klima veya kilit gibi uyumlu bir cihaz eklediğinde burada listelenir.</p>' +
+        '<div class="nx-empty__chips">' +
+          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>Işık</span>' +
+          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="blinds" class="w-3.5 h-3.5"></i>Perde</span>' +
+          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="air-vent" class="w-3.5 h-3.5"></i>Klima</span>' +
+          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="tv" class="w-3.5 h-3.5"></i>Medya</span>' +
+        '</div></div>';
       var html = rows.length ? rows.map(card).join('') : empty;
       var main = document.querySelector('main');
       if (!main) return;
@@ -434,6 +452,7 @@
         ? main.querySelector('section.space-y-4 .grid')
         : main.querySelector('section.space-y-6 .grid');
       if (grid) grid.innerHTML = html;
+      if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
       if (count) count.textContent = rows.length + ' cihaz etkilenecek';
       // Sabit örnek içerikler (uydurma AI önerisi, örnek cihaz şeridi, "Tümünü Düzenle") kaldırılır.
       var fake = main.querySelector('section[class*="bg-[#4C7DFF]/5"]');

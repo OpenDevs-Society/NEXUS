@@ -72,7 +72,7 @@ function renderHtml(docKey, lang) {
   <p class="meta">${lang === "tr" ? "Son güncelleme" : "Last updated"}: ${esc(updated)} · ${lang === "tr" ? "İşleten" : "Operated by"}: NEXUS · ${esc(EMAIL)}</p>
   <p>${esc(doc.intro)}</p>
   ${doc.sections.map(sec).join("")}
-  <footer>NEXUS · ${esc(EMAIL)} · ${lang === "tr" ? "Bu belge nexus-smarthome.pages.dev adresindeki yürürlükteki metinle birlikte okunur." : "This document is read together with the current text at nexus-smarthome.pages.dev."}</footer>
+  <footer>NEXUS · ${esc(EMAIL)} · ${lang === "tr" ? "Bu belge nexus-ai.app adresindeki yürürlükteki metinle birlikte okunur." : "This document is read together with the current text at nexus-ai.app."}</footer>
 </body>
 </html>`;
 }

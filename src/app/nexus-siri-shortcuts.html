@@ -7,6 +7,17 @@
   <title>NEXUS — Siri Kısayolları</title>
   <link href="css/tailwind.css" rel="stylesheet"/><link href="css/nexus-ui.css" rel="stylesheet"/>
   <script src="auth.js"></script>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isApple = /iPhone|iPad|iPod|Macintosh/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      try {
+        var cap = window.Capacitor;
+        if (cap && typeof cap.getPlatform === 'function' && cap.getPlatform() === 'ios') isApple = true;
+      } catch (e) {}
+      if (!isApple) location.replace('nexus-smart.html');
+    })();
+  </script>
   <script src="theme.js"></script>
   <link href="fonts/inter/inter.css" rel="stylesheet"/>
   

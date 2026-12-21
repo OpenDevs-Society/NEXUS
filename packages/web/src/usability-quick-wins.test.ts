@@ -49,8 +49,10 @@ describe("pair screen: LAN errors offer retry + help", () => {
   const pair = read("nexus-pair.html") + read("pair-page.js");
   const en = read("lang-en.js");
 
-  it("setScanStatus renders a retry button and a help link only for errors with a retry handler", () => {
-    expect(pair).toContain('if (tone === "error" && typeof retry === "function")');
+  it("setScanStatus renders a retry button and a help link only for errors/warnings with a retry handler", () => {
+    expect(pair).toContain(
+      'if ((tone === "error" || tone === "warn" || tone === "info") && typeof retry === "function")',
+    );
     expect(pair).toContain('help.href = "nexus-feedback.html"');
   });
 
@@ -61,7 +63,7 @@ describe("pair screen: LAN errors offer retry + help", () => {
     expect(flat).toContain('emin ol.", "error", scanLanHost');
     expect(flat).toContain('emin ol.", "error", function () { startAutoScan(); }');
     expect(flat).toContain(
-      'QR / kurulum kodunu kullan.", autoScanStop ? "" : "error", function () { startAutoScan(); }',
+      'QR / katalog ile ekle.", autoScanStop ? "" : "warn", function () { startAutoScan(); }',
     );
   });
 

@@ -86,7 +86,7 @@ describe("legal pages and PDFs language-agnostic generation (Issue #191)", () =>
     expect(htmlTr).toContain('<html lang="tr">');
     expect(htmlTr).toContain("<title>Gizlilik Politikası — NEXUS</title>");
     expect(htmlTr).toContain("İşleten: NEXUS");
-    expect(htmlTr).toContain("Bu belge nexus-smarthome.pages.dev");
+    expect(htmlTr).toContain("Bu belge nexus-ai.app");
   });
 
   it("uses a translation file when one exists", () => {

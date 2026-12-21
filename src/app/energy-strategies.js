@@ -35,6 +35,46 @@
       icon: "plug-zap",
       tint: "bg-emerald-500/10 text-emerald-600",
       kinds: ["switch", "energy", "media"]
+    },
+    {
+      id: "blinds-sun",
+      title: "Güneşli saatlerde perdeleri kapat",
+      desc: "Öğlen güneşinde perdeleri kapatarak iç ortamın ısınmasını ve klima yükünü azaltın.",
+      category: "Perde",
+      trigger: "Zamanlama tabanlı",
+      icon: "blinds",
+      tint: "bg-amber-500/10 text-amber-600",
+      kinds: ["curtain", "blind", "cover", "shade"]
+    },
+    {
+      id: "thermostat-sleep",
+      title: "Uyku saatinde sıcaklığı düşür",
+      desc: "Gece saatlerinde ısıtma veya termostatı konforlu tasarruf seviyesine çekin.",
+      category: "Termostat",
+      trigger: "Zamanlama tabanlı",
+      icon: "thermometer-snowflake",
+      tint: "bg-sky-500/10 text-sky-600",
+      kinds: ["thermostat", "heater"]
+    },
+    {
+      id: "purifier-eco-night",
+      title: "Gece sessiz ve tasarruf moduna al",
+      desc: "Hava temizleyici ve fanları gece saatlerinde düşük güç ve sessiz çalışma moduna geçirin.",
+      category: "Hava Kalitesi",
+      trigger: "Zamanlama tabanlı",
+      icon: "wind",
+      tint: "bg-indigo-500/10 text-indigo-600",
+      kinds: ["purifier", "fan", "air"]
+    },
+    {
+      id: "power-limit-guard",
+      title: "Yüksek tüketimde uyarı ver ve gücü kes",
+      desc: "Güç ölçen prizlerde beklenmedik yüksek çekiş olduğunda bildirim gönderip tasarruf sağlayın.",
+      category: "Enerji",
+      trigger: "Zamanlama tabanlı",
+      icon: "gauge",
+      tint: "bg-rose-500/10 text-rose-500",
+      kinds: ["energy"]
     }
   ];
 

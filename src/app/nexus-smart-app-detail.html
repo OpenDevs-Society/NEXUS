@@ -64,7 +64,7 @@
       <div id="smart-detail-features" class="flex flex-wrap gap-3"></div>
     </section>
 
-    <section class="mt-8">
+    <section class="mt-8" style="margin-top: 28px !important;">
       <button id="smart-detail-create" class="w-full inline-flex items-center justify-center gap-2 rounded-[1.35rem] bg-[#4C7DFF] px-6 py-4 text-base font-bold text-white shadow-lg shadow-slate-900/10">
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>
         Uygulamayı Oluştur
@@ -86,8 +86,9 @@
         });
         document.getElementById('smart-detail-title').textContent = 'Bulunamadı';
         var empty = document.createElement('section');
-        empty.className = 'nx-empty nx-empty--page';
-        empty.innerHTML = '<h2 class="nx-empty__title">Bu akıllı uygulama bulunamadı</h2>' +
+        empty.className = 'nx-empty nx-empty--page nx-empty--hero';
+        empty.innerHTML = '<div class="nx-empty__icon" aria-hidden="true"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg></div>' +
+          '<h2 class="nx-empty__title">Bu akıllı uygulama bulunamadı</h2>' +
           '<p class="nx-empty__text">Bağlantı eksik veya geçersiz olabilir. Listeden tekrar seçebilirsin.</p>' +
           '<a class="nx-empty__cta nx-tap inline-flex items-center gap-1.5" href="nexus-smart.html"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></svg>Akıllı Uygulamalara Dön</a>';
         mainEl.appendChild(empty);

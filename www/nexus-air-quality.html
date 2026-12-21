@@ -33,49 +33,99 @@
 
     <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-8">
 
-      <section class="bg-white rounded-[2rem] p-6 nexus-card-shadow relative overflow-hidden flex flex-col items-center justify-center text-center mt-4">
-        <div id="air-quality-glow" class="absolute w-40 h-40 bg-slate-100 rounded-full blur-3xl opacity-60"></div>
+      <section class="space-y-3" style="display:flex;flex-direction:column;">
+        <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Ortam Ölçümleri</h3>
+        <div class="bg-white rounded-[2rem] p-6 nexus-card-shadow relative overflow-hidden flex-1 flex flex-col items-center justify-center text-center">
+          <div id="air-quality-glow" class="absolute w-40 h-40 bg-slate-100 rounded-full blur-3xl opacity-60"></div>
 
-        <div class="relative mb-2">
-          <h2 id="air-quality-aqi" class="text-6xl font-extrabold text-slate-900 tracking-tighter">—</h2>
-          <span class="absolute -right-6 top-1 text-sm font-bold text-slate-400">AQI</span>
-        </div>
-        <div id="air-quality-badge" class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 rounded-full mb-6">
-            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-            <span class="text-xs font-bold text-slate-500">Ölçüm Yok</span>
-        </div>
+          <div class="relative mb-2">
+            <h2 id="air-quality-aqi" class="text-6xl font-extrabold text-slate-900 tracking-tighter">—</h2>
+            <span class="absolute -right-6 top-1 text-sm font-bold text-slate-400">AQI</span>
+          </div>
+          <div id="air-quality-badge" class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 rounded-full mb-6">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span class="text-xs font-bold text-slate-500">Ölçüm Yok</span>
+          </div>
 
-        <div class="w-full flex items-center gap-4 text-left">
-            <div class="flex-1 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <i data-lucide="thermometer" class="text-rose-500 text-lg mb-1"></i>
-                <div class="text-[12px] font-bold text-slate-500">SICAKLIK</div>
-                <div id="air-quality-temp" class="text-lg font-bold text-slate-900">—°C</div>
-            </div>
-            <div class="flex-1 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                <i data-lucide="droplets" class="text-sky-500 text-lg mb-1"></i>
-                <div class="text-[12px] font-bold text-slate-500">NEM</div>
-                <div id="air-quality-humidity" class="text-lg font-bold text-slate-900">—</div>
-            </div>
+          <div class="w-full flex items-center gap-4 text-left">
+              <div class="flex-1 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                  <i data-lucide="thermometer" class="text-rose-500 text-lg mb-1"></i>
+                  <div class="text-[12px] font-bold text-slate-500">SICAKLIK</div>
+                  <div id="air-quality-temp" class="text-lg font-bold text-slate-900">—°C</div>
+              </div>
+              <div class="flex-1 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                  <i data-lucide="droplets" class="text-sky-500 text-lg mb-1"></i>
+                  <div class="text-[12px] font-bold text-slate-500">NEM</div>
+                  <div id="air-quality-humidity" class="text-lg font-bold text-slate-900">—</div>
+              </div>
+          </div>
         </div>
       </section>
 
-      <section class="space-y-3">
+      <section class="space-y-3" style="display:flex;flex-direction:column;">
         <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Arıtma Cihazları</h3>
 
-        <div class="bg-white/90 backdrop-blur-xl border border-white/60 rounded-[1.6rem] p-4 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
-              <i data-lucide="fan" class="text-xl"></i>
+        <div class="bg-white/95 backdrop-blur-xl border border-white/60 rounded-[2rem] p-5 flex-1 flex flex-col justify-center gap-4 nexus-card-shadow">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
+                <i data-lucide="fan" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <p id="air-purifier-title" class="text-sm font-bold text-slate-900">Arıtıcı bağlı değil</p>
+                <p id="air-purifier-status" class="text-xs font-medium text-slate-500">Cihaz eklenince kontrol görünür.</p>
+              </div>
             </div>
-            <div>
-              <p id="air-purifier-title" class="text-sm font-bold text-slate-900">Arıtıcı bağlı değil</p>
-              <p id="air-purifier-status" class="text-[11px] font-medium text-slate-500">Cihaz eklenince kontrol görünür.</p>
+            <label class="relative items-center cursor-pointer hidden" id="air-purifier-toggle" style="display:none;">
+              <input type="checkbox" class="sr-only peer" aria-label="Arıtıcı kontrolü">
+              <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4C7DFF]"></div>
+            </label>
+            <a id="air-purifier-add" href="nexus-pair.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] text-xs font-bold shrink-0 active:scale-95 transition-transform">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>Cihaz ekle
+            </a>
+          </div>
+          <div id="air-purifier-tips" class="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-500">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="wind" class="w-3.5 h-3.5"></i></span>
+              <span>Hava kalitesi düştüğünde arıtıcıyı tek dokunuşla açıp kapatabilirsin.</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-500 flex items-center justify-center shrink-0"><i data-lucide="gauge" class="w-3.5 h-3.5"></i></span>
+              <span>Sıcaklık, nem ve hava kalitesi ölçümleri uyumlu sensör eklendiğinde burada listelenir.</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
+              <span>Uyumlu arıtıcılarda gece sessiz ve tasarruf modu desteklenir.</span>
             </div>
           </div>
-          <label class="relative inline-flex items-center cursor-pointer" id="air-purifier-toggle">
-            <input type="checkbox" class="sr-only peer" aria-label="Arıtıcı kontrolü">
-            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4C7DFF]"></div>
-          </label>
+        </div>
+      </section>
+
+      <section class="space-y-3" style="grid-column: 1 / -1;">
+        <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Sağlıklı Ev Rehberi</h3>
+        <div class="nx-aq-guide-grid">
+          <div class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-start gap-3">
+            <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0"><i data-lucide="thermometer" class="w-5 h-5"></i></span>
+            <div><p class="text-sm font-bold text-slate-900">İdeal Sıcaklık</p><p class="text-xs text-slate-500 mt-0.5 leading-snug">Oturma alanları için 20–24°C, uyku odaları için 18–20°C önerilir.</p></div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-start gap-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center shrink-0"><i data-lucide="droplets" class="w-5 h-5"></i></span>
+            <div><p class="text-sm font-bold text-slate-900">İdeal Nem</p><p class="text-xs text-slate-500 mt-0.5 leading-snug">Konforlu ve sağlıklı solunum için %40–%60 arası denge idealdir.</p></div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-start gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="wind" class="w-5 h-5"></i></span>
+            <div><p class="text-sm font-bold text-slate-900">Temiz Hava</p><p class="text-xs text-slate-500 mt-0.5 leading-snug">50 AQI altı iyi seviyedir; değer yükseldiğinde ortamı havalandır.</p></div>
+          </div>
+        </div>
+        <div class="nx-aq-links-grid pt-1">
+          <a href="nexus-room-comfort.html" class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-center justify-between gap-3 active:scale-[0.98] transition-transform">
+            <span class="flex items-center gap-3 min-w-0"><span class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0"><i data-lucide="snowflake" class="w-5 h-5"></i></span><span class="min-w-0"><span class="block text-sm font-bold text-slate-900">Oda Konforu</span><span class="block text-xs text-slate-500">Klima ve ısıtma ayarlarını yönet</span></span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </a>
+          <a href="nexus-home-health.html" class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-center justify-between gap-3 active:scale-[0.98] transition-transform">
+            <span class="flex items-center gap-3 min-w-0"><span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="heart-pulse" class="w-5 h-5"></i></span><span class="min-w-0"><span class="block text-sm font-bold text-slate-900">Ev Sağlığı Özeti</span><span class="block text-xs text-slate-500">Genel sensör raporunu görüntüle</span></span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+          </a>
         </div>
       </section>
     </main>
@@ -105,9 +155,16 @@ function renderAirQualityState(state, hasState) {
         badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-' + color + '-500"></span><span class="text-xs font-bold text-' + color + '-600">' + label + '</span>';
     }
     if (purifierTitle) purifierTitle.textContent = hasState ? 'Arıtıcı kontrolü' : 'Arıtıcı bağlı değil';
-    // Arıtıcı yokken basılamayan bir anahtar gösterilmez (cihaz yoksa eylem düğmesi olmaz).
+    // Arıtıcı yokken basılamayan bir anahtar gösterilmez; gerçek "Cihaz ekle" bağlantısı gösterilir.
     const purifierToggle = document.getElementById('air-purifier-toggle');
-    if (purifierToggle) purifierToggle.classList.toggle('hidden', !hasState);
+    const purifierAdd = document.getElementById('air-purifier-add');
+    const purifierTips = document.getElementById('air-purifier-tips');
+    if (purifierToggle) {
+      purifierToggle.classList.toggle('hidden', !hasState);
+      purifierToggle.style.display = hasState ? 'inline-flex' : 'none';
+    }
+    if (purifierAdd) purifierAdd.classList.toggle('hidden', !!hasState);
+    if (purifierTips) purifierTips.classList.toggle('hidden', !!hasState);
     if (purifierStatus) purifierStatus.textContent = hasState ? (state.purifier ? 'Açık' : 'Kapalı') : 'Cihaz eklenince kontrol görünür.';
 }
 document.addEventListener('DOMContentLoaded', () => {

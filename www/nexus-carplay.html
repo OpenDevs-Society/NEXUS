@@ -41,6 +41,11 @@
       }
     </style>
     <script src="auth.js"></script>
+    <script>
+      if (!(window.NEXUS_FEATURES && window.NEXUS_FEATURES.carplay)) {
+        location.replace("nexus-home.html");
+      }
+    </script>
     <script src="theme.js"></script>
     <script src="data.js"></script>
     <script src="ai-fab.js"></script>

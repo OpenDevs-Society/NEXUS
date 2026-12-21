@@ -196,7 +196,7 @@
 <section data-purpose="recommendations">
 <h3 class="text-xl font-bold text-gray-900 mb-4">Önerilen</h3>
 <div class="space-y-4" id="smart-recommendations-container">
-  <a href="nexus-smart-app-detail.html?id=whole-home-light-control" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">
+  <a href="nexus-smart-app-detail.html?id=whole-home-light-control" data-rec-kinds="light" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">
     <div class="w-32 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative">
       <img alt="Oturma Odası" class="w-full h-full object-cover" src="assets/photos/photo-1586023492125-27b2c045efd7.jpg"/>
       <div class="absolute inset-0 bg-black/10"></div>
@@ -207,7 +207,7 @@
     </div>
   </a>
 
-  <a href="nexus-smart-app-detail.html?id=home-security-center" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">
+  <a href="nexus-smart-app-detail.html?id=home-security-center" data-rec-kinds="camera,sensor,lock" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">
     <div class="w-32 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative">
       <img alt="Güvenlik Modu" class="w-full h-full object-cover" src="assets/photos/photo-1524758631624-e2822e304c36.jpg"/>
       <div class="absolute inset-0 bg-black/10"></div>
@@ -218,7 +218,7 @@
     </div>
   </a>
 
-  <a href="nexus-smart-app-detail.html?id=cinema-media-mode" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">
+  <a href="nexus-smart-app-detail.html?id=cinema-media-mode" data-rec-kinds="media,curtain,light" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">
     <div class="w-32 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative">
       <img alt="Sinema Modu" class="w-full h-full object-cover" src="assets/photos/photo-1489599849927-2ee91cede3ba.jpg"/>
       <div class="absolute inset-0 bg-black/10"></div>
@@ -229,6 +229,27 @@
     </div>
   </a>
 </div>
+<script>
+  (function () {
+    var box = document.getElementById('smart-recommendations-container');
+    if (!box || !window.NX || typeof window.NX.readDevices !== 'function') return;
+    var devs = window.NX.readDevices() || [];
+    if (!devs.length) return; // Cihaz yokken varsayılan 3 öneri tasarım gereği kalır
+    var kinds = {};
+    devs.forEach(function (d) {
+      try { kinds[window.NX.kindOf(d)] = true; } catch (e) {}
+    });
+    var cards = Array.prototype.slice.call(box.querySelectorAll('a[data-rec-kinds]'));
+    var matched = cards.filter(function (c) {
+      return (c.getAttribute('data-rec-kinds') || '').split(',').some(function (k) { return kinds[k.trim()]; });
+    });
+    if (!matched.length) return; // Hiçbiri eşleşmezse varsayılan vitrini koru
+    // Eşleşenleri öne al; varsa diğerlerini de gizle
+    cards.forEach(function (c) {
+      c.classList.toggle('hidden', matched.indexOf(c) === -1);
+    });
+  })();
+</script>
 </section>
 <!-- END: Recommendations Section -->
 </div>
@@ -250,15 +271,19 @@
           </button>
           <script>
             // Siri kısayolu yalnızca iPhone/iPad'de kurulabilir; değilse çıkmaz sokak gösterme.
-            (function () {
+            window.isNexusSiriSupported = function () {
               var ua = navigator.userAgent || '';
               var isiOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
               try {
                 var cap = window.Capacitor;
                 if (cap && typeof cap.getPlatform === 'function' && cap.getPlatform() === 'ios') isiOS = true;
               } catch (e) {}
-              if (!isiOS) { var b = document.getElementById('siri-badge'); if (b) b.style.display = 'none'; }
-            })();
+              return isiOS;
+            };
+            if (!window.isNexusSiriSupported()) {
+              var b = document.getElementById('siri-badge');
+              if (b) b.style.display = 'none';
+            }
           </script>
         </div>
         <div class="grid grid-cols-2 gap-4" id="custom-clickrun-container">
@@ -395,10 +420,11 @@ function toggleHomeSelector() {
       btnElement.classList.add('font-bold', 'text-gray-900');
       if (tabId === 'tab-smart') btnElement.classList.add('tab-active');
 
-      // Siri butonunu sadece Tıkla ve çalıştır sekmesinde göster
+      // Siri butonunu sadece Tıkla ve çalıştır sekmesinde ve yalnızca iOS/iPadOS cihazlarda göster
       const siriBadge = document.getElementById('siri-badge');
       if (siriBadge) {
-          if (tabId === 'tab-clickrun') {
+          const siriSupported = typeof window.isNexusSiriSupported === 'function' && window.isNexusSiriSupported();
+          if (tabId === 'tab-clickrun' && siriSupported) {
               siriBadge.style.display = 'flex';
           } else {
               siriBadge.style.display = 'none';

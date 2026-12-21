@@ -4,7 +4,7 @@
 // bozuksa hiçbir şey gösterilmez. Arka planda indirme yok: bant indirme sayfasını açar.
 (function () {
   var API = 'https://api.github.com/repos/Enard52/nexus-releases/releases/latest';
-  var DOWNLOAD = 'https://nexus-smarthome.pages.dev/#downloads';
+  var DOWNLOAD = 'https://nexus-ai.app/#downloads';
   var CACHE_KEY = 'nexusUpdateCheck';
   var DISMISS_KEY = 'nexusUpdateDismissed';
   var TTL = 6 * 60 * 60 * 1000;

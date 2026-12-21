@@ -97,8 +97,8 @@
   <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.75"/>
   <path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
-<h1 class="text-[28px] leading-tight font-extrabold text-black dark:text-white mb-2">NEXUS AI Plus</h1>
-<p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 font-medium text-lg mb-2">Yıllıkta 7 gün, aylıkta 3 gün ücretsiz deneyin</p>
+<h1 class="text-[28px] leading-tight font-extrabold text-black dark:text-white mb-2">NEXUS+</h1>
+<p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 font-medium text-lg mb-2">Tüm planlarda 7 gün ücretsiz deneyin</p>
 <p class="text-3xl font-extrabold text-[#4C7DFF]">Ayda 2.000 NEXUS AI yanıtı</p>
 </section>
 <!-- END: Header Content -->
@@ -116,26 +116,37 @@
 <!-- Monthly Plan -->
 <div role="button" tabindex="0" id="plan-monthly" onclick="selectPlan('Aylık')" class="bg-white dark:bg-slate-800 dark:bg-slate-800 border-2 border-gray-100 rounded-3xl p-5 text-center flex flex-col justify-center shadow-sm cursor-pointer transition-all" data-plan="Aylık">
 <h3 class="text-xl font-bold text-black dark:text-white dark:text-white">Aylık</h3>
-<p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">3 gün ücretsiz deneme</p>
+<p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">7 gün ücretsiz deneme</p>
 <div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pm-price">—</div>
 <div class="text-gray-400 text-sm" id="pm-sub">—</div>
 <button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Aylık'); ctaAction();"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>Ücretsiz Dene</span></button>
 </div>
 </section>
 <!-- BEGIN: Family Plan Card -->
-<section class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-md mb-8" data-purpose="family-card">
-<h3 class="text-xl font-bold text-black dark:text-white">NEXUS Family</h3>
-<p class="text-gray-600 dark:text-gray-300 text-sm mt-1">Ev halkın için tek abonelik (6 kişiye kadar): NEXUS+'taki her şey ve ortak AI kredi havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.</p>
-<div class="flex items-end justify-between mt-4">
-<div><span class="text-2xl font-bold text-black dark:text-white" id="fam-price">—</span><span class="text-gray-400 text-sm" id="fam-sub">—</span></div>
-<button type="button" id="fam-cta" class="nx-plan-cta" onclick="openFamilyCheckout()"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Aileyi Başlat</span></button>
+<section class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border-2 border-gray-100 dark:border-slate-700 relative mb-8" data-purpose="family-card">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<span class="w-11 h-11 rounded-2xl bg-[#4C7DFF]/12 text-[#4C7DFF] flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+</span>
+<div class="min-w-0">
+<h3 class="text-xl font-bold text-black dark:text-white leading-tight">NEXUS Family</h3>
+<p class="text-xs font-semibold text-[#4C7DFF] mt-0.5">6 kişiye kadar ortak ev planı</p>
+</div>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#4C7DFF]/10 text-[#4C7DFF]">7 gün deneme</span>
+</div>
+<p class="text-gray-600 dark:text-gray-300 text-sm mt-3 leading-relaxed">NEXUS+'taki her şey ve ortak AI yanıt havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.</p>
+<div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700/70">
+<div class="flex items-baseline gap-1"><span class="text-2xl font-extrabold text-black dark:text-white" id="fam-price">—</span><span class="text-gray-400 text-sm font-medium" id="fam-sub">—</span></div>
+<button type="button" id="fam-cta" class="nx-plan-cta" style="margin-top:0 !important;min-width:170px;" onclick="openFamilyCheckout()"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Aileyi Başlat</span></button>
 </div>
 </section>
 <!-- BEGIN: Feature List Card -->
 <section class="w-full max-w-md bg-white dark:bg-slate-800 dark:bg-slate-800 rounded-3xl p-6 shadow-md mb-8" data-purpose="features-card">
 <ul class="space-y-5">
 <li class="nx-cmp-head" aria-hidden="true"><span></span><span>Yıllık</span><span>Aylık</span></li>
-<li class="nx-cmp-row"><span class="nx-cmp-label">Ücretsiz deneme</span><span class="nx-cmp-cell">7 gün</span><span class="nx-cmp-cell">3 gün</span></li>
+<li class="nx-cmp-row"><span class="nx-cmp-label">Ücretsiz deneme</span><span class="nx-cmp-cell">7 gün</span><span class="nx-cmp-cell">7 gün</span></li>
 <!-- Feature Item 1 -->
 <li class="flex items-center gap-3">
 <div class="bg-[#4C7DFF] rounded-full w-6 h-6 flex items-center justify-center shrink-0">
@@ -166,16 +177,7 @@
 <span class="text-gray-800 dark:text-white dark:text-white text-lg font-medium">NEXUS AI ile doğal dille senaryo ve soru</span>
 <span class="nx-cmp-cell" aria-label="Yıllık: dahil">✓</span><span class="nx-cmp-cell" aria-label="Aylık: dahil">✓</span>
 </li>
-<!-- Feature Item: Gelişmiş bağlantılar -->
-<li class="flex items-center gap-3">
-<div class="bg-[#4C7DFF] rounded-full w-6 h-6 flex items-center justify-center shrink-0">
-<svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</div>
-<span class="text-gray-800 dark:text-white dark:text-white text-lg font-medium">Gelişmiş bağlantılar: Home Assistant cihazı ekle</span>
-<span class="nx-cmp-cell" aria-label="Yıllık: dahil">✓</span><span class="nx-cmp-cell" aria-label="Aylık: dahil">✓</span>
-</li>
+<!-- Feature Item: Gelişmiş bağlantılar (yerel Home Assistant ücretsiz) -->
 <!-- Feature Item 4 -->
 <li class="flex items-center gap-3">
 <div class="bg-[#4C7DFF] rounded-full w-6 h-6 flex items-center justify-center shrink-0">
@@ -212,7 +214,6 @@
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Ücretsiz plandaki her şey dahil</span></li>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Günde 30 yerine ayda 2.000 NEXUS AI yanıtı</span></li>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>NEXUS AI ile doğal dille senaryo ve soru</span></li>
-<li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Gelişmiş bağlantılar: Home Assistant cihazı ekle</span></li>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Tek hesap, tüm NEXUS cihazlarında geçerli</span></li>
 </ul>
 <p class="text-xs text-slate-400 mb-4">Ödeme sayfasında <b>yukarıdaki hesap e-postasını</b> kullan; abonelik bu e-postayla eşleşir. Deneme süresi bitmeden iptal edersen ücret alınmaz. Aboneliğini Faturalandırma sayfasından istediğin an yönetebilirsin.</p>
@@ -229,7 +230,6 @@
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Ücretsiz plandaki her şey dahil</span></li>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Günde 30 yerine ayda 2.000 NEXUS AI yanıtı</span></li>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>NEXUS AI ile doğal dille senaryo ve soru</span></li>
-<li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Gelişmiş bağlantılar: Home Assistant cihazı ekle</span></li>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Tek hesap, tüm NEXUS cihazlarında geçerli</span></li>
 </ul>
 <div id="checkout-embed-mount" class="min-h-[280px]"></div>
@@ -269,7 +269,7 @@
       if (priceVal) {
         var tpl = isAnnual
           ? (window.nexusT ? nexusT('7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.', '7 days free, then just {0} per year. Cancel anytime.') : '7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.')
-          : (window.nexusT ? nexusT('3 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.', '3 days free, then just {0} per month. Cancel anytime.') : '3 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.');
+          : (window.nexusT ? nexusT('7 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.', '7 days free, then just {0} per month. Cancel anytime.') : '7 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.');
         legalEl.textContent = tpl.replace('{0}', priceVal);
       }
     }
@@ -367,7 +367,7 @@
         toast('Abonelik için önce e-posta hesabınla giriş yapmalısın.');
         return;
       }
-      const trialDays = selectedPlan === 'Yıllık' ? 7 : 3;
+      const trialDays = 7;
       const firstCharge = new Date();
       firstCharge.setDate(firstCharge.getDate() + trialDays);
       document.getElementById('co-plan').textContent = 'NEXUS+ ' + selectedPlan;
@@ -474,7 +474,7 @@
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-xs font-medium">
         <span id="legal-line">7 gün ücretsiz, sonra yılda yalnızca ₺3.999,99. İstediğiniz zaman iptal edin.</span>
       </p>
-<a class="nx-tap-t nx-tap-b text-gray-600 dark:text-gray-300 dark:text-gray-300 text-xs font-bold block" href="https://nexus-smarthome.pages.dev/terms.html" target="_blank" rel="noopener">Kullanım Koşulları</a>
+<a class="nx-tap-t nx-tap-b text-gray-600 dark:text-gray-300 dark:text-gray-300 text-xs font-bold block" href="https://nexus-ai.app/terms.html" target="_blank" rel="noopener">Kullanım Koşulları</a>
 </div>
 </footer>
 <!-- END: Footer Actions -->

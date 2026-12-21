@@ -6,7 +6,7 @@
 (function () {
   // Ana sayfa ve Akıllı sekmesinde üstte zaten "Nasıl yardımcı olabilirim?" giriş çubuğu var;
   // ikinci bir AI giriş noktası (yüzen N) kafa karıştırıyor ve içerikle çakışıyordu.
-  var EXCLUDE_PAGES = ['nexus-chat.html', 'nexus-login.html', 'nexus-onboarding.html', 'nexus-scan.html', 'nexus-map.html', 'nexus-home.html', 'nexus-smart.html', 'nexus-register.html', 'nexus-forgot-password.html', 'nexus-device.html'];
+  var EXCLUDE_PAGES = ['nexus-chat.html', 'nexus-login.html', 'nexus-onboarding.html', 'nexus-scan.html', 'nexus-map.html', 'nexus-home.html', 'nexus-smart.html', 'nexus-register.html', 'nexus-forgot-password.html', 'nexus-device.html', 'nexus-pair.html', 'nexus-plus.html', 'nexus-energy.html', 'nexus-energy-strategy.html', 'nexus-instant-notifications.html', 'nexus-settings.html', 'nexus-home-network.html', 'nexus-homekit.html', 'nexus-skills.html', 'nexus-menu.html', 'nexus-program.html', 'nexus-dnd.html', 'nexus-profile.html', 'nexus-user-info.html'];
   if (EXCLUDE_PAGES.some(function (page) { return location.href.includes(page); })) return;
 
   var style = document.createElement('style');
@@ -83,7 +83,8 @@
     '  100% { box-shadow: 0 12px 30px rgba(15,23,42,0.14), 0 0 0 0 rgba(91,141,255,0); }',
     '}',
     '.nexus-ai-fab.pulse { animation: nexusFabPulse 2s ease-out; }',
-    '.nexus-ai-fab.no-nav { bottom: max(18px, calc(env(safe-area-inset-bottom) + 18px)); }'
+    '.nexus-ai-fab.no-nav { bottom: max(18px, calc(env(safe-area-inset-bottom) + 18px)); }',
+    '@media (max-width: 1023px) { main { padding-bottom: max(96px, calc(env(safe-area-inset-bottom) + 96px)) !important; } }'
   ].join('\n');
   document.head.appendChild(style);
 

@@ -89,6 +89,8 @@
   <div class="nx-aside-links">
     <a class="nx-aside-link" href="nexus-logs.html"><i data-lucide="scroll-text"></i><span>Günlükler</span></a>
     <a class="nx-aside-link" href="nexus-instant-notifications.html"><i data-lucide="bell"></i><span>Anlık Bildirimler</span></a>
+    <a class="nx-aside-link" href="nexus-dnd.html"><i data-lucide="bell-off"></i><span>Rahatsız Etme</span></a>
+    <a class="nx-aside-link" href="nexus-family-chat.html"><i data-lucide="messages-square"></i><span>Aile Sohbeti</span></a>
   </div>
 </aside>
 </main>
@@ -137,22 +139,41 @@
       var box = document.getElementById('tab-alerts');
       if (!events.length) {
         box.innerHTML =
-          '<div class="nx-empty nx-empty--page" data-purpose="empty-state">' +
+          '<div class="nx-empty nx-empty--page nx-empty--hero" data-purpose="empty-state">' +
           '<div class="nx-empty__icon" aria-hidden="true"><i class="w-7 h-7" data-lucide="bell-off"></i></div>' +
           '<p class="nx-empty__title">Bildirim yok</p>' +
           '<p class="nx-empty__text">Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.</p>' +
-          '<a href="nexus-instant-notifications.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Anlık Bildirimler</a></div>';
+          '<a href="nexus-instant-notifications.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Anlık Bildirimler</a></div>' +
+          '<div class="nx-msg-types">' +
+            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico" style="background:rgba(244,63,94,0.12);color:#f43f5e;"><i class="w-4 h-4" data-lucide="shield-alert"></i></span><div><strong>Cihaz Uyarıları</strong><span>Bağlantı ve güvenlik durumları</span></div></div>' +
+            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico" style="background:rgba(245,158,11,0.14);color:#f59e0b;"><i class="w-4 h-4" data-lucide="zap"></i></span><div><strong>Enerji ve Planlar</strong><span>Tasarruf ve zamanlama özetleri</span></div></div>' +
+            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico" style="background:rgba(76,125,255,0.12);color:#4C7DFF;"><i class="w-4 h-4" data-lucide="sparkles"></i></span><div><strong>Sahne Olayları</strong><span>Çalıştırılan sahne kayıtları</span></div></div>' +
+          '</div>';
       } else {
+        function eventBadge(ev) {
+          var t = ((ev.type || '') + ' ' + (ev.title || '') + ' ' + (ev.detail || '')).toLowerCase();
+          if (/enerji|energy|priz|watt|kwh|tasarruf/.test(t)) return { icon: 'zap', bg: 'bg-amber-50 dark:bg-amber-500/15', fg: 'text-amber-500' };
+          if (/güvenlik|security|alarm|uyarı|warning|hata|error|çevrimdışı|offline|kilit/.test(t)) return { icon: 'shield-alert', bg: 'bg-rose-50 dark:bg-rose-500/15', fg: 'text-rose-500' };
+          if (/senaryo|scene|otomasyon|automation|zamanla|schedule/.test(t)) return { icon: 'sparkles', bg: 'bg-violet-50 dark:bg-violet-500/15', fg: 'text-violet-500' };
+          if (/üye|member|ev |home|davet|aile/.test(t)) return { icon: 'home', bg: 'bg-emerald-50 dark:bg-emerald-500/15', fg: 'text-emerald-500' };
+          return { icon: 'bell', bg: 'bg-[#4C7DFF]/10 dark:bg-[#4C7DFF]/20', fg: 'text-[#4C7DFF]' };
+        }
         box.innerHTML = events.map(function (ev) {
           var unread = read.indexOf(ev.id) === -1;
-          var dot = unread ? 'bg-[#FF3B5C]' : 'bg-slate-200';
-          var thumb = window.NX && NX.thumbForText ? NX.thumbForText((ev.title || '') + ' ' + (ev.detail || ''), 'w-10 h-10 object-contain shrink-0') : '';
-          return '<article class="bg-white rounded-2xl menu-container-shadow p-4 flex gap-4">' +
-            '<span class="unread-dot w-2.5 h-2.5 ' + dot + ' rounded-full mt-2 flex-shrink-0"></span>' + thumb +
-            '<div class="min-w-0">' +
-            '<h2 class="font-bold leading-tight">' + esc(ev.title || '') + '</h2>' +
-            (ev.detail ? '<p class="text-sm text-slate-500 mt-1">' + esc(ev.detail) + '</p>' : '') +
-            '<p class="text-xs text-slate-400 mt-2">' + formatTs(ev.ts) + '</p>' +
+          var b = eventBadge(ev);
+          var thumb = window.NX && NX.thumbForText ? NX.thumbForText((ev.title || '') + ' ' + (ev.detail || ''), 'w-10 h-10 object-contain shrink-0 rounded-xl') : '';
+          var leading = thumb || ('<div class="relative w-11 h-11 rounded-2xl ' + b.bg + ' ' + b.fg + ' flex items-center justify-center flex-shrink-0">' +
+            '<i class="w-5 h-5" data-lucide="' + b.icon + '"></i>' +
+            (unread ? '<span class="unread-dot w-2.5 h-2.5 bg-[#FF3B5C] rounded-full" style="position:absolute;top:-2px;right:-2px;box-shadow:0 0 0 2px #fff;"></span>' : '') +
+            '</div>');
+          return '<article class="bg-white dark:bg-slate-800 rounded-2xl menu-container-shadow p-4 flex items-center gap-3.5" style="border:1px solid rgba(148,163,184,0.18);">' +
+            leading +
+            '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-start justify-between gap-3">' +
+            '<h2 class="font-bold text-[15px] text-slate-900 dark:text-white leading-snug">' + esc(ev.title || '') + '</h2>' +
+            '<span class="text-xs font-medium text-slate-400 shrink-0 whitespace-nowrap pt-0.5">' + formatTs(ev.ts) + '</span>' +
+            '</div>' +
+            (ev.detail ? '<p class="text-sm text-slate-500 dark:text-slate-300 mt-1 leading-snug">' + esc(ev.detail) + '</p>' : '') +
             '</div></article>';
         }).join('');
       }

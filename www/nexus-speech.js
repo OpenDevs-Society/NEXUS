@@ -85,6 +85,8 @@
     var want = normTag(target);
     var wantLang = want.split("-")[0];
     var best = null, bestScore = -1;
+    var NATURAL_RE = /natural|neural|online|enhanced|premium|google|wavenet|studio|siri|emel|yelda|samantha|aria|jenny|ava|andrew|multilingual/i;
+    var ROBOTIC_RE = /espeak|festival|flite|legacy|compact/i;
     for (var i = 0; i < voices.length; i++) {
       var v = voices[i];
       var vt = normTag(v.lang);
@@ -93,8 +95,10 @@
       if (vt === want) score = 100;
       else if (vt.split("-")[0] === wantLang) score = 50;
       else continue;
+      if (NATURAL_RE.test(String(v.name || ""))) score += 30;
+      if (ROBOTIC_RE.test(String(v.name || ""))) score -= 25;
       if (v.default) score += 5;
-      if (v.localService) score += 2;
+      if (!v.localService) score += 4;
       if (score > bestScore) { bestScore = score; best = v; }
     }
     return best;
@@ -187,7 +191,55 @@
     lastEngine = null;
   }
 
-  function speakBrowser(t) {
+  var TTS_URL = "https://nexus-ai.nexus-smarthome.workers.dev/tts";
+  var speakWaitResolver = null;
+
+  function speakCloud(t, waitForEnd) {
+    if (window.nexusPreview || typeof window.fetch !== "function") return Promise.resolve(null);
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 7000);
+    var headers = { "content-type": "application/json" };
+    var tokP = (window.nexusCloud && typeof window.nexusCloud.session === "function")
+      ? Promise.resolve(window.nexusCloud.session()).then(function (s) { return s && s.accessToken ? String(s.accessToken) : null; }).catch(function () { return null; })
+      : Promise.resolve(null);
+    return tokP.then(function (token) {
+      if (token) headers.Authorization = "Bearer " + token;
+      return window.fetch(TTS_URL, {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({ text: t, lang: langCode() }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+    }).then(function (r) {
+      clearTimeout(timer);
+      return r && r.ok ? r.json() : null;
+    }).then(function (j) {
+      if (!j || !j.ok || !j.audio) return null;
+      return new Promise(function (resolve) {
+        var done = false;
+        function finish(engine) { if (!done) { done = true; resolve(engine); } }
+        try {
+          var mime = j.mime || "audio/mpeg";
+          var a = new window.Audio("data:" + mime + ";base64," + j.audio);
+          currentAudio = a;
+          a.onended = function () { if (currentAudio === a) { currentAudio = null; lastEngine = "neural"; } finish("neural"); };
+          a.onerror = function () { if (currentAudio === a) currentAudio = null; finish(null); };
+          var played = a.play();
+          if (played && typeof played.catch === "function") {
+            played.then(function () {
+              lastEngine = "neural";
+              if (!waitForEnd) finish("neural");
+            }).catch(function () { finish(null); });
+          } else {
+            lastEngine = "neural";
+            if (!waitForEnd) finish("neural");
+          }
+        } catch (e) { finish(null); }
+      });
+    }).catch(function () { clearTimeout(timer); return null; });
+  }
+
+  function speakBrowser(t, waitForEnd) {
     if (!browserSupported()) { lastEngine = null; return Promise.resolve(null); }
     return new Promise(function (resolve) {
       var done = false;
@@ -195,24 +247,27 @@
       var target = speechLocale();
       loadVoices(function (voices) {
         var voice = pickVoice(voices, target);
-        // Ses listesi var ama hedef dilin sesi yok: yanlış dilde okuma. Sessiz kal.
         if (voices.length && !voice) { lastEngine = null; finish(null); return; }
         var chunks = splitSentences(t);
         try {
           chunks.forEach(function (piece, idx) {
             var u = new window.SpeechSynthesisUtterance(piece);
             u.lang = target;
+            u.rate = 1.02;
+            u.pitch = 1.0;
             if (voice) u.voice = voice;
             if (idx === 0) {
               utterance = u;
-              u.onstart = function () { lastEngine = "browser"; finish("browser"); };
-              u.onend = function () { if (utterance === u) utterance = null; finish(lastEngine); };
+              u.onstart = function () { lastEngine = "browser"; if (!waitForEnd) finish("browser"); };
               u.onerror = function () { if (utterance === u) utterance = null; lastEngine = null; finish(null); };
+            }
+            if (idx === chunks.length - 1) {
+              u.onend = function () { if (utterance === u) utterance = null; finish("browser"); };
             }
             window.speechSynthesis.speak(u);
           });
-          // Bazı motorlar onstart'ı hiç ateşlemez; makul sürede başladı say.
-          setTimeout(function () { if (!done) { lastEngine = "browser"; finish("browser"); } }, 600);
+          if (!waitForEnd) setTimeout(function () { if (!done) { lastEngine = "browser"; finish("browser"); } }, 600);
+          else setTimeout(function () { if (!done) finish(lastEngine); }, 45000);
         } catch (e) {
           lastEngine = null;
           finish(null);
@@ -221,7 +276,7 @@
     });
   }
 
-  function speakPiper(t) {
+  function speakPiper(t, waitForEnd) {
     var p;
     try { p = window.nexusDesktop.piperSpeak(t, langCode()); } catch (e) { return Promise.resolve(null); }
     return Promise.resolve(p).then(function (r) {
@@ -236,31 +291,44 @@
           a.onerror = function () { if (currentAudio === a) currentAudio = null; finish(null); };
           var played = a.play();
           if (played && typeof played.catch === "function") {
-            played.then(function () { lastEngine = "piper"; finish("piper"); }).catch(function () { finish(null); });
+            played.then(function () { lastEngine = "piper"; if (!waitForEnd) finish("piper"); }).catch(function () { finish(null); });
           } else {
             lastEngine = "piper";
-            finish("piper");
+            if (!waitForEnd) finish("piper");
           }
         } catch (e) { finish(null); }
       });
     }).catch(function () { return null; });
   }
 
-  function speak(text) {
-    if (!enabled()) return Promise.resolve(null);
+  function speakInternal(text, opts) {
+    var force = opts && opts.force;
+    var waitForEnd = !!(opts && opts.wait);
+    if (!force && !enabled()) return Promise.resolve(null);
     var t = clean(text);
     if (!t) return Promise.resolve(null);
     stop();
-    if (piperBridge()) {
-      return speakPiper(t).then(function (engine) {
-        return engine === "piper" ? "piper" : speakBrowser(t);
-      });
+    // Öncelik: 1) Cloudflare Worker doğal insan sesi (/tts) → 2) Masaüstü yerel Piper → 3) En iyi doğal tarayıcı sesi
+    function fallbackLocal() {
+      if (piperBridge()) {
+        return speakPiper(t, waitForEnd).then(function (pe) {
+          return pe ? pe : speakBrowser(t, waitForEnd);
+        });
+      }
+      return speakBrowser(t, waitForEnd);
     }
-    return speakBrowser(t);
+    if (window.nexusPreview || typeof window.fetch !== "function") return fallbackLocal();
+    return speakCloud(t, waitForEnd).then(function (eng) {
+      return eng ? eng : fallbackLocal();
+    });
   }
+
+  function speak(text, opts) { return speakInternal(text, opts); }
+  function speakWait(text, opts) { return speakInternal(text, { force: !(opts && opts.force === false), wait: true }); }
 
   window.nexusSpeech = {
     speak: speak,
+    speakWait: speakWait,
     stop: stop,
     clean: clean,
     enabled: enabled,

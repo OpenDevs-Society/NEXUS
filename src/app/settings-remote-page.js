@@ -12,8 +12,8 @@
           }
           var isDesk = !!window.nexusDesktop;
           s.textContent = isDesk
-            ? (window.nexusT ? nexusT('Köprü açık — masaüstü uygulaması yeniden başlatılınca (tepsi çalışırken) devreye girer. Kayıtlı MQTT broker gerekir.', 'Bridge on — it starts when the desktop app restarts (tray running). A paired MQTT broker is required.') : 'Köprü açık')
-            : (window.nexusT ? nexusT('Tercih açık; ancak köprü yalnız masaüstü uygulamasında ve kayıtlı MQTT broker ile çalışır.', 'Preference saved; however, the bridge only runs in the desktop app with a paired MQTT broker.') : 'Tercih açık.');
+            ? (window.nexusT ? nexusT('Köprü açık. Uygulamayı kapatıp yeniden açtığında cihazların otomatik olarak paylaşılır.', 'Bridge on. Your devices will be shared automatically when you reopen the app.') : 'Köprü açık.')
+            : (window.nexusT ? nexusT('Ayar kaydedildi. Bu özellik şimdilik yalnızca bilgisayar uygulamasında çalışır.', 'Setting saved. This feature currently works only in the desktop app.') : 'Ayar kaydedildi.');
         }
         t.checked = nexusGetItem('nexusHaBridgeEnabled') === 'true';
         renderStatus();

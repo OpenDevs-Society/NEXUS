@@ -40,8 +40,13 @@ describe("enerji stratejileri cihaza göre", () => {
       { name: "Priz 1", kind: "switch", fields: { power: 12 } },
       { name: "Priz 2", kind: "energy", fields: { power: 12 } },
     ]);
-    // priz: 2 cihaz + 2 ölçüm (30) > klima (10 + 0 = 10) = ışık (10)
-    expect(out.map((r: any) => r.strategy.id)).toEqual(["standby-night", "lights-away", "ac-away"]);
+    // priz: 2 cihaz + 2 ölçüm (30) > güç sınırı (15) > klima (10 + 0 = 10) = ışık (10)
+    expect(out.map((r: any) => r.strategy.id)).toEqual([
+      "standby-night",
+      "power-limit-guard",
+      "lights-away",
+      "ac-away",
+    ]);
   });
 
   it("eşit puanda katalog sırası korunur", () => {

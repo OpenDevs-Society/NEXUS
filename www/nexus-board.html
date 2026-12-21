@@ -173,8 +173,8 @@
           if (!home) {
             loading = false;
             form.classList.add("hidden");
-            listEl.innerHTML = '<div class="mx-auto mt-12 max-w-xs text-center"><p class="text-lg font-bold">Henüz bir evin yok</p><p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Ev Panosu evin üyeleri arasındadır. Ev Yönetimi\'nden ev oluştur ya da davetle katıl.</p>' +
-              '<a href="nexus-household.html" class="mt-5 inline-block rounded-xl bg-[#4C7DFF]/10 px-5 py-3 text-sm font-bold text-[#4C7DFF]">Ev Yönetimi</a></div>';
+            listEl.innerHTML = '<div class="nx-empty nx-empty--page"><div class="nx-empty__icon" aria-hidden="true"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 10v10h14V10"/></svg></div><p class="nx-empty__title">Henüz bir evin yok</p><p class="nx-empty__text">Ev Panosu evin üyeleri arasındadır. Ev Yönetimi\'nden ev oluştur ya da davetle katıl.</p>' +
+              '<a href="nexus-household.html" class="nx-empty__cta">Ev Yönetimi</a></div>';
             lucide.createIcons();
             return;
           }
@@ -251,7 +251,7 @@
             form.classList.add("hidden");
             listEl.innerHTML = st.reason === "cloud-off"
               ? '<div class="nx-empty nx-empty--page"><div class="nx-empty__icon" aria-hidden="true"><i class="w-7 h-7" data-lucide="cloud-off"></i></div><p class="nx-empty__title">Bulut bağlantısı kapalı olduğu için pano kullanılamıyor.</p></div>'
-              : '<div class="nx-empty nx-empty--page"><div class="nx-empty__icon" aria-hidden="true"><i class="w-7 h-7" data-lucide="log-in"></i></div><p class="nx-empty__title">Ev Panosu için oturum açmalısın.</p><a href="nexus-login.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Oturum Aç</a></div>';
+              : '<div class="nx-empty nx-empty--page"><div class="nx-empty__icon" aria-hidden="true"><i class="w-7 h-7" data-lucide="clipboard-list"></i></div><p class="nx-empty__title">Ev Panosu seni bekliyor</p><p class="nx-empty__text">Aile ve ev halkıyla notlarını, alışveriş listelerini ve yapılacakları paylaş.</p><ul class="nx-guest-benefits"><li><span>1</span><span>Notlar ev üyelerinin hepsinde anında görünür.</span></li><li><span>2</span><span>Yapılacakları tamamlayınca herkes görür.</span></li><li><span>3</span><span>Hesabınla her cihazdan aynı panoya ulaşırsın.</span></li></ul><div class="nx-guest-actions"><a href="nexus-login.html" class="is-primary">Oturum Aç</a><a href="nexus-register.html" class="is-ghost">Hesap Oluştur</a></div></div>';
             lucide.createIcons();
             return;
           }

@@ -3337,11 +3337,8 @@ window.NEXUS_LANG = {
     "{0} device connected": "{0} ure\u0111aj povezan", // EN: {0} device connected
     "{0} devices connected": "{0} ure\u0111aja povezanih", // EN: {0} devices connected
     "Connected": "Povezano", // EN: Connected
-    "Adding new devices needs NEXUS+.": "Dodavanje novih ure\u0111aja zahtijeva NEXUS+.", // EN: Adding new devices needs NEXUS+.
     "No connected devices yet. Add Device finds them while scanning your network.": "Jo\u0161 nema povezanih ure\u0111aja. Dodaj ure\u0111aj ih pronalazi dok skenira va\u0161u mre\u017eu.", // EN: No connected devices yet. Add Device finds them while scanning your network.
     "Add": "Dodaj", // EN: Add
-    "Not available here; the desktop or mobile app is required.": "Nije dostupno ovdje; potrebna je desktop ili mobilna aplikacija.", // EN: Not available here; the desktop or mobile app is required.
-    "Unavailable": "Nedostupno", // EN: Unavailable
     "Alert": "Upozorenje", // EN: Alert
     "NEXUS Critical Alerts": "NEXUS Kriti\u010dna upozorenja", // EN: NEXUS Critical Alerts
     "Devices": "Ure\u0111aji", // EN: Devices
@@ -3374,7 +3371,6 @@ window.NEXUS_LANG = {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.
     "A\u015fa\u011f\u0131daki cihazlar internet ba\u011flant\u0131s\u0131 olmadan, ev a\u011f\u0131nda NEXUS'a ba\u011flan\u0131r. Ekledi\u011fin cihazlar {0} modelden se\u00e7ilir.": "", // EN: The devices below connect to NEXUS on your home network, without an internet connection. Choose from {0} models.
     "NEXUS, cihazlar\u0131na do\u011frudan kendi uygulamas\u0131ndan eri\u015fir; HomeKit k\u00f6pr\u00fcs\u00fc i\u00e7ermez. Apple Ev (HomeKit) ile kullanmak istersen en pratik yol {0}: cihazlar\u0131n\u0131 Home Assistant'a ekler, HA'n\u0131n HomeKit entegrasyonunu a\u00e7ars\u0131n.": "", // EN: NEXUS reaches your devices directly from its own app; it has no built-in HomeKit bridge. To use them with Apple Home (HomeKit), the practical path is {0}: add your devices to Home Assistant, then enable HA's HomeKit integration.
-    "NEXUS, cihazlar\u0131na do\u011frudan kendi uygulamas\u0131ndan eri\u015fir; {0} yerle\u015fik bir HomeKit k\u00f6pr\u00fcs\u00fc Apple Ev'e ger\u00e7ek aksesuar yay\u0131nlar (a\u015fa\u011f\u0131daki panelden ba\u015flat). Web/telefon s\u00fcr\u00fcm\u00fcnde k\u00f6pr\u00fc yoktur.": "", // EN: NEXUS reaches your devices directly from its own app; on desktop, {0} built-in HomeKit bridge publishes real accessories to Apple Home (start it from the panel below). The web/phone version has no bridge.
     "NEXUS, cihazlar\u0131na do\u011frudan kendi uygulamas\u0131ndan eri\u015fir; telefon/web s\u00fcr\u00fcm\u00fcnde HomeKit k\u00f6pr\u00fcs\u00fc i\u00e7ermez. Apple Ev (HomeKit) ile kullanmak istersen en pratik yol {0}: cihazlar\u0131n\u0131 Home Assistant'a ekler, HA'n\u0131n HomeKit entegrasyonunu a\u00e7ars\u0131n.": "", // EN: NEXUS reaches your devices directly from its own app; the phone/web version does not include a HomeKit bridge. To use them with Apple Home (HomeKit), the practical path is {0}: add your devices to Home Assistant, then enable HA's HomeKit integration.
     "NEXUS'ta {0} \u00fczerinden Home Assistant'\u0131 ba\u011fla.": "", // EN: Connect Home Assistant through {0} in NEXUS.
     "Home Assistant ayarlar\u0131ndan {0} entegrasyonunu ekle; payla\u015fmak istedi\u011fin cihazlar\u0131 se\u00e7.": "", // EN: In Home Assistant settings, add the {0} integration and pick the devices you want to share.

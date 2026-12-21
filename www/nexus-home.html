@@ -323,6 +323,7 @@
     </div>
     <a class="nx-aside-manage nx-tap" href="nexus-household.html">Ev Yönetimi</a>
   </div>
+  <p class="nx-aside-status" id="nx-aside-status"><span class="nx-sdot" id="nx-aside-dot" aria-hidden="true"></span><span id="nx-aside-status-text">Henüz cihaz eklenmedi</span></p>
   <div class="nx-aside-stats">
     <div class="nx-aside-stat"><b id="nx-aside-dev-count">0</b><span>Cihazlar</span></div>
     <div class="nx-aside-stat"><b id="nx-aside-auto-count">0</b><span>Otomasyonlar</span></div>
@@ -355,7 +356,35 @@
     if (dEl) dEl.textContent = String(devs.length);
     if (aEl) aEl.textContent = String(autos.length);
     if (onEl) onEl.textContent = String(active);
+    var sDot = document.getElementById('nx-aside-dot');
+    var sTxt = document.getElementById('nx-aside-status-text');
+    if (sDot && sTxt) {
+      var tt = window.nexusT || function (a) { return a; };
+      sDot.className = 'nx-sdot' + (active > 0 ? ' is-on' : '');
+      sTxt.textContent = devs.length === 0
+        ? tt('Henüz cihaz eklenmedi', 'No devices added yet')
+        : (active > 0 ? tt('Evde açık cihaz var', 'Devices are on at home') : tt('Tüm cihazlar kapalı', 'All devices are off'));
+    }
   }
+  /* Favori kartların durum noktası: yalnızca gerçek duruma göre yeşil yanar */
+  function paintFavDots() {
+    ['card-weather', 'card-dnd', 'card-energy', 'card-ai-protect'].forEach(function (id) {
+      var card = document.getElementById(id);
+      if (!card) return;
+      var p = card.querySelector('p[id]');
+      if (!p) return;
+      var txt = (p.textContent || '').trim();
+      var off = p.classList.contains('nx-fav-empty') || /^(Kapalı|Strateji yok|Henüz|Konum seçilmedi|Off|No |Not )/i.test(txt) || !txt;
+      card.setAttribute('data-live', off ? '0' : '1');
+    });
+  }
+  (function () {
+    var grid = document.getElementById('favorites-grid');
+    if (!grid || !window.MutationObserver) return;
+    new MutationObserver(paintFavDots).observe(grid, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('load', paintFavDots);
+    paintFavDots();
+  })();
   updateAside();
   window.addEventListener('storage', updateAside);
   window.addEventListener('focus', updateAside);
@@ -368,7 +397,7 @@
 <p class="nx-today__empty" id="nx-today-empty" hidden>Bugün henüz bir olay yok. Senaryo, otomasyon ve cihaz olayları gerçekleştikçe burada görünür.</p>
 </section>
 <!-- Edit/Düzenle Button (opens card edit page) -->
-<div class="mt-4 flex justify-center nx-home-edit-wrap">
+<div class="mt-6 mb-3 flex justify-center nx-home-edit-wrap">
 <a class="bg-white text-[#4C7DFF] border border-[#4C7DFF]/20 rounded-full px-8 py-3 text-base font-semibold card-shadow inline-flex items-center gap-2" href="nexus-cards.html"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
         Kartları Düzenle
       </a>
@@ -422,7 +451,7 @@
       if (weatherEl && loc) weatherEl.classList.remove('nx-fav-empty');
       function looksLikeCoords(v) {
         // Eski kayıtlarda konum adı alanına "41.0150, 28.9850" gibi koordinat yazılmış olabilir
-        return /^-?\d{1,3}\.\d+\s*,\s*-?\d{1,3}\.\d+$/.test(String(v || '').trim());
+        return /-?\d{1,3}\.\d{2,}\s*,\s*-?\d{1,3}\.\d{2,}/.test(String(v || ''));
       }
       function describeWeather(code) {
         var desc = 'Açık';
@@ -781,9 +810,21 @@ if (window.NexusSheetGestures) {
     var today = new Date().toDateString();
     ev = ev.filter(function (x) { var d = new Date(x && x.ts); return x && x.title && !isNaN(d.getTime()) && d.toDateString() === today; })
       .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }).slice(0, 5);
+    function evIcon(title) {
+      var s = String(title || "").toLowerCase();
+      if (/enerji|tasarruf|güç|watt|kwh|bekleme/.test(s)) return { bg: "rgba(245,158,11,0.14)", fg: "#d97706", d: "M13 2 3 14h9l-1 8 10-12h-9l1-8z" };
+      if (/güvenlik|alarm|kilit|koruma|tehdit|acil/.test(s)) return { bg: "rgba(16,185,129,0.14)", fg: "#059669", d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" };
+      if (/sahne|senaryo|mod|otomasyon|günaydın|uyku/.test(s)) return { bg: "rgba(139,92,246,0.14)", fg: "#7c3aed", d: "m12 3-1.9 5.8L4.3 10.7l5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9Z" };
+      return { bg: "rgba(76,125,255,0.14)", fg: "#4C7DFF", d: "M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" };
+    }
     list.innerHTML = ev.map(function (x) {
       var t = new Date(x.ts).toLocaleTimeString(window.nexusLocale || "tr-TR", { hour: "2-digit", minute: "2-digit" });
-      return "<li class=\"nx-today__row\"><time class=\"nx-today__time\">" + esc(t) + "</time><span class=\"nx-today__txt\"><b>" + esc(x.title) + "</b>" + (x.detail ? "<small>" + esc(x.detail) + "</small>" : "") + "</span></li>";
+      var ic = evIcon(x.title);
+      return "<li class=\"nx-today__row\" style=\"display:flex;align-items:center;gap:10px;\">" +
+        "<span style=\"width:32px;height:32px;border-radius:10px;background:" + ic.bg + ";color:" + ic.fg + ";display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;\">" +
+        "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"" + ic.d + "\"/></svg></span>" +
+        "<span class=\"nx-today__txt\" style=\"flex:1;min-width:0;\"><b>" + esc(x.title) + "</b>" + (x.detail ? "<small>" + esc(x.detail) + "</small>" : "") + "</span>" +
+        "<time class=\"nx-today__time\" style=\"flex-shrink:0;\">" + esc(t) + "</time></li>";
     }).join("");
     list.hidden = !ev.length;
     empty.hidden = !!ev.length;

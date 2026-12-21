@@ -29,7 +29,10 @@
 
     function sync() {
       var base = (sel.getAttribute('data-nx-class') !== null ? sel.getAttribute('data-nx-class') : sel.className) || '';
+      var isHidden = sel.classList.contains('hidden');
       btn.className = base + ' nx-sel-btn';
+      btn.hidden = isHidden;
+      btn.style.display = isHidden ? 'none' : '';
       btn.disabled = sel.disabled;
       var label = sel.getAttribute('aria-label');
       if (label) btn.setAttribute('aria-label', label);

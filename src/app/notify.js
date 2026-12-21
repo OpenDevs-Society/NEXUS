@@ -176,6 +176,7 @@
     if (type === "ai") return "notif-ai";
     if (type === "emergency") return "notif-emergency";
     if (type === "family") return "notif-family";
+    if (type === "alarm" || type === "offline" || type === "device" || type === "connection") return "notif-device";
     return "notif-security";
   }
 

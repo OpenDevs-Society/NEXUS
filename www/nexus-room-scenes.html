@@ -41,6 +41,7 @@
     <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-8" id="room-scenes-main">
       <!-- Odalar, cihazlarının gerçek oda bilgisinden gelir; her odada yalnızca o odadaki cihazları gerçekten
            etkileyen sahneler gösterilir. Dokununca sahne yalnızca o odanın cihazlarına uygulanır (NX.runScene). -->
+      <div id="room-scenes-body" class="space-y-6"></div>
     </main>
   </div>
 
@@ -68,7 +69,7 @@
   function readState() { try { var s = JSON.parse(nexusGetItem('nexusRoomScenesActive') || '{}'); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }
 
   function render() {
-    var main = document.getElementById('room-scenes-main');
+    var bodyEl = document.getElementById('room-scenes-body') || document.getElementById('room-scenes-main');
     var devices = NX.readDevices();
     var rooms = {};
     devices.forEach(function (d) {
@@ -98,12 +99,28 @@
     });
     if (!html) {
       var noDevices = !devices.length;
-      html = '<div class="nx-empty" style="margin:24px auto;max-width:420px"><div class="nx-empty__icon"><i class="w-7 h-7" data-lucide="layout-dashboard"></i></div>' +
+      var previewScenes = SCENES.filter(function (s) {
+        return ['movie-mode', 'reading', 'dinner', 'focus', 'sleep-mode', 'cool-down'].indexOf(s[0]) !== -1;
+      });
+      html = '<div class="nx-empty nx-empty--hero"><div class="nx-empty__icon"><i class="w-7 h-7" data-lucide="layout-dashboard"></i></div>' +
         '<h3 class="nx-empty__title">' + (noDevices ? 'Henüz cihaz yok' : 'Odası belirli uyumlu cihaz yok') + '</h3>' +
         '<p class="nx-empty__text">' + (noDevices ? 'Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.' : 'Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.') + '</p>' +
-        (noDevices ? '<a class="nx-empty__cta" href="nexus-pair.html"><i class="w-4 h-4" data-lucide="plus"></i>Cihaz ekle</a>' : '') + '</div>';
+        (noDevices ? '<a class="nx-empty__cta inline-flex items-center gap-1.5" href="nexus-pair.html"><i class="w-4 h-4" data-lucide="plus"></i>Cihaz ekle</a>' : '') + '</div>' +
+        '<section class="bg-white dark:bg-slate-800 rounded-3xl p-5 nexus-card-shadow border border-slate-100 dark:border-slate-700/60">' +
+          '<div class="flex items-center justify-between gap-3 mb-3">' +
+            '<div><h3 class="text-base font-bold text-slate-900 dark:text-white">Desteklenen Oda Sahneleri</h3>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Odaya uyumlu cihaz eklendiğinde tek dokunuşla çalışır.</p></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' +
+            previewScenes.map(function (s) {
+              return '<div class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/50 flex items-center gap-3">' +
+                '<span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:' + s[3] + '18;color:' + s[3] + ';"><i data-lucide="' + s[2] + '" class="w-5 h-5"></i></span>' +
+                '<span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-tight">' + esc(s[1]) + '</span></div>';
+            }).join('') +
+          '</div>' +
+        '</section>';
     }
-    main.innerHTML = html;
+    bodyEl.innerHTML = html;
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
 

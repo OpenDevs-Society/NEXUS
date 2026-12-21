@@ -31,9 +31,15 @@ document.addEventListener('toggle',function(ev){
       m.style.setProperty('--lang-shift','0px');
     }else{
       m.style.setProperty('--lang-shift','0px');
-      var r=m.getBoundingClientRect(),s=0;
-      if(r.left<12)s=12-r.left;else if(r.right>innerWidth-12)s=innerWidth-12-r.right;
-      m.style.setProperty('--lang-shift',s+'px');
+      var navc=d.closest('.nav-controls'),s=0;
+      if(navc){
+        var nr=navc.getBoundingClientRect(),mr=m.getBoundingClientRect();
+        s=nr.right-mr.right;
+      }
+      var r=m.getBoundingClientRect();
+      if(r.left+s<12)s=12-r.left;
+      else if(r.right+s>innerWidth-12)s=innerWidth-12-r.right;
+      m.style.setProperty('--lang-shift',Math.round(s)+'px');
     }
     var list=d.querySelector('.lang-list');if(list)list.scrollTop=0;
   }
@@ -381,7 +387,7 @@ function nxGetAvatarHtml(isLarge){
     /* DIKKAT: bu satirlar pageJs() icindeki sabit metin (template literal) icinde
        yaziliyor; tek tirnak kacisi iki kere kacislanmali (\'). Tek kere yazilinca
        uretilen site.js'te syntax hatasi olusuyor ve sitedeki TUM JavaScript oliyordu
-       (olculdu: canli nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
+       (olculdu: canli nexus-ai.app/assets/site.js "Unexpected string"). */
     return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" onerror="this.outerHTML=\'' + nxUserSvgIcon.replace(/"/g, '&quot;') + '\';">';
   }
   return nxUserSvgIcon;
@@ -1524,7 +1530,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // İndirme: GitHub sürümü kaynak sürümüne yetişmişse oradan, değilse geçici kayıttan.
   // Etiket yine açılınca (Actions) latest bağlantıları kendiliğinden kullanılır.
-  var NX_VER="1.0.62";
+  var NX_VER="1.0.66";
   function nxVerLess(a,b){
     var pa=String(a).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;});
     var pb=String(b).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;});

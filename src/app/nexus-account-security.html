@@ -36,7 +36,64 @@
     </header>
 
     <main class="flex-1 overflow-y-auto pt-6 px-4 space-y-6 pb-10">
-      <section class="space-y-3">
+      <section id="guest-account-card" class="hidden max-w-md mx-auto mt-6">
+        <div class="nx-guest-sec-grid">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center nexus-shadow border border-slate-100 dark:border-slate-800 space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center">
+              <i data-lucide="user-round" class="w-7 h-7"></i>
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Hesabını güvenceye al</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Oturum açınca şunları yönetebilirsin:</p>
+            <ul class="nx-guest-benefits" style="margin-left:auto;margin-right:auto;">
+              <li><span>✓</span><span>Şifreni ve e-postanı güncelle</span></li>
+              <li><span>✓</span><span>İki adımlı doğrulamayı aç</span></li>
+              <li><span>✓</span><span>Açık oturumları ve güvenilir cihazları gör</span></li>
+            </ul>
+            <div class="flex flex-col gap-2.5 pt-2">
+              <a href="nexus-login.html" class="w-full py-3.5 rounded-2xl bg-[#4C7DFF] text-white font-bold text-sm active:scale-[0.98] transition-transform">Oturum Aç</a>
+              <a href="nexus-register.html" class="w-full py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-sm active:scale-[0.98] transition-transform">Hesap Oluştur</a>
+            </div>
+          </div>
+
+          <aside class="nx-guest-sec-side" aria-label="Hesap Güvenliği Özellikleri">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 nexus-shadow border border-slate-100 dark:border-slate-800 space-y-4">
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-5 h-5 text-[#4C7DFF]"></i>
+                <span>Hesap Güvenliği Özellikleri</span>
+              </h3>
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center shrink-0"><i data-lucide="key-round" class="w-4 h-4"></i></span>
+                  <div>
+                    <p class="font-bold text-slate-900 dark:text-white text-sm">İki Adımlı Doğrulama</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Kimlik uygulaması (TOTP) ile hesabına ekstra koruma katmanı ekle.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="monitor-smartphone" class="w-4 h-4"></i></span>
+                  <div>
+                    <p class="font-bold text-slate-900 dark:text-white text-sm">Güvenilir Cihazlar ve Oturumlar</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Açık oturumlarını takip et ve gerekirse diğer cihazlardan tek tıkla çık.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0"><i data-lucide="mail-check" class="w-4 h-4"></i></span>
+                  <div>
+                    <p class="font-bold text-slate-900 dark:text-white text-sm">Kurtarma Seçenekleri</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">Kurtarma e-postası ve telefon numarası ekleyerek erişimini koru.</p>
+                  </div>
+                </li>
+              </ul>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2">
+                <a href="nexus-profile.html" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="user" class="w-3.5 h-3.5 text-[#4C7DFF]"></i>Profil</a>
+                <a href="nexus-settings.html" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="settings" class="w-3.5 h-3.5 text-[#4C7DFF]"></i>Ayarlar</a>
+                <a href="nexus-privacy-mode.html" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"><i data-lucide="eye-off" class="w-3.5 h-3.5 text-[#4C7DFF]"></i>Gizlilik</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="space-y-3" data-auth-only="1">
         <h3 class="px-2 text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">Giriş Yöntemleri</h3>
         <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden nexus-shadow border border-transparent dark:border-slate-800">
           <button type="button" onclick="toggleSection('password-section')" class="w-full flex items-center justify-between px-5 py-5 active:bg-gray-50 border-b border-gray-50 text-left">
@@ -82,7 +139,7 @@
         </div>
       </section>
 
-      <section class="space-y-3">
+      <section class="space-y-3" data-auth-only="1">
         <h3 class="px-2 text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">Ekstra Güvenlik</h3>
         <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden nexus-shadow border border-transparent dark:border-slate-800">
           <button type="button" onclick="openTwoFactor()" class="w-full flex items-center justify-between px-5 py-5 border-b border-gray-50 text-left">
@@ -140,7 +197,7 @@
         </div>
       </section>
 
-      <section class="space-y-3">
+      <section class="space-y-3" data-auth-only="1">
         <h3 class="px-2 text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">Cihaz ve Oturumlar</h3>
         <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden nexus-shadow border border-transparent dark:border-slate-800">
           <div class="px-5 py-5 border-b border-gray-50">
@@ -168,7 +225,7 @@
       </section>
 
       <!-- Hesabımı Sil (issue #11): bulut hesabı + veriler; iki adımlı onay -->
-      <section class="space-y-3">
+      <section class="space-y-3" data-auth-only="1">
         <h3 class="px-2 text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">Hesabım</h3>
         <!-- Tehlikeli işlemler tek kartta: önce oturumları kapat, ayraçtan sonra hesabı sil -->
         <div class="bg-white dark:bg-slate-900 rounded-3xl nexus-shadow border border-red-100 dark:border-slate-800 px-5 py-5">
@@ -192,57 +249,34 @@
   <script src="js/lucide.js"></script>
 <script>
     const SESSION_KEY = 'nexusTrustedSessions';
-
+    function isSignedInAccount() { var u = String(localStorage.getItem('nexusCurrentUser') || '').trim().toLowerCase(); return !!u && u !== 'demo' && u !== 'guest' && u !== 'misafir'; }
+    function requireSignedInAccount() { if (isSignedInAccount()) return true; if (typeof showSecurityToast === 'function') showSecurityToast('Bu işlem için önce hesabınla giriş yapmalısın.', true); return false; }
+    function applyGuestSecurityView() {
+      var signedIn = isSignedInAccount();
+      var guestCard = document.getElementById('guest-account-card');
+      if (guestCard) guestCard.classList.toggle('hidden', signedIn);
+      document.querySelectorAll('[data-auth-only="1"]').forEach(function (el) { el.classList.toggle('hidden', !signedIn); });
+      var nav = document.querySelector('.nx-sec-nav, [data-purpose="security-subnav"]');
+      if (nav) nav.classList.toggle('hidden', !signedIn);
+      document.documentElement.classList.toggle('nx-sec-guest', !signedIn);
+    }
+    applyGuestSecurityView();
     function getCurrentDeviceLabel() {
       const ua = navigator.userAgent || '';
-      if (/iPhone/i.test(ua)) return 'iPhone';
-      if (/iPad/i.test(ua)) return 'iPad';
-      if (/Android/i.test(ua)) return 'Android';
-      if (/Mac/i.test(ua)) return 'Mac';
-      if (/Windows/i.test(ua)) return 'Windows';
-      if (/Linux/i.test(ua)) return 'Linux';
+      if (/iPhone/i.test(ua)) return 'iPhone'; if (/iPad/i.test(ua)) return 'iPad'; if (/Android/i.test(ua)) return 'Android';
+      if (/Mac/i.test(ua)) return 'Mac'; if (/Windows/i.test(ua)) return 'Windows'; if (/Linux/i.test(ua)) return 'Linux';
       return 'Bu Cihaz';
     }
-    function getCurrentClientLabel() { var ua = navigator.userAgent || ''; if (window.nexusDesktop || /Electron/i.test(ua)) return 'NEXUS Desktop'; if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return 'NEXUS'; var m = [['Edge', /Edg\//], ['Opera', /OPR\//], ['Firefox', /Firefox\//], ['Chrome', /Chrome\/|CriOS/], ['Safari', /Safari\//]].find(function (b) { return b[1].test(ua); }); return m ? m[0] : 'Web'; } // alt satır da UA'dan (platform ham "Linux x86_64" verir)
-    function sessionIcon(name) {
-      var label = String(name || '');
-      if (/iPad|tablet/i.test(label)) return 'tablet';
-      if (/iPhone|Android/i.test(label)) return 'smartphone';
-      if (/Windows|Mac|Linux/i.test(label)) return 'monitor';
-      return 'smartphone';
-    }
-
+    function getCurrentClientLabel() { var ua = navigator.userAgent || ''; if (window.nexusDesktop || /Electron/i.test(ua)) return 'NEXUS Desktop'; if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return 'NEXUS'; var m = [['Edge', /Edg\//], ['Opera', /OPR\//], ['Firefox', /Firefox\//], ['Chrome', /Chrome\/|CriOS/], ['Safari', /Safari\//]].find(function (b) { return b[1].test(ua); }); return m ? m[0] : 'Web'; }
+    function sessionIcon(name) { var label = String(name || ''); return /iPad|tablet/i.test(label) ? 'tablet' : /iPhone|Android/i.test(label) ? 'smartphone' : /Windows|Mac|Linux/i.test(label) ? 'monitor' : 'smartphone'; }
     function ensureCurrentSession() {
-      const current = {
-        id: 'current-device',
-        name: getCurrentDeviceLabel(),
-        meta: getCurrentClientLabel() + ' • Yerel oturum',
-        current: true
-      };
-      let sessions = [];
-      try { sessions = JSON.parse(nexusGetItem(SESSION_KEY) || '[]'); } catch (e) {}
+      const current = { id: 'current-device', name: getCurrentDeviceLabel(), meta: getCurrentClientLabel() + ' • Yerel oturum', current: true };
+      let sessions = []; try { sessions = JSON.parse(nexusGetItem(SESSION_KEY) || '[]'); } catch (e) {}
       if (!Array.isArray(sessions)) sessions = [];
-      const others = sessions.filter(item => item && item.id !== current.id);
-      nexusSetItem(SESSION_KEY, JSON.stringify([current].concat(others)));
+      nexusSetItem(SESSION_KEY, JSON.stringify([current].concat(sessions.filter(item => item && item.id !== current.id))));
     }
-
-    function getSessions() {
-      ensureCurrentSession();
-      try {
-        const sessions = JSON.parse(nexusGetItem(SESSION_KEY) || '[]');
-        return Array.isArray(sessions) ? sessions : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function toggleSection(id) {
-      const section = document.getElementById(id);
-      if (!section) return;
-      section.classList.toggle('hidden');
-      const icon = document.getElementById(id + '-icon');
-      if (icon) icon.classList.toggle('rotate-180');
-    }
+    function getSessions() { ensureCurrentSession(); try { const s = JSON.parse(nexusGetItem(SESSION_KEY) || '[]'); return Array.isArray(s) ? s : []; } catch (e) { return []; } }
+    function toggleSection(id) { const s = document.getElementById(id); if (!s) return; s.classList.toggle('hidden'); const i = document.getElementById(id + '-icon'); if (i) i.classList.toggle('rotate-180'); }
 
     var twoFactorId = '';
     var twoFactorMode = '';
@@ -522,6 +556,7 @@
     }
 
     function sendRecoveryLink() {
+      if (!requireSignedInAccount()) return;
       const cloud = window.nexusCloud;
       const error = pwEl('password-error');
       function fail(text) {
@@ -649,6 +684,7 @@
     }
 
     function saveAccountEmail() {
+      if (!requireSignedInAccount()) return;
       const input = document.getElementById('new-account-email');
       const error = document.getElementById('email-error');
       const cloud = window.nexusCloud;
@@ -726,6 +762,7 @@
     }
 
     function signOutOtherSessions() {
+      if (!requireSignedInAccount()) return;
       const current = getSessions().find(item => item.current);
       nexusSetItem(SESSION_KEY, JSON.stringify(current ? [current] : []));
       renderSessions();
@@ -745,6 +782,7 @@
     // Bulut oturumu varsa Edge Function gerçek silmeyi yapar; yoksa yerel veri
     // temizlenir ve dürüstçe söylenir. Aktif abonelik varsa önce iptal yönlendirmesi.
     window.requestAccountDeletion = async function () {
+      if (!requireSignedInAccount()) return;
       var btn = document.getElementById('delete-account-btn');
       if (btn.dataset.stage !== 'confirm') {
         btn.dataset.stage = 'confirm';

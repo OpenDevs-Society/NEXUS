@@ -48,6 +48,7 @@ const SMART_SCENE_HREFS = {
     'sleep-prep': 'nexus-sleep-prep.html',
     'comfort-room': 'nexus-room-comfort.html',
     'home-health': 'nexus-home-health.html',
+    'lighting-master': 'nexus-lighting-master.html',
     'movie-mode': 'nexus-movie-mode.html',
     'welcome-home': 'nexus-welcome-home.html',
     'welcome-scene': 'nexus-welcome-home.html',
@@ -74,7 +75,8 @@ const NEXUS_CARD_CATALOG = {
         { id: 'leave-home-summary', title: 'Evden Çıkış Özeti', icon: 'rocket' },
         { id: 'sleep-prep', title: 'Gece Hazırlığı', icon: 'moon' },
         { id: 'comfort-room', title: 'Oda Konforu', icon: 'spark' },
-        { id: 'home-health', title: 'Ev Sağlığı Özeti', icon: 'chart' }
+        { id: 'home-health', title: 'Ev Sağlığı Özeti', icon: 'chart' },
+        { id: 'lighting-master', title: 'Aydınlatma Ustası', icon: 'sun' }
     ],
     tapToRun: [
         { id: 'good-morning', title: 'Günaydın Rutini', icon: 'play' },
@@ -1418,17 +1420,27 @@ function renderDevices() {
     let html = '';
     
     if (devices.length === 0) {
-        // Ortak boş durum bileşeni (css/nexus-ui.css → .nx-empty): ikon + başlık + tek birincil aksiyon
-        html = `<div class="col-span-2 nx-empty" style="grid-column: 1 / -1;">
-            <div class="nx-empty__icon" aria-hidden="true">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"></path></svg>
+        // Güçlü boş durum (css/nexus-ui.css → .nx-empty--hero): illüstrasyon + motivasyon + tek birincil aksiyon
+        const ico = (d) => `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${d}"></path></svg>`;
+        html = `<div class="col-span-2 nx-empty nx-empty--hero" style="grid-column: 1 / -1;">
+            <div class="nx-empty__art" aria-hidden="true">
+                <span class="nx-empty__orb nx-empty__orb--a">${ico('M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z')}</span>
+                <span class="nx-empty__orb nx-empty__orb--b">${ico('M13 10V3L4 14h7v7l9-11h-7z')}</span>
+                <span class="nx-empty__orb nx-empty__orb--c">${ico('M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z')}</span>
+                <span class="nx-empty__orb nx-empty__orb--d">${ico('M5 11h14v10H5zM8 11V7a4 4 0 118 0v4')}</span>
+                <div class="nx-empty__icon">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"></path></svg>
+                </div>
             </div>
-            <p class="nx-empty__title">Henüz cihaz yok</p>
-            <p class="nx-empty__text">Bu eve eklediğin cihazlar burada listelenir.</p>
-            <a href="nexus-pair.html" class="nx-empty__cta">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path></svg>
-                Cihaz ekle
-            </a>
+            <p class="nx-empty__title">Evini akıllı hale getir</p>
+            <p class="nx-empty__text">İlk cihazını ekle; ışık, priz ve klimanı tek yerden yönet.</p>
+            <div class="nx-empty__actions">
+                <a href="nexus-pair.html" class="nx-empty__cta">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path></svg>
+                    İlk cihazını ekle
+                </a>
+                <a href="nexus-pair.html#ha-direct-section" class="nx-empty__link">Home Assistant ile bağla</a>
+            </div>
         </div>`;
     } else {
         const hidden = getHiddenDeviceIds();
@@ -1478,6 +1490,7 @@ function renderDevices() {
             // yeteneği olan ve ulaşılabilen cihazda kartın üstünde tek dokunuşluk güç düğmesi olur.
             let stateText = device.state || 'Kapalı';
             let power = null;
+            let dotCls = '';
             if (pairedIndex !== null && window.NX && typeof window.NX.statusOf === 'function') {
                 try {
                     const idx = Number(pairedIndex);
@@ -1485,18 +1498,21 @@ function renderDevices() {
                     const raw = (window.NX.readDevices() || [])[idx];
                     const st = raw ? window.NX.statusOf(raw, idx) : null;
                     if (st && st.text) stateText = st.text;
+                    if (st && st.badge === 'warn') dotCls = ' is-warn';
                     if (st && st.badge !== 'warn' && raw.protocol !== 'wol' && window.NX.hasPower(raw)) {
                         power = { idx, on: window.NX.stateOf(raw).switch === true };
                     }
                 } catch (e) { power = null; }
             }
+            if (/okunmad/i.test(stateText)) dotCls = ' is-warn';
+            else if (power && power.on) dotCls = ' is-on';
             const safeName = String(device.name || 'Cihaz').replace(/"/g, '&quot;');
             const inner = `
                 <div>
                     ${visual}
                     <h3 class="font-bold text-base leading-snug break-words${power ? ' pr-9' : ''}">${device.name || 'Cihaz'}</h3>
                 </div>
-                <p class="nx-dev-state${power && power.on ? ' is-on' : ''} text-slate-500 text-sm font-medium leading-5">${stateText}</p>`;
+                <p class="nx-dev-state${power && power.on ? ' is-on' : ''} text-slate-500 text-sm font-medium leading-5"><span class="nx-sdot${dotCls}" aria-hidden="true"></span>${stateText}</p>`;
             if (power) {
                 html += `
             <article class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" id="dyn-card-${device.id}">

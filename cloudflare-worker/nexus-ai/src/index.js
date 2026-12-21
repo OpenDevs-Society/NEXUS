@@ -47,6 +47,55 @@ function normalizeWhisperLang(input) {
   return WHISPER_LANGS.has(clean) ? clean : "en";
 }
 
+async function ttsRequest(req, env, h) {
+  let b;
+  try {
+    b = await req.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "bad_request" }, 400, h);
+  }
+  const text = b && typeof b.text === "string" ? b.text.trim().slice(0, 700) : "";
+  if (!text) return jsonResponse({ ok: false, error: "empty_text" }, 400, h);
+  const lang = normalizeWhisperLang(b && b.lang);
+
+  // 1) OpenAI neural TTS (anahtar tanımlıysa 60+ dilde çok doğal insan sesi)
+  if (env.OPENAI_API_KEY) {
+    try {
+      const model = env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts";
+      const voice = env.OPENAI_TTS_VOICE || "nova";
+      const r = await fetch("https://api.openai.com/v1/audio/speech", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + env.OPENAI_API_KEY,
+        },
+        body: JSON.stringify({ model, voice, input: text, response_format: "mp3" }),
+      });
+      if (r.ok) {
+        const buf = new Uint8Array(await r.arrayBuffer());
+        let bin = "";
+        for (let i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i]);
+        return jsonResponse({ ok: true, audio: btoa(bin), mime: "audio/mpeg", engine: "openai" }, 200, h);
+      }
+    } catch {}
+  }
+
+  // 2) Cloudflare Workers AI neural TTS (anahtarsız, hesap içinde)
+  if (env.AI) {
+    try {
+      const out = await env.AI.run("@cf/myshell-ai/melotts", {
+        prompt: text,
+        lang: lang,
+      });
+      if (out && typeof out.audio === "string" && out.audio.length > 64) {
+        return jsonResponse({ ok: true, audio: out.audio, mime: "audio/mpeg", engine: "cloudflare" }, 200, h);
+      }
+    } catch {}
+  }
+
+  return jsonResponse({ ok: false, error: "tts_unavailable" }, 503, h);
+}
+
 async function transcribeRequest(req, env, h) {
   let b;
   try {
@@ -66,13 +115,14 @@ async function transcribeRequest(req, env, h) {
       language: lang,
       task: "transcribe",
       vad_filter: true,
+      initial_prompt: lang === "tr" ? "NEXUS akıllı ev asistanı. Işıkları aç, klimayı kapat, sahneyi çalıştır." : undefined,
     });
     const text = (out && (out.text || out.transcription)) || "";
     return jsonResponse({ text: String(text).trim() }, 200, h);
   } catch (e) {
     // Turbo modeli hesapta yoksa temel Whisper ile tekrar dene.
     try {
-      const out = await env.AI.run("@cf/openai/whisper", { audio, task: "transcribe" });
+      const out = await env.AI.run("@cf/openai/whisper", { audio, language: lang, task: "transcribe" });
       const text = (out && (out.text || out.transcription)) || "";
       return jsonResponse({ text: String(text).trim() }, 200, h);
     } catch (e2) {
@@ -298,6 +348,7 @@ export default {
     if (req.method !== "POST" || !originAllowed(o)) return new Response("forbidden", { status: 403, headers: h });
     const path = new URL(req.url).pathname;
     const isStt = path === "/stt" || path === "/stt/";
+    const isTts = path === "/tts" || path === "/tts/";
     // Kötü niyetli spam koruması: IP başına dakikada 15 istek. Normal sohbet bunun çok altındadır; yerel komutlar zaten Worker'a gelmez.
     if (env.RL) {
       const rlKey = req.headers.get("cf-connecting-ip") || "unknown";
@@ -313,6 +364,8 @@ export default {
     const plan = quota.plan;
     // Ses → metin: ses kaydı burada işlenir, saklanmaz; yalnızca metin döner.
     if (isStt) return transcribeRequest(req, env, h);
+    // Metin → doğal insan sesi (neural TTS): ses saklanmaz, doğrudan istemciye döner.
+    if (isTts) return ttsRequest(req, env, h);
     let b;
     try {
       b = await req.json();
@@ -325,7 +378,11 @@ export default {
     if (!msgs.length) return new Response("bad", { status: 400, headers: h });
     let ctx = "";
     if (Array.isArray(b.devices) && b.devices.length) ctx = "\nThe user's paired devices (name, type, room): " + b.devices.slice(0, 25).map((d) => [d.name, d.type, d.room].filter(Boolean).join("/").slice(0, 60)).join("; ") + ".";
-    const langDirective = targetLang === "Turkish" ? FACTS.tr : (FACTS.en + (targetLang && targetLang !== "English" ? `\nCRITICAL LANGUAGE INSTRUCTION: The user selected ${targetLang}. You must strictly and fluently reply in ${targetLang} only. All greetings, advice and explanations must be in ${targetLang}.` : "\nReply in English."));
+    const langDirective = targetLang === "Turkish"
+      ? FACTS.tr
+      : targetLang === "English"
+        ? FACTS.en + "\nCRITICAL LANGUAGE INSTRUCTION: Reply strictly and fluently in English only."
+        : FACTS.en + `\nCRITICAL LANGUAGE INSTRUCTION: The user's language is ${targetLang}. You MUST reply strictly and naturally in ${targetLang} ONLY. Do not use English or any other language even if device names or user input contain another language.`;
     const full = [{ role: "system", content: langDirective + "\n" + KNOW + ctx }, ...msgs];
     let reply = "", via = "";
     // 1) Workers AI (anahtarsız, hesabın içinde) — her zaman ilk sırada.

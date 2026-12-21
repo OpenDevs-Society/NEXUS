@@ -63,16 +63,19 @@
 </div>
 </div>
 <!-- Empty device card (yalnızca hiç cihazı eşleştirilmemişse görünür) -->
-<section class="bg-white rounded-3xl card-shadow p-5 flex items-center gap-4" data-purpose="empty-device-card" id="empty-device-card">
-<div class="w-14 h-14 rounded-xl bg-[#4C7DFF]/10 flex items-center justify-center flex-shrink-0">
-<i class="w-7 h-7 text-[#4C7DFF]" data-lucide="package-open"></i>
-</div>
-<div class="min-w-0 flex-grow">
-<h2 class="font-bold">Cihaz yok</h2>
-<span class="inline-block text-xs font-semibold text-slate-600 bg-slate-100 rounded-md px-2 py-0.5 mt-1">Gerekli</span>
-</div>
-<!-- Cihaz eşleştirme (radar) akışına gider -->
-<a class="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#4C7DFF] text-white text-sm font-bold px-5 py-2.5 rounded-full active:scale-95 transition-transform" href="nexus-pair.html"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Ekle</a>
+<section class="nx-empty nx-empty--hero" data-purpose="empty-device-card" id="empty-device-card">
+  <div class="nx-empty__icon" aria-hidden="true">
+    <i class="w-7 h-7" data-lucide="plug-zap"></i>
+  </div>
+  <h2 class="nx-empty__title">Henüz kayıtlı cihaz yok</h2>
+  <p class="nx-empty__text">Enerji tasarrufu stratejilerini uygulamak için akıllı priz, güç sayacı, aydınlatma veya klima ekle.</p>
+  <div class="nx-empty__chips">
+    <span class="nx-empty__chip" style="gap:5px;"><i data-lucide="plug" class="w-3.5 h-3.5"></i>Akıllı Priz</span>
+    <span class="nx-empty__chip" style="gap:5px;"><i data-lucide="gauge" class="w-3.5 h-3.5"></i>Güç Sayacı</span>
+    <span class="nx-empty__chip" style="gap:5px;"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>Aydınlatma</span>
+    <span class="nx-empty__chip" style="gap:5px;"><i data-lucide="air-vent" class="w-3.5 h-3.5"></i>Klima</span>
+  </div>
+  <a class="nx-empty__cta inline-flex items-center gap-1.5" href="nexus-pair.html"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Cihaz Ekle</a>
 </section>
 <!-- Paired device list (eşleştirilmiş cihazlar buraya gerçek veriden gelir) -->
 <section class="hidden space-y-3" data-purpose="paired-device-list" id="device-list"></section>

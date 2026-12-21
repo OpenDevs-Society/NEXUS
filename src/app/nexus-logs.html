@@ -50,6 +50,11 @@
       <p class="nx-empty__title">Günlük Yok</p>
       <p class="nx-empty__text">Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.</p>
       <a href="nexus-pair.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Cihaz Ekle</a>
+      <div class="nx-log-types" aria-hidden="true">
+        <div class="nx-log-type-card"><span class="nx-log-type-ico bg-[#4C7DFF]/10 text-[#4C7DFF]"><i class="w-4 h-4" data-lucide="plug"></i></span><div><strong>Cihaz Olayları</strong><span>Açma, kapatma ve durum kayıtları</span></div></div>
+        <div class="nx-log-type-card"><span class="nx-log-type-ico bg-rose-500/10 text-rose-500"><i class="w-4 h-4" data-lucide="shield-alert"></i></span><div><strong>Güvenlik</strong><span>Kilit, sensör ve koruma uyarıları</span></div></div>
+        <div class="nx-log-type-card"><span class="nx-log-type-ico bg-violet-500/10 text-violet-500"><i class="w-4 h-4" data-lucide="sparkles"></i></span><div><strong>Otomasyonlar</strong><span>Çalışan sahne ve plan geçmişi</span></div></div>
+      </div>
     </div>
     <div class="space-y-3" id="logs-list"></div>
   </main>
@@ -74,22 +79,34 @@
       function esc(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
-      var iconMap = { device: 'plug', energy: 'zap', plan: 'crown' };
+      function eventBadge(ev) {
+        var t = ((ev.type || '') + ' ' + (ev.title || '') + ' ' + (ev.detail || '')).toLowerCase();
+        if (/enerji|energy|priz|watt|kwh|tasarruf/.test(t)) return { icon: 'zap', bg: 'bg-amber-50 dark:bg-amber-500/15', fg: 'text-amber-500' };
+        if (/güvenlik|security|alarm|uyarı|warning|hata|error|çevrimdışı|offline|kilit/.test(t)) return { icon: 'shield-alert', bg: 'bg-rose-50 dark:bg-rose-500/15', fg: 'text-rose-500' };
+        if (/senaryo|scene|otomasyon|automation|zamanla|schedule/.test(t)) return { icon: 'sparkles', bg: 'bg-violet-50 dark:bg-violet-500/15', fg: 'text-violet-500' };
+        if (/üye|member|ev |home|davet|aile/.test(t)) return { icon: 'home', bg: 'bg-emerald-50 dark:bg-emerald-500/15', fg: 'text-emerald-500' };
+        if (ev.type === 'device') return { icon: 'plug', bg: 'bg-[#4C7DFF]/10 dark:bg-[#4C7DFF]/20', fg: 'text-[#4C7DFF]' };
+        return { icon: 'activity', bg: 'bg-[#4C7DFF]/10 dark:bg-[#4C7DFF]/20', fg: 'text-[#4C7DFF]' };
+      }
       list.innerHTML = events.map(function (ev) {
         var d = new Date(ev.ts);
         var when = isNaN(d.getTime()) ? '' :
           d.toLocaleDateString((window.nexusLocale || 'tr-TR'), { day: 'numeric', month: 'long' }) + ' ' +
           d.toLocaleTimeString((window.nexusLocale || 'tr-TR'), { hour: '2-digit', minute: '2-digit' });
-        // Olay yalnız metin saklar; adı metinde geçen kayıtlı cihazın görseli gösterilir (yoksa görsel yok)
-        var thumb = window.NX && NX.thumbForText ? NX.thumbForText((ev.title || '') + ' ' + (ev.detail || ''), 'w-10 h-10 object-contain') : '';
-        return '<article class="bg-white rounded-2xl border border-gray-100 p-4 flex gap-4 items-start">' +
-          '<div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-[#4C7DFF] flex-shrink-0">' +
-          '<i class="w-5 h-5" data-lucide="' + (iconMap[ev.type] || 'activity') + '"></i></div>' +
-          (thumb ? '<div class="shrink-0">' + thumb + '</div>' : '') +
-          '<div class="min-w-0">' +
-          '<h2 class="font-semibold leading-tight">' + esc(ev.title || '') + '</h2>' +
-          (ev.detail ? '<p class="text-sm text-slate-500 mt-0.5">' + esc(ev.detail) + '</p>' : '') +
-          '<p class="text-xs text-slate-400 mt-1.5">' + when + '</p>' +
+        var b = eventBadge(ev);
+        // Olay yalnız metin saklar; adı metinde geçen kayıtlı cihazın görseli gösterilir (yoksa ikon kutusu)
+        var thumb = window.NX && NX.thumbForText ? NX.thumbForText((ev.title || '') + ' ' + (ev.detail || ''), 'w-10 h-10 object-contain rounded-xl') : '';
+        var leading = thumb ? ('<div class="shrink-0">' + thumb + '</div>') :
+          ('<div class="w-11 h-11 rounded-2xl ' + b.bg + ' ' + b.fg + ' flex items-center justify-center flex-shrink-0">' +
+            '<i class="w-5 h-5" data-lucide="' + b.icon + '"></i></div>');
+        return '<article class="bg-white dark:bg-slate-800 rounded-2xl p-4 flex gap-3.5 items-center" style="border:1px solid rgba(148,163,184,0.18);">' +
+          leading +
+          '<div class="min-w-0 flex-1">' +
+          '<div class="flex items-start justify-between gap-3">' +
+          '<h2 class="font-bold text-[15px] text-slate-900 dark:text-white leading-snug">' + esc(ev.title || '') + '</h2>' +
+          '<span class="text-xs font-medium text-slate-400 shrink-0 whitespace-nowrap pt-0.5">' + when + '</span>' +
+          '</div>' +
+          (ev.detail ? '<p class="text-sm text-slate-500 dark:text-slate-300 mt-1 leading-snug">' + esc(ev.detail) + '</p>' : '') +
           '</div></article>';
       }).join('');
       lucide.createIcons();

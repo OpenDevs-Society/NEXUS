@@ -69,15 +69,16 @@
 <h1 class="text-[22px] font-bold leading-tight tracking-tight mb-2 text-center" id="strategy-title">Evden çıktıktan sonra ışığı otomatik olarak kapat</h1>
 <p class="text-slate-500 text-[15px] leading-relaxed mb-5 text-center" id="strategy-desc">Evden çıktıktan sonra ışığı otomatik olarak kapatın ve eve döndükten sonra açın.</p>
 <!-- Enable toggle (cihazı + ev konumu olmadan açılamaz: gerçek geofencing koşulu) -->
-<label class="flex items-center gap-3 mb-3 cursor-pointer bg-white rounded-3xl card-shadow px-5 py-4" data-purpose="strategy-toggle">
+<label class="flex items-center justify-between gap-4 mb-4 cursor-pointer bg-white rounded-3xl card-shadow px-5 py-4" data-purpose="strategy-toggle">
+<span class="min-w-0 flex-1">
+<span class="block text-[15px] font-bold text-slate-900">Stratejiyi etkinleştir</span>
+<span class="hidden block text-xs font-medium text-slate-500 mt-1 leading-relaxed" id="strategy-run-note" data-purpose="strategy-run-note"></span>
+</span>
 <input class="toggle-input hidden" id="strategy-enabled" type="checkbox"/>
-<span class="toggle-track block w-12 h-7 bg-slate-300/70 rounded-full p-1 transition-colors">
+<span class="toggle-track block shrink-0 w-12 h-7 bg-slate-300/70 rounded-full p-1 transition-colors">
 <span class="toggle-thumb block w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
 </span>
-<span class="text-sm font-semibold text-slate-600">Stratejiyi etkinleştir</span>
 </label>
-<!-- Strateji çalışma bilgisi (zamanlama gerçekte çalışır; konum yakında) -->
-<p class="hidden bg-slate-50 text-slate-600 text-sm font-medium rounded-2xl px-4 py-3 mb-3 leading-relaxed" id="strategy-run-note" data-purpose="strategy-run-note"></p>
 <!-- Eksik koşul uyarısı (etkinleştirme denenince görünür) -->
 <p class="nx-notice nx-notice--warn hidden mb-5" id="enable-note" role="status"></p>
 <div class="mb-5"></div>
@@ -197,19 +198,19 @@
       var note = document.getElementById('strategy-run-note');
       if (!note) return;
       if (title.indexOf('Gece bekleme') !== -1) {
-        note.textContent = 'Bu strateji zamanlamayla çalışır: uygulama açıkken (masaüstünde tepsideyken) her gece 23:00\u0027te seçili enerji cihazlarının gücünü keser.';
+        note.textContent = 'Uygulama açıkken her gece 23:00\u0027te seçili enerji cihazlarının gücünü otomatik keser.';
         note.classList.remove('hidden');
       } else if (title) {
-        note.textContent = 'Bu strateji konum tetiklemesine dayanır; otomatik konum tetiklemesi henüz yok. Etkinleştirdiğinde kaydedilir ama kendiliğinden çalışmaz.';
+        note.textContent = 'Konum tabanlı otomatik çalışma henüz desteklenmiyor; ayarın kaydedilir.';
         note.classList.remove('hidden');
       }
     })();
 
     /* ---------- Home location synced back from the map picker ---------- */
     /* Koordinat metni kullanıcıya gösterilmez: eski kayıtlarda ters geokodlama
-       yapılamadığından konum adına "41.0150, 28.9850" gibi koordinat yazılmış olabilir. */
+       yapılamadığından konum adına "41.0150, 28.9850 (otomatik algılandı)" gibi koordinat yazılmış olabilir. */
     function looksLikeCoords(v) {
-      return /^-?\d{1,3}\.\d+\s*,\s*-?\d{1,3}\.\d+$/.test(String(v || '').trim());
+      return /-?\d{1,3}\.\d{2,}\s*,\s*-?\d{1,3}\.\d{2,}/.test(String(v || ''));
     }
     function locationLabel(loc) { return looksLikeCoords(loc) ? 'Seçilen Konum' : (loc || ''); }
     (function () {

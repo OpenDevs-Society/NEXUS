@@ -72,7 +72,7 @@ function load(opts: {
     querySelector: () => null,
   });
   const win = Object.assign(new FakeElement("window"), {
-    location: { href: opts.href, pathname: opts.pathname ?? "/nexus-settings.html" },
+    location: { href: opts.href, pathname: opts.pathname ?? "/nexus-discover.html" },
     innerHeight: 800,
     innerWidth: 400,
     getComputedStyle: () => ({}),
@@ -111,6 +111,9 @@ describe("ai-fab injection", () => {
     "nexus-register.html",
     "nexus-forgot-password.html",
     "nexus-device.html",
+    "nexus-settings.html",
+    "nexus-profile.html",
+    "nexus-dnd.html",
   ];
 
   it.each(excluded)("is not injected on %s", (page) => {
@@ -120,7 +123,7 @@ describe("ai-fab injection", () => {
   });
 
   it("adds exactly one labelled button on a normal page", () => {
-    const env = load({ href: "https://app.example/nexus-settings.html" });
+    const env = load({ href: "https://app.example/nexus-discover.html" });
     const buttons = env.body.children.filter((c) => c.tag === "button");
     expect(buttons).toHaveLength(1);
     expect(buttons[0].className).toBe("nexus-ai-fab");
@@ -129,7 +132,7 @@ describe("ai-fab injection", () => {
   });
 
   it("waits for DOMContentLoaded while the document is loading", () => {
-    const env = load({ href: "https://app.example/nexus-settings.html", readyState: "loading" });
+    const env = load({ href: "https://app.example/nexus-discover.html", readyState: "loading" });
     expect(env.fab()).toBeUndefined();
     env.doc.fire("DOMContentLoaded");
     expect(env.fab()).toBeDefined();
@@ -137,7 +140,7 @@ describe("ai-fab injection", () => {
 });
 
 describe("ai-fab behavior", () => {
-  const url = "https://app.example/nexus-settings.html";
+  const url = "https://app.example/nexus-discover.html";
 
   it("docks after the idle delay and undocks on scroll, then re-docks", () => {
     const env = load({ href: url, sessionPulsed: true });
@@ -171,9 +174,9 @@ describe("ai-fab behavior", () => {
   });
 
   it("navigates to the chat page, remembering the origin page", () => {
-    const env = load({ href: url, pathname: "/app/nexus-settings.html", sessionPulsed: true });
+    const env = load({ href: url, pathname: "/app/nexus-discover.html", sessionPulsed: true });
     env.fab()!.fire("click");
-    expect(env.win.location.href).toBe("nexus-chat.html?from=nexus-settings.html");
+    expect(env.win.location.href).toBe("nexus-chat.html?from=nexus-discover.html");
   });
 
   it("falls back to the home page name when the path has no file", () => {

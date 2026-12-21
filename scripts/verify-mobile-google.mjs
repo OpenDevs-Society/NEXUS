@@ -92,7 +92,7 @@ const opened = await page.evaluate(() => window.__opened);
 const auth = new URL(opened || "about:blank");
 check("Browser opens Supabase authorize", auth.hostname.endsWith(".supabase.co") && auth.pathname === "/auth/v1/authorize", opened);
 check("provider is google", auth.searchParams.get("provider") === "google", opened);
-check("redirect returns to site relay", auth.searchParams.get("redirect_to") === "https://nexus-smarthome.pages.dev/app-auth.html", opened);
+check("redirect returns to site relay", auth.searchParams.get("redirect_to") === "https://nexus-ai.app/app-auth.html", opened);
 
 await page.evaluate(() => {
   window.__listeners.appUrlOpen({

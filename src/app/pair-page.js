@@ -76,7 +76,7 @@ function setCardStatus(el, text, tone) {
 // Hata durumunda (retry verilirse) sonraki adım: "Tekrar dene" + yardım bağlantısı.
 function setScanStatus(message, tone, retry) {
   var el = document.getElementById("lan-scan-status");
-  var kind = tone === "error" ? "error" : tone === "ok" ? "ok" : "info";
+  var kind = tone === "error" ? "error" : tone === "warn" ? "warn" : tone === "ok" ? "ok" : "info";
   el.className = "nx-notice nx-notice--" + kind + " mt-3" + (message ? "" : " hidden");
   el.setAttribute("role", kind === "error" ? "alert" : "status");
   el.textContent = "";
@@ -84,7 +84,7 @@ function setScanStatus(message, tone, retry) {
   body.className = "min-w-0 flex-1";
   body.textContent = message;
   el.appendChild(body);
-  if (tone === "error" && typeof retry === "function") {
+  if ((tone === "error" || tone === "warn" || tone === "info") && typeof retry === "function") {
     var row = document.createElement("span");
     row.className = "nx-notice__actions";
     // Ana eylem dolu hap düğme, ikincil eylem çerçeveli (css/nexus-ui.css .nx-notice__btn)
@@ -97,7 +97,8 @@ function setScanStatus(message, tone, retry) {
     var help = document.createElement("a");
     help.href = "nexus-feedback.html";
     help.className = "nx-notice__btn";
-    help.textContent = "Yardım al";
+    help.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>';
+    help.appendChild(document.createTextNode("Yardım al"));
     row.appendChild(again);
     row.appendChild(help);
     body.appendChild(row);
@@ -471,6 +472,61 @@ function renderHaPairing(target, host) {
     '<button type="button" id="ha-connect-btn" onclick="connectHomeAssistant()" class="mt-3 w-full min-h-[44px] rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Bağlan</button>' +
     '<p id="ha-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300"></p>' +
     '<div id="ha-list" class="mt-3 space-y-2"></div></div>';
+}
+
+function connectHaDirect() {
+  var hostInput = document.getElementById("ha-direct-host");
+  var tokenInput = document.getElementById("ha-direct-token");
+  var status = document.getElementById("ha-direct-status");
+  var btn = document.getElementById("ha-direct-connect-btn");
+  var rawHost = hostInput ? (hostInput.value || "").trim() : "";
+  var token = tokenInput ? (tokenInput.value || "").trim() : "";
+  if (!rawHost) {
+    if (status) { status.classList.remove("hidden"); setCardStatus(status, "Home Assistant sunucu adresini gir.", "error"); }
+    return;
+  }
+  if (!/^https?:\/\//i.test(rawHost)) rawHost = "http://" + rawHost;
+  rawHost = rawHost.replace(/\/+$/, "");
+  if (!token) {
+    if (status) { status.classList.remove("hidden"); setCardStatus(status, "Erişim jetonunu yapıştır.", "error"); }
+    return;
+  }
+  if (!window.nexusLan || !window.nexusLan.homeassistant || typeof window.nexusLan.homeassistant.entities !== "function") {
+    if (status) { status.classList.remove("hidden"); setCardStatus(status, "Bu ortamda yerel bağlantı hazır değil.", "error"); }
+    return;
+  }
+  haConn = { host: rawHost, token: token };
+  if (btn) btn.disabled = true;
+  if (status) { status.classList.remove("hidden"); setCardStatus(status, "Home Assistant'a bağlanılıyor…", "info"); }
+  window.nexusLan.homeassistant
+    .entities(rawHost, token)
+    .then(function (list) {
+      haEntities = Array.isArray(list) ? list : [];
+      if (status) {
+        setCardStatus(
+          status,
+          haEntities.length
+            ? haEntities.length + " cihaz bulundu. Eklemek istediklerini seç."
+            : "Home Assistant'ta kontrol edilebilir cihaz bulunamadı.",
+          haEntities.length ? "ok" : "warn"
+        );
+      }
+      renderHaEntities();
+    })
+    .catch(function (e) {
+      if (status) {
+        setCardStatus(
+          status,
+          e && e.code === "auth"
+            ? "Jeton geçersiz. Home Assistant'ta yeni bir jeton oluşturup tekrar dene."
+            : "Home Assistant'a bağlanılamadı. Adresin doğru ve aynı ağda olduğundan emin ol.",
+          "error"
+        );
+      }
+    })
+    .then(function () {
+      if (btn) btn.disabled = false;
+    });
 }
 
 function connectHomeAssistant() {
@@ -1257,8 +1313,8 @@ function startAutoScan(auto) {
         setScanStatus(
           autoScanStop
             ? "Tarama durduruldu."
-            : "Bu ağda desteklenen bir cihaz bulunamadı. Cihazın açık ve aynı Wi-Fi'da olduğundan emin ol; olmazsa aşağıdan kataloğu ya da QR / kurulum kodunu kullan.",
-          autoScanStop ? "" : "error",
+            : "Bu ağda desteklenen cihaz bulunamadı. Aynı Wi-Fi'da olduğunu kontrol et ya da QR / katalog ile ekle.",
+          autoScanStop ? "" : "warn",
           function () {
             startAutoScan();
           },

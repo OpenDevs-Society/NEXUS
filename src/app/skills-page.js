@@ -119,11 +119,36 @@
       }
       // weather
       if (!coords()) return '<div class="qs-note">Ev konumu seçilmedi, hava verisi okunamaz. Önce ' + link('nexus-map.html?return=skills', 'konum seç') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
-      return '<p class="qs-sub">Ev konumunun gerçek hava verisi yaklaşık 10 dk\'da bir okunur; koşul sağlanır hale gelince senaryo bir kez çalışır.</p><div class="qs-chips">' +
-        [['temp', 'Sıcaklık (°C)'], ['wind', 'Rüzgâr (km/sa)'], ['rain', 'Yağış (mm)']].map(function (m) { return chip('data-metric', m[0], m[1], S.weather.metric === m[0]); }).join('') +
-        '</div><div class="qs-chips" style="margin-top:10px">' +
-        [['above', 'Üstüne çıkınca'], ['below', 'Altına inince']].map(function (o) { return chip('data-op', o[0], o[1], S.weather.op === o[0]); }).join('') +
-        '</div><div class="qs-row2"><input class="qs-input" id="qs-wval" type="number" step="any" inputmode="decimal" placeholder="Eşik değer" value="' + esc(S.weather.value) + '"></div>';
+      var wxUnit = S.weather.metric === 'wind' ? 'km/sa' : S.weather.metric === 'rain' ? 'mm' : '°C';
+      var wxPh = S.weather.metric === 'wind' ? 'Örn. 25' : S.weather.metric === 'rain' ? 'Örn. 2' : 'Örn. 30';
+      var wxIco = {
+        temp: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>',
+        wind: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>',
+        rain: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6M8 14v6M12 16v6"/></svg>'
+      };
+      return '<p class="qs-sub">Ev konumunun gerçek hava verisi yaklaşık 10 dk\'da bir okunur; koşul sağlanır hale gelince senaryo bir kez çalışır.</p>' +
+        '<div class="qs-preview" style="margin-top:10px;padding:14px;">' +
+          '<h5 style="margin:0 0 8px;">Hava ölçümü</h5>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">' +
+            [['temp', 'Sıcaklık (°C)'], ['wind', 'Rüzgâr (km/sa)'], ['rain', 'Yağış (mm)']].map(function (m) {
+              var on = S.weather.metric === m[0];
+              return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + '" data-metric="' + m[0] + '" style="justify-content:center;gap:6px;border-radius:12px;padding:10px 8px;width:100%;">' + wxIco[m[0]] + '<span>' + m[1] + '</span></button>';
+            }).join('') +
+          '</div>' +
+          '<h5 style="margin:14px 0 8px;">Koşul ve eşik değer</h5>' +
+          '<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:center;">' +
+            '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">' +
+              [['above', '↑ Üstüne çıkınca'], ['below', '↓ Altına inince']].map(function (o) {
+                var on = S.weather.op === o[0];
+                return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + '" data-op="' + o[0] + '" style="justify-content:center;border-radius:12px;padding:10px 8px;width:100%;white-space:nowrap;">' + o[1] + '</button>';
+              }).join('') +
+            '</div>' +
+            '<div style="position:relative;display:flex;align-items:center;">' +
+              '<input class="qs-input" id="qs-wval" type="number" step="any" inputmode="decimal" placeholder="' + wxPh + '" value="' + esc(S.weather.value) + '" style="width:100%;padding-right:54px;border-radius:12px;">' +
+              '<span style="position:absolute;right:14px;font-size:12px;font-weight:700;color:#64748b;pointer-events:none;">' + wxUnit + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
     }
 
     // Yalnızca eşleşmiş cihazlara gerçekten uygulanabilen senaryolar listelenir; uygun olmayanlar gizlenir.

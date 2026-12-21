@@ -73,6 +73,14 @@
 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></svg>
 </div>
 <p class="text-slate-500 text-sm mt-4">Bildirimleri geçici olarak sessize al</p>
+<div class="w-full text-left mt-5 pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-500">
+  <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#4C7DFF] shrink-0"></span><span>Günlük raporlar, enerji ve AI önerileri sessize alınır.</span></div>
+  <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span>Tüm uyarılar uygulama içinde birikmeye devam eder.</span></div>
+  <div class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span><span>Süre bitince bildirimler otomatik olarak normale döner.</span></div>
+</div>
+<a href="nexus-instant-notifications.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#4C7DFF]">
+  Anlık Bildirimler ayarlarına git →
+</a>
 </div>
 <!-- BEGIN: DND Options Card -->
 <section class="bg-white rounded-2xl shadow-sm overflow-hidden" data-purpose="dnd-settings-card">
@@ -190,16 +198,25 @@
         li.querySelector('.dnd-check').classList.toggle('hidden', !on);
       });
     })();
-    // Show the saved schedule from the Program Ekle page (synced via localStorage)
+    // Show the saved schedule from Program Ekle OR shared Quiet Hours from Instant Notifications
     (function () {
+      var el = document.getElementById('schedule-summary');
+      if (!el) return;
       var raw = nexusGetItem('nexusDndSchedule');
-      if (!raw) return;
-      try {
-        var s = JSON.parse(raw);
-        var el = document.getElementById('schedule-summary');
-        el.textContent = s.start + ' – ' + s.end + ' · ' + s.repeat + ' · ' + s.devices;
+      if (raw) {
+        try {
+          var s = JSON.parse(raw);
+          el.textContent = s.start + ' – ' + s.end + ' · ' + s.repeat + ' · ' + s.devices;
+          el.classList.remove('hidden');
+          return;
+        } catch (e) { /* bozuk kayıt varsa yok say */ }
+      }
+      if (nexusGetItem('nexusNotif_quietEnabled') === 'true') {
+        var qs = nexusGetItem('nexusNotif_quietStart') || '23:00';
+        var qe = nexusGetItem('nexusNotif_quietEnd') || '07:30';
+        el.textContent = (window.nexusT ? nexusT('Sessiz Saatler', 'Quiet hours') : 'Sessiz Saatler') + ': ' + qs + ' – ' + qe;
         el.classList.remove('hidden');
-      } catch (e) { /* bozuk kayıt varsa sessizce yok say */ }
+      }
     })();
   </script>
 </body></html>

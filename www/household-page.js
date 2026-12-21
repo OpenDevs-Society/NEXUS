@@ -194,7 +194,13 @@
       var homes = loadHomes();
       var list = document.getElementById("homes-list");
       if (!homes.length) {
-        list.innerHTML = '<div class="surface card-shadow rounded-3xl border border-transparent bg-white p-6 text-center dark:bg-slate-900"><p class="font-bold">Henüz bir evin yok</p><p class="mt-1 text-sm text-slate-500">Ev seçicideki &ldquo;Evim&rdquo; varsayılan yerel görünümdür. Üyeler ve bulut paylaşımı için yeni bir ev oluştur ya da davet koduyla katıl.</p></div>';
+        list.innerHTML = '<div class="nx-empty" style="padding:32px 24px;">' +
+          '<div class="nx-empty__icon" aria-hidden="true">' +
+            '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 10v10h14V10"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6"/></svg>' +
+          '</div>' +
+          '<p class="nx-empty__title">Henüz bir evin yok</p>' +
+          '<p class="nx-empty__text" style="max-width:420px;">Ev seçicideki &ldquo;Evim&rdquo; varsayılan yerel görünümdür. Üyeler ve bulut paylaşımı için yeni bir ev oluştur ya da davet koduyla katıl.</p>' +
+          '</div>';
         return;
       }
       list.innerHTML = homes.map(function (home) {
@@ -449,7 +455,7 @@
       document.getElementById("input-sheet").classList.remove("flex");
     }
     function looksLikeCoords(value) {
-      return /^-?\d{1,3}\.\d+\s*,\s*-?\d{1,3}\.\d+/.test(String(value || ""));
+      return /-?\d{1,3}\.\d{2,}\s*,\s*-?\d{1,3}\.\d{2,}/.test(String(value || ""));
     }
     function placeFromCoords(lat, lon) {
       var url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lon) + "&localityLanguage=tr";
