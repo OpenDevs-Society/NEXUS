@@ -1,7 +1,7 @@
 # NEXUS — QA Ladder
 
 What is verified automatically, on which channel, and what still needs a
-human with hardware. Last recorded run: **2026-12-15** (Windows host, Node 24,
+human with hardware. Last recorded run: **2026-12-22** (Windows host, Node 22,
 pnpm 10). Counts below are refreshed each tour; the suite itself is the source
 of truth (`pnpm test`).
 
@@ -10,13 +10,13 @@ of truth (`pnpm test`).
 | Gate | Channel | Last result |
 | --- | --- | --- |
 | Typecheck (`tsc --noEmit`) | `ci.yml` → build | ✅ clean |
-| Unit + integration suite (vitest) | `ci.yml` → build | ✅ 157 files / **2690/2690** |
-| Mirror & hygiene guards (byte-identity `src/app ↔ www`, 62-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite | ✅ |
+| Unit + integration suite (vitest) | `ci.yml` → build | ✅ 159 files / **2724/2724** |
+| Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite | ✅ |
 | Brand assets (launcher/splash, 26 Android densities + iOS) | inside the suite | ✅ |
 | Prettier format check | `ci.yml` → build | ✅ |
 | Dependency audit ≥ high | `ci.yml` → security | ✅ 0 open (2026-10-29) |
 | Site bundle secret scan (`service_role` grep) | `web-deploy.yml` | ✅ |
-| Translation coverage gate | `audit:i18n:coverage` | ✅ **655/655 = 100%** |
+| Translation coverage gate | `audit:i18n:coverage` | ✅ **1410/1410 = 100%** |
 
 ## Release channels (tag `v*` or `main` push)
 

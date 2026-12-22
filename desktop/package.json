@@ -1,7 +1,7 @@
 {
   "name": "nexus-desktop",
   "productName": "NEXUS",
-  "version": "1.0.66",
+  "version": "1.0.67",
   "description": "NEXUS — akıllı ev asistanı (masaüstü)",
   "homepage": "https://nexus-ai.app",
   "main": "main.cjs",

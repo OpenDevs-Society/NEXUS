@@ -26,7 +26,7 @@ and mirrored to the shells by generated copies. **Never edit a mirror by hand.**
 | `src/app` + `css/` | `desktop/app/` (gitignored) | `node desktop/scripts/prepare-app.cjs` | Electron shell, served via `nexus://` |
 | `www/` (via cap sync) | `android/app/src/main/assets/public/` | `npx cap sync android` | Signed APK |
 
-The 67 screens are `src/app/nexus-*.html` — a multi-page app (MPA). Each page
+The 66 screens are `src/app/nexus-*.html` — a multi-page app (MPA). Each page
 loads the same vanilla-JS module set and talks to the real device layer; there
 is no router framework and no build step for app JS.
 
@@ -35,7 +35,7 @@ is no router framework and no build step for app JS.
 - `packages/core/src/repo-source.test.ts` — name-set identity of
   `src/app` ↔ `www` top level, byte-identity of same-named files, no stale
   `stitch-*` names/refs, no `tmp-*.mjs|*.log|*.exe` junk in `scripts/`,
-  and exactly 67 screens on both sides.
+  and exactly 66 screens on both sides.
   Only exceptions (documented in that test): `cloud-config.js` (gitignored,
   generated per machine/deploy), and Cloudflare Pages site files
   (`_headers`, `robots.txt`) in `www`'s top level.

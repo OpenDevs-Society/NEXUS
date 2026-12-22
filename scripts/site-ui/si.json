@@ -196,5 +196,6 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "දර්ශන සැකසීමට සහ සරල භාෂාවෙන් පිළිතුරු දීමට NEXUS AI ගෙන් ඉල්ලන්න",
   "One account, valid on every device": "එක ගිණුමක්, සෑම උපාංගයකම වලංගුයි",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Search languages…": "භාෂා සොයන්න…"
 }

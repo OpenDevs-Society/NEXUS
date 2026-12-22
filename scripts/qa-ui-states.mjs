@@ -96,7 +96,11 @@ for (const [state, cfg] of Object.entries(STATES)) {
           log(page, state, kind, rest.join("|"));
         }
         if (state === "yeni-kullanici") {
-          const text = await p.evaluate(() => document.body.innerText || "");
+          // [data-guidance]: sabit genel öneri metni (ör. ideal nem aralığı), cihaz ölçümü değil.
+          const text = await p.evaluate(() => {
+            document.querySelectorAll("[data-guidance]").forEach((el) => el.remove());
+            return document.body.innerText || "";
+          });
           for (const line of text.split("\n").map((l) => l.trim())) {
             if (line && line.length < 140 && FAKE_DATA.test(line)) log(page, state, "uydurma-veri", line);
           }
