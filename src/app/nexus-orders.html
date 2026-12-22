@@ -157,10 +157,11 @@
 
         function renderPlan() {
           var plan = nexusGetItem("nexusPlusPlan");
-          if (plan !== "Yıllık" && plan !== "Aylık") return;
+          var ownFamily = plan === "Aile" && nexusGetItem("nexusPlusMember") !== "1";
+          if (plan !== "Yıllık" && plan !== "Aylık" && !ownFamily) return;
           var box = document.getElementById("orders-plan");
           document.getElementById("orders-plan-title").textContent =
-            "NEXUS+ " + (plan === "Yıllık" ? nexusT("Yıllık", "Yearly") : nexusT("Aylık", "Monthly"));
+            ownFamily ? "NEXUS Family" : "NEXUS+ " + (plan === "Yıllık" ? nexusT("Yıllık", "Yearly") : nexusT("Aylık", "Monthly"));
           var end = fmtDate(nexusGetItem("nexusPlusEnd"));
           var note = nexusGetItem("nexusPlusCancel") === "1"
             ? (end ? (window.nexusT ? nexusT("Dönem sonunda sona erecek: {0}", "Ends at period end: {0}") : "Dönem sonunda sona erecek: {0}").replace("{0}", end) : (window.nexusT ? nexusT("Dönem sonunda sona erecek.", "Ends at period end.") : "Dönem sonunda sona erecek."))

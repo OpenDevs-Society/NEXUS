@@ -168,7 +168,8 @@
   // Kayıt YOKSA yönlendirme yapmadan uyarır.
   function openSubscriptionManagement() {
     const plan = nexusGetItem("nexusPlusPlan");
-    if (plan !== "Yıllık" && plan !== "Aylık") {
+    const ownFamily = plan === "Aile" && nexusGetItem("nexusPlusMember") !== "1";
+    if (plan !== "Yıllık" && plan !== "Aylık" && !ownFamily) {
       window.nexusDialog({
         icon: 'info',
         title: nexusT('Aktif abonelik yok', 'No active subscription'),
@@ -195,7 +196,7 @@
     if (cancelling) {
       window.nexusDialog({
         icon: 'info',
-        title: 'NEXUS+ ' + plan,
+        title: ownFamily ? 'NEXUS Family' : 'NEXUS+ ' + plan,
         message: hasEnd
           ? (window.nexusT ? nexusT('Aboneliğin dönem sonunda ({0}) sonlanacak. O tarihe kadar NEXUS+ kullanmaya devam edebilirsin.', 'Your subscription ends on {0}. You can keep using NEXUS+ until then.') : 'Aboneliğin dönem sonunda ({0}) sonlanacak. O tarihe kadar NEXUS+ kullanmaya devam edebilirsin.').replace('{0}', dateStr)
           : (window.nexusT ? nexusT('Aboneliğin dönem sonunda sonlanacak; NEXUS+ kullanmaya devam edebilirsin.', 'Your subscription ends at the close of the current period; you can keep using NEXUS+ until then.') : 'Aboneliğin dönem sonunda sonlanacak; NEXUS+ kullanmaya devam edebilirsin.'),
@@ -205,7 +206,7 @@
     }
     window.nexusDialog({
       icon: 'info',
-      title: 'NEXUS+ ' + plan,
+      title: ownFamily ? 'NEXUS Family' : 'NEXUS+ ' + plan,
       message: hasEnd
         ? (window.nexusT ? nexusT('Sonraki yenileme: {0}. İptal edersen bu dönemin sonuna kadar kullanmaya devam edersin; sonraki ödeme alınmaz.', 'Next renewal: {0}. If you cancel, you keep access until the end of this period; no further payment is taken.') : 'Sonraki yenileme: {0}. İptal edersen bu dönemin sonuna kadar kullanmaya devam edersin; sonraki ödeme alınmaz.').replace('{0}', dateStr)
         : (window.nexusT ? nexusT('Aboneliğin aktif. İptal edersen dönemin sonuna kadar kullanmaya devam edersin; sonraki ödeme alınmaz.', 'Your subscription is active. If you cancel, you keep access until the end of the period; no further payment is taken.') : 'Aboneliğin aktif. İptal edersen dönemin sonuna kadar kullanmaya devam edersin; sonraki ödeme alınmaz.'),
@@ -243,11 +244,14 @@
     const dateStr = hasEnd ? endDate.toLocaleDateString((window.nexusLocale || 'tr-TR'), options) : "-";
     const cancelling = nexusGetItem("nexusPlusCancel") === "1";
 
-    if (plan === "Yıllık" || plan === "Aylık") {
-      title.textContent = "NEXUS+ " + plan;
+    const member = plan === "Aile" && nexusGetItem("nexusPlusMember") === "1";
+    if (plan === "Yıllık" || plan === "Aylık" || plan === "Aile") {
+      const priceKey = plan === "Aile" ? "Aile" + (nexusGetItem("nexusPlusInterval") || "Yıllık") : plan;
+      title.textContent = plan === "Aile" ? "NEXUS Family" : "NEXUS+ " + plan;
       const cur = nexusGetItem("nexusPlusCurrency") || "TRY";
       const pm = (window.nexusCloud && window.nexusCloud.prices) ? window.nexusCloud.prices(cur) : null;
-      price.textContent = pm ? pm[plan] : (plan === "Yıllık" ? "₺3.999,99" : "₺499,99");
+      // Aile üyesi ödeme yapmaz: fiyat yerine çizgi gösterilir.
+      price.textContent = member ? "—" : pm ? pm[priceKey] : "—";
       renewal.textContent = cancelling
         ? (hasEnd ? "İptal edildi — " + dateStr + " tarihine kadar geçerli" : "İptal edildi — dönem sonuna kadar geçerli")
         : (hasEnd ? "Sonraki Yenileme: " + dateStr : "Aboneliğin aktif");
@@ -263,7 +267,7 @@
     }
 
     // Yönetim butonu yalnızca aktif abonelikte ve henüz iptal edilmemişse görünür
-    document.getElementById("cancel-sub-btn").classList.toggle("hidden", !plan || cancelling);
+    document.getElementById("cancel-sub-btn").classList.toggle("hidden", !plan || cancelling || member);
   }
 
   // Ödeme geçmişi artık Siparişlerim sayfasında (nexus-orders.html).
