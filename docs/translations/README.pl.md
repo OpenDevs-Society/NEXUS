@@ -63,7 +63,7 @@ z bocznym paskiem nawigacji, trybem zasobnika systemowego (tray) oraz działają
 | Android                          | Podpisany plik APK z tej samej strony wydań                                                                                                                                                                                                                                                                    |
 | macOS                            | `.dmg` / `.zip` z tej samej strony wydań                                                                                                                                                                                                                                                                       |
 | iOS                              | Niepodpisany plik `.ipa` do instalacji przez sideloading przy użyciu darmowego Apple ID (AltStore / Sideloadly), dołączany do wydania po zbudowaniu; lub kompilacja ze źródeł — zobacz [docs/BUILD-ALL-PLATFORMS.md](../BUILD-ALL-PLATFORMS.md). Powiadomienia push wymagają płatnego konta Apple i nie są dostępne na iOS. |
-| Web                              | [nexus-ai.app](https://nexus-ai.app) — strona produktu, konto, pobieranie i rozliczenia                                                                                                                                                                                                                        |
+| Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev/) — strona produktu, konto, pobieranie i rozliczenia                                                                                                                                                                                                                        |
 
 ## Architektura (jedno źródło, trzy powłoki)
 
@@ -74,7 +74,7 @@ src/app (single source)                generated copies — never edit by hand
 │  controls, lan-connectors,     →  android assets (cap sync)  → Capacitor APK (signed)
 │  automation-engine.js)
 ├─ css/            design system + shell metrics (--nx-header-h/--nx-nav-h)
-├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-ai.app
+├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions + migrations (accounts, billing webhooks, invites)
 ├─ scripts/        build/verify tooling (measure-layout, verify-site, site-*, legal-pdf…)
 ├─ packages/       unit-tested modules (vitest: 2700+ tests) — mirror & hygiene guards included
