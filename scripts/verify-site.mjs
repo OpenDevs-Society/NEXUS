@@ -21,13 +21,13 @@ import { PRICES, APP_URL, CHECKOUT_URLS, getSiteLanguages } from "./site-content
 const SMOKE = process.argv.includes("--smoke");
 /* --live: yayından SONRA gerçek adreste denetlenir (Cloudflare'in temiz URL, 404 ve
    başlık davranışı yerel sunucudan taklit edilemez). Statik dosya denetimleri o zaman
-   atlanır; tarayıcı denetimleri https://nexus-ai.app üzerinde koşar. */
+   atlanır; tarayıcı denetimleri https://nexus-smarthome.pages.dev üzerinde koşar. */
 const LIVE = process.argv.includes("--live");
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 const PUB = join(ROOT, "www", "public");
 const PORT = 4835;
-const SITE_ORIGIN = "https://nexus-ai.app";
+const SITE_ORIGIN = "https://nexus-smarthome.pages.dev";
 
 const savePct = (cur) => {
   const num = (v) => {

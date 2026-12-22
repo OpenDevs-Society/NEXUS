@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = process.argv[2];
-const APP = "https://nexus-ai.app/";
+const APP = "https://nexus-smarthome.pages.dev/";
 const L = {
   en: {
     account: "Account",

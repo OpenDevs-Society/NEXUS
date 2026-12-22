@@ -1803,7 +1803,7 @@ function nxGetAvatarHtml(isLarge){
     /* DIKKAT: bu satirlar pageJs() icindeki sabit metin (template literal) icinde
        yaziliyor; tek tirnak kacisi iki kere kacislanmali (\\'). Tek kere yazilinca
        uretilen site.js'te syntax hatasi olusuyor ve sitedeki TUM JavaScript oliyordu
-       (olculdu: canli nexus-ai.app/assets/site.js "Unexpected string"). */
+       (olculdu: canli nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
     return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" onerror="this.outerHTML=\\'' + nxUserSvgIcon.replace(/"/g, '&quot;') + '\\';">';
   }
   return nxUserSvgIcon;
@@ -4032,7 +4032,7 @@ function renderCustomDialog(c) {
 </div>`;
 }
 
-const SITE_ORIGIN = 'https://nexus-ai.app';
+const SITE_ORIGIN = 'https://nexus-smarthome.pages.dev';
 
 /* Cloudflare Pages, about.html isteğini 308 ile /about'a yönendirir. Kanonik adres
    .html'li bırakılıyordu: arama motoru iki kopya görüyor, og:url da yanlış çıkıyordu.
@@ -4180,7 +4180,7 @@ if(location.hostname==='enard52.github.io'){
   var p=location.pathname;
   if(p.endsWith('/index.html')) p=p.slice(0,-10);
   else if(p.endsWith('.html')) p=p.slice(0,-5);
-  location.replace('https://nexus-ai.app'+p+location.search+location.hash);
+  location.replace('https://nexus-smarthome.pages.dev'+p+location.search+location.hash);
 }
 (function(){
   try{
@@ -4217,7 +4217,7 @@ if(location.hostname==='enard52.github.io'){
     }
     if(home) document.documentElement.setAttribute('data-home-lang','tr');
 
-    var isProd=(location.hostname==='nexus-ai.app'||location.hostname==='enard52.github.io');
+    var isProd=(location.hostname==='nexus-smarthome.pages.dev'||location.hostname==='enard52.github.io');
 
     // IP / Ülke tabanlı dinamik tespit (Cloudflare /cdn-cgi/trace)
     if(isProd && !manual && typeof fetch==='function'){

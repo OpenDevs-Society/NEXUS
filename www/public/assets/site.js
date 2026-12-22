@@ -415,7 +415,7 @@ function nxGetAvatarHtml(isLarge){
     /* DIKKAT: bu satirlar pageJs() icindeki sabit metin (template literal) icinde
        yaziliyor; tek tirnak kacisi iki kere kacislanmali (\'). Tek kere yazilinca
        uretilen site.js'te syntax hatasi olusuyor ve sitedeki TUM JavaScript oliyordu
-       (olculdu: canli nexus-ai.app/assets/site.js "Unexpected string"). */
+       (olculdu: canli nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
     return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" onerror="this.outerHTML=\'' + nxUserSvgIcon.replace(/"/g, '&quot;') + '\';">';
   }
   return nxUserSvgIcon;
