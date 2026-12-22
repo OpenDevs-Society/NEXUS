@@ -213,7 +213,7 @@
   // Masaüstü (nexus://) ve Android (https://localhost) kendi adreslerine dönemez; site
   // belirteci yakalar ve oturumu açar. Eski web uygulaması adresi (nexus-web-jre.pages.dev)
   // kapatıldı; canlı site kullanılır.
-  var WEB_URL = "https://nexus-ai.app";
+  var WEB_URL = "https://nexus-smarthome.pages.dev";
 
   function isNativeApp() {
     try {

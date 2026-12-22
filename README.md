@@ -62,7 +62,7 @@ with a navigation sidebar, tray mode and background automation worker:
 | Android                          | Signed APK from the same releases page                                                                                                                                                                                                                                            |
 | macOS                            | .dmg / .zip from the same releases page                                                                                                                                                                                                                                           |
 | iOS                              | Unsigned `.ipa` for sideloading with a free Apple ID (AltStore / Sideloadly), attached to a release when built; or build from source — see [docs/BUILD-ALL-PLATFORMS.md](docs/BUILD-ALL-PLATFORMS.md). Push notifications need a paid Apple account and are not available on iOS. |
-| Web                              | [nexus-ai.app](https://nexus-ai.app) — marketing site, account, downloads & billing                                                                                                                                                                                     |
+| Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — marketing site, account, downloads & billing                                                                                                                                                                                     |
 
 ## Architecture (single source, three shells)
 
@@ -73,7 +73,7 @@ src/app (single source)                generated copies — never edit by hand
 │  controls, lan-connectors,     →  android assets (cap sync)  → Capacitor APK (signed)
 │  automation-engine.js)
 ├─ css/            design system + shell metrics (--nx-header-h/--nx-nav-h)
-├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-ai.app
+├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions + migrations (accounts, billing webhooks, invites)
 ├─ scripts/        build/verify tooling (measure-layout, verify-site, site-*, legal-pdf…)
 ├─ packages/       unit-tested modules (vitest: 2724 tests) — mirror & hygiene guards included

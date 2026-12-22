@@ -49,14 +49,16 @@ describe("marketing site multi-language generation (Issue #190)", () => {
       const html = readFileSync(indexHtmlPath, "utf8");
 
       // Canonical link must match language
-      const expectedCanonical = isEn ? "https://nexus-ai.app/" : `https://nexus-ai.app/${lang}/`;
+      const expectedCanonical = isEn
+        ? "https://nexus-smarthome.pages.dev/"
+        : `https://nexus-smarthome.pages.dev/${lang}/`;
       expect(html).toContain(`rel="canonical" href="${expectedCanonical}"`);
 
       // hreflang alternate links must be present for all registered languages + x-default
       for (const targetLang of langs) {
         expect(html).toContain(`hreflang="${targetLang}"`);
       }
-      expect(html).toContain('hreflang="x-default" href="https://nexus-ai.app/"');
+      expect(html).toContain('hreflang="x-default" href="https://nexus-smarthome.pages.dev/"');
     }
   });
 
@@ -67,7 +69,10 @@ describe("marketing site multi-language generation (Issue #190)", () => {
 
     const langs = getSiteLanguages();
     for (const lang of langs) {
-      const prefix = lang === "en" ? "https://nexus-ai.app" : `https://nexus-ai.app/${lang}`;
+      const prefix =
+        lang === "en"
+          ? "https://nexus-smarthome.pages.dev"
+          : `https://nexus-smarthome.pages.dev/${lang}`;
       expect(sitemap).toContain(`<loc>${prefix}/</loc>`);
       expect(sitemap).toContain(`<loc>${prefix}/about</loc>`);
       expect(sitemap).toContain(`<loc>${prefix}/privacy</loc>`);
