@@ -2200,6 +2200,39 @@
     set: function (id, obj) { var all = readSecrets(); all[id] = Object.assign({}, all[id] || {}, obj); return writeSecrets(all); },
     remove: function (id) { var all = readSecrets(); delete all[id]; return writeSecrets(all); },
   };
+  // Home Assistant jetonu ve Hue kullanıcı anahtarı cihaz kaydında değil gizli depoda durur; protokole
+  // verilen kopyaya burada eklenir.
+  var RECORD_SECRETS = ["haToken", "hueUser"];
+  function withSecrets(device) {
+    var s = secretsFor(device);
+    if (!s || !(s.haToken || s.hueUser)) return device;
+    return Object.assign({}, device, { haToken: device.haToken || s.haToken, hueUser: device.hueUser || s.hueUser });
+  }
+  // Eski kayıtlarda düz duran anahtarları bir kez gizli depoya taşır; yazım doğrulanmadan kayıttan silmez.
+  var recordsMigrated = false;
+  function migrateRecordSecrets() {
+    if (recordsMigrated) return;
+    recordsMigrated = true;
+    try {
+      var get = typeof window.nexusGetItem === "function" ? window.nexusGetItem : null;
+      var set = typeof window.nexusSetItem === "function" ? window.nexusSetItem : null;
+      if (!get || !set) return;
+      var list = JSON.parse(get("nexusPairedDevices") || "[]"), changed = false;
+      (Array.isArray(list) ? list : []).forEach(function (d) {
+        if (!d || !d.id) return;
+        RECORD_SECRETS.forEach(function (k) {
+          if (!d[k]) return;
+          var one = {};
+          one[k] = d[k];
+          if (secrets.set(d.id, one) && (secrets.get(d.id) || {})[k] === d[k]) {
+            delete d[k];
+            changed = true;
+          }
+        });
+      });
+      if (changed) set("nexusPairedDevices", JSON.stringify(list));
+    } catch (e) {}
+  }
 
   // --- köprü yetenekleri ---------------------------------------------------------------------------
   function binBridge() { var d = desktopBridge(); return d && d.binaryHttp === true ? d : null; }
@@ -3910,6 +3943,8 @@
     }
   }
   function withRemote(device, run) {
+    migrateRecordSecrets();
+    device = withSecrets(device);
     return Promise.resolve()
       .then(function () {
         return run(device);
@@ -3986,7 +4021,7 @@
         return Promise.reject(new Error("bu ortamda desteklenmeyen protokol"));
       if (typeof p.firmware !== "function")
         return Promise.reject(new Error("bu cihaz sürüm bilgisi vermiyor"));
-      return p.firmware(device);
+      return p.firmware(withSecrets(device));
     },
     write: function (device, capability, value) {
       if (window.nexusPreview) return Promise.reject(new Error("önizleme"));

@@ -56,6 +56,29 @@ describe("cihaz sırları şifreli depo", () => {
     expect(lan.secrets.get("d1")).toEqual({ tuyaKey: "android-gizli" });
   });
 
+  it("cihaz kaydındaki eski jeton kasaya taşınır ve komut yine yetkiyle gider", async () => {
+    const { lan, store } = load(crypt());
+    const record = {
+      id: "lan-ha",
+      protocol: "homeassistant",
+      host: "192.168.1.20",
+      entity: "switch.a",
+      haToken: "eski-jeton",
+    };
+    store.set("nexusPairedDevices", JSON.stringify([record]));
+    const seen: string[] = [];
+    lan.setTransport((opts: { headers: Record<string, string> }) => {
+      seen.push(opts.headers.Authorization);
+      return Promise.resolve({ status: 200, text: "[]" });
+    });
+    await lan.write(record, "switch", true);
+    const stored = JSON.parse(store.get("nexusPairedDevices")!)[0];
+    expect(stored.haToken).toBeUndefined();
+    expect(store.get("nexusLanSecrets")).not.toContain("eski-jeton");
+    await lan.write(stored, "switch", false);
+    expect(seen).toEqual(["Bearer eski-jeton", "Bearer eski-jeton"]);
+  });
+
   it("anahtarlık yoksa düz JSON kalır", () => {
     const { lan, store } = load(crypt(false));
     lan.secrets.set("d1", { a: "b" });
