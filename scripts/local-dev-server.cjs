@@ -3,6 +3,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { insideRoot } = require("./script-utils.cjs");
 
 const PORT = 3333;
 const ROOT = path.resolve(__dirname, "..");
@@ -26,8 +27,8 @@ const server = http.createServer((req, res) => {
   let reqPath = decodeURIComponent(req.url.split("?")[0]);
   if (reqPath === "/" || reqPath === "") reqPath = "/nexus-home.html";
 
-  let filePath = path.join(ROOT, reqPath);
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  const filePath = insideRoot(ROOT, reqPath);
+  if (!filePath || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("404 Not Found");
     return;

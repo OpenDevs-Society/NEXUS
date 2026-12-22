@@ -4,6 +4,7 @@
 // Kullanım: node scripts/verify-lan-e2e.mjs
 // Tarayıcı: NEXUS_CHROME_PATH veya CHROME_PATH verilebilir; yoksa sistem Chrome/Edge,
 // o da yoksa Playwright Chromium kullanılır.
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -59,7 +60,7 @@ const appServer = http.createServer(async (req, res) => {
     return res.end(pageHtml);
   }
   try {
-    const file = join(APP_ROOT, url.replace(/^\//, ""));
+    const file = insideRoot(APP_ROOT, url);
     const body = await readFile(file);
     res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
     res.end(body);

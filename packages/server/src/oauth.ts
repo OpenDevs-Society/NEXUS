@@ -43,7 +43,12 @@ function trimmed(v: string | undefined): string {
 /** Base URL used to build provider callback URIs (must be publicly reachable in prod). */
 function resolveBaseUrl(env: Env): string {
   const explicit = trimmed(env.OAUTH_BASE_URL);
-  if (explicit) return explicit.replace(/\/+$/, "");
+  if (explicit) {
+    // Sondaki eğik çizgiler döngüyle atılır (düzenli ifade uzun girdide karesel süre alır).
+    let url = explicit;
+    while (url.endsWith("/")) url = url.slice(0, -1);
+    return url;
+  }
   const port = trimmed(env.PORT) || "4178";
   return `http://localhost:${port}`;
 }

@@ -1,3 +1,4 @@
+import { removeAll } from './script-utils.cjs';
 import { mkdirSync, writeFileSync, existsSync, cpSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -4184,7 +4185,7 @@ function landingSchema(c) {
         mainEntity: ((c.faq && c.faq.items) || []).map(([q, a]) => ({
           '@type': 'Question',
           name: q,
-          acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]+>/g, '') },
+          acceptedAnswer: { '@type': 'Answer', text: removeAll(String(a), /<[^>]+>/g) },
         })),
       },
     ],

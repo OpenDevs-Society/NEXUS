@@ -91,9 +91,9 @@ function stripTags(s) {
   return s
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&rsquo;/g, "’")
+    .replace(/&amp;/g, "&") // en son: "&amp;quot;" iki kez çözülmesin
     .replace(/\s+/g, " ")
     .trim();
 }

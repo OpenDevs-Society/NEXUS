@@ -4,6 +4,7 @@
 // Çıktı: www/public/images/shots/<ad>.png (Türkçe) + images/shots/en/<ad>.png (İngilizce).
 // Ekranların hangi sayfadan geldiği site-build'in hero etiketleriyle birebir aynı olmalı;
 // scripts/verify-site.mjs bu listeyi okuyup karşılaştırıyor.
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { mkdirSync } from "node:fs";
@@ -32,7 +33,7 @@ const MIME = {
 const server = http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || "/").split("?")[0]);
-    const data = await readFile(join(ROOT, "www", p.replace(/^\//, "")));
+    const data = await readFile(insideRoot(join(ROOT, "www"), p));
     res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" });
     res.end(data);
   } catch {

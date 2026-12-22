@@ -77,7 +77,7 @@ describe("seo", () => {
     expect(jsonLd).toContain('type="application/ld+json"');
     // The raw "<" of a nested tag must be escaped so it cannot break out.
     expect(jsonLd).not.toMatch(/<\/script>\s*"/);
-    const body = jsonLd.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "");
+    const body = jsonLd.replace(/^<script[^>]*>/, "").replace(/<\/script[^>]*>$/, "");
     const parsed = JSON.parse(body.replace(/\\u003c/g, "<"));
     expect(parsed["@type"]).toBe("SoftwareApplication");
     expect(parsed.offers.price).toBe("0");

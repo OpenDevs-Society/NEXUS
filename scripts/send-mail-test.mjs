@@ -1,6 +1,11 @@
 // Tek seferlik: kullanıcının istediği test maillerini mevcut canlı şablonlarla gönderir.
 // cloud-config.js'teki anon anahtarı yalnızca burada kullanılır, asla yazdırılmaz.
 import { readFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+
+// Alıcı adresi depoda tutulmaz (depo açık): MAIL_TEST_TO ortam değişkeniyle verilir.
+const [name, domain] = (process.env.MAIL_TEST_TO || "").split("@");
+if (!name || !domain) { console.log("MAIL_TEST_TO tanımlı değil"); process.exit(1); }
 
 const src = readFileSync("cloud-config.js", "utf8");
 const url = (src.match(/url\s*[:=]\s*['"]([^'"]+)['"]/i) || [])[1];
@@ -20,11 +25,11 @@ async function post(path, body) {
 }
 
 // 1) Parola sıfırlama maili: hesap varsa "Reset Password" şablonu gider.
-await post("/auth/v1/recover", { email: "ensarharmanci52@gmail.com" });
+await post("/auth/v1/recover", { email: `${name}@${domain}` });
 
 // 2) Kayıt onay maili: yeni +mailtest adresine "Confirm signup" şablonu gider
 //    (Gmail + takma adları ana gelen kutusuna düşürür). Adres zaten kayıtlıysa mail gitmez.
 await post("/auth/v1/signup", {
-  email: "ensarharmanci52+mailtest@gmail.com",
-  password: Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2).toUpperCase(),
+  email: `${name}+mailtest@${domain}`,
+  password: `${randomBytes(18).toString("base64url")}aA9!`,
 });

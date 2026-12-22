@@ -3,6 +3,16 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** Deseni, metinde eşleşme kalmayana dek siler (tek geçişte iç içe etiket geride kalabilir). */
+function removeAll(text: string, pattern: RegExp): string {
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(pattern, "");
+  } while (text !== previous);
+  return text;
+}
+
 /**
  * Erisilebilirlik koruyucusu (#75): src/app/*.html icinde
  *  1) yalnizca ikon iceren <button>/<a> mutlaka aria-label / title / aria-labelledby tasir,
@@ -28,14 +38,9 @@ export function findUnlabelledIconControls(src: string): number[] {
     if (/\baria-hidden\s*=\s*"true"/.test(attrs)) continue;
     if (/<img\b[^>]*\balt\s*=\s*"[^"]+"/i.test(inner)) continue;
     let text = inner;
-    let previous: string;
-    do {
-      previous = text;
-      text = text
-        .replace(/<svg[\s\S]*?<\/svg>/gi, "")
-        .replace(/<[^>]+>/g, "")
-        .replace(/&[a-z#0-9]+;/gi, "");
-    } while (text !== previous);
+    for (const pattern of [/<svg[\s\S]*?<\/svg>/gi, /<[^>]+>/g, /&[a-z#0-9]+;/gi]) {
+      text = removeAll(text, pattern);
+    }
     text = text.trim();
     if (text) continue;
     hits.push(lineOf(src, m.index));

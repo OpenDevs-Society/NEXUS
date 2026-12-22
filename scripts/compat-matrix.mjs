@@ -12,7 +12,7 @@ const START = "<!-- compat-reports:start -->";
 const END = "<!-- compat-reports:end -->";
 
 function field(body, heading) {
-  const m = new RegExp(`### ${heading.replace(/[()]/g, "\\$&")}\\s*\\n+([^\\n]+)`).exec(body || "");
+  const m = new RegExp(`### ${heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\n+([^\\n]+)`).exec(body || "");
   return m ? m[1].trim() : "";
 }
 
@@ -32,7 +32,7 @@ const rows = JSON.parse(raw)
   .filter((r) => r.device && r.connector && r.result)
   .sort((a, b) => a.connector.localeCompare(b.connector) || a.device.localeCompare(b.device));
 
-const esc = (s) => s.replace(/\|/g, "\\|");
+const esc = (s) => s.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 const table = rows.length
   ? [
       "| Connector | Device | Result | NEXUS | Report |",

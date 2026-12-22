@@ -235,6 +235,6 @@ export class MacosPlatformAdapter implements PlatformAdapter {
     if (!Number.isInteger(pid) || pid <= 0) {
       return { success: false, error: `Invalid pid: ${String(pid)}` };
     }
-    return run(`kill -9 ${pid}`);
+    return run(`kill -9 ${Number(pid)}`);
   }
 }

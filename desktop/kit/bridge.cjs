@@ -23,6 +23,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { randomInt } = require("node:crypto");
 // Electron (BoringSSL) 'chacha20-poly1305' sunmaz; hap-nodejs açılışta bunu ister.
 // Shim'i hap YÜKLENMEDEN kur (açıldığı andaki assert atlar). Gerçek Node'da etkisiz.
 require("./chacha-polyfill.cjs")();
@@ -77,7 +78,7 @@ function readIdentity(persistPath) {
   } catch (e) {}
   let username = "";
   const hex = () =>
-    Math.floor(Math.random() * 256)
+    randomInt(256)
       .toString(16)
       .toUpperCase()
       .padStart(2, "0");

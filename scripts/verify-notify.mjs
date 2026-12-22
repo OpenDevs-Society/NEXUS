@@ -2,6 +2,7 @@
 // Birim testleri fetch'in başlık karakter kısıtını görmüyor; ntfy kanalı bu sayede
 // Türkçe başlıklarda sessizce ölüyordu. Bu betik gerçek Chromium ile ölçer.
 // Kullanım: node scripts/verify-notify.mjs
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname, dirname } from "node:path";
@@ -30,7 +31,7 @@ const server = http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || "/").split("?")[0]);
     if (p === "/" || p === "") p = "/index.html";
-    const data = await readFile(join(SERVE, p.replace(/^\//, "")));
+    const data = await readFile(insideRoot(SERVE, p));
     res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" });
     res.end(data);
   } catch {

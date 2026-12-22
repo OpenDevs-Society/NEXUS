@@ -8,6 +8,7 @@
 //   node scripts/ui-audit.mjs --only=home,smart
 //   node scripts/ui-audit.mjs --profiles=phone,desktop
 //   node scripts/ui-audit.mjs --no-shots     → yalnızca metrik
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { join, extname, dirname } from "node:path";
@@ -37,7 +38,7 @@ const server = http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || "/").split("?")[0]);
     if (p === "/" || p === "") p = "/index.html";
-    const file = join(SERVE, p.replace(/^\//, ""));
+    const file = insideRoot(SERVE, p);
     const data = await readFile(file);
     res.writeHead(200, { "content-type": MIME[extname(file)] || "application/octet-stream" });
     res.end(data);

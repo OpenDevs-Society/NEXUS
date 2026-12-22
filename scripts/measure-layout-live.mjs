@@ -5,6 +5,7 @@
 // Kullanım:  node scripts/measure-layout-live.mjs [sayfa1 sayfa2 ...]
 // (Playwright chromium gerekir; yoksa: npx playwright install chromium)
 
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname, dirname } from "node:path";
@@ -37,7 +38,7 @@ const server = http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || "/").split("?")[0]);
     if (p === "/" || p === "") p = "/index.html";
-    const file = join(ROOT, p.replace(/^\//, ""));
+    const file = insideRoot(ROOT, p);
     const data = await readFile(file);
     res.writeHead(200, { "content-type": MIME[extname(file)] || "application/octet-stream" });
     res.end(data);

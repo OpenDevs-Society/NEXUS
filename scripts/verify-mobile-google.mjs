@@ -3,6 +3,7 @@
 // dönüş, nexus://auth derin bağlantısı ve oturumun kurulup ana sayfaya geçişi doğrulanır.
 // Supabase yanıtları sahtedir; gerçek anahtar/ağ gerekmez. Playwright gerekir.
 // Kullanım: node scripts/verify-mobile-google.mjs
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";
@@ -17,7 +18,7 @@ const MIME = {
 const server = http.createServer(async (req, res) => {
   try {
     const p = decodeURIComponent((req.url || "/").split("?")[0]).replace(/^\//, "") || "index.html";
-    const f = join(process.cwd(), p);
+    const f = insideRoot(process.cwd(), p);
     res.writeHead(200, { "content-type": MIME[extname(f)] || "application/octet-stream" });
     res.end(await readFile(f));
   } catch {

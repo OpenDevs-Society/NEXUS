@@ -29,6 +29,7 @@
 // Playwright gerekir (depoda kurulu: npm run audit:ui de kullanıyor). CI'da tarayıcı
 // kurulmadığı için bu denetim `pnpm test`e değil, `npm run audit:all` ve elle
 // yayına-hazırlık akışına bağlıdır.
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -156,7 +157,7 @@ const server = http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || "/").split("?")[0]);
     if (p === "/" || p === "") p = "/index.html";
-    const data = await readFile(join(SERVE, p.replace(/^\//, "")));
+    const data = await readFile(insideRoot(SERVE, p));
     res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" });
     res.end(data);
   } catch {
