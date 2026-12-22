@@ -4,14 +4,28 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 
 ## Unreleased
 
+### 🐛 Fixed
+- correct trial length, finish site translations, phone menu and headings (#286)
+- billing: make the Family plan actually purchasable and manageable (#284)
+
+### 🛠 Maintenance
+- deps: minor and patch updates (#285)
+- deps: apply the five pending updates and pin function search_path (#283)
+
+## v1.0.67
+
 ### ✨ Added
 - site,ui: polish language selector, refresh Light/Dark phone mockup, remove contributor race, center sign-in icon, and finish scene/rail details
 - ui: elevate tablet layouts, desktop category filter tabs, chat fade, and isolated demo home preview
+
+### 🐛 Fixed
+- point the app and site back to nexus-smarthome.pages.dev (#282)
 
 ### 📚 Docs
 - align repo links, homepage URL, test count, and completed tablet roadmap items
 
 ### 🧩 Other
+- v1.0.67: release readiness - push fix, commercial pack SQL, language menu, fresh screenshots (#281)
 - chat: align new-chat action as bare icon beside history and settings
 - v1.0.66: full light/dark and multi-device UI polish, zero-void layouts, domain/trial consistency, and full test parity
 
@@ -306,6 +320,9 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 
 ## v1.0.48
 
+### ✨ Added
+- v1.0.48 - remove Matter (needed a manual pairing code, not automatic)
+
 ### 🐛 Fixed
 - i18n: push notifications and voice input beyond Turkish/English (#193)
 - i18n: desktop menu, tray and jump list in every language (#192)
@@ -314,17 +331,12 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 ### 🛠 Maintenance
 - gitleaks allowlist for Tuya public broadcast key and synthetic test key
 
-### 🧩 Other
-- ﻿feat: v1.0.48 - remove Matter (needed a manual pairing code, not automatic)
-
 ## v1.0.47
 
 ### ✨ Added
+- v1.0.47 - Matter, Wake-on-LAN, Tuya LAN discovery, unified notice component
 - searchable full-screen language picker; code-built strings and regex patterns are translatable; assistant replies in the chosen language
 - community language layer (lang-<code>.js overlay, registry, lang-tool, docs)
-
-### 🧩 Other
-- ﻿feat: v1.0.47 - Matter, Wake-on-LAN, Tuya LAN discovery, unified notice component
 
 ## v1.0.46
 
@@ -356,12 +368,12 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 - site: install dependencies before building the site (simple-icons import broke site deploys)
 
 ### 🧩 Other
-- ﻿fix/feat: v1.0.42 - Android Keystore secrets, macOS audit fix, docs refresh
+- fix/feat: v1.0.42 - Android Keystore secrets, macOS audit fix, docs refresh
 
 ## v1.0.41
 
-### 🧩 Other
-- ﻿feat: security-mode trigger/action, home arrive/leave trigger, remote address, Android widget (v1.0.41)
+### ✨ Added
+- security-mode trigger/action, home arrive/leave trigger, remote address, Android widget (v1.0.41)
 
 ## v1.0.40
 
@@ -379,6 +391,7 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 ## v1.0.39
 
 ### ✨ Added
+- v1.0.39 - MQTT/Zigbee2MQTT, encrypted device secrets, error log, header auto-hide
 - app: energy monitoring plan sheet and standalone voice input module
 - catalog: manual catalog lists every supported model, risky generic items hidden (#168)
 - pair: hide desktop-only brands on phone and browser (#167)
@@ -395,9 +408,6 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 - git: auto-push post-commit hook (commit on main = instant cloud backup)
 - ci: encoding gate + i18n live check, tracked git hooks, new tests
 - site: rebuild www/public from sources (signing notes, copy refreshes)
-
-### 🧩 Other
-- ﻿feat: v1.0.39 - MQTT/Zigbee2MQTT, encrypted device secrets, error log, header auto-hide
 
 ## v1.0.38
 
