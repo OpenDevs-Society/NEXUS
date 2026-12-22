@@ -14,7 +14,9 @@
   var pageId = body.getAttribute('data-scene-page') || location.pathname.split('/').pop() || 'scene-page';
   var sceneTitle = body.getAttribute('data-scene-title') || document.title.replace(/^NEXUS\s*-\s*/i, '') || 'Sahne';
   // Yalnız uygulamanın kendi ekran adlarına yönlendir: öznitelik değiştirilse bile javascript: ya da dış adres çalışmaz.
-  function localPage(value, fallback) { return /^[\w-]+\.html$/.test(value || '') ? value : fallback; }
+  function localPage(value, fallback) {
+    return /^[\w-]+\.html$/.test(value || '') ? encodeURIComponent(value) : fallback;
+  }
   var backHref = localPage(body.getAttribute('data-back-href'), 'nexus-home.html');
   var completeHref = localPage(body.getAttribute('data-complete-href'), backHref);
   var storageKey = 'nexusSceneState:' + pageId;
