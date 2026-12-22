@@ -15,7 +15,7 @@ window.NEXUS_EN = {
     "Örnek Evi İncele (Demo)": "Explore Sample Home (Demo)",
     "Geçici Rahatsız Etme modunu aç": "Open temporary Do Not Disturb",
     "Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.": "Update checks appear here once you add a device.",
-    "6 kişiye kadar ortak ev planı": "Shared home plan for up to 6 people",
+    "Ev halkın için ortak plan": "Shared plan for your household",
     "7 gün deneme": "7-day trial",
     "NEXUS+'taki her şey ve ortak AI yanıt havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.":
       "Everything in NEXUS+ plus a shared AI reply pool. Household members, permissions, and family chat are already free.",
@@ -3759,8 +3759,6 @@ window.NEXUS_EN = {
       "Add a camera to see its status and privacy setting here. Cameras that offer snapshots get a slow live view here; RTSP streams stay in the camera's own app.",
     "Bu ekranda kamera cihazlarının gerçek durumu listelenir. Anlık görüntü verebilen kameralarda yavaş canlı görünüm sunulur; RTSP akışı için cihazının kendi uygulamasını kullanabilirsin.":
       "Real status of your camera devices is listed here. Cameras that provide snapshots get a slow live view; for RTSP streams use your camera's own app.",
-    "Ev halkın için tek abonelik (6 kişiye kadar): NEXUS+'taki her şey ve ortak AI kredi havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.":
-      "One subscription for your household (up to 6 members): everything in NEXUS+ with a shared AI credit pool. Household members, permissions and family chat are already free.",
     "Aileyi Başlat": "Start Family",
     "NEXUS yedeği": "NEXUS backup",
     "Yedekten geri yüklensin mi?": "Restore from backup?",

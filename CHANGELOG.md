@@ -2,6 +2,22 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.70
+
+### ✨ Added
+- site: show the paid NEXUS Family plan next to the free household features
+
+### 🐛 Fixed
+- app: the Family card no longer states a household limit the app does not enforce
+- security: close the last fixable CodeQL findings
+- security: resolve CodeQL code-scanning findings
+- site: do not promise a household size the app does not enforce
+
+## v1.0.69
+
+### 🧩 Other
+- v1.0.69: repair the desktop lockfile so 1.0.68 features ship on every platform
+
 ## v1.0.68
 
 ### 🐛 Fixed
