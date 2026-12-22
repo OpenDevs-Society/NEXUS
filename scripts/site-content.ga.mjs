@@ -35,7 +35,7 @@ export const ga = {
     "eyebrow": "Baile cliste áitiúil-ar-thábhacht",
     "h1a": "Do bhaile.",
     "h1b": "Chiúin faoi do smacht.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Éiceachóras aontaithe amháin do shoilse, aeráid, dallóga agus braiteoirí — labhraíonn sé go díreach leis na gléasanna ar do líonra áitiúil féin. Uathoibriú gasta, tomhas cumhachta beo agus rialú a fhanann ar do LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ga = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Níl an Windows .exe ná an macOS .dmg/.zip díreach sínithe, mar sin d'fhéadfadh Windows SmartScreen nó macOS Gatekeeper rabhadh a thaispeáint — is féidir leat íoslódálacha a fhíorú leis na seiceshuimeanna SHA-256 foilsithe."
   },
   "faq": {
     "heading": "Na ceisteanna tábhachtacha, freagartha.",
     "items": [
       [
         "An bhfeidhmíonn NEXUS go hiomlán ar mo líonra áitiúil?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Is ea. Tá NEXUS tógtha ar ailtireacht a chuireann an líonra áitiúil chun tosaigh go docht. Próiseáiltear do ghléasanna, seomraí, radhairc agus sonraí braiteora go díreach ar do chrua-earraí baile féin. Téann orduithe na ngléasanna tacaithe trí do LAN, ní trí néal déantóra. Sioncronaíonn síniú isteach do shocruithe go slán ar do scáileáin uile."
       ],
       [
         "An bhfuil orm NEXUS a shuiteáil, nó an rith sé sa bhrabhsálaí?",
@@ -353,7 +353,7 @@ export const ga = {
     "linksTitle": "Nascanna praiticiúla"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Rialaigh do theach cliste iomlán go díreach thar do líonra áitiúil — gan cheangal le haon díoltóir. Fanann orduithe na ngléasanna ar do LAN.",
     "product": "Táirge",
     "productLinks": [
       [

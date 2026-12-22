@@ -35,7 +35,7 @@ export const th = {
     "eyebrow": "บ้านอัจฉริยะแบบให้ความสำคัญกับการใช้งานท้องถิ่น",
     "h1a": "บ้านของคุณ",
     "h1b": "อยู่ภายใต้การควบคุมของคุณอย่างเงียบ ๆ",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ระบบเดียวสำหรับไฟ เครื่องปรับอากาศ ม่าน และเซนเซอร์ สื่อสารโดยตรงกับอุปกรณ์ในเครือข่ายภายในบ้านของคุณ ระบบอัตโนมัติที่ตอบสนองไว วัดกำลังไฟแบบเรียลไทม์ และการควบคุมที่อยู่ใน LAN ของคุณ",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const th = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "ไฟล์ Windows .exe และ macOS .dmg/.zip ที่ดาวน์โหลดโดยตรงยังไม่ได้ลงนาม Windows SmartScreen หรือ macOS Gatekeeper จึงอาจแสดงคำเตือน คุณตรวจสอบไฟล์ได้ด้วยค่า SHA-256 ที่เผยแพร่ไว้"
   },
   "faq": {
     "heading": "คำถามที่สำคัญ ได้รับคำตอบแล้ว",
     "items": [
       [
         "NEXUS ทำงานทั้งหมดบนเครือข่ายภายในของฉันหรือไม่?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "ใช่ NEXUS ออกแบบโดยยึดเครือข่ายภายในเป็นหลักอย่างเคร่งครัด อุปกรณ์ ห้อง ฉาก และข้อมูลเซนเซอร์ของคุณประมวลผลบนฮาร์ดแวร์ในบ้านโดยตรง คำสั่งของอุปกรณ์ที่รองรับส่งผ่าน LAN ของคุณ ไม่ผ่านคลาวด์ของผู้ผลิต การเข้าสู่ระบบจะซิงค์การตั้งค่าไปยังทุกหน้าจออย่างปลอดภัย"
       ],
       [
         "ฉันจำเป็นต้องติดตั้ง NEXUS หรือมันรันในเบราว์เซอร์ได้?",
@@ -353,7 +353,7 @@ export const th = {
     "linksTitle": "ลิงก์ที่เป็นประโยชน์"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "ควบคุมสมาร์ตโฮมทั้งหลังผ่านเครือข่ายภายในโดยตรง ไม่ผูกติดกับผู้ผลิตรายใด คำสั่งอุปกรณ์อยู่ใน LAN ของคุณ",
     "product": "สินค้า",
     "productLinks": [
       [

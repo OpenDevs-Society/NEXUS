@@ -35,7 +35,7 @@ export const zh_Hans = {
     "eyebrow": "本地优先智能家居",
     "h1a": "您的家。",
     "h1b": "静静地由您掌控。",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "灯光、温控、窗帘和传感器的统一系统——直接与您本地网络中的设备通信。响应迅速的自动化、实时功率计量，控制始终留在您的局域网内。",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const zh_Hans = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "直接下载的 Windows .exe 与 macOS .dmg/.zip 未经签名，因此 Windows SmartScreen 或 macOS Gatekeeper 可能会显示警告。您可以用公布的 SHA-256 校验值核对下载文件。"
   },
   "faq": {
     "heading": "重要的问题，已回答。",
     "items": [
       [
         "NEXUS 是否完全在我的本地网络上运行？",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "是的。NEXUS 基于严格的本地优先架构。您的设备、房间、场景和传感器数据直接在您自己的家中硬件上处理。受支持的设备指令经由您的局域网传输，而不是厂商云端。登录后，设置会安全地同步到您的所有屏幕。"
       ],
       [
         "我需要安装 NEXUS 吗，还是可以在浏览器中运行？",
@@ -353,7 +353,7 @@ export const zh_Hans = {
     "linksTitle": "实用链接"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "直接通过本地网络控制整个智能家居，不受任何厂商锁定。设备指令留在您的局域网内。",
     "product": "产品",
     "productLinks": [
       [

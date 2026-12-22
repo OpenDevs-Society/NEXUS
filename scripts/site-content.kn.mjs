@@ -35,7 +35,7 @@ export const kn = {
     "eyebrow": "ಸ್ಥಳೀಯ-ಪ್ರಥಮ ಸ್ಮಾರ್ಟ್ ಹೋಮ್",
     "h1a": "ನಿಮ್ಮ ಮನೆ.",
     "h1b": "ನೀವು ಶಾಂತವಾಗಿ ನಿಯಂತ್ರಣದಲ್ಲಿದ್ದೀರಿ.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ನಿಮ್ಮ ದೀಪಗಳು, ಹವಾನಿಯಂತ್ರಣ, ಪರದೆಗಳು ಮತ್ತು ಸೆನ್ಸರ್‌ಗಳಿಗೆ ಒಂದೇ ಏಕೀಕೃತ ವ್ಯವಸ್ಥೆ — ನಿಮ್ಮದೇ ಲೋಕಲ್ ನೆಟ್‌ವರ್ಕ್‌ನ ಸಾಧನಗಳೊಂದಿಗೆ ನೇರವಾಗಿ ಮಾತನಾಡುತ್ತದೆ. ವೇಗದ ಆಟೋಮೇಶನ್, ನೇರ ವಿದ್ಯುತ್ ಮಾಪನ ಮತ್ತು ನಿಮ್ಮ LAN ಒಳಗೇ ಉಳಿಯುವ ನಿಯಂತ್ರಣ.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const kn = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "ನೇರವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗುವ Windows .exe ಮತ್ತು macOS .dmg/.zip ಫೈಲ್‌ಗಳಿಗೆ ಸಹಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ Windows SmartScreen ಅಥವಾ macOS Gatekeeper ಎಚ್ಚರಿಕೆ ತೋರಿಸಬಹುದು — ಪ್ರಕಟಿತ SHA-256 ಚೆಕ್‌ಸಮ್‌ಗಳಿಂದ ಡೌನ್‌ಲೋಡ್ ಪರಿಶೀಲಿಸಬಹುದು."
   },
   "faq": {
     "heading": "ಮುಖ್ಯವಾದ ಪ್ರಶ್ನೆಗಳು, ಉತ್ತರಿಸಿದಂತಿವೆ.",
     "items": [
       [
         "NEXUS ಸಂಪೂರ್ಣವಾಗಿ ನನ್ನ ಸ್ಥಳೀಯ ಜಾಲದಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ吗?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "ಹೌದು. NEXUS ಕಟ್ಟುನಿಟ್ಟಾದ ಲೋಕಲ್-ಫಸ್ಟ್ ವಿನ್ಯಾಸದ ಮೇಲೆ ನಿರ್ಮಿತವಾಗಿದೆ. ನಿಮ್ಮ ಸಾಧನಗಳು, ಕೊಠಡಿಗಳು, ಸೀನ್‌ಗಳು ಮತ್ತು ಸೆನ್ಸರ್ ಮಾಹಿತಿ ನೇರವಾಗಿ ನಿಮ್ಮ ಮನೆಯ ಹಾರ್ಡ್‌ವೇರ್‌ನಲ್ಲಿ ಸಂಸ್ಕರಣೆಯಾಗುತ್ತವೆ. ಬೆಂಬಲಿತ ಸಾಧನಗಳ ಕಮಾಂಡ್‌ಗಳು ನಿಮ್ಮ LAN ಮೂಲಕ ಸಾಗುತ್ತವೆ, ತಯಾರಕರ ಕ್ಲೌಡ್ ಮೂಲಕ ಅಲ್ಲ. ಸೈನ್ ಇನ್ ಮಾಡಿದರೆ ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಎಲ್ಲ ಪರದೆಗಳಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಸಿಂಕ್ ಆಗುತ್ತವೆ."
       ],
       [
         "ನಾನು NEXUS ಅನ್ನು ಸ್ಥಾಪಿಸಬೇಕೇ, ಅಥವಾ ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆಯೇ?",
@@ -353,7 +353,7 @@ export const kn = {
     "linksTitle": "ಪ್ರಾಯೋಗಿಕ ಲಿಂಕ್ಗಳು"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "ನಿಮ್ಮ ಇಡೀ ಸ್ಮಾರ್ಟ್ ಮನೆಯನ್ನು ಲೋಕಲ್ ನೆಟ್‌ವರ್ಕ್‌ನಿಂದ ನೇರವಾಗಿ ನಿಯಂತ್ರಿಸಿ — ಯಾವ ತಯಾರಕರಿಗೂ ಕಟ್ಟುಬೀಳದೆ. ಸಾಧನದ ಕಮಾಂಡ್‌ಗಳು ನಿಮ್ಮ LAN ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.",
     "product": "ಉತ್ಪನ್ನ",
     "productLinks": [
       [

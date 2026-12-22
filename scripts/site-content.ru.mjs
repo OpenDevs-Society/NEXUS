@@ -35,7 +35,7 @@ export const ru = {
     "eyebrow": "Умный дом local-first",
     "h1a": "Ваш дом.",
     "h1b": "Спокойно под вашим контролем.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Единая экосистема для света, климата, штор и датчиков — общается напрямую с устройствами в вашей локальной сети. Быстрые автоматизации, измерение мощности в реальном времени и управление, которое остаётся в вашей локальной сети.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ru = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Файлы Windows .exe и macOS .dmg/.zip для прямой загрузки не подписаны, поэтому Windows SmartScreen или macOS Gatekeeper могут показать предупреждение — загрузки можно проверить по опубликованным контрольным суммам SHA-256."
   },
   "faq": {
     "heading": "Важные вопросы — с ответами.",
     "items": [
       [
         "NEXUS работает полностью в моей локальной сети?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Да. NEXUS построен на строго локальной архитектуре. Ваши устройства, комнаты, сцены и данные датчиков обрабатываются прямо на вашем домашнем оборудовании. Команды поддерживаемым устройствам идут по локальной сети, а не через облако производителя. Вход в аккаунт безопасно синхронизирует настройки на всех экранах."
       ],
       [
         "Нужно ли устанавливать NEXUS, или он работает в браузере?",
@@ -353,7 +353,7 @@ export const ru = {
     "linksTitle": "Полезные ссылки"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Управляйте всем умным домом напрямую по локальной сети — без привязки к производителю. Команды устройствам остаются в вашей локальной сети.",
     "product": "Продукт",
     "productLinks": [
       [

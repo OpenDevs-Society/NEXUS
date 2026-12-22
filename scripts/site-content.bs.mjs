@@ -35,7 +35,7 @@ export const bs = {
     "eyebrow": "Pametni dom koji prvo radi lokalno",
     "h1a": "Vaš dom.",
     "h1b": "Tiho pod vašom kontrolom.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Jedan objedinjen ekosistem za vaša svjetla, klimu, rolete i senzore — razgovara direktno s uređajima na vašoj lokalnoj mreži. Brze automatizacije, mjerenje potrošnje uživo i upravljanje koje ostaje na vašem LAN-u.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const bs = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Direktno preuzeti Windows .exe i macOS .dmg/.zip nisu potpisani, pa Windows SmartScreen ili macOS Gatekeeper mogu prikazati upozorenje — preuzimanja možete provjeriti objavljenim SHA-256 kontrolnim sumama."
   },
   "faq": {
     "heading": "Važna pitanja, odgovorena.",
     "items": [
       [
         "Da li NEXUS radi potpuno na mojoj lokalnoj mreži?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Da. NEXUS je izgrađen na strogoj arhitekturi koja prednost daje lokalnoj mreži. Vaši uređaji, sobe, scene i podaci senzora obrađuju se direktno na vašoj kućnoj opremi. Podržane komande uređajima idu preko vašeg LAN-a, a ne preko oblaka proizvođača. Prijava sigurno sinhronizira vaše postavke na svim ekranima."
       ],
       [
         "Da li trebam instalirati NEXUS ili on radi u pregledniku?",
@@ -353,7 +353,7 @@ export const bs = {
     "linksTitle": "Praktični linkovi"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Upravljajte cijelim pametnim domom direktno preko lokalne mreže — bez vezivanja za proizvođača. Komande uređajima ostaju na vašem LAN-u.",
     "product": "Proizvod",
     "productLinks": [
       [

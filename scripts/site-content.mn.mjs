@@ -35,7 +35,7 @@ export const mn = {
     "eyebrow": "Дотоод сүлжээг эрхэмлэсэн ухаалаг гэр",
     "h1a": "Таны гэр.",
     "h1b": "Чимээгүйхэн таны удирдлагад.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Гэрэл, уур амьсгал, хөшиг, мэдрэгчдэд зориулсан нэгдсэн систем — таны дотоод сүлжээний төхөөрөмжүүдтэй шууд харилцана. Шуурхай автоматжуулалт, цахилгааны бодит цагийн хэмжилт, дотоод сүлжээнээс гарахгүй удирдлага.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const mn = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Шууд татах Windows .exe болон macOS .dmg/.zip файлууд гарын үсэг зураагүй тул Windows SmartScreen эсвэл macOS Gatekeeper анхааруулга харуулж болзошгүй — нийтэлсэн SHA-256 шалгах нийлбэрээр татсан файлаа баталгаажуулах боломжтой."
   },
   "faq": {
     "heading": "Чухал асуултуудын хариулт.",
     "items": [
       [
         "NEXUS бүхэлдээ миний дотоод сүлжээнд ажилладаг уу?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Тийм. NEXUS нь дотоод сүлжээг чанд эрхэмлэсэн бүтэц дээр бүтээгдсэн. Таны төхөөрөмж, өрөө, дүр зураг, мэдрэгчийн өгөгдөл таны гэрийн тоног төхөөрөмж дээр шууд боловсруулагдана. Дэмжигддэг төхөөрөмжийн командууд үйлдвэрлэгчийн үүлээр бус таны дотоод сүлжээгээр дамжина. Нэвтрэхэд тохиргоо бүх дэлгэцэд аюулгүйгээр синхрончлогдоно."
       ],
       [
         "NEXUS-ийг суулгах хэрэгтэй юу, эсвэл хөтөч дээр ажилладаг уу?",
@@ -353,7 +353,7 @@ export const mn = {
     "linksTitle": "Хэрэгтэй холбоосууд"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Ухаалаг гэрээ бүхэлд нь дотоод сүлжээгээр шууд удирдаарай — үйлдвэрлэгчид уягдахгүйгээр. Төхөөрөмжийн командууд таны дотоод сүлжээнд үлдэнэ.",
     "product": "Бүтээгдэхүүн",
     "productLinks": [
       [

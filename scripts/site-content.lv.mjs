@@ -35,7 +35,7 @@ export const lv = {
     "eyebrow": "Viedā māja vispirms vietējā tīklā",
     "h1a": "Jūsu māja.",
     "h1b": "Mierīgi jūsu rokās.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Viena vienota sistēma apgaismojumam, klimatam, žalūzijām un sensoriem — tā tieši sazinās ar ierīcēm jūsu lokālajā tīklā. Ātras automatizācijas, jaudas mērījumi reāllaikā un vadība, kas paliek jūsu lokālajā tīklā.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const lv = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Tieši lejupielādētie Windows .exe un macOS .dmg/.zip faili nav parakstīti, tāpēc Windows SmartScreen vai macOS Gatekeeper var parādīt brīdinājumu — lejupielādes varat pārbaudīt ar publicētajām SHA-256 kontrolsummām."
   },
   "faq": {
     "heading": "Svarīgie jautājumi — ar atbildēm.",
     "items": [
       [
         "Vai NEXUS darbojas pilnībā manā vietējā tīklā?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Jā. NEXUS ir veidots pēc stingri lokālas arhitektūras. Jūsu ierīces, telpas, ainas un sensoru dati tiek apstrādāti tieši jūsu mājas aparatūrā. Atbalstīto ierīču komandas ceļo pa jūsu lokālo tīklu, nevis ražotāja mākoni. Pierakstīšanās droši sinhronizē iestatījumus visos ekrānos."
       ],
       [
         "Vai NEXUS jāinstalē, vai tas darbojas pārlūkprogrammā?",
@@ -353,7 +353,7 @@ export const lv = {
     "linksTitle": "Noderīgas saites"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Vadiet visu viedo māju tieši pa lokālo tīklu — bez piesaistes ražotājam. Ierīču komandas paliek jūsu lokālajā tīklā.",
     "product": "Produkts",
     "productLinks": [
       [

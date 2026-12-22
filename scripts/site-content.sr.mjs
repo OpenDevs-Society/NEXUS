@@ -35,7 +35,7 @@ export const sr = {
     "eyebrow": "Паметна кућа која ради локално",
     "h1a": "Ваш дом.",
     "h1b": "Тихо под вашом контролом.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Јединствен екосистем за светла, климу, ролетне и сензоре — разговара директно са уређајима у вашој локалној мрежи. Брзе аутоматизације, мерење снаге уживо и управљање које остаје у вашој LAN мрежи.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const sr = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Директно преузети Windows .exe и macOS .dmg/.zip нису потписани, па Windows SmartScreen или macOS Gatekeeper могу приказати упозорење — преузимања можете проверити објављеним SHA-256 контролним збировима."
   },
   "faq": {
     "heading": "Важна питања, са одговорима.",
     "items": [
       [
         "Да ли NEXUS ради у потпуности на мојој локалној мрежи?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Да. NEXUS је изграђен на строго локалној архитектури. Ваши уређаји, собе, сцене и подаци сензора обрађују се директно на вашој кућној опреми. Подржане команде уређајима иду преко ваше LAN мреже, а не преко облака произвођача. Пријава безбедно синхронизује подешавања на свим екранима."
       ],
       [
         "Да ли морам да инсталирам NEXUS или ради у прегледачу?",
@@ -353,7 +353,7 @@ export const sr = {
     "linksTitle": "Корисне везе"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Управљајте целим паметним домом директно преко локалне мреже — без везивања за произвођача. Команде уређајима остају у вашој LAN мрежи.",
     "product": "Производ",
     "productLinks": [
       [

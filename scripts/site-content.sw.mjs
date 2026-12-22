@@ -35,7 +35,7 @@ export const sw = {
     "eyebrow": "Nyumba janja inayotanguliza mtandao wa ndani",
     "h1a": "Nyumba yako.",
     "h1b": "Kimya kimya chini ya udhibiti wako.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Mfumo mmoja uliounganishwa kwa taa, hali ya hewa, mapazia na vihisi vyako — unawasiliana moja kwa moja na vifaa kwenye mtandao wako wa ndani. Utendaji otomatiki wa haraka, upimaji wa umeme wa moja kwa moja na udhibiti unaobaki kwenye LAN yako.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const sw = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Faili za Windows .exe na macOS .dmg/.zip za kupakua moja kwa moja hazijatiwa saini, hivyo Windows SmartScreen au macOS Gatekeeper inaweza kuonyesha onyo — unaweza kuhakiki vipakuliwa kwa kutumia SHA-256 zilizochapishwa."
   },
   "faq": {
     "heading": "Maswali muhimu, yamejibiwa.",
     "items": [
       [
         "Je, NEXUS hufanya kazi kabisa kwenye mtandao wangu wa ndani?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Ndiyo. NEXUS imejengwa kwa muundo unaotanguliza kabisa mtandao wa ndani. Vifaa, vyumba, mandhari na data ya vihisi vyako huchakatwa moja kwa moja kwenye vifaa vya nyumbani kwako. Amri za vifaa vinavyotumika hupitia LAN yako, si wingu la mtengenezaji. Kuingia kwenye akaunti husawazisha mipangilio yako kwa usalama kwenye skrini zote."
       ],
       [
         "Je, ninahitaji kusakinisha NEXUS, au inafanya kazi kwenye kivinjari?",
@@ -353,7 +353,7 @@ export const sw = {
     "linksTitle": "Viungo vya msaada"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Dhibiti nyumba yako janja yote moja kwa moja kupitia mtandao wa ndani — bila kufungwa na mtengenezaji mmoja. Amri za vifaa hubaki kwenye LAN yako.",
     "product": "Bidhaa",
     "productLinks": [
       [

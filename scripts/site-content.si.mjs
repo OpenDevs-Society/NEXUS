@@ -35,7 +35,7 @@ export const si = {
     "eyebrow": "Local-first ස්මාර්ට් නිවස",
     "h1a": "ඔබේ නිවස.",
     "h1b": "නිශ්ශබ්දව ඔබේ පාලනය යටතේ.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ඔබේ විදුලි පහන්, දේශගුණ පාලනය, තිර සහ සංවේදක සඳහා එක් ඒකාබද්ධ පද්ධතියක් — ඔබේම දේශීය ජාලයේ උපාංග සමඟ සෘජුවම සන්නිවේදනය කරයි. වේගවත් ස්වයංක්‍රීයකරණ, සජීවී විදුලි මිනුම් සහ ඔබේ LAN තුළම පවතින පාලනය.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const si = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "සෘජුවම බාගන්නා Windows .exe සහ macOS .dmg/.zip ගොනු අත්සන් කර නැත, එබැවින් Windows SmartScreen හෝ macOS Gatekeeper අනතුරු ඇඟවීමක් පෙන්විය හැක — ප්‍රකාශිත SHA-256 මගින් බාගැනීම් තහවුරු කළ හැක."
   },
   "faq": {
     "heading": "වැදගත් ප්‍රශ්න, පිළිතුරු සමඟ.",
     "items": [
       [
         "NEXUS සම්පූර්ණයෙන්ම මගේ ස්ථානීය ජාලය මත ක්‍රියා කරනවාද?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "ඔව්. NEXUS ගොඩනගා ඇත්තේ දැඩි ලෙස දේශීය ජාලයට මුල්තැන දෙන ව්‍යුහයක් මතය. ඔබේ උපාංග, කාමර, දර්ශන සහ සංවේදක දත්ත ඔබේ නිවසේ දෘඩාංග මතම සැකසේ. සහාය දක්වන උපාංග විධාන නිෂ්පාදකයාගේ cloud හරහා නොව ඔබේ LAN හරහා යයි. පිවිසීමෙන් ඔබේ සැකසුම් සියලු තිර අතර ආරක්ෂිතව සමමුහුර්ත වේ."
       ],
       [
         "මට NEXUS ස්ථාපනය කළ යුතුද, නැතහොත් එය බ්‍රවුසරයේ ක්‍රියා කරයිද?",
@@ -353,7 +353,7 @@ export const si = {
     "linksTitle": "ප්‍රායෝගික සබැඳි"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "ඔබේ මුළු ස්මාර්ට් නිවසම දේශීය ජාලය හරහා සෘජුවම පාලනය කරන්න — කිසිදු නිෂ්පාදකයෙකුට බැඳී නොසිට. උපාංග විධාන ඔබේ LAN තුළම පවතී.",
     "product": "නිෂ්පාදනය",
     "productLinks": [
       [

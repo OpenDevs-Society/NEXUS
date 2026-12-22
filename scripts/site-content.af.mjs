@@ -35,7 +35,7 @@ export const af = {
     "eyebrow": "Plaaslik-eerste slimhuis",
     "h1a": "Jou huis.",
     "h1b": "Stilweg onder jou beheer.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Een verenigde ekosisteem vir jou ligte, klimaat, blindings en sensors — praat direk met die toestelle op jou eie plaaslike netwerk. Vinnige outomatisering, lewendige kragmeting en beheer wat op jou LAN bly.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const af = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Die direkte Windows .exe en die macOS .dmg/.zip is nie onderteken nie, so Windows SmartScreen of macOS Gatekeeper kan 'n waarskuwing wys — jy kan aflaaie met die gepubliseerde SHA-256-kontrolesomme verifieer."
   },
   "faq": {
     "heading": "Die belangrike vrae, beantwoord.",
     "items": [
       [
         "Werk NEXUS heeltemal op my plaaslike netwerk?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Ja. NEXUS is op 'n streng plaaslik-eerste argitektuur gebou. Jou toestelle, kamers, tonele en sensordata word direk op jou eie tuishardeware verwerk. Ondersteunde toestelopdragte loop oor jou LAN, nie 'n verskaffer se wolk nie. Aanmelding sinkroniseer jou instellings veilig op al jou skerms."
       ],
       [
         "Moet ek NEXUS installeer, of loop dit in die blaaier?",
@@ -353,7 +353,7 @@ export const af = {
     "linksTitle": "Praktiese skakels"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Beheer jou hele slimhuis direk oor jou plaaslike netwerk — sonder enige verskaffer-vasbinding. Toestelopdragte bly op jou LAN.",
     "product": "Produk",
     "productLinks": [
       [
