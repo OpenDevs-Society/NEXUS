@@ -27,7 +27,13 @@ function nxFilterLangMenu(d, q){
     if(ok)shown++;
   }
   if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
-  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='“'+q.trim()+'” — 0'}
+  var groups=list.querySelectorAll('.lang-group');
+  for(var g=0;g<groups.length;g++){
+    var gb=groups[g].querySelectorAll('.lang-btn'),any=false;
+    for(var j=0;j<gb.length;j++){if(!gb[j].hidden){any=true;break}}
+    groups[g].hidden=!any;
+  }
+  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='"'+q.trim()+'" — 0'}
 }
 document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
@@ -1563,7 +1569,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // İndirme: GitHub sürümü kaynak sürümüne yetişmişse oradan, değilse geçici kayıttan.
   // Etiket yine açılınca (Actions) latest bağlantıları kendiliğinden kullanılır.
-  var NX_VER="1.0.66";
+  var NX_VER="1.0.67";
   function nxVerLess(a,b){
     var pa=String(a).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;});
     var pb=String(b).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;});

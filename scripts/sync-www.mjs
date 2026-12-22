@@ -163,6 +163,15 @@ if (fs.existsSync(DESKTOP_APP)) {
     if (!/\.(png|webp|svg|ico|webmanifest)$/i.test(name)) continue;
     d += copy(path.join(WWW, name), path.join(DESKTOP_APP, name));
   }
+  // APP_FILES (index.html, sw.js, manifest...) da tek kaynaktan gelir: repo-source
+  // bekçisi masaüstü kabuğunun src/app ile bayt özdeş olmasını şart koşar. cloud-config.js
+  // kabuğa özgü üretilen dosyadır, aynalanmaz.
+  for (const name of APP_FILES) {
+    if (name === "cloud-config.js") continue;
+    const from = path.join(WWW, name);
+    if (!fs.existsSync(from)) continue;
+    d += copy(from, path.join(DESKTOP_APP, name));
+  }
   console.log(`Masaüstü varlıkları güncellendi: ${d} dosya (desktop/app)`);
 }
 console.log(`www güncellendi: ${n} dosya kopyalandı`);

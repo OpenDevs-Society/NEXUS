@@ -453,7 +453,7 @@
         : main.querySelector('section.space-y-6 .grid');
       if (grid) grid.innerHTML = html;
       if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
-      if (count) count.textContent = rows.length + ' cihaz etkilenecek';
+      if (count) count.textContent = rows.length + ' cihaz';
       // Sabit örnek içerikler (uydurma AI önerisi, örnek cihaz şeridi, "Tümünü Düzenle") kaldırılır.
       var fake = main.querySelector('section[class*="bg-[#4C7DFF]/5"]');
       if (fake) fake.remove();

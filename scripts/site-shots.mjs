@@ -57,7 +57,9 @@ const PAGES = [
   { name: "smart", path: "nexus-smart.html", wait: 800 },
   { name: "chat", path: "nexus-chat.html", wait: 900 },
   { name: "lighting", path: "nexus-lighting-master.html", wait: 800 },
-  { name: "scenes", path: "nexus-movie-mode.html", wait: 800 },
+  // Sahne adımları yalnız ağ protokolü bilinen cihazlar için listelenir (telefon/masaüstü
+  // uygulamasındaki durum). Protokol yalnız bu sayfada verilir: diğer ekranlar ağa ping atmaz.
+  { name: "scenes", path: "nexus-movie-mode.html", wait: 1200, protocol: "shelly" },
   { name: "settings", path: "nexus-settings.html", wait: 800 },
 ];
 
@@ -74,6 +76,7 @@ const BANNED = [
   "aydınlatma cihazı yok", "no lighting devices",
   "önce cihaz ekle", "add a device first",
   "henüz eklenmiş cihaz yok", "henüz kayıtlı cihaz yok",
+  "uygun cihaz yok", "no suitable device",
 ];
 
 // Örnek ev: ekranlar uygulamanın KENDİ depolama biçimiyle doldurulur (nexusPairedDevices /
@@ -85,9 +88,9 @@ const SAMPLE_HOME = {
   tr: {
     rooms: ["Salon", "Yatak Odası", "Mutfak"],
     devices: [
-      { id: "paired-0", name: "Salon Ampulü", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Salon", state: { switch: true, brightness: 85 } },
-      { id: "paired-1", name: "Tavan Lambası", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Salon", state: { switch: true, brightness: 70 } },
-      { id: "paired-2", name: "Yatak Odası Lambası", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Yatak Odası", state: { switch: false, brightness: 50 } },
+      { id: "paired-0", name: "Salon Ampulü", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Salon", caps: ["switch", "brightness"], state: { switch: true, brightness: 85 } },
+      { id: "paired-1", name: "Tavan Lambası", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Salon", caps: ["switch", "brightness"], state: { switch: true, brightness: 70 } },
+      { id: "paired-2", name: "Yatak Odası Lambası", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Yatak Odası", caps: ["switch", "brightness"], state: { switch: false, brightness: 50 } },
       { id: "paired-3", name: "Mutfak Prizi", host: "192.168.1.24", icon: "plug", img: "generic-smart-plug.png", room: "Mutfak", state: { switch: true } },
       { id: "paired-4", name: "Salon Hoparlörü", host: "192.168.1.25", icon: "speaker", img: "generic-smart-speaker.png", room: "Salon", state: { switch: false } },
     ],
@@ -95,9 +98,9 @@ const SAMPLE_HOME = {
   en: {
     rooms: ["Living Room", "Bedroom", "Kitchen"],
     devices: [
-      { id: "paired-0", name: "Living Room Light", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Living Room", state: { switch: true, brightness: 85 } },
-      { id: "paired-1", name: "Ceiling Light", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Living Room", state: { switch: true, brightness: 70 } },
-      { id: "paired-2", name: "Bedroom Lamp", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Bedroom", state: { switch: false, brightness: 50 } },
+      { id: "paired-0", name: "Living Room Light", host: "192.168.1.21", icon: "lightbulb", img: "generic-led-bulb.png", room: "Living Room", caps: ["switch", "brightness"], state: { switch: true, brightness: 85 } },
+      { id: "paired-1", name: "Ceiling Light", host: "192.168.1.22", icon: "lightbulb", img: "generic-ceiling-light.png", room: "Living Room", caps: ["switch", "brightness"], state: { switch: true, brightness: 70 } },
+      { id: "paired-2", name: "Bedroom Lamp", host: "192.168.1.23", icon: "lightbulb", img: "generic-table-lamp.png", room: "Bedroom", caps: ["switch", "brightness"], state: { switch: false, brightness: 50 } },
       { id: "paired-3", name: "Kitchen Plug", host: "192.168.1.24", icon: "plug", img: "generic-smart-plug.png", room: "Kitchen", state: { switch: true } },
       { id: "paired-4", name: "Living Room Speaker", host: "192.168.1.25", icon: "speaker", img: "generic-smart-speaker.png", room: "Living Room", state: { switch: false } },
     ],
@@ -134,6 +137,15 @@ const browser = await chromium.launch();
 // Ortak: sayfayı aç, hata/boş durum var mı diye metnine bak, sonra yakala.
 async function shoot(context, p, outDir, tag) {
   const pg = await context.newPage();
+  if (p.protocol) {
+    await pg.addInitScript((protocol) => {
+      const key = "shots@nexus.local_nexusPairedDevices";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      localStorage.setItem(key, JSON.stringify(list.map((d) => ({ ...d, protocol }))));
+    }, p.protocol);
+    // Örnek adreslere gerçek istek çıkmasın.
+    await pg.route(/^https?:\/\/192\.168\./, (route) => route.abort());
+  }
   await pg.goto(`http://127.0.0.1:${PORT}/${p.path}`, { waitUntil: "domcontentloaded", timeout: 20000 });
   await pg.waitForTimeout(p.wait);
   // FAB gerçek telefonda sağ kenara yapışık (right:0, sol köşeleri yuvarlak). Kaydırma
