@@ -2,7 +2,7 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
-## Unreleased
+## v1.0.68
 
 ### 🐛 Fixed
 - correct trial length, finish site translations, phone menu and headings (#286)
@@ -11,6 +11,9 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 ### 🛠 Maintenance
 - deps: minor and patch updates (#285)
 - deps: apply the five pending updates and pin function search_path (#283)
+
+### 🧩 Other
+- v1.0.68: Family plan purchase, correct trial length, full site translations
 
 ## v1.0.67
 

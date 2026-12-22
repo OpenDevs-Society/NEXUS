@@ -40,6 +40,12 @@ jobs:
       - name: Test
         run: pnpm test
 
+      # Masaüstü paketi pnpm çalışma alanının dışında, kendi npm kilit dosyasıyla derlenir. Uyumsuz
+      # kalırsa yalnızca yayın günü düşer (v1.0.68'de üç derleme işi birden düştü).
+      - name: Masaüstü kilit dosyası uyumlu mu
+        working-directory: desktop
+        run: npm ci --dry-run --ignore-scripts
+
   security:
     name: dependency audit (>= high)
     runs-on: ubuntu-latest
