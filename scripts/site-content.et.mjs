@@ -35,7 +35,7 @@ export const et = {
     "eyebrow": "Kohalikku võrku eelistav nutikodu",
     "h1a": "Sinu kodu.",
     "h1b": "Vaikselt sinu kontrolli all.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Üks ühtne süsteem valgustitele, kliimale, ruloodele ja anduritele — suhtleb otse sinu kohtvõrgu seadmetega. Kiired automaatikad, reaalajas võimsuse mõõtmine ja juhtimine, mis jääb sinu kohtvõrku.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const et = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Otse alla laaditud Windowsi .exe ja macOS-i .dmg/.zip ei ole allkirjastatud, seetõttu võib Windows SmartScreen või macOS Gatekeeper kuvada hoiatuse — allalaadimisi saad kontrollida avaldatud SHA-256 kontrollsummadega."
   },
   "faq": {
     "heading": "Olulised küsimused, vastatud.",
     "items": [
       [
         "Kas NEXUS töötab täielikult minu kohtvõrgus?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Jah. NEXUS põhineb rangelt kohalikul arhitektuuril. Sinu seadmeid, tube, stseene ja andurite andmeid töödeldakse otse sinu kodusel riistvaral. Toetatud seadmekäsud liiguvad sinu kohtvõrgus, mitte tootja pilves. Sisselogimine sünkroonib seaded turvaliselt kõigil ekraanidel."
       ],
       [
         "Kas pean NEXUS-i paigaldama või töötab see brauseris?",
@@ -353,7 +353,7 @@ export const et = {
     "linksTitle": "Kasulikud lingid"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Juhi kogu nutikodu otse kohtvõrgu kaudu — ilma tootja külge aheldamata. Seadmekäsud jäävad sinu kohtvõrku.",
     "product": "Toode",
     "productLinks": [
       [

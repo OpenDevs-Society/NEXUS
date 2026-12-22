@@ -347,6 +347,13 @@ html[data-theme=dark] .nav a.active{
 }
 
 .nav-controls{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.nav-mobile{position:relative}
+.nav-mobile summary{list-style:none;display:grid;place-items:center;width:38px;height:38px;box-sizing:border-box;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.nav-mobile summary::-webkit-details-marker{display:none}
+.nav-mobile nav{position:absolute;inset-inline-end:0;top:calc(100% + 10px);min-width:220px;display:flex;flex-direction:column;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.nav-mobile nav a{padding:12px 14px;border-radius:10px;font-size:15px;font-weight:600;white-space:nowrap}
+.nav-mobile nav a:hover,.nav-mobile nav a.active{background:color-mix(in srgb,var(--brand) 12%,transparent)}
+@media(min-width:960px){.nav-mobile{display:none}}
 @media(min-width:960px){.nav{display:flex}.nav-controls{margin-left:14px;gap:10px}}
 @media(max-width:520px){
   :root{--header-h:58px}
@@ -642,6 +649,7 @@ section{padding:72px 0}
 .sec-mark svg{width:48px;height:48px;display:block}
 h2{font-size:clamp(14px,calc((100vw - 40px) / 23.2),2.15rem);letter-spacing:-.03em;line-height:1.2;margin:0 0 12px;font-weight:800}
 .sec-head h2{white-space:nowrap;max-width:100%}
+@media(max-width:700px){h2{font-size:clamp(22px,6.2vw,28px)}.sec-head h2{white-space:normal;text-wrap:balance}}
 .sec-head p{color:var(--text-2);margin:0;max-width:54ch;line-height:1.6}
 .sec-head.center{text-align:center;display:flex;flex-direction:column;align-items:center;margin-left:auto;margin-right:auto}
 .sec-head.center p{margin:0 auto;max-width:min(54ch,100%);text-align:center}
@@ -3010,7 +3018,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // Nav ve sayfa içi bağlantılarda akıcı animasyonlu kaydırma ve ScrollSpy
   function nxInitSmoothNav(){
-    var navLinks = document.querySelectorAll('.nav a');
+    var navLinks = document.querySelectorAll('.nav a, .nav-mobile a');
     var isAutoScrolling = false;
 
     function nxNormalizePath(p){
@@ -3092,6 +3100,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
     // Click dinleyicisi: Nav butonları ve sayfa içi bağlantılar
     document.addEventListener('click', function(e){
+      var menu = document.querySelector('.nav-mobile');
+      if(menu && menu.open && !e.target.closest('.nav-mobile summary')) menu.open = false;
       var a = e.target.closest('a');
       if(!a) return;
       var rawHref = a.getAttribute('href');
@@ -3113,7 +3123,7 @@ document.addEventListener('DOMContentLoaded',function(){
             history.pushState(null, '', url.hash);
           }
 
-          if(a.closest('.nav')){
+          if(a.closest('.nav, .nav-mobile')){
             navLinks.forEach(function(l){ l.classList.remove('active'); });
             a.classList.add('active');
           }
@@ -3356,17 +3366,19 @@ function renderHeader(c, currentPath = '') {
 
   const searchPh = isTr ? 'Dil ara…' : tx('Search languages…');
 
+  const navLinks = c.nav
+    .map(([href, label]) => {
+      const h = currentPath && href.startsWith('#') ? c.canonical + href : href;
+      return `<a href="${h}">${esc(label)}</a>`;
+    })
+    .join('\n      ');
+
   return `<script>window.nxUi=${clientUi()};window.nxU=function(k){var d=window.nxUi;return (d&&d[k])||k};</script><a class="skip" href="#main">${isTr ? 'İçeriğe geç' : tx('Skip to content')}</a>
 <header class="hd">
   <div class="wrap">
     <a class="logo" href="${c.canonical}">${brand.logoSvg}<span>NEXUS</span></a>
     <nav class="nav" aria-label="${isTr ? 'Ana menü' : tx('Main menu')}">
-      ${c.nav
-        .map(([href, label]) => {
-          const h = currentPath && href.startsWith('#') ? c.canonical + href : href;
-          return `<a href="${h}">${esc(label)}</a>`;
-        })
-        .join('\n      ')}
+      ${navLinks}
     </nav>
     <div class="nav-controls">
       <a class="gh-link" href="https://github.com/OpenDevs-Society/NEXUS" target="_blank" rel="noopener" aria-label="${isTr ? 'GitHub deposu' : tx('GitHub repository')}" title="${isTr ? "Kaynak kodu GitHub'da" : tx('Source on GitHub')}">${icon('github')}</a>
@@ -3393,6 +3405,10 @@ function renderHeader(c, currentPath = '') {
         <span class="ic-sun">${icon('sun')}</span>
         <span class="ic-moon">${icon('moon')}</span>
       </button>
+      <details class="nav-mobile">
+        <summary aria-label="${isTr ? 'Ana menü' : tx('Main menu')}"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+        <nav aria-label="${isTr ? 'Ana menü' : tx('Main menu')}">${navLinks}</nav>
+      </details>
     </div>
   </div>
 </header>`;
@@ -3417,7 +3433,7 @@ function renderHero(c, hasShots) {
       ]
     : [];
 
-  const leadBits = String(c.hero.lead).match(/^(.+?[.!?])\s+(.+)$/);
+  const leadBits = String(c.hero.lead).match(/^(.+?(?:[.!?։۔।။។](?=\s)|。))\s*(.+)$/);
   const leadMain = leadBits ? leadBits[1] : c.hero.lead;
   const leadSub = leadBits ? leadBits[2] : '';
 

@@ -35,7 +35,7 @@ export const ar = {
     "eyebrow": "منزل ذكي محلي أولًا",
     "h1a": "منزلك.",
     "h1b": "تحت سيطرتك بهدوء.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "منظومة واحدة موحّدة للإضاءة والتكييف والستائر وأجهزة الاستشعار — تتواصل مباشرة مع الأجهزة على شبكتك المحلية. أتمتة سريعة الاستجابة، وقياس مباشر للطاقة، وتحكم يبقى داخل شبكتك المحلية.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ar = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "ملف Windows ‎.exe وملفا macOS ‎.dmg/.zip المنزّلة مباشرة غير موقّعة، لذلك قد يعرض Windows SmartScreen أو macOS Gatekeeper تحذيرًا — يمكنك التحقق من التنزيلات باستخدام قيم SHA-256 المنشورة."
   },
   "faq": {
     "heading": "الأسئلة المهمة، مجابة.",
     "items": [
       [
         "هل يعمل NEXUS بالكامل على شبكتي المحلية؟",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "نعم. بُني NEXUS على بنية صارمة تعطي الأولوية للشبكة المحلية. تُعالَج أجهزتك وغرفك ومشاهدك وبيانات المستشعرات مباشرة على أجهزة منزلك. تمر أوامر الأجهزة المدعومة عبر شبكتك المحلية لا عبر سحابة الشركة المصنّعة. ويؤدي تسجيل الدخول إلى مزامنة إعداداتك بأمان على جميع شاشاتك."
       ],
       [
         "هل أحتاج إلى تثبيت NEXUS أم يعمل في المتصفح؟",
@@ -353,7 +353,7 @@ export const ar = {
     "linksTitle": "روابط عملية"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "تحكّم في منزلك الذكي كله مباشرة عبر شبكتك المحلية — دون أي ارتباط بشركة بعينها. تبقى أوامر الأجهزة داخل شبكتك المحلية.",
     "product": "المنتج",
     "productLinks": [
       [

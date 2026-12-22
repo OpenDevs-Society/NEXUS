@@ -35,7 +35,7 @@ export const fi = {
     "eyebrow": "Paikallinen älykoti",
     "h1a": "Kotisi.",
     "h1b": "Hiljaisesti hallinnassasi.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Yksi yhtenäinen järjestelmä valoille, ilmastoinnille, verhoille ja antureille — se keskustelee suoraan oman lähiverkkosi laitteiden kanssa. Nopeat automaatiot, reaaliaikainen tehonmittaus ja ohjaus, joka pysyy lähiverkossasi.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const fi = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Suoraan ladattavia Windowsin .exe- ja macOS:n .dmg/.zip-tiedostoja ei ole allekirjoitettu, joten Windows SmartScreen tai macOS Gatekeeper voi näyttää varoituksen — voit tarkistaa lataukset julkaistuilla SHA-256-tarkistussummilla."
   },
   "faq": {
     "heading": "Tärkeät kysymykset, vastattu.",
     "items": [
       [
         "Toimiiko NEXUS täysin omassa paikallisverkossani?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Kyllä. NEXUS perustuu tiukasti paikalliseen arkkitehtuuriin. Laitteesi, huoneesi, tilanteesi ja anturitiedot käsitellään suoraan kotisi omalla laitteistolla. Tuettujen laitteiden komennot kulkevat lähiverkossasi, eivät valmistajan pilvessä. Kirjautuminen synkronoi asetuksesi turvallisesti kaikille näytöillesi."
       ],
       [
         "Pitääkö minun asentaa NEXUS vai toimiiko se selaimessa?",
@@ -353,7 +353,7 @@ export const fi = {
     "linksTitle": "Käytännön linkkejä"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Ohjaa koko älykotiasi suoraan lähiverkon kautta — ilman sidosta valmistajaan. Laitekomennot pysyvät lähiverkossasi.",
     "product": "Tuote",
     "productLinks": [
       [

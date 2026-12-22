@@ -35,7 +35,7 @@ export const is = {
     "eyebrow": "Staðbundið snjallheimili",
     "h1a": "Heimilífið þitt.",
     "h1b": "Þegjandi innan stjórnar þinnar.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Eitt sameinað kerfi fyrir ljós, hitastýringu, gardínur og skynjara — talar beint við tækin á þínu eigin staðarneti. Hraðar sjálfvirkniaðgerðir, rauntímamæling á orkunotkun og stýring sem helst á staðarnetinu.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const is = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Windows .exe og macOS .dmg/.zip skrárnar sem sóttar eru beint eru óundirritaðar, svo Windows SmartScreen eða macOS Gatekeeper gætu sýnt viðvörun — þú getur sannreynt niðurhalið með birtum SHA-256 gátsummum."
   },
   "faq": {
     "heading": "Mikilvæg spurning, svarað.",
     "items": [
       [
         "Starfar NEXUS alfarið á mínu staðarneti?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Já. NEXUS byggir á stranglega staðbundinni högun. Tækin þín, herbergin, senurnar og skynjaragögnin eru unnin beint á þínum eigin búnaði heima. Skipanir til studdra tækja fara um staðarnetið þitt en ekki ský framleiðanda. Innskráning samstillir stillingarnar þínar á öruggan hátt á öllum skjám."
       ],
       [
         "Þarftu að setja upp NEXUS, eða keyrir það í vafranum?",
@@ -353,7 +353,7 @@ export const is = {
     "linksTitle": "Hagnýt tenglar"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Stjórnaðu öllu snjallheimilinu beint um staðarnetið — án þess að vera bundinn einum framleiðanda. Skipanir til tækja haldast á staðarnetinu.",
     "product": "Vara",
     "productLinks": [
       [

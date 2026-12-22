@@ -247,6 +247,8 @@ html.dark .nx-empty__demo {
 .nx-empty__orb--d { left: 38px; bottom: 0; color: #a855f7; }
 html.dark .nx-empty__orb { background: rgba(30,41,59,0.95); box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
 .nx-empty__chips-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+.nx-empty__chips-row .nx-empty__chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #334155; background: rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.10); }
+html.dark .nx-empty__chips-row .nx-empty__chip { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
 
 /* Durum göstergesi (renkli nokta) */
 .nx-sdot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 7px; vertical-align: middle; background: #94a3b8; flex: none; }

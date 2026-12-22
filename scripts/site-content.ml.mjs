@@ -35,7 +35,7 @@ export const ml = {
     "eyebrow": "ലോക്കൽ-ഫസ്റ്റ് സ്മാർട്ട് ഹോം",
     "h1a": "നിങ്ങളുടെ വീട്.",
     "h1b": "നിശ്ശബ്ദമായി നിങ്ങളുടെ നിയന്ത്രണത്തിൽ.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ലൈറ്റുകൾ, കാലാവസ്ഥാ നിയന്ത്രണം, കർട്ടനുകൾ, സെൻസറുകൾ എന്നിവയ്ക്കായി ഒരൊറ്റ ഏകീകൃത സംവിധാനം — നിങ്ങളുടെ സ്വന്തം ലോക്കൽ നെറ്റ്‌വർക്കിലെ ഉപകരണങ്ങളോട് നേരിട്ട് സംസാരിക്കുന്നു. വേഗത്തിലുള്ള ഓട്ടോമേഷൻ, തത്സമയ വൈദ്യുതി അളവ്, നിങ്ങളുടെ LAN-ൽ തന്നെ നിൽക്കുന്ന നിയന്ത്രണം.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ml = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "നേരിട്ട് ഡൗൺലോഡ് ചെയ്യുന്ന Windows .exe, macOS .dmg/.zip ഫയലുകൾ ഒപ്പിട്ടവയല്ല, അതിനാൽ Windows SmartScreen അല്ലെങ്കിൽ macOS Gatekeeper മുന്നറിയിപ്പ് കാണിച്ചേക്കാം — പ്രസിദ്ധീകരിച്ച SHA-256 ചെക്ക്‌സം ഉപയോഗിച്ച് ഡൗൺലോഡ് പരിശോധിക്കാം."
   },
   "faq": {
     "heading": "പ്രധാന ചോദ്യങ്ങൾക്ക് ഉത്തരങ്ങൾ.",
     "items": [
       [
         "NEXUS പൂർണ്ണമായും എന്റെ ലോക്കൽ നെറ്റ്‌വർക്കിൽ പ്രവർത്തിക്കുമോ?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "അതെ. കർശനമായ ലോക്കൽ-ഫസ്റ്റ് ഘടനയിലാണ് NEXUS നിർമ്മിച്ചിരിക്കുന്നത്. നിങ്ങളുടെ ഉപകരണങ്ങൾ, മുറികൾ, സീനുകൾ, സെൻസർ വിവരങ്ങൾ എന്നിവ നിങ്ങളുടെ വീട്ടിലെ ഹാർഡ്‌വെയറിൽ തന്നെ പ്രോസസ്സ് ചെയ്യുന്നു. പിന്തുണയുള്ള ഉപകരണ കമാൻഡുകൾ നിങ്ങളുടെ LAN വഴിയാണ് പോകുന്നത്, നിർമ്മാതാവിന്റെ ക്ലൗഡ് വഴിയല്ല. സൈൻ ഇൻ ചെയ്താൽ ക്രമീകരണങ്ങൾ എല്ലാ സ്ക്രീനുകളിലും സുരക്ഷിതമായി സമന്വയിപ്പിക്കും."
       ],
       [
         "NEXUS ഇൻസ്റ്റാൾ ചെയ്യണോ, അതോ ബ്രൗസറിൽ പ്രവർത്തിക്കുമോ?",
@@ -353,7 +353,7 @@ export const ml = {
     "linksTitle": "ഉപയോഗപ്രദമായ ലിങ്കുകൾ"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "നിങ്ങളുടെ മുഴുവൻ സ്മാർട്ട് ഹോമും ലോക്കൽ നെറ്റ്‌വർക്ക് വഴി നേരിട്ട് നിയന്ത്രിക്കൂ — ഒരു നിർമ്മാതാവിനോടും ബന്ധിക്കപ്പെടാതെ. ഉപകരണ കമാൻഡുകൾ നിങ്ങളുടെ LAN-ൽ തന്നെ നിൽക്കുന്നു.",
     "product": "ഉൽപ്പന്നം",
     "productLinks": [
       [

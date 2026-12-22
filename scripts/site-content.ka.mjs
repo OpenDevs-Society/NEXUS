@@ -35,7 +35,7 @@ export const ka = {
     "eyebrow": "ადგილობრივ-მიმდინარე ჭკვიანი სახლი",
     "h1a": "თქვენი სახლი.",
     "h1b": "ჩუმად თქვენი კონტროლით.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ერთიანი ეკოსისტემა განათების, კლიმატის, ჟალუზებისა და სენსორებისთვის — პირდაპირ ესაუბრება თქვენს ლოკალურ ქსელში არსებულ მოწყობილობებს. სწრაფი ავტომატიზაცია, სიმძლავრის ცოცხალი გაზომვა და მართვა, რომელიც თქვენს LAN-ში რჩება.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ka = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "პირდაპირ ჩამოსატვირთი Windows .exe და macOS .dmg/.zip ხელმოწერილი არ არის, ამიტომ Windows SmartScreen-მა ან macOS Gatekeeper-მა შესაძლოა გაფრთხილება აჩვენოს — ჩამოტვირთვები შეგიძლიათ გამოქვეყნებული SHA-256 საკონტროლო ჯამებით შეამოწმოთ."
   },
   "faq": {
     "heading": "महნიშვნელოვანი კითხვები, პასუხები.",
     "items": [
       [
         "გამოყენებს NEXUS მთლიანად ჩემს ადგილობრივ ქსელზე?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "დიახ. NEXUS მკაცრად ლოკალურ არქიტექტურაზეა აგებული. თქვენი მოწყობილობები, ოთახები, სცენები და სენსორების მონაცემები პირდაპირ თქვენი სახლის აპარატურაზე მუშავდება. მხარდაჭერილი ბრძანებები თქვენს LAN-ში გადაიცემა და არა მწარმოებლის ღრუბელში. ანგარიშში შესვლა უსაფრთხოდ ასინქრონებს პარამეტრებს ყველა ეკრანზე."
       ],
       [
         "მჭირდება NEXUS-ის ინსტალაცია, თუ ის ბრაუზერში მუშაობს?",
@@ -353,7 +353,7 @@ export const ka = {
     "linksTitle": "პრაქტიკული ბმულები"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "მართეთ მთელი ჭკვიანი სახლი პირდაპირ ლოკალური ქსელით — მწარმოებელზე მიბმის გარეშე. მოწყობილობის ბრძანებები თქვენს LAN-ში რჩება.",
     "product": "პროდუქტი",
     "productLinks": [
       [

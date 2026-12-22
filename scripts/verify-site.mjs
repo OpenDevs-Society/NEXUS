@@ -752,10 +752,12 @@ for (const [label, url, lang, price, saveText] of [
     yearly.note.includes(PRICES[cur].yearly) && yearly.note.includes(String(SAVE[cur])),
     yearly.note
   );
-  check(`${label}: yıllık CTA 7 gün deneme diyor (aylık 3 gün)`, /7/.test(yearly.cta), yearly.cta);
+  check(`${label}: yıllık CTA 7 gün deneme diyor`, /7/.test(yearly.cta), yearly.cta);
   check(`${label}: yıllık ödeme bağlantısı doğru planda`, yearly.href === CHECKOUT_URLS[cur].yearly, yearly.href);
   await pg.click("#billingMonthly");
   await pg.waitForTimeout(150);
+  const monthlyCta = await pg.$eval("#nexusPlusCta", (e) => e.textContent.trim());
+  check(`${label}: aylık CTA 3 gün deneme diyor`, /3/.test(monthlyCta) && !/7/.test(monthlyCta), monthlyCta);
   const backMonthly = await pg.evaluate(() => ({
     price: document.getElementById("planPriceVal")?.textContent || "",
     href: document.getElementById("nexusPlusCta")?.href || "",

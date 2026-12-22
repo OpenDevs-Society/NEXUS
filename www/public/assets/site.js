@@ -1619,7 +1619,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // Nav ve sayfa içi bağlantılarda akıcı animasyonlu kaydırma ve ScrollSpy
   function nxInitSmoothNav(){
-    var navLinks = document.querySelectorAll('.nav a');
+    var navLinks = document.querySelectorAll('.nav a, .nav-mobile a');
     var isAutoScrolling = false;
 
     function nxNormalizePath(p){
@@ -1701,6 +1701,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
     // Click dinleyicisi: Nav butonları ve sayfa içi bağlantılar
     document.addEventListener('click', function(e){
+      var menu = document.querySelector('.nav-mobile');
+      if(menu && menu.open && !e.target.closest('.nav-mobile summary')) menu.open = false;
       var a = e.target.closest('a');
       if(!a) return;
       var rawHref = a.getAttribute('href');
@@ -1722,7 +1724,7 @@ document.addEventListener('DOMContentLoaded',function(){
             history.pushState(null, '', url.hash);
           }
 
-          if(a.closest('.nav')){
+          if(a.closest('.nav, .nav-mobile')){
             navLinks.forEach(function(l){ l.classList.remove('active'); });
             a.classList.add('active');
           }

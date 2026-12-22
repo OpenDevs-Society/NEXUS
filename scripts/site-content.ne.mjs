@@ -35,7 +35,7 @@ export const ne = {
     "eyebrow": "स्थानीय-पहिलो स्मार्ट घर",
     "h1a": "तपाईंको घर।",
     "h1b": "शान्त रूपमा तपाईंकै नियन्त्रणमा।",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "तपाईंका बत्ती, तापक्रम, पर्दा र सेन्सरका लागि एउटै एकीकृत प्रणाली — तपाईंकै लोकल नेटवर्कका उपकरणसँग सिधै कुरा गर्छ। छिटो अटोमेसन, प्रत्यक्ष विद्युत् मापन र तपाईंको LAN भित्रै रहने नियन्त्रण।",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ne = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "सिधै डाउनलोड हुने Windows .exe र macOS .dmg/.zip फाइलमा हस्ताक्षर छैन, त्यसैले Windows SmartScreen वा macOS Gatekeeper ले चेतावनी देखाउन सक्छ — प्रकाशित SHA-256 चेकसमबाट डाउनलोड जाँच्न सकिन्छ।"
   },
   "faq": {
     "heading": "महत्त्वपूर्ण प्रश्नहरू, जवाफसहित।",
     "items": [
       [
         "के NEXUS पूर्ण रूपमा मेरो स्थानीय नेटवर्कमा चल्छ?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "हो। NEXUS कडा लोकल-फर्स्ट संरचनामा बनेको छ। तपाईंका उपकरण, कोठा, सिन र सेन्सर डेटा सिधै तपाईंको घरको हार्डवेयरमा प्रशोधन हुन्छ। समर्थित उपकरणका आदेश निर्माताको क्लाउड होइन, तपाईंको LAN बाट जान्छन्। साइन इन गर्दा सेटिङहरू सबै स्क्रिनमा सुरक्षित रूपमा सिङ्क हुन्छन्।"
       ],
       [
         "मैले NEXUS स्थापना गर्नुपर्छ कि यो ब्राउजरमा चल्छ?",
@@ -353,7 +353,7 @@ export const ne = {
     "linksTitle": "उपयोगी लिङ्कहरू"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "आफ्नो पूरै स्मार्ट होम लोकल नेटवर्कबाट सिधै चलाउनुहोस् — कुनै निर्मातासँग नबाँधिई। उपकरणका आदेश तपाईंको LAN भित्रै रहन्छन्।",
     "product": "उत्पादन",
     "productLinks": [
       [

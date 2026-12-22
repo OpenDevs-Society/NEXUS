@@ -35,7 +35,7 @@ export const km = {
     "eyebrow": "ផ្ទះឆ្លាតផ្តល់អាទិភាពក្នុងតំបន់",
     "h1a": "ផ្ទះរបស់អ្នក។",
     "h1b": "ដោយស្ងាត់ក្នុងការគ្រប់គ្រងរបស់អ្នក។",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ប្រព័ន្ធរួមតែមួយសម្រាប់ភ្លើង អាកាសធាតុ វាំងនន និងឧបករណ៍ចាប់សញ្ញា — ទាក់ទងដោយផ្ទាល់ជាមួយឧបករណ៍ក្នុងបណ្ដាញមូលដ្ឋានរបស់អ្នក។ ស្វ័យប្រវត្តិកម្មរហ័ស ការវាស់ថាមពលផ្ទាល់ និងការបញ្ជាដែលនៅតែក្នុង LAN របស់អ្នក។",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const km = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "ឯកសារ Windows .exe និង macOS .dmg/.zip ដែលទាញយកផ្ទាល់មិនបានចុះហត្ថលេខាទេ ដូច្នេះ Windows SmartScreen ឬ macOS Gatekeeper អាចបង្ហាញការព្រមាន — អ្នកអាចផ្ទៀងផ្ទាត់ការទាញយកដោយប្រើ SHA-256 ដែលបានផ្សាយ។"
   },
   "faq": {
     "heading": "សំណួរដ៏សំខាន់ៗ ត្រូវបានឆ្លើយ។",
     "items": [
       [
         "NEXUS បើកដំណើរការទាំងស្រុងនៅលើបណ្ដាញក្នុងស្រុករបស់ខ្ញុំទេ?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "បាទ/ចាស។ NEXUS ត្រូវបានបង្កើតឡើងលើស្ថាបត្យកម្មដែលផ្ដល់អាទិភាពដល់បណ្ដាញមូលដ្ឋានយ៉ាងតឹងរ៉ឹង។ ឧបករណ៍ បន្ទប់ ឈុត និងទិន្នន័យសេនស័ររបស់អ្នកត្រូវបានដំណើរការផ្ទាល់លើឧបករណ៍ក្នុងផ្ទះអ្នក។ ពាក្យបញ្ជាឧបករណ៍ដែលគាំទ្រឆ្លងកាត់ LAN របស់អ្នក មិនមែនពពករបស់ក្រុមហ៊ុនផលិតទេ។ ការចូលគណនីធ្វើសមកាលកម្មការកំណត់ដោយសុវត្ថិភាពលើគ្រប់អេក្រង់។"
       ],
       [
         "តើខ្ញុំត្រូវតែដំឡើង NEXUS ឬវាអាចដំណើរការនៅក្នុងកម្មវិធីរុករក?",
@@ -353,7 +353,7 @@ export const km = {
     "linksTitle": "តំណភ្ជាប់ពាក់ព័ន្ធ"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "បញ្ជាផ្ទះឆ្លាតវៃទាំងមូលដោយផ្ទាល់តាមបណ្ដាញមូលដ្ឋាន — ដោយមិនជាប់នឹងក្រុមហ៊ុនណាមួយ។ ពាក្យបញ្ជាឧបករណ៍នៅតែក្នុង LAN របស់អ្នក។",
     "product": "ផលិតផល",
     "productLinks": [
       [

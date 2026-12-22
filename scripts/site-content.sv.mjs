@@ -35,7 +35,7 @@ export const sv = {
     "eyebrow": "Smart hem, lokalt först",
     "h1a": "Ditt hem.",
     "h1b": "Tyst under din kontroll.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Ett enhetligt system för belysning, klimat, gardiner och sensorer — det pratar direkt med enheterna i ditt eget lokala nätverk. Snabba automationer, effektmätning i realtid och styrning som stannar i ditt LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const sv = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Windows .exe och macOS .dmg/.zip som laddas ner direkt är osignerade, så Windows SmartScreen eller macOS Gatekeeper kan visa en varning — du kan kontrollera nedladdningarna med de publicerade SHA-256-kontrollsummorna."
   },
   "faq": {
     "heading": "De viktiga frågorna, besvarade.",
     "items": [
       [
         "Fungerar NEXUS helt på mitt lokala nätverk?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Ja. NEXUS bygger på en strikt lokal arkitektur. Dina enheter, rum, scener och sensordata behandlas direkt på din egen hårdvara hemma. Kommandon till enheter som stöds går via ditt LAN, inte via en tillverkares moln. Inloggning synkroniserar dina inställningar säkert på alla skärmar."
       ],
       [
         "Måste jag installera NEXUS, eller körs det i webbläsaren?",
@@ -353,7 +353,7 @@ export const sv = {
     "linksTitle": "Praktiska länkar"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Styr hela det smarta hemmet direkt via det lokala nätverket — utan inlåsning hos en leverantör. Enhetskommandon stannar i ditt LAN.",
     "product": "Produkt",
     "productLinks": [
       [

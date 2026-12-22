@@ -35,7 +35,7 @@ export const it = {
     "eyebrow": "Casa intelligente che privilegia la localizzazione",
     "h1a": "La tua casa.",
     "h1b": "Silenziosamente sotto il tuo controllo.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Un unico ecosistema per luci, clima, tapparelle e sensori: dialoga direttamente con i dispositivi della tua rete locale. Automazioni reattive, misurazione della potenza in tempo reale e un controllo che resta nella tua LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const it = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "I file Windows .exe e macOS .dmg/.zip scaricati direttamente non sono firmati, quindi Windows SmartScreen o macOS Gatekeeper potrebbero mostrare un avviso: puoi verificare i download con i checksum SHA-256 pubblicati."
   },
   "faq": {
     "heading": "Le domande importanti, risposte.",
     "items": [
       [
         "NEXUS funziona interamente sulla mia rete locale?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Sì. NEXUS si basa su un'architettura rigorosamente locale. Dispositivi, stanze, scene e dati dei sensori vengono elaborati direttamente sull'hardware di casa tua. I comandi supportati viaggiano sulla tua LAN, non sul cloud del produttore. L'accesso sincronizza in modo sicuro le impostazioni su tutti i tuoi schermi."
       ],
       [
         "Devo installare NEXUS o funziona nel browser?",
@@ -353,7 +353,7 @@ export const it = {
     "linksTitle": "Link pratici"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Controlla tutta la casa intelligente direttamente dalla rete locale, senza vincoli con un produttore. I comandi ai dispositivi restano nella tua LAN.",
     "product": "Prodotto",
     "productLinks": [
       [
