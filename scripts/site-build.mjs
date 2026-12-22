@@ -3676,6 +3676,7 @@ function renderPricing(c) {
         <ul>
           ${c.pricing.plans[2].features.map((f) => `<li>${icon('check')}${esc(f)}</li>`).join('\n          ')}
         </ul>
+        <p class="price-note" style="margin:0 0 16px">${esc((isTr ? 'NEXUS Family: NEXUS+ özellikleri ve 6 kişiye kadar ayda ortak 2.000 AI yanıtı. Yıllık {0}, 7 gün ücretsiz deneme. Uygulamanın içinden alınır.' : tx('NEXUS Family: NEXUS+ features and 2,000 shared AI replies a month for up to 6 people, {0} a year with a 7-day free trial. Bought inside the app.')).replace('{0}', p.familyYearly))}</p>
         <a class="btn btn-ghost" href="${c.pricing.plans[2].cta.href}">${esc(c.pricing.plans[2].cta.label)}</a>
       </div>
     </div>

@@ -15,10 +15,11 @@ _Son güncelleme: 2026-12-22._
 - `whop-webhook` ve `whop-account` Family plan kimliklerini tanıyacak şekilde yayınlandı.
   Plan kimlikleri kodda yazılı olduğu için secret eklemek gerekmiyor.
 
-## Family satışını açmak için kalan (sırayı bozmayın)
+- Family düzeltmelerini içeren uygulama sürümü 1.0.69 yayında (1.0.68'in masaüstü derlemesi düştü).
+- `whop-checkout` Family planlarıyla yayınlandı: uygulama içinden satış açık.
 
-1. Family düzeltmelerini içeren uygulama sürümünü (1.0.68) yayınlayın. Eski sürümlerde abonelik
-   ekranı Family sahibini tanımaz ve uygulamadan iptal edilemez.
-2. `whop-checkout` fonksiyonunu yayınlayın (satışı açan adım budur).
-3. Whop paneli → Ürünler → **NEXUS Family** → "Mağaza sayfanda görünür" anahtarını açın.
-4. Family'yi bir kez kendi hesabınızla satın alın (7 gün deneme); yetkinin uygulamaya yansıdığını kontrol edin.
+## Family için kalan (elle)
+
+1. Whop paneli → Ürünler → **NEXUS Family** → "Mağaza sayfanda görünür" anahtarını açın.
+2. Family'yi bir kez kendi hesabınızla satın alın (7 gün deneme); yetkinin uygulamaya yansıdığını kontrol
+   edin. Gerçek bir ödemeyle henüz denenmedi.
