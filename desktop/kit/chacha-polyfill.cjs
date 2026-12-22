@@ -26,7 +26,7 @@ if (crypto.getCiphers().includes("chacha20-poly1305") &&
   return;
 }
 
-const { chacha20poly1305 } = require("@noble/ciphers/chacha");
+const { chacha20poly1305 } = require("@noble/ciphers/chacha.js");
 
 const TAG_LEN = 16;
 

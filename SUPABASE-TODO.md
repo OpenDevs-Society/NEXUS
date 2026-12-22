@@ -8,6 +8,8 @@ _Son güncelleme: 2026-12-22._
   Gece bakım işi `nexus-nightly-maintenance` (her gün 04:00 UTC) etkin.
 - `delete-account`, `whop-webhook`, `whop-checkout`, `client-error`, `daily-stats`, `push-send`
   fonksiyonları güncel kodla yayınlandı.
+- `20261222_function_hardening.sql` canlıya uygulandı (arama yolu sabitlendi, gereksiz çağrı yetkileri
+  kapatıldı). Sızdırılmış parola koruması ücretli plan istediği için açılmadı.
 
 ## Sizde kalan (sırayı bozmayın)
 
