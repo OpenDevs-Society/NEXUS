@@ -2,6 +2,11 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Işık": "લાઇટ", // EN: Light
+    "Kilit": "લૉક", // EN: Lock
+    "Medya": "મીડિયા", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "ડિવાઇસ ઉમેરીને તેને રૂમમાં મૂકો, એટલે તે રૂમના સીન અહીં દેખાશે.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "લાઇટ, પડદા અથવા એસી જેવા ડિવાઇસને રૂમ આપો, એટલે તે રૂમના સીન અહીં દેખાશે.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "\u0aab\u0acd\u0ab0\u0ac7\u0aa8\u0acd\u0a9a", // EN: French
     "Test bildirimi": "\u0a9f\u0ac7\u0ab8\u0acd\u0a9f \u0ab8\u0ac2\u0a9a\u0aa8\u0abe", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "NEXUS \u0a9a\u0ac7\u0aa8\u0ab2 \u0aaa\u0ab0\u0ac0\u0a95\u0acd\u0ab7\u0aa3 \u2014 \u0a9c\u0acb \u0aa4\u0aae\u0ac7 \u0a86 \u0a9c\u0acb\u0a88 \u0ab0\u0ab9\u0acd\u0aaf\u0abe \u0ab9\u0acb\u0ab5 \u0aa4\u0acb \u0a9a\u0ac7\u0aa8\u0ab2 \u0a95\u0abe\u0ab0\u0acd\u0aaf\u0ab0\u0aa4 \u0a9b\u0ac7.", // EN: NEXUS channel test — if you see this, the channel is working.

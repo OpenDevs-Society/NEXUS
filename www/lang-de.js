@@ -2,6 +2,11 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Işık": "Licht", // EN: Light
+    "Kilit": "Schloss", // EN: Lock
+    "Medya": "Medien", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Füge ein Gerät hinzu und ordne es einem Raum zu, dann erscheinen die Szenen dieses Raums hier.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Weise Geräten wie Lampen, Vorhängen oder Klimaanlage einen Raum zu, dann erscheinen die Szenen dieses Raums hier.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Français": "Französisch", // EN: French
     "Test bildirimi": "Testbenachrichtigung", // EN: Test notification
     "NEXUS kanal denemesi — bunu görüyorsan kanal çalışıyor.": "NEXUS-Kanaltest – wenn Sie dies sehen, funktioniert der Kanal.", // EN: NEXUS channel test — if you see this, the channel is working.

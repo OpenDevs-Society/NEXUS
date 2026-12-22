@@ -1,6 +1,11 @@
 /* NEXUS — English dictionary (auto-generated from the Turkish UI). Key: Turkish text, value: English. */
 window.NEXUS_EN = {
   text: {
+    "Işık": "Light",
+    "Kilit": "Lock",
+    "Medya": "Media",
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Add a device and place it in a room, and that room's scenes will appear here.",
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.",
     "NEXUS AI Yanıt Hakkı": "NEXUS AI Reply Allowance",
     "NEXUS AI yanıt hakkı nedir?": "What is the NEXUS AI reply allowance?",
     "NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.":
