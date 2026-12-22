@@ -384,8 +384,10 @@
 
   function featuresOf(device) {
     var all = rawFeaturesOf(device);
+    // Cihazın kendi bildirimine göre desteklemediği kontroller (ör. konum ayarı olmayan HA perdesi).
+    var hidden = (device && device.options && device.options.hide) || [];
     return all.filter(function (feature) {
-      if (LOCAL_ONLY[feature]) return false;
+      if (LOCAL_ONLY[feature] || hidden.indexOf(feature) !== -1) return false;
       var cap = CONTROL_CAP[feature];
       return cap ? canSend(device, cap) : true;
     });

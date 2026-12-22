@@ -830,17 +830,16 @@
       T.vacuum = function (d, st) {
         var mode = st.mode || "docked";
         var cleaning = mode === "cleaning";
+        // Home Assistant süpürgesi yalnızca bildirdiği komutları alır (options.vacuumModes); diğerlerinde hepsi.
+        var modes = (DEV.options && DEV.options.vacuumModes) || ["cleaning", "paused", "docked"];
+        var next = cleaning ? "paused" : "cleaning";
+        var buttons = [["Başlat", "play", "cleaning"], ["Duraklat", "pause", "paused"], ["Üsse dön", "house", "docked"]]
+          .map(function (b) { return modes.indexOf(b[2]) === -1 ? "" : round(b[0], b[1], "set('mode','" + b[2] + "')", mode === b[2]); })
+          .join("");
         return {
           html: cards(
             hero(d, cleaning ? "is-on" : ""),
-            card(
-              "Kontrol",
-              '<div class="nx-round-row">' +
-                round("Başlat", "play", "set('mode','cleaning')", cleaning) +
-                round("Duraklat", "pause", "set('mode','paused')", mode === "paused") +
-                round("Üsse dön", "house", "set('mode','docked')", mode === "docked") +
-                "</div>",
-            ),
+            when(buttons, card("Kontrol", '<div class="nx-round-row">' + buttons + "</div>")),
             when(
               F("suction"),
               card(
@@ -883,12 +882,14 @@
               ["nexus-program.html", "Program ekle", "calendar-clock"],
             ]),
           ),
-          action: {
-            label: cleaning ? "Duraklat" : "Temizliği başlat",
-            icon: cleaning ? "pause" : "play",
-            alt: cleaning,
-            onclick: "set('mode','" + (cleaning ? "paused" : "cleaning") + "')",
-          },
+          action: modes.indexOf(next) !== -1
+            ? {
+                label: cleaning ? "Duraklat" : "Temizliği başlat",
+                icon: cleaning ? "pause" : "play",
+                alt: cleaning,
+                onclick: "set('mode','" + next + "')",
+              }
+            : null,
         };
       };
 

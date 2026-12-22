@@ -16,6 +16,20 @@ Apple Watch'tan doğrudan çalıştırma desteklenmiyor (ayrı bir watchOS uygul
 Doğrulama bekleyen bağlayıcılar: `tuya-local`, `tapo`. Gerçek bir cihaz eşleştirilip komut/durum okuması
 başarılı olduğunda bu dosya güncellenir.
 
+## Gerçek yazılımla doğrulananlar (fiziksel cihaz değil)
+
+`.github/workflows/real-software.yml` → `scripts/verify-real-software.mjs` (haftada bir ve bağlayıcı her
+değiştiğinde): bağlayıcı kodu resmi **Home Assistant** (kendi demo entegrasyonunun sanal varlıkları) ve
+**Eclipse Mosquitto** konteynerlerine karşı çalışır. İlk tam geçiş 2026-12-23, Home Assistant 2026.12.3:
+215 denetim, 0 hata.
+
+- `homeassistant`: tanıma, jeton reddi, varlık listesi; ışık, priz, perde, klima, kilit, fan, nemlendirici,
+  medya, süpürge ve sensör varlıklarında okuma ve komutlar.
+- NEXUS → Home Assistant köprüsü (MQTT keşfi): lamba, priz, klima; iki yönlü komut ve çevrimdışı durumu.
+- `mqtt`: broker oturumu ve parola reddi gerçek; Zigbee2MQTT cihazı belgesine göre **taklit** edildi.
+
+Bu, aşağıdaki tablodaki "Doğrulandı" rozetini vermez: rozet yalnız fiziksel cihazla verilir.
+
 ## Bağlayıcı tablosu
 
 Uygulamadaki "Doğrulandı / Henüz doğrulanmadı" rozeti `src/app/supported-devices.js` içindeki grubun
