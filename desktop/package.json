@@ -20,12 +20,12 @@
     "dist:linux": "npm run prepare-app && electron-builder --linux"
   },
   "dependencies": {
-    "@noble/ciphers": "2.4.0",
+    "@noble/ciphers": "2.5.0",
     "electron-updater": "6.8.11",
     "hap-nodejs": "^0.14.3"
   },
   "devDependencies": {
-    "electron": "45.3.2",
+    "electron": "45.8.2",
     "electron-builder": "26.18.0"
   },
   "overrides": {
