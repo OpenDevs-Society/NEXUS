@@ -3,11 +3,16 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const ACCOUNT = "biz_ranF1ypjEyCFev";
-const PLANS: Record<string, { plan: "Aylık" | "Yıllık"; currency: "TRY" | "USD" }> = {
+type PlanDef = { plan: "Aylık" | "Yıllık" | "Aile"; currency: "TRY" | "USD"; interval?: "Aylık" | "Yıllık" };
+const PLANS: Record<string, PlanDef> = {
   plan_fAMBHwTVE0hR2: { plan: "Aylık", currency: "TRY" },
   plan_UEXO1F5mjIgWB: { plan: "Yıllık", currency: "TRY" },
   plan_HIySYESquBqlg: { plan: "Aylık", currency: "USD" },
   plan_XlA3SacShoiJU: { plan: "Yıllık", currency: "USD" },
+  plan_jA42UHlGUul9o: { plan: "Aile", currency: "TRY", interval: "Yıllık" },
+  plan_uKQVApsbTWZaL: { plan: "Aile", currency: "USD", interval: "Yıllık" },
+  plan_Z4Pkewids5UFE: { plan: "Aile", currency: "TRY", interval: "Aylık" },
+  plan_jHQDMWIpedR1H: { plan: "Aile", currency: "USD", interval: "Aylık" },
 };
 
 // Erişimi bitmiş üyelik durumları; istemci bunları aktif abonelik saymaz.
@@ -170,6 +175,7 @@ Deno.serve(async (req) => {
           id: String(current.id),
           plan: def?.plan || "",
           currency: def?.currency || "",
+          interval: def?.interval || "",
           status: String(current.status || ""),
           ended: ENDED.has(String(current.status || "").toLowerCase()),
           cancelAtPeriodEnd: Boolean(current.cancel_at_period_end),

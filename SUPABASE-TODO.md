@@ -11,25 +11,14 @@ _Son güncelleme: 2026-12-22._
 - `20261222_function_hardening.sql` canlıya uygulandı (arama yolu sabitlendi, gereksiz çağrı yetkileri
   kapatıldı). Sızdırılmış parola koruması ücretli plan istediği için açılmadı.
 
-## Sizde kalan (sırayı bozmayın)
+- `20261223_family_plan_allowed.sql` uygulandı: yetki tablosu artık `Aile` planını kabul ediyor.
+- `whop-webhook` ve `whop-account` Family plan kimliklerini tanıyacak şekilde yayınlandı.
+  Plan kimlikleri kodda yazılı olduğu için secret eklemek gerekmiyor.
 
-### 1) Family secret'ını ekle
+## Family satışını açmak için kalan (sırayı bozmayın)
 
-[supabase.com/dashboard](https://supabase.com/dashboard) → projeniz (`flbctyolowzcizwwzbke`) →
-Project Settings → Edge Functions → Secrets → Add secret:
-
-- Adı: `NEXUS_FAMILY_PLAN_IDS`
-- Değeri: `plan_jA42UHlGUul9o:TRY,plan_uKQVApsbTWZaL:USD`
-
-(Bu iki ID, Whop'ta oluşturulan Family **yıllık** planlarıdır. Aylık planlar Whop'ta hazır durur; ileride aylık satış istenirse değerin sonuna `,plan_Z4Pkewids5UFE:TRY,plan_jHQDMWIpedR1H:USD` eklenir — ancak o zaman uygulama arayüzü de aylık seçeneği sunmalıdır.)
-
-### 2) Whop'ta Family ürününü görünür yap
-
-1. Whop paneli → Ürünler → **NEXUS Family**.
-2. Ürün ayarları → "Mağaza sayfanda görünür" anahtarını **açın** → Ürünü kaydet.
-
-⚠️ Sıra önemli: Secret eklenmeden görünür yaparsanız satın alan ilk kullanıcı yetkisini alamaz (webhook planı tanıyamaz). Önce 1, sonra 2.
-
-### 3) Satın almayı bir kez deneyin
-
-Family'yi kendi hesabınızla satın alın (deneme süresi 7 gün, kart gerekebilir); yetkinin uygulamaya yansıdığını kontrol edin.
+1. Family düzeltmelerini içeren uygulama sürümünü (1.0.68) yayınlayın. Eski sürümlerde abonelik
+   ekranı Family sahibini tanımaz ve uygulamadan iptal edilemez.
+2. `whop-checkout` fonksiyonunu yayınlayın (satışı açan adım budur).
+3. Whop paneli → Ürünler → **NEXUS Family** → "Mağaza sayfanda görünür" anahtarını açın.
+4. Family'yi bir kez kendi hesabınızla satın alın (7 gün deneme); yetkinin uygulamaya yansıdığını kontrol edin.
