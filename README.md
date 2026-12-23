@@ -5,18 +5,19 @@
 # NEXUS — local-first smart home
 
 One app that talks to your devices **directly on your local network** — no hub, no
-vendor cloud, no subscription required. Windows · Linux · macOS · Android. iOS: sideload the unsigned IPA or build from source.
+vendor cloud, no subscription required (a free NEXUS account is). Windows · Linux · macOS · Android. iOS: sideload the unsigned IPA or build from source.
 
 > **House rule: the app never pretends.** Real device states, automations that
 > actually run, honest energy numbers. Anything not supported yet is clearly
 > labelled in the UI.
 
 <p align="center">
-  <img src="www/public/images/shots/en/home.png" width="200" alt="Home (mobile)"/>
-  <img src="www/public/images/shots/en/scenes.png" width="200" alt="Scenes (mobile)"/>
-  <img src="www/public/images/shots/en/energy.png" width="200" alt="Energy (mobile)"/>
-  <img src="www/public/images/shots/en/chat.png" width="200" alt="AI chat (mobile)"/>
+  <img src="docs/store/screenshots/en/01-home.png" width="420" alt="Home screen on desktop with devices and their live state"/>
+  <img src="docs/store/screenshots/en/02-light.png" width="420" alt="Light control: brightness, colour and tone"/>
+  <img src="docs/store/screenshots/en/05-leaving-home.png" width="420" alt="Leaving home summary: what is still on"/>
+  <img src="docs/store/screenshots/en/07-home-dark.png" width="420" alt="Home screen, dark theme"/>
 </p>
+<p align="center"><sub>Real app screens, connected to an official Home Assistant server running its built-in demo devices.</sub></p>
 
 ## Why NEXUS
 
