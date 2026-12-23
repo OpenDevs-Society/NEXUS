@@ -611,6 +611,7 @@ describe("smart-scene-page: real step preview (movie-mode / welcome-home)", () =
     main.qs["[data-device-count]"] = count;
     main.qs["section.space-y-4 .grid"] = grid;
     main.qs["section.space-y-6 .grid"] = grid;
+    main.qs["[data-scene-badge]"] = badge;
     main.qs['section[class*="bg-[#4C7DFF]/5"]'] = fake;
     main.qsa["section"] = [listSection, keep];
     main.qsa["span"] = [edit, badge];
@@ -643,11 +644,19 @@ describe("smart-scene-page: real step preview (movie-mode / welcome-home)", () =
     expect(p.grid.innerHTML).toContain("img/Perde.png");
     expect(p.count.textContent).toBe("2 cihaz");
     expect(p.badge.textContent).toBe("Hazır");
-    expect(p.fake.removed).toBe(true);
-    expect(p.listSection.removed).toBe(true);
-    expect(p.keep.removed).toBe(false);
-    expect(p.edit.removed).toBe(true);
   });
+
+  // Örnek cihazlar/öneriler sayfa kaynağında hiç bulunmaz: eskiden Türkçe başlığa bakılarak
+  // siliniyordu, İngilizce arayüzde başlık çevrildiği için ekranda kalıyorlardı.
+  it.each(["nexus-welcome-home.html", "nexus-movie-mode.html", "nexus-cleaning-start.html"])(
+    "ships no placeholder devices or readings in %s",
+    (file) => {
+      const html = readFileSync(resolve(__dirname, "../../../src/app", file), "utf8");
+      expect(html).not.toMatch(
+        /HomePod|Giriş Lambası|Salon Işıkları|Etkilenecek Cihazlar|AI Önerisi|%100 Şarj|Tüm kapılar açık|Mutfak, Salon, Hol/,
+      );
+    },
+  );
 
   it("shares one engine load between CTA and preview instead of rendering a premature empty state", () => {
     const p = previewMain();

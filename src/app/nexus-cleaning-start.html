@@ -45,106 +45,29 @@
     <!-- Main Scrollable Content -->
     <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-8" data-sd-id="6">
       <!-- Status Hero Card -->
-      <section class="bg-white rounded-[2rem] p-6 nexus-card-shadow relative overflow-hidden" data-sd-id="7">
-        <div class="absolute -right-4 -top-4 w-32 h-32 bg-emerald-50 rounded-full blur-3xl opacity-60" data-sd-id="8"></div>
-        <div class="relative flex items-center gap-4" data-sd-id="9">
-          <div class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center" data-sd-id="10">
-            <i data-lucide="leaf" class="text-3xl text-emerald-500"></i>
-          </div>
-          <div data-sd-id="11">
-            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1" data-sd-id="12">Robot Süpürge</p>
-            <h2 class="text-xl font-extrabold text-slate-900" data-sd-id="13">Hazır bekliyor</h2>
-            <p class="text-xs font-medium text-emerald-600 flex items-center gap-1 mt-0.5" data-sd-id="14">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" data-sd-id="15"></span> %100 Şarj • Çöp kutusu boş
-            </p>
-          </div>
+      <section class="bg-white rounded-[2rem] p-6 nexus-card-shadow relative overflow-hidden flex flex-col items-center justify-center text-center mt-4" data-sd-id="7">
+        <div class="relative w-24 h-24 rounded-full bg-emerald-50 flex items-center justify-center mb-4" data-sd-id="10">
+          <i data-lucide="leaf" class="text-5xl text-emerald-500"></i>
         </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 relative" data-sd-id="13">Temizliği Başlat</h2>
+        <p class="text-sm font-medium text-slate-500 mt-2 relative" data-sd-id="14">Eşleşmiş robot süpürgelerin temizliğe çıkar.</p>
       </section>
 
-      <!-- Operational Checklist -->
-      <section class="space-y-3" data-sd-id="16">
-        <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2" data-sd-id="17">Rutinden Önce Kontrol</h3>
-
-        <div class="bg-white/88 backdrop-blur-xl border border-white/60 rounded-[1.6rem] p-4 flex items-center justify-between" data-sd-id="18">
-          <div class="flex items-center gap-3" data-sd-id="19">
-            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600" data-sd-id="20">
-              <i data-lucide="door-open" class="text-xl"></i>
+      <footer class="space-y-3 mt-4 px-0">
+        <div class="bg-white/90 backdrop-blur-xl border border-white/60 rounded-[1.6rem] p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+             <div class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 flex items-center justify-center text-[#4C7DFF]">
+              <i data-lucide="power" class="text-xl"></i>
             </div>
-            <div data-sd-id="21">
-              <p class="text-sm font-bold text-slate-900" data-sd-id="22">Oda Müsaitliği</p>
-              <p class="text-[11px] font-medium text-slate-500" data-sd-id="23">Tüm kapılar açık</p>
+            <div>
+              <p class="text-sm font-bold text-slate-900">Senaryoyu Çalıştır</p>
+              <p class="text-[11px] font-medium text-slate-500">Hemen devreye girsin</p>
             </div>
           </div>
-          <i data-lucide="check-circle-2" class="text-xl text-emerald-500"></i>
+          <button class="bg-[#4C7DFF] text-white px-4 py-2 rounded-xl text-xs font-bold active-scale">Çalıştır</button>
         </div>
-
-        <div class="bg-white/88 backdrop-blur-xl border border-white/60 rounded-[1.6rem] p-4 flex items-center justify-between" data-sd-id="24">
-          <div class="flex items-center gap-3" data-sd-id="25">
-            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600" data-sd-id="26">
-              <i data-lucide="volume-x" class="text-xl"></i>
-            </div>
-            <div data-sd-id="27">
-              <p class="text-sm font-bold text-slate-900" data-sd-id="28">Sessiz Mod</p>
-              <p class="text-[11px] font-medium text-slate-500" data-sd-id="29">Rahatsız Etme aktif edilecek</p>
-            </div>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer" data-sd-id="30">
-            <input type="checkbox" checked="" class="sr-only peer" data-sd-id="31">
-            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4C7DFF]" data-sd-id="32"></div>
-          </label>
-        </div>
-
-        <div class="bg-white/88 backdrop-blur-xl border border-white/60 rounded-[1.6rem] p-4 flex items-center justify-between" data-sd-id="33">
-          <div class="flex items-center gap-3" data-sd-id="34">
-            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600" data-sd-id="35">
-              <i data-lucide="map-pin" class="text-xl"></i>
-            </div>
-            <div data-sd-id="36">
-              <p class="text-sm font-bold text-slate-900" data-sd-id="37">Hedef Odalar</p>
-              <p class="text-[11px] font-medium text-slate-500" data-sd-id="38">Mutfak, Salon, Hol</p>
-            </div>
-          </div>
-          <button class="text-[11px] font-bold text-[#4C7DFF] uppercase" data-sd-id="39">Düzenle</button>
-        </div>
-      </section>
-
-      <!-- Interactive Mode Selector -->
-      <section class="space-y-3" data-sd-id="40">
-        <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2" data-sd-id="41">Temizlik Gücü</h3>
-        <div class="grid grid-cols-3 gap-3" data-sd-id="42">
-          <button class="flex flex-col items-center gap-2 p-3 bg-white border border-slate-100 rounded-2xl active-scale" data-sd-id="43">
-            <i data-lucide="feather" class="text-xl text-slate-400"></i>
-            <span class="text-[11px] font-bold text-slate-600" data-sd-id="44">Eko</span>
-          </button>
-          <button class="flex flex-col items-center gap-2 p-3 bg-[#4C7DFF]/10 border border-[#4C7DFF]/20 rounded-2xl active-scale" data-sd-id="45">
-            <i data-lucide="wind" class="text-xl text-[#4C7DFF]"></i>
-            <span class="text-[11px] font-bold text-[#4C7DFF]" data-sd-id="46">Normal</span>
-          </button>
-          <button class="flex flex-col items-center gap-2 p-3 bg-white border border-slate-100 rounded-2xl active-scale" data-sd-id="47">
-            <i data-lucide="zap" class="text-xl text-slate-400"></i>
-            <span class="text-[11px] font-bold text-slate-600" data-sd-id="48">Turbo</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Preview Info -->
-      <div class="p-4 bg-slate-900/5 rounded-2xl border border-slate-900/5" data-sd-id="49">
-        <div class="flex items-start gap-3" data-sd-id="50">
-          <i data-lucide="info" class="text-lg text-slate-400 mt-0.5"></i>
-          <p class="text-xs text-slate-500 leading-relaxed font-medium" data-sd-id="51">
-            Temizlik başladığında NEXUS AI, yerdeki engelleri algılayacak ve ses seviyesini odadaki doluluk durumuna göre otomatik ayarlayacaktır.
-          </p>
-        </div>
-      </div>
+      </footer>
     </main>
-
-    <!-- Footer CTA -->
-    <footer class="shrink-0 pb-[34px] px-6 pt-4 bg-white/40 backdrop-blur-md border-t border-white/40" data-sd-id="52">
-      <button id="start-cleaning-cta" class="w-full h-16 bg-[#4C7DFF] text-white rounded-3xl flex items-center justify-center gap-3 active-scale nexus-glow transition-all" data-sd-id="53">
-        <i data-lucide="play" class="text-2xl"></i>
-        <span class="text-base font-extrabold tracking-tight" data-sd-id="54">Temizliği Başlat</span>
-      </button>
-    </footer>
   </div>
 
 <script src="smart-card-detail-state.js"></script>

@@ -120,6 +120,9 @@ for (const lang of ["en", "tr"]) {
     if (opts?.dark) await page.evaluate(() => window.nexusSetItem("nexusDarkMode", "true"));
     await page.goto(base + path(at));
     await page.waitForTimeout(4000);
+    // Tıklamadan kalan imleç bir düğmeyi üzerine gelinmiş gibi boyamasın.
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
     await page.screenshot({ path: join(out, `${name}.png`) });
     console.log(`${lang}/${name} çekildi`);
   }

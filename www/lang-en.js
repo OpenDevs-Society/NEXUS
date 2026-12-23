@@ -1,6 +1,18 @@
 /* NEXUS — English dictionary (auto-generated from the Turkish UI). Key: Turkish text, value: English. */
 window.NEXUS_EN = {
   text: {
+    "Gizlilik modu açılır": "Privacy mode on",
+    "Gizlilik modu kapanır": "Privacy mode off",
+    "Temizliğe başlar": "Starts cleaning",
+    "Temiz Hava": "Clean Air",
+    "Cihaz bilgileri ve ayarlar": "Device info and settings",
+    "Aile Sohbeti": "Family Chat",
+    "Gece kontrol rutini": "Night check routine",
+    "Home Assistant Hava Temizleyici": "Home Assistant Air Purifier",
+    "QR Kodunu Tara": "Scan QR Code",
+    "Zaman": "Time",
+    "Şarj istasyonuna döner": "Returns to the dock",
+    "Eşleşmiş robot süpürgelerin temizliğe çıkar.": "Your paired robot vacuums start cleaning.",
     "Işık": "Light",
     "Kilit": "Lock",
     "Medya": "Media",

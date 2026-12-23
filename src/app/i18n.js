@@ -78,9 +78,20 @@
     return null;
   }
 
+  // Türkçe "%70" yazımı diğer dillerde "70%" olur (URL kaçışları gibi "%20ab" dizileri dışında).
+  var PERCENT = /(^|[\s(·:~≈-])%(\d{1,3}(?:[.,]\d+)?)(?![\dA-Za-z])/g;
+
   function translate(raw, depth) {
     var s = norm(raw);
-    if (!s || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(s)) return null;
+    if (!s) return null;
+    var out = translateWords(s, depth);
+    var shown = out == null ? s : out;
+    var fixed = shown.replace(PERCENT, "$1$2%");
+    return fixed === shown ? out : fixed;
+  }
+
+  function translateWords(s, depth) {
+    if (!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(s)) return null;
     if (s in cache) return cache[s];
     var out = lookup(s);
     if (out == null && (depth || 0) < 3) {

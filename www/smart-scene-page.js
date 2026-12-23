@@ -368,7 +368,7 @@
 
   // Şablon senaryo sayfaları (tek kahraman kartı + çalıştır çubuğu) eskiden senaryonun ne
   // yapacağını hiç göstermiyordu; uygun cihaz yokken çalıştır çubuğu da açıklamasız kayboluyordu.
-  var TEMPLATE_SCENES = ['good-morning', 'away-home', 'leave-home', 'night-security', 'sleep-mode'];
+  var TEMPLATE_SCENES = ['good-morning', 'away-home', 'leave-home', 'night-security', 'sleep-mode', 'clean-start'];
 
   function renderTemplateSteps() {
     var main = document.querySelector('main');
@@ -377,6 +377,8 @@
     body.classList.add('nx-scene-tpl');
     ensureEngine(function () {
       if (!window.NX || !NX.readDevices || !NX.sceneActsOf) return;
+      // Uygun cihaz yoksa sayfa zaten tam boş durum gösteriyorsa altına ikinci bir liste eklenmez.
+      if (main.querySelector('.nx-empty--page')) return;
       var devices = NX.readDevices();
       var rows = [];
       devices.forEach(function (d) {
@@ -458,17 +460,7 @@
       if (grid) grid.innerHTML = html;
       if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
       if (count) count.textContent = rows.length + ' cihaz';
-      // Sabit örnek içerikler (uydurma AI önerisi, örnek cihaz şeridi, "Tümünü Düzenle") kaldırılır.
-      var fake = main.querySelector('section[class*="bg-[#4C7DFF]/5"]');
-      if (fake) fake.remove();
-      Array.prototype.slice.call(main.querySelectorAll('section')).forEach(function (s) {
-        var h = s.querySelector('h3');
-        if (h && /Etkilenecek Cihazlar/i.test(h.textContent)) s.remove();
-      });
-      Array.prototype.slice.call(main.querySelectorAll('span')).forEach(function (s) {
-        if (/^Tümünü Düzenle$/i.test((s.textContent || '').trim())) s.remove();
-      });
-      var badge = Array.prototype.slice.call(main.querySelectorAll('span')).filter(function (s) { return /^(Hazır bekliyor|Önerilen)$/i.test((s.textContent || '').trim()); })[0];
+      var badge = main.querySelector('[data-scene-badge]');
       if (badge) badge.textContent = rows.length ? 'Hazır' : 'Uygun cihaz yok';
     });
   }

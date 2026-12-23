@@ -196,6 +196,13 @@ describe("i18n runtime: dictionary lookup (nexusTr)", () => {
     expect(win.nexusTr("12,5 cihaz")).toBe("12,5 devices");
   });
 
+  it("writes Turkish-style percentages the English way, leaving URL escapes alone", () => {
+    const t = boot().win.nexusTr as (s: string) => string;
+    expect(t("%70")).toBe("70%");
+    expect(t("Lamp · %71")).toBe("Lamp · 71%");
+    expect(t("a%20b")).toBe("a%20b");
+  });
+
   it("applies regex patterns and translates the {t:1} group", () => {
     expect(win.nexusTr("Sil: Kaydet")).toBe("Delete: Save");
     // untranslatable group is kept as-is

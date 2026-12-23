@@ -888,6 +888,12 @@ html.nx-desk.nx-desk-auth body > header.nx-desk-col {
   padding-right: max(var(--gutter), calc((100vw - var(--page-max)) / 2)) !important;
 }
 
+/* Dar içerik sütunu (ve kaydırmayla sabit kalmayan başlığı) kendi düz rengini boyamaz: geniş pencerede
+   sayfa zemininin üstünde dikdörtgen bir şerit gibi görünüyordu. */
+html.nx-desk:not(.dark) body > .nx-desk-col[class*="bg-[#ECE9FD]"],
+html.nx-desk:not(.dark) body > .nx-desk-col[class*="bg-[#ECE9FD]"] > header.shrink-0,
+html.nx-desk:not(.dark)[data-nx-page="plus"] body > header.nx-desk-col { background: transparent !important; }
+
 @media (min-width: 1024px) {
 /* Cihaz kontrol ekranı: sol kolonda yapışkan ürün kartı + ana eylem, sağda 1-2 sütun kontrol ızgarası */
 html.nx-desk[data-nx-page="device"] #device-main {
