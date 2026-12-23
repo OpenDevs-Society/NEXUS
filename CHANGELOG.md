@@ -2,6 +2,21 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.72
+
+### 🐛 Fixed
+- app: keep label-based styles working in translated languages
+- app: remove placeholder devices and leftover Turkish from the English UI
+- desktop: close the wide-screen gaps on home, device and leave-home screens
+- site: drop the home indicator bar under the phone mockup
+- site: version the script URLs so a cached copy never runs with a newer page
+- site: stop redirecting pages by country, compact language menu, no camera cut-out
+
+### 📚 Docs
+- shots: recapture the site phone screenshots and drop stale captures
+- i18n: drop the removed Microsoft Store link from the Polish README
+- i18n: add Polish README and FAQ translations (#280)
+
 ## v1.0.71
 
 ### 🐛 Fixed
@@ -12,6 +27,9 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 
 ### 📚 Docs
 - fix the share images, use real-device screenshots in the README, refresh announcement drafts
+
+### 🧩 Other
+- v1.0.71: home screen power buttons reach the device again
 
 ## v1.0.70
 
