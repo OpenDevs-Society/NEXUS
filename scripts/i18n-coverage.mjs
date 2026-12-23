@@ -13,6 +13,7 @@
 //   --json: makine-okur çıktı (packages/core/src/i18n-coverage.test.ts bunu
 //           çalıştırıp gaps listesinin boş olmasını KAPI olarak denetler;
 //           betiğin kendisi yine başarısızlık üretmez ki elle kullanım rahat kalsın).
+
 import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,6 +27,16 @@ const only = ARGS.find((a) => !a.startsWith("--"));
 // Ekranlar ve sözlük kökte değil, src/app'de duruyor (tek kaynak kuralı). Betik
 // eskiden kökü tarıyordu: ya ENOENT ile çöküyor ya da hiç sayfa bulamıyordu.
 const APP = join(ROOT, "src", "app");
+// Deseni eşleşme kalmayana dek siler (tek geçişte iç içe etiket geride kalabilir). Burada tanımlı:
+// i18n-coverage.test.ts bu betiği tek başına geçici klasöre kopyalayıp çalıştırıyor.
+function removeAll(text, pattern) {
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(pattern, "");
+  } while (text !== previous);
+  return text;
+}
 const dict = readFileSync(join(APP, "lang-en.js"), "utf8");
 const DICT_TEXT = new Set();
 
@@ -59,9 +70,7 @@ const addFragments = (key) => {
   // denetim yanlışlıkla "kapalı" görünüyordu.
   // html anahtarlarında satır içi etiket var (<strong>…): çalışma zamanı metni
   // parçalara böler, bu yüzden etiketten arındırılmış hâli de çevrilmiş sayılır.
-  for (const part of String(key)
-    .replace(/<[^>]*>/g, "")
-    .split(/\{\d+\}/)) {
+  for (const part of removeAll(String(key), /<[^>]*>/g).split(/\{\d+\}/)) {
     const t = frag(part);
     if (t) DICT_TEXT.add(t);
   }
@@ -83,9 +92,7 @@ for (const group of ["text", "html"]) {
    Yer tutucusuz bir slots anahtarı ise hiçbir yoldan okunmaz (aşağıda SLOTS-ÖLÜ). */
 for (const key of Object.keys(EN.slots || {})) {
   if (!/\{\d+\}/.test(key)) continue;
-  for (const part of String(key)
-    .replace(/<[^>]*>/g, "")
-    .split(/\{\d+\}/)) {
+  for (const part of removeAll(String(key), /<[^>]*>/g).split(/\{\d+\}/)) {
     const t = frag(part);
     if (t) DICT_TEXT.add(t);
   }
@@ -150,9 +157,10 @@ for (const f of readdirSync(APP)
   if (only && !f.includes(only)) continue;
   pages++;
   const raw = readFileSync(join(APP, f), "utf8");
-  const html = raw
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "");
+  const html = removeAll(
+    removeAll(raw, /<script[\s\S]*?<\/script\b[^>]*>/gi),
+    /<style[\s\S]*?<\/style\b[^>]*>/gi,
+  );
   // {4,120} idi: 120 karakteri aşan paragraflar hiç taranmıyordu ve eksik çeviriler görünmez kalıyordu.
   for (const [, text] of html.matchAll(/>([^<>]{4,400})</g)) {
     const t = text.replace(/\s+/g, " ").trim();

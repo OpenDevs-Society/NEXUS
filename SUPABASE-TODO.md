@@ -1,38 +1,25 @@
-# Supabase'de Yapılacaklar (tek seferlik, ~5 dakika)
+# Supabase'de Yapılacaklar (elle, ~5 dakika)
 
-_Son güncelleme: 2026-12-15. Bu adımlar kodda hazır olan her şeyi canlıya bağlar.
-Sırayı bozmayın: önce 1 ve 2, en son 3._
+_Son güncelleme: 2026-12-22._
 
-## 1) Migration'ı çalıştır (1 yapıştırma)
+## Yapıldı (tekrar çalıştırmayın)
 
-1. [supabase.com/dashboard](https://supabase.com/dashboard) → projeniz (`flbctyolowzcizwwzbke`) → **SQL Editor** → New query.
-2. Repodaki dosyayı açıp tamamını kopyalayın: `supabase/migrations/20261215_commercial_pack.sql`
-3. **Run**a basın. Hata çıkarsa çıktıyı bana gönderin.
+- `20261215_commercial_pack.sql` ve `20261220_household_transfer_creator.sql` canlıya uygulandı.
+  Gece bakım işi `nexus-nightly-maintenance` (her gün 04:00 UTC) etkin.
+- `delete-account`, `whop-webhook`, `whop-checkout`, `client-error`, `daily-stats`, `push-send`
+  fonksiyonları güncel kodla yayınlandı.
+- `20261222_function_hardening.sql` canlıya uygulandı (arama yolu sabitlendi, gereksiz çağrı yetkileri
+  kapatıldı). Sızdırılmış parola koruması ücretli plan istediği için açılmadı.
 
-Bu dosya şunları kurar: `past_due_at` kolonu, gece bakım fonksiyonu (süresi dolan abonelikleri kapat + sayaç/hata saklama temizliği) ve günlük 04:00 UTC zamanlaması, Family ortak kredi havuzu RPC'leri (`nexus_ai_consume_family`, `nexus_family_status`).
+- `20261223_family_plan_allowed.sql` uygulandı: yetki tablosu artık `Aile` planını kabul ediyor.
+- `whop-webhook` ve `whop-account` Family plan kimliklerini tanıyacak şekilde yayınlandı.
+  Plan kimlikleri kodda yazılı olduğu için secret eklemek gerekmiyor.
 
-## 2) Family secret'ını ekle
+- Family düzeltmelerini içeren uygulama sürümü 1.0.69 yayında (1.0.68'in masaüstü derlemesi düştü).
+- `whop-checkout` Family planlarıyla yayınlandı: uygulama içinden satış açık.
 
-Project Settings → Edge Functions → Secrets → Add secret:
+## Family için kalan (elle)
 
-- Adı: `NEXUS_FAMILY_PLAN_IDS`
-- Değeri: `plan_jA42UHlGUul9o:TRY,plan_uKQVApsbTWZaL:USD`
-
-(Bu iki ID, Whop'ta oluşturulan Family **yıllık** planlarıdır. Aylık planlar Whop'ta hazır durur; ileride aylık satış istenirse değerin sonuna `,plan_Z4Pkewids5UFE:TRY,plan_jHQDMWIpedR1H:USD` eklenir — ancak o zaman uygulama arayüzü de aylık seçeneği sunmalıdır.)
-
-## 3) Whop'ta Family ürününü görünür yap
-
-1. Whop paneli → Ürünler → **NEXUS Family**.
-2. Ürün ayarları → "Mağaza sayfanda görünür" anahtarını **açın** → Ürünü kaydet.
-
-⚠️ Sıra önemli: Gizliyken yaparsanız satın alan ilk kullanıcı yetkisini alamaz (webhook planı tanıyamaz). Önce 1+2, sonra bu.
-
-## 4) (İsteğe bağlı doğrulama)
-
-- SQL Editor'da şunu çalıştırın: `select jobname, schedule, active from cron.job;` — `nexus-nightly-maintenance` satırının `active = true` olduğunu görün (projenin uyku duraklatmasını da bu engeller).
-- Bir Family satın almasını kendi hesabınızla test edin (deneme süresi 7 gün, kart gerekebilir); yetkinin uygulamaya yansıdığını kontrol edin.
-
----
-
-Bu adımlar tamamlanınca Supabase tarafında yapılacak başka iş kalmaz.
-Kod tarafı (Worker kotası, webhook, uygulama) tamamı hazır ve canlıdadır.
+1. Whop paneli → Ürünler → **NEXUS Family** → "Mağaza sayfanda görünür" anahtarını açın.
+2. Family'yi bir kez kendi hesabınızla satın alın (7 gün deneme); yetkinin uygulamaya yansıdığını kontrol
+   edin. Gerçek bir ödemeyle henüz denenmedi.

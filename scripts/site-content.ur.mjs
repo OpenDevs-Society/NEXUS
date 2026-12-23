@@ -35,7 +35,7 @@ export const ur = {
     "eyebrow": "مقامی ترجیح والا سمارٹ ہوم",
     "h1a": "آپ کا گھر۔",
     "h1b": "خاموشی سے آپ کے قابو میں۔",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "آپ کی لائٹس، موسمی کنٹرول، پردوں اور سینسرز کے لیے ایک متحد نظام — آپ کے اپنے لوکل نیٹ ورک کے آلات سے براہِ راست بات کرتا ہے۔ تیز خودکاری، بجلی کی براہِ راست پیمائش اور ایسا کنٹرول جو آپ کے LAN میں ہی رہتا ہے۔",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ur = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "براہِ راست ڈاؤن لوڈ ہونے والی Windows ‎.exe اور macOS ‎.dmg/.zip فائلوں پر دستخط نہیں ہیں، اس لیے Windows SmartScreen یا macOS Gatekeeper انتباہ دکھا سکتا ہے — آپ شائع شدہ SHA-256 سے ڈاؤن لوڈ کی تصدیق کر سکتے ہیں۔"
   },
   "faq": {
     "heading": "اہم سوالات، جوابات کے ساتھ۔",
     "items": [
       [
         "کیا NEXUS مکمل طور پر میرے مقامی نیٹ ورک پر چلتا ہے؟",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "جی ہاں۔ NEXUS سختی سے لوکل فرسٹ ڈھانچے پر بنا ہے۔ آپ کے آلات، کمرے، مناظر اور سینسر ڈیٹا براہِ راست آپ کے گھر کے ہارڈویئر پر پروسیس ہوتے ہیں۔ معاون آلات کے احکامات مینوفیکچرر کے کلاؤڈ سے نہیں بلکہ آپ کے LAN سے گزرتے ہیں۔ سائن اِن کرنے سے آپ کی ترتیبات تمام اسکرینوں پر محفوظ طریقے سے ہم آہنگ ہو جاتی ہیں۔"
       ],
       [
         "کیا مجھے NEXUS انسٹال کرنا ہوگا، یا یہ براؤزر میں چلتا ہے؟",
@@ -300,7 +300,7 @@ export const ur = {
       ],
       [
         "انسٹالر چلانے پر Windows مجھے وارننگ کیوں دیتا ہے؟",
-        "Microsoft Store سے انسٹال کریں تو آپ کو یہ وارننگ نظر نہیں آئے گی: Microsoft تصدیق کے دوران اس پیکیج پر دستخط کرتا ہے اور اپ ڈیٹس Store کے ذریعے پہنچاتا ہے۔ براہِ راست .exe ڈاؤن لوڈ پر ابھی کمرشل سرٹیفکیٹ سے دستخط نہیں ہیں، اس لیے SmartScreen “نامعلوم پبلشر” دکھا سکتا ہے۔ چلانے سے پہلے آپ فائل کا ڈاؤن لوڈز کے حصے میں درج چیک سم سے موازنہ کر سکتے ہیں۔ ہماری کوڈ سائننگ پالیسی سائٹ کے فوٹر میں لنک کی گئی ہے۔"
+        "براہِ راست .exe ڈاؤن لوڈ پر ابھی کمرشل سرٹیفکیٹ سے دستخط نہیں ہیں، اس لیے SmartScreen “نامعلوم پبلشر” دکھا سکتا ہے۔ چلانے سے پہلے آپ فائل کا ڈاؤن لوڈز کے حصے میں درج چیک سم سے موازنہ کر سکتے ہیں۔ ہماری کوڈ سائننگ پالیسی سائٹ کے فوٹر میں لنک کی گئی ہے۔"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const ur = {
     "linksTitle": "کارآمد روابط"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "اپنا پورا اسمارٹ گھر لوکل نیٹ ورک سے براہِ راست کنٹرول کریں — کسی ایک کمپنی کے پابند ہوئے بغیر۔ آلات کے احکامات آپ کے LAN میں ہی رہتے ہیں۔",
     "product": "پروڈکٹ",
     "productLinks": [
       [

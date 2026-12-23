@@ -8,6 +8,7 @@
 //
 // Kullanım: node scripts/verify-automation-live.mjs
 
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname, dirname } from "node:path";
@@ -32,7 +33,7 @@ const MIME = {
 const server = http.createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || "/").split("?")[0]);
-    const data = await readFile(join(ROOT, p.replace(/^\//, "")));
+    const data = await readFile(insideRoot(ROOT, p));
     res.writeHead(200, { "content-type": MIME[extname(p)] || "application/octet-stream" });
     res.end(data);
   } catch {

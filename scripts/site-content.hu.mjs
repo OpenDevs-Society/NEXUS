@@ -35,7 +35,7 @@ export const hu = {
     "eyebrow": "Helyi hálózatra épülő okosotthon",
     "h1a": "Az otthonod.",
     "h1b": "Csendben a kezedben.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Egyetlen egységes rendszer a világításhoz, klímához, redőnyökhöz és érzékelőkhöz — közvetlenül a helyi hálózatod eszközeivel beszél. Gyors automatizmusok, élő teljesítménymérés és olyan vezérlés, amely a helyi hálózaton marad.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const hu = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "A közvetlenül letöltött Windows .exe és macOS .dmg/.zip nincs aláírva, ezért a Windows SmartScreen vagy a macOS Gatekeeper figyelmeztetést jeleníthet meg — a letöltéseket a közzétett SHA-256 ellenőrzőösszegekkel ellenőrizheted."
   },
   "faq": {
     "heading": "A fontos kérdések, megválaszolva.",
     "items": [
       [
         "A NEXUS teljesen a helyi hálózatomon működik?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Igen. A NEXUS szigorúan helyi elsőbbségű felépítésre épül. Az eszközeid, szobáid, jeleneteid és az érzékelők adatai közvetlenül az otthoni hardvereden dolgozódnak fel. A támogatott eszközparancsok a helyi hálózatodon haladnak, nem a gyártó felhőjében. A bejelentkezés biztonságosan szinkronizálja a beállításaidat minden képernyőn."
       ],
       [
         "Telepítenem kell a NEXUS-t, vagy fut böngészőben is?",
@@ -300,7 +300,7 @@ export const hu = {
       ],
       [
         "Miért figyelmeztet a Windows a telepítő futtatásakor?",
-        "Ha a Microsoft Store-ból telepítesz, nem látod ezt a figyelmeztetést: a Microsoft a tanúsítás során aláírja a csomagot, és a frissítéseket a Store-on keresztül kézbesíti. A közvetlenül letölthető .exe még nincs kereskedelmi tanúsítvánnyal aláírva, ezért a SmartScreen „ismeretlen kiadó” üzenetet jeleníthet meg. Futtatás előtt összevetheted a fájlt a letöltések szakaszban felsorolt ellenőrzőösszegekkel. A kódaláírási szabályzatunk az oldal láblécéből érhető el."
+        "A közvetlenül letölthető .exe még nincs kereskedelmi tanúsítvánnyal aláírva, ezért a SmartScreen „ismeretlen kiadó” üzenetet jeleníthet meg. Futtatás előtt összevetheted a fájlt a letöltések szakaszban felsorolt ellenőrzőösszegekkel. A kódaláírási szabályzatunk az oldal láblécéből érhető el."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const hu = {
     "linksTitle": "Hasznos hivatkozások"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Vezéreld az egész okosotthont közvetlenül a helyi hálózaton — gyártóhoz kötöttség nélkül. Az eszközparancsok a helyi hálózaton maradnak.",
     "product": "Termék",
     "productLinks": [
       [

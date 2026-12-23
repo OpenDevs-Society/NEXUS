@@ -35,7 +35,7 @@ export const sl = {
     "eyebrow": "Pametni dom z lokalno prednostjo",
     "h1a": "Vaš dom.",
     "h1b": "Tiho pod vašo kontrolo.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "En enoten sistem za luči, klimo, rolete in senzorje — neposredno se pogovarja z napravami v vašem lokalnem omrežju. Odzivne avtomatizacije, merjenje moči v živo in upravljanje, ki ostane v vašem omrežju LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const sl = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Neposredno preneseni datoteki Windows .exe in macOS .dmg/.zip nista podpisani, zato lahko Windows SmartScreen ali macOS Gatekeeper prikažeta opozorilo — prenose lahko preverite z objavljenimi kontrolnimi vsotami SHA-256."
   },
   "faq": {
     "heading": "Pomembna vprašanja, odgovori.",
     "items": [
       [
         "Ali NEXUS deluje popolnoma na mojem lokalnem omrežju?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Da. NEXUS temelji na strogo lokalni arhitekturi. Vaše naprave, sobe, prizori in podatki senzorjev se obdelujejo neposredno na vaši domači opremi. Ukazi podprtim napravam potujejo po vašem omrežju LAN, ne po oblaku proizvajalca. Prijava varno sinhronizira nastavitve na vseh zaslonih."
       ],
       [
         "Ali moram NEXUS namestiti ali deluje v brskalniku?",
@@ -300,7 +300,7 @@ export const sl = {
       ],
       [
         "Zakaj me Windows opozori, ko zaženem namestitveni program?",
-        "Namestite iz Microsoft Store in ne boste videli tega opozorila: Microsoft ta paket med certificiranjem podpiše in posodablja prek Store. Neposredna .exe datoteka še ni podpisana s komercialnim certifikatom, zato lahko SmartScreen prikaže „neznanega založnika“. Datoteko lahko primerjate s kontrolnimi seštevki, navedenimi v razdelku za prenose, preden jo zaženete. Naša politika podpisovanja kode je povezana iz noge spletnega mesta."
+        "Neposredna .exe datoteka še ni podpisana s komercialnim certifikatom, zato lahko SmartScreen prikaže „neznanega založnika“. Datoteko lahko primerjate s kontrolnimi seštevki, navedenimi v razdelku za prenose, preden jo zaženete. Naša politika podpisovanja kode je povezana iz noge spletnega mesta."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const sl = {
     "linksTitle": "Praktične povezave"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Upravljajte celoten pametni dom neposredno prek lokalnega omrežja — brez vezanosti na proizvajalca. Ukazi napravam ostanejo v vašem omrežju LAN.",
     "product": "Izdelek",
     "productLinks": [
       [

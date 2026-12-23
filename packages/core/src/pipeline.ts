@@ -208,15 +208,17 @@ export function extractIntent(utterance: string): Intent {
     return { name: "home.control", slots };
   }
   // Rename device: "rename X to Y" / "X'in adını Y koy" / "X'a Y de"
-  if ((m = u.match(/rename\s+(.+?)\s+to\s+(\S+)/i))) {
+  if ((m = u.match(/rename\s{1,10}(.{1,200}?)\s{1,10}to\s{1,10}(\S{1,100})/i))) {
     return { name: "home.rename", slots: { deviceRef: m[1]!, newName: m[2]! } };
   }
   if (
-    (m = u.match(/(.+?)'(?:in|ın|nin|nın)\s+ad(?:ı|ın)(?:ı|nı)?\s+([\p{L}\d]+)\s+(?:koy|yap)/iu))
+    (m = u.match(
+      /(.{1,200}?)'(?:in|ın|nin|nın)\s{1,10}ad(?:ı|ın)(?:ı|nı)?\s{1,10}([\p{L}\d]{1,100})\s{1,10}(?:koy|yap)/iu,
+    ))
   ) {
     return { name: "home.rename", slots: { deviceRef: m[1]!, newName: m[2]! } };
   }
-  if ((m = u.match(/(.+?)'(?:a|e|ya|ye)\s+([\p{L}\d]+)\s+de/iu))) {
+  if ((m = u.match(/(.{1,200}?)'(?:a|e|ya|ye)\s{1,10}([\p{L}\d]{1,100})\s{1,10}de/iu))) {
     return { name: "home.rename", slots: { deviceRef: m[1]!, newName: m[2]! } };
   }
   return { name: "chitchat", slots: { text: u } };

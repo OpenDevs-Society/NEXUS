@@ -654,7 +654,7 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     expect(result.session).toBe(null);
     expect(calls[0].url).toContain("/auth/v1/signup?redirect_to=");
     const target = decodeURIComponent(calls[0].url);
-    expect(target).toContain("https://nexus-ai.app/");
+    expect(target).toContain("https://nexus-smarthome.pages.dev/");
     // Site kökü hash'i işler; ayrı bir HTML sayfasına dönülmez (canlıda 404'tü).
     expect(target).not.toContain(".html");
     expect(JSON.parse(String(calls[0].body)).data).toEqual({ name: "Ayşe", lang: "tr" });
@@ -675,7 +675,7 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     await cloud.recover("a@b.co");
     expect(calls[0].url).toContain("/auth/v1/recover?redirect_to=");
     const target = decodeURIComponent(calls[0].url);
-    expect(target).toContain("https://nexus-ai.app/");
+    expect(target).toContain("https://nexus-smarthome.pages.dev/");
     // Eski /nexus-forgot-password.html canlıda 404'tü; kök #type=recovery'yi işler.
     expect(target).not.toContain(".html");
     expect(JSON.parse(String(calls[0].body))).toEqual({ email: "a@b.co" });
@@ -808,7 +808,9 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     expect(auth.pathname).toBe("/auth/v1/authorize");
     expect(auth.searchParams.get("provider")).toBe("google");
     // Supabase yalnız site alan adına dönüşe izin verir; doğrudan özel şema kullanılmaz.
-    expect(auth.searchParams.get("redirect_to")).toBe("https://nexus-ai.app/app-auth.html");
+    expect(auth.searchParams.get("redirect_to")).toBe(
+      "https://nexus-smarthome.pages.dev/app-auth.html",
+    );
   });
 
   it("mobil uygulamada Browser eklentisi yoksa düğme gösterilmez", () => {
@@ -1032,6 +1034,72 @@ describe("NEXUS+ aboneliği (Whop webhook'u → nexus_entitlements)", () => {
     expect(accountCalls).toHaveLength(2);
     expect(accountCalls[1].method).toBe("POST");
     expect(JSON.parse(String(accountCalls[1].body)).action).toBe("cancel");
+  });
+
+  it("Aile sahibi abonelik ekranında yetkisini korur; aralık ve plan yazılır", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      user: "a@b.co",
+      handler: (call: Call) => {
+        const u = new URL(call.url);
+        if (u.pathname === "/auth/v1/token") {
+          return {
+            access_token: "tok",
+            refresh_token: "ref",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (u.pathname === "/functions/v1/whop-account") {
+          return {
+            membership: { plan: "Aile", interval: "Yıllık", currency: "TRY" },
+            payments: [],
+          };
+        }
+        return {};
+      },
+    });
+    await cloud.signIn("a@b.co", "parola-123");
+    await cloud.billingAccount("status");
+    expect(storage.getItem("a@b.co_nexusPlusPlan")).toBe("Aile");
+    expect(storage.getItem("a@b.co_nexusPlusInterval")).toBe("Yıllık");
+  });
+
+  it("Aile üyesinin yetkisi, kendi üyeliği olmadığı için silinmez", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      user: "a@b.co",
+      handler: (call: Call) => {
+        const u = new URL(call.url);
+        if (u.pathname === "/auth/v1/token") {
+          return {
+            access_token: "tok",
+            refresh_token: "ref",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (u.pathname === "/functions/v1/whop-account") return { membership: null, payments: [] };
+        if (u.pathname === "/rest/v1/nexus_entitlements") return [];
+        if (u.pathname === "/rest/v1/rpc/nexus_family_status") return true;
+        return {};
+      },
+    });
+    await cloud.signIn("a@b.co", "parola-123");
+    await cloud.pullEntitlement();
+    await cloud.billingAccount("status");
+    expect(storage.getItem("a@b.co_nexusPlusPlan")).toBe("Aile");
+    expect(storage.getItem("a@b.co_nexusPlusMember")).toBe("1");
+  });
+
+  it("Aile plan kimlikleri üç ödeme fonksiyonunda ve veritabanı kısıtında tanınır", () => {
+    const read = (p: string) => readFileSync(join(REPO_ROOT, "supabase", p), "utf8");
+    for (const id of ["plan_jA42UHlGUul9o", "plan_uKQVApsbTWZaL"]) {
+      for (const fn of ["whop-webhook", "whop-account", "whop-checkout"]) {
+        expect(read(`functions/${fn}/index.ts`)).toContain(id);
+      }
+    }
+    expect(read("migrations/20261223_family_plan_allowed.sql")).toContain("'Aile'");
   });
 
   it("ödeme oturumu whop-checkout uçundan alınır; plan adı ve para birimi gider, kimlik gitmez", async () => {

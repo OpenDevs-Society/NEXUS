@@ -384,8 +384,10 @@
 
   function featuresOf(device) {
     var all = rawFeaturesOf(device);
+    // Cihazın kendi bildirimine göre desteklemediği kontroller (ör. konum ayarı olmayan HA perdesi).
+    var hidden = (device && device.options && device.options.hide) || [];
     return all.filter(function (feature) {
-      if (LOCAL_ONLY[feature]) return false;
+      if (LOCAL_ONLY[feature] || hidden.indexOf(feature) !== -1) return false;
       var cap = CONTROL_CAP[feature];
       return cap ? canSend(device, cap) : true;
     });
@@ -605,6 +607,10 @@
     var kind = kindOf(device);
     var st = stateOf(device);
     var on = st.switch === true;
+    // Ağdaki cihazın açık/kapalı durumu henüz okunmadıysa "Kapalı" demek yanlış bilgi olur.
+    var read = device && device.state && typeof device.state.switch === "boolean";
+    if (isLan(device) && POWER_KINDS[kind] && hasCap(device, "switch") && !read)
+      return { text: "Durum okunmadı", badge: "idle" };
     switch (kind) {
       case "light":
         if (!on) return { text: "Kapalı", badge: "idle" };

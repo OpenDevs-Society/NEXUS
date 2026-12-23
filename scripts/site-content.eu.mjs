@@ -35,7 +35,7 @@ export const eu = {
     "eyebrow": "Tokiko-lehenengo etxe adimenduna",
     "h1a": "Zure etxea.",
     "h1b": "Isilean zure kontrolpean.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Ekosistema bakarra argi, klima, pertsiana eta sentsoreetarako: zuzenean hitz egiten du zure sare lokaleko gailuekin. Automatizazio bizkorrak, potentziaren zuzeneko neurketa eta zure LANetik irteten ez den kontrola.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const eu = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Zuzenean deskargatutako Windows .exe eta macOS .dmg/.zip fitxategiak sinatu gabe daude; horregatik, Windows SmartScreen edo macOS Gatekeeper-ek abisua erakuts dezakete. Deskargak argitaratutako SHA-256 baturekin egiazta ditzakezu."
   },
   "faq": {
     "heading": "Galdera garrantzitsuak, erantzunda.",
     "items": [
       [
         "NEXUS osorik nire tokiko sarean funtzionatzen al du?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Bai. NEXUS arkitektura zorrozki lokal batean oinarritzen da. Zure gailuak, gelak, eszenak eta sentsoreen datuak zuzenean zure etxeko hardwarean prozesatzen dira. Onartutako gailu-aginduak zure LANetik doaz, ez fabrikatzailearen hodeitik. Saioa hasteak zure ezarpenak modu seguruan sinkronizatzen ditu pantaila guztietan."
       ],
       [
         "NEXUS instalatu behar al dut, ala nabigatzailean exekutatzen da?",
@@ -300,7 +300,7 @@ export const eu = {
       ],
       [
         "Zergatik ohartarazten dit Windowsek instalatzailea exekutatzean?",
-        "Instalatu Microsoft Storetik eta ez duzu abisu hau ikusiko: Microsoftek pakete hori sinatzen du ziurtapenean eta eguneraketak Storetik bidaltzen ditu. .exe deskarga zuzena oraindik ez dago ziurtagiri komertzial batekin sinatuta, beraz SmartScreenek “argitaratzaile ezezaguna” erakutsi dezake. Fitxategia exekutatu aurretik deskargen atalean zerrendatutako egiaztatze-baturekin alderatu dezakezu. Gure kode-sinaduraren politika webguneko oinean dago estekatuta."
+        ".exe deskarga zuzena oraindik ez dago ziurtagiri komertzial batekin sinatuta, beraz SmartScreenek “argitaratzaile ezezaguna” erakutsi dezake. Fitxategia exekutatu aurretik deskargen atalean zerrendatutako egiaztatze-baturekin alderatu dezakezu. Gure kode-sinaduraren politika webguneko oinean dago estekatuta."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const eu = {
     "linksTitle": "Esteka praktikoak"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Kontrolatu etxe adimendun osoa zuzenean sare lokaletik, fabrikatzaile bakar bati lotu gabe. Gailuen aginduak zure LANean geratzen dira.",
     "product": "Produktua",
     "productLinks": [
       [

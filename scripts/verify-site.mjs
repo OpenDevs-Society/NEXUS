@@ -10,6 +10,7 @@
 // hedefleri, yatay taşma, konsol hataları ve Supabase ANAHTARININ takipteki derleme
 // çıktısına sızmaması (bulut ayarı yalnız gitignore'daki assets/cloud-config.js'te).
 // Kaynak: scripts/site-build.mjs + scripts/site-content.mjs.
+import { insideRoot, removeAll } from "./script-utils.cjs";
 import { execSync } from "node:child_process";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
@@ -21,13 +22,21 @@ import { PRICES, APP_URL, CHECKOUT_URLS, getSiteLanguages } from "./site-content
 const SMOKE = process.argv.includes("--smoke");
 /* --live: yayından SONRA gerçek adreste denetlenir (Cloudflare'in temiz URL, 404 ve
    başlık davranışı yerel sunucudan taklit edilemez). Statik dosya denetimleri o zaman
-   atlanır; tarayıcı denetimleri https://nexus-ai.app üzerinde koşar. */
+   atlanır; tarayıcı denetimleri https://nexus-smarthome.pages.dev üzerinde koşar. */
 const LIVE = process.argv.includes("--live");
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 const PUB = join(ROOT, "www", "public");
 const PORT = 4835;
-const SITE_ORIGIN = "https://nexus-ai.app";
+const SITE_ORIGIN = "https://nexus-smarthome.pages.dev";
+// GitHub API çağrısı mı: adın adreste geçmesi yetmez, sunucu adı tam eşleşmeli.
+const isGithubApi = (address) => {
+  try {
+    return new URL(address).hostname === "api.github.com";
+  } catch {
+    return false;
+  }
+};
 
 const savePct = (cur) => {
   const num = (v) => {
@@ -73,10 +82,15 @@ for (const lang of SITE_LANGS) {
 
 const attr = (html, re) => (html.match(re) || [])[1] || "";
 const stripNoise = (html) =>
-  html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ");
+  removeAll(
+    removeAll(
+      removeAll(html, /<script[\s\S]*?<\/script\b[^>]*>/gi, " "),
+      /<style[\s\S]*?<\/style\b[^>]*>/gi,
+      " ",
+    ),
+    /<[^>]+>/g,
+    " ",
+  );
 
 /* ================================================== 1) STATİK DENETİM (her zaman) */
 console.log(SMOKE ? "\n— smoke (tarayıcısız) —" : "\n— 1) statik —");
@@ -421,7 +435,7 @@ for (const [label, file, canonical] of [
     const html = readFileSync(p, "utf8");
     for (const m of html.matchAll(/(?:src|href|content)="([^"]+)"/g)) {
       let v = m[1];
-      if (v.startsWith(SITE_ORIGIN)) v = v.slice(SITE_ORIGIN.length);
+      if (v === SITE_ORIGIN || v.startsWith(SITE_ORIGIN + "/")) v = v.slice(SITE_ORIGIN.length);
       if (!v.startsWith("/") || /\s/.test(v) || v.startsWith("//")) continue;
       const last = v.split("/").pop() || "";
       if (!last.includes(".")) continue; // temiz URL (/about, /tr/) — dosya değil
@@ -553,7 +567,9 @@ server = http.createServer(async (req, res) => {
     const clean = p.replace(/^\//, "").replace(/\/$/, "");
     const base = clean === "" ? "index.html" : clean;
     // Cloudflare Pages temiz URL'leri de sunabiliyor: /tr/ → tr/index.html, /about → about.html
-    for (const file of [join(PUB, base), join(PUB, base + ".html"), join(PUB, base, "index.html")]) {
+    const target = insideRoot(PUB, base);
+    if (!target) throw new Error("outside");
+    for (const file of [target, target + ".html", join(target, "index.html")]) {
       try {
         await send(file);
         return;
@@ -597,7 +613,7 @@ async function openPage(ctxInit, url) {
      DÖNDÜRÜLMEZ — tıklamalardan SONRA çıkan hatalar da görülsün diye itme sırasında
      filtreleniyor; aksi halde "etkileşimde hata yok" denetimleri sessizce kör kalırdı. */
   const ghNoise = (t) =>
-    blocked.some((b) => b.includes("api.github.com")) &&
+    blocked.some((b) => isGithubApi(b.split(" ")[1])) &&
     /Failed to load resource/.test(t) &&
     !/127\.0\.0\.1|pages\.dev/.test(t);
   pg.on("pageerror", (e) => {
@@ -610,11 +626,11 @@ async function openPage(ctxInit, url) {
     if (!ghNoise(t)) errors.push(t);
   });
   pg.on("response", (r) => {
-    if (r.status() >= 400 && !r.url().startsWith(BASE)) blocked.push(r.status() + " " + r.url());
+    if (r.status() >= 400 && new URL(r.url()).origin !== BASE) blocked.push(r.status() + " " + r.url());
   });
   await pg.goto(`${BASE}${url}`, { waitUntil: "load" });
   await pg.waitForTimeout(400);
-  const gh = blocked.filter((b) => b.includes("api.github.com"));
+  const gh = blocked.filter((b) => isGithubApi(b.split(" ")[1]));
   if (gh.length) info(`${url} — GitHub API ${gh[0].split(" ")[0]} (hız sınırı, siteyi etkilemiyor)`);
   return { ctx, pg, errors };
 }
@@ -752,10 +768,12 @@ for (const [label, url, lang, price, saveText] of [
     yearly.note.includes(PRICES[cur].yearly) && yearly.note.includes(String(SAVE[cur])),
     yearly.note
   );
-  check(`${label}: yıllık CTA 7 gün deneme diyor (aylık 3 gün)`, /7/.test(yearly.cta), yearly.cta);
+  check(`${label}: yıllık CTA 7 gün deneme diyor`, /7/.test(yearly.cta), yearly.cta);
   check(`${label}: yıllık ödeme bağlantısı doğru planda`, yearly.href === CHECKOUT_URLS[cur].yearly, yearly.href);
   await pg.click("#billingMonthly");
   await pg.waitForTimeout(150);
+  const monthlyCta = await pg.$eval("#nexusPlusCta", (e) => e.textContent.trim());
+  check(`${label}: aylık CTA 3 gün deneme diyor`, /3/.test(monthlyCta) && !/7/.test(monthlyCta), monthlyCta);
   const backMonthly = await pg.evaluate(() => ({
     price: document.getElementById("planPriceVal")?.textContent || "",
     href: document.getElementById("nexusPlusCta")?.href || "",
@@ -867,7 +885,7 @@ for (const [label, url, lang, needle] of [
   const badAssets = [];
   // Ana belge zaten 404 dönecek; asıl merak ettiğimiz 404'e düşen ALT varlıklar.
   pg.on("response", (r) => {
-    if (r.status() >= 400 && !r.url().endsWith("/olmayan-bir-sayfa") && !r.url().includes("api.github.com"))
+    if (r.status() >= 400 && !r.url().endsWith("/olmayan-bir-sayfa") && !isGithubApi(r.url()))
       badAssets.push(r.status() + " " + r.url());
   });
   const resp = await pg.goto(`${BASE}/olmayan-bir-sayfa`, { waitUntil: "load" });

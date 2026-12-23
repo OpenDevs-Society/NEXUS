@@ -35,7 +35,7 @@ export const ro = {
     "eyebrow": "Casă inteligentă local-first",
     "h1a": "Casa ta.",
     "h1b": "Discret sub controlul tău.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Un singur ecosistem pentru lumini, climă, rolete și senzori — comunică direct cu dispozitivele din rețeaua ta locală. Automatizări prompte, măsurarea puterii în timp real și un control care rămâne în LAN-ul tău.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ro = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Fișierele Windows .exe și macOS .dmg/.zip descărcate direct nu sunt semnate, așa că Windows SmartScreen sau macOS Gatekeeper pot afișa un avertisment — poți verifica descărcările cu sumele de control SHA-256 publicate."
   },
   "faq": {
     "heading": "Întrebările importante, cu răspunsuri.",
     "items": [
       [
         "Funcționează NEXUS în întregime pe rețeaua mea locală?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Da. NEXUS este construit pe o arhitectură strict locală. Dispozitivele, camerele, scenele și datele senzorilor sunt prelucrate direct pe echipamentele din casa ta. Comenzile acceptate circulă prin LAN, nu prin cloudul producătorului. Autentificarea sincronizează în siguranță setările pe toate ecranele."
       ],
       [
         "Trebuie să instalez NEXUS sau rulează în browser?",
@@ -300,7 +300,7 @@ export const ro = {
       ],
       [
         "De ce mă avertizează Windows când rulez programul de instalare?",
-        "Instalează din Microsoft Store și nu vei vedea acest avertisment: Microsoft semnează pachetul în timpul certificării și livrează actualizările prin Store. Descărcarea directă a fișierului .exe nu este încă semnată cu un certificat comercial, așa că SmartScreen poate afișa „editor necunoscut”. Poți compara fișierul cu sumele de control din secțiunea de descărcări înainte de a-l rula. Politica noastră de semnare a codului este legată din subsolul site-ului."
+        "Descărcarea directă a fișierului .exe nu este încă semnată cu un certificat comercial, așa că SmartScreen poate afișa „editor necunoscut”. Poți compara fișierul cu sumele de control din secțiunea de descărcări înainte de a-l rula. Politica noastră de semnare a codului este legată din subsolul site-ului."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const ro = {
     "linksTitle": "Linkuri utile"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Controlează toată casa inteligentă direct prin rețeaua locală — fără să depinzi de un producător. Comenzile pentru dispozitive rămân în LAN-ul tău.",
     "product": "Produs",
     "productLinks": [
       [

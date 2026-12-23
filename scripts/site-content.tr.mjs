@@ -141,11 +141,11 @@ export const tr = {
           "Günde 30 yerine ayda 2.000 NEXUS AI yanıtı",
           "NEXUS AI ile doğal dille senaryo kur ve evin hakkında soru sor",
           "Tek hesap, tüm NEXUS cihazlarında geçerli",
-          "Tüm planlarda 7 gün ücretsiz deneme; dönem sonunda iptal",
+          "Ücretsiz deneme: yıllıkta 7 gün, aylıkta 3 gün; dönem sonunda iptal",
         ],
         cta: {
           label: "Ücretsiz denemeyi başlat",
-          monthlyLabel: "7 gün ücretsiz dene",
+          monthlyLabel: "3 gün ücretsiz dene",
           yearlyLabel: "7 gün ücretsiz dene",
           href: "https://whop.com/checkout/plan_fAMBHwTVE0hR2",
           yearlyHref: "https://whop.com/checkout/plan_UEXO1F5mjIgWB",
@@ -257,7 +257,7 @@ export const tr = {
       ],
       [
         "Windows kurulum dosyasını açarken neden uyarı alıyorum?",
-        "Microsoft Store'dan kurarsan bu uyarıyı görmezsin: o paketi Microsoft sertifikasyon sırasında imzalar ve güncellemeleri Store üzerinden iletir. Doğrudan indirilen .exe ise henüz ticari bir sertifikayla imzalı değil; bu yüzden SmartScreen “bilinmeyen yayıncı” gösterebilir. Çalıştırmadan önce dosyayı indirmeler bölümündeki sağlama değerleriyle karşılaştırabilirsin. Kod imzalama politikamız sitenin alt bilgisinden bağlantılıdır.",
+        "Doğrudan indirilen .exe ise henüz ticari bir sertifikayla imzalı değil; bu yüzden SmartScreen “bilinmeyen yayıncı” gösterebilir. Çalıştırmadan önce dosyayı indirmeler bölümündeki sağlama değerleriyle karşılaştırabilirsin. Kod imzalama politikamız sitenin alt bilgisinden bağlantılıdır.",
       ],
     ],
   },

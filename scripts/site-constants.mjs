@@ -10,8 +10,13 @@ export const CHECKOUT_URLS = {
 };
 
 export const PRICES = {
-  TRY: { monthly: "₺499,99", yearly: "₺3.999,99", perMonthOfYear: "₺333,33" },
-  USD: { monthly: "$11.99", yearly: "$89.99", perMonthOfYear: "$7.50" },
+  TRY: {
+    monthly: "₺499,99",
+    yearly: "₺3.999,99",
+    perMonthOfYear: "₺333,33",
+    familyYearly: "₺5.999,99",
+  },
+  USD: { monthly: "$11.99", yearly: "$89.99", perMonthOfYear: "$7.50", familyYearly: "$134.99" },
 };
 
 // Kasıtlı olarak kapatılmış eski web uygulaması adresi: verify-site.mjs canlı sitenin

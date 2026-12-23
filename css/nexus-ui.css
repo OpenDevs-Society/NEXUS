@@ -247,14 +247,29 @@ html.dark .nx-empty__demo {
 .nx-empty__orb--d { left: 38px; bottom: 0; color: #a855f7; }
 html.dark .nx-empty__orb { background: rgba(30,41,59,0.95); box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
 .nx-empty__chips-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+.nx-empty__chips-row .nx-empty__chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #334155; background: rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.10); }
+html.dark .nx-empty__chips-row .nx-empty__chip { color: #cbd5e1; background: rgba(148, 163, 184, 0.16); }
 
 /* Durum göstergesi (renkli nokta) */
 .nx-sdot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 7px; vertical-align: middle; background: #94a3b8; flex: none; }
 .nx-sdot.is-on { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.18); }
 .nx-sdot.is-warn { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.18); }
+#favorites-grid > a > p[id] {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.5rem !important;
+  line-height: 1.5rem;
+}
 #favorites-grid > a > p[id]::before {
-  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 7px;
-  vertical-align: middle; background: #94a3b8;
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 9999px; margin-right: 6px;
+  vertical-align: middle; transform: translateY(-1px); background: #94a3b8;
+}
+@media (max-width: 480px) {
+  html:not(.nx-desk) #favorites-grid > a { padding: 18px 12px; }
+  html:not(.nx-desk) #favorites-grid > a > p[id] { font-size: 11.5px; letter-spacing: -0.015em; }
+  html:not(.nx-desk) #favorites-grid > a > p[id]::before { width: 6.5px; height: 6.5px; margin-right: 5px; }
 }
 #favorites-grid > a[data-live="1"] > p[id]::before { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.18); }
 

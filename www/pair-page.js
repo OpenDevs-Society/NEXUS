@@ -268,7 +268,11 @@ function storeFoundDevice(found) {
   var normalizedHost = /^https?:\/\//.test(found.host) ? found.host : "http://" + found.host;
   var key = normalizedHost + "#" + (found.endpointId != null ? found.endpointId : 0);
   // Tapo hesabı / Tuya yerel anahtarı cihaz kaydına yazılmaz: yalnızca bu cihazın yerel gizli deposuna (buluta gitmez).
-  if (found.secret && window.nexusLan && window.nexusLan.secrets) {
+  // Home Assistant jetonu ve Hue kullanıcı anahtarı da aynı depoya gider.
+  var secret = Object.assign({}, found.secret);
+  if (found.haToken) secret.haToken = found.haToken;
+  if (found.hueUser) secret.hueUser = found.hueUser;
+  if (Object.keys(secret).length && window.nexusLan && window.nexusLan.secrets) {
     var secretId = (
       "lan-" +
       normalizedHost +
@@ -276,7 +280,7 @@ function storeFoundDevice(found) {
     )
       .replace(/[^a-z0-9]+/gi, "-")
       .toLowerCase();
-    window.nexusLan.secrets.set(secretId, found.secret);
+    window.nexusLan.secrets.set(secretId, secret);
   }
   if (
     !devices.some(function (d) {
@@ -343,8 +347,6 @@ function storeFoundDevice(found) {
       endpointId: found.endpointId != null ? found.endpointId : 0,
       entity: found.entity || null,
       mac: found.mac || null,
-      hueUser: found.hueUser || null,
-      haToken: found.haToken || null,
       options: found.options || null,
       channels: found.channels > 1 ? found.channels : null,
     });

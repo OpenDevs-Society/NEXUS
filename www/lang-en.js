@@ -1,6 +1,11 @@
 /* NEXUS — English dictionary (auto-generated from the Turkish UI). Key: Turkish text, value: English. */
 window.NEXUS_EN = {
   text: {
+    "Işık": "Light",
+    "Kilit": "Lock",
+    "Medya": "Media",
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Add a device and place it in a room, and that room's scenes will appear here.",
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.",
     "NEXUS AI Yanıt Hakkı": "NEXUS AI Reply Allowance",
     "NEXUS AI yanıt hakkı nedir?": "What is the NEXUS AI reply allowance?",
     "NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.":
@@ -15,7 +20,7 @@ window.NEXUS_EN = {
     "Örnek Evi İncele (Demo)": "Explore Sample Home (Demo)",
     "Geçici Rahatsız Etme modunu aç": "Open temporary Do Not Disturb",
     "Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.": "Update checks appear here once you add a device.",
-    "6 kişiye kadar ortak ev planı": "Shared home plan for up to 6 people",
+    "Ev halkın için ortak plan": "Shared plan for your household",
     "7 gün deneme": "7-day trial",
     "NEXUS+'taki her şey ve ortak AI yanıt havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.":
       "Everything in NEXUS+ plus a shared AI reply pool. Household members, permissions, and family chat are already free.",
@@ -2828,6 +2833,7 @@ window.NEXUS_EN = {
     "Sensörler bir tehlike algıladığında": "When sensors detect a hazard",
     "Servis bağlandığında yeni sürüm uyarıları gelsin.":
       "Get new version alerts once the service is connected.",
+    "Ses %{0}": "Volume {0}%",
     Ses: "Sound",
     "Ses seviyesi %35 (Gece Modu)": "Volume 35% (Night Mode)",
     "Sesli Asistan": "Voice Assistant",
@@ -2878,6 +2884,7 @@ window.NEXUS_EN = {
     "Sorun mu yaşıyorsun?": "Having trouble?",
     "Soya Sütü Makinesi": "Soy Milk Maker",
     Soğuk: "Cool",
+    "Serinlet": "Cool down",
     Soğut: "Cool",
     "Spor Ekipmanları": "Sports Equipment",
     "Spor Test Ürünleri": "Sports Testing Products",
@@ -3759,8 +3766,6 @@ window.NEXUS_EN = {
       "Add a camera to see its status and privacy setting here. Cameras that offer snapshots get a slow live view here; RTSP streams stay in the camera's own app.",
     "Bu ekranda kamera cihazlarının gerçek durumu listelenir. Anlık görüntü verebilen kameralarda yavaş canlı görünüm sunulur; RTSP akışı için cihazının kendi uygulamasını kullanabilirsin.":
       "Real status of your camera devices is listed here. Cameras that provide snapshots get a slow live view; for RTSP streams use your camera's own app.",
-    "Ev halkın için tek abonelik (6 kişiye kadar): NEXUS+'taki her şey ve ortak AI kredi havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.":
-      "One subscription for your household (up to 6 members): everything in NEXUS+ with a shared AI credit pool. Household members, permissions and family chat are already free.",
     "Aileyi Başlat": "Start Family",
     "NEXUS yedeği": "NEXUS backup",
     "Yedekten geri yüklensin mi?": "Restore from backup?",

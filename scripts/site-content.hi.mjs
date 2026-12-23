@@ -35,7 +35,7 @@ export const hi = {
     "eyebrow": "लोकल-फ़र्स्ट स्मार्ट होम",
     "h1a": "आपका घर।",
     "h1b": "चुपचाप आपके नियंत्रण में।",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "आपकी लाइट, क्लाइमेट, पर्दों और सेंसर के लिए एक एकीकृत व्यवस्था — आपके अपने लोकल नेटवर्क के उपकरणों से सीधे बात करती है। तेज़ ऑटोमेशन, लाइव बिजली माप और ऐसा नियंत्रण जो आपके LAN में ही रहता है।",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const hi = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "सीधे डाउनलोड होने वाली Windows .exe और macOS .dmg/.zip फ़ाइलें साइन की हुई नहीं हैं, इसलिए Windows SmartScreen या macOS Gatekeeper चेतावनी दिखा सकता है — आप प्रकाशित SHA-256 चेकसम से डाउनलोड जाँच सकते हैं।"
   },
   "faq": {
     "heading": "ज़रूरी सवाल, जवाबों के साथ।",
     "items": [
       [
         "क्या NEXUS पूरी तरह मेरे लोकल नेटवर्क पर चलता है?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "हाँ। NEXUS पूरी तरह लोकल-फ़र्स्ट बनावट पर बना है। आपके उपकरण, कमरे, सीन और सेंसर का डेटा सीधे आपके घर के हार्डवेयर पर प्रोसेस होता है। समर्थित उपकरणों के कमांड आपके LAN से जाते हैं, निर्माता के क्लाउड से नहीं। साइन इन करने पर आपकी सेटिंग सभी स्क्रीन पर सुरक्षित रूप से सिंक होती है।"
       ],
       [
         "क्या NEXUS इंस्टॉल करना होगा, या यह ब्राउज़र में चलता है?",
@@ -300,7 +300,7 @@ export const hi = {
       ],
       [
         "इंस्टॉलर चलाने पर Windows चेतावनी क्यों देता है?",
-        "Microsoft Store से इंस्टॉल करें तो आपको यह चेतावनी नहीं दिखेगी: Microsoft प्रमाणन के दौरान उस पैकेज पर हस्ताक्षर करता है और अपडेट Store के ज़रिए देता है। सीधे .exe डाउनलोड पर अभी किसी व्यावसायिक प्रमाणपत्र से हस्ताक्षर नहीं है, इसलिए SmartScreen “अज्ञात प्रकाशक” दिखा सकता है। चलाने से पहले आप फ़ाइल की तुलना डाउनलोड सेक्शन में दिए चेकसम से कर सकते हैं। हमारी कोड साइनिंग नीति साइट के फ़ुटर में जुड़ी है।"
+        "सीधे .exe डाउनलोड पर अभी किसी व्यावसायिक प्रमाणपत्र से हस्ताक्षर नहीं है, इसलिए SmartScreen “अज्ञात प्रकाशक” दिखा सकता है। चलाने से पहले आप फ़ाइल की तुलना डाउनलोड सेक्शन में दिए चेकसम से कर सकते हैं। हमारी कोड साइनिंग नीति साइट के फ़ुटर में जुड़ी है।"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const hi = {
     "linksTitle": "उपयोगी लिंक"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "अपना पूरा स्मार्ट होम सीधे लोकल नेटवर्क से चलाएँ — किसी निर्माता से बँधे बिना। उपकरणों के कमांड आपके LAN में ही रहते हैं।",
     "product": "उत्पाद",
     "productLinks": [
       [

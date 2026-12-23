@@ -77,7 +77,7 @@ function isAllowedOrigin(origin: string): boolean {
 function bearerToken(req: IncomingMessage): string | undefined {
   const header = req.headers.authorization;
   if (!header) return undefined;
-  const match = /^Bearer\s+(.+)$/i.exec(header);
+  const match = /^Bearer\s+(\S.*)$/i.exec(header);
   return match?.[1];
 }
 const MAX_BODY = 64 * 1024; // 64 KB is plenty for auth + data payloads.

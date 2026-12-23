@@ -641,7 +641,7 @@ describe("smart-scene-page: real step preview (movie-mode / welcome-home)", () =
     expect(p.grid.innerHTML).toContain("Kapanır");
     expect(p.grid.innerHTML).not.toContain("Priz");
     expect(p.grid.innerHTML).toContain("img/Perde.png");
-    expect(p.count.textContent).toBe("2 cihaz etkilenecek");
+    expect(p.count.textContent).toBe("2 cihaz");
     expect(p.badge.textContent).toBe("Hazır");
     expect(p.fake.removed).toBe(true);
     expect(p.listSection.removed).toBe(true);
@@ -677,7 +677,7 @@ describe("smart-scene-page: real step preview (movie-mode / welcome-home)", () =
     expect(loaded).toEqual(["supported-devices.js", "lan-connectors.js", "device-controls.js"]);
     expect(p.grid.innerHTML).toContain("Lamba");
     expect(p.grid.innerHTML).not.toContain("uygun cihaz yok");
-    expect(p.count.textContent).toBe("1 cihaz etkilenecek");
+    expect(p.count.textContent).toBe("1 cihaz");
     expect(footer.classes.has("hidden")).toBe(false);
   });
 
@@ -686,7 +686,7 @@ describe("smart-scene-page: real step preview (movie-mode / welcome-home)", () =
     load({ page: "welcome-home", main: p.main, store: devices([{ name: "Priz" }]) });
     expect(p.grid.innerHTML).toContain("Bu senaryoyu uygulayacak uygun cihaz yok");
     expect(p.grid.innerHTML).not.toContain("feature-card");
-    expect(p.count.textContent).toBe("0 cihaz etkilenecek");
+    expect(p.count.textContent).toBe("0 cihaz");
     expect(p.badge.textContent).toBe("Uygun cihaz yok");
   });
 
@@ -694,7 +694,7 @@ describe("smart-scene-page: real step preview (movie-mode / welcome-home)", () =
     const p = previewMain();
     load({ page: "movie-mode", main: p.main });
     expect(p.grid.innerHTML).toContain("uygun cihaz yok");
-    expect(p.count.textContent).toBe("0 cihaz etkilenecek");
+    expect(p.count.textContent).toBe("0 cihaz");
   });
 
   it("describes each kind of act without inventing text for unknown ones", () => {

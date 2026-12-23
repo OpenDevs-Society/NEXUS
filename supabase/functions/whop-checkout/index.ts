@@ -11,8 +11,8 @@ const PLANS: Record<string, Record<string, string>> = {
   TRY: { "Aylık": "plan_fAMBHwTVE0hR2", "Yıllık": "plan_UEXO1F5mjIgWB" },
   USD: { "Aylık": "plan_HIySYESquBqlg", "Yıllık": "plan_XlA3SacShoiJU" },
 };
-// Aile planı ortam değişkeninden ("plan_xxx:USD,plan_yyy:TRY"); yoksa satış kapalı.
-const FAMILY_PLANS: Record<string, string> = {};
+// Aile (yıllık) planları; NEXUS_FAMILY_PLAN_IDS ("plan_xxx:USD,plan_yyy:TRY") varsa onu kullanır.
+const FAMILY_PLANS: Record<string, string> = { TRY: "plan_jA42UHlGUul9o", USD: "plan_uKQVApsbTWZaL" };
 for (const part of String(Deno.env.get("NEXUS_FAMILY_PLAN_IDS") || "").split(",")) {
   const [id, cur] = part.trim().split(":");
   if (id && (cur === "TRY" || cur === "USD")) FAMILY_PLANS[cur] = id;

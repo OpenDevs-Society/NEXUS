@@ -1,6 +1,6 @@
 {
   "name": "nexus-ai",
-  "version": "1.0.66",
+  "version": "1.0.71",
   "private": true,
   "type": "module",
   "description": "NEXUS AI — Personal Operating System (monorepo root).",
@@ -17,7 +17,8 @@
       "minimatch@>=7.0.0": ">=11.0.8",
       "cross-spawn@>=6.0.0 <8.0.0": ">=7.1.1",
       "vite": "6.4.6",
-      "semver": "7.8.6"
+      "semver": "7.8.6",
+      "plist": ">=5.0.1"
     }
   },
   "scripts": {
@@ -47,7 +48,7 @@
     "build:tailwind:watch": "tailwindcss -i src/input.css -o www/css/tailwind.css --minify --watch",
     "preview": "node scripts/live-preview.mjs",
     "copy:fonts": "xcopy /Y node_modules\\@fontsource\\inter\\files\\inter-latin-*.woff2 www\\fonts\\inter\\ 2>nul",
-    "copy:lucide": "xcopy /Y node_modules\\lucide\\dist\\umd\\lucide.js www\\js\\lucide.js 2>nul",
+    "copy:lucide": "xcopy /Y node_modules\\lucide\\dist\\umd\\lucide.min.js www\\js\\lucide.js 2>nul",
     "copy:leaflet": "node scripts/copy-leaflet.mjs",
     "build:assets": "npm run build:tailwind && npm run copy:fonts && npm run copy:lucide && npm run copy:leaflet",
     "sync:www": "node scripts/sync-www.mjs",
@@ -66,7 +67,7 @@
   "devDependencies": {
     "@capacitor/android": "^8.6.0",
     "@capacitor/cli": "^8.6.0",
-    "@homebridge/hap-client": "^5.5.0",
+    "@homebridge/hap-client": "^5.6.0",
     "@tailwindcss/cli": "^4.3.5",
     "@types/node": "^26.6.12",
     "autoprefixer": "^10.7.1",
@@ -79,10 +80,10 @@
     "simple-icons": "^16.41.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "6.4.6",
     "vitest": "^5.1.2",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.2"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",
@@ -94,7 +95,7 @@
     "@fontsource/inter": "^5.3.2",
     "@fontsource/outfit": "^5.3.1",
     "esbuild": "^0.28.2",
-    "lucide": "^0.447.0"
+    "lucide": "^1.94.0"
   },
   "author": "NEXUS",
   "license": "Apache-2.0"

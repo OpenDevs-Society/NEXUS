@@ -35,7 +35,7 @@ export const ms = {
     "eyebrow": "Rumah pintar yang mengutamakan setempat",
     "h1a": "Rumah anda.",
     "h1b": "Dalam kawalan anda secara senyap.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Satu ekosistem bersepadu untuk lampu, iklim, bidai dan penderia anda — berhubung terus dengan peranti pada rangkaian setempat anda sendiri. Automasi yang pantas, bacaan kuasa secara langsung dan kawalan yang kekal dalam LAN anda.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ms = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Fail Windows .exe dan macOS .dmg/.zip muat turun terus tidak ditandatangani, jadi Windows SmartScreen atau macOS Gatekeeper mungkin memaparkan amaran — anda boleh mengesahkan muat turun dengan jumlah semak SHA-256 yang diterbitkan."
   },
   "faq": {
     "heading": "Soalan penting, dijawab.",
     "items": [
       [
         "Adakah NEXUS beroperasi sepenuhnya pada rangkaian tempatan saya?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Ya. NEXUS dibina atas seni bina yang benar-benar mengutamakan rangkaian setempat. Peranti, bilik, babak dan data penderia anda diproses terus pada perkakasan rumah anda. Arahan peranti yang disokong melalui LAN anda, bukan awan pengeluar. Log masuk menyegerakkan tetapan anda dengan selamat pada semua skrin."
       ],
       [
         "Adakah saya perlu memasang NEXUS, atau ia berjalan dalam pelayar?",
@@ -300,7 +300,7 @@ export const ms = {
       ],
       [
         "Mengapakah Windows memberi amaran apabila saya menjalankan pemasang?",
-        "Pasang dari Microsoft Store dan anda tidak akan melihat amaran ini: Microsoft menandatangani pakej itu semasa pensijilan dan menyampaikan kemas kini melalui Store. Muat turun .exe terus belum ditandatangani dengan sijil komersial, jadi SmartScreen mungkin menunjukkan “penerbit tidak diketahui”. Anda boleh membandingkan fail dengan jumlah semak yang disenaraikan di bahagian muat turun sebelum menjalankannya. Dasar penandatanganan kod kami dipautkan dari footer laman web. Tentang NEXUS"
+        "Muat turun .exe terus belum ditandatangani dengan sijil komersial, jadi SmartScreen mungkin menunjukkan “penerbit tidak diketahui”. Anda boleh membandingkan fail dengan jumlah semak yang disenaraikan di bahagian muat turun sebelum menjalankannya. Dasar penandatanganan kod kami dipautkan dari footer laman web. Tentang NEXUS"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const ms = {
     "linksTitle": "Pautan Praktikal"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Kawal seluruh rumah pintar anda terus melalui rangkaian setempat — tanpa terikat dengan mana-mana pengeluar. Arahan peranti kekal dalam LAN anda.",
     "product": "Produk",
     "productLinks": [
       [

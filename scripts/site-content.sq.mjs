@@ -35,7 +35,7 @@ export const sq = {
     "eyebrow": "Shtëpia juaj.",
     "h1a": "Nën tuaj kontroll në heshtje.",
     "h1b": "Në heshtje nën kontrollin tuaj.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Një ekosistem i vetëm për dritat, klimën, perdet dhe sensorët — komunikon drejtpërdrejt me pajisjet në rrjetin tuaj lokal. Automatizime të shpejta, matje e drejtpërdrejtë e fuqisë dhe kontroll që mbetet në LAN-in tuaj.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const sq = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Skedarët Windows .exe dhe macOS .dmg/.zip me shkarkim të drejtpërdrejtë nuk janë të nënshkruar, prandaj Windows SmartScreen ose macOS Gatekeeper mund të shfaqin një paralajmërim — shkarkimet mund t'i verifikoni me shumat SHA-256 të publikuara."
   },
   "faq": {
     "heading": "Pyetjet e rëndësishme, të përgjigjura.",
     "items": [
       [
         "A funksionon NEXUS tërësisht në rrjetin tim lokal?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Po. NEXUS është ndërtuar mbi një arkitekturë rreptësisht lokale. Pajisjet, dhomat, skenat dhe të dhënat e sensorëve përpunohen drejtpërdrejt në pajisjet e shtëpisë suaj. Komandat e mbështetura udhëtojnë në LAN-in tuaj, jo në cloud-in e prodhuesit. Hyrja në llogari i sinkronizon cilësimet në mënyrë të sigurt në të gjitha ekranet."
       ],
       [
         "A duhet të instaloj NEXUS, apo funksionon në shfletues?",
@@ -300,7 +300,7 @@ export const sq = {
       ],
       [
         "Pse më paralajmëron Windows kur ekzekutoj instaluesin?",
-        "Instaloni nga Microsoft Store dhe nuk do të shihni këtë paralajmërim: Microsoft nënshkruan atë paketë gjatë certifikimit dhe ofron përditësime përmes Store-it. Shkarkimi i drejtpërdrejtë .exe ende nuk është nënshkruar me një certifikatë komerciale, kështu që SmartScreen mund të tregojë “publikues i panjohur”. Ju mund të krahasoni skedarin me kontrollimet e përmendura në seksionin e shkarkimeve para se ta ekzekutoni. Politika jonë e nënshkrimit të kodit lidhet nga futbolli i faqes."
+        "Shkarkimi i drejtpërdrejtë .exe ende nuk është nënshkruar me një certifikatë komerciale, kështu që SmartScreen mund të tregojë “publikues i panjohur”. Ju mund të krahasoni skedarin me kontrollimet e përmendura në seksionin e shkarkimeve para se ta ekzekutoni. Politika jonë e nënshkrimit të kodit lidhet nga futbolli i faqes."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const sq = {
     "linksTitle": "Lidhje praktike"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Kontrolloni të gjithë shtëpinë inteligjente drejtpërdrejt përmes rrjetit lokal — pa u lidhur me një prodhues. Komandat e pajisjeve mbeten në LAN-in tuaj.",
     "product": "Produkti",
     "productLinks": [
       [

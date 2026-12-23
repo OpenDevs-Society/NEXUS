@@ -656,10 +656,10 @@
     // eski/başka site adresleri için modeli baştan bağlar.
     var sysMsg = { role: "system", content: T(
       "Yanıtlarını her koşulda yalnızca Türkçe yaz; kullanıcı başka dilde yazsa bile Türkçe sürer. " +
-      "NEXUS web sitesi yalnızca şudur: https://nexus-ai.app — bağlantı verirsen yalnızca bu adresi kullan, başka adres uydurma. " +
+      "NEXUS web sitesi yalnızca şudur: https://nexus-smarthome.pages.dev — bağlantı verirsen yalnızca bu adresi kullan, başka adres uydurma. " +
       "Cihaz türlerinden bahsederken 'ışık cihazı', 'priz cihazı' gibi 'cihazı' ekini kullan; tek bir cihazın yok olmuş gibi konuşma.",
       "Always reply in " + replyLangName() + " only, even if the user writes in another language. " +
-      "The NEXUS website is exactly: https://nexus-ai.app — if you share a link, use only this URL; never invent another. " +
+      "The NEXUS website is exactly: https://nexus-smarthome.pages.dev — if you share a link, use only this URL; never invent another. " +
       "When referring to device types, use the 'device' noun (e.g. 'light device'); never speak as if a kind of device ceased to exist."
     ) };
     var targetLang = replyLangName();

@@ -307,7 +307,7 @@ export class KnowledgeAgent implements NexusAgent {
       return 0.9;
     const text = String(slots.text ?? "").toLowerCase();
     // Math expression detection (highest priority for unstructured)
-    if (/[\d]+\s*[+\-*/^]\s*[\d]+/.test(text)) return 0.8;
+    if (/\d\s*[+\-*/^]\s*\d/.test(text)) return 0.8;
     if (/\b(what|how|why|when|calculate|ne\s|nasıl|neden|kaç|hesapla)\b/.test(text)) return 0.5;
     return 0;
   }
@@ -318,7 +318,7 @@ export class KnowledgeAgent implements NexusAgent {
     _ctx: MultiAgentContext,
   ): Promise<AgentResult> {
     const text = String(slots.text ?? slots.query ?? "");
-    const mathMatch = text.match(/([\d.]+)\s*([+\-*/^])\s*([\d.]+)/);
+    const mathMatch = text.match(/(?<![\d.])([\d.]{1,40})\s{0,10}([+\-*/^])\s{0,10}([\d.]{1,40})/);
     if (mathMatch || intent === "calculate.math") {
       const result = this.evaluateMath(text);
       if (result !== undefined) {
@@ -358,7 +358,7 @@ export class KnowledgeAgent implements NexusAgent {
   }
 
   private evaluateMath(expr: string): number | undefined {
-    const match = expr.match(/([\d.]+)\s*([+\-*/^])\s*([\d.]+)/);
+    const match = expr.match(/(?<![\d.])([\d.]{1,40})\s{0,10}([+\-*/^])\s{0,10}([\d.]{1,40})/);
     if (!match) return undefined;
     const a = parseFloat(match[1]!);
     const op = match[2]!;
@@ -380,17 +380,21 @@ export class KnowledgeAgent implements NexusAgent {
   }
 
   private tryConversion(text: string): string | undefined {
-    const celToFah = text.match(/([\d.]+)\s*(?:°?C|celsius)\s*(?:to|in)\s*(?:°?F|fahrenheit)/i);
+    const celToFah = text.match(
+      /(?<![\d.])([\d.]{1,40})\s{0,10}(?:°?C|celsius)\s{0,10}(?:to|in)\s{0,10}(?:°?F|fahrenheit)/i,
+    );
     if (celToFah) {
       const c = parseFloat(celToFah[1]!);
       return `${c}°C = ${((c * 9) / 5 + 32).toFixed(1)}°F`;
     }
-    const fahToCel = text.match(/([\d.]+)\s*(?:°?F|fahrenheit)\s*(?:to|in)\s*(?:°?C|celsius)/i);
+    const fahToCel = text.match(
+      /(?<![\d.])([\d.]{1,40})\s{0,10}(?:°?F|fahrenheit)\s{0,10}(?:to|in)\s{0,10}(?:°?C|celsius)/i,
+    );
     if (fahToCel) {
       const f = parseFloat(fahToCel[1]!);
       return `${f}°F = ${(((f - 32) * 5) / 9).toFixed(1)}°C`;
     }
-    const kmToMile = text.match(/([\d.]+)\s*km\s*(?:to|in)\s*mile/i);
+    const kmToMile = text.match(/(?<![\d.])([\d.]{1,40})\s{0,10}km\s{0,10}(?:to|in)\s{0,10}mile/i);
     if (kmToMile) {
       const km = parseFloat(kmToMile[1]!);
       return `${km} km = ${(km * 0.621371).toFixed(2)} miles`;

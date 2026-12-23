@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Kæla", // EN: Cool down
+    "Işık": "Ljós", // EN: Light
+    "Kilit": "Lás", // EN: Lock
+    "Medya": "Miðlar", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Bættu við tæki og settu það í herbergi, þá birtast senur herbergisins hér.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Úthlutaðu herbergi á tæki eins og ljós, gardínur eða loftkælingu, þá birtast senur herbergisins hér.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "Franska", // EN: French
     "Test bildirimi": "Pr\u00f3funartilkynning", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "NEXUS r\u00e1sarpr\u00f3f \u2014 ef \u00fe\u00fa s\u00e9r\u00f0 \u00feetta, \u00fe\u00e1 virkar r\u00e1sin.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Vi\u00f0 b\u00faum ekki til heilsuv\u00edsit\u00f6lu \u00e1n skynjara e\u00f0a t\u00e6kjagagna.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u00deegar skynjarar skynja \u00e1h\u00e6ttu", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "F\u00e1\u00f0u tilkynningar um n\u00fdja \u00fatg\u00e1fu \u00feegar \u00fej\u00f3nustan er tengd.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Hljóð {0}%", // EN: Volume {0}%
     "Ses": "Hlj\u00f3\u00f0", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Hlj\u00f3\u00f0styrkur 35% (N\u00e1tt\u00farufl\u00f3\u00f0asta\u00f0setning)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Radda\u00f0sto\u00f0", // EN: Voice Assistant

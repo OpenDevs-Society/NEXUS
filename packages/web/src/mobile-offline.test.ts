@@ -3,6 +3,16 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** Deseni, metinde eşleşme kalmayana dek siler (tek geçişte iç içe etiket geride kalabilir). */
+function removeAll(text: string, pattern: RegExp): string {
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(pattern, "");
+  } while (text !== previous);
+  return text;
+}
+
 /**
  * NEXUS mobil yüzeyleri (kök nexus-*.html) Capacitor WebView içinde `https://localhost`
  * originsiyle açılır ve ev ağı dışında da çalışmalıdır. Bu test, yayını engelleyen
@@ -32,7 +42,7 @@ function resourceRefsOf(html: string): { file: string; ref: string }[] {
   const out: { file: string; ref: string }[] = [];
   // Yorum satirlari taranmaz: aciklama metnindeki "<script src="…CDN…>" örnegi
   // gercek bir yukleme degil.
-  const code = html.replace(/<!--[\s\S]*?-->/g, "");
+  const code = removeAll(html, /<!--[\s\S]*?-->/g);
   for (const tag of code.match(RESOURCE_REF) ?? []) {
     const isStyle = IS_STYLESHEET.test(tag);
     const match = (isStyle ? tag.match(HREF_ATTR) : tag.match(SRC_ATTR)) ?? null;
@@ -71,9 +81,9 @@ describe("mobil ekranlar — offline yüklenme Sözleşmesi", () => {
         if (EXTERNAL_OK.test(ref)) offenders.push(`${screen} -> ${ref}`);
       }
       // @import ve CDN'lik ikon kütüphanesi de aynı şekilde yasak.
-      const code = html.replace(/<!--[\s\S]*?-->/g, "");
+      const code = removeAll(html, /<!--[\s\S]*?-->/g);
       if (/@import\s+url\(\s*["']?https?:/i.test(code)) offenders.push(`${screen} -> @import`);
-      if (code.includes("cdn.tailwindcss.com")) offenders.push(`${screen} -> tailwind play CDN`);
+      if (/cdn\.tailwindcss\.com/.test(code)) offenders.push(`${screen} -> tailwind play CDN`);
     }
     expect(offenders, `harici kaynak yükleyen ekranlar:\n${offenders.join("\n")}`).toEqual([]);
   });

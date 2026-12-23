@@ -612,6 +612,29 @@ async function initNexusData() {
     document.dispatchEvent(new CustomEvent('nexusDataReady', { detail: data }));
 }
 
+// Ana ekran cihazların gerçek durumunu okur (açılışta ve sekmeye dönünce) ve komut/okuma sonucunda
+// kartları yeniler; okunmamış bir cihaz "Kapalı" sanılmaz, ulaşılamayan "Ulaşılamıyor" görünür.
+let homeLiveBound = false;
+function bindHomeLive() {
+    const NX = window.NX;
+    if (homeLiveBound || !document.querySelector('[data-purpose="devices-grid"]') || !NX || !NX.refreshFromDevice) return;
+    homeLiveBound = true;
+    let timer = null;
+    NX.onError(() => {
+        clearTimeout(timer);
+        timer = setTimeout(renderDevices, 80);
+    });
+    const refresh = () => {
+        if (document.hidden) return;
+        (NX.readDevices() || []).forEach((d, i) => {
+            if (NX.isLan(d) && d.protocol !== 'wol') NX.refreshFromDevice(i);
+        });
+    };
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+}
+document.addEventListener('nexusDataReady', bindHomeLive);
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initNexusData);
 } else {
@@ -1557,6 +1580,7 @@ function renderDevices() {
         }
     });
     renderStatusStrip();
+    if (window.nexusUpdateAside) window.nexusUpdateAside();
 }
 
 // Kartları odaya göre sıralar; evde en az iki farklı oda varsa her grubun üstüne oda başlığı koyar.

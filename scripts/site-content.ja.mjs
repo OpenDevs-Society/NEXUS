@@ -35,7 +35,7 @@ export const ja = {
     "eyebrow": "ローカルファーストのスマートホーム",
     "h1a": "あなたの家。",
     "h1b": "静かにあなたの制御下に。",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "照明、空調、カーテン、センサーをひとつにまとめる仕組みです。ご自宅のローカルネットワーク上の機器と直接通信します。すばやく反応するオートメーション、消費電力のリアルタイム計測、そして LAN の中で完結する操作。",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ja = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "直接ダウンロードする Windows の .exe と macOS の .dmg/.zip は署名されていないため、Windows SmartScreen や macOS Gatekeeper が警告を表示することがあります。公開されている SHA-256 チェックサムでダウンロードを確認できます。"
   },
   "faq": {
     "heading": "重要な質問に答えます。",
     "items": [
       [
         "NEXUSは完全に私のローカルネットワーク上で動作しますか？",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "はい。NEXUS は徹底したローカル優先の設計です。機器、部屋、シーン、センサーのデータは、ご自宅のハードウェア上で直接処理されます。対応機器への指示はメーカーのクラウドではなく LAN を通ります。サインインすると、設定がすべての画面に安全に同期されます。"
       ],
       [
         "NEXUSをインストールする必要がありますか、それともブラウザで動作しますか？",
@@ -300,7 +300,7 @@ export const ja = {
       ],
       [
         "なぜWindowsはインストーラーを実行すると警告するのですか？",
-        "Microsoft Store からインストールすると、この警告は表示されません：Microsoft は認証時にそのパッケージに署名し、Store を通じて更新を配信します。直接の .exe ダウンロードはまだ商用証明書で署名されていないため、SmartScreen で「不明な発行元」と表示されることがあります。実行する前に、ダウンロードセクションに記載されているチェックサムとファイルを比較できます。当社のコード署名ポリシーはサイトのフッターからリンクされています。"
+        "直接の .exe ダウンロードはまだ商用証明書で署名されていないため、SmartScreen で「不明な発行元」と表示されることがあります。実行する前に、ダウンロードセクションに記載されているチェックサムとファイルを比較できます。当社のコード署名ポリシーはサイトのフッターからリンクされています。"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const ja = {
     "linksTitle": "実用的なリンク"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "ローカルネットワークからスマートホーム全体を直接操作できます。特定のメーカーに縛られません。機器への指示は LAN の中にとどまります。",
     "product": "製品",
     "productLinks": [
       [

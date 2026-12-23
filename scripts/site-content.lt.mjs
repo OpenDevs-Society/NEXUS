@@ -35,7 +35,7 @@ export const lt = {
     "eyebrow": "Išmanieji namai pirmiausia vietiniame tinkle",
     "h1a": "Jūsų namai.",
     "h1b": "Ramiai jūsų rankose.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Viena bendra sistema šviesoms, klimatui, žaliuzėms ir jutikliams — tiesiogiai bendrauja su įrenginiais jūsų vietiniame tinkle. Greitos automatizacijos, galios matavimas realiuoju laiku ir valdymas, kuris lieka jūsų vietiniame tinkle.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const lt = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Tiesiogiai atsisiunčiami Windows .exe ir macOS .dmg/.zip failai nepasirašyti, todėl Windows SmartScreen arba macOS Gatekeeper gali rodyti įspėjimą — atsisiuntimus galite patikrinti paskelbtomis SHA-256 kontrolinėmis sumomis."
   },
   "faq": {
     "heading": "Svarbūs klausimai — atsakymai.",
     "items": [
       [
         "Ar NEXUS veikia vien tik mano vietiniame tinkle?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Taip. NEXUS sukurtas pagal griežtai vietinę architektūrą. Jūsų įrenginiai, kambariai, scenos ir jutiklių duomenys apdorojami tiesiogiai jūsų namų įrangoje. Palaikomos įrenginių komandos keliauja vietiniu tinklu, o ne gamintojo debesimi. Prisijungus nustatymai saugiai sinchronizuojami visuose ekranuose."
       ],
       [
         "Ar NEXUS reikia įdiegti, ar ji veikia naršyklėje?",
@@ -300,7 +300,7 @@ export const lt = {
       ],
       [
         "Kodėl Windows įspėja mane paleidžiant diegimo programą?",
-        "Įdiekite iš Microsoft Store ir šio įspėjimo nematysite: Microsoft pasirašo tą paketą sertifikavimo metu ir pristato naujinimus per Store. Tiesiogiai atsisiųstas .exe dar nepasirašytas komerciniu sertifikatu, todėl SmartScreen gali rodyti „nežinomas leidėjas“. Prieš paleisdami galite palyginti failą su atsisiuntimų skiltyje nurodytomis kontrolinėmis sumomis. Mūsų kodo pasirašymo politikos nuoroda yra svetainės poraštėje."
+        "Tiesiogiai atsisiųstas .exe dar nepasirašytas komerciniu sertifikatu, todėl SmartScreen gali rodyti „nežinomas leidėjas“. Prieš paleisdami galite palyginti failą su atsisiuntimų skiltyje nurodytomis kontrolinėmis sumomis. Mūsų kodo pasirašymo politikos nuoroda yra svetainės poraštėje."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const lt = {
     "linksTitle": "Naudingos nuorodos"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Valdykite visus išmaniuosius namus tiesiogiai per vietinį tinklą — neprisirišdami prie gamintojo. Įrenginių komandos lieka jūsų vietiniame tinkle.",
     "product": "Produktas",
     "productLinks": [
       [

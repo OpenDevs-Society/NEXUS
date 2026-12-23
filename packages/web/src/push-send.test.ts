@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   b64url,
@@ -13,6 +14,21 @@ import {
 } from "../../../supabase/functions/push-send/logic";
 
 /** push-send Edge Function'ının saf mantığı (ağ/Deno yok). */
+
+describe("push-send — sorgulanan kolonlar şemada var", () => {
+  // Olmayan bir kolon istemek sorguyu hatayla boş döndürür: bildirim sessizce hiç gitmez.
+  it("nexus_push_tokens select listesi migration'daki kolonlardan oluşur", () => {
+    const root = new URL("../../../supabase/", import.meta.url);
+    const fn = readFileSync(new URL("functions/push-send/index.ts", root), "utf8");
+    const sql = readFileSync(new URL("migrations/20261029_push_tokens.sql", root), "utf8");
+    const table = sql.match(
+      /create table if not exists nexus_push_tokens \(([\s\S]*?)\r?\n\);/,
+    )![1]!;
+    const columns = [...table.matchAll(/^\s*(\w+)\s/gm)].map((m) => m[1]!);
+    const selected = fn.match(/from\("nexus_push_tokens"\)\.select\("([^"]+)"\)/)![1]!;
+    expect(selected.split(",").filter((c) => !columns.includes(c.trim()))).toEqual([]);
+  });
+});
 
 describe("push-send — parseSendFields", () => {
   it("varsayılanlar: boş gövde → event / NEXUS / info", () => {

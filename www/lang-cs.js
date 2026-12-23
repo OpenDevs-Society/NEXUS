@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Ochladit", // EN: Cool down
+    "Işık": "Světlo", // EN: Light
+    "Kilit": "Zámek", // EN: Lock
+    "Medya": "Média", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Přidejte zařízení a umístěte ho do místnosti – scény té místnosti se zobrazí zde.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Přiřaďte místnost zařízením, jako jsou světla, závěsy nebo klimatizace, a scény té místnosti se zobrazí zde.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "francouzsky", // EN: French
     "Test bildirimi": "Ozn\u00e1men\u00ed o testu", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "Test kan\u00e1lu NEXUS \u2014 pokud toto vid\u00edte, kan\u00e1l funguje.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Bez \u00fadaj\u016f ze senzoru nebo za\u0159\u00edzen\u00ed nevytv\u00e1\u0159\u00edme zdravotn\u00ed sk\u00f3re.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Kdy\u017e senzory detekuj\u00ed nebezpe\u010d\u00ed", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Z\u00edskejte upozorn\u011bn\u00ed na novou verzi, jakmile je slu\u017eba p\u0159ipojena.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Zvuk {0}%", // EN: Volume {0}%
     "Ses": "Zvuk", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Hlasitost 35 % (no\u010dn\u00ed re\u017eim)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Hlasov\u00fd asistent", // EN: Voice Assistant

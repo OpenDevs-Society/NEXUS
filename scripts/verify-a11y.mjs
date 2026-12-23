@@ -3,6 +3,7 @@
 // düğmesinin çıkmaması, silme sonrası "Geri al" çubuğunun gerçekten geri yazması,
 // aria-live bölgelerinin duyuru alması, ortak diyalogun odak döngüsü.
 // Kullanım: node scripts/verify-a11y.mjs   (audit:all'a dahil değildir)
+import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname, dirname } from "node:path";
@@ -21,7 +22,7 @@ const MIME = {
 const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent((req.url || "/").split("?")[0]).replace(/^\//, "") || "index.html";
   try {
-    const f = join(SERVE, p);
+    const f = insideRoot(SERVE, p);
     const buf = await readFile(f);
     res.writeHead(200, { "content-type": MIME[extname(f)] || "application/octet-stream" });
     res.end(buf);

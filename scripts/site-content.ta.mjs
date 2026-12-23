@@ -35,7 +35,7 @@ export const ta = {
     "eyebrow": "உள்ளூர்-முதன்மை ஸ்மார்ட் வீடு",
     "h1a": "உங்கள் வீடு.",
     "h1b": "அமைதியாக உங்கள் கட்டுப்பாட்டில்.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "உங்கள் விளக்குகள், குளிர்சாதனம், திரைச்சீலைகள், சென்சார்களுக்கான ஒரே ஒருங்கிணைந்த அமைப்பு — உங்கள் சொந்த உள்ளூர் நெட்வொர்க்கில் உள்ள சாதனங்களுடன் நேரடியாகப் பேசுகிறது. விரைவான தானியக்கம், நேரடி மின் அளவீடு, உங்கள் LAN-க்குள்ளேயே இருக்கும் கட்டுப்பாடு.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ta = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "நேரடியாகப் பதிவிறக்கும் Windows .exe மற்றும் macOS .dmg/.zip கோப்புகள் கையொப்பமிடப்படாதவை, எனவே Windows SmartScreen அல்லது macOS Gatekeeper எச்சரிக்கை காட்டலாம் — வெளியிடப்பட்ட SHA-256 மூலம் பதிவிறக்கங்களைச் சரிபார்க்கலாம்."
   },
   "faq": {
     "heading": "முக்கியமான கேள்விகள், பதில்களுடன்.",
     "items": [
       [
         "NEXUS முழுவதுமாக என் உள்ளூர் நெட்வொர்க்கில் இயங்குகிறதா?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "ஆம். NEXUS கண்டிப்பான உள்ளூர்-முதன்மைக் கட்டமைப்பில் உருவாக்கப்பட்டுள்ளது. உங்கள் சாதனங்கள், அறைகள், காட்சிகள், சென்சார் தரவு ஆகியவை உங்கள் வீட்டுக் கருவிகளிலேயே நேரடியாகச் செயலாக்கப்படுகின்றன. ஆதரிக்கப்படும் சாதனக் கட்டளைகள் தயாரிப்பாளரின் கிளவுட் வழியாக அல்ல, உங்கள் LAN வழியாகச் செல்கின்றன. உள்நுழைந்தால் அமைப்புகள் எல்லாத் திரைகளிலும் பாதுகாப்பாக ஒத்திசைக்கப்படும்."
       ],
       [
         "NEXUS-ஐ நிறுவ வேண்டுமா, அல்லது உலாவியில் இயங்குமா?",
@@ -300,7 +300,7 @@ export const ta = {
       ],
       [
         "நிறுவியை இயக்கும்போது Windows ஏன் எச்சரிக்கிறது?",
-        "Microsoft Store-ல் இருந்து நிறுவுங்கள், இந்த எச்சரிக்கையைப் பார்க்க மாட்டீர்கள்: Microsoft சான்றளிப்பின் போது அந்தத் தொகுப்பில் கையொப்பமிட்டு, புதுப்பிப்புகளை Store வழியாக வழங்குகிறது. நேரடி .exe பதிவிறக்கம் இன்னும் வணிகச் சான்றிதழுடன் கையொப்பமிடப்படவில்லை, எனவே SmartScreen “தெரியாத வெளியீட்டாளர்” எனக் காட்டலாம். இயக்குவதற்கு முன் பதிவிறக்கப் பிரிவில் பட்டியலிடப்பட்ட சரிபார்ப்புத் தொகைகளுடன் கோப்பை ஒப்பிடலாம். எங்கள் குறியீடு கையொப்பமிடல் கொள்கை தளத்தின் அடிக்குறிப்பில் இணைக்கப்பட்டுள்ளது."
+        "நேரடி .exe பதிவிறக்கம் இன்னும் வணிகச் சான்றிதழுடன் கையொப்பமிடப்படவில்லை, எனவே SmartScreen “தெரியாத வெளியீட்டாளர்” எனக் காட்டலாம். இயக்குவதற்கு முன் பதிவிறக்கப் பிரிவில் பட்டியலிடப்பட்ட சரிபார்ப்புத் தொகைகளுடன் கோப்பை ஒப்பிடலாம். எங்கள் குறியீடு கையொப்பமிடல் கொள்கை தளத்தின் அடிக்குறிப்பில் இணைக்கப்பட்டுள்ளது."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const ta = {
     "linksTitle": "பயனுள்ள இணைப்புகள்"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "உங்கள் முழு ஸ்மார்ட் வீட்டையும் உள்ளூர் நெட்வொர்க் வழியாக நேரடியாகக் கட்டுப்படுத்துங்கள் — எந்தத் தயாரிப்பாளருக்கும் கட்டுப்படாமல். சாதனக் கட்டளைகள் உங்கள் LAN-லேயே இருக்கும்.",
     "product": "தயாரிப்பு",
     "productLinks": [
       [

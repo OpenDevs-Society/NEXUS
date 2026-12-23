@@ -35,7 +35,7 @@ export const my = {
     "eyebrow": "အခြေခံ အရင်းအမြစ် အစိတ်အပိုင်း စမတ်အိမ်",
     "h1a": "သင့်အိမ်",
     "h1b": "စိတ်ချမ်းသာစွာထိန်းချုပ်နိုင်ပါသည်",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "မီးများ၊ အပူချိန်၊ လိုက်ကာများနှင့် အာရုံခံကိရိယာများအတွက် တစ်ခုတည်းသော စနစ် — သင့်ကိုယ်ပိုင် ဒေသတွင်းကွန်ရက်ရှိ စက်များနှင့် တိုက်ရိုက်ဆက်သွယ်သည်။ မြန်ဆန်သော အလိုအလျောက်လုပ်ဆောင်ချက်များ၊ လျှပ်စစ်သုံးစွဲမှုကို တိုက်ရိုက်တိုင်းတာခြင်းနှင့် သင့် LAN အတွင်း၌သာ ရှိနေသော ထိန်းချုပ်မှု။",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const my = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "တိုက်ရိုက်ဒေါင်းလုဒ်လုပ်သော Windows .exe နှင့် macOS .dmg/.zip ဖိုင်များတွင် လက်မှတ်မထိုးထားသဖြင့် Windows SmartScreen သို့မဟုတ် macOS Gatekeeper က သတိပေးချက် ပြနိုင်သည် — ထုတ်ပြန်ထားသော SHA-256 ဖြင့် ဒေါင်းလုဒ်ကို စစ်ဆေးနိုင်သည်။"
   },
   "faq": {
     "heading": "အရေးကြီးသော မေးခွန်းများနှင့် အဖြေများ။",
     "items": [
       [
         "NEXUS သည် ကျွန်ုပ်၏ ဒေသတွင်းကွန်ရက်ပေါ်တွင်သာ လုံးဝ လည်ပတ်ပါသလား?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "ဟုတ်ပါသည်။ NEXUS ကို ဒေသတွင်းကွန်ရက်ကို ဦးစားပေးသော တည်ဆောက်ပုံဖြင့် ဖန်တီးထားသည်။ သင့်စက်များ၊ အခန်းများ၊ မြင်ကွင်းများနှင့် အာရုံခံဒေတာများကို သင့်အိမ်ရှိ စက်ပစ္စည်းပေါ်တွင် တိုက်ရိုက်လုပ်ဆောင်သည်။ ပံ့ပိုးထားသော စက်အမိန့်များသည် ထုတ်လုပ်သူ၏ cloud မဟုတ်ဘဲ သင့် LAN မှတစ်ဆင့် သွားသည်။ အကောင့်ဝင်ခြင်းဖြင့် ဆက်တင်များကို မျက်နှာပြင်အားလုံးတွင် လုံခြုံစွာ ထပ်တူပြုသည်။"
       ],
       [
         "ကျွန်ုပ် NEXUS ကို ထည့်သွင်းဆော့ဖ်ဝဲ လိုအပ်ပါသလား၊ သို့မဟုတ် ဘရိုက်ဇာတွင် လည်ပတ်နိုင်ပါသလား?",
@@ -300,7 +300,7 @@ export const my = {
       ],
       [
         "ထည့်သွင်းကိရိယာကို ဖွင့်လိုက်သောအခါ Windows က အဘယ်ကြောင့် သတိပေးသလဲ?",
-        "Microsoft Store မှာ install လုပ်မယ်ဆိုရင် ဒီ သတိပေးမှုကို မတွေ့ရတော့ပါဘူး။ Microsoft က certification လုပ်စဉ်အတွင်း အဲဒီ package ကို လက်မှတ်ထိုးပြီး Store မှတဆင့် updates ပေးပါတယ်။ တိုက်ရိုက် .exe download ကိုတော့ commercial certificate နဲ့ လက်မှတ်မထိုးသေးသဖြင့် SmartScreen က “unknown publisher” ပြနိုင်ပါတယ်။ သင် run မလုပ်မီ downloads အပိုင်းမှာ ဖော်ပြထားတဲ့ checksums နဲ့ ဖိုင်ကို နှိုင်းယှဉ်နိုင်ပါတယ်။ ကျွန်တော်တို့ရဲ့ code signing မူဝါဒကို site footer မှာ link ထည့်ထားပါတယ်။"
+        "တိုက်ရိုက် .exe download ကိုတော့ commercial certificate နဲ့ လက်မှတ်မထိုးသေးသဖြင့် SmartScreen က “unknown publisher” ပြနိုင်ပါတယ်။ သင် run မလုပ်မီ downloads အပိုင်းမှာ ဖော်ပြထားတဲ့ checksums နဲ့ ဖိုင်ကို နှိုင်းယှဉ်နိုင်ပါတယ်။ ကျွန်တော်တို့ရဲ့ code signing မူဝါဒကို site footer မှာ link ထည့်ထားပါတယ်။"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const my = {
     "linksTitle": "အသုံးဝင်သောလင့်များ"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "သင့်စမတ်အိမ်တစ်ခုလုံးကို ဒေသတွင်းကွန်ရက်မှ တိုက်ရိုက်ထိန်းချုပ်ပါ — ထုတ်လုပ်သူတစ်ဦးတည်းနှင့် ချည်နှောင်မခံရဘဲ။ စက်အမိန့်များသည် သင့် LAN အတွင်း၌သာ ရှိသည်။",
     "product": "ထုတ်ကုန်",
     "productLinks": [
       [

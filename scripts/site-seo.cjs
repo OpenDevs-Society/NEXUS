@@ -9,7 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = process.argv[2];
-const BASE = "https://nexus-ai.app";
+const BASE = "https://nexus-smarthome.pages.dev";
 const TODAY = "2026-10-25";
 const SUPPORT_EMAIL = "nexus.smarthome.app@gmail.com";
 
@@ -91,9 +91,9 @@ function stripTags(s) {
   return s
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&rsquo;/g, "’")
+    .replace(/&amp;/g, "&") // en son: "&amp;quot;" iki kez çözülmesin
     .replace(/\s+/g, " ")
     .trim();
 }

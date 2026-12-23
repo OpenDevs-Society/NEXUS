@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = process.argv[2];
-const APP_PLUS = "https://nexus-ai.app/#downloads";
+const APP_PLUS = "https://nexus-smarthome.pages.dev/#downloads";
 const check = '<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>';
 const list = (items) =>
   '<ul class="feature-list">\n' +
@@ -185,8 +185,8 @@ const FREE_FAMILY = {
     ],
     family: [
       "Everything in NEXUS+",
-      "One subscription shared by up to 6 household members (coming soon)",
-      "Shared NEXUS AI credits for the household (coming soon)",
+      "One subscription shared by your household",
+      "Shared NEXUS AI replies for the household",
       "Per-member permissions: already free in the app",
     ],
   },
@@ -236,8 +236,8 @@ const PLANS_V2 = {
       stat: ["Household members", "Up to 6 · coming soon"],
       items: [
         "Everything in NEXUS+",
-        "One subscription shared by up to 6 household members (coming soon)",
-        "Shared NEXUS AI credits for the household (coming soon)",
+        "One subscription shared by your household",
+        "Shared NEXUS AI replies for the household",
         "Per-member permissions: already free in the app",
       ],
     },

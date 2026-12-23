@@ -486,8 +486,8 @@ function withEnglishFallback(obj) {
 // Çeviriler yalnızca kolaylık içindir; her dosyadaki labels.notice bunu belgenin altında belirtir ve
 // anlaşmazlıkta Türkçe/İngilizce sürüm geçerlidir. Dosyası olmayan dil İngilizceye düşer.
 const LABELS = {
-  tr: { updated: "Son güncelleme", operatedBy: "İşleten", footer: "Bu belge nexus-ai.app adresindeki yürürlükteki metinle birlikte okunur.", notice: "" },
-  en: { updated: "Last updated", operatedBy: "Operated by", footer: "This document is read together with the current text at nexus-ai.app.", notice: "" },
+  tr: { updated: "Son güncelleme", operatedBy: "İşleten", footer: "Bu belge nexus-smarthome.pages.dev adresindeki yürürlükteki metinle birlikte okunur.", notice: "" },
+  en: { updated: "Last updated", operatedBy: "Operated by", footer: "This document is read together with the current text at nexus-smarthome.pages.dev.", notice: "" },
 };
 (function loadTranslations() {
   const fs = require("fs");

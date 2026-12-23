@@ -35,7 +35,7 @@ export const el = {
     "eyebrow": "Έξυπνο σπίτι με προτεραιότητα στο τοπικό δίκτυο",
     "h1a": "Το σπίτι σας.",
     "h1b": "Ήσυχα υπό τον έλεγχό σας.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Ένα ενιαίο οικοσύστημα για φώτα, κλιματισμό, ρολά και αισθητήρες — επικοινωνεί απευθείας με τις συσκευές στο δικό σας τοπικό δίκτυο. Άμεσοι αυτοματισμοί, ζωντανή μέτρηση ισχύος και έλεγχος που μένει στο LAN σας.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const el = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Τα αρχεία Windows .exe και macOS .dmg/.zip άμεσης λήψης δεν είναι υπογεγραμμένα, οπότε το Windows SmartScreen ή το macOS Gatekeeper μπορεί να εμφανίσουν προειδοποίηση — μπορείτε να επαληθεύσετε τις λήψεις με τα δημοσιευμένα αθροίσματα SHA-256."
   },
   "faq": {
     "heading": "Οι σημαντικές ερωτήσεις, απαντημένες.",
     "items": [
       [
         "Λειτουργεί το NEXUS αποκλειστικά στο τοπικό μου δίκτυο;",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Ναι. Το NEXUS βασίζεται σε αυστηρά τοπική αρχιτεκτονική. Οι συσκευές, τα δωμάτια, οι σκηνές και τα δεδομένα των αισθητήρων επεξεργάζονται απευθείας στον δικό σας οικιακό εξοπλισμό. Οι υποστηριζόμενες εντολές περνούν από το LAN σας και όχι από το cloud κατασκευαστή. Η σύνδεση συγχρονίζει με ασφάλεια τις ρυθμίσεις σας σε όλες τις οθόνες."
       ],
       [
         "Πρέπει να εγκαταστήσω το NEXUS ή λειτουργεί στο πρόγραμμα περιήγησης;",
@@ -300,7 +300,7 @@ export const el = {
       ],
       [
         "Γιατί το Windows με προειδοποιεί όταν τρέχω τον εγκαταστάτη;",
-        "Εγκαταστήστε από το Microsoft Store και δεν θα δείτε αυτήν την προειδοποίηση: Η Microsoft υπογράφει το πακέτο κατά την πιστοποίηση και παρέχει ενημερώσεις μέσω του Store. Η άμεση λήψη του .exe δεν έχει ακόμη υπογραφεί με εμπορικό πιστοποιητικό, οπότε το SmartScreen ενδέχεται να εμφανίσει “άγνωστος εκδότης”. Μπορείτε να συγκρίνετε το αρχείο με τα checksums που αναγράφονται στην ενότητα λήψεων πριν το εκτελέσετε. Η πολιτική υπογραφής κώδικά μας είναι συνδεδεμένη από το υποσέλιδο της ιστοσελίδας."
+        "Η άμεση λήψη του .exe δεν έχει ακόμη υπογραφεί με εμπορικό πιστοποιητικό, οπότε το SmartScreen ενδέχεται να εμφανίσει “άγνωστος εκδότης”. Μπορείτε να συγκρίνετε το αρχείο με τα checksums που αναγράφονται στην ενότητα λήψεων πριν το εκτελέσετε. Η πολιτική υπογραφής κώδικά μας είναι συνδεδεμένη από το υποσέλιδο της ιστοσελίδας."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const el = {
     "linksTitle": "Χρήσιμα links"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Ελέγξτε όλο το έξυπνο σπίτι σας απευθείας μέσω του τοπικού δικτύου — χωρίς δέσμευση σε κατασκευαστή. Οι εντολές συσκευών μένουν στο LAN σας.",
     "product": "Προϊόν",
     "productLinks": [
       [

@@ -35,7 +35,7 @@ export const cs = {
     "eyebrow": "Chytrá domácnost nejdřív lokálně",
     "h1a": "Váš domov.",
     "h1b": "Nenápadně pod vaší kontrolou.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Jeden sjednocený ekosystém pro světla, klima, rolety a senzory — komunikuje přímo se zařízeními ve vaší místní síti. Pohotové automatizace, živé měření příkonu a ovládání, které zůstává ve vaší LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const cs = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Přímo stahované soubory Windows .exe a macOS .dmg/.zip nejsou podepsané, takže Windows SmartScreen nebo macOS Gatekeeper mohou zobrazit varování — stažené soubory si můžete ověřit zveřejněnými kontrolními součty SHA-256."
   },
   "faq": {
     "heading": "Důležité otázky, jasné odpovědi.",
     "items": [
       [
         "Funguje NEXUS celý v mé místní síti?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Ano. NEXUS stojí na důsledně lokální architektuře. Vaše zařízení, místnosti, scény a data ze senzorů se zpracovávají přímo na vašem domácím hardwaru. Příkazy podporovaným zařízením putují vaší LAN, ne cloudem výrobce. Přihlášení bezpečně synchronizuje nastavení na všech vašich obrazovkách."
       ],
       [
         "Musím NEXUS instalovat, nebo běží v prohlížeči?",
@@ -300,7 +300,7 @@ export const cs = {
       ],
       [
         "Proč mě Windows při spuštění instalátoru varuje?",
-        "Nainstalujte z Microsoft Store a toto varování neuvidíte: Microsoft tento balíček podepisuje při certifikaci a aktualizace doručuje přes Store. Přímé stažení .exe zatím není podepsáno komerčním certifikátem, takže SmartScreen může zobrazit „neznámý vydavatel“. Před spuštěním můžete soubor porovnat s kontrolními součty uvedenými v části Stažení. Naše zásady podepisování kódu jsou odkazovány v patičce webu."
+        "Přímé stažení .exe zatím není podepsáno komerčním certifikátem, takže SmartScreen může zobrazit „neznámý vydavatel“. Před spuštěním můžete soubor porovnat s kontrolními součty uvedenými v části Stažení. Naše zásady podepisování kódu jsou odkazovány v patičce webu."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const cs = {
     "linksTitle": "Užitečné odkazy"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Ovládejte celou chytrou domácnost přímo přes místní síť — bez závislosti na výrobci. Příkazy zařízením zůstávají ve vaší LAN.",
     "product": "Produkt",
     "productLinks": [
       [

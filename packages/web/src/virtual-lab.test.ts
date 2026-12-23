@@ -51,7 +51,8 @@ async function startDevice(handler: LabHandler): Promise<LabServer> {
       await handler(item, res);
     } catch (error) {
       if (!res.headersSent) res.writeHead(500, { "content-type": "application/json" });
-      res.end(JSON.stringify({ error: String(error) }));
+      console.error(error);
+      res.end(JSON.stringify({ error: "lab handler failed" }));
     }
   });
   await new Promise<void>((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));

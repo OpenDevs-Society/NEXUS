@@ -35,7 +35,7 @@ export const te = {
     "eyebrow": "స్థానిక-ముఖ్యమైన స్మార్ట్ హోమ్",
     "h1a": "మీ ఇల్లు.",
     "h1b": "నువ్వే క్షణికంగా నియంత్రణలో ఉండి.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "మీ లైట్లు, వాతావరణ నియంత్రణ, కర్టెన్లు, సెన్సర్ల కోసం ఒకే ఏకీకృత వ్యవస్థ — మీ సొంత లోకల్ నెట్‌వర్క్‌లోని పరికరాలతో నేరుగా మాట్లాడుతుంది. వేగవంతమైన ఆటోమేషన్, ప్రత్యక్ష విద్యుత్ కొలత, మీ LAN లోనే ఉండే నియంత్రణ.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const te = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "నేరుగా డౌన్‌లోడ్ చేసే Windows .exe, macOS .dmg/.zip ఫైళ్లకు సంతకం లేదు, కాబట్టి Windows SmartScreen లేదా macOS Gatekeeper హెచ్చరిక చూపవచ్చు — ప్రచురించిన SHA-256 చెక్‌సమ్‌లతో డౌన్‌లోడ్‌లను సరిచూడవచ్చు."
   },
   "faq": {
     "heading": "ప్రధానమైన ప్రశ్నలు, సమాధానాలు.",
     "items": [
       [
         "NEXUS పూర్తిగా నా లోకల్ నెట్‌వర్క్‌లో పనిచేస్తుందా?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "అవును. NEXUS కచ్చితమైన లోకల్-ఫస్ట్ నిర్మాణంపై రూపొందింది. మీ పరికరాలు, గదులు, సీన్లు, సెన్సర్ డేటా నేరుగా మీ ఇంటి హార్డ్‌వేర్‌లోనే ప్రాసెస్ అవుతాయి. మద్దతున్న పరికరాల ఆదేశాలు తయారీదారు క్లౌడ్ ద్వారా కాకుండా మీ LAN ద్వారా వెళ్తాయి. సైన్ ఇన్ చేస్తే మీ సెట్టింగ్‌లు అన్ని స్క్రీన్లలో సురక్షితంగా సింక్ అవుతాయి."
       ],
       [
         "నేను NEXUS ను ఇన్‌స్టాల్ చేయాలా, లేక అది బ్రౌజర్‌లో నడుస్తుందా?",
@@ -300,7 +300,7 @@ export const te = {
       ],
       [
         "ఇన్‌స్టాలర్ నడిపినప్పుడు Windows నన్ను ఎందుకు హెచ్చరిస్తుంది?",
-        "Microsoft Store నుండి ఇన్‌స్టాల్ చేసినట్లయితే, మీరు ఈ హెచ్చరికను చూడరు: Microsoft ఆ ప్యాకేజీని సర్టిఫికేషన్ సమయంలో సైన్ చేస్తుంది మరియు అప్‌డేట్లను Store ద్వారా అందిస్తుంది. డైరెక్ట్ .exe డౌన్‌లోడ్ ఇంకా కమర్షియల్ సర్టిఫికేట్‌తో సైన్ చేయబడలేదు, కాబట్టి SmartScreen 'తెలియని ప్రచురకర్త' చూపించవచ్చు. దాన్ని চালించకముందు డౌన్‌లోడ్స్ విభాగంలో చూపించిన చెక్సుమ్‌లతో ఫైల్ను పోల్చుకోవచ్చు. మన కోడ్ సైన్ విధానాన్ని సైట్ ఫుటర్ నుండి లింక్ చేయబడి ఉంది."
+        "డైరెక్ట్ .exe డౌన్‌లోడ్ ఇంకా కమర్షియల్ సర్టిఫికేట్‌తో సైన్ చేయబడలేదు, కాబట్టి SmartScreen 'తెలియని ప్రచురకర్త' చూపించవచ్చు. దాన్ని চালించకముందు డౌన్‌లోడ్స్ విభాగంలో చూపించిన చెక్సుమ్‌లతో ఫైల్ను పోల్చుకోవచ్చు. మన కోడ్ సైన్ విధానాన్ని సైట్ ఫుటర్ నుండి లింక్ చేయబడి ఉంది."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const te = {
     "linksTitle": "ప్రాక్టికల్ లింకులు"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "మీ స్మార్ట్ హోమ్ మొత్తాన్ని లోకల్ నెట్‌వర్క్ ద్వారా నేరుగా నియంత్రించండి — ఏ తయారీదారుకూ కట్టుబడకుండా. పరికర ఆదేశాలు మీ LAN లోనే ఉంటాయి.",
     "product": "ఉత్పత్తి",
     "productLinks": [
       [

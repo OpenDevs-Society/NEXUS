@@ -196,5 +196,8 @@
   "Ask NEXUS AI to set scenes and answer in plain language": "از NEXUS AI بخواهید صحنه‌ها را تنظیم کند و به زبان ساده پاسخ دهد",
   "One account, valid on every device": "یک حساب، معتبر روی همه دستگاه‌ها",
   "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)": "Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)",
-  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN."
+  "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.": "Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.",
+  "Search languages…": "جستجوی زبان‌ها…",
+  "NEXUS Family: NEXUS+ features and 2,000 AI replies a month shared by your household, {0} a year with a 7-day free trial. Bought inside the app.": "NEXUS Family: امکانات NEXUS+‎ و ۲۰۰۰ پاسخ مشترک هوش مصنوعی در ماه، سالانه {0} با ۷ روز دوره آزمایشی رایگان. خرید از داخل برنامه انجام می‌شود.",
+  "All languages": "همه زبان‌ها"
 }

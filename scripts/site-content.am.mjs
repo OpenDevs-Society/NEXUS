@@ -35,7 +35,7 @@ export const am = {
     "eyebrow": "በአካባቢ የሚጀምር ብልጥ ቤት",
     "h1a": "ቤትዎ።",
     "h1b": "በጸጥታ በእጅዎ።",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ለመብራቶችዎ፣ ለአየር ሁኔታ፣ ለመጋረጃዎችና ለዳሳሾች አንድ የተዋሃደ ሥርዓት — በራስዎ የአካባቢ አውታረ መረብ ላይ ካሉ መሣሪያዎች ጋር በቀጥታ ይነጋገራል። ፈጣን አውቶማቲክ ሥራዎች፣ ቀጥታ የኃይል ልኬት እና በእርስዎ LAN ውስጥ የሚቆይ ቁጥጥር።",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const am = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "በቀጥታ የሚወርዱት የWindows .exe እና የmacOS .dmg/.zip ፋይሎች ስላልተፈረሙ Windows SmartScreen ወይም macOS Gatekeeper ማስጠንቀቂያ ሊያሳዩ ይችላሉ — የወረዱትን በታተሙት SHA-256 ቼክሰሞች ማረጋገጥ ይችላሉ።"
   },
   "faq": {
     "heading": "አስፈላጊ ጥያቄዎች፣ ተመልሰዋል።",
     "items": [
       [
         "NEXUS ሙሉ በሙሉ በአካባቢ አውታረ መረቤ ላይ ይሠራል?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "አዎ። NEXUS የተገነባው ጥብቅ በሆነ የአካባቢ-ቅድሚያ ንድፍ ላይ ነው። መሣሪያዎችዎ፣ ክፍሎችዎ፣ ትዕይንቶችዎ እና የዳሳሽ መረጃዎ በቀጥታ በራስዎ የቤት ሃርድዌር ላይ ይሠራሉ። የሚደገፉ የመሣሪያ ትዕዛዞች የሚጓዙት በእርስዎ LAN እንጂ በአምራች ክላውድ አይደለም። መግባት ቅንብሮችዎን በሁሉም ማያ ገጾችዎ ላይ ደህንነቱ በተጠበቀ ሁኔታ ያመሳስላል።"
       ],
       [
         "NEXUSን መጫን አለብኝ ወይስ በአሳሽ ውስጥ ይሠራል?",
@@ -300,7 +300,7 @@ export const am = {
       ],
       [
         "መጫኛውን ሳስኬድ Windows ለምን ያስጠነቅቀኛል?",
-        "ከMicrosoft Store ይጫኑ እና ይህን ማስጠንቀቂያ አያዩም፦ Microsoft ያንን ጥቅል በሰርተፊኬሽን ወቅት ይፈርማል እና ዝማኔዎችን በStore ያደርሳል። ቀጥተኛው .exe ማውረድ እስካሁን በንግድ ሰርተፊኬት አልተፈረመም፣ ስለዚህ SmartScreen “ያልታወቀ አሳታሚ” ሊያሳይ ይችላል። ከማስኬድዎ በፊት ፋይሉን በውርዶች ክፍል ከተዘረዘሩት ቼክሰሞች ጋር ማወዳደር ይችላሉ። የኮድ ፊርማ ፖሊሲያችን ከጣቢያው ግርጌ ተያይዟል።"
+        "ቀጥተኛው .exe ማውረድ እስካሁን በንግድ ሰርተፊኬት አልተፈረመም፣ ስለዚህ SmartScreen “ያልታወቀ አሳታሚ” ሊያሳይ ይችላል። ከማስኬድዎ በፊት ፋይሉን በውርዶች ክፍል ከተዘረዘሩት ቼክሰሞች ጋር ማወዳደር ይችላሉ። የኮድ ፊርማ ፖሊሲያችን ከጣቢያው ግርጌ ተያይዟል።"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const am = {
     "linksTitle": "ተግባራዊ አገናኞች"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "መላውን ዘመናዊ ቤትዎን በአካባቢ አውታረ መረብዎ በቀጥታ ይቆጣጠሩ — ከአንድ አምራች ጋር ሳይታሰሩ። የመሣሪያ ትዕዛዞች በእርስዎ LAN ውስጥ ይቆያሉ።",
     "product": "ምርት",
     "productLinks": [
       [

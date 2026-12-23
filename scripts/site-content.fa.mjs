@@ -35,7 +35,7 @@ export const fa = {
     "eyebrow": "خانه هوشمند با رویکرد اول محلی",
     "h1a": "خانه شما.",
     "h1b": "آرام، در کنترل شما.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "یک زیست‌بوم یکپارچه برای چراغ‌ها، دما، پرده‌ها و حسگرها — مستقیماً با دستگاه‌های شبکهٔ محلی خودتان گفتگو می‌کند. اتوماسیون‌های سریع، اندازه‌گیری زندهٔ توان و کنترلی که داخل شبکهٔ محلی شما می‌ماند.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const fa = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "فایل‌های Windows ‎.exe و macOS ‎.dmg/.zip که مستقیم دانلود می‌شوند امضا نشده‌اند، بنابراین ممکن است Windows SmartScreen یا macOS Gatekeeper هشدار نشان دهد — می‌توانید دانلودها را با مقادیر SHA-256 منتشرشده بررسی کنید."
   },
   "faq": {
     "heading": "پرسش‌های مهم، با پاسخ.",
     "items": [
       [
         "آیا NEXUS کاملاً روی شبکه محلی من کار می‌کند؟",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "بله. NEXUS بر پایهٔ معماری کاملاً محلی ساخته شده است. دستگاه‌ها، اتاق‌ها، صحنه‌ها و داده‌های حسگر شما مستقیماً روی سخت‌افزار خانهٔ خودتان پردازش می‌شوند. فرمان‌های دستگاه‌های پشتیبانی‌شده از شبکهٔ محلی شما عبور می‌کنند، نه از ابر سازنده. ورود به حساب، تنظیمات شما را به‌صورت امن در همهٔ صفحه‌نمایش‌ها همگام می‌کند."
       ],
       [
         "آیا باید NEXUS را نصب کنم یا در مرورگر اجرا می‌شود؟",
@@ -300,7 +300,7 @@ export const fa = {
       ],
       [
         "چرا Windows هنگام اجرای نصب‌کننده هشدار می‌دهد؟",
-        "از Microsoft Store نصب کنید و این هشدار را نخواهید دید: مایکروسافت آن بسته را هنگام گواهی‌دهی امضا می‌کند و به‌روزرسانی‌ها را از طریق Store می‌رساند. دانلود مستقیم .exe هنوز با گواهی تجاری امضا نشده است، بنابراین SmartScreen ممکن است «ناشر ناشناس» نشان دهد. پیش از اجرا می‌توانید فایل را با چک‌سام‌های فهرست‌شده در بخش دانلودها مقایسه کنید. سیاست امضای کد ما در پاورقی سایت پیوند شده است."
+        "دانلود مستقیم .exe هنوز با گواهی تجاری امضا نشده است، بنابراین SmartScreen ممکن است «ناشر ناشناس» نشان دهد. پیش از اجرا می‌توانید فایل را با چک‌سام‌های فهرست‌شده در بخش دانلودها مقایسه کنید. سیاست امضای کد ما در پاورقی سایت پیوند شده است."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const fa = {
     "linksTitle": "پیوندهای کاربردی"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "کل خانهٔ هوشمند خود را مستقیماً از طریق شبکهٔ محلی کنترل کنید — بدون وابستگی به یک سازنده. فرمان‌های دستگاه در شبکهٔ محلی شما می‌مانند.",
     "product": "محصول",
     "productLinks": [
       [

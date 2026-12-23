@@ -2,6 +2,11 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Işık": "Luz", // EN: Light
+    "Kilit": "Cerradura", // EN: Lock
+    "Medya": "Multimedia", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Añade un dispositivo y colócalo en una habitación, y las escenas de esa habitación aparecerán aquí.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Asigna una habitación a dispositivos como luces, cortinas o aire acondicionado, y sus escenas aparecerán aquí.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Français": "francés", // EN: French
     "Test bildirimi": "Notificación de prueba", // EN: Test notification
     "NEXUS kanal denemesi — bunu görüyorsan kanal çalışıyor.": "Prueba del canal NEXUS: si ves esto, el canal está funcionando.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2272,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sensör veya cihaz verisi olmadan sağlık skoru üretmiyoruz.": "No generamos una puntuación de salud sin datos del sensor o del dispositivo.", // EN: We don't produce a health score without sensor or device data.
     "Sensörler bir tehlike algıladığında": "Cuando los sensores detectan un peligro", // EN: When sensors detect a hazard
     "Servis bağlandığında yeni sürüm uyarıları gelsin.": "Reciba alertas de nuevas versiones una vez que el servicio esté conectado.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Volumen {0} %", // EN: Volume {0}%
     "Ses": "sonido", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Volumen 35% (modo nocturno)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Asistente de voz", // EN: Voice Assistant
@@ -2316,6 +2322,7 @@ window.NEXUS_LANG = {
     "Sorun mu yaşıyorsun?": "¿Tienes problemas?", // EN: Having trouble?
     "Soya Sütü Makinesi": "Fabricante de leche de soja", // EN: Soy Milk Maker
     "Soğuk": "genial", // EN: Cool
+    "Serinlet": "Refrescar", // EN: Cool down
     "Soğut": "genial", // EN: Cool
     "Spor Ekipmanları": "Equipamiento deportivo", // EN: Sports Equipment
     "Spor Test Ürünleri": "Productos de pruebas deportivas", // EN: Sports Testing Products

@@ -5,7 +5,7 @@
 # NEXUS — local-first smart home
 
 One app that talks to your devices **directly on your local network** — no hub, no
-vendor cloud, no subscription required. Windows · Linux · macOS · Android. iOS: sideload the unsigned IPA or build from source.
+vendor cloud, no subscription required (a free NEXUS account is). Windows · Linux · macOS · Android. iOS: sideload the unsigned IPA or build from source.
 
 > **House rule: the app never pretends.** Real device states, automations that
 > actually run, honest energy numbers. Anything not supported yet is clearly
@@ -16,11 +16,12 @@ vendor cloud, no subscription required. Windows · Linux · macOS · Android. iO
 - [Polski](docs/translations/README.pl.md) ([FAQ](docs/translations/FAQ.pl.md))
 
 <p align="center">
-  <img src="www/public/images/shots/en/home.png" width="200" alt="Home (mobile)"/>
-  <img src="www/public/images/shots/en/scenes.png" width="200" alt="Scenes (mobile)"/>
-  <img src="www/public/images/shots/en/energy.png" width="200" alt="Energy (mobile)"/>
-  <img src="www/public/images/shots/en/chat.png" width="200" alt="AI chat (mobile)"/>
+  <img src="docs/store/screenshots/en/01-home.png" width="420" alt="Home screen on desktop with devices and their live state"/>
+  <img src="docs/store/screenshots/en/02-light.png" width="420" alt="Light control: brightness, colour and tone"/>
+  <img src="docs/store/screenshots/en/05-leaving-home.png" width="420" alt="Leaving home summary: what is still on"/>
+  <img src="docs/store/screenshots/en/07-home-dark.png" width="420" alt="Home screen, dark theme"/>
 </p>
+<p align="center"><sub>Real app screens, connected to an official Home Assistant server running its built-in demo devices.</sub></p>
 
 ## Why NEXUS
 
@@ -61,26 +62,26 @@ with a navigation sidebar, tray mode and background automation worker:
 
 | Platform                         | Install                                                                                                                                                                                                                                                                           |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows x64 + arm64              | [Microsoft Store](https://apps.microsoft.com/detail/9NKF7SWW5RSN) (signed by Microsoft, updates via the Store), or the [direct installer](https://github.com/Enard52/nexus-releases/releases/latest) (auto-update built in)                                                       |
+| Windows x64 + arm64              | [Direct installer](https://github.com/Enard52/nexus-releases/releases/latest) (auto-update built in; unsigned, so SmartScreen may warn)                                                                                                                                           |
 | Linux x64 + ARM64 (Raspberry Pi) | AppImage + deb + rpm from the same releases page (`NEXUS-linux*`, `NEXUS-linux-arm64*`)                                                                                                                                                                                           |
 | Android                          | Signed APK from the same releases page                                                                                                                                                                                                                                            |
 | macOS                            | .dmg / .zip from the same releases page                                                                                                                                                                                                                                           |
 | iOS                              | Unsigned `.ipa` for sideloading with a free Apple ID (AltStore / Sideloadly), attached to a release when built; or build from source — see [docs/BUILD-ALL-PLATFORMS.md](docs/BUILD-ALL-PLATFORMS.md). Push notifications need a paid Apple account and are not available on iOS. |
-| Web                              | [nexus-ai.app](https://nexus-ai.app) — marketing site, account, downloads & billing                                                                                                                                                                                     |
+| Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — marketing site, account, downloads & billing                                                                                                                                                                     |
 
 ## Architecture (single source, three shells)
 
 ```
 src/app (single source)                generated copies — never edit by hand
-├─ nexus-*.html   64 screens  →  www/  (sync-www.mjs)        → same UI in desktop & Android
+├─ nexus-*.html   66 screens  →  www/  (sync-www.mjs)        → same UI in desktop & Android
 ├─ *.js (theme, data, device-    →  desktop/app (prepare-app)  → Electron (nexus:// protocol)
 │  controls, lan-connectors,     →  android assets (cap sync)  → Capacitor APK (signed)
 │  automation-engine.js)
 ├─ css/            design system + shell metrics (--nx-header-h/--nx-nav-h)
-├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-ai.app
+├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions + migrations (accounts, billing webhooks, invites)
 ├─ scripts/        build/verify tooling (measure-layout, verify-site, site-*, legal-pdf…)
-├─ packages/       unit-tested modules (vitest: 2700+ tests) — mirror & hygiene guards included
+├─ packages/       unit-tested modules (vitest: 2724 tests) — mirror & hygiene guards included
 └─ desktop/        Electron main/preload (tray mode, auto-update, automation worker)
 ```
 
@@ -102,7 +103,7 @@ pnpm test                              # full suite (unit + guard tests)
 node scripts/sync-www.mjs              # root → www
 node desktop/scripts/prepare-app.cjs   # → desktop/app
 npx cap sync android                   # → android (rebuild APK for release)
-npm run audit:ui                       # 63 screens × 4 device profiles audit
+npm run audit:ui                       # 66 screens × 4 device profiles audit
 npm run audit:i18n:coverage            # translation coverage gate
 ```
 

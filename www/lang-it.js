@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Rinfresca", // EN: Cool down
+    "Işık": "Luce", // EN: Light
+    "Kilit": "Serratura", // EN: Lock
+    "Medya": "Multimedia", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Aggiungi un dispositivo e mettilo in una stanza: le scene di quella stanza appariranno qui.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Assegna una stanza a dispositivi come luci, tende o climatizzatore: le scene di quella stanza appariranno qui.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "francese", // EN: French
     "Test bildirimi": "Notifica di prova", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "Test del canale NEXUS: se vedi questo, il canale funziona.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Non produciamo un punteggio sulla salute senza i dati dei sensori o del dispositivo.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Quando i sensori rilevano un pericolo", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Ricevi avvisi sulle nuove versioni una volta connesso il servizio.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Suono {0}%", // EN: Volume {0}%
     "Ses": "Suono", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Volume 35% (modalit\u00e0 notturna)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Assistente vocale", // EN: Voice Assistant

@@ -1,7 +1,7 @@
 // Basit sağlık denetimi: site, yapay zekâ çalışanı, Supabase ve son sürüm dosyaları cevap veriyor mu?
 // Kullanım: node scripts/check-health.mjs   (herhangi biri başarısızsa çıkış kodu 1)
 const CHECKS = [
-  ["Site", "https://nexus-ai.app/"],
+  ["Site", "https://nexus-smarthome.pages.dev/"],
   ["AI çalışanı", "https://nexus-ai.nexus-smarthome.workers.dev", [200, 204], "OPTIONS"],
   ["Supabase", "https://flbctyolowzcizwwzbke.supabase.co/auth/v1/health", [200, 401]],
   ["Sürüm: NEXUS-Setup.exe", "https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe"],

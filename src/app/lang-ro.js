@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Răcorește", // EN: Cool down
+    "Işık": "Lumină", // EN: Light
+    "Kilit": "Încuietoare", // EN: Lock
+    "Medya": "Media", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Adăugați un dispozitiv și puneți-l într-o cameră, iar scenele acelei camere vor apărea aici.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Atribuiți o cameră dispozitivelor precum lumini, draperii sau aer condiționat, iar scenele acelei camere vor apărea aici.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "francez", // EN: French
     "Test bildirimi": "Notificare de testare", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "Testul canalului NEXUS \u2014 dac\u0103 vede\u021bi acest lucru, canalul func\u021bioneaz\u0103.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Nu producem un scor de s\u0103n\u0103tate f\u0103r\u0103 date despre senzor sau dispozitiv.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "C\u00e2nd senzorii detecteaz\u0103 un pericol", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Primi\u021bi alerte de versiune nou\u0103 odat\u0103 ce serviciul este conectat.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Sunetul {0}%", // EN: Volume {0}%
     "Ses": "Sunetul", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Volum 35% (mod noapte)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Asistent vocal", // EN: Voice Assistant

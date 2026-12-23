@@ -213,7 +213,7 @@
   // Masaüstü (nexus://) ve Android (https://localhost) kendi adreslerine dönemez; site
   // belirteci yakalar ve oturumu açar. Eski web uygulaması adresi (nexus-web-jre.pages.dev)
   // kapatıldı; canlı site kullanılır.
-  var WEB_URL = "https://nexus-ai.app";
+  var WEB_URL = "https://nexus-smarthome.pages.dev";
 
   function isNativeApp() {
     try {
@@ -1420,10 +1420,15 @@
         body: JSON.stringify({ action: action === "cancel" ? "cancel" : "status" }),
       }).then(function (d) {
         var m = d && d.membership;
-        if (m && !m.ended && (m.plan === "Aylık" || m.plan === "Yıllık")) {
+        // Aile üyesinin kendi üyeliği yoktur; yetki ev sahibinden gelir, boş yanıtla silinmez.
+        if (!m && window.nexusGetItem && window.nexusGetItem("nexusPlusPlan") === "Aile") {
+          return pullEntitlement().then(function () { return d || { membership: null, payments: [] }; });
+        }
+        if (m && !m.ended && (m.plan === "Aylık" || m.plan === "Yıllık" || m.plan === "Aile")) {
           applyEntitlement({
             status: "active",
             plan: m.plan,
+            interval: m.interval,
             currency: m.currency,
             period_end: m.periodEnd || null,
             cancel_at_period_end: !!m.cancelAtPeriodEnd,
@@ -1462,13 +1467,15 @@
     if (row && row.status === "active" && (row.plan === "Aylık" || row.plan === "Yıllık" || row.plan === "Aile")) {
       set("nexusPlusPlan", row.plan);
       set("nexusPlusCurrency", row.currency === "USD" ? "USD" : "TRY");
+      if (row.interval) set("nexusPlusInterval", row.interval);
+      del("nexusPlusMember");
       if (row.period_end) set("nexusPlusEnd", row.period_end); else del("nexusPlusEnd");
       if (row.cancel_at_period_end) set("nexusPlusCancel", "1"); else del("nexusPlusCancel");
       // Ödeme yenileme sorunu: yetki sürer, kullanıcıya banner gösterilir (bkz. nexus-plus).
       if (row.past_due_at) set("nexusPlusPastDue", row.past_due_at); else del("nexusPlusPastDue");
       return { active: true, plan: row.plan, periodEnd: row.period_end || null, cancelAtPeriodEnd: !!row.cancel_at_period_end, pastDue: !!row.past_due_at };
     }
-    del("nexusPlusPlan"); del("nexusPlusEnd"); del("nexusPlusCancel"); del("nexusPlusCurrency"); del("nexusPlusPastDue");
+    del("nexusPlusPlan"); del("nexusPlusEnd"); del("nexusPlusCancel"); del("nexusPlusCurrency"); del("nexusPlusPastDue"); del("nexusPlusInterval"); del("nexusPlusMember");
     return { active: false, plan: "none" };
   }
 
@@ -1488,7 +1495,10 @@
           body: "{}",
         }).then(function (isFamily) {
           if (isFamily === true) {
-            if (window.nexusSetItem) window.nexusSetItem("nexusPlusPlan", "Aile");
+            if (window.nexusSetItem) {
+              window.nexusSetItem("nexusPlusPlan", "Aile");
+              window.nexusSetItem("nexusPlusMember", "1");
+            }
             return { active: true, plan: "Aile", family: true };
           }
           return applied;

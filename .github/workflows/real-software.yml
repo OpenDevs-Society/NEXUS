@@ -1,0 +1,62 @@
+name: Gerçek yazılım doğrulaması
+
+# NEXUS bağlayıcılarını resmi Home Assistant ve Mosquitto konteynerlerine karşı çalıştırır.
+# Fiziksel cihaz testi değildir (docs/HARDWARE-VERIFICATION.md).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1" # haftada bir: yeni Home Assistant sürümü bir şeyi bozarsa görünsün
+  push:
+    branches: [main]
+    paths:
+      - "src/app/lan-connectors.js"
+      - "src/app/lan-mqtt.js"
+      - "desktop/main.cjs"
+      - "scripts/verify-real-software.mjs"
+      - ".github/workflows/real-software.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MQTT_USER: nexus
+      MQTT_PASS: nexus-ci-only
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false # betik yalnızca Node yerleşiklerini kullanır; pnpm kurulmaz
+
+      - name: Mosquitto'yu başlat
+        run: |
+          mkdir -p ci-mqtt
+          printf 'listener 1883\nallow_anonymous false\npassword_file /mosquitto/config/passwd\n' > ci-mqtt/mosquitto.conf
+          docker run --rm -v "$PWD/ci-mqtt:/mosquitto/config" eclipse-mosquitto:2 \
+            mosquitto_passwd -b -c /mosquitto/config/passwd "$MQTT_USER" "$MQTT_PASS"
+          sudo chmod 644 ci-mqtt/passwd
+          docker run -d --name mqtt --network host -v "$PWD/ci-mqtt:/mosquitto/config" eclipse-mosquitto:2
+
+      - name: Home Assistant'ı başlat
+        run: |
+          mkdir -p ci-ha
+          printf '%s\n' 'homeassistant:' 'http:' 'api:' 'auth:' 'config:' 'onboarding:' 'frontend:' 'demo:' > ci-ha/configuration.yaml
+          docker run -d --name ha --network host -v "$PWD/ci-ha:/config" ghcr.io/home-assistant/home-assistant:stable
+          for i in $(seq 1 90); do
+            curl -fs http://127.0.0.1:8123/manifest.json > /dev/null && break
+            sleep 2
+          done
+          sleep 20
+
+      - name: NEXUS bağlayıcılarını doğrula
+        run: node scripts/verify-real-software.mjs
+
+      - name: Konteyner günlükleri
+        if: failure()
+        run: |
+          docker logs mqtt 2>&1 | tail -40
+          docker logs ha 2>&1 | grep -E "ERROR|WARNING|mqtt" | tail -80

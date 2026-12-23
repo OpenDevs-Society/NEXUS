@@ -2,24 +2,231 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
-## v1.0.62
+## v1.0.71
 
 ### 🐛 Fixed
-- pricing: USD aile fiyatlarındaki ondalık ayracı düzeltildi (`$134,99` → `$134.99`, `$17,99` → `$17.99`); Türkçe ondalık virgülü İngilizce arayüze sızıyordu
-- pricing: `nexus-plus.html` yedek fiyat tablosu kaldırıldı, fiyatlar tek kaynaktan (`cloud-sync.js` PRICES) geliyor; ilk boyama nötr placeholder ile yapılıyor ve kaynak yüklenmezse `undefined` yazmıyor
-- ios: `MARKETING_VERSION` 1.0 → 1.0.62, `CURRENT_PROJECT_VERSION` 1 → 10062; iOS derlemesi kendini yanlış sürümde bildiriyordu
-- a11y: 26 etiketsiz form alanına `aria-label` eklendi (WCAG 3.3.2); 5 yeni sözlük anahtarı (`Telefon numarası`, `Listeye ekle`, `Sohbet mesajı`, `Ev adı`, `Oda adı`)
+- make the home power buttons reach the device, show real state; store listing and screenshots
+- security: keep the Home Assistant token and Hue key in the encrypted store
+- lan: verify against real Home Assistant; fix the climate bridge and unsupported controls
+- i18n: translate the light, lock, media and room-scene texts in every language
+
+### 📚 Docs
+- fix the share images, use real-device screenshots in the README, refresh announcement drafts
+
+## v1.0.70
+
+### ✨ Added
+- site: show the paid NEXUS Family plan next to the free household features
+
+### 🐛 Fixed
+- security: close the last fixable CodeQL findings
+- security: resolve CodeQL code-scanning findings
+- site: do not promise a household size the app does not enforce
+
+### 🧩 Other
+- v1.0.70: security fixes, Family card wording, desktop lockfile
+
+## v1.0.69
+
+### 🧩 Other
+- v1.0.69: repair the desktop lockfile so 1.0.68 features ship on every platform
+
+## v1.0.68
+
+### 🐛 Fixed
+- correct trial length, finish site translations, phone menu and headings (#286)
+- billing: make the Family plan actually purchasable and manageable (#284)
 
 ### 🛠 Maintenance
-- sync: `sync-www.mjs` artık Android (`android/app/src/main/assets/public`) ve masaüstü (`desktop/app`) kabuklarını da aynalıyor; Android aynası `cap sync` toolchain'i olmadan güncel kalıyor
-- test: `repo-source.test.ts` desktop/android/ios kabukları için bayt özdeşlik bekçisi kazandı (5 → 8 test)
-- preview: `live-preview.mjs` açılışta bayat kabuk varsa uyarı basıyor
-- version: `bump-version.mjs` artık `ios/App/App.xcodeproj/project.pbxproj` dosyasını da güncelliyor ve commit listesine ekliyor
-- test: `version-consistency.test.ts` iOS `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` bekçisini kazandı
-- repo: `.gitignore`'a `dist-store/`, `desktop/matter-probe/`, `scripts/translation-manifest.json` eklendi
-- repo: yetim `nexus-panels.html` silindi (hiçbir yerden referanssız yönlendirme kabuğu); ekran sayısı bekçisi 67 → 66
-- repo: kök `package.json` sürümü `0.0.0` → `1.0.62`
-- worker: `automation-worker.html` sayfasına `viewport` meta'sı eklendi
+- deps: minor and patch updates (#285)
+- deps: apply the five pending updates and pin function search_path (#283)
+
+### 🧩 Other
+- v1.0.68: Family plan purchase, correct trial length, full site translations
+
+## v1.0.67
+
+### ✨ Added
+- site,ui: polish language selector, refresh Light/Dark phone mockup, remove contributor race, center sign-in icon, and finish scene/rail details
+- ui: elevate tablet layouts, desktop category filter tabs, chat fade, and isolated demo home preview
+
+### 🐛 Fixed
+- point the app and site back to nexus-smarthome.pages.dev (#282)
+
+### 📚 Docs
+- align repo links, homepage URL, test count, and completed tablet roadmap items
+
+### 🧩 Other
+- v1.0.67: release readiness - push fix, commercial pack SQL, language menu, fresh screenshots (#281)
+- chat: align new-chat action as bare icon beside history and settings
+- v1.0.66: full light/dark and multi-device UI polish, zero-void layouts, domain/trial consistency, and full test parity
+
+## v1.0.65
+
+### 🐛 Fixed
+- oauth: remove unescaped regex in loopback callback script (v1.0.65)
+
+## v1.0.64
+
+### 🐛 Fixed
+- desktop: match auth logo, verify OAuth loopback delivery, bump to v1.0.64
+
+### 🧩 Other
+- format repo-source and version-consistency tests with prettier
+
+## v1.0.63
+
+### ✨ Added
+- ui: finalize responsive desktop polish, opaque overlays, companion rail, onboarding & site sync
+- site: align platform claims with the published v1.0.62 assets
+
+### 🐛 Fixed
+- site: serve www/ in site-shots and refresh real TR/EN preview screenshots
+- akicilik: acilis sicramalarini onleyen boot kapisi, scan animasyonu ve sayfa gecis efekti
+- plus: NEXUS Family kartı masaüstünde kardeş kartlarla aynı genişlikte
+- hesap: hesap silme güvenliği — ev sahipliği kontrolü, e-posta anahtarlı abonelik, hatada auth hesabı korunur
+- brand/duzen: marka logosu tutarlılığı, PWA ikonları, akıcı genişlik ve alt CTA butonları
+- site: aktif dil rozetinde de paylasilan bayrak yerine kure
+- site: paylasilan bayraklarda dil secici karisikligini gider
+- sync: android ve masaustu kabuklarini da aynala, tam ayna bekcisi ekle
+- a11y: 26 etiketsiz form alanina aria-label, 5 yeni sozluk anahtari
+- ios: surum kaymasini kapat, bump-version ve bekci testine iOS ekle
+- pricing: USD aile fiyatlarinda ondalik ayraci ve tek fiyat kaynagi
+- ui: tur 7 - kullanici bulgulari toplu duzeltme
+- düzen/geçiş: ilk boyama sütun kısıtı, erken sidebar/pane-nav, her zaman görünür başlık, enerji sayfası boşlukları
+- tema/tutarlılık: koyu mod pastel çipler, AI avatarı, theme-color meta + auth/320px düzeltmeleri
+- ui: desktop/mobile layout, sticky settings menu and light/dark contrast audit
+- android: complete the toolchain revert — Capacitor 8.6 + Node 22
+- android: rebuild APK with the v1.0.61 toolchain (AGP 8.13 / Gradle 8.14.3 / SDK 36)
+- site: remove hadesonline02 from community ranking and footer notes
+- site: remove stale iOS/macOS claims from all 66 locale content files
+- desktop: regenerate package-lock with npm 10 (runner Node 22)
+- desktop: restore glob 7 for @electron/asar — repair silent macOS universal build failure
+
+### 📚 Docs
+- changelog: ayna senkron duzeltmesini v1.0.62 girdisine ekle
+- changelog: v1.0.62 girdisi
+- mark locale claim debt as closed
+- record v1.0.62 site deploy and remaining locale text debt
+- mark v1.0.62 direct public beta as published with verified assets
+
+### 🛠 Maintenance
+- release: bump version to 1.0.63
+- sync: sw.js önbellek damgası tazelendi
+- site/build: site metinleri, build font kopyalama ve yardımcı script güncellemeleri
+- assets: maskable ikonlari, hane devri migration'i ve canli onizleme baslaticisini ekle
+- repo: gitignore dist-store/matter-probe/manifest, yetim nexus-panels silindi, kok surum 1.0.62, worker viewport
+
+## v1.0.62
+
+### ✨ Added
+- release: prepare v1.0.62 direct beta
+- mail: add brand logo to email templates and fix deploy encoding
+- support: replace formsubmit with own support-ticket function
+- family: member recognition via nexus_family_status RPC
+- family: shared household AI pool + purchasable Family card
+- commercial: zero-budget readiness — server AI quota, TTS language audit, HA bridge, Telegram, camera, energy export, Android SSDP
+- cloud: add zero-key cloud connector status and NEXUS+ Tuya Cloud gate
+- hybrid billing (Whop + BYOK), Z2M/Tuya Local depth, and Google Sign-In
+- auth: polish Google Sign-In across desktop, mobile, and register
+- lan: expand Zigbee2MQTT and Tuya Local device depth
+- web,server: align billing, add-device tiers, BYOK settings, and Whop checkout with hybrid model
+- app: add BYOK AI settings, Worker headers, and hybrid protocol gating
+- nexus-ai: support BYOK headers, X-Nexus-Plan, and CORS headers
+- server: add /api/billing/entitlements and /api/billing/webhook/whop
+- billing: add Whop webhook, entitlements, and updated plan limits
+- connectors: support local/byok/cloud tier gating on ConnectorManifest
+
+### 🐛 Fixed
+- desktop: pin known-good electron-builder for macOS
+- ci: unblock v1.0.62 release gates
+- complete QA and archive UX prototypes
+- ux: keep the end of user/home names visible when truncated
+- lucide: replace optional chaining with ES5-compatible syntax
+- support: route support emails to the public NEXUS address
+- support: deliver notification emails via Vault-backed Resend key
+- brand-consistent email template and opt-in error reporting
+- ci: baseline two known-harmless gitleaks findings
+- ci: restore @nexus/server workspace membership; move worker anon key to secret
+- ci: keep @nexus/server in workspace (tsconfig/vitest still reference it)
+- css: keep root and www tailwind copies in sync
+- security: clear audit vulnerabilities + CSP pilot on login
+- ui: remove redundant add-device prompts from home feature cards
+- ui: eliminate page-transition flash, scrollbar shift, and scroll-header jitter
+- ui: remove AI BYOK key prompt since AI credits are plan-backed
+- i18n: add missing Google register unavailable message to lang-en.js
+- app: extract byok-settings.js and add missing lang-en.js entries
+
+### 📚 Docs
+- regenerate CONNECTORS.md for tuya-local and mqtt
+
+### 🧹 Refactoring
+- settings: extract inline scripts to settings-page.js
+
+### 🛠 Maintenance
+- add manual Supabase deploy workflow for support form
+- settings: follow inline-script extraction to settings-page.js
+- capacitor: migrate Capacitor 8 to 9
+- ts: update TypeScript 5.9 to 7.0
+- tailwind: migrate Tailwind CSS 3 to 4
+- server: archive @nexus/server parallel backend
+- worker: deploy server-side AI quota (Supabase vars + KV counter)
+- site: rebuild static site assets
+- web: update empirical billing verification to hybrid model
+
+### 🧩 Other
+- prettier formatting for CI format gate
+- security+modernize: audit overrides, CSP settings migration, remote subpage
+- add NEXUS Family product banner
+
+## v1.0.61
+
+### 🛠 Maintenance
+- sürüm nexus-releases'te tek kez ve derlemelerden önce oluşturulur; arşiv deposunda yayın işleri atlanır
+
+### 🧩 Other
+- v1.0.61
+- Bakım: Capacitor eklenti listesi güncel, gradlew.bat '&' içeren yolda çalışır, kullanılabilirlik listesi kapandı
+
+## v1.0.60
+
+### 🧩 Other
+- v1.0.60
+- ﻿Android: durum ve gezinme çubukları uygulama içi temaya uyar; yerel eklentiler artık köprüye kaydoluyor
+
+## v1.0.59
+
+### 🧩 Other
+- v1.0.59
+- Tasarım: koyu temada yarı saydam sayfa zemininde üst başlık arka zeminle karıştırılır (sahne sayfalarındaki parlak mavi şerit giderildi)
+- Tasarım: ana sayfa başlığından Plus rozeti kalktı; masaüstünde gerçek olay kaydından 'Bugün' paneli
+- Tasarım: kenar çubuğu 'NEXUS AI'a sor' kartı açık vurgu zeminine geçti (koyu blok menüde fazla ağırdı)
+- Tasarım: ekran adları netleşti (Cihaz Kataloğu, Asistan Ayarları, Uygulamalar/Otomasyonlar, tek 'Tıkla ve çalıştır'), Plus metni '2.000 NEXUS AI yanıtı', Plus girişi Profil'e
+- pair methods + radar icon, catalog filter, onboarding snippets + split, unified scenario template + 2-col, Plus per-plan CTA + table
+- home status strip + room groups, two-pane settings, desktop chat history, inline climate stepper, discover rows, profile/net badges
+- masaüstü enerji ızgarası, ayar sütunu 720px, Cihaz Ekle yöntem sırası; Siri/Keşfet/Menü/Hesap Güvenliği/Oda Konforu düzeltmeleri (3. kısım)
+- mobil ekran düzeltmeleri (2. kısım) ve masaüstü giriş bölünmüş düzeni, sağa hizalı alt CTA, sohbet 760px, Plus plan sırası
+- tek birincil renk, koyu tema alanları, AI düğmesi, masaüstü genişliği ve mobil ekran düzeltmeleri (1. kısım)
+
+## v1.0.58
+
+### ✨ Added
+- site: label the Windows download button Download like the others
+- i18n: automatic IP & country-based language detection for website, web app and desktop
+- site: temporarily remove Store from Windows card and keep only macOS and iOS chips
+
+### 🐛 Fixed
+- i18n: drop stale dictionary keys so the translation checks pass again
+- ui: make several screens honest and consistent
+- ui: make the back arrow the same 28px size on every screen
+- updates: make device version check honest and show it only where it works
+- desktop: use a separate Windows AppUserModelID for dev runs
+
+### 🛠 Maintenance
+- release: v1.0.57 changelog
+
+### 🧩 Other
+- v1.0.58
 
 ## v1.0.57
 

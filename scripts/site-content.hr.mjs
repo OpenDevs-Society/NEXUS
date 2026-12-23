@@ -35,7 +35,7 @@ export const hr = {
     "eyebrow": "Pametni dom, prvo lokalno",
     "h1a": "Vaš dom.",
     "h1b": "Tiho pod vašom kontrolom.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Jedan objedinjen ekosustav za svjetla, klimu, rolete i senzore — razgovara izravno s uređajima u vašoj lokalnoj mreži. Brze automatizacije, mjerenje potrošnje uživo i upravljanje koje ostaje na vašem LAN-u.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const hr = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Izravno preuzeti Windows .exe i macOS .dmg/.zip nisu potpisani pa Windows SmartScreen ili macOS Gatekeeper mogu prikazati upozorenje — preuzimanja možete provjeriti objavljenim SHA-256 kontrolnim zbrojevima."
   },
   "faq": {
     "heading": "Važna pitanja, s odgovorima.",
     "items": [
       [
         "Radi li NEXUS u potpunosti na mojoj lokalnoj mreži?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Da. NEXUS je izgrađen na strogoj arhitekturi koja prednost daje lokalnoj mreži. Vaši uređaji, sobe, scene i podaci senzora obrađuju se izravno na vašoj kućnoj opremi. Podržane naredbe uređajima idu preko vašeg LAN-a, a ne preko oblaka proizvođača. Prijava sigurno sinkronizira vaše postavke na svim zaslonima."
       ],
       [
         "Moram li instalirati NEXUS ili radi u pregledniku?",
@@ -300,7 +300,7 @@ export const hr = {
       ],
       [
         "Zašto me Windows upozorava kad pokrenem instalacijski program?",
-        "Instalirajte iz Microsoft Storea i nećete vidjeti ovo upozorenje: Microsoft potpisuje taj paket tijekom certifikacije i isporučuje ažuriranja preko Storea. Izravno preuzimanje .exe datoteke još nije potpisano komercijalnim certifikatom, pa SmartScreen može prikazati „nepoznati izdavač”. Prije pokretanja možete usporediti datoteku s kontrolnim zbrojevima navedenima u odjeljku preuzimanja. Naša politika potpisivanja koda povezana je u podnožju stranice."
+        "Izravno preuzimanje .exe datoteke još nije potpisano komercijalnim certifikatom, pa SmartScreen može prikazati „nepoznati izdavač”. Prije pokretanja možete usporediti datoteku s kontrolnim zbrojevima navedenima u odjeljku preuzimanja. Naša politika potpisivanja koda povezana je u podnožju stranice."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const hr = {
     "linksTitle": "Korisne poveznice"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Upravljajte cijelim pametnim domom izravno preko lokalne mreže — bez vezivanja uz proizvođača. Naredbe uređajima ostaju na vašem LAN-u.",
     "product": "Proizvod",
     "productLinks": [
       [

@@ -36,5 +36,10 @@ describe("site fiyatları tek kaynakla uyumlu (kural 4)", () => {
         ).toMatch(fiyatEşleşmesi(cur, plan));
       });
     }
+    it(`cloud-sync ${cur} aile yıllık fiyatı site ile aynı`, () => {
+      expect(cloudSync).toMatch(
+        new RegExp(`['"]?AileYıllık['"]?\\s*:\\s*['"]${rx(String(PRICES[cur].familyYearly))}['"]`),
+      );
+    });
   }
 });

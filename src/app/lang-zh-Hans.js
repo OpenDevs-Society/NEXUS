@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "降温", // EN: Cool down
+    "Işık": "灯光", // EN: Light
+    "Kilit": "门锁", // EN: Lock
+    "Medya": "媒体", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "添加设备并将其放入房间，该房间的场景就会显示在这里。", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "为灯、窗帘或空调等设备指定房间，该房间的场景就会显示在这里。", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "\u6cd5\u8bed", // EN: French
     "Test bildirimi": "\u6d4b\u8bd5\u901a\u77e5", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "NEXUS \u901a\u9053\u6d4b\u8bd5 \u2014 \u5982\u679c\u60a8\u770b\u5230\u6b64\u4fe1\u606f\uff0c\u5219\u8868\u660e\u8be5\u901a\u9053\u6b63\u5728\u8fd0\u884c\u3002", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u5982\u679c\u6ca1\u6709\u4f20\u611f\u5668\u6216\u8bbe\u5907\u6570\u636e\uff0c\u6211\u4eec\u4e0d\u4f1a\u751f\u6210\u5065\u5eb7\u8bc4\u5206\u3002", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u5f53\u4f20\u611f\u5668\u68c0\u6d4b\u5230\u5371\u9669\u65f6", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u8fde\u63a5\u670d\u52a1\u540e\u83b7\u53d6\u65b0\u7248\u672c\u8b66\u62a5\u3002", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "声音 {0}%", // EN: Volume {0}%
     "Ses": "\u58f0\u97f3", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u97f3\u91cf 35%\uff08\u591c\u95f4\u6a21\u5f0f\uff09", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u8bed\u97f3\u52a9\u624b", // EN: Voice Assistant

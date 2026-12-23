@@ -35,7 +35,7 @@ export const gu = {
     "eyebrow": "લોકલ-ફર્સ્ટ સ્માર્ટ હોમ",
     "h1a": "તમારું હોમ.",
     "h1b": "શાંતિપૂર્વક તમારી કંટ્રોલમાં.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "તમારી લાઇટ, ક્લાઇમેટ, પડદા અને સેન્સર માટે એક સંકલિત વ્યવસ્થા — તમારા પોતાના લોકલ નેટવર્ક પરનાં ઉપકરણો સાથે સીધી વાત કરે છે. ઝડપી ઓટોમેશન, લાઇવ પાવર માપન અને તમારા LANમાં જ રહેતું નિયંત્રણ.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const gu = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "સીધા ડાઉનલોડ થતા Windows .exe અને macOS .dmg/.zip પર સહી નથી, તેથી Windows SmartScreen અથવા macOS Gatekeeper ચેતવણી બતાવી શકે — પ્રકાશિત SHA-256 ચેકસમથી ડાઉનલોડ ચકાસી શકો છો."
   },
   "faq": {
     "heading": "મહત્વપૂર્ણ પ્રશ્નો, જવાબ સાથે.",
     "items": [
       [
         "શું NEXUS સંપૂર્ણપણે મારી લોકલ નેટવર્ક પર ચલાય છે?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "હા. NEXUS કડક લોકલ-ફર્સ્ટ રચના પર બનેલું છે. તમારાં ઉપકરણો, રૂમ, સીન અને સેન્સર ડેટા સીધા તમારા ઘરના હાર્ડવેર પર પ્રોસેસ થાય છે. સપોર્ટેડ ઉપકરણ કમાન્ડ તમારા LANમાંથી જાય છે, ઉત્પાદકના ક્લાઉડમાંથી નહીં. સાઇન ઇન કરવાથી તમારાં સેટિંગ બધી સ્ક્રીન પર સુરક્ષિત રીતે સિંક થાય છે."
       ],
       [
         "શું મને NEXUS ઇન્સ્ટોલ કરવું પડશે, કે આ બ્રાઉઝરમાં ચાલે છે?",
@@ -353,7 +353,7 @@ export const gu = {
     "linksTitle": "પ્રાયોગિક લિંક્સ"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "તમારું આખું સ્માર્ટ હોમ લોકલ નેટવર્ક પર સીધું નિયંત્રિત કરો — કોઈ ઉત્પાદક સાથે બંધાયા વિના. ઉપકરણ કમાન્ડ તમારા LANમાં જ રહે છે.",
     "product": "પ્રોડક્ટ",
     "productLinks": [
       [

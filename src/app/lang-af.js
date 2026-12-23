@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Koel af", // EN: Cool down
+    "Işık": "Lig", // EN: Light
+    "Kilit": "Slot", // EN: Lock
+    "Medya": "Media", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Voeg ’n toestel by en plaas dit in ’n kamer, dan verskyn daardie kamer se tonele hier.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Ken ’n kamer toe aan toestelle soos ligte, gordyne of lugversorging, dan verskyn daardie kamer se tonele hier.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "Frans", // EN: French
     "Test bildirimi": "Toets kennisgewing", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "NEXUS-kanaaltoets \u2014 as jy dit sien, werk die kanaal.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Ons praat nie 'n gesondheidspoortjie sonder sensor- of toesteldata nie.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Wanneer sensors 'n gevaar opspoor", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Kry nuwe weergawe-aanwysings sodra die diens verbind is.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Geluide {0}%", // EN: Volume {0}%
     "Ses": "Geluide", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Volume 35% (Nagmodus)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Stembehelper", // EN: Voice Assistant

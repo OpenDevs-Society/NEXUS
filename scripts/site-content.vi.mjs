@@ -35,7 +35,7 @@ export const vi = {
     "eyebrow": "Nhà thông minh ưu tiên cục bộ",
     "h1a": "Ngôi nhà của bạn.",
     "h1b": "Lặng lẽ trong tầm kiểm soát.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Một hệ sinh thái thống nhất cho đèn, điều hòa, rèm và cảm biến — giao tiếp trực tiếp với thiết bị trong mạng nội bộ của bạn. Tự động hóa phản hồi nhanh, đo công suất trực tiếp và điều khiển nằm trọn trong LAN của bạn.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const vi = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Tệp Windows .exe và macOS .dmg/.zip tải trực tiếp chưa được ký, vì vậy Windows SmartScreen hoặc macOS Gatekeeper có thể hiện cảnh báo — bạn có thể kiểm tra tệp tải về bằng mã SHA-256 đã công bố."
   },
   "faq": {
     "heading": "Giải đáp những câu hỏi quan trọng.",
     "items": [
       [
         "NEXUS có hoạt động hoàn toàn trên mạng cục bộ của tôi không?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Có. NEXUS được xây dựng theo kiến trúc ưu tiên mạng nội bộ một cách nghiêm ngặt. Thiết bị, phòng, ngữ cảnh và dữ liệu cảm biến được xử lý ngay trên phần cứng tại nhà bạn. Lệnh tới các thiết bị được hỗ trợ đi qua LAN của bạn, không qua đám mây của hãng. Đăng nhập giúp đồng bộ cài đặt an toàn trên mọi màn hình."
       ],
       [
         "Tôi cần cài NEXUS hay nó chạy trong trình duyệt?",
@@ -300,7 +300,7 @@ export const vi = {
       ],
       [
         "Vì sao Windows cảnh báo khi tôi chạy trình cài đặt?",
-        "Hãy cài từ Microsoft Store và bạn sẽ không thấy cảnh báo này: Microsoft ký gói đó trong quá trình chứng nhận và phân phối bản cập nhật qua Store. Tệp .exe tải trực tiếp chưa được ký bằng chứng chỉ thương mại, nên SmartScreen có thể hiển thị “nhà phát hành không xác định”. Bạn có thể so sánh tệp với mã kiểm tra được liệt kê trong phần tải xuống trước khi chạy. Chính sách ký mã của chúng tôi có liên kết ở chân trang."
+        "Tệp .exe tải trực tiếp chưa được ký bằng chứng chỉ thương mại, nên SmartScreen có thể hiển thị “nhà phát hành không xác định”. Bạn có thể so sánh tệp với mã kiểm tra được liệt kê trong phần tải xuống trước khi chạy. Chính sách ký mã của chúng tôi có liên kết ở chân trang."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const vi = {
     "linksTitle": "Liên kết hữu ích"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Điều khiển toàn bộ nhà thông minh trực tiếp qua mạng nội bộ — không bị ràng buộc với hãng nào. Lệnh thiết bị ở lại trong LAN của bạn.",
     "product": "Sản phẩm",
     "productLinks": [
       [

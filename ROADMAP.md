@@ -22,7 +22,7 @@ hardware yet** — see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and
 - Device credentials stay on the device; on desktop they are encrypted with the operating-system keychain
 - Local error log you can read and copy, adjustable sync interval, headers that hide while scrolling
 - Backup and restore of local settings, automations and the device list (no secrets are ever exported)
-- Automated checks on every change: typecheck, 2700+ tests, format, dependency audit, secret scan, UI states and
+- Automated checks on every change: typecheck, 2724 tests, format, dependency audit, secret scan, UI states and
   accessibility checks
 - Dedicated tablet / iPad layouts, desktop & tablet category filter tabs, isolated interactive Demo Home preview, and updated 68-language marketing site
 - Release checksums (SHA-256) for every platform; build provenance for Android

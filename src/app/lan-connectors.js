@@ -1033,6 +1033,23 @@
       };
     }
     if (domain === "cover" && f & 128) caps.push("tilt");
+    // Varlığın desteklemediği kontroller gizlenir: perde SET_POSITION=4 / STOP=8, klima TARGET_TEMPERATURE=1,
+    // süpürge START=8192 / PAUSE=4 / RETURN_HOME=16. Özellik bildirilmemişse kısıtlama uygulanmaz.
+    if (a.supported_features !== undefined) {
+      var hide = [];
+      if (domain === "cover" && !(f & 4)) hide.push("position");
+      if (domain === "cover" && !(f & 8)) hide.push("coverStop");
+      if (domain === "climate" && !(f & 1)) hide.push("target");
+      if (domain === "vacuum") {
+        var modes = [];
+        if (f & 8192) modes.push("cleaning");
+        if (f & 4) modes.push("paused");
+        if (f & 16) modes.push("docked");
+        options.vacuumModes = modes;
+        if (!modes.length) hide.push("vacuumButtons");
+      }
+      if (hide.length) options.hide = hide;
+    }
     // fan: SET_SPEED=1 (yüzde), OSCILLATE=2 — Home Assistant fan.set_percentage / fan.oscillate
     if (domain === "fan") {
       if (f & 1) {
@@ -1150,6 +1167,11 @@
     if (!def) return null;
     var caps = def.caps.slice();
     var a = st.attributes || {};
+    // Açma/kapatmayı bildirmeyen oynatıcıda (TURN_ON=128, TURN_OFF=256) güç düğmesi sunulmaz.
+    if (domain === "media_player" && ((Number(a.supported_features) || 0) & 384) !== 384)
+      caps = caps.filter(function (c) {
+        return c !== "switch";
+      });
     if (domain === "light") {
       var modes = a.supported_color_modes || [];
       if (
@@ -1394,11 +1416,14 @@
           : unsupported("homeassistant", capability);
       }
       if (capability === "lock" && domain === "lock") return svc("lock", value ? "lock" : "unlock");
-      if (capability === "vacuum" && domain === "vacuum")
+      if (capability === "vacuum" && domain === "vacuum") {
+        if (opts.vacuumModes && opts.vacuumModes.indexOf(value) === -1)
+          return unsupported("homeassistant", capability);
         return svc(
           "vacuum",
           value === "cleaning" ? "start" : value === "paused" ? "pause" : "return_to_base",
         );
+      }
       if (capability === "transport" && domain === "media_player") {
         var svcName = {
           play: "media_play",
@@ -2175,6 +2200,39 @@
     set: function (id, obj) { var all = readSecrets(); all[id] = Object.assign({}, all[id] || {}, obj); return writeSecrets(all); },
     remove: function (id) { var all = readSecrets(); delete all[id]; return writeSecrets(all); },
   };
+  // Home Assistant jetonu ve Hue kullanıcı anahtarı cihaz kaydında değil gizli depoda durur; protokole
+  // verilen kopyaya burada eklenir.
+  var RECORD_SECRETS = ["haToken", "hueUser"];
+  function withSecrets(device) {
+    var s = secretsFor(device);
+    if (!s || !(s.haToken || s.hueUser)) return device;
+    return Object.assign({}, device, { haToken: device.haToken || s.haToken, hueUser: device.hueUser || s.hueUser });
+  }
+  // Eski kayıtlarda düz duran anahtarları bir kez gizli depoya taşır; yazım doğrulanmadan kayıttan silmez.
+  var recordsMigrated = false;
+  function migrateRecordSecrets() {
+    if (recordsMigrated) return;
+    recordsMigrated = true;
+    try {
+      var get = typeof window.nexusGetItem === "function" ? window.nexusGetItem : null;
+      var set = typeof window.nexusSetItem === "function" ? window.nexusSetItem : null;
+      if (!get || !set) return;
+      var list = JSON.parse(get("nexusPairedDevices") || "[]"), changed = false;
+      (Array.isArray(list) ? list : []).forEach(function (d) {
+        if (!d || !d.id) return;
+        RECORD_SECRETS.forEach(function (k) {
+          if (!d[k]) return;
+          var one = {};
+          one[k] = d[k];
+          if (secrets.set(d.id, one) && (secrets.get(d.id) || {})[k] === d[k]) {
+            delete d[k];
+            changed = true;
+          }
+        });
+      });
+      if (changed) set("nexusPairedDevices", JSON.stringify(list));
+    } catch (e) {}
+  }
 
   // --- köprü yetenekleri ---------------------------------------------------------------------------
   function binBridge() { var d = desktopBridge(); return d && d.binaryHttp === true ? d : null; }
@@ -3022,8 +3080,9 @@
 
   // =================================== MQTT / ZIGBEE2MQTT ===================================
   // Kaynak: MQTT 3.1.1 (OASIS) + Zigbee2MQTT "MQTT topics and messages" belgesi; paket/konu kodlaması lan-mqtt.js.
-  // Yalnızca masaüstünde: broker'a kalıcı TCP gerekir (desktop/main.cjs lan:mqtt-*). GERÇEK broker ile
-  // DOĞRULANMADI (docs/HARDWARE-VERIFICATION.md). Her işlem kısa bir oturumdur: CONNECT → (SUBSCRIBE) →
+  // Yalnızca masaüstünde: broker'a kalıcı TCP gerekir (desktop/main.cjs lan:mqtt-*). Broker oturumu gerçek
+  // Mosquitto ile sınanır; Zigbee2MQTT cihazı fiziksel olarak DOĞRULANMADI (docs/HARDWARE-VERIFICATION.md).
+  // Her işlem kısa bir oturumdur: CONNECT → (SUBSCRIBE) →
   // PUBLISH → DISCONNECT. Cihaz kaydı: host = broker adresi:port, entity = Zigbee2MQTT cihaz adı,
   // options.mqttBase = temel konu, options.brightnessMax. Broker kullanıcı/parolası yalnız yerel gizli depoda.
   function mqttBridge() {
@@ -3167,20 +3226,28 @@
           name: String(device.name), unique_id: "nexus_" + slug, schema: "json",
           state_topic: base + "/state", command_topic: base + "/set",
           availability_topic: base + "/availability", payload_available: "online", payload_not_available: "offline",
-          brightness: true, brightness_scale: 100, device: dev,
+          supported_color_modes: ["brightness"], brightness_scale: 100, device: dev,
         },
       };
     }
     if (kind === "ac" || kind === "thermostat") {
       var f = haFields(device);
+      // HA MQTT climate: her değer için konu + şablon. Komutlar haParseCommand'ın okuduğu JSON'a çevrilir.
+      // NEXUS yalnızca aç/kapat ve hedef sıcaklık uygular; bu yüzden modlar "off" ve "auto" (açık).
       var cfg = {
         name: String(device.name), unique_id: "nexus_" + slug,
-        state_topic: base + "/state", command_topic: base + "/set",
         availability_topic: base + "/availability", payload_available: "online", payload_not_available: "offline",
-        temperature_state_topic: base + "/state", temperature_command_topic: base + "/set",
-        temp_schema: "json", min_temp: 5, max_temp: 35, device: dev,
+        modes: ["off", "auto"],
+        mode_state_topic: base + "/state", mode_state_template: "{{ value_json.state }}",
+        mode_command_topic: base + "/set", mode_command_template: '{"state":"{{ value }}"}',
+        temperature_state_topic: base + "/state", temperature_state_template: "{{ value_json.temperature }}",
+        temperature_command_topic: base + "/set", temperature_command_template: '{"temperature": {{ value }}}',
+        temperature_unit: "C", min_temp: 5, max_temp: 35, device: dev,
       };
-      if (typeof f.temperature === "number") cfg.current_temperature_topic = base + "/state";
+      if (typeof f.temperature === "number") {
+        cfg.current_temperature_topic = base + "/state";
+        cfg.current_temperature_template = "{{ value_json.current_temperature }}";
+      }
       return { topic: "homeassistant/climate/nexus_" + slug + "/config", payload: cfg };
     }
     // Güç anahtarlı türler (priz, medya, hava temizleyici, enerji...): HA switch.
@@ -3207,7 +3274,7 @@
       return JSON.stringify(lj);
     }
     if (kind === "ac" || kind === "thermostat") {
-      var cj = { state: f.switch ? "heat" : "off" };
+      var cj = { state: f.switch ? "auto" : "off" };
       if (typeof f.target === "number") cj.temperature = f.target;
       if (typeof f.temperature === "number") cj.current_temperature = f.temperature;
       return JSON.stringify(cj);
@@ -3876,6 +3943,8 @@
     }
   }
   function withRemote(device, run) {
+    migrateRecordSecrets();
+    device = withSecrets(device);
     return Promise.resolve()
       .then(function () {
         return run(device);
@@ -3952,7 +4021,7 @@
         return Promise.reject(new Error("bu ortamda desteklenmeyen protokol"));
       if (typeof p.firmware !== "function")
         return Promise.reject(new Error("bu cihaz sürüm bilgisi vermiyor"));
-      return p.firmware(device);
+      return p.firmware(withSecrets(device));
     },
     write: function (device, capability, value) {
       if (window.nexusPreview) return Promise.reject(new Error("önizleme"));

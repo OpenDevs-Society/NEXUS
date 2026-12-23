@@ -35,7 +35,7 @@ export const hy = {
     "eyebrow": "Տեղական ցանցի վրա հիմնված խելացի տուն",
     "h1a": "Ձեր տունը։",
     "h1b": "Հանգիստ՝ ձեր վերահսկողության տակ։",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Մեկ միասնական համակարգ ձեր լույսերի, կլիմայի, վարագույրների և տվիչների համար — անմիջապես հաղորդակցվում է ձեր տեղական ցանցի սարքերի հետ։ Արագ ավտոմատացումներ, էներգիայի կենդանի չափում և կառավարում, որը մնում է ձեր LAN-ում։",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const hy = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Ուղիղ ներբեռնվող Windows .exe և macOS .dmg/.zip ֆայլերը ստորագրված չեն, ուստի Windows SmartScreen-ը կամ macOS Gatekeeper-ը կարող են նախազգուշացում ցույց տալ — ներբեռնումները կարող եք ստուգել հրապարակված SHA-256 գումարներով։"
   },
   "faq": {
     "heading": "Կարևոր հարցերը՝ պատասխաններով։",
     "items": [
       [
         "NEXUS-ն ամբողջությամբ աշխատու՞մ է իմ տեղական ցանցում։",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Այո։ NEXUS-ը կառուցված է խստորեն տեղական ճարտարապետության վրա։ Ձեր սարքերը, սենյակները, տեսարանները և տվիչների տվյալները մշակվում են անմիջապես ձեր տան սարքավորումների վրա։ Աջակցվող սարքերի հրամաններն անցնում են ձեր LAN-ով, ոչ թե արտադրողի ամպով։ Մուտք գործելը անվտանգ համաժամեցնում է կարգավորումները ձեր բոլոր էկրաններին։"
       ],
       [
         "Պե՞տք է տեղադրել NEXUS-ը, թե՞ այն աշխատում է դիտարկիչում։",
@@ -300,7 +300,7 @@ export const hy = {
       ],
       [
         "Ինչո՞ւ է Windows-ը զգուշացնում տեղադրիչը գործարկելիս։",
-        "Տեղադրեք Microsoft Store-ից, և այս զգուշացումը չեք տեսնի. Microsoft-ը այդ փաթեթը ստորագրում է հավաստագրման ժամանակ և թարմացումները հասցնում է Store-ի միջոցով։ Ուղիղ .exe ներբեռնումը դեռ ստորագրված չէ առևտրային հավաստագրով, ուստի SmartScreen-ը կարող է ցույց տալ «անհայտ հրատարակիչ»։ Գործարկելուց առաջ կարող եք ֆայլը համեմատել ներբեռնումների բաժնում նշված վերահսկիչ գումարների հետ։ Մեր կոդի ստորագրման քաղաքականության հղումը կայքի ստորին մասում է։"
+        "Ուղիղ .exe ներբեռնումը դեռ ստորագրված չէ առևտրային հավաստագրով, ուստի SmartScreen-ը կարող է ցույց տալ «անհայտ հրատարակիչ»։ Գործարկելուց առաջ կարող եք ֆայլը համեմատել ներբեռնումների բաժնում նշված վերահսկիչ գումարների հետ։ Մեր կոդի ստորագրման քաղաքականության հղումը կայքի ստորին մասում է։"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const hy = {
     "linksTitle": "Օգտակար հղումներ"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Կառավարեք ձեր ամբողջ խելացի տունը անմիջապես տեղական ցանցով — առանց արտադրողից կախվածության։ Սարքերի հրամանները մնում են ձեր LAN-ում։",
     "product": "Արտադրանք",
     "productLinks": [
       [

@@ -35,7 +35,7 @@ export const ko = {
     "eyebrow": "로컬 우선 스마트홈",
     "h1a": "당신의 집.",
     "h1b": "조용히, 당신의 손안에.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "조명, 냉난방, 블라인드, 센서를 하나로 묶은 시스템입니다. 집 안 로컬 네트워크의 기기와 직접 통신합니다. 빠르게 반응하는 자동화, 실시간 전력 측정, 그리고 LAN 안에 머무는 제어.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ko = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "직접 내려받는 Windows .exe와 macOS .dmg/.zip 파일은 서명되어 있지 않아 Windows SmartScreen이나 macOS Gatekeeper가 경고를 표시할 수 있습니다. 공개된 SHA-256 체크섬으로 다운로드를 확인할 수 있습니다."
   },
   "faq": {
     "heading": "중요한 질문에 대한 답변.",
     "items": [
       [
         "NEXUS는 전적으로 내 로컬 네트워크에서 작동하나요?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "네. NEXUS는 철저한 로컬 우선 구조로 만들어졌습니다. 기기, 방, 장면, 센서 데이터는 집 안의 하드웨어에서 직접 처리됩니다. 지원되는 기기 명령은 제조사 클라우드가 아니라 LAN을 통해 전달됩니다. 로그인하면 모든 화면에서 설정이 안전하게 동기화됩니다."
       ],
       [
         "NEXUS를 설치해야 하나요, 아니면 브라우저에서 실행되나요?",
@@ -300,7 +300,7 @@ export const ko = {
       ],
       [
         "설치 프로그램을 실행하면 Windows가 왜 경고를 표시하나요?",
-        "Microsoft Store에서 설치하면 이 경고가 표시되지 않습니다. Microsoft가 인증 과정에서 해당 패키지에 서명하고 업데이트도 Store를 통해 제공합니다. 직접 받는 .exe는 아직 상용 인증서로 서명되지 않아 SmartScreen이 “알 수 없는 게시자”를 표시할 수 있습니다. 실행하기 전에 다운로드 섹션에 나열된 체크섬과 파일을 비교해 볼 수 있습니다. 코드 서명 정책은 사이트 푸터에 링크되어 있습니다."
+        "직접 받는 .exe는 아직 상용 인증서로 서명되지 않아 SmartScreen이 “알 수 없는 게시자”를 표시할 수 있습니다. 실행하기 전에 다운로드 섹션에 나열된 체크섬과 파일을 비교해 볼 수 있습니다. 코드 서명 정책은 사이트 푸터에 링크되어 있습니다."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const ko = {
     "linksTitle": "유용한 링크"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "로컬 네트워크로 스마트 홈 전체를 직접 제어하세요. 특정 제조사에 묶이지 않습니다. 기기 명령은 LAN 안에 머뭅니다.",
     "product": "제품",
     "productLinks": [
       [

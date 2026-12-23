@@ -35,7 +35,7 @@ export const fil = {
     "eyebrow": "Lokal-primer na smart home",
     "h1a": "Ang iyong tahanan.",
     "h1b": "Tahimik na nasa iyong kontrol.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Isang pinag-isang sistema para sa iyong mga ilaw, klima, kurtina, at sensor — direktang nakikipag-usap sa mga device sa sarili mong lokal na network. Mabilis na automation, live na pagsukat ng kuryente, at kontrol na nananatili sa iyong LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const fil = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Hindi nakapirma ang direktang Windows .exe at macOS .dmg/.zip, kaya maaaring magpakita ng babala ang Windows SmartScreen o macOS Gatekeeper — maaari mong beripikahin ang mga na-download gamit ang nakalathalang SHA-256 checksum."
   },
   "faq": {
     "heading": "Ang mga mahahalagang tanong, sinagot.",
     "items": [
       [
         "Ang NEXUS ba ay nagpapatakbo nang buong buo sa aking lokal na network?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Oo. Ang NEXUS ay nakabatay sa mahigpit na local-first na arkitektura. Ang iyong mga device, kuwarto, eksena, at datos ng sensor ay direktang pinoproseso sa sarili mong kagamitan sa bahay. Ang mga sinusuportahang utos sa device ay dumaraan sa iyong LAN, hindi sa cloud ng gumawa. Ligtas na isini-sync ng pag-sign in ang iyong mga setting sa lahat ng screen mo."
       ],
       [
         "Kailangan ko ba i-install ang NEXUS, o maaari ba itong patakbuhin sa browser?",
@@ -300,7 +300,7 @@ export const fil = {
       ],
       [
         "Bakit ako binabalaan ng Windows kapag pinapatakbo ko ang installer?",
-        "I-install mula sa Microsoft Store at hindi mo makikita ang babalang ito: Pinipirmahan ng Microsoft ang pakete sa panahon ng sertipikasyon at nagde-deliver ng mga update sa pamamagitan ng Store. Ang direktang .exe na pag-download ay hindi pa pinipirmahan gamit ang commercial certificate, kaya maaaring ipakita ng SmartScreen ang “unknown publisher”. Maaari mong ikumpara ang file sa mga checksums na nakalista sa seksyon ng pag-download bago ito patakbuhin. Ang aming patakaran sa pag-sign ng code ay naka-link mula sa footer ng site."
+        "Ang direktang .exe na pag-download ay hindi pa pinipirmahan gamit ang commercial certificate, kaya maaaring ipakita ng SmartScreen ang “unknown publisher”. Maaari mong ikumpara ang file sa mga checksums na nakalista sa seksyon ng pag-download bago ito patakbuhin. Ang aming patakaran sa pag-sign ng code ay naka-link mula sa footer ng site."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const fil = {
     "linksTitle": "Praktikal na mga link"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Kontrolin ang buong smart home mo nang direkta sa lokal na network — nang hindi nakatali sa iisang gumawa. Nananatili sa iyong LAN ang mga utos sa device.",
     "product": "Produkto",
     "productLinks": [
       [

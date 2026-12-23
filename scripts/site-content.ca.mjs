@@ -35,7 +35,7 @@ export const ca = {
     "eyebrow": "Llar intel·ligent local primer",
     "h1a": "La teva llar.",
     "h1b": "Sota el teu control, en silenci.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Un ecosistema unificat per a llums, clima, persianes i sensors: parla directament amb els dispositius de la teva xarxa local. Automatitzacions àgils, mesura de potència en directe i un control que no surt de la teva LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const ca = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Els fitxers Windows .exe i macOS .dmg/.zip de descàrrega directa no estan signats, per això Windows SmartScreen o macOS Gatekeeper poden mostrar un avís; pots verificar les descàrregues amb les sumes SHA-256 publicades."
   },
   "faq": {
     "heading": "Les preguntes importants, amb resposta.",
     "items": [
       [
         "NEXUS funciona totalment a la meva xarxa local?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Sí. NEXUS es basa en una arquitectura estrictament local. Els teus dispositius, habitacions, escenes i dades dels sensors es processen directament al maquinari de casa teva. Les ordres compatibles viatgen per la teva LAN, no pel núvol d'un fabricant. En iniciar la sessió, la configuració se sincronitza de manera segura a totes les pantalles."
       ],
       [
         "Cal instal·lar NEXUS o funciona al navegador?",
@@ -300,7 +300,7 @@ export const ca = {
       ],
       [
         "Per què Windows m'avisa quan executo l'instal·lador?",
-        "Si l'instal·les des de la Microsoft Store no veuràs aquest avís: Microsoft signa aquest paquet durant la certificació i lliura les actualitzacions per la Store. La descàrrega directa de l'.exe encara no està signada amb un certificat comercial, de manera que SmartScreen pot mostrar «editor desconegut». Abans d'executar-lo, pots comparar el fitxer amb les sumes de verificació que apareixen a la secció de descàrregues. La nostra política de signatura de codi és enllaçada al peu del lloc."
+        "La descàrrega directa de l'.exe encara no està signada amb un certificat comercial, de manera que SmartScreen pot mostrar «editor desconegut». Abans d'executar-lo, pots comparar el fitxer amb les sumes de verificació que apareixen a la secció de descàrregues. La nostra política de signatura de codi és enllaçada al peu del lloc."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const ca = {
     "linksTitle": "Enllaços útils"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Controla tota la casa intel·ligent directament per la xarxa local, sense lligar-te a cap fabricant. Les ordres als dispositius es queden a la teva LAN.",
     "product": "Producte",
     "productLinks": [
       [

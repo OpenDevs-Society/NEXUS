@@ -1,7 +1,7 @@
 # NEXUS — Usability Review (27 Oct 2026)
 
 Question: has ease-of-use actually been addressed? Answer with evidence from the
-automated audits (386 measurements, 63 screens × 4 device profiles) plus the fixes
+automated audits (386 measurements, 66 screens × 4 device profiles) plus the fixes
 landed in the last two release tours. Verdict: the fundamentals are genuinely in
 place — here is what exists, what was just fixed, and the short list still open.
 

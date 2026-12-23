@@ -2,6 +2,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { insideRoot } = require("./script-utils.cjs");
 const { chromium } = require("playwright");
 
 const PORT = 3891;
@@ -31,11 +32,11 @@ const server = http.createServer((req, res) => {
   let reqPath = decodeURIComponent(req.url.split("?")[0]);
   if (reqPath === "/" || reqPath === "") reqPath = "/nexus-home.html";
 
-  let filePath = path.join(ROOT, reqPath);
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  let filePath = insideRoot(ROOT, reqPath);
+  if (!filePath || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     // Try www folder fallback
-    let wwwPath = path.join(ROOT, "www", reqPath);
-    if (fs.existsSync(wwwPath) && !fs.statSync(wwwPath).isDirectory()) {
+    const wwwPath = insideRoot(path.join(ROOT, "www"), reqPath);
+    if (wwwPath && fs.existsSync(wwwPath) && !fs.statSync(wwwPath).isDirectory()) {
       filePath = wwwPath;
     } else {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });

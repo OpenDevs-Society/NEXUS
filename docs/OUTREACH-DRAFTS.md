@@ -1,96 +1,119 @@
-# Outreach drafts
+# Announcement posts
 
-Status: **local drafts only — nothing has been posted.** Replace personalization fields, read each community’s current rules, and obtain the owner’s approval before posting. Do not cross-post the same text everywhere.
+Ready to paste; **nothing has been posted**. Updated 2026-12-23.
 
-Current links used below:
+Before posting:
 
-- Repo: https://github.com/OpenDevs-Society/NEXUS
-- Current release example: https://github.com/Enard52/nexus-releases/releases/tag/v1.0.61
-- Device report: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml
-- Compatibility: https://github.com/OpenDevs-Society/NEXUS/blob/main/docs/COMPATIBILITY.md
+1. Publish the release with the current fixes first (the download links below point at the latest release).
+2. Read the community's current self-promotion rules. One post per community; do not cross-post on the same day.
+3. Be around for the first few hours and answer every comment, including the negative ones.
+4. Attach `docs/store/screenshots/en/01-home.png` (or `tr/`), and say they show Home Assistant demo devices.
 
-When a new beta release is created, replace the release URL everywhere. Never claim that a connector is hardware-verified until a model/firmware report exists.
+Links: [download](https://github.com/Enard52/nexus-releases/releases/latest) ·
+[source](https://github.com/OpenDevs-Society/NEXUS) ·
+[website](https://nexus-smarthome.pages.dev) ·
+[device report](https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml)
 
-## 1. Personal Turkish invitation
+## 1. Home Assistant Community — Share your Projects
 
-> Merhaba <AD>, <CİHAZ MODELİ> kullandığını biliyorum. NEXUS’ta bu cihaz için yerel bağlayıcı var fakat henüz gerçek cihaz raporu yok. 15 dakikanı ayırıp cihazı ekleyip bir aç/kapat ve durum okuması dener misin? Sonucu “çalıştı / kısmen / çalışmadı” olarak buraya yazman yeterli: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml — şifre, token veya IP adresi istemiyorum. Olumsuz sonuç da çok değerli.
+**Title:** NEXUS: a desktop and Android client for your Home Assistant, plus direct LAN control
 
-## 2. Home Assistant Community — Share your Projects
+I've been building NEXUS, an Apache-2.0 smart-home app for Windows, Linux, macOS and Android. Connect it with a
+long-lived access token and your lights, climate, covers, locks, media players, fans and vacuums show up with the
+controls each entity actually supports.
 
-**Title:** Looking for 5 real-home testers for NEXUS’s local Home Assistant bridge
+The connector is tested automatically every week against the official Home Assistant container (demo devices), so I
+know it works against that. I don't yet know how it behaves in your real setup, which is what I'd like to hear.
 
-I’m building NEXUS, a smart-home client whose supported device commands go directly over the local network. An account is required for the app and cloud sync; this does not route supported device commands through a vendor cloud.
+It also talks to Shelly, Tasmota, WLED, ESPHome and Hue directly, without Home Assistant.
 
-The Home Assistant connector has automated protocol tests, but it has **not yet been verified in a real home**. I’m looking for five people willing to try it with their own Home Assistant instance and report “works / partly / fails”.
+Up front: the app needs a free account, local control is free, and there is an optional paid tier for AI credits and
+cloud connections.
 
-The test is small: add the bridge, read one entity, call one service, and tell me what happened. Please do not post your token, IP address, or account email.
+Download: https://github.com/Enard52/nexus-releases/releases/latest
+Source: https://github.com/OpenDevs-Society/NEXUS
 
-Report form: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml
-Compatibility and current limitations: https://github.com/OpenDevs-Society/NEXUS/blob/main/docs/COMPATIBILITY.md
+## 2. Reddit — r/homeautomation, r/smarthome
 
-Negative reports are especially useful; I’ll use them to fix the connector rather than hide them.
+**Title:** I made an open-source app that controls Shelly, Tasmota, WLED, ESPHome, Hue and Home Assistant over your LAN
 
-## 3. Shelly Community — General
+One screen for devices that normally live in five different apps. Commands go straight from your computer or phone to
+the device on your own network, with no NEXUS hub and no device limit.
 
-**Title:** Shelly owners: could you test NEXUS local control and report the result?
+Where it stands: Home Assistant is verified against the real server. The other connectors follow the makers'
+published protocols and pass automated tests, but most have not been confirmed on physical hardware. If you own one of
+these devices, a "works / partly / doesn't" report is the most useful thing you can give me.
 
-NEXUS has local Shelly Gen1 and Gen2+/Pro connectors. Automated packet tests pass, but real-device reports are still missing.
+Free account required. Optional paid tier for AI credits and cloud connections; local control is free.
 
-If you own a Shelly Plug, relay, bulb, or sensor, could you try adding it, reading its state, and toggling it once? Please include the exact model, firmware, NEXUS version, and platform in this report:
+https://github.com/OpenDevs-Society/NEXUS
+
+## 3. Shelly, Tasmota, WLED, ESPHome forums
+
+**Title:** Looking for testers: NEXUS local control for <PRODUCT>
+
+NEXUS controls <PRODUCT> directly over your local network from Windows, Linux, macOS or Android. The connector passes
+its automated tests but I don't have the hardware to confirm every model.
+
+Could you add one device, read its state, toggle it once and tell me the model and firmware? Please leave out
+passwords, tokens and IP addresses.
 
 https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml
 
-“Partly works” and “doesn’t work” are valid and useful reports. Please don’t share passwords, local keys, tokens, or IP addresses.
+## 4. Show HN
 
-## 4. Reddit — r/homeautomation or r/selfhosted
+**Title:** Show HN: NEXUS – open-source smart-home client that talks to devices over your LAN
 
-Use only if the subreddit’s current self-promotion rules allow it. Post once; do not repost to manufacture engagement.
+NEXUS is a smart-home app (Windows, Linux, macOS, Android) that sends device commands directly over the local network:
+Shelly, Tasmota, WLED, ESPHome, Hue, Home Assistant and a few more.
 
-**Title:** Public beta: local-first smart-home client — looking for real device reports
+One rule shaped it: the UI never pretends. If a state was not read it says "not read", if a device cannot be reached
+it says so, and unsupported controls are hidden. CI runs the connectors against the official Home Assistant and
+Mosquitto containers; the rest are protocol-tested but mostly unverified on hardware.
 
-I’m working on NEXUS, a smart-home client for Windows, Linux, macOS, and Android. Supported device commands go directly over the LAN. An account is required for the app and cloud sync.
+Trade-offs you should know: it needs an account (used for sync and billing), and AI and cloud features are a paid
+tier. Local control is free.
 
-The important caveat: automated connector tests are green, but most connectors have **no real-hardware verification yet**. I’m not claiming feature parity with Home Assistant, SmartThings, or SmartLife.
+https://github.com/OpenDevs-Society/NEXUS
 
-If you own Shelly, Tasmota, WLED, ESPHome, Hue, or Home Assistant, the most useful thing you can do is test one device and file a works/partly/fails report:
+## 5. X / Mastodon / LinkedIn
 
-- Release: https://github.com/Enard52/nexus-releases/releases/tag/v1.0.61
-- Device report: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml
-- Compatibility: https://github.com/OpenDevs-Society/NEXUS/blob/main/docs/COMPATIBILITY.md
+> NEXUS is out: one open-source app for Shelly, Tasmota, WLED, ESPHome, Hue and Home Assistant, talking to your devices
+> over your own network. Windows · Linux · macOS · Android. Free for local control.
+> https://nexus-smarthome.pages.dev
 
-I’ll reply to criticism and use failure reports to prioritize fixes.
+> NEXUS yayında: Shelly, Tasmota, WLED, ESPHome, Hue ve Home Assistant için tek uygulama; cihazlarınızla doğrudan kendi
+> ağınızdan konuşuyor. Windows · Linux · macOS · Android. Yerel kontrol ücretsiz.
+> https://nexus-smarthome.pages.dev/tr/
 
-## 5. Turkish forum post — only with moderator/rule approval
+## 6. Türkçe forum / Reddit
 
-> **Public beta cihaz testi çağrısı — Shelly / Tasmota / WLED / ESPHome / Home Assistant**
->
-> NEXUS’un desteklenen cihaz komutları yerel ağ üzerinden gidiyor. Uygulama ve bulut senkronu için hesap gerekiyor. Otomatik protokol testleri yeşil; fakat çoğu bağlayıcı henüz gerçek cihazda doğrulanmadı. Bu nedenle “tüm cihazlarla kusursuz çalışır” iddiasında bulunmuyoruz.
->
-> Elinizde listedeki bir cihaz varsa 15 dakikalık küçük bir test rica ediyorum: cihazı ekleyin, durumunu okuyun, bir aç/kapat komutu deneyin ve sonucu model/firmware ile bildirin. “Kısmen” ve “çalışmadı” raporları da geliştirme için değerli.
->
-> Test formu: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml
->
-> Lütfen parola, token, hesap e-postası veya IP adresi paylaşmayın.
+**Başlık:** Akıllı ev cihazlarını tek uygulamadan, kendi ağınızdan yöneten açık kaynak bir uygulama yaptım
 
-DonanımHaber’de doğrudan reklam yasağı bulunduğundan bu metni ancak uygun bir proje konusu/moderatör onayı varsa kullan.
+NEXUS; Shelly, Tasmota, WLED, ESPHome, Philips Hue ve Home Assistant cihazlarını tek ekranda topluyor. Komutlar
+doğrudan yerel ağınızdan cihaza gidiyor; köprü satın almanız ya da cihaz sınırı yok. Windows, Linux, macOS ve
+Android'de çalışıyor.
 
-## 6. Turkish creator partnership message
+Durum şu: Home Assistant bağlantısı gerçek sunucuya karşı her hafta otomatik sınanıyor. Diğer bağlayıcılar testlerden
+geçti ama çoğu fiziksel cihazda henüz doğrulanmadı. Elinizde bu cihazlardan biri varsa "çalıştı / kısmen /
+çalışmadı" demeniz çok işime yarar.
 
-> Merhaba <KANAL/YOUTUBER>, NEXUS adında yerel ağdan cihaz kontrolü yapan bir public beta proje geliştiriyoruz. <KANALINIZDAKİ CİHAZ/VİDEO> içeriğinize uygun bir cihaz testi yapmak isteriz. Amacımız olumlu inceleme değil; kurulum ve gerçek cihaz davranışını açıkça göstermek. Cihaz/model uygunsanız kısa bir test ve dürüst geri bildirim için iletişime geçebilir miyiz? Şifre/token paylaşımı gerekmez ve olumlu yorum şartı yoktur.
+Ücretsiz hesap gerekiyor. Yerel kontrol ücretsiz; yapay zekâ kredisi ve bulut bağlantıları için isteğe bağlı ücretli
+paket var.
 
-## 7. Show HN — şimdilik beklet
+https://nexus-smarthome.pages.dev/tr/
 
-Show HN için önce en az birkaç gerçek cihaz raporu ve temiz bir kurulum demosunu bekle. O zaman şu dürüst çerçeveyi kullan:
+(DonanımHaber gibi doğrudan reklamı yasaklayan yerlerde yalnızca uygun bir proje başlığında ya da moderatör onayıyla.)
 
-**Show HN: NEXUS – local-first smart-home control with public device verification**
+## 7. Turkish creator message
 
-Yalnızca gerçekten çalışan modelleri listele; otomatik testleri donanım kanıtı gibi sunma. “Better than Home Assistant/SmartLife” iddiası kullanma.
+> Merhaba <KANAL>, yerel ağdan cihaz kontrolü yapan NEXUS adlı açık kaynak bir uygulama geliştiriyorum. <CİHAZ>
+> videolarınıza uygun olabilir. Amacım övgü değil; kurulumu ve gerçek cihazdaki davranışı olduğu gibi göstermek.
+> Denemek ister misiniz? Olumlu yorum şartı yok.
 
 ## Paylaşım kuralları
 
-- Tek kanal, tek ve cihaz bazlı rica; spam yok.
-- “Herkes indirsin” yerine belirli bir cihaz ve 15 dakikalık test iste.
-- Hesap gereksinimini ve gerçek cihaz eksiklerini gizleme.
-- Olumlu yorum karşılığı teşvik verme; teşvik yalnızca sahibinin onayladığı ve yorum sonucundan bağımsız bir programla olabilir.
-- Her yorumu yanıtla; olumsuz raporu silme veya tartışmaya girme.
-- Yükleyici, checksum ve destek bağlantılarını paylaşmadan önce gerçekten test et.
+- Aynı metni her yere yapıştırma; topluluğa göre uyarla.
+- Hesap gereksinimini ve doğrulanmamış cihazları gizleme.
+- Olumlu yorum karşılığı bir şey verme.
+- Her yorumu yanıtla; olumsuz raporu silme.

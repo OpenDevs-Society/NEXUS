@@ -6,14 +6,19 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 // Yalnızca bu planlar NEXUS+ sayılır; başka ürün/plan olayları yok sayılır.
-// Aile planı: NEXUS_FAMILY_PLAN_IDS ortam değişkeninden okunur ("plan_xxx:USD,plan_yyy:TRY").
-// Değişken yoksa Aile satılmaz (uygulama "yakında" demeye devam eder) — fiyat/plansız kod yazılmaz.
+// Aile planları aşağıda yazılı (kimlikler gizli değildir); NEXUS_FAMILY_PLAN_IDS ortam
+// değişkeniyle yeni kimlik eklenebilir ("plan_xxx:USD,plan_yyy:TRY").
 type PlanDef = { plan: "Aylık" | "Yıllık" | "Aile"; currency: "TRY" | "USD" };
 const BASE_PLANS: Record<string, PlanDef> = {
   plan_fAMBHwTVE0hR2: { plan: "Aylık", currency: "TRY" },
   plan_UEXO1F5mjIgWB: { plan: "Yıllık", currency: "TRY" },
   plan_HIySYESquBqlg: { plan: "Aylık", currency: "USD" },
   plan_XlA3SacShoiJU: { plan: "Yıllık", currency: "USD" },
+  // NEXUS Family: yıllık (uygulamada satılan) ve aylık (Whop'tan alınabilir) planlar.
+  plan_jA42UHlGUul9o: { plan: "Aile", currency: "TRY" },
+  plan_uKQVApsbTWZaL: { plan: "Aile", currency: "USD" },
+  plan_Z4Pkewids5UFE: { plan: "Aile", currency: "TRY" },
+  plan_jHQDMWIpedR1H: { plan: "Aile", currency: "USD" },
 };
 function familyPlans(): Record<string, PlanDef> {
   const out: Record<string, PlanDef> = {};

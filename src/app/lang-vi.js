@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Làm mát", // EN: Cool down
+    "Işık": "Đèn", // EN: Light
+    "Kilit": "Khóa", // EN: Lock
+    "Medya": "Đa phương tiện", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Thêm thiết bị và đặt vào một phòng, cảnh của phòng đó sẽ hiện ở đây.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Gán phòng cho các thiết bị như đèn, rèm hoặc máy lạnh, cảnh của phòng đó sẽ hiện ở đây.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "Ti\u1ebfng Ph\u00e1p", // EN: French
     "Test bildirimi": "Th\u00f4ng b\u00e1o ki\u1ec3m tra", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "Ki\u1ec3m tra k\u00eanh NEXUS \u2014 n\u1ebfu b\u1ea1n th\u1ea5y \u0111i\u1ec1u n\u00e0y, k\u00eanh \u0111ang ho\u1ea1t \u0111\u1ed9ng.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Ch\u00fang t\u00f4i kh\u00f4ng t\u1ea1o \u0111i\u1ec3m s\u1ee9c kh\u1ecfe n\u1ebfu kh\u00f4ng c\u00f3 d\u1eef li\u1ec7u t\u1eeb c\u1ea3m bi\u1ebfn ho\u1eb7c thi\u1ebft b\u1ecb.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Khi c\u1ea3m bi\u1ebfn ph\u00e1t hi\u1ec7n nguy hi\u1ec3m", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Nh\u1eadn th\u00f4ng b\u00e1o phi\u00ean b\u1ea3n m\u1edbi khi d\u1ecbch v\u1ee5 \u0111\u01b0\u1ee3c k\u1ebft n\u1ed1i.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Âm thanh {0}%", // EN: Volume {0}%
     "Ses": "\u00c2m thanh", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u00c2m l\u01b0\u1ee3ng 35% (Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Tr\u1ee3 l\u00fd gi\u1ecdng n\u00f3i", // EN: Voice Assistant

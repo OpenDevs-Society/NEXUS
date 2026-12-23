@@ -17,6 +17,7 @@
 //   - Sayfa içerik sütunu tek genişlik ailesinde olmalı (masaüstünde
 //     nexus-desktop.css --page-max ile 1080px'e sabitlenir).
 
+import { removeAll } from "./script-utils.cjs";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -49,7 +50,7 @@ for (const page of pages) {
   const html = readFileSync(join(APP, page), "utf8");
   // Statik kabuk ölçümü: satır içi betiklerden gelen şablon dizileri
   // (JS ile üretilen class'lar) harici tutulur — sayfanın kendi HTML'i ölçülür.
-  const staticHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  const staticHtml = removeAll(html, /<script\b[\s\S]*?<\/script\b[^>]*>/gi);
 
   // İlk <header> etiketi (class özniteliğiyle)
   const headerMatch = staticHtml.match(/<header\b([^>]*)>/i);

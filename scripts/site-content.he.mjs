@@ -35,7 +35,7 @@ export const he = {
     "eyebrow": "בית חכם, קודם כול מקומי",
     "h1a": "הבית שלכם.",
     "h1b": "בשליטתכם, בשקט.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "מערכת אחת מאוחדת לתאורה, למיזוג, לתריסים ולחיישנים — מדברת ישירות עם ההתקנים ברשת המקומית שלך. אוטומציות מהירות, מדידת הספק חיה ושליטה שנשארת ברשת המקומית שלך.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const he = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "קובצי Windows ‎.exe ו-macOS ‎.dmg/.zip להורדה ישירה אינם חתומים, ולכן Windows SmartScreen או macOS Gatekeeper עשויים להציג אזהרה — אפשר לאמת את ההורדות באמצעות ערכי SHA-256 שפורסמו."
   },
   "faq": {
     "heading": "השאלות החשובות, עם תשובות.",
     "items": [
       [
         "האם NEXUS פועל כולו ברשת המקומית שלי?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "כן. NEXUS בנוי על ארכיטקטורה מקומית קפדנית. ההתקנים, החדרים, הסצנות ונתוני החיישנים שלך מעובדים ישירות על החומרה בבית שלך. פקודות להתקנים נתמכים עוברות ברשת המקומית ולא בענן של היצרן. ההתחברות מסנכרנת את ההגדרות שלך באופן מאובטח בכל המסכים."
       ],
       [
         "האם צריך להתקין את NEXUS, או שהוא פועל בדפדפן?",
@@ -300,7 +300,7 @@ export const he = {
       ],
       [
         "למה Windows מזהיר אותי כשאני מריץ את המתקין?",
-        "התקינו מ-Microsoft Store ולא תראו את האזהרה הזאת: Microsoft חותמת על החבילה בזמן ההסמכה ומספקת עדכונים דרך החנות. הורדת ה-.exe הישירה עדיין אינה חתומה בתעודה מסחרית, ולכן SmartScreen עשוי להציג “מפרסם לא ידוע”. אפשר להשוות את הקובץ לסכומי הביקורת שבפרק ההורדות לפני ההרצה. מדיניות חתימת הקוד שלנו מקושרת מתחתית האתר."
+        "הורדת ה-.exe הישירה עדיין אינה חתומה בתעודה מסחרית, ולכן SmartScreen עשוי להציג “מפרסם לא ידוע”. אפשר להשוות את הקובץ לסכומי הביקורת שבפרק ההורדות לפני ההרצה. מדיניות חתימת הקוד שלנו מקושרת מתחתית האתר."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const he = {
     "linksTitle": "קישורים שימושיים"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "שליטה בכל הבית החכם ישירות דרך הרשת המקומית — בלי להיות כבולים ליצרן. פקודות ההתקנים נשארות ברשת המקומית שלך.",
     "product": "מוצר",
     "productLinks": [
       [

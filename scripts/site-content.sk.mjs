@@ -35,7 +35,7 @@ export const sk = {
     "eyebrow": "Inteligentný domov s prioritou lokality",
     "h1a": "Váš domov.",
     "h1b": "Ticho pod vašou kontrolou.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Jeden zjednotený ekosystém pre svetlá, klímu, rolety a senzory — komunikuje priamo so zariadeniami vo vašej miestnej sieti. Pohotové automatizácie, živé meranie príkonu a ovládanie, ktoré zostáva vo vašej LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const sk = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Priamo sťahované súbory Windows .exe a macOS .dmg/.zip nie sú podpísané, takže Windows SmartScreen alebo macOS Gatekeeper môžu zobraziť upozornenie — stiahnuté súbory si môžete overiť zverejnenými kontrolnými súčtami SHA-256."
   },
   "faq": {
     "heading": "Dôležité otázky, zodpovedané.",
     "items": [
       [
         "Funguje NEXUS výhradne v mojej lokálnej sieti?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Áno. NEXUS stojí na dôsledne lokálnej architektúre. Vaše zariadenia, miestnosti, scény a údaje zo senzorov sa spracúvajú priamo na vašom domácom hardvéri. Príkazy podporovaným zariadeniam putujú vašou LAN, nie cloudom výrobcu. Prihlásenie bezpečne synchronizuje nastavenia na všetkých obrazovkách."
       ],
       [
         "Musím nainštalovať NEXUS, alebo funguje v prehliadači?",
@@ -300,7 +300,7 @@ export const sk = {
       ],
       [
         "Prečo ma Windows upozorní, keď spustím inštalátor?",
-        "Inštalujte z Microsoft Store a neuvidíte toto varovanie: Microsoft certifikuje tento balík počas overovania a poskytuje aktualizácie cez Store. Priame sťahovanie .exe ešte nie je podpísané obchodným certifikátom, takže SmartScreen môže zobraziť „neznámy vydavateľ“. Súbor si môžete pred jeho spustením porovnať s kontrolnými súčtami uvedenými v sekcii na stiahnutie. Naša politika podpisovania kódu je uvedená v pätičke stránky."
+        "Priame sťahovanie .exe ešte nie je podpísané obchodným certifikátom, takže SmartScreen môže zobraziť „neznámy vydavateľ“. Súbor si môžete pred jeho spustením porovnať s kontrolnými súčtami uvedenými v sekcii na stiahnutie. Naša politika podpisovania kódu je uvedená v pätičke stránky."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const sk = {
     "linksTitle": "Praktické odkazy"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Ovládajte celú inteligentnú domácnosť priamo cez miestnu sieť — bez závislosti od výrobcu. Príkazy zariadeniam zostávajú vo vašej LAN.",
     "product": "Produkt",
     "productLinks": [
       [

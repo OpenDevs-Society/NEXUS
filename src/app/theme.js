@@ -180,9 +180,9 @@
       if (localStorage.getItem('nexusLanguageManual') === '1') return;
       if (localStorage.getItem(KEY)) return;
       try { if (sessionStorage.getItem('nexusGeoChecked') === '1') return; sessionStorage.setItem('nexusGeoChecked', '1'); } catch (e) {}
-      var endpoint = (location.hostname && (location.hostname.endsWith('pages.dev') || location.hostname.endsWith('github.io')))
+      var endpoint = (location.hostname && (location.hostname.endsWith('.pages.dev') || location.hostname.endsWith('.github.io')))
         ? '/cdn-cgi/trace'
-        : 'https://nexus-ai.app/cdn-cgi/trace';
+        : 'https://nexus-smarthome.pages.dev/cdn-cgi/trace';
       fetch(endpoint, { cache: 'no-store' })
         .then(function (res) { return res.text(); })
         .then(function (txt) {

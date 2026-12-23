@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Ohladi", // EN: Cool down
+    "Işık": "Luč", // EN: Light
+    "Kilit": "Ključavnica", // EN: Lock
+    "Medya": "Predstavnost", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Dodajte napravo in jo postavite v sobo, pa se bodo tukaj prikazali prizori te sobe.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Napravam, kot so luči, zavese ali klima, določite sobo, pa se bodo tukaj prikazali prizori te sobe.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "Francoski", // EN: French
     "Test bildirimi": "Testno obvestilo", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "Testni kanal NEXUS \u2014 \u010de to vidite, kanal deluje.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Ne ustvarjamo ocene zdravja brez podatkov senzorja ali naprave.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Ko senzorji zaznajo nevarnost", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Prejemajte opozorila o novi razli\u010dici, ko je storitev povezana.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Zvok {0}%", // EN: Volume {0}%
     "Ses": "Zvok", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Glasnost 35 % (No\u010dni na\u010din)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Glasovni pomo\u010dnik", // EN: Voice Assistant

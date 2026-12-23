@@ -1,3 +1,6 @@
+import { removeAll } from './script-utils.cjs';
+import { bootJs } from './site-boot.mjs';
+import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync, cpSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,21 +27,11 @@ const LANG_FLAG = {
   sr: 'rs', sv: 'se', sw: 'tz', ta: 'in', te: 'in', th: 'th', tr: 'tr', uk: 'ua', ur: 'pk', vi: 'vn',
   'zh-Hans': 'cn', 'zh-Hant': 'tw', zu: 'za',
 };
-// Bir bayrağı kaç dil kullanıyor: 1'den fazlaysa o diller için bayrak yerine küre çizilir.
-const FLAG_COUNTS = Object.values(LANG_FLAG).reduce((m, c) => {
-  m[c] = (m[c] || 0) + 1;
-  return m;
-}, {});
+// Her dil bayrakla gösterilir: birkaç dil aynı bayrağı paylaşsa da (ör. Hindistan)
+// listedeki bütün satırlar aynı biçimde durur; dili ayırt eden kendi adıdır.
 function langFlag(l) {
   const c = LANG_FLAG[l];
   if (!c) return '';
-  // Aynı bayrağı paylaşan diller listede birbirinden ayırt edilemiyordu: Hindistan
-  // bayrağı 8 dilde (gu, hi, kn, ml, mr, pa, ta, te) tekrar ediyordu. Çakışan bayrak
-  // yerine nötr bir küre çizilir; dil adı ve kodu satırda yazılı olduğu için anlam
-  // kaybı olmaz, yalnızca yanıltıcı tekrar kalkar.
-  if (FLAG_COUNTS[c] > 1) {
-    return `<span class="lang-flag lang-flag-shared" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span>`;
-  }
   return `<img class="lang-flag" src="/assets/flags/${c}.svg" alt="" width="22" height="16" loading="lazy" decoding="async">`;
 }
 import { extractKeys, uiFor } from './site-ui.mjs';
@@ -357,6 +350,13 @@ html[data-theme=dark] .nav a.active{
 }
 
 .nav-controls{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.nav-mobile{position:relative}
+.nav-mobile summary{list-style:none;display:grid;place-items:center;width:38px;height:38px;box-sizing:border-box;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.nav-mobile summary::-webkit-details-marker{display:none}
+.nav-mobile nav{position:absolute;inset-inline-end:0;top:calc(100% + 10px);min-width:220px;display:flex;flex-direction:column;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.nav-mobile nav a{padding:12px 14px;border-radius:10px;font-size:15px;font-weight:600;white-space:nowrap}
+.nav-mobile nav a:hover,.nav-mobile nav a.active{background:color-mix(in srgb,var(--brand) 12%,transparent)}
+@media(min-width:960px){.nav-mobile{display:none}}
 @media(min-width:960px){.nav{display:flex}.nav-controls{margin-left:14px;gap:10px}}
 @media(max-width:520px){
   :root{--header-h:58px}
@@ -368,7 +368,7 @@ html[data-theme=dark] .nav a.active{
   .nav-controls{gap:4px}
 }
 
-/* Dil Değiştirici: 68 dil için buzlu cam, 3 sütunlu ferah popover (mobilde alt çekmece) */
+/* Dil Değiştirici: küçük panel (mobilde alt çekmece). Açılışta yalnız birkaç dil; kalanlar arama ya da "Tüm diller" ile. */
 .lang-switch{position:relative}
 .lang-switch summary{list-style:none;display:inline-flex;align-items:center;gap:7px;height:38px;box-sizing:border-box;
   padding:0 11px 0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);
@@ -383,23 +383,19 @@ html[data-theme=dark] .nav a.active{
 .lang-switch:not([open]) .lang-menu,.lang-switch:not([open]) .lang-backdrop{display:none !important}
 .lang-backdrop{display:none}
 .lang-menu{position:absolute;right:0;left:auto;transform:translateX(var(--lang-shift,0px));top:calc(100% + 10px);z-index:200;
-  width:min(560px,calc(100vw - 24px));max-height:min(68vh,470px);display:flex;flex-direction:column;overflow:hidden;
-  background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid color-mix(in srgb,var(--border) 95%,transparent);border-radius:20px;
-  box-shadow:0 26px 64px -12px rgba(15,23,42,.22),0 4px 16px rgba(15,23,42,.08);
+  width:min(320px,calc(100vw - 24px));max-height:min(70vh,440px);display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 26px 64px -12px rgba(15,23,42,.28),0 4px 16px rgba(15,23,42,.10);
   animation:langMenuIn .16s cubic-bezier(.16,1,.3,1)}
 html[data-theme=dark] .lang-menu{
-  background:rgba(15,23,42,.95);
+  background:#0f172a;
   border-color:rgba(148,163,184,.22);
   box-shadow:0 28px 68px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.05) inset}
 @keyframes langMenuIn{from{opacity:0;transform:translateX(var(--lang-shift,0px)) translateY(-6px) scale(.985)}to{opacity:1;transform:translateX(var(--lang-shift,0px)) translateY(0) scale(1)}}
-.lang-menu-head{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;border-bottom:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
-.lang-menu-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+.lang-menu-head{padding:10px 10px 8px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;border-bottom:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
+.lang-menu-title{display:none;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
 .lang-menu-brand{display:inline-flex;align-items:center;gap:8px;font:700 13.5px/1.2 Inter,sans-serif;color:var(--text)}
 .lang-menu-brand svg{width:15px;height:15px;color:var(--brand);flex-shrink:0}
-.lang-menu-right{display:inline-flex;align-items:center;gap:8px}
-.lang-menu-count{font:700 11px/1 Inter,sans-serif;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-variant-numeric:tabular-nums}
-html[data-theme=dark] .lang-menu-count{background:rgba(91,141,255,.18);color:#93c5fd}
 .lang-close{width:28px;height:28px;border-radius:999px;border:0;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted);
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
 .lang-close:hover{background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--text)}
@@ -417,32 +413,38 @@ html[data-theme=dark] .lang-menu-count{background:rgba(91,141,255,.18);color:#93
   color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .lang-search-clear[hidden]{display:none !important}
 .lang-search-clear svg{width:12px;height:12px}
-.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:10px 14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:8px;display:flex;flex-direction:column;gap:6px;
   scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent;flex:1;min-height:0}
+.lang-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;align-content:start;flex-shrink:0}
+.lang-group[hidden]{display:none !important}
+.lang-rest{display:none}
+.lang-switch.show-all .lang-rest,.lang-list.searching .lang-rest{display:grid}
+.lang-more{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;flex-shrink:0;border-radius:10px;cursor:pointer;
+  border:1px dashed color-mix(in srgb,var(--brand) 40%,var(--border));background:transparent;color:var(--brand);font:600 13px/1.2 Inter,sans-serif}
+.lang-more:hover{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+html[data-theme=dark] .lang-more{color:#93c5fd}
+.lang-switch.show-all .lang-more,.lang-list.searching .lang-more{display:none}
 .lang-list::-webkit-scrollbar{width:5px}
 .lang-list::-webkit-scrollbar-track{background:transparent;margin:8px 0}
 .lang-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:999px}
 .lang-list::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.6)}
-.lang-btn{display:flex;align-items:center;gap:10px;min-height:46px;padding:7px 10px;border-radius:12px;border:1px solid transparent;
-  background:color-mix(in srgb,var(--surface-2) 45%,transparent);color:var(--text);font:600 13px/1.2 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0;
-  transition:background .14s ease,border-color .14s ease,transform .12s ease}
+.lang-btn{display:flex;align-items:center;gap:10px;min-height:36px;padding:5px 9px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--text);font:500 13px/1.2 Inter,sans-serif;text-decoration:none !important;cursor:pointer;min-width:0;
+  transition:background .14s ease,border-color .14s ease}
 .lang-btn[hidden]{display:none !important}
 .lang-flag{width:22px;height:16px;border-radius:4px;object-fit:cover;flex-shrink:0;display:block;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12),0 1px 2px rgba(0,0,0,.06)}
-.lang-flag-shared{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border);box-shadow:none}
-.lang-flag-shared svg{width:12px;height:12px;display:block}
-.lang-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.lang-native{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px/1.2 Inter,sans-serif;color:inherit}
-.lang-btn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.03em;color:var(--muted);opacity:.78}
-.lang-btn:hover:not(.active){background:var(--surface-2);border-color:color-mix(in srgb,var(--brand) 30%,var(--border));transform:translateY(-1px)}
-.lang-btn.active{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border-color:color-mix(in srgb,var(--brand) 42%,transparent);color:var(--brand) !important;cursor:default}
-html[data-theme=dark] .lang-btn{background:rgba(30,41,59,.55)}
-html[data-theme=dark] .lang-btn:hover:not(.active){background:rgba(51,65,85,.72)}
-html[data-theme=dark] .lang-btn.active{background:rgba(91,141,255,.20);border-color:rgba(91,141,255,.45);color:#c7dcff !important}
+.lang-meta{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.lang-native{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/1.3 Inter,sans-serif;color:inherit}
+.lang-btn small{display:none}
+.lang-btn:hover:not(.active){background:var(--surface-2);border-color:color-mix(in srgb,var(--brand) 26%,var(--border))}
+.lang-btn.active{background:color-mix(in srgb,var(--brand) 11%,var(--surface));border-color:color-mix(in srgb,var(--brand) 38%,transparent);color:var(--brand) !important;cursor:default}
+html[data-theme=dark] .lang-btn{background:transparent}
+html[data-theme=dark] .lang-btn:hover:not(.active){background:rgba(51,65,85,.6)}
+html[data-theme=dark] .lang-btn.active{background:rgba(91,141,255,.18);border-color:rgba(91,141,255,.42);color:#c7dcff !important}
 .lang-check-wrap{width:18px;height:18px;border-radius:999px;background:var(--brand);color:#fff;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .lang-check{width:11px;height:11px;display:block}
-.lang-btn.active .lang-flag-shared{background:rgba(76,125,255,.16);border-color:rgba(76,125,255,.35);color:var(--brand,#4C7DFF)}
 .lang-empty{padding:28px 16px;text-align:center;color:var(--muted);font:500 13px/1.5 Inter,sans-serif}
-@media(pointer:coarse){.lang-btn{min-height:48px}}
+@media(pointer:coarse){.lang-btn{min-height:44px}}
 @media(max-width:600px){
   html.nx-lang-open .hd,
   .hd:has(.lang-switch[open]){backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--surface) !important}
@@ -451,10 +453,11 @@ html[data-theme=dark] .lang-btn.active{background:rgba(91,141,255,.20);border-co
   .lang-menu{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-height:78dvh;border-radius:24px 24px 0 0;transform:none;animation:langSheetIn .22s cubic-bezier(.16,1,.3,1);
     padding-bottom:env(safe-area-inset-bottom,0px)}
   .lang-menu-head::before{content:"";display:block;width:40px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--muted) 40%,transparent);margin:0 auto 4px}
-  .lang-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 14px 18px}
+  .lang-menu-title{display:flex}
+  .lang-list{padding:8px 10px 16px}
 }
 @keyframes langSheetIn{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
-@media(max-width:360px){.lang-list{grid-template-columns:1fr}}
+@media(max-width:340px){.lang-group{grid-template-columns:minmax(0,1fr)}}
 /* Tema Değiştirici */
 .theme-t{border:1px solid var(--border);background:var(--surface);color:var(--text-2);
   border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;
@@ -574,17 +577,6 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.035em;margi
 }
 html[data-theme=dark] .phone-inner-screen{background:#0F172A}
 
-/* Dinamik Ada */
-.phone-island{
-  position:absolute;top:7px;left:50%;transform:translateX(-50%);
-  width:min(66px, 26%);height:17px;background:#050608;border-radius:99px;z-index:40;
-  display:flex;align-items:center;justify-content:space-between;padding:0 7px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.07);
-  pointer-events:none;
-}
-.island-camera{width:7px;height:7px;border-radius:50%;background:#0c1424;box-shadow:inset 0 0 2px #3b82f6}
-.island-sensor{width:4.5px;height:4.5px;border-radius:50%;background:#090d16}
-
 /* Ekran Slaytları */
 .shot-slide{
   position:absolute;inset:0;opacity:0;
@@ -617,13 +609,6 @@ html[data-theme=dark] .phone-inner-screen{background:#0F172A}
   padding:5px 10px;min-height:30px;display:inline-flex;align-items:center}
 .phone-mode-open:hover{text-decoration:underline}
 
-/* Alt Çubuk (Home Indicator) */
-.phone-home-indicator{
-  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
-  width:85px;height:3.5px;background:rgba(255,255,255,.75);border-radius:99px;z-index:35;
-  pointer-events:none;
-}
-
 /* Telefon Cam Parıltısı — taşmayı engellemek için kadrajın içinde kalır (ölçüldü:
    left:-50%/width:200% olan sürüm 390px'te belgeyi yatay kaydırıyordu). */
 .phone-glass-shine{
@@ -634,65 +619,6 @@ html[data-theme=dark] .phone-inner-screen{background:#0F172A}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .phone-screen-content{position:absolute;inset:0;z-index:8;display:block}
-
-/* Gerçekçi Ekran Başlık Hapı & Minimalist Sayfalama */
-.phone-bottom-bar{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
-.phone-ctrl-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:999px;
-  background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid var(--border);box-shadow:var(--shadow)}
-.phone-step-btn{width:28px;height:28px;border-radius:999px;border:0;background:transparent;color:var(--text-2);
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
-.phone-step-btn:hover{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
-.phone-step-btn svg{width:15px;height:15px}
-.phone-ctrl-label{display:inline-flex;align-items:center;gap:6px;padding:0 6px;font:700 12.5px/1 Inter,sans-serif;color:var(--text);white-space:nowrap}
-.phone-ctrl-num{font:700 11px/1 Inter,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums;opacity:.85}
-.phone-nav-row{
-  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
-}
-.phone-caption-pill{
-  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
-  max-width:min(340px,92vw);
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;
-  padding:8px 14px;box-shadow:var(--shadow);font-size:12.5px;font-weight:650;color:var(--text);
-  line-height:1.35;text-align:center;
-}
-.phone-caption-pill .badge{
-  background:var(--brand-grad);color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;
-  padding:3px 8px;border-radius:99px;flex-shrink:0;
-}
-.phone-dots{
-  display:flex;align-items:center;gap:2px;
-}
-/* Dokunma alanı GERÇEKTEN 28px: noktanın kendisi 6px çizilir (::before), düğmenin
-   kutusu 28px. Eskiden 6px kutuya ::after ile 30px sahte alan eklenmişti; komşu
-   noktaların alanları üst üste bindiği için parmak yanlış ekrana basıyordu (ölçüldü). */
-.phone-dot{
-  width:28px;height:28px;border-radius:999px;background:transparent;border:0;padding:0;
-  display:grid;place-items:center;cursor:pointer;
-}
-.phone-dot::before{
-  content:'';display:block;width:6px;height:6px;border-radius:999px;background:var(--border);
-  transition:all .25s ease;
-}
-.phone-dot.active::before{
-  width:16px;background:var(--brand);box-shadow:0 0 6px rgba(76,125,255,.4);
-}
-
-.phone-tabs{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:310px;margin:1px 0 2px;
-}
-.phone-tab{
-  background:var(--surface);border:1px solid var(--border);border-radius:999px;
-  padding:3px 9px;font-size:11px;font-weight:600;color:var(--text-2);
-  cursor:pointer;transition:all .18s ease;
-}
-.phone-tab:hover{
-  border-color:var(--brand);color:var(--brand);
-}
-.phone-tab.active{
-  background:var(--brand-grad);color:#fff;border-color:transparent;
-  box-shadow:0 2px 6px rgba(76,125,255,.3);
-}
 
 .phone-tap-hint{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:min(340px,92vw);
@@ -708,6 +634,7 @@ section{padding:72px 0}
 .sec-mark svg{width:48px;height:48px;display:block}
 h2{font-size:clamp(14px,calc((100vw - 40px) / 23.2),2.15rem);letter-spacing:-.03em;line-height:1.2;margin:0 0 12px;font-weight:800}
 .sec-head h2{white-space:nowrap;max-width:100%}
+@media(max-width:700px){h2{font-size:clamp(22px,6.2vw,28px)}.sec-head h2{white-space:normal;text-wrap:balance}}
 .sec-head p{color:var(--text-2);margin:0;max-width:54ch;line-height:1.6}
 .sec-head.center{text-align:center;display:flex;flex-direction:column;align-items:center;margin-left:auto;margin-right:auto}
 .sec-head.center p{margin:0 auto;max-width:min(54ch,100%);text-align:center}
@@ -1473,6 +1400,7 @@ function nxFilterLangMenu(d, q){
   var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
   if(clr)clr.hidden=!term;
   if(!list)return;
+  list.classList.toggle('searching',!!term);
   var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
   for(var i=0;i<total;i++){
     var b=btns[i],hay=b.getAttribute('data-q')||b.textContent.toLowerCase();
@@ -1481,13 +1409,19 @@ function nxFilterLangMenu(d, q){
     if(ok)shown++;
   }
   if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
-  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='“'+q.trim()+'” — 0'}
+  var groups=list.querySelectorAll('.lang-group');
+  for(var g=0;g<groups.length;g++){
+    var gb=groups[g].querySelectorAll('.lang-btn'),any=false;
+    for(var j=0;j<gb.length;j++){if(!gb[j].hidden){any=true;break}}
+    groups[g].hidden=!any;
+  }
+  if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='"'+q.trim()+'" — 0'}
 }
 document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
   document.documentElement.classList.toggle('nx-lang-open',!!d.open);
   var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
-  if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
+  if(!d.open){d.classList.remove('show-all');if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
   if(m){
     if(innerWidth<=600){
       m.style.setProperty('--lang-shift','0px');
@@ -1517,6 +1451,12 @@ document.addEventListener('click',function(ev){
   if(clr){
     var sw=clr.closest('.lang-switch'),inp=sw&&sw.querySelector('.lang-search');
     if(inp){inp.value='';nxFilterLangMenu(sw,'');inp.focus();}
+    return;
+  }
+  var more=ev.target.closest?ev.target.closest('.lang-more'):null;
+  if(more){
+    var swm=more.closest('.lang-switch');
+    if(swm){swm.classList.add('show-all');var nxt=swm.querySelector('.lang-rest .lang-btn');if(nxt)try{nxt.focus({preventScroll:true})}catch(e){}}
     return;
   }
   var cls=ev.target.closest?ev.target.closest('.lang-close,.lang-backdrop'):null;
@@ -1863,7 +1803,7 @@ function nxGetAvatarHtml(isLarge){
     /* DIKKAT: bu satirlar pageJs() icindeki sabit metin (template literal) icinde
        yaziliyor; tek tirnak kacisi iki kere kacislanmali (\\'). Tek kere yazilinca
        uretilen site.js'te syntax hatasi olusuyor ve sitedeki TUM JavaScript oliyordu
-       (olculdu: canli nexus-ai.app/assets/site.js "Unexpected string"). */
+       (olculdu: canli nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
     return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" onerror="this.outerHTML=\\'' + nxUserSvgIcon.replace(/"/g, '&quot;') + '\\';">';
   }
   return nxUserSvgIcon;
@@ -3070,7 +3010,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // Nav ve sayfa içi bağlantılarda akıcı animasyonlu kaydırma ve ScrollSpy
   function nxInitSmoothNav(){
-    var navLinks = document.querySelectorAll('.nav a');
+    var navLinks = document.querySelectorAll('.nav a, .nav-mobile a');
     var isAutoScrolling = false;
 
     function nxNormalizePath(p){
@@ -3152,6 +3092,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
     // Click dinleyicisi: Nav butonları ve sayfa içi bağlantılar
     document.addEventListener('click', function(e){
+      var menu = document.querySelector('.nav-mobile');
+      if(menu && menu.open && !e.target.closest('.nav-mobile summary')) menu.open = false;
       var a = e.target.closest('a');
       if(!a) return;
       var rawHref = a.getAttribute('href');
@@ -3173,7 +3115,7 @@ document.addEventListener('DOMContentLoaded',function(){
             history.pushState(null, '', url.hash);
           }
 
-          if(a.closest('.nav')){
+          if(a.closest('.nav, .nav-mobile')){
             navLinks.forEach(function(l){ l.classList.remove('active'); });
             a.classList.add('active');
           }
@@ -3384,46 +3326,54 @@ function renderHeader(c, currentPath = '') {
   const clean = currentPath.replace(/^\/?[a-zA-Z0-9_-]+\//i, '').replace(/\.html$/i, '');
   const pathPart = clean && clean !== 'index' ? `${clean}.html` : '';
 
-  const orderedLangs = [c.lang, ...SITE_LANGS.filter((l) => l !== c.lang)];
-  const langBtns = orderedLangs
-    .map((l) => {
-      const lUpper = l.toUpperCase();
-      const { native, en } = langNames(l);
-      const q = esc(`${l} ${native} ${en}`.toLowerCase());
-      if (l === c.lang) {
-        return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span><span class="lang-check-wrap" aria-hidden="true"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>`;
-      }
-      const href =
-        l === 'en'
-          ? pathPart
-            ? `/${pathPart}?lang=en`
-            : `/?lang=en`
-          : pathPart
-            ? `/${l}/${pathPart}?lang=${l}`
-            : `/${l}/?lang=${l}`;
-      return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span></a>`;
-    })
-    .join('');
+  // Açılışta görünen diller: aktif dil + en yaygınlar. Kalanı alfabetik, "Tüm diller" ile.
+  const SUGGESTED = [c.lang, 'en', 'tr', 'de', 'es', 'fr', 'ru'];
+  const suggested = [...new Set(SUGGESTED)].filter((l) => SITE_LANGS.includes(l)).slice(0, 6);
+  const rest = SITE_LANGS.filter((l) => !suggested.includes(l)).sort((a, b) =>
+    langNames(a).native.localeCompare(langNames(b).native, 'en', { sensitivity: 'base' }),
+  );
 
-  const curNative = langNames(c.lang).native;
-  const searchPh = isTr
-    ? 'Dil ara — Türkçe, English, DE…'
-    : `${tx('Language selection')} — ${curNative}, EN, DE…`;
+  const langBtn = (l) => {
+    const lUpper = l.toUpperCase();
+    const { native, en } = langNames(l);
+    const q = esc(`${l} ${native} ${en}`.toLowerCase());
+    if (l === c.lang) {
+      return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span><span class="lang-check-wrap" aria-hidden="true"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>`;
+    }
+    const href =
+      l === 'en'
+        ? pathPart
+          ? `/${pathPart}?lang=en`
+          : `/?lang=en`
+        : pathPart
+          ? `/${l}/${pathPart}?lang=${l}`
+          : `/${l}/?lang=${l}`;
+    return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span></a>`;
+  };
+
+  const langBtns =
+    `<div class="lang-group">${suggested.map(langBtn).join('')}</div>` +
+    `<button type="button" class="lang-more">${isTr ? 'Tüm diller' : tx('All languages')} (${SITE_LANGS.length})</button>` +
+    `<div class="lang-group lang-rest">${rest.map(langBtn).join('')}</div>`;
+
+  const searchPh = isTr ? 'Dil ara…' : tx('Search languages…');
+
+  const navLinks = c.nav
+    .map(([href, label]) => {
+      const h = currentPath && href.startsWith('#') ? c.canonical + href : href;
+      return `<a href="${h}">${esc(label)}</a>`;
+    })
+    .join('\n      ');
 
   return `<script>window.nxUi=${clientUi()};window.nxU=function(k){var d=window.nxUi;return (d&&d[k])||k};</script><a class="skip" href="#main">${isTr ? 'İçeriğe geç' : tx('Skip to content')}</a>
 <header class="hd">
   <div class="wrap">
     <a class="logo" href="${c.canonical}">${brand.logoSvg}<span>NEXUS</span></a>
     <nav class="nav" aria-label="${isTr ? 'Ana menü' : tx('Main menu')}">
-      ${c.nav
-        .map(([href, label]) => {
-          const h = currentPath && href.startsWith('#') ? c.canonical + href : href;
-          return `<a href="${h}">${esc(label)}</a>`;
-        })
-        .join('\n      ')}
+      ${navLinks}
     </nav>
     <div class="nav-controls">
-      <a class="gh-link" href="https://github.com/Enard52/NEXUS" target="_blank" rel="noopener" aria-label="${isTr ? 'GitHub deposu' : tx('GitHub repository')}" title="${isTr ? "Kaynak kodu GitHub'da" : tx('Source on GitHub')}">${icon('github')}</a>
+      <a class="gh-link" href="https://github.com/OpenDevs-Society/NEXUS" target="_blank" rel="noopener" aria-label="${isTr ? 'GitHub deposu' : tx('GitHub repository')}" title="${isTr ? "Kaynak kodu GitHub'da" : tx('Source on GitHub')}">${icon('github')}</a>
       <details class="lang-switch">
         <summary aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}">${langFlag(c.lang).replace(' loading="lazy"', '')}<span class="lang-code">${c.lang.toUpperCase()}</span><svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="lang-backdrop" aria-hidden="true"></div>
@@ -3431,7 +3381,7 @@ function renderHeader(c, currentPath = '') {
           <div class="lang-menu-head">
             <div class="lang-menu-title">
               <span class="lang-menu-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>${isTr ? 'Dil seçimi' : tx('Language selection')}</span></span>
-              <span class="lang-menu-right"><span class="lang-menu-count">${SITE_LANGS.length}</span><button type="button" class="lang-close" aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+              <button type="button" class="lang-close" aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="lang-search-wrap"><svg class="lang-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="lang-search" autocomplete="off" spellcheck="false" placeholder="${esc(searchPh)}" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}"><button type="button" class="lang-search-clear" hidden aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
           </div>
@@ -3447,6 +3397,10 @@ function renderHeader(c, currentPath = '') {
         <span class="ic-sun">${icon('sun')}</span>
         <span class="ic-moon">${icon('moon')}</span>
       </button>
+      <details class="nav-mobile">
+        <summary aria-label="${isTr ? 'Ana menü' : tx('Main menu')}"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+        <nav aria-label="${isTr ? 'Ana menü' : tx('Main menu')}">${navLinks}</nav>
+      </details>
     </div>
   </div>
 </header>`;
@@ -3471,7 +3425,7 @@ function renderHero(c, hasShots) {
       ]
     : [];
 
-  const leadBits = String(c.hero.lead).match(/^(.+?[.!?])\s+(.+)$/);
+  const leadBits = String(c.hero.lead).match(/^(.+?(?:[.!?։۔।။។](?=\s)|。))\s*(.+)$/);
   const leadMain = leadBits ? leadBits[1] : c.hero.lead;
   const leadSub = leadBits ? leadBits[2] : '';
 
@@ -3499,25 +3453,10 @@ function renderHero(c, hasShots) {
       <div class="phone-glow" aria-hidden="true"></div>
       <div class="phone-case" id="phoneMockup" title="${isTr ? 'NEXUS ekranları' : tx('NEXUS screens')}">
         <div class="phone-inner-screen">
-          <div class="phone-island">
-            <span class="island-camera"></span>
-            <span class="island-sensor"></span>
-          </div>
           <div class="phone-screen-content">
             ${shots.map((s, i) => `<div class="shot-slide${i === 0 ? ' active' : ''}" data-shot="${s.file}" data-label="${esc(s.label)}"><img src="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-light="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-dark="/images/shots/${isTr ? '' : 'en/'}dark/${s.file}.png" alt="${esc(c.hero.shotAlt)} — ${esc(s.label)}" width="390" height="844"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n            ')}
           </div>
-          <div class="phone-home-indicator"></div>
           <div class="phone-glass-shine"></div>
-        </div>
-      </div>
-      <div class="phone-bottom-bar" aria-label="${isTr ? 'NEXUS ekranları' : tx('NEXUS screens')}">
-        <div class="phone-ctrl-pill">
-          <button type="button" class="phone-step-btn" onclick="nxPrevShot()" aria-label="${esc(shots[shots.length - 1].label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-          <span class="phone-ctrl-label"><span id="phoneSlideTitle">${esc(shots[0].label)}</span><span class="phone-ctrl-num" id="phoneSlideNum">1/${shots.length}</span></span>
-          <button type="button" class="phone-step-btn" onclick="nxNextShot()" aria-label="${esc(shots[1].label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-        <div class="phone-dots" role="tablist" aria-label="${isTr ? 'NEXUS ekranları' : tx('NEXUS screens')}">
-          ${shots.map((s, i) => `<button type="button" role="tab" class="phone-dot${i === 0 ? ' active' : ''}" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="${esc(s.label)}" onclick="nxShowShot(${i});nxHoldShotTimer(8000)"></button>`).join('')}
         </div>
       </div>
       <span id="phonePreviewNote" class="sr-only">${isTr ? 'NEXUS arayüz ekranları' : tx('NEXUS interface screens')}</span>
@@ -3724,6 +3663,7 @@ function renderPricing(c) {
         <ul>
           ${c.pricing.plans[2].features.map((f) => `<li>${icon('check')}${esc(f)}</li>`).join('\n          ')}
         </ul>
+        <p class="price-note" style="margin:0 0 16px">${esc((isTr ? 'NEXUS Family: NEXUS+ özellikleri ve ev halkının ortak kullandığı ayda 2.000 AI yanıtı. Yıllık {0}, 7 gün ücretsiz deneme. Uygulamanın içinden alınır.' : tx('NEXUS Family: NEXUS+ features and 2,000 AI replies a month shared by your household, {0} a year with a 7-day free trial. Bought inside the app.')).replace('{0}', p.familyYearly))}</p>
         <a class="btn btn-ghost" href="${c.pricing.plans[2].cta.href}">${esc(c.pricing.plans[2].cta.label)}</a>
       </div>
     </div>
@@ -4096,7 +4036,7 @@ function renderCustomDialog(c) {
 </div>`;
 }
 
-const SITE_ORIGIN = 'https://nexus-ai.app';
+const SITE_ORIGIN = 'https://nexus-smarthome.pages.dev';
 
 /* Cloudflare Pages, about.html isteğini 308 ile /about'a yönendirir. Kanonik adres
    .html'li bırakılıyordu: arama motoru iki kopya görüyor, og:url da yanlış çıkıyordu.
@@ -4231,108 +4171,21 @@ function landingSchema(c) {
         mainEntity: ((c.faq && c.faq.items) || []).map(([q, a]) => ({
           '@type': 'Question',
           name: q,
-          acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]+>/g, '') },
+          acceptedAnswer: { '@type': 'Answer', text: removeAll(String(a), /<[^>]+>/g) },
         })),
       },
     ],
   };
 }
 
-function bootJs() {
-  return `
-if(location.hostname==='enard52.github.io'){
-  var p=location.pathname;
-  if(p.endsWith('/index.html')) p=p.slice(0,-10);
-  else if(p.endsWith('.html')) p=p.slice(0,-5);
-  location.replace('https://nexus-ai.app'+p+location.search+location.hash);
-}
-(function(){
-  try{
-    var L=location, p=L.pathname, isTrPage=(p==='/tr/'||p.indexOf('/tr/')!==-1);
-    var q=new URLSearchParams(L.search).get('lang');
-    if(q){
-      try{localStorage.setItem('nx-lang',q);localStorage.setItem('nx-lang-manual','1');}catch(e){}
-    }
-    var manual=false;
-    try{manual=localStorage.getItem('nx-lang-manual')==='1';}catch(e){}
-    var saved=null;
-    try{saved=localStorage.getItem('nx-lang');}catch(e){}
-
-    var COUNTRY_MAP={
-      TR:'tr',AZ:'tr',KZ:'tr',UZ:'tr',KG:'tr',TM:'tr',CY:'tr',
-      DE:'de',AT:'de',CH:'de',LI:'de',
-      FR:'fr',BE:'fr',MC:'fr',
-      ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',
-      IT:'it',SM:'it',VA:'it',
-      PT:'pt-BR',BR:'pt-BR',
-      RU:'ru',BY:'ru',UA:'uk',PL:'pl',CZ:'cs',SK:'sk',BG:'bg',
-      NL:'nl',SE:'sv',NO:'nb',DK:'da',FI:'fi',
-      JP:'ja',KR:'ko',CN:'zh-Hans',TW:'zh-Hant',HK:'zh-Hant',
-      SA:'ar',AE:'ar',EG:'ar',
-      US:'en',GB:'en',CA:'en',AU:'en',NZ:'en',IE:'en'
-    };
-
-    var navLangs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]).filter(Boolean);
-    var turkic=/^(tr|az|kk|uz|ky|tk|tt|ba|crh|gag)$/;
-    var home=false;
-    for(var i=0;i<navLangs.length;i++){
-      var bits=String(navLangs[i]).toLowerCase().replace('_','-').split('-');
-      if(turkic.test(bits[0])||bits.slice(1).some(function(b){return /^(tr|az|kz|uz|kg|tm)$/.test(b);})){home=true;break;}
-    }
-    if(home) document.documentElement.setAttribute('data-home-lang','tr');
-
-    var isProd=(location.hostname==='nexus-ai.app'||location.hostname==='enard52.github.io');
-
-    // IP / Ülke tabanlı dinamik tespit (Cloudflare /cdn-cgi/trace)
-    if(isProd && !manual && typeof fetch==='function'){
-      fetch('/cdn-cgi/trace', {cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-        var m=t.match(/\\bloc=([A-Z]{2})\\b/i);
-        if(!m||!m[1])return;
-        var cc=m[1].toUpperCase();
-        var detected=COUNTRY_MAP[cc]||'en';
-        var curLang='en';
-        var mPath=p.match(/^\\/([a-zA-Z-]+)(\\/|$)/);
-        if(mPath&&mPath[1]) curLang=mPath[1];
-        if(detected!==curLang){
-          try{localStorage.setItem('nx-lang',detected);}catch(e){}
-          var newPath=p;
-          if(curLang!=='en') newPath=p.replace(/^\\/[a-zA-Z-]+/, '');
-          if(!newPath.startsWith('/')) newPath='/'+newPath;
-          if(newPath==='/index.html') newPath='/';
-          var dest=(detected==='en')?newPath:('/'+detected+(newPath==='/'?'/':newPath));
-          L.replace(dest+L.search+L.hash);
-        }
-      }).catch(function(){});
-    }
-
-    var targetLang=home?(saved||'tr'):'en';
-    if(isProd && manual){
-      if(targetLang==='tr'&&!isTrPage){
-        var rel=p;
-        while(rel.charAt(0)==='/')rel=rel.slice(1);
-        if(rel==='index.html')rel='';
-        L.replace('/tr/'+rel+L.search+L.hash);
-      }else if(targetLang==='en'&&isTrPage){
-        var rel=p.slice(3);
-        while(rel.charAt(0)==='/')rel=rel.slice(1);
-        if(rel==='index.html')rel='';
-        L.replace('/'+rel+L.search+L.hash);
-      }
-    }
-  }catch(e){}
-  /* Scroll-reveal etiketi: ilk boyamadan ÖNCE eklenir (parlama olmasın). site.js
-     yüklenmezse içerik görünmez kalmasın diye güvenlik ağı: 2.5 sn içinde
-     __nxSiteReady işareti gelmezse etiket geri çekilir ve her şey görünür kalır. */
-  try{
-    var noMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!noMotion&&'IntersectionObserver' in window){
-      document.documentElement.classList.add('nx-io');
-      setTimeout(function(){
-        if(!window.__nxSiteReady) document.documentElement.classList.remove('nx-io');
-      },2500);
-    }
-  }catch(e){}
-})();`.trim();
+// Betik adresi içeriğiyle sürümlenir: eski kopyayı saklayan tarayıcı yeni sayfayla eski betiği çalıştırmasın.
+const ASSET_SRC = {};
+function assetSrc(name) {
+  if (!ASSET_SRC[name]) {
+    const body = name === 'site-boot.js' ? bootJs(SITE_LANGS) : pageJs();
+    ASSET_SRC[name] = `/assets/${name}?v=${createHash('sha256').update(body).digest('hex').slice(0, 10)}`;
+  }
+  return ASSET_SRC[name];
 }
 
 function renderLanding(c, hasShots) {
@@ -4342,7 +4195,7 @@ function renderLanding(c, hasShots) {
 <head>
 ${baseHead(c, landingPath, { schema: landingSchema(c) })}
 <style>${CSS}</style>
-<script src="/assets/site-boot.js"></script>
+<script src="${assetSrc('site-boot.js')}"></script>
 </head>
 <body>
 ${renderHeader(c)}
@@ -4360,7 +4213,7 @@ ${renderContactModal(c)}
 ${renderAuthModal(c)}
 ${renderCustomDialog(c)}
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=20261029b"></script>
+<script src="${assetSrc('site.js')}"></script>
 </body>
 </html>`;
 }
@@ -4388,7 +4241,7 @@ ${baseHead(c, path, {
     },
   })}
 <style>${CSS}</style>
-<script src="/assets/site-boot.js"></script>
+<script src="${assetSrc('site-boot.js')}"></script>
 </head>
 <body>
 ${renderHeader(c, path)}
@@ -4448,7 +4301,7 @@ ${renderContactModal(c)}
 ${renderAuthModal(c)}
 ${renderCustomDialog(c)}
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=20261029b"></script>
+<script src="${assetSrc('site.js')}"></script>
 </body>
 </html>`;
 }
@@ -4478,7 +4331,7 @@ ${baseHead(c, path, {
     },
   })}
 <style>${CSS}</style>
-<script src="/assets/site-boot.js"></script>
+<script src="${assetSrc('site-boot.js')}"></script>
 </head>
 <body>
 ${renderHeader(c, path)}
@@ -4496,7 +4349,7 @@ ${renderContactModal(c)}
 ${renderAuthModal(c)}
 ${renderCustomDialog(c)}
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=20261029b"></script>
+<script src="${assetSrc('site.js')}"></script>
 </body>
 </html>`;
 }
@@ -5010,9 +4863,11 @@ function renderHeaders() {
   Cache-Control: public, max-age=86400
 
 /assets/site.js
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/site-boot.js
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
 /images/*
@@ -5042,7 +4897,7 @@ function build() {
 
   writeFileSync(join(PUB, 'assets', 'site.js'), pageJs(), 'utf8');
   writeFileSync(join(PUB, 'assets', 'contributors.json'), CONTRIBUTORS_JSON, 'utf8');
-  writeFileSync(join(PUB, 'assets', 'site-boot.js'), bootJs(), 'utf8');
+  writeFileSync(join(PUB, 'assets', 'site-boot.js'), bootJs(SITE_LANGS), 'utf8');
   // Anahtar takipteki derleme çıktısına geri dönmesin: bu dosya .gitignore'da.
   writeFileSync(
     join(PUB, 'assets', 'cloud-config.js'),
@@ -5112,7 +4967,7 @@ window.NEXUS_CLOUD = {
 // Topluluk sıralaması: commit + açılan issue/PR + yorum. GitHub'ın contributors uç noktası yalnızca commit
 // saydığı için issue'da yardım edenler orada hiç görünmüyordu. Ağ/sınır hatasında `people` null kalır ve
 // sayfa canlı API'ye (yalnız commit) düşer; dosya yine de yazılır, yayın bozulmaz.
-const REPO_API = 'https://api.github.com/repos/Enard52/NEXUS';
+const REPO_API = 'https://api.github.com/repos/OpenDevs-Society/NEXUS';
 const RANKING_EXCLUDED = new Set(['Enard52']);
 async function ghPages(path, maxPages = 6) {
   const headers = { 'User-Agent': 'nexus-site-build', Accept: 'application/vnd.github+json' };

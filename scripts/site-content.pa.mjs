@@ -35,7 +35,7 @@ export const pa = {
     "eyebrow": "ਸਥਾਨਕ-ਪਹਿਲਾਂ ਸਮਾਰਟ ਘਰ",
     "h1a": "ਤੁਹਾਡਾ ਘਰ।",
     "h1b": "ਚੁੱਪਚਾਪ ਤੁਹਾਡੇ ਕੰਟਰੋਲ ਵਿੱਚ।",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "ਤੁਹਾਡੀਆਂ ਲਾਈਟਾਂ, ਤਾਪਮਾਨ, ਪਰਦਿਆਂ ਅਤੇ ਸੈਂਸਰਾਂ ਲਈ ਇੱਕ ਏਕੀਕ੍ਰਿਤ ਪ੍ਰਬੰਧ — ਤੁਹਾਡੇ ਆਪਣੇ ਲੋਕਲ ਨੈੱਟਵਰਕ ਦੇ ਡਿਵਾਈਸਾਂ ਨਾਲ ਸਿੱਧੀ ਗੱਲ ਕਰਦਾ ਹੈ। ਤੇਜ਼ ਆਟੋਮੇਸ਼ਨ, ਲਾਈਵ ਬਿਜਲੀ ਮਾਪ ਅਤੇ ਤੁਹਾਡੇ LAN ਵਿੱਚ ਹੀ ਰਹਿਣ ਵਾਲਾ ਕੰਟਰੋਲ।",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const pa = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "ਸਿੱਧੀਆਂ ਡਾਊਨਲੋਡ ਹੋਣ ਵਾਲੀਆਂ Windows .exe ਅਤੇ macOS .dmg/.zip ਫ਼ਾਈਲਾਂ 'ਤੇ ਦਸਤਖ਼ਤ ਨਹੀਂ ਹਨ, ਇਸ ਲਈ Windows SmartScreen ਜਾਂ macOS Gatekeeper ਚੇਤਾਵਨੀ ਦਿਖਾ ਸਕਦਾ ਹੈ — ਤੁਸੀਂ ਪ੍ਰਕਾਸ਼ਿਤ SHA-256 ਚੈੱਕਸਮ ਨਾਲ ਡਾਊਨਲੋਡ ਦੀ ਜਾਂਚ ਕਰ ਸਕਦੇ ਹੋ।"
   },
   "faq": {
     "heading": "ਜ਼ਰੂਰੀ ਸਵਾਲਾਂ, ਜਵਾਬਾਂ ਦੇ ਨਾਲ।",
     "items": [
       [
         "ਕੀ NEXUS ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੇਰੇ ਲੋਕਲ ਨੈੱਟਵਰਕ 'ਤੇ ਚੱਲਦਾ ਹੈ?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "ਹਾਂ। NEXUS ਸਖ਼ਤ ਲੋਕਲ-ਫ਼ਸਟ ਢਾਂਚੇ 'ਤੇ ਬਣਿਆ ਹੈ। ਤੁਹਾਡੇ ਡਿਵਾਈਸ, ਕਮਰੇ, ਸੀਨ ਅਤੇ ਸੈਂਸਰ ਡੇਟਾ ਸਿੱਧੇ ਤੁਹਾਡੇ ਘਰ ਦੇ ਹਾਰਡਵੇਅਰ 'ਤੇ ਪ੍ਰੋਸੈਸ ਹੁੰਦੇ ਹਨ। ਸਮਰਥਿਤ ਡਿਵਾਈਸ ਕਮਾਂਡਾਂ ਤੁਹਾਡੇ LAN ਰਾਹੀਂ ਜਾਂਦੀਆਂ ਹਨ, ਨਿਰਮਾਤਾ ਦੇ ਕਲਾਊਡ ਰਾਹੀਂ ਨਹੀਂ। ਸਾਈਨ ਇਨ ਕਰਨ ਨਾਲ ਸੈਟਿੰਗਾਂ ਸਾਰੀਆਂ ਸਕ੍ਰੀਨਾਂ 'ਤੇ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ।"
       ],
       [
         "ਕੀ ਮੈਨੂੰ NEXUS ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੈ, ਜਾਂ ਇਹ ਬਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ?",
@@ -353,7 +353,7 @@ export const pa = {
     "linksTitle": "ਵਿਕਾਰਤ ਲਿੰਕ"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "ਆਪਣਾ ਪੂਰਾ ਸਮਾਰਟ ਘਰ ਲੋਕਲ ਨੈੱਟਵਰਕ ਰਾਹੀਂ ਸਿੱਧਾ ਕੰਟਰੋਲ ਕਰੋ — ਕਿਸੇ ਨਿਰਮਾਤਾ ਨਾਲ ਬੱਝੇ ਬਿਨਾਂ। ਡਿਵਾਈਸ ਕਮਾਂਡਾਂ ਤੁਹਾਡੇ LAN ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।",
     "product": "ਉਤਪਾਦ",
     "productLinks": [
       [

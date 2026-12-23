@@ -35,7 +35,7 @@ export const uk = {
     "eyebrow": "Розумний дім з локальним пріоритетом",
     "h1a": "Ваш дім.",
     "h1b": "Тихо під вашим контролем.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Єдина екосистема для світла, клімату, штор і датчиків — напряму спілкується з пристроями у вашій локальній мережі. Швидкі автоматизації, вимірювання потужності в реальному часі й керування, що залишається у вашій локальній мережі.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const uk = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Файли Windows .exe та macOS .dmg/.zip для прямого завантаження не підписані, тому Windows SmartScreen або macOS Gatekeeper можуть показати попередження — завантаження можна перевірити за опублікованими контрольними сумами SHA-256."
   },
   "faq": {
     "heading": "Відповіді на важливі запитання.",
     "items": [
       [
         "Чи працює NEXUS повністю у моїй локальній мережі?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Так. NEXUS побудований на суворо локальній архітектурі. Ваші пристрої, кімнати, сцени та дані датчиків обробляються прямо на вашому домашньому обладнанні. Команди підтримуваним пристроям ідуть локальною мережею, а не через хмару виробника. Вхід в обліковий запис безпечно синхронізує налаштування на всіх екранах."
       ],
       [
         "Чи потрібно встановлювати NEXUS, чи він працює в браузері?",
@@ -300,7 +300,7 @@ export const uk = {
       ],
       [
         "Чому Windows попереджає мене під час запуску інсталятора?",
-        "Встановіть із Microsoft Store, і ви не побачите цього попередження: Microsoft підписує цей пакет під час сертифікації та доставляє оновлення через Store. Прямий файл .exe ще не підписаний комерційним сертифікатом, тому SmartScreen може показати «невідомий видавець». Перед запуском можна порівняти файл із контрольними сумами в розділі завантажень. Наша політика підпису коду є за посиланням у футері сайту."
+        "Прямий файл .exe ще не підписаний комерційним сертифікатом, тому SmartScreen може показати «невідомий видавець». Перед запуском можна порівняти файл із контрольними сумами в розділі завантажень. Наша політика підпису коду є за посиланням у футері сайту."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const uk = {
     "linksTitle": "Корисні посилання"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Керуйте всім розумним домом напряму через локальну мережу — без прив’язки до виробника. Команди пристроям залишаються у вашій локальній мережі.",
     "product": "Продукт",
     "productLinks": [
       [

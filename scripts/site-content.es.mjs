@@ -35,7 +35,7 @@ export const es = {
     "eyebrow": "Hogar inteligente local primero",
     "h1a": "Tu hogar.",
     "h1b": "Silenciosamente bajo tu control.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Un ecosistema unificado para luces, clima, persianas y sensores: habla directamente con los dispositivos de tu propia red local. Automatizaciones ágiles, medición de potencia en directo y un control que no sale de tu LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const es = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Los archivos Windows .exe y macOS .dmg/.zip de descarga directa no están firmados, por lo que Windows SmartScreen o macOS Gatekeeper pueden mostrar un aviso; puedes verificar las descargas con las sumas SHA-256 publicadas."
   },
   "faq": {
     "heading": "Las preguntas importantes, respondidas.",
     "items": [
       [
         "¿Funciona NEXUS completamente en mi red local?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Sí. NEXUS se basa en una arquitectura estrictamente local. Tus dispositivos, habitaciones, escenas y datos de sensores se procesan directamente en el hardware de tu casa. Las órdenes compatibles viajan por tu LAN, no por la nube de un fabricante. Al iniciar sesión, tu configuración se sincroniza de forma segura en todas tus pantallas."
       ],
       [
         "¿Necesito instalar NEXUS o funciona en el navegador?",
@@ -300,7 +300,7 @@ export const es = {
       ],
       [
         "¿Por qué Windows me advierte cuando ejecuto el instalador?",
-        "Instale desde Microsoft Store y no verá esta advertencia: Microsoft firma ese paquete durante la certificación y entrega actualizaciones a través de la Store. La descarga directa del .exe aún no está firmada con un certificado comercial, por lo que SmartScreen puede mostrar “editor desconocido”. Puede comparar el archivo con los sumas de verificación listadas en la sección de descargas antes de ejecutarlo. Nuestra política de firma de código está vinculada desde el pie de página del sitio."
+        "La descarga directa del .exe aún no está firmada con un certificado comercial, por lo que SmartScreen puede mostrar “editor desconocido”. Puede comparar el archivo con los sumas de verificación listadas en la sección de descargas antes de ejecutarlo. Nuestra política de firma de código está vinculada desde el pie de página del sitio."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const es = {
     "linksTitle": "Enlaces prácticos"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Controla toda tu casa inteligente directamente por tu red local, sin atarte a ningún fabricante. Las órdenes a los dispositivos se quedan en tu LAN.",
     "product": "Producto",
     "productLinks": [
       [

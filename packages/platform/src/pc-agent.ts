@@ -318,7 +318,7 @@ export class PcAgent {
       const match = step.description.match(/(Launch|Close)\s+(.+)/);
       if (match) params.appName = match[2];
     } else if (category === "system.volume") {
-      const match = step.description.match(/(\d+)%/);
+      const match = step.description.match(/(?<!\d)(\d{1,4})%/);
       if (match) params.level = parseInt(match[1]!, 10);
     } else if (category === "system.dnd") {
       params.enabled = step.description.toLowerCase().includes("enable");

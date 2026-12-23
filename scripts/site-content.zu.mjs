@@ -35,7 +35,7 @@ export const zu = {
     "eyebrow": "Ikhaya elihlakaniphile eliqala ngendawo",
     "h1a": "Ikhaya lakho.",
     "h1b": "Ngokuthula ngaphansi kokulawula kwakho.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Uhlelo olulodwa oluhlanganisiwe lwezibani, isimo sezulu, amakhethini nezinzwa zakho — lukhuluma ngqo namadivayisi kunethiwekhi yakho yasekhaya. Ama-automation asheshayo, ukukalwa kwamandla bukhoma nokulawula okuhlala ku-LAN yakho.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const zu = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "Amafayela e-Windows .exe nawe-macOS .dmg/.zip alandwa ngqo awasayiniwe, ngakho i-Windows SmartScreen noma i-macOS Gatekeeper ingase ibonise isexwayiso — ungaqinisekisa okulandiwe ngama-checksum e-SHA-256 ashicilelwe."
   },
   "faq": {
     "heading": "Imibuzo ebalulekile, iphenduliwe.",
     "items": [
       [
         "Ingabe i-NEXUS isebenza ngokuphelele kwinethiwekhi yami yangaphakathi?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Yebo. I-NEXUS yakhelwe phezu kwesakhiwo esibeka phambili inethiwekhi yasekhaya ngokuqinile. Amadivayisi akho, amakamelo, izigcawu nedatha yezinzwa kucutshungulwa ngqo kumishini yasekhaya kwakho. Imiyalo yamadivayisi asekelwayo ihamba nge-LAN yakho, hhayi ifu lomkhiqizi. Ukungena ngemvume kuvumelanisa izilungiselelo zakho ngokuphephile kuzo zonke izikrini."
       ],
       [
         "Ngidinga yini ukufaka i-NEXUS, noma isebenza ku-browser?",
@@ -300,7 +300,7 @@ export const zu = {
       ],
       [
         "Kungani i-Windows ingixwayisa uma ngiqhuba umfaki-software?",
-        "Faka ku-Microsoft Store futhi ngeke ubone lesi sixwayiso: i-Microsoft isayina leli phakheji ngesikhathi sokuhlolwa futhi iletha izibuyekezo nge-Store. Ukulanda okuqondile kwe-.exe akukayiswa ngesitifiketi sokuhweba okwamanje, ngakho i-SmartScreen ingase ikhombise “umshicileli ongaziwa”. Ungaqhathanisa ifayela namakheshikhasi abhalwe esigabeni sokulanda ngaphambi kokuliqhuba. Inqubomgomo yethu yokusayina ikhodi ixhunyiwe kusuka kumgogodla wesayithi. Mayelana NEXUS"
+        "Ukulanda okuqondile kwe-.exe akukayiswa ngesitifiketi sokuhweba okwamanje, ngakho i-SmartScreen ingase ikhombise “umshicileli ongaziwa”. Ungaqhathanisa ifayela namakheshikhasi abhalwe esigabeni sokulanda ngaphambi kokuliqhuba. Inqubomgomo yethu yokusayina ikhodi ixhunyiwe kusuka kumgogodla wesayithi. Mayelana NEXUS"
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const zu = {
     "linksTitle": "Izixhumanisi ezisebenzayo"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Lawula ikhaya lakho elihlakaniphile lonke ngqo ngenethiwekhi yasekhaya — ngaphandle kokuboshelwa kumkhiqizi oyedwa. Imiyalo yamadivayisi ihlala ku-LAN yakho.",
     "product": "Umkhiqizo",
     "productLinks": [
       [

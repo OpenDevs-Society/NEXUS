@@ -141,11 +141,11 @@ export const en = {
           "2,000 NEXUS AI replies a month instead of 30 a day",
           "Ask NEXUS AI to set scenes and answer in plain language",
           "One account, valid on every NEXUS device",
-          "7-day free trial on all plans; cancel at period end",
+          "Free trial: 7 days yearly, 3 days monthly; cancel at period end",
         ],
         cta: {
           label: "Start your free trial",
-          monthlyLabel: "Start 7-day free trial",
+          monthlyLabel: "Start 3-day free trial",
           yearlyLabel: "Start 7-day free trial",
           href: "https://whop.com/checkout/plan_HIySYESquBqlg",
           yearlyHref: "https://whop.com/checkout/plan_XlA3SacShoiJU",
@@ -257,7 +257,7 @@ export const en = {
       ],
       [
         "Why does Windows warn me when I run the installer?",
-        "Install from the Microsoft Store and you will not see this warning: Microsoft signs that package during certification and delivers updates through the Store. The direct .exe download is not yet signed with a commercial certificate, so SmartScreen may show “unknown publisher”. You can compare the file with the checksums listed in the downloads section before running it. Our code signing policy is linked from the site footer.",
+        "The direct .exe download is not yet signed with a commercial certificate, so SmartScreen may show “unknown publisher”. You can compare the file with the checksums listed in the downloads section before running it. Our code signing policy is linked from the site footer.",
       ],
     ],
   },

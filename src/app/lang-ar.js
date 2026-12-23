@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "تبريد", // EN: Cool down
+    "Işık": "ضوء", // EN: Light
+    "Kilit": "قفل", // EN: Lock
+    "Medya": "وسائط", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "أضف جهازًا وضعه في غرفة، وستظهر هنا مشاهد تلك الغرفة.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "عيّن غرفة لأجهزة مثل الأضواء أو الستائر أو المكيف، وستظهر هنا مشاهد تلك الغرفة.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "\u0627\u0644\u0641\u0631\u0646\u0633\u064a\u0629", // EN: French
     "Test bildirimi": "\u0625\u0634\u0639\u0627\u0631 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "\u0627\u062e\u062a\u0628\u0627\u0631 \u0642\u0646\u0627\u0629 NEXUS \u2014 \u0625\u0630\u0627 \u0631\u0623\u064a\u062a \u0647\u0630\u0627\u060c \u0641\u0647\u0630\u0627 \u064a\u0639\u0646\u064a \u0623\u0646 \u0627\u0644\u0642\u0646\u0627\u0629 \u062a\u0639\u0645\u0644.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u0646\u062d\u0646 \u0644\u0627 \u0646\u0646\u062a\u062c \u0646\u062a\u064a\u062c\u0629 \u0635\u062d\u064a\u0629 \u0628\u062f\u0648\u0646 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0633\u062a\u0634\u0639\u0631 \u0623\u0648 \u0627\u0644\u062c\u0647\u0627\u0632.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u0639\u0646\u062f\u0645\u0627 \u062a\u0643\u062a\u0634\u0641 \u0623\u062c\u0647\u0632\u0629 \u0627\u0644\u0627\u0633\u062a\u0634\u0639\u0627\u0631 \u0648\u062c\u0648\u062f \u062e\u0637\u0631", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 \u062a\u0646\u0628\u064a\u0647\u0627\u062a \u0627\u0644\u0625\u0635\u062f\u0627\u0631 \u0627\u0644\u062c\u062f\u064a\u062f \u0628\u0645\u062c\u0631\u062f \u0627\u062a\u0635\u0627\u0644 \u0627\u0644\u062e\u062f\u0645\u0629.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "الصوت {0}%", // EN: Volume {0}%
     "Ses": "\u0627\u0644\u0635\u0648\u062a", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0635\u0648\u062a 35% (\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u0645\u0633\u0627\u0639\u062f \u0635\u0648\u062a", // EN: Voice Assistant

@@ -18,6 +18,7 @@ create or replace function public.nexus_nightly_maintenance()
 returns void
 language plpgsql
 security definer
+set search_path = public, pg_temp
 as $$
 begin
   -- Süresi dolmuş ama hâlâ aktif görünen abonelikleri kapat (webhook kaçırırsa bile).
@@ -43,7 +44,7 @@ begin
   end if;
 end;
 $$;
-revoke all on function public.nexus_nightly_maintenance() from anon, authenticated;
+revoke all on function public.nexus_nightly_maintenance() from public, anon, authenticated;
 -- yalnız pg_cron / service_role çağırır
 
 -- ============================================================
@@ -55,6 +56,7 @@ create or replace function public.nexus_ai_consume_family(p_owner uuid)
 returns boolean
 language plpgsql
 security definer
+set search_path = public, pg_temp
 as $$
 declare
   v_caller uuid := auth.uid();
@@ -97,7 +99,7 @@ begin
   return v_used <= v_limit;
 end;
 $$;
-revoke all on function public.nexus_ai_consume_family(uuid) from anon;
+revoke all on function public.nexus_ai_consume_family(uuid) from public, anon;
 grant execute on function public.nexus_ai_consume_family(uuid) to authenticated;
 
 -- Üye uygulaması için: çağıran, Aile aboneliği aktif bir evin üyesiyse true.
@@ -106,6 +108,7 @@ create or replace function public.nexus_family_status()
 returns boolean
 language sql
 security definer
+set search_path = public, pg_temp
 stable
 as $$
   select exists (
@@ -120,7 +123,7 @@ as $$
        and (e.period_end is null or e.period_end > now())
   );
 $$;
-revoke all on function public.nexus_family_status() from anon;
+revoke all on function public.nexus_family_status() from public, anon;
 grant execute on function public.nexus_family_status() to authenticated;
 
 -- ============================================================

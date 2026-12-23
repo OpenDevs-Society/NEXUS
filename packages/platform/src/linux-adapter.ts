@@ -174,7 +174,7 @@ export class LinuxPlatformAdapter implements PlatformAdapter {
   async setDoNotDisturb(enabled: boolean): Promise<PlatformResult> {
     // GNOME notifications
     return run(
-      `dbus-send --session --type=method_call --dest=org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.DBus.Properties.Set string:"org.freedesktop.Notifications" string:"Inhibited" variant:boolean:${enabled}`,
+      `dbus-send --session --type=method_call --dest=org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.DBus.Properties.Set string:"org.freedesktop.Notifications" string:"Inhibited" variant:boolean:${String(enabled) === "true" ? "true" : "false"}`,
     );
   }
 
@@ -224,6 +224,6 @@ export class LinuxPlatformAdapter implements PlatformAdapter {
     if (!Number.isInteger(pid) || pid <= 0) {
       return { success: false, error: `Invalid pid: ${String(pid)}` };
     }
-    return run(`kill -9 ${pid}`);
+    return run(`kill -9 ${Number(pid)}`);
   }
 }

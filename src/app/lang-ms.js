@@ -2,6 +2,12 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Sejukkan", // EN: Cool down
+    "Işık": "Lampu", // EN: Light
+    "Kilit": "Kunci", // EN: Lock
+    "Medya": "Media", // EN: Media
+    "Cihaz ekleyip bir odaya yerleştirince o odanın sahneleri burada görünür.": "Tambah peranti dan letakkannya dalam bilik, dan suasana bilik itu akan muncul di sini.", // EN: Add a device and place it in a room, and that room's scenes will appear here.
+    "Işık, perde ya da klima gibi cihazlarına oda atayınca o odanın sahneleri burada görünür.": "Tetapkan bilik kepada peranti seperti lampu, langsir atau penghawa dingin, dan suasana bilik itu akan muncul di sini.", // EN: Assign a room to devices such as lights, curtains or AC, and that room's scenes will appear here.
     "Fran\u00e7ais": "Perancis", // EN: French
     "Test bildirimi": "Ujian pemberitahuan", // EN: Test notification
     "NEXUS kanal denemesi \u2014 bunu g\u00f6r\u00fcyorsan kanal \u00e7al\u0131\u015f\u0131yor.": "Ujian saluran NEXUS \u2014 jika anda melihat ini, saluran berfungsi.", // EN: NEXUS channel test — if you see this, the channel is working.
@@ -2271,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Kami tidak menghasilkan skor kesihatan tanpa data sensor atau peranti.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Apabila sensor mengesan bahaya", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Dapatkan amaran versi baru sebaik sahaja perkhidmatan disambungkan.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Bunyi {0}%", // EN: Volume {0}%
     "Ses": "Bunyi", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Jumlah 35% (Mod Malam)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Pembantu Suara", // EN: Voice Assistant

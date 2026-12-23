@@ -426,10 +426,12 @@ html.nx-desk #favorites-grid { grid-template-columns: repeat(auto-fit, minmax(22
     grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.92fr);
     column-gap: 28px; row-gap: 18px;
     align-items: start; align-content: start;
+    /* Sağ paneldeki fazla yükseklik başlığın altına değil, favori satırının altına dağılır. */
+    grid-template-rows: auto auto 1fr;
   }
   html.nx-desk[data-nx-page="home"] #nx-status-strip { grid-column: 1 / -1; grid-row: 1; margin-bottom: 0; }
   html.nx-desk[data-nx-page="home"] main > [data-purpose="section-title"] { grid-column: 1; grid-row: 2; margin-bottom: 0 !important; }
-  html.nx-desk[data-nx-page="home"] #favorites-grid { grid-column: 1; grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html.nx-desk[data-nx-page="home"] #favorites-grid { grid-column: 1; grid-row: 3; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   html.nx-desk[data-nx-page="home"] #devices-section { grid-column: 1; grid-row: 4; margin-top: 8px !important; }
   html.nx-desk[data-nx-page="home"] #tap-to-run-section { grid-column: 1; grid-row: 5; margin-top: 8px !important; }
   html.nx-desk[data-nx-page="home"] #dynamic-devices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }

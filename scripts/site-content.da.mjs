@@ -35,7 +35,7 @@ export const da = {
     "eyebrow": "Smart hjem, lokalt først",
     "h1a": "Dit hjem.",
     "h1b": "Stille og roligt under din kontrol.",
-    "lead": "One unified ecosystem for your lights, climate, covers and sensors — talking directly to the devices on your own local network. Responsive automations, live power metering, and control that stays on your LAN.",
+    "lead": "Ét samlet økosystem til dit lys, klima, gardiner og sensorer — det taler direkte med enhederne på dit eget lokale netværk. Hurtige automationer, live måling af strømforbrug og styring, der bliver på dit LAN.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -237,14 +237,14 @@ export const da = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "The direct Windows .exe and the macOS .dmg/.zip are unsigned, so Windows SmartScreen or macOS Gatekeeper may show a warning — you can verify downloads using the published SHA-256 checksums."
+    "smartScreenNote": "De direkte hentede Windows .exe og macOS .dmg/.zip er ikke signeret, så Windows SmartScreen eller macOS Gatekeeper kan vise en advarsel — du kan kontrollere dine downloads med de offentliggjorte SHA-256-kontrolsummer."
   },
   "faq": {
     "heading": "De vigtige spørgsmål, besvaret.",
     "items": [
       [
         "Kører NEXUS udelukkende på mit lokale netværk?",
-        "Yes. NEXUS is built on a strict local-first architecture. Your devices, rooms, scenes, and sensor telemetry are processed directly across your own home hardware. Supported device commands travel your LAN, not a vendor cloud. Signing in securely synchronizes your settings across all your screens."
+        "Ja. NEXUS er bygget på en streng lokal-først-arkitektur. Dine enheder, rum, scener og sensordata behandles direkte på dit eget udstyr i hjemmet. Understøttede enhedskommandoer går via dit LAN, ikke en producents sky. Når du logger ind, synkroniseres dine indstillinger sikkert på alle dine skærme."
       ],
       [
         "Skal jeg installere NEXUS, eller kører det i browseren?",
@@ -300,7 +300,7 @@ export const da = {
       ],
       [
         "Hvorfor advarer Windows mig, når jeg kører installationsprogrammet?",
-        "Installér fra Microsoft Store, så ser du ikke denne advarsel: Microsoft signerer pakken under certificeringen og leverer opdateringer via Store. Den direkte .exe-download er endnu ikke signeret med et kommercielt certifikat, så SmartScreen kan vise “ukendt udgiver”. Du kan sammenligne filen med de kontrolsummer, der er angivet i downloadsektionen, før du kører den. Vores politik for kodesignering er linket i sidefoden."
+        "Den direkte .exe-download er endnu ikke signeret med et kommercielt certifikat, så SmartScreen kan vise “ukendt udgiver”. Du kan sammenligne filen med de kontrolsummer, der er angivet i downloadsektionen, før du kører den. Vores politik for kodesignering er linket i sidefoden."
       ]
     ]
   },
@@ -353,7 +353,7 @@ export const da = {
     "linksTitle": "Praktiske links"
   },
   "footer": {
-    "tagline": "Control your entire smart home directly over your local network — with zero vendor lock-in. Device commands stay on your LAN.",
+    "tagline": "Styr hele dit smarte hjem direkte over dit lokale netværk — uden at være bundet til en leverandør. Enhedskommandoer bliver på dit LAN.",
     "product": "Produkt",
     "productLinks": [
       [

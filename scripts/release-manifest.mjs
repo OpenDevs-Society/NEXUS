@@ -94,7 +94,7 @@ function writeSbom() {
         type: "library",
         name: dep,
         version,
-        purl: `pkg:npm/${dep.replace("@", "%40").replace("/", "%2F")}@${version}`,
+        purl: `pkg:npm/${dep.replace(/@/g, "%40").replace(/\//g, "%2F")}@${version}`,
       });
     }
   }
