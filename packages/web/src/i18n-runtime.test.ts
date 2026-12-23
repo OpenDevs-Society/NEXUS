@@ -277,6 +277,22 @@ describe("i18n runtime: DOM translation", () => {
     expect(input.getAttribute("title")).toBe("Save");
     expect(input.getAttribute("aria-label")).toBe("Add device");
     expect(input.getAttribute("alt")).toBe("Living room");
+    expect(input.getAttribute("data-nx-label")).toBe("Cihaz ekle");
+  });
+
+  it("never selects an element by its Turkish aria-label alone", () => {
+    const files = [
+      "css/nexus-ui.css",
+      "css/nexus-desktop.css",
+      "src/app/auth.js",
+      "src/app/theme.js",
+      "src/app/nexus-chat.html",
+    ];
+    for (const file of files) {
+      const source = readFileSync(resolve(REPO_ROOT, file), "utf8");
+      const bare = [...source.matchAll(/\[aria-label="([^"]+)"\](?!,\s*\[data-nx-label=)/g)];
+      expect(bare.map((m) => `${file}: ${m[1]}`)).toEqual([]);
+    }
   });
 
   it("translates the value of button-type inputs but not text inputs", () => {

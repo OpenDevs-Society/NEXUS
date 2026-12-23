@@ -288,7 +288,7 @@
         if (/^https?:\/\//i.test(h) && h.indexOf(location.host) === -1) return false;
         return true;
       }
-      if (el.closest('[aria-label="Geri"], [data-purpose="bottom-nav"], [data-purpose="top-navigation"], header, nav')) return true;
+      if (el.closest(':is([aria-label="Geri"],[data-nx-label="Geri"]), [data-purpose="bottom-nav"], [data-purpose="top-navigation"], header, nav')) return true;
       if (el.closest('[data-tab], [role="tab"]')) return true;
       return false;
     }

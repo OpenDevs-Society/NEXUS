@@ -344,7 +344,7 @@ window.addEventListener('error', function(e) {
         if (openOverlay.id === 'checkout-embed' && typeof window.closeEmbed === 'function') { window.closeEmbed(); return; }
         if (openOverlay.id === 'checkout-sheet' && typeof window.closeCheckout === 'function') { window.closeCheckout(); return; }
         if (openOverlay.id === 'code-modal' && typeof window.closeCodeModal === 'function') { window.closeCodeModal(); return; }
-        var closeBtn = openOverlay.querySelector('[onclick*="close"], [onclick*="hide"], [onclick*="toggle"], [aria-label="Kapat"], [aria-label="Geri"], button');
+        var closeBtn = openOverlay.querySelector('[onclick*="close"], [onclick*="hide"], [onclick*="toggle"], :is([aria-label="Kapat"],[data-nx-label="Kapat"]), :is([aria-label="Geri"],[data-nx-label="Geri"]), button');
         if (closeBtn) {
           closeBtn.click();
           return;

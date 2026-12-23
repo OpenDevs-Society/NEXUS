@@ -211,28 +211,28 @@ html.nx-desk:not(.nx-desk-auth):not([data-nx-page="home"]):not([data-nx-page="sm
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > a[aria-label="Geri"],
-html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > button[aria-label="Geri"],
-html.nx-desk #int-header > div:first-child > a[aria-label="Geri"] {
+html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > a:is([aria-label="Geri"],[data-nx-label="Geri"]),
+html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > button:is([aria-label="Geri"],[data-nx-label="Geri"]),
+html.nx-desk #int-header > div:first-child > a:is([aria-label="Geri"],[data-nx-label="Geri"]) {
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.65);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   transition: background-color .15s ease, transform .15s ease;
 }
-html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > a[aria-label="Geri"]:hover,
-html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > button[aria-label="Geri"]:hover,
-html.nx-desk #int-header > div:first-child > a[aria-label="Geri"]:hover {
+html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > a:is([aria-label="Geri"],[data-nx-label="Geri"]):hover,
+html.nx-desk:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > button:is([aria-label="Geri"],[data-nx-label="Geri"]):hover,
+html.nx-desk #int-header > div:first-child > a:is([aria-label="Geri"],[data-nx-label="Geri"]):hover {
   background: #ffffff;
 }
-html.nx-desk.dark:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > a[aria-label="Geri"],
-html.nx-desk.dark:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > button[aria-label="Geri"],
-html.nx-desk.dark #int-header > div:first-child > a[aria-label="Geri"] {
+html.nx-desk.dark:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > a:is([aria-label="Geri"],[data-nx-label="Geri"]),
+html.nx-desk.dark:not(.nx-desk-auth):not([data-nx-page="scan"]):not([data-nx-page="map"]) header > button:is([aria-label="Geri"],[data-nx-label="Geri"]),
+html.nx-desk.dark #int-header > div:first-child > a:is([aria-label="Geri"],[data-nx-label="Geri"]) {
   background: rgba(30, 41, 59, 0.72);
 }
 html.nx-desk.nx-plat-desktop[data-nx-page="scan"] header,
 html.nx-desk.nx-plat-desktop[data-nx-page="map"] body > header.nx-desk-col { padding-top: 36px !important; }
 html.nx-desk.nx-plat-desktop[data-nx-page="register"] main > a,
-html.nx-desk.nx-plat-desktop[data-nx-page="register"] body > a[aria-label="Geri"] { top: 36px !important; }
+html.nx-desk.nx-plat-desktop[data-nx-page="register"] body > a:is([aria-label="Geri"],[data-nx-label="Geri"]) { top: 36px !important; }
 
 /* Alt gezinme masaüstünde sol menüye taşındı; yüzen AI düğmesi de menüde */
 html.nx-desk .nx-desk-hide,
@@ -712,7 +712,7 @@ html.nx-desk.dark[data-nx-page="household"] main > section:last-of-type > button
     grid-template-rows: auto auto 1fr;
     column-gap: 24px; row-gap: 18px; align-items: start; align-content: start;
   }
-  html.nx-desk[data-nx-page="menu"] main > nav[aria-label="Üst gezinme"] { grid-column: 1 / -1; grid-row: 1; margin-bottom: 0 !important; }
+  html.nx-desk[data-nx-page="menu"] main > nav:is([aria-label="Üst gezinme"],[data-nx-label="Üst gezinme"]) { grid-column: 1 / -1; grid-row: 1; margin-bottom: 0 !important; }
   html.nx-desk[data-nx-page="menu"] [data-purpose="nexus-points-card"] { grid-column: 1; grid-row: 2; }
   html.nx-desk[data-nx-page="menu"] [data-purpose="other-settings"] { grid-column: 1; grid-row: 3; }
   html.nx-desk[data-nx-page="menu"] [data-purpose="chat-history"] {

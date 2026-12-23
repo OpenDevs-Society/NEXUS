@@ -1724,11 +1724,11 @@ html.dark[data-nx-page="energy-strategy"] :is([data-purpose="device-card"], [dat
        Ölçek: 12 / 13 / 14 / 16 / 18 / 22 / 28. Başlık çubuğu: geri | 18/700 başlık | en fazla 2 ikon (40 px dokunma alanı).
        Ayar için tüm başlıklarda aynı ikon (settings) kullanılır. */
 :root { --nx-fs-cap: 12px; --nx-fs-sub: 13px; --nx-fs-body: 14px; --nx-fs-row: 16px; --nx-fs-title: 18px; --nx-fs-h2: 22px; --nx-fs-h1: 28px; }
-header:has(> :is(a, button)[aria-label="Geri"], > div > :is(a, button)[aria-label="Geri"]) h1 {
+header:has(> :is(a, button):is([aria-label="Geri"],[data-nx-label="Geri"]), > div > :is(a, button):is([aria-label="Geri"],[data-nx-label="Geri"])) h1 {
   font-size: var(--nx-fs-title) !important; font-weight: 700 !important; line-height: 1.3; letter-spacing: -0.01em;
 }
-header:has(> :is(a, button)[aria-label="Geri"], > div > :is(a, button)[aria-label="Geri"]) > :is(a, button):not([aria-label="Geri"]),
-header:has(> :is(a, button)[aria-label="Geri"], > div > :is(a, button)[aria-label="Geri"]) > div > :is(a, button):not([aria-label="Geri"]) {
+header:has(> :is(a, button):is([aria-label="Geri"],[data-nx-label="Geri"]), > div > :is(a, button):is([aria-label="Geri"],[data-nx-label="Geri"])) > :is(a, button):not(:is([aria-label="Geri"],[data-nx-label="Geri"])),
+header:has(> :is(a, button):is([aria-label="Geri"],[data-nx-label="Geri"]), > div > :is(a, button):is([aria-label="Geri"],[data-nx-label="Geri"])) > div > :is(a, button):not(:is([aria-label="Geri"],[data-nx-label="Geri"])) {
   min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
 }
 /* Bölüm başlıkları: 10–11 px büyük harf etiketler 12/600 */
@@ -1953,14 +1953,14 @@ html.dark .nx-mob-jump button.is-active, html.dark .nx-mob-jump a.is-active {
 
 /* Mobil dokunma hedefleri: küçük simge düğmelerinde rahat dokunuş alanı (başlık yüksekliği 108px korunur) */
 @media (max-width: 767px) {
-  html:not(.nx-desk) header button[aria-label="Ara"],
-  html:not(.nx-desk) header button[aria-label="Hızlı ekle"],
-  html:not(.nx-desk) header a[aria-label="Mesaj Merkezi"],
-  html:not(.nx-desk) header a[aria-label="Ayarlar"],
-  html:not(.nx-desk) button[aria-label="Favorileri daralt"],
-  html:not(.nx-desk) button[aria-label="Yapay zeka ile oluştur"],
-  html:not(.nx-desk) button[aria-label="Ek ekle"],
-  html:not(.nx-desk) button[aria-label="Temizle"] {
+  html:not(.nx-desk) header button:is([aria-label="Ara"],[data-nx-label="Ara"]),
+  html:not(.nx-desk) header button:is([aria-label="Hızlı ekle"],[data-nx-label="Hızlı ekle"]),
+  html:not(.nx-desk) header a:is([aria-label="Mesaj Merkezi"],[data-nx-label="Mesaj Merkezi"]),
+  html:not(.nx-desk) header a:is([aria-label="Ayarlar"],[data-nx-label="Ayarlar"]),
+  html:not(.nx-desk) button:is([aria-label="Favorileri daralt"],[data-nx-label="Favorileri daralt"]),
+  html:not(.nx-desk) button:is([aria-label="Yapay zeka ile oluştur"],[data-nx-label="Yapay zeka ile oluştur"]),
+  html:not(.nx-desk) button:is([aria-label="Ek ekle"],[data-nx-label="Ek ekle"]),
+  html:not(.nx-desk) button:is([aria-label="Temizle"],[data-nx-label="Temizle"]) {
     min-width: 36px; min-height: 36px;
     display: inline-flex; align-items: center; justify-content: center;
   }

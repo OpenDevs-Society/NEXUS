@@ -123,6 +123,8 @@ esphome
 ### What's new (max 1,500 characters)
 
 ```
+• Wide windows: the home, device and leaving-home screens no longer leave large gaps
+• Sample devices that could show in the English interface are removed
 • The home screen now reads the real state of your devices and its power buttons send commands to them
 • Home Assistant: climate, cover, fan and vacuum controls now match what each device supports
 • Home Assistant token and Hue key are stored in the encrypted store
@@ -205,6 +207,8 @@ esphome
 ### Yenilikler (en fazla 1.500 karakter)
 
 ```
+• Geniş pencerede ana ekran, cihaz ve evden çıkış sayfalarındaki büyük boşluklar giderildi
+• İngilizce arayüzde görünebilen örnek cihazlar kaldırıldı
 • Ana ekran artık cihazlarınızın gerçek durumunu okuyor ve güç düğmeleri komutu cihaza gönderiyor
 • Home Assistant: klima, perde, vantilatör ve süpürge kontrolleri cihazın desteklediklerine göre gösteriliyor
 • Home Assistant anahtarı ve Hue anahtarı şifreli depoda saklanıyor

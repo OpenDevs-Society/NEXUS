@@ -568,7 +568,7 @@
   function toggleAttachMenu(forceState) {
     var menu = document.getElementById('attach-menu');
     var backdrop = document.getElementById('attach-backdrop');
-    var btn = menu.parentElement.querySelector('button[aria-label="Ek ekle"]');
+    var btn = menu.parentElement.querySelector('button:is([aria-label="Ek ekle"],[data-nx-label="Ek ekle"])');
     var show = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
     if (show) syncAttachMenuLang();
     menu.classList.toggle('hidden', !show);

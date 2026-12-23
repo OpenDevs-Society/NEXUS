@@ -140,7 +140,11 @@
       var key = "__i18n_" + a;
       if (el[key] === v) continue;
       var out = translate(v);
-      if (out != null && out !== norm(v)) el.setAttribute(a, out);
+      if (out != null && out !== norm(v)) {
+        // CSS ve betikler düğmeleri Türkçe etiketiyle bulur; çeviriden sonra da bulabilsinler.
+        if (a === "aria-label") el.setAttribute("data-nx-label", norm(v));
+        el.setAttribute(a, out);
+      }
       el[key] = el.getAttribute(a);
     }
     if (el.tagName === "INPUT" && /^(button|submit|reset)$/i.test(el.type) && el.value) {
