@@ -1,5 +1,6 @@
 import { removeAll } from './script-utils.cjs';
 import { bootJs } from './site-boot.mjs';
+import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync, cpSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -4185,6 +4186,16 @@ function landingSchema(c) {
   };
 }
 
+// Betik adresi içeriğiyle sürümlenir: eski kopyayı saklayan tarayıcı yeni sayfayla eski betiği çalıştırmasın.
+const ASSET_SRC = {};
+function assetSrc(name) {
+  if (!ASSET_SRC[name]) {
+    const body = name === 'site-boot.js' ? bootJs(SITE_LANGS) : pageJs();
+    ASSET_SRC[name] = `/assets/${name}?v=${createHash('sha256').update(body).digest('hex').slice(0, 10)}`;
+  }
+  return ASSET_SRC[name];
+}
+
 function renderLanding(c, hasShots) {
   const landingPath = c.lang === 'en' ? '/' : `/${c.lang}/`;
   return `<!DOCTYPE html>
@@ -4192,7 +4203,7 @@ function renderLanding(c, hasShots) {
 <head>
 ${baseHead(c, landingPath, { schema: landingSchema(c) })}
 <style>${CSS}</style>
-<script src="/assets/site-boot.js"></script>
+<script src="${assetSrc('site-boot.js')}"></script>
 </head>
 <body>
 ${renderHeader(c)}
@@ -4210,7 +4221,7 @@ ${renderContactModal(c)}
 ${renderAuthModal(c)}
 ${renderCustomDialog(c)}
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=20261029b"></script>
+<script src="${assetSrc('site.js')}"></script>
 </body>
 </html>`;
 }
@@ -4238,7 +4249,7 @@ ${baseHead(c, path, {
     },
   })}
 <style>${CSS}</style>
-<script src="/assets/site-boot.js"></script>
+<script src="${assetSrc('site-boot.js')}"></script>
 </head>
 <body>
 ${renderHeader(c, path)}
@@ -4298,7 +4309,7 @@ ${renderContactModal(c)}
 ${renderAuthModal(c)}
 ${renderCustomDialog(c)}
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=20261029b"></script>
+<script src="${assetSrc('site.js')}"></script>
 </body>
 </html>`;
 }
@@ -4328,7 +4339,7 @@ ${baseHead(c, path, {
     },
   })}
 <style>${CSS}</style>
-<script src="/assets/site-boot.js"></script>
+<script src="${assetSrc('site-boot.js')}"></script>
 </head>
 <body>
 ${renderHeader(c, path)}
@@ -4346,7 +4357,7 @@ ${renderContactModal(c)}
 ${renderAuthModal(c)}
 ${renderCustomDialog(c)}
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=20261029b"></script>
+<script src="${assetSrc('site.js')}"></script>
 </body>
 </html>`;
 }
@@ -4860,9 +4871,11 @@ function renderHeaders() {
   Cache-Control: public, max-age=86400
 
 /assets/site.js
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
 /assets/site-boot.js
+  ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
 /images/*
