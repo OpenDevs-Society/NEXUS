@@ -1,4 +1,5 @@
 import { removeAll } from './script-utils.cjs';
+import { bootJs } from './site-boot.mjs';
 import { mkdirSync, writeFileSync, existsSync, cpSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -366,7 +367,7 @@ html[data-theme=dark] .nav a.active{
   .nav-controls{gap:4px}
 }
 
-/* Dil Değiştirici: 68 dil için opak, 3 sütunlu geniş panel (mobilde 2 sütunlu alt çekmece) */
+/* Dil Değiştirici: küçük panel (mobilde alt çekmece). Açılışta yalnız birkaç dil; kalanlar arama ya da "Tüm diller" ile. */
 .lang-switch{position:relative}
 .lang-switch summary{list-style:none;display:inline-flex;align-items:center;gap:7px;height:38px;box-sizing:border-box;
   padding:0 11px 0 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-2);
@@ -381,7 +382,7 @@ html[data-theme=dark] .nav a.active{
 .lang-switch:not([open]) .lang-menu,.lang-switch:not([open]) .lang-backdrop{display:none !important}
 .lang-backdrop{display:none}
 .lang-menu{position:absolute;right:0;left:auto;transform:translateX(var(--lang-shift,0px));top:calc(100% + 10px);z-index:200;
-  width:min(660px,calc(100vw - 24px));max-height:min(76vh,580px);display:flex;flex-direction:column;overflow:hidden;
+  width:min(320px,calc(100vw - 24px));max-height:min(70vh,440px);display:flex;flex-direction:column;overflow:hidden;
   background:var(--surface);border:1px solid var(--border);border-radius:18px;
   box-shadow:0 26px 64px -12px rgba(15,23,42,.28),0 4px 16px rgba(15,23,42,.10);
   animation:langMenuIn .16s cubic-bezier(.16,1,.3,1)}
@@ -390,13 +391,10 @@ html[data-theme=dark] .lang-menu{
   border-color:rgba(148,163,184,.22);
   box-shadow:0 28px 68px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.05) inset}
 @keyframes langMenuIn{from{opacity:0;transform:translateX(var(--lang-shift,0px)) translateY(-6px) scale(.985)}to{opacity:1;transform:translateX(var(--lang-shift,0px)) translateY(0) scale(1)}}
-.lang-menu-head{padding:14px 16px 10px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;border-bottom:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
-.lang-menu-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+.lang-menu-head{padding:10px 10px 8px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;border-bottom:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
+.lang-menu-title{display:none;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
 .lang-menu-brand{display:inline-flex;align-items:center;gap:8px;font:700 13.5px/1.2 Inter,sans-serif;color:var(--text)}
 .lang-menu-brand svg{width:15px;height:15px;color:var(--brand);flex-shrink:0}
-.lang-menu-right{display:inline-flex;align-items:center;gap:8px}
-.lang-menu-count{font:700 11px/1 Inter,sans-serif;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-variant-numeric:tabular-nums}
-html[data-theme=dark] .lang-menu-count{background:rgba(91,141,255,.18);color:#93c5fd}
 .lang-close{width:28px;height:28px;border-radius:999px;border:0;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted);
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
 .lang-close:hover{background:color-mix(in srgb,var(--text) 12%,transparent);color:var(--text)}
@@ -414,14 +412,17 @@ html[data-theme=dark] .lang-menu-count{background:rgba(91,141,255,.18);color:#93
   color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .lang-search-clear[hidden]{display:none !important}
 .lang-search-clear svg{width:12px;height:12px}
-.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 12px;display:flex;flex-direction:column;gap:1px;
+.lang-list{overflow-y:auto;overscroll-behavior:contain;padding:8px;display:flex;flex-direction:column;gap:6px;
   scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent;flex:1;min-height:0}
-.lang-group-title{grid-column:1/-1;position:sticky;top:0;z-index:2;margin:0;padding:11px 10px 7px;font:700 10px/1 Inter,sans-serif;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  background:var(--surface)}
-html[data-theme=dark] .lang-group-title{background:#0f172a}
-.lang-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;align-content:start;flex-shrink:0}
+.lang-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;align-content:start;flex-shrink:0}
 .lang-group[hidden]{display:none !important}
+.lang-rest{display:none}
+.lang-switch.show-all .lang-rest,.lang-list.searching .lang-rest{display:grid}
+.lang-more{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;flex-shrink:0;border-radius:10px;cursor:pointer;
+  border:1px dashed color-mix(in srgb,var(--brand) 40%,var(--border));background:transparent;color:var(--brand);font:600 13px/1.2 Inter,sans-serif}
+.lang-more:hover{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+html[data-theme=dark] .lang-more{color:#93c5fd}
+.lang-switch.show-all .lang-more,.lang-list.searching .lang-more{display:none}
 .lang-list::-webkit-scrollbar{width:5px}
 .lang-list::-webkit-scrollbar-track{background:transparent;margin:8px 0}
 .lang-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:999px}
@@ -451,8 +452,8 @@ html[data-theme=dark] .lang-btn.active{background:rgba(91,141,255,.18);border-co
   .lang-menu{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-height:78dvh;border-radius:24px 24px 0 0;transform:none;animation:langSheetIn .22s cubic-bezier(.16,1,.3,1);
     padding-bottom:env(safe-area-inset-bottom,0px)}
   .lang-menu-head::before{content:"";display:block;width:40px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--muted) 40%,transparent);margin:0 auto 4px}
-  .lang-list{padding:6px 10px 16px}
-  .lang-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lang-menu-title{display:flex}
+  .lang-list{padding:8px 10px 16px}
 }
 @keyframes langSheetIn{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:340px){.lang-group{grid-template-columns:minmax(0,1fr)}}
@@ -574,17 +575,6 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.035em;margi
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);
 }
 html[data-theme=dark] .phone-inner-screen{background:#0F172A}
-
-/* Dinamik Ada */
-.phone-island{
-  position:absolute;top:7px;left:50%;transform:translateX(-50%);
-  width:min(66px, 26%);height:17px;background:#050608;border-radius:99px;z-index:40;
-  display:flex;align-items:center;justify-content:space-between;padding:0 7px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.07);
-  pointer-events:none;
-}
-.island-camera{width:7px;height:7px;border-radius:50%;background:#0c1424;box-shadow:inset 0 0 2px #3b82f6}
-.island-sensor{width:4.5px;height:4.5px;border-radius:50%;background:#090d16}
 
 /* Ekran Slaytları */
 .shot-slide{
@@ -1416,6 +1406,7 @@ function nxFilterLangMenu(d, q){
   var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
   if(clr)clr.hidden=!term;
   if(!list)return;
+  list.classList.toggle('searching',!!term);
   var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
   for(var i=0;i<total;i++){
     var b=btns[i],hay=b.getAttribute('data-q')||b.textContent.toLowerCase();
@@ -1436,7 +1427,7 @@ document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
   document.documentElement.classList.toggle('nx-lang-open',!!d.open);
   var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
-  if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
+  if(!d.open){d.classList.remove('show-all');if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
   if(m){
     if(innerWidth<=600){
       m.style.setProperty('--lang-shift','0px');
@@ -1466,6 +1457,12 @@ document.addEventListener('click',function(ev){
   if(clr){
     var sw=clr.closest('.lang-switch'),inp=sw&&sw.querySelector('.lang-search');
     if(inp){inp.value='';nxFilterLangMenu(sw,'');inp.focus();}
+    return;
+  }
+  var more=ev.target.closest?ev.target.closest('.lang-more'):null;
+  if(more){
+    var swm=more.closest('.lang-switch');
+    if(swm){swm.classList.add('show-all');var nxt=swm.querySelector('.lang-rest .lang-btn');if(nxt)try{nxt.focus({preventScroll:true})}catch(e){}}
     return;
   }
   var cls=ev.target.closest?ev.target.closest('.lang-close,.lang-backdrop'):null;
@@ -3335,9 +3332,9 @@ function renderHeader(c, currentPath = '') {
   const clean = currentPath.replace(/^\/?[a-zA-Z0-9_-]+\//i, '').replace(/\.html$/i, '');
   const pathPart = clean && clean !== 'index' ? `${clean}.html` : '';
 
-  // Önerilen diller: aktif dil + en yaygın 9 dil. Kalanı alfabetik "Tüm diller".
-  const SUGGESTED = [c.lang, 'tr', 'en', 'de', 'es', 'fr', 'ru', 'ar', 'zh-Hans', 'ja', 'pt-BR'];
-  const suggested = [...new Set(SUGGESTED)].filter((l) => SITE_LANGS.includes(l)).slice(0, 10);
+  // Açılışta görünen diller: aktif dil + en yaygınlar. Kalanı alfabetik, "Tüm diller" ile.
+  const SUGGESTED = [c.lang, 'en', 'tr', 'de', 'es', 'fr', 'ru'];
+  const suggested = [...new Set(SUGGESTED)].filter((l) => SITE_LANGS.includes(l)).slice(0, 6);
   const rest = SITE_LANGS.filter((l) => !suggested.includes(l)).sort((a, b) =>
     langNames(a).native.localeCompare(langNames(b).native, 'en', { sensitivity: 'base' }),
   );
@@ -3360,10 +3357,10 @@ function renderHeader(c, currentPath = '') {
     return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span></a>`;
   };
 
-  const groupTitle = (key) => `<p class="lang-group-title">${isTr ? key.tr : key.en}</p>`;
   const langBtns =
-    `<div class="lang-group">${groupTitle({ tr: 'Önerilen', en: 'Suggested' })}${suggested.map(langBtn).join('')}</div>` +
-    `<div class="lang-group">${groupTitle({ tr: 'Tüm diller', en: 'All languages' })}${rest.map(langBtn).join('')}</div>`;
+    `<div class="lang-group">${suggested.map(langBtn).join('')}</div>` +
+    `<button type="button" class="lang-more">${isTr ? 'Tüm diller' : tx('All languages')} (${SITE_LANGS.length})</button>` +
+    `<div class="lang-group lang-rest">${rest.map(langBtn).join('')}</div>`;
 
   const searchPh = isTr ? 'Dil ara…' : tx('Search languages…');
 
@@ -3390,7 +3387,7 @@ function renderHeader(c, currentPath = '') {
           <div class="lang-menu-head">
             <div class="lang-menu-title">
               <span class="lang-menu-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>${isTr ? 'Dil seçimi' : tx('Language selection')}</span></span>
-              <span class="lang-menu-right"><span class="lang-menu-count">${SITE_LANGS.length}</span><button type="button" class="lang-close" aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+              <button type="button" class="lang-close" aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="lang-search-wrap"><svg class="lang-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="lang-search" autocomplete="off" spellcheck="false" placeholder="${esc(searchPh)}" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}"><button type="button" class="lang-search-clear" hidden aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
           </div>
@@ -3462,10 +3459,6 @@ function renderHero(c, hasShots) {
       <div class="phone-glow" aria-hidden="true"></div>
       <div class="phone-case" id="phoneMockup" title="${isTr ? 'NEXUS ekranları' : tx('NEXUS screens')}">
         <div class="phone-inner-screen">
-          <div class="phone-island">
-            <span class="island-camera"></span>
-            <span class="island-sensor"></span>
-          </div>
           <div class="phone-screen-content">
             ${shots.map((s, i) => `<div class="shot-slide${i === 0 ? ' active' : ''}" data-shot="${s.file}" data-label="${esc(s.label)}"><img src="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-light="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-dark="/images/shots/${isTr ? '' : 'en/'}dark/${s.file}.png" alt="${esc(c.hero.shotAlt)} — ${esc(s.label)}" width="390" height="844"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n            ')}
           </div>
@@ -4192,103 +4185,6 @@ function landingSchema(c) {
   };
 }
 
-function bootJs() {
-  return `
-if(location.hostname==='enard52.github.io'){
-  var p=location.pathname;
-  if(p.endsWith('/index.html')) p=p.slice(0,-10);
-  else if(p.endsWith('.html')) p=p.slice(0,-5);
-  location.replace('https://nexus-smarthome.pages.dev'+p+location.search+location.hash);
-}
-(function(){
-  try{
-    var L=location, p=L.pathname, isTrPage=(p==='/tr/'||p.indexOf('/tr/')!==-1);
-    var q=new URLSearchParams(L.search).get('lang');
-    if(q){
-      try{localStorage.setItem('nx-lang',q);localStorage.setItem('nx-lang-manual','1');}catch(e){}
-    }
-    var manual=false;
-    try{manual=localStorage.getItem('nx-lang-manual')==='1';}catch(e){}
-    var saved=null;
-    try{saved=localStorage.getItem('nx-lang');}catch(e){}
-
-    var COUNTRY_MAP={
-      TR:'tr',AZ:'tr',KZ:'tr',UZ:'tr',KG:'tr',TM:'tr',CY:'tr',
-      DE:'de',AT:'de',CH:'de',LI:'de',
-      FR:'fr',BE:'fr',MC:'fr',
-      ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',
-      IT:'it',SM:'it',VA:'it',
-      PT:'pt-BR',BR:'pt-BR',
-      RU:'ru',BY:'ru',UA:'uk',PL:'pl',CZ:'cs',SK:'sk',BG:'bg',
-      NL:'nl',SE:'sv',NO:'nb',DK:'da',FI:'fi',
-      JP:'ja',KR:'ko',CN:'zh-Hans',TW:'zh-Hant',HK:'zh-Hant',
-      SA:'ar',AE:'ar',EG:'ar',
-      US:'en',GB:'en',CA:'en',AU:'en',NZ:'en',IE:'en'
-    };
-
-    var navLangs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]).filter(Boolean);
-    var turkic=/^(tr|az|kk|uz|ky|tk|tt|ba|crh|gag)$/;
-    var home=false;
-    for(var i=0;i<navLangs.length;i++){
-      var bits=String(navLangs[i]).toLowerCase().replace('_','-').split('-');
-      if(turkic.test(bits[0])||bits.slice(1).some(function(b){return /^(tr|az|kz|uz|kg|tm)$/.test(b);})){home=true;break;}
-    }
-    if(home) document.documentElement.setAttribute('data-home-lang','tr');
-
-    var isProd=(location.hostname==='nexus-smarthome.pages.dev'||location.hostname==='enard52.github.io');
-
-    // IP / Ülke tabanlı dinamik tespit (Cloudflare /cdn-cgi/trace)
-    if(isProd && !manual && typeof fetch==='function'){
-      fetch('/cdn-cgi/trace', {cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-        var m=t.match(/\\bloc=([A-Z]{2})\\b/i);
-        if(!m||!m[1])return;
-        var cc=m[1].toUpperCase();
-        var detected=COUNTRY_MAP[cc]||'en';
-        var curLang='en';
-        var mPath=p.match(/^\\/([a-zA-Z-]+)(\\/|$)/);
-        if(mPath&&mPath[1]) curLang=mPath[1];
-        if(detected!==curLang){
-          try{localStorage.setItem('nx-lang',detected);}catch(e){}
-          var newPath=p;
-          if(curLang!=='en') newPath=p.replace(/^\\/[a-zA-Z-]+/, '');
-          if(!newPath.startsWith('/')) newPath='/'+newPath;
-          if(newPath==='/index.html') newPath='/';
-          var dest=(detected==='en')?newPath:('/'+detected+(newPath==='/'?'/':newPath));
-          L.replace(dest+L.search+L.hash);
-        }
-      }).catch(function(){});
-    }
-
-    var targetLang=home?(saved||'tr'):'en';
-    if(isProd && manual){
-      if(targetLang==='tr'&&!isTrPage){
-        var rel=p;
-        while(rel.charAt(0)==='/')rel=rel.slice(1);
-        if(rel==='index.html')rel='';
-        L.replace('/tr/'+rel+L.search+L.hash);
-      }else if(targetLang==='en'&&isTrPage){
-        var rel=p.slice(3);
-        while(rel.charAt(0)==='/')rel=rel.slice(1);
-        if(rel==='index.html')rel='';
-        L.replace('/'+rel+L.search+L.hash);
-      }
-    }
-  }catch(e){}
-  /* Scroll-reveal etiketi: ilk boyamadan ÖNCE eklenir (parlama olmasın). site.js
-     yüklenmezse içerik görünmez kalmasın diye güvenlik ağı: 2.5 sn içinde
-     __nxSiteReady işareti gelmezse etiket geri çekilir ve her şey görünür kalır. */
-  try{
-    var noMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!noMotion&&'IntersectionObserver' in window){
-      document.documentElement.classList.add('nx-io');
-      setTimeout(function(){
-        if(!window.__nxSiteReady) document.documentElement.classList.remove('nx-io');
-      },2500);
-    }
-  }catch(e){}
-})();`.trim();
-}
-
 function renderLanding(c, hasShots) {
   const landingPath = c.lang === 'en' ? '/' : `/${c.lang}/`;
   return `<!DOCTYPE html>
@@ -4996,7 +4892,7 @@ function build() {
 
   writeFileSync(join(PUB, 'assets', 'site.js'), pageJs(), 'utf8');
   writeFileSync(join(PUB, 'assets', 'contributors.json'), CONTRIBUTORS_JSON, 'utf8');
-  writeFileSync(join(PUB, 'assets', 'site-boot.js'), bootJs(), 'utf8');
+  writeFileSync(join(PUB, 'assets', 'site-boot.js'), bootJs(SITE_LANGS), 'utf8');
   // Anahtar takipteki derleme çıktısına geri dönmesin: bu dosya .gitignore'da.
   writeFileSync(
     join(PUB, 'assets', 'cloud-config.js'),
