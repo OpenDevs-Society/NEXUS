@@ -7,10 +7,10 @@ import { readFileSync } from "node:fs";
 import net from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HA, api, onboard } from "./ha-ci.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
-const HA = process.env.HA_URL || "http://127.0.0.1:8123";
 const MQTT_HOST = "127.0.0.1";
 const MQTT_PORT = Number(process.env.MQTT_PORT || 1883);
 const MQTT_USER = process.env.MQTT_USER || "";
@@ -87,40 +87,7 @@ function loadApp({ desktop = false, nx } = {}) {
   return win;
 }
 
-// ---- Home Assistant kurulumu ------------------------------------------------------------------
-async function api(path, { token, method = "GET", body, form } = {}) {
-  const res = await fetch(HA + path, {
-    method,
-    headers: {
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(body ? { "Content-Type": "application/json" } : {}),
-    },
-    body: form ? new URLSearchParams(form) : body ? JSON.stringify(body) : undefined,
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`${method} ${path} → ${res.status} ${text.slice(0, 120)}`);
-  return text ? JSON.parse(text) : null;
-}
-
-async function onboard() {
-  const client = `${HA}/`;
-  const { auth_code } = await api("/api/onboarding/users", {
-    method: "POST",
-    body: {
-      client_id: client,
-      name: "NEXUS CI",
-      username: "nexus",
-      password: "nexus-ci-only",
-      language: "en",
-    },
-  });
-  const t = await api("/auth/token", {
-    method: "POST",
-    form: { grant_type: "authorization_code", code: auth_code, client_id: client },
-  });
-  return t.access_token;
-}
-
+// ---- MQTT entegrasyonu ------------------------------------------------------------------------
 async function setupMqtt(token) {
   const flow = await api("/api/config/config_entries/flow", {
     token,

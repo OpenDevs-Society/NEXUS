@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "降溫", // EN: Cool down
     "Işık": "燈光", // EN: Light
     "Kilit": "門鎖", // EN: Lock
     "Medya": "媒體", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u5982\u679c\u6c92\u6709\u611f\u6e2c\u5668\u6216\u8a2d\u5099\u6578\u64da\uff0c\u6211\u5011\u4e0d\u6703\u7522\u751f\u5065\u5eb7\u8a55\u5206\u3002", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u7576\u611f\u6e2c\u5668\u5075\u6e2c\u5230\u5371\u96aa\u6642", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u9023\u7dda\u670d\u52d9\u5f8c\u53d6\u5f97\u65b0\u7248\u672c\u8b66\u5831\u3002", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "聲音 {0}%", // EN: Volume {0}%
     "Ses": "\u8072\u97f3", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u97f3\u91cf 35%\uff08\u591c\u9593\u6a21\u5f0f\uff09", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u8a9e\u97f3\u52a9\u7406", // EN: Voice Assistant

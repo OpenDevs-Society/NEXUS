@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Palamigin", // EN: Cool down
     "Işık": "Ilaw", // EN: Light
     "Kilit": "Kandado", // EN: Lock
     "Medya": "Media", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Hindi kami gumagawa ng health score nang walang sensor o data ng device.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Kapag nakadetect ng sensor ang isang panganib", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "Makakuha ng mga alerto ng bagong bersyon kapag nakakonekta na ang serbisyo.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Tunog {0}%", // EN: Volume {0}%
     "Ses": "Tunog", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Bilis ng tunog 35% (Night Mode)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Voice Assistant", // EN: Voice Assistant

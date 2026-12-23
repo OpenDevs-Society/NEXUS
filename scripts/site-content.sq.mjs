@@ -300,7 +300,7 @@ export const sq = {
       ],
       [
         "Pse më paralajmëron Windows kur ekzekutoj instaluesin?",
-        "Instaloni nga Microsoft Store dhe nuk do të shihni këtë paralajmërim: Microsoft nënshkruan atë paketë gjatë certifikimit dhe ofron përditësime përmes Store-it. Shkarkimi i drejtpërdrejtë .exe ende nuk është nënshkruar me një certifikatë komerciale, kështu që SmartScreen mund të tregojë “publikues i panjohur”. Ju mund të krahasoni skedarin me kontrollimet e përmendura në seksionin e shkarkimeve para se ta ekzekutoni. Politika jonë e nënshkrimit të kodit lidhet nga futbolli i faqes."
+        "Shkarkimi i drejtpërdrejtë .exe ende nuk është nënshkruar me një certifikatë komerciale, kështu që SmartScreen mund të tregojë “publikues i panjohur”. Ju mund të krahasoni skedarin me kontrollimet e përmendura në seksionin e shkarkimeve para se ta ekzekutoni. Politika jonë e nënshkrimit të kodit lidhet nga futbolli i faqes."
       ]
     ]
   },

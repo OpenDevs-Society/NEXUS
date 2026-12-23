@@ -1,0 +1,50 @@
+name: Mağaza ekran görüntüleri
+
+# Uygulamayı Home Assistant demo cihazlarına bağlayıp 1920×1080 görüntüler üretir; çıktıyı
+# "store-shots/<çalışma no>" dalına yazar. Elle ya da "store-shots/run" dalına itilerek çalışır.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["store-shots/run"]
+
+permissions:
+  contents: write
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Home Assistant'ı başlat
+        run: |
+          mkdir -p ci-ha
+          printf '%s\n' 'homeassistant:' '  name: Home' 'http:' '  cors_allowed_origins:' '    - http://127.0.0.1:4455' 'api:' 'auth:' 'config:' 'onboarding:' 'frontend:' 'demo:' > ci-ha/configuration.yaml
+          docker run -d --name ha --network host -v "$PWD/ci-ha:/config" ghcr.io/home-assistant/home-assistant:stable
+          for i in $(seq 1 90); do
+            curl -fs http://127.0.0.1:8123/manifest.json > /dev/null && break
+            sleep 2
+          done
+          sleep 20
+
+      - name: Görüntüleri çek
+        run: node scripts/store-shots.mjs
+
+      - name: Çıktıyı dala yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "store-shots/${GITHUB_RUN_ID}"
+          mkdir -p docs/store/screenshots
+          cp -r store-out/. docs/store/screenshots/
+          git add docs/store/screenshots
+          git commit -m "docs(store): screenshots from Home Assistant demo devices"
+          git push origin "store-shots/${GITHUB_RUN_ID}"

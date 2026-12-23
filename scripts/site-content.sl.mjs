@@ -300,7 +300,7 @@ export const sl = {
       ],
       [
         "Zakaj me Windows opozori, ko zaženem namestitveni program?",
-        "Namestite iz Microsoft Store in ne boste videli tega opozorila: Microsoft ta paket med certificiranjem podpiše in posodablja prek Store. Neposredna .exe datoteka še ni podpisana s komercialnim certifikatom, zato lahko SmartScreen prikaže „neznanega založnika“. Datoteko lahko primerjate s kontrolnimi seštevki, navedenimi v razdelku za prenose, preden jo zaženete. Naša politika podpisovanja kode je povezana iz noge spletnega mesta."
+        "Neposredna .exe datoteka še ni podpisana s komercialnim certifikatom, zato lahko SmartScreen prikaže „neznanega založnika“. Datoteko lahko primerjate s kontrolnimi seštevki, navedenimi v razdelku za prenose, preden jo zaženete. Naša politika podpisovanja kode je povezana iz noge spletnega mesta."
       ]
     ]
   },

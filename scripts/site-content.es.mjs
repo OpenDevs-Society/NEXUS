@@ -300,7 +300,7 @@ export const es = {
       ],
       [
         "¿Por qué Windows me advierte cuando ejecuto el instalador?",
-        "Instale desde Microsoft Store y no verá esta advertencia: Microsoft firma ese paquete durante la certificación y entrega actualizaciones a través de la Store. La descarga directa del .exe aún no está firmada con un certificado comercial, por lo que SmartScreen puede mostrar “editor desconocido”. Puede comparar el archivo con los sumas de verificación listadas en la sección de descargas antes de ejecutarlo. Nuestra política de firma de código está vinculada desde el pie de página del sitio."
+        "La descarga directa del .exe aún no está firmada con un certificado comercial, por lo que SmartScreen puede mostrar “editor desconocido”. Puede comparar el archivo con los sumas de verificación listadas en la sección de descargas antes de ejecutarlo. Nuestra política de firma de código está vinculada desde el pie de página del sitio."
       ]
     ]
   },

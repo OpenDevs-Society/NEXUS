@@ -300,7 +300,7 @@ export const is = {
       ],
       [
         "Hvers vegna varar Windows mig þegar ég keyri uppsetningarskrána?",
-        "Settu upp úr Microsoft Store og þú munt ekki sjá þessa viðvörun: Microsoft undirritar pakkann við vottun og afhendir uppfærslur í gegnum Store. Beinni niðurhal .exe er enn ekki undirritað með viðskiptalegri vottun, svo SmartScreen gæti sýnt „óþekktan útgefanda“. Þú getur borið saman skrána við skammtana sem taldir eru upp í niðurhalsdeildinni áður en þú keyrir hana. Stefna okkar um undirritun kóða er tengd frá síðufótinum. Um NEXUS"
+        "Beinni niðurhal .exe er enn ekki undirritað með viðskiptalegri vottun, svo SmartScreen gæti sýnt „óþekktan útgefanda“. Þú getur borið saman skrána við skammtana sem taldir eru upp í niðurhalsdeildinni áður en þú keyrir hana. Stefna okkar um undirritun kóða er tengd frá síðufótinum. Um NEXUS"
       ]
     ]
   },

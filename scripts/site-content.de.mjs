@@ -300,7 +300,7 @@ export const de = {
       ],
       [
         "Warum warnt mich Windows, wenn ich das Installationsprogramm starte?",
-        "Installiere über den Microsoft Store, dann siehst du diese Warnung nicht: Microsoft signiert das Paket bei der Zertifizierung und liefert Updates über den Store. Der direkte .exe-Download ist noch nicht mit einem kommerziellen Zertifikat signiert, daher kann SmartScreen „unbekannter Herausgeber“ anzeigen. Du kannst die Datei vor dem Start mit den im Download-Bereich aufgeführten Prüfsummen vergleichen. Unsere Richtlinie zur Codesignierung ist in der Fußzeile der Website verlinkt."
+        "Der direkte .exe-Download ist noch nicht mit einem kommerziellen Zertifikat signiert, daher kann SmartScreen „unbekannter Herausgeber“ anzeigen. Du kannst die Datei vor dem Start mit den im Download-Bereich aufgeführten Prüfsummen vergleichen. Unsere Richtlinie zur Codesignierung ist in der Fußzeile der Website verlinkt."
       ]
     ]
   },

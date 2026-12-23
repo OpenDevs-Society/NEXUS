@@ -300,7 +300,7 @@ export const vi = {
       ],
       [
         "Vì sao Windows cảnh báo khi tôi chạy trình cài đặt?",
-        "Hãy cài từ Microsoft Store và bạn sẽ không thấy cảnh báo này: Microsoft ký gói đó trong quá trình chứng nhận và phân phối bản cập nhật qua Store. Tệp .exe tải trực tiếp chưa được ký bằng chứng chỉ thương mại, nên SmartScreen có thể hiển thị “nhà phát hành không xác định”. Bạn có thể so sánh tệp với mã kiểm tra được liệt kê trong phần tải xuống trước khi chạy. Chính sách ký mã của chúng tôi có liên kết ở chân trang."
+        "Tệp .exe tải trực tiếp chưa được ký bằng chứng chỉ thương mại, nên SmartScreen có thể hiển thị “nhà phát hành không xác định”. Bạn có thể so sánh tệp với mã kiểm tra được liệt kê trong phần tải xuống trước khi chạy. Chính sách ký mã của chúng tôi có liên kết ở chân trang."
       ]
     ]
   },

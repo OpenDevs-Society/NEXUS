@@ -300,7 +300,7 @@ export const lv = {
       ],
       [
         "Kāpēc Windows mani brīdina, palaižot instalētāju?",
-        "Instalējiet no Microsoft Store, un šo brīdinājumu neredzēsit: Microsoft paraksta šo pakotni sertifikācijas laikā un piegādā atjauninājumus caur Store. Tieši lejupielādētais .exe vēl nav parakstīts ar komerciālu sertifikātu, tāpēc SmartScreen var rādīt „nezināms izdevējs”. Pirms palaišanas varat salīdzināt failu ar lejupielāžu sadaļā norādītajām kontrolsummām. Mūsu koda parakstīšanas politikas saite ir vietnes kājenē."
+        "Tieši lejupielādētais .exe vēl nav parakstīts ar komerciālu sertifikātu, tāpēc SmartScreen var rādīt „nezināms izdevējs”. Pirms palaišanas varat salīdzināt failu ar lejupielāžu sadaļā norādītajām kontrolsummām. Mūsu koda parakstīšanas politikas saite ir vietnes kājenē."
       ]
     ]
   },

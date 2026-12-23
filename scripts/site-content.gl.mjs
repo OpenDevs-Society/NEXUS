@@ -300,7 +300,7 @@ export const gl = {
       ],
       [
         "Por que me avisa Windows ao executar o instalador?",
-        "Instala desde a Microsoft Store e non verás este aviso: Microsoft asina ese paquete durante a certificación e entrega as actualizacións a través da Store. A descarga directa do .exe aínda non está asinada cun certificado comercial, así que SmartScreen pode amosar «editor descoñecido». Podes comparar o ficheiro coas sumas de verificación listadas na sección de descargas antes de executalo. A nosa política de sinatura de código está ligada no pé do sitio."
+        "A descarga directa do .exe aínda non está asinada cun certificado comercial, así que SmartScreen pode amosar «editor descoñecido». Podes comparar o ficheiro coas sumas de verificación listadas na sección de descargas antes de executalo. A nosa política de sinatura de código está ligada no pé do sitio."
       ]
     ]
   },

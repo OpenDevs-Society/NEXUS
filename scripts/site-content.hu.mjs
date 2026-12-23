@@ -300,7 +300,7 @@ export const hu = {
       ],
       [
         "Miért figyelmeztet a Windows a telepítő futtatásakor?",
-        "Ha a Microsoft Store-ból telepítesz, nem látod ezt a figyelmeztetést: a Microsoft a tanúsítás során aláírja a csomagot, és a frissítéseket a Store-on keresztül kézbesíti. A közvetlenül letölthető .exe még nincs kereskedelmi tanúsítvánnyal aláírva, ezért a SmartScreen „ismeretlen kiadó” üzenetet jeleníthet meg. Futtatás előtt összevetheted a fájlt a letöltések szakaszban felsorolt ellenőrzőösszegekkel. A kódaláírási szabályzatunk az oldal láblécéből érhető el."
+        "A közvetlenül letölthető .exe még nincs kereskedelmi tanúsítvánnyal aláírva, ezért a SmartScreen „ismeretlen kiadó” üzenetet jeleníthet meg. Futtatás előtt összevetheted a fájlt a letöltések szakaszban felsorolt ellenőrzőösszegekkel. A kódaláírási szabályzatunk az oldal láblécéből érhető el."
       ]
     ]
   },

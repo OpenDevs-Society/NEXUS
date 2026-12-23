@@ -300,7 +300,7 @@ export const ga = {
       ],
       [
         "Cén fáth a rabhraíonn Windows liom nuair a rithim an cód suiteála?",
-        "Suiteáil ón Microsoft Store agus ní fheicfidh tú an rabhadh seo: Síneann Microsoft an pacáiste sin le linn deimhniúcháin agus seachadann siad nuashonruithe trína Store. Níl an íoslódáil dhíreach .exe sínithe fós le deimhnithe trádála, mar sin d’fhéadfadh SmartScreen a thaispeáint “foilsitheoir anaithnid”. Is féidir leat an comhad a chur i gcomparáid leis na suimeanna seiceála atá liostaithe i rannóg na n-íoslódálacha sula rith tú é. Tá ár mbeartas sínithe cód nasctha ón chosán bunláir ar an suíomh. Maidir le NEXUS"
+        "Níl an íoslódáil dhíreach .exe sínithe fós le deimhnithe trádála, mar sin d’fhéadfadh SmartScreen a thaispeáint “foilsitheoir anaithnid”. Is féidir leat an comhad a chur i gcomparáid leis na suimeanna seiceála atá liostaithe i rannóg na n-íoslódálacha sula rith tú é. Tá ár mbeartas sínithe cód nasctha ón chosán bunláir ar an suíomh. Maidir le NEXUS"
       ]
     ]
   },

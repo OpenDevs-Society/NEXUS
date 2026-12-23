@@ -300,7 +300,7 @@ export const my = {
       ],
       [
         "ထည့်သွင်းကိရိယာကို ဖွင့်လိုက်သောအခါ Windows က အဘယ်ကြောင့် သတိပေးသလဲ?",
-        "Microsoft Store မှာ install လုပ်မယ်ဆိုရင် ဒီ သတိပေးမှုကို မတွေ့ရတော့ပါဘူး။ Microsoft က certification လုပ်စဉ်အတွင်း အဲဒီ package ကို လက်မှတ်ထိုးပြီး Store မှတဆင့် updates ပေးပါတယ်။ တိုက်ရိုက် .exe download ကိုတော့ commercial certificate နဲ့ လက်မှတ်မထိုးသေးသဖြင့် SmartScreen က “unknown publisher” ပြနိုင်ပါတယ်။ သင် run မလုပ်မီ downloads အပိုင်းမှာ ဖော်ပြထားတဲ့ checksums နဲ့ ဖိုင်ကို နှိုင်းယှဉ်နိုင်ပါတယ်။ ကျွန်တော်တို့ရဲ့ code signing မူဝါဒကို site footer မှာ link ထည့်ထားပါတယ်။"
+        "တိုက်ရိုက် .exe download ကိုတော့ commercial certificate နဲ့ လက်မှတ်မထိုးသေးသဖြင့် SmartScreen က “unknown publisher” ပြနိုင်ပါတယ်။ သင် run မလုပ်မီ downloads အပိုင်းမှာ ဖော်ပြထားတဲ့ checksums နဲ့ ဖိုင်ကို နှိုင်းယှဉ်နိုင်ပါတယ်။ ကျွန်တော်တို့ရဲ့ code signing မူဝါဒကို site footer မှာ link ထည့်ထားပါတယ်။"
       ]
     ]
   },

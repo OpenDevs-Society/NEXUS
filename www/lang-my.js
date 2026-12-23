@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "အေးအောင်လုပ်ရန်", // EN: Cool down
     "Işık": "မီး", // EN: Light
     "Kilit": "သော့", // EN: Lock
     "Medya": "မီဒီယာ", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u1000\u103b\u103d\u1014\u103a\u102f\u1015\u103a\u1010\u102d\u102f\u1037\u101e\u100a\u103a \u1006\u1004\u103a\u1006\u102c \u101e\u102d\u102f\u1037\u1019\u101f\u102f\u1010\u103a \u1005\u1000\u103a\u1015\u1005\u1039\u1005\u100a\u103a\u1038\u1012\u1031\u1010\u102c\u1019\u101b\u103e\u102d\u1018\u1032 \u1000\u103b\u1014\u103a\u1038\u1019\u102c\u101b\u1031\u1038\u1021\u1006\u1004\u1037\u103a \u1019\u1011\u102f\u1010\u103a\u1015\u1031\u1038\u1015\u102b\u104b", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u1006\u1004\u103a\u1006\u102c\u1019\u103b\u102c\u1038\u1000 \u1021\u1014\u1039\u1010\u101b\u102c\u101a\u103a\u1010\u1005\u103a\u1001\u102f\u1000\u102d\u102f \u1010\u103d\u1031\u1037\u101b\u103e\u102d\u101e\u1031\u102c\u1021\u1001\u102b", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u101d\u1014\u103a\u1006\u1031\u102c\u1004\u103a\u1019\u103e\u102f \u1001\u103b\u102d\u1010\u103a\u1006\u1000\u103a\u1015\u103c\u102e\u1038\u1014\u1031\u102c\u1000\u103a \u1017\u102c\u1038\u101b\u103e\u1004\u103a\u1038\u1021\u101e\u1005\u103a \u101e\u1010\u102d\u1015\u1031\u1038\u1001\u103b\u1000\u103a\u1019\u103b\u102c\u1038 \u101b\u101a\u1030\u1015\u102b\u104b", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "အသံ {0}%", // EN: Volume {0}%
     "Ses": "\u1021\u101e\u1036", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u1021\u101e\u1036\u1021\u1010\u102d\u102f\u1038 \u1043\u1045% (\u100a\u1021\u1001\u103b\u102d\u1014\u103a\u1019\u102f\u1012\u103a)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u1021\u101e\u1036\u1021\u1000\u1030\u1021\u100a\u102e", // EN: Voice Assistant

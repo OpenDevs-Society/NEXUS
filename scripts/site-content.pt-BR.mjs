@@ -300,7 +300,7 @@ export const ptBR = {
       ],
       [
         "Por que o Windows me avisa ao executar o instalador?",
-        "Instale pela Microsoft Store e você não verá este aviso: a Microsoft assina esse pacote durante a certificação e entrega as atualizações pela Store. O download direto do .exe ainda não é assinado com um certificado comercial, então o SmartScreen pode mostrar “editor desconhecido”. Você pode comparar o arquivo com as somas de verificação listadas na seção de downloads antes de executá-lo. Nossa política de assinatura de código tem link no rodapé do site."
+        "O download direto do .exe ainda não é assinado com um certificado comercial, então o SmartScreen pode mostrar “editor desconhecido”. Você pode comparar o arquivo com as somas de verificação listadas na seção de downloads antes de executá-lo. Nossa política de assinatura de código tem link no rodapé do site."
       ]
     ]
   },

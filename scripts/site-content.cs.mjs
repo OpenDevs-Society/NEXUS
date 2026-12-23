@@ -300,7 +300,7 @@ export const cs = {
       ],
       [
         "Proč mě Windows při spuštění instalátoru varuje?",
-        "Nainstalujte z Microsoft Store a toto varování neuvidíte: Microsoft tento balíček podepisuje při certifikaci a aktualizace doručuje přes Store. Přímé stažení .exe zatím není podepsáno komerčním certifikátem, takže SmartScreen může zobrazit „neznámý vydavatel“. Před spuštěním můžete soubor porovnat s kontrolními součty uvedenými v části Stažení. Naše zásady podepisování kódu jsou odkazovány v patičce webu."
+        "Přímé stažení .exe zatím není podepsáno komerčním certifikátem, takže SmartScreen může zobrazit „neznámý vydavatel“. Před spuštěním můžete soubor porovnat s kontrolními součty uvedenými v části Stažení. Naše zásady podepisování kódu jsou odkazovány v patičce webu."
       ]
     ]
   },

@@ -300,7 +300,7 @@ export const lt = {
       ],
       [
         "Kodėl Windows įspėja mane paleidžiant diegimo programą?",
-        "Įdiekite iš Microsoft Store ir šio įspėjimo nematysite: Microsoft pasirašo tą paketą sertifikavimo metu ir pristato naujinimus per Store. Tiesiogiai atsisiųstas .exe dar nepasirašytas komerciniu sertifikatu, todėl SmartScreen gali rodyti „nežinomas leidėjas“. Prieš paleisdami galite palyginti failą su atsisiuntimų skiltyje nurodytomis kontrolinėmis sumomis. Mūsų kodo pasirašymo politikos nuoroda yra svetainės poraštėje."
+        "Tiesiogiai atsisiųstas .exe dar nepasirašytas komerciniu sertifikatu, todėl SmartScreen gali rodyti „nežinomas leidėjas“. Prieš paleisdami galite palyginti failą su atsisiuntimų skiltyje nurodytomis kontrolinėmis sumomis. Mūsų kodo pasirašymo politikos nuoroda yra svetainės poraštėje."
       ]
     ]
   },

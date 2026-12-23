@@ -2277,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sensör veya cihaz verisi olmadan sağlık skoru üretmiyoruz.": "No generamos una puntuación de salud sin datos del sensor o del dispositivo.", // EN: We don't produce a health score without sensor or device data.
     "Sensörler bir tehlike algıladığında": "Cuando los sensores detectan un peligro", // EN: When sensors detect a hazard
     "Servis bağlandığında yeni sürüm uyarıları gelsin.": "Reciba alertas de nuevas versiones una vez que el servicio esté conectado.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Volumen {0} %", // EN: Volume {0}%
     "Ses": "sonido", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Volumen 35% (modo nocturno)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Asistente de voz", // EN: Voice Assistant
@@ -2321,6 +2322,7 @@ window.NEXUS_LANG = {
     "Sorun mu yaşıyorsun?": "¿Tienes problemas?", // EN: Having trouble?
     "Soya Sütü Makinesi": "Fabricante de leche de soja", // EN: Soy Milk Maker
     "Soğuk": "genial", // EN: Cool
+    "Serinlet": "Refrescar", // EN: Cool down
     "Soğut": "genial", // EN: Cool
     "Spor Ekipmanları": "Equipamiento deportivo", // EN: Sports Equipment
     "Spor Test Ürünleri": "Productos de pruebas deportivas", // EN: Sports Testing Products

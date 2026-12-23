@@ -300,7 +300,7 @@ export const sk = {
       ],
       [
         "Prečo ma Windows upozorní, keď spustím inštalátor?",
-        "Inštalujte z Microsoft Store a neuvidíte toto varovanie: Microsoft certifikuje tento balík počas overovania a poskytuje aktualizácie cez Store. Priame sťahovanie .exe ešte nie je podpísané obchodným certifikátom, takže SmartScreen môže zobraziť „neznámy vydavateľ“. Súbor si môžete pred jeho spustením porovnať s kontrolnými súčtami uvedenými v sekcii na stiahnutie. Naša politika podpisovania kódu je uvedená v pätičke stránky."
+        "Priame sťahovanie .exe ešte nie je podpísané obchodným certifikátom, takže SmartScreen môže zobraziť „neznámy vydavateľ“. Súbor si môžete pred jeho spustením porovnať s kontrolnými súčtami uvedenými v sekcii na stiahnutie. Naša politika podpisovania kódu je uvedená v pätičke stránky."
       ]
     ]
   },

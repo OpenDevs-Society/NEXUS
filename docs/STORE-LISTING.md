@@ -1,151 +1,212 @@
-# Store listing drafts
+# Store listing
 
-> **CURRENT STATUS — 2026-12-19: DO NOT SUBMIT THIS DRAFT UNCHANGED.** It contains unverified zero-latency, 100%-offline and absolute-privacy claims, plus account/platform statements that need reconciliation with the current source and release assets. Use `docs/LAUNCH-POSITIONING.md` and rewrite the claims before any submission.
-
-Drafts for Microsoft Store (Partner Center), Google Play, and the App Store. Answers follow the real data flows; re-check them
-against the privacy policy before submitting. Nothing here is submitted automatically.
-
----
-
-## Microsoft Store (Partner Center)
+Ready-to-paste texts for Microsoft Store (Partner Center). Rewritten 2026-12-23 against the current app; re-check them
+when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
-### English (en-US)
+Claims that must stay out: "zero latency", "100% offline", "no subscription", "no account", "absolute privacy",
+TP-Link Tapo, Tuya, or "verified" for hardware that has no report in `docs/HARDWARE-VERIFICATION.md`.
 
-#### Product Title
+---
+
+## Before submitting
+
+1. **Publish a release that contains the current fixes**, then build the package from that tag
+   (`gh workflow run msix-store.yml --ref vX.Y.Z`).
+2. **Reviewer test account** (Submission options → notes for certification). Sign-in is required, so certification fails
+   without one. Enter the credentials in Partner Center only, never in this repository.
+3. Notes for certification (paste as is, then add the account):
+
+```
+NEXUS controls smart home devices on the user's local network. Sign-in is required; a test account is provided below.
+Without smart devices on the network the app shows empty states. To see devices, connect any Home Assistant server
+under Add Device > Connect with Home Assistant.
+The optional NEXUS+ subscription is sold on our website through Whop (a third-party payment provider), not through
+Microsoft Store. All local device control works without it.
+```
+
+4. Privacy policy URL: `https://nexus-smarthome.pages.dev/privacy`
+5. Website: `https://nexus-smarthome.pages.dev` | Support: `https://github.com/OpenDevs-Society/NEXUS/issues`
+6. Category: Utilities & tools.
+
+---
+
+## Screenshots
+
+`docs/store/screenshots/en` and `.../tr` (1920×1080), produced by the `store-shots.yml` workflow from a real Home
+Assistant server running its built-in demo devices. Upload in file order.
+
+| File                  | Caption (en-US)                                     | Açıklama (tr-TR)                                   |
+| --------------------- | --------------------------------------------------- | -------------------------------------------------- |
+| `01-home.png`         | Your home at a glance (Home Assistant demo devices) | Evinize tek bakış (Home Assistant örnek cihazları) |
+| `02-light.png`        | Brightness, colour and light tone                   | Parlaklık, renk ve ışık tonu                       |
+| `03-climate.png`      | Climate mode and target temperature                 | İklim modu ve hedef sıcaklık                       |
+| `04-room-scenes.png`  | Scenes built from the devices in each room          | Her odadaki cihazlardan oluşan sahneler            |
+| `05-leaving-home.png` | See what is still on before you leave               | Çıkmadan önce neyin açık kaldığını görün           |
+| `06-add-device.png`   | Connect your own Home Assistant server              | Kendi Home Assistant sunucunuzu bağlayın           |
+| `07-home-dark.png`    | Dark theme                                          | Koyu tema                                          |
+
+---
+
+## English (en-US)
+
+### Product title
+
 ```
 NEXUS Smart Home
 ```
 
-#### Short Description (max 270 chars)
+### Short description (max 270 characters)
+
 ```
-Modern, local-first smart home controller for Windows. Manage Shelly, Philips Hue, Tasmota, WLED, ESPHome, and Home Assistant directly over your local network with zero cloud lock-in, instant responsiveness, and complete privacy.
-```
-
-#### Full Description (max 10,000 chars)
-```markdown
-NEXUS Smart Home is a modern, local-first desktop control center designed to manage your smart devices directly from your Windows PC — completely free from third-party cloud lock-in, subscriptions, or proprietary hardware hubs.
-
-PROJECT PURPOSE:
-Most smart home setups force you into fragmented vendor ecosystems: different mobile apps for every brand, mandatory internet connections, and reliance on remote cloud servers that introduce lag and privacy risks. If your broadband goes down, you lose control of your own home.
-
-NEXUS solves this by communicating directly with your devices over your local home network (LAN). Everything is unified into a single, beautiful desktop dashboard that works 100% offline with zero external dependencies.
-
-WHY CHOOSE NEXUS?
-
-• ZERO-CLOUD & ZERO-HUB LOCAL CONTROL
-Your commands never travel across the world to a remote server just to flip a switch. NEXUS talks directly to devices on your local Wi-Fi or Ethernet network. Result: instantaneous, sub-millisecond response times with no cloud latency.
-
-• ONE UNIFIED DASHBOARD FOR ALL BRANDS
-Consolidate popular ecosystems including Shelly, Philips Hue, Tasmota, WLED, ESPHome, TP-Link, and Home Assistant into a single interface. No more jumping between five different phone apps.
-
-• PRIVACY BY ARCHITECTURE
-Device credentials, local IP addresses, and usage patterns never leave your PC. There are no tracking pixels, analytics beacons, or behavioral advertising. Credentials are securely encrypted using Windows Credential Vault.
-
-• OFFLINE LOCAL AUTOMATIONS
-Set up smart routines triggered by time schedules, device states, or motion and door sensor events. Your rules run reliably on your local machine without needing an internet connection.
-
-• INTEGRATED MULTILINGUAL AI ASSISTANT
-Control your smart home naturally in 68 languages. The built-in NEXUS AI Assistant understands plain-language commands to activate scenes, check device statuses, or inspect real-time power draw.
-
-• LIGHTWEIGHT BACKGROUND EXECUTION
-Runs quietly in your Windows system tray with minimal memory and CPU footprint, sending instant native Windows notifications for sensor alerts and automation events.
+Control your smart home from your Windows PC. NEXUS talks to Shelly, Philips Hue, Tasmota, WLED, ESPHome, Home Assistant and more directly over your local network. Free for local control, no device limit. Account required.
 ```
 
-#### Key Features (bullet points, max 120 chars each)
+### Description (max 10,000 characters)
+
 ```
-- Direct local LAN control for lights, plugs, relays, and switches with zero latency
-- Works 100% offline without vendor hubs or internet dependency
-- Integrated NEXUS AI Assistant answering in 68 languages
-- Native Windows integration: System Tray background execution and typed notifications
-- Local automation engine: sensor triggers, scheduled routines, and scene management
-- Real-time energy telemetry monitoring with CSV/JSON data export
-- Local-first privacy: device passwords and tokens stay encrypted on your PC
-- Integrates with Home Assistant, Shelly, Hue, Tasmota, WLED, ESPHome, and TP-Link
+NEXUS puts the smart devices in your home on one screen on your Windows PC.
+
+Device commands go directly from your computer to your devices over your local network. There is no NEXUS hub to buy.
+
+WHAT YOU CAN DO
+• Turn lights, plugs and switches on and off, set brightness, colour and light tone
+• Set climate mode and target temperature, move curtains and blinds, check locks, control media players and robot vacuums, where your device supports it
+• Group devices into rooms and run room scenes
+• Create schedules and sensor-triggered automations that run while NEXUS is running
+• See power readings from devices that report them and export them as CSV or JSON
+• Check what is still on before you leave home
+
+WORKS WITH
+Shelly (Gen1 and Plus/Pro), Philips Hue, Tasmota, WLED, ESPHome, Home Assistant, Nanoleaf, Sonoff (DIY mode), TP-Link Kasa, Yeelight, WiZ, LIFX, Govee (LAN API) and Wake-on-LAN. Some devices need local control switched on in the maker's app first.
+
+HONEST ABOUT TESTING
+The Home Assistant connection is checked automatically against the official Home Assistant server. The other connectors follow the makers' published protocols and are covered by automated tests, but have not all been confirmed on physical hardware yet. NEXUS tells you when a device cannot be reached; it does not pretend a command worked.
+
+ACCOUNT AND PRIVACY
+You need a free NEXUS account to use the app. Device passwords and tokens are stored encrypted with Windows data protection on your PC and are not uploaded. See the privacy policy for what your account stores.
+
+FREE AND PAID
+Local device control is free, with no device limit, and includes daily NEXUS AI credits. NEXUS AI and account sync need an internet connection. An optional NEXUS+ subscription adds more AI credits and cloud connections; it is sold on our website through a third-party payment provider, not through Microsoft Store. Current prices are on the website.
 ```
 
-#### Search Keywords (max 7 terms, up to 40 chars each)
+### Product features (max 20, 200 characters each)
+
 ```
-1. smart home
-2. home automation
-3. local first
-4. shelly hue tasmota
-5. iot controller
-6. home assistant client
-7. lan smart home
+Direct control of your devices over your local network
+No NEXUS hub to buy and no device limit
+Shelly, Hue, Tasmota, WLED, ESPHome, Home Assistant and more
+Rooms and one-tap room scenes
+Schedules and sensor-triggered automations
+Light brightness, colour and tone controls
+Climate, curtain, lock, media and vacuum controls on supported devices
+Power readings with CSV and JSON export
+Device passwords and tokens stored encrypted on your PC
+NEXUS AI assistant with free daily credits (needs internet)
+Light and dark themes
+Runs in the system tray with Windows notifications
 ```
 
-#### What's New in Version 1.0.56 (max 1,500 chars)
+### Search terms (max 7)
+
 ```
-• Full 68-Language Localization: Complete interface and marketing support across 68 global languages, including native Right-to-Left (RTL) layout support for Arabic, Hebrew, Persian, and Urdu.
-• Multilingual AI Assistant: The NEXUS AI assistant now understands commands and answers questions in whichever language you have active.
-• Enhanced Hardware Compatibility: Improved discovery and handshake stability for Shelly Plus/Pro, ESPHome, and Philips Hue bridges.
-• Typed Windows Notifications: Rich icon-badged system notifications for security, sensor, and automation events.
-• Performance & Memory: Reduced background footprint when idling in the Windows system tray.
+smart home
+home automation
+home assistant
+shelly
+philips hue
+tasmota wled
+esphome
+```
+
+### What's new (max 1,500 characters)
+
+```
+• The home screen now reads the real state of your devices and its power buttons send commands to them
+• Home Assistant: climate, cover, fan and vacuum controls now match what each device supports
+• Home Assistant token and Hue key are stored in the encrypted store
+• Missing translations added for lights, locks, media and room scenes
 ```
 
 ---
 
-### Turkish (tr-TR)
+## Türkçe (tr-TR)
 
-#### Ürün Başlığı
+### Ürün başlığı
+
 ```
 NEXUS Smart Home
 ```
 
-#### Kısa Açıklama (en fazla 270 karakter)
+### Kısa açıklama (en fazla 270 karakter)
+
 ```
-Windows için modern, gizlilik odaklı akıllı ev kontrol merkezi. Shelly, Philips Hue, Tasmota, WLED, ESPHome ve Home Assistant cihazlarınızı harici köprü ve bulut zorunluluğu olmadan, doğrudan yerel ağınızdan yüksek hız ve tam kontrolle yönetin.
-```
-
-#### Tam Açıklama (en fazla 10.000 karakter)
-```markdown
-NEXUS Smart Home, akıllı ev cihazlarınızı üretici bulutlarına bağımlı kalmadan, doğrudan Windows bilgisayarınızdan yönetmenizi sağlayan yerel öncelikli bir akıllı ev kontrol merkezidir.
-
-PROJENİN AMACI:
-Akıllı ev ekosistemleri genellikle kullanıcıları farklı markaların ayrı ayrı mobil uygulamalarına, harici donanım köprülerine ve üretici bulut sunucularına mecbur bırakır. İnternet kesildiğinde veya bulut sunucularında gecikme yaşandığında evinizdeki temel cihazlar dahi çalışmaz hale gelebilir.
-
-NEXUS bu karmaşayı ortadan kaldırır: Tüm cihazlarınızı doğrudan evinizin yerel ağı (LAN) üzerinden konuşarak tek bir masaüstü ekranında toplar. Sıfır bulut bağımlılığıyla çalışır; internetiniz olmasa bile evinizi eksiksiz yönetmenizi sağlar.
-
-NEDEN NEXUS KULLANMALISINIZ?
-
-• BULUTSUZ & KÖPRÜSÜZ DOĞRUDAN KONTROL
-Işıklarınızı, prizlerinizi ve rölelerinizi açıp kapatırken komutlarınız dünyanın öbür ucundaki bir sunucuya gitmez. Cihazlarınızla doğrudan yerel Wi-Fi/Ethernet ağınız üzerinden haberleşir. Sonuç: Milisaniyeler mertebesinde anlık tepki ve sıfır gecikme.
-
-• TEK ARAYÜZDEN TÜM CİHAZLARINIZ
-Shelly, Philips Hue, Tasmota, WLED, ESPHome, TP-Link ve Home Assistant gibi popüler akıllı ev sistemlerini tek bir çatı altında birleştirin. Her marka için farklı bir uygulama açmak zorunda kalmayın.
-
-• YÜZDE YÜZ GİZLİLİK VE VERİ GÜVENLİĞİ
-Cihaz şifreleriniz, yerel ağ IP adresleriniz ve kullanım alışkanlıklarınız asla bilgisayarınızın dışına çıkmaz. Hiçbir izleme (telemetri), reklam veya veri madenciliği yoktur. Bilgileriniz Windows Güvenli Kasasında şifreli olarak saklanır.
-
-• YEREL OTOMASYON VE SENARYOLAR
-Zaman kuralları, cihaz tetikleyicileri ve sensör hareketlerine göre çalışan akıllı kurallar oluşturun. Bilgisayarınız açık olduğu sürece otomasyonlar yerel olarak sessizce çalışır; internet bağlantısına ihtiyaç duymaz.
-
-• 68 DİLDE DOĞAL YAPAY ZEKA ASİSTANI
-Evinizi ana dilinizde kontrol edin. Dahili NEXUS AI Asistanı, Türkçe dahil 68 dildeki komutları anlar; "çalışma odasındaki ışıkları kapat" veya "enerji tüketimini göster" gibi doğal taleplerinizi doğrudan yerine getirir.
-
-• SİSTEM TEPSİSİNDE SESSİZ VE HAFİF ÇALIŞMA
-Bilgisayarınızın kaynaklarını yormaz. Windows sistem tepsisinde arka planda çalışarak evinizi sürekli izler ve sensör alarmlarını anlık Windows bildirimleriyle iletir.
+Akıllı evinizi Windows bilgisayarınızdan yönetin. NEXUS; Shelly, Philips Hue, Tasmota, WLED, ESPHome, Home Assistant ve daha fazlasıyla doğrudan yerel ağınızdan konuşur. Yerel kontrol ücretsiz, cihaz sınırı yok. Hesap gerekir.
 ```
 
-#### Öne Çıkan Özellikler (en fazla 120 karakter)
+### Açıklama (en fazla 10.000 karakter)
+
 ```
-- Sıfır gecikmeli doğrudan yerel ağ (LAN) cihaz kontrolü
-- İnternet veya üretici bulutuna bağımlı olmadan %100 çevrimdışı çalışabilme
-- 68 dilde konuşan ve komut alan NEXUS AI Asistanı
-- Windows sistem tepsisinde arka plan çalışması ve yerel bildirimler
-- Sensör ve zaman tetikleyicili yerel otomasyon motoru
-- Gerçek zamanlı enerji tüketimi takibi ve veri dışa aktarımı
-- Tam gizlilik: cihaz şifreleri bilgisayarınızda şifreli saklanır
-- Shelly, Hue, Tasmota, WLED, ESPHome, Home Assistant ve TP-Link entegrasyonu
+NEXUS, evinizdeki akıllı cihazları Windows bilgisayarınızda tek ekranda toplar.
+
+Cihaz komutları bilgisayarınızdan cihazlarınıza doğrudan yerel ağınız üzerinden gider. Satın almanız gereken bir NEXUS köprüsü yoktur.
+
+NELER YAPABİLİRSİNİZ
+• Işık, priz ve anahtarları açıp kapatın; parlaklık, renk ve ışık tonunu ayarlayın
+• Cihazınız destekliyorsa klima modu ve hedef sıcaklığı ayarlayın, perde ve panjurları hareket ettirin, kilitleri kontrol edin, medya oynatıcıları ve robot süpürgeleri yönetin
+• Cihazları odalara ayırın, oda sahnelerini çalıştırın
+• NEXUS açıkken çalışan zamanlı ve sensör tetiklemeli otomasyonlar kurun
+• Güç ölçümü veren cihazların değerlerini görün, CSV ya da JSON olarak dışa aktarın
+• Evden çıkmadan önce neyin açık kaldığını görün
+
+UYUMLU SİSTEMLER
+Shelly (Gen1 ve Plus/Pro), Philips Hue, Tasmota, WLED, ESPHome, Home Assistant, Nanoleaf, Sonoff (DIY modu), TP-Link Kasa, Yeelight, WiZ, LIFX, Govee (LAN API) ve Wake-on-LAN. Bazı cihazlarda önce üreticinin uygulamasından yerel kontrolü açmanız gerekir.
+
+TEST DURUMU
+Home Assistant bağlantısı resmî Home Assistant sunucusuna karşı otomatik olarak sınanır. Diğer bağlayıcılar üreticilerin yayımladığı protokollere göre yazılmış ve otomatik testlerden geçmiştir; hepsi henüz fiziksel cihazda doğrulanmadı. NEXUS bir cihaza ulaşamadığında bunu söyler; komut çalışmış gibi göstermez.
+
+HESAP VE GİZLİLİK
+Uygulamayı kullanmak için ücretsiz bir NEXUS hesabı gerekir. Cihaz şifreleri ve anahtarları bilgisayarınızda Windows veri korumasıyla şifreli saklanır ve yüklenmez. Hesabınızda nelerin tutulduğunu gizlilik politikasında görebilirsiniz.
+
+ÜCRETSİZ VE ÜCRETLİ
+Yerel cihaz kontrolü ücretsizdir, cihaz sınırı yoktur ve günlük NEXUS AI kredisi içerir. NEXUS AI ve hesap eşitlemesi internet ister. İsteğe bağlı NEXUS+ aboneliği daha fazla AI kredisi ve bulut bağlantıları ekler; Microsoft Store üzerinden değil, web sitemizde üçüncü taraf bir ödeme sağlayıcısı aracılığıyla satılır. Güncel fiyatlar web sitesindedir.
 ```
 
-#### v1.0.56 Sürüm Notları (en fazla 1.500 karakter)
+### Ürün özellikleri (en fazla 20 madde, her biri 200 karakter)
+
 ```
-• 68 Dil Desteği: Türkçe dahil 68 dilde tam yerel arayüz ve sağdan sola (RTL) dil desteği.
-• Çok Dilli AI Asistanı: Doğal Türkçe komutları anlayan entegre yapay zeka asistanı.
-• Gelişmiş Donanım Uyumluluğu: Shelly Plus/Pro, Philips Hue ve ESPHome cihaz bağlantılarında iyileştirmeler.
-• Zengin Windows Bildirimleri: Sensör ve güvenlik durumları için anlık masaüstü bildirimleri.
-• Performans ve Bellek İyileştirmeleri: Sistem tepsisinde arka planda minimum kaynak tüketimi.
+Cihazlarınızın yerel ağ üzerinden doğrudan kontrolü
+Satın alınacak NEXUS köprüsü ve cihaz sınırı yok
+Shelly, Hue, Tasmota, WLED, ESPHome, Home Assistant ve daha fazlası
+Odalar ve tek dokunuşla oda sahneleri
+Zamanlı ve sensör tetiklemeli otomasyonlar
+Işık parlaklığı, renk ve ton ayarı
+Destekleyen cihazlarda klima, perde, kilit, medya ve süpürge kontrolü
+CSV ve JSON dışa aktarımlı güç ölçümleri
+Cihaz şifreleri bilgisayarınızda şifreli saklanır
+Günlük ücretsiz kredili NEXUS AI asistanı (internet ister)
+Açık ve koyu tema
+Sistem tepsisinde çalışır, Windows bildirimi gönderir
+```
+
+### Arama terimleri (en fazla 7)
+
+```
+akıllı ev
+ev otomasyonu
+home assistant
+shelly
+philips hue
+tasmota wled
+esphome
+```
+
+### Yenilikler (en fazla 1.500 karakter)
+
+```
+• Ana ekran artık cihazlarınızın gerçek durumunu okuyor ve güç düğmeleri komutu cihaza gönderiyor
+• Home Assistant: klima, perde, vantilatör ve süpürge kontrolleri cihazın desteklediklerine göre gösteriliyor
+• Home Assistant anahtarı ve Hue anahtarı şifreli depoda saklanıyor
+• Işık, kilit, medya ve oda sahnesi metinlerindeki eksik çeviriler eklendi
 ```

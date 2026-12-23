@@ -300,7 +300,7 @@ export const ca = {
       ],
       [
         "Per què Windows m'avisa quan executo l'instal·lador?",
-        "Si l'instal·les des de la Microsoft Store no veuràs aquest avís: Microsoft signa aquest paquet durant la certificació i lliura les actualitzacions per la Store. La descàrrega directa de l'.exe encara no està signada amb un certificat comercial, de manera que SmartScreen pot mostrar «editor desconegut». Abans d'executar-lo, pots comparar el fitxer amb les sumes de verificació que apareixen a la secció de descàrregues. La nostra política de signatura de codi és enllaçada al peu del lloc."
+        "La descàrrega directa de l'.exe encara no està signada amb un certificat comercial, de manera que SmartScreen pot mostrar «editor desconegut». Abans d'executar-lo, pots comparar el fitxer amb les sumes de verificació que apareixen a la secció de descàrregues. La nostra política de signatura de codi és enllaçada al peu del lloc."
       ]
     ]
   },

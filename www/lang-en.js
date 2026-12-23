@@ -2833,6 +2833,7 @@ window.NEXUS_EN = {
     "Sensörler bir tehlike algıladığında": "When sensors detect a hazard",
     "Servis bağlandığında yeni sürüm uyarıları gelsin.":
       "Get new version alerts once the service is connected.",
+    "Ses %{0}": "Volume {0}%",
     Ses: "Sound",
     "Ses seviyesi %35 (Gece Modu)": "Volume 35% (Night Mode)",
     "Sesli Asistan": "Voice Assistant",
@@ -2883,6 +2884,7 @@ window.NEXUS_EN = {
     "Sorun mu yaşıyorsun?": "Having trouble?",
     "Soya Sütü Makinesi": "Soy Milk Maker",
     Soğuk: "Cool",
+    "Serinlet": "Cool down",
     Soğut: "Cool",
     "Spor Ekipmanları": "Sports Equipment",
     "Spor Test Ürünleri": "Sports Testing Products",

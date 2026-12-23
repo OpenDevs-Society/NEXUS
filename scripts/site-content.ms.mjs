@@ -300,7 +300,7 @@ export const ms = {
       ],
       [
         "Mengapakah Windows memberi amaran apabila saya menjalankan pemasang?",
-        "Pasang dari Microsoft Store dan anda tidak akan melihat amaran ini: Microsoft menandatangani pakej itu semasa pensijilan dan menyampaikan kemas kini melalui Store. Muat turun .exe terus belum ditandatangani dengan sijil komersial, jadi SmartScreen mungkin menunjukkan “penerbit tidak diketahui”. Anda boleh membandingkan fail dengan jumlah semak yang disenaraikan di bahagian muat turun sebelum menjalankannya. Dasar penandatanganan kod kami dipautkan dari footer laman web. Tentang NEXUS"
+        "Muat turun .exe terus belum ditandatangani dengan sijil komersial, jadi SmartScreen mungkin menunjukkan “penerbit tidak diketahui”. Anda boleh membandingkan fail dengan jumlah semak yang disenaraikan di bahagian muat turun sebelum menjalankannya. Dasar penandatanganan kod kami dipautkan dari footer laman web. Tentang NEXUS"
       ]
     ]
   },

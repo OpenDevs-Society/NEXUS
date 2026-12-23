@@ -300,7 +300,7 @@ export const bs = {
       ],
       [
         "Zašto me Windows upozorava kada pokrenem instalater?",
-        "Instalirajte iz Microsoft Store-a i nećete vidjeti ovo upozorenje: Microsoft potpisuje taj paket tokom certificiranja i dostavlja ažuriranja putem Store-a. Direktno preuzimanje .exe datoteke još nije potpisano komercijalnim certifikatom, pa SmartScreen može prikazati „nepoznatog izdavača“. Možete uporediti datoteku sa kontrolnim sumama navedenim u odjeljku za preuzimanja prije nego je pokrenete. Naša politika potpisivanja koda je povezana u podnožju sajta."
+        "Direktno preuzimanje .exe datoteke još nije potpisano komercijalnim certifikatom, pa SmartScreen može prikazati „nepoznatog izdavača“. Možete uporediti datoteku sa kontrolnim sumama navedenim u odjeljku za preuzimanja prije nego je pokrenete. Naša politika potpisivanja koda je povezana u podnožju sajta."
       ]
     ]
   },

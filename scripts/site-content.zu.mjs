@@ -300,7 +300,7 @@ export const zu = {
       ],
       [
         "Kungani i-Windows ingixwayisa uma ngiqhuba umfaki-software?",
-        "Faka ku-Microsoft Store futhi ngeke ubone lesi sixwayiso: i-Microsoft isayina leli phakheji ngesikhathi sokuhlolwa futhi iletha izibuyekezo nge-Store. Ukulanda okuqondile kwe-.exe akukayiswa ngesitifiketi sokuhweba okwamanje, ngakho i-SmartScreen ingase ikhombise “umshicileli ongaziwa”. Ungaqhathanisa ifayela namakheshikhasi abhalwe esigabeni sokulanda ngaphambi kokuliqhuba. Inqubomgomo yethu yokusayina ikhodi ixhunyiwe kusuka kumgogodla wesayithi. Mayelana NEXUS"
+        "Ukulanda okuqondile kwe-.exe akukayiswa ngesitifiketi sokuhweba okwamanje, ngakho i-SmartScreen ingase ikhombise “umshicileli ongaziwa”. Ungaqhathanisa ifayela namakheshikhasi abhalwe esigabeni sokulanda ngaphambi kokuliqhuba. Inqubomgomo yethu yokusayina ikhodi ixhunyiwe kusuka kumgogodla wesayithi. Mayelana NEXUS"
       ]
     ]
   },

@@ -300,7 +300,7 @@ export const it = {
       ],
       [
         "Perché Windows mi avvisa quando eseguo il programma di installazione?",
-        "Installa dallo Store di Microsoft e non vedrai questo avviso: Microsoft firma quel pacchetto durante la certificazione e fornisce aggiornamenti tramite lo Store. Il download diretto del file .exe non è ancora firmato con un certificato commerciale, quindi SmartScreen potrebbe mostrare “editore sconosciuto”. Puoi confrontare il file con le somme di controllo elencate nella sezione download prima di eseguirlo. La nostra politica di firma del codice è collegata nel footer del sito."
+        "Il download diretto del file .exe non è ancora firmato con un certificato commerciale, quindi SmartScreen potrebbe mostrare “editore sconosciuto”. Puoi confrontare il file con le somme di controllo elencate nella sezione download prima di eseguirlo. La nostra politica di firma del codice è collegata nel footer del sito."
       ]
     ]
   },

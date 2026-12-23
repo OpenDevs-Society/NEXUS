@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Разхлаждане", // EN: Cool down
     "Işık": "Осветление", // EN: Light
     "Kilit": "Ключалка", // EN: Lock
     "Medya": "Мултимедия", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u041d\u0438\u0435 \u043d\u0435 \u0438\u0437\u0433\u043e\u0442\u0432\u044f\u043c\u0435 \u0437\u0434\u0440\u0430\u0432\u043d\u0430 \u043e\u0446\u0435\u043d\u043a\u0430 \u0431\u0435\u0437 \u0434\u0430\u043d\u043d\u0438 \u043e\u0442 \u0441\u0435\u043d\u0437\u043e\u0440 \u0438\u043b\u0438 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u041a\u043e\u0433\u0430\u0442\u043e \u0441\u0435\u043d\u0437\u043e\u0440\u0438\u0442\u0435 \u043e\u0442\u043a\u0440\u0438\u044f\u0442 \u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u041f\u043e\u043b\u0443\u0447\u0430\u0432\u0430\u0439\u0442\u0435 \u0438\u0437\u0432\u0435\u0441\u0442\u0438\u044f \u0437\u0430 \u043d\u043e\u0432\u0430 \u0432\u0435\u0440\u0441\u0438\u044f, \u0441\u043b\u0435\u0434 \u043a\u0430\u0442\u043e \u0443\u0441\u043b\u0443\u0433\u0430\u0442\u0430 \u0435 \u0441\u0432\u044a\u0440\u0437\u0430\u043d\u0430.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Звук {0}%", // EN: Volume {0}%
     "Ses": "\u0417\u0432\u0443\u043a", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u0421\u0438\u043b\u0430 \u043d\u0430 \u0437\u0432\u0443\u043a\u0430 35% (\u043d\u043e\u0449\u0435\u043d \u0440\u0435\u0436\u0438\u043c)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u0413\u043b\u0430\u0441\u043e\u0432 \u0430\u0441\u0438\u0441\u0442\u0435\u043d\u0442", // EN: Voice Assistant

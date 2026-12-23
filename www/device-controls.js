@@ -607,6 +607,10 @@
     var kind = kindOf(device);
     var st = stateOf(device);
     var on = st.switch === true;
+    // Ağdaki cihazın açık/kapalı durumu henüz okunmadıysa "Kapalı" demek yanlış bilgi olur.
+    var read = device && device.state && typeof device.state.switch === "boolean";
+    if (isLan(device) && POWER_KINDS[kind] && hasCap(device, "switch") && !read)
+      return { text: "Durum okunmadı", badge: "idle" };
     switch (kind) {
       case "light":
         if (!on) return { text: "Kapalı", badge: "idle" };

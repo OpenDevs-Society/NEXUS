@@ -300,7 +300,7 @@ export const sv = {
       ],
       [
         "Varför varnar Windows mig när jag kör installationsprogrammet?",
-        "Installera från Microsoft Store så ser du inte den här varningen: Microsoft signerar paketet under certifieringen och levererar uppdateringar via Store. Den direkta .exe-nedladdningen är ännu inte signerad med ett kommersiellt certifikat, så SmartScreen kan visa ”okänd utgivare”. Du kan jämföra filen med kontrollsummorna i nedladdningsavsnittet innan du kör den. Vår policy för kodsignering länkas i sidfoten."
+        "Den direkta .exe-nedladdningen är ännu inte signerad med ett kommersiellt certifikat, så SmartScreen kan visa ”okänd utgivare”. Du kan jämföra filen med kontrollsummorna i nedladdningsavsnittet innan du kör den. Vår policy för kodsignering länkas i sidfoten."
       ]
     ]
   },

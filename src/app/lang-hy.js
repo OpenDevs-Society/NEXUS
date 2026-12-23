@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Զովացնել", // EN: Cool down
     "Işık": "Լույս", // EN: Light
     "Kilit": "Կողպեք", // EN: Lock
     "Medya": "Մեդիա", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u0544\u0565\u0576\u0584 \u0561\u057c\u0578\u0572\u057b\u0578\u0582\u0569\u0575\u0561\u0576 \u0563\u0576\u0561\u0570\u0561\u057f\u0561\u056f\u0561\u0576 \u0579\u0565\u0576\u0584 \u057a\u0561\u057f\u0580\u0561\u057d\u057f\u0578\u0582\u0574 \u0561\u057c\u0561\u0576\u0581 \u057d\u0565\u0576\u057d\u0578\u0580\u0561\u0575\u056b\u0576 \u056f\u0561\u0574 \u057d\u0561\u0580\u0584\u0561\u0575\u056b\u0576 \u057f\u057e\u0575\u0561\u056c\u0576\u0565\u0580\u056b\u0589", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u0535\u0580\u0562 \u057d\u0565\u0576\u057d\u0578\u0580\u0576\u0565\u0580\u0568 \u0570\u0561\u0575\u057f\u0576\u0561\u0562\u0565\u0580\u0578\u0582\u0574 \u0565\u0576 \u057e\u057f\u0561\u0576\u0563", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u054d\u0565\u0580\u057e\u056b\u057d\u056b \u0574\u056b\u0561\u0581\u0574\u0561\u0576 \u0564\u0565\u057a\u0584\u0578\u0582\u0574 \u057d\u057f\u0561\u0581\u0565\u0584 \u0576\u0578\u0580 \u057f\u0561\u0580\u0562\u0565\u0580\u0561\u056f\u056b \u056e\u0561\u0576\u0578\u0582\u0581\u0578\u0582\u0574\u0576\u0565\u0580\u0589", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Ձայն {0}%", // EN: Volume {0}%
     "Ses": "\u0541\u0561\u0575\u0576", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u053e\u0561\u057e\u0561\u056c\u0568 35% (\u0563\u056b\u0577\u0565\u0580\u0568 \u057c\u0565\u056a\u056b\u0574)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u0541\u0561\u0575\u0576\u0561\u0575\u056b\u0576 \u0585\u0563\u0576\u0561\u056f\u0561\u0576", // EN: Voice Assistant

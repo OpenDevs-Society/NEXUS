@@ -300,7 +300,7 @@ export const fil = {
       ],
       [
         "Bakit ako binabalaan ng Windows kapag pinapatakbo ko ang installer?",
-        "I-install mula sa Microsoft Store at hindi mo makikita ang babalang ito: Pinipirmahan ng Microsoft ang pakete sa panahon ng sertipikasyon at nagde-deliver ng mga update sa pamamagitan ng Store. Ang direktang .exe na pag-download ay hindi pa pinipirmahan gamit ang commercial certificate, kaya maaaring ipakita ng SmartScreen ang “unknown publisher”. Maaari mong ikumpara ang file sa mga checksums na nakalista sa seksyon ng pag-download bago ito patakbuhin. Ang aming patakaran sa pag-sign ng code ay naka-link mula sa footer ng site."
+        "Ang direktang .exe na pag-download ay hindi pa pinipirmahan gamit ang commercial certificate, kaya maaaring ipakita ng SmartScreen ang “unknown publisher”. Maaari mong ikumpara ang file sa mga checksums na nakalista sa seksyon ng pag-download bago ito patakbuhin. Ang aming patakaran sa pag-sign ng code ay naka-link mula sa footer ng site."
       ]
     ]
   },

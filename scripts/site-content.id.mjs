@@ -300,7 +300,7 @@ export const id = {
       ],
       [
         "Mengapa Windows memperingatkan saya saat menjalankan penginstal?",
-        "Instal dari Microsoft Store dan Anda tidak akan melihat peringatan ini: Microsoft menandatangani paket itu selama sertifikasi dan mengirimkan pembaruan melalui Store. Unduhan .exe langsung belum ditandatangani dengan sertifikat komersial, sehingga SmartScreen mungkin menampilkan “penerbit tidak dikenal”. Anda dapat membandingkan file dengan checksum yang tercantum di bagian unduhan sebelum menjalankannya. Kebijakan penandatanganan kode kami ditautkan dari footer situs."
+        "Unduhan .exe langsung belum ditandatangani dengan sertifikat komersial, sehingga SmartScreen mungkin menampilkan “penerbit tidak dikenal”. Anda dapat membandingkan file dengan checksum yang tercantum di bagian unduhan sebelum menjalankannya. Kebijakan penandatanganan kode kami ditautkan dari footer situs."
       ]
     ]
   },

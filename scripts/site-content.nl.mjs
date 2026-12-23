@@ -300,7 +300,7 @@ export const nl = {
       ],
       [
         "Waarom waarschuwt Windows me als ik het installatieprogramma uitvoer?",
-        "Installeer vanuit de Microsoft Store en je ziet deze waarschuwing niet: Microsoft ondertekent dat pakket tijdens de certificering en levert updates via de Store. De directe .exe-download is nog niet ondertekend met een commercieel certificaat, dus SmartScreen kan “onbekende uitgever” tonen. Je kunt het bestand vergelijken met de checksums in het downloadgedeelte voordat je het uitvoert. Ons beleid voor codeondertekening staat via een link in de footer van de site."
+        "De directe .exe-download is nog niet ondertekend met een commercieel certificaat, dus SmartScreen kan “onbekende uitgever” tonen. Je kunt het bestand vergelijken met de checksums in het downloadgedeelte voordat je het uitvoert. Ons beleid voor codeondertekening staat via een link in de footer van de site."
       ]
     ]
   },

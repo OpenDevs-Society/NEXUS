@@ -300,7 +300,7 @@ export const fi = {
       ],
       [
         "Miksi Windows varoittaa minua, kun suoritan asennusohjelman?",
-        "Asenna Microsoft Storesta, etkä näe tätä varoitusta: Microsoft allekirjoittaa kyseisen paketin sertifioinnin aikana ja toimittaa päivitykset Storen kautta. Suora .exe-lataus ei ole vielä allekirjoitettu kaupallisella varmenteella, joten SmartScreen saattaa näyttää \"tuntematon julkaisija\". Voit verrata tiedostoa latausosion luetteloituihin tarkistussummiin ennen sen suorittamista. Koodin allekirjoituspolitiikkamme on linkitetty sivun alatunnisteesta."
+        "Suora .exe-lataus ei ole vielä allekirjoitettu kaupallisella varmenteella, joten SmartScreen saattaa näyttää \"tuntematon julkaisija\". Voit verrata tiedostoa latausosion luetteloituihin tarkistussummiin ennen sen suorittamista. Koodin allekirjoituspolitiikkamme on linkitetty sivun alatunnisteesta."
       ]
     ]
   },

@@ -300,7 +300,7 @@ export const af = {
       ],
       [
         "Hoekom waarsku Windows my wanneer ek die installeerder laat loop?",
-        "Installeer vanaf die Microsoft Store en jy sal nie hierdie waarskuwing sien nie: Microsoft onderteken daardie pakket tydens sertifisering en lewer opdaterings deur die Store. Die direkte .exe-aflaai is nog nie met 'n kommersiële sertifikaat onderteken nie, so SmartScreen kan “onbekende uitgewer” wys. Jy kan die lêer vergelyk met die kontrolesomme wat in die aflaai-afdeling gelys word voordat jy dit laat loop. Ons kodeondertekeningsbeleid is vanaf die webwerf se voetstuk gekoppel."
+        "Die direkte .exe-aflaai is nog nie met 'n kommersiële sertifikaat onderteken nie, so SmartScreen kan “onbekende uitgewer” wys. Jy kan die lêer vergelyk met die kontrolesomme wat in die aflaai-afdeling gelys word voordat jy dit laat loop. Ons kodeondertekeningsbeleid is vanaf die webwerf se voetstuk gekoppel."
       ]
     ]
   },

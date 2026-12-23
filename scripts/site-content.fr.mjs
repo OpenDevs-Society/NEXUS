@@ -300,7 +300,7 @@ export const fr = {
       ],
       [
         "Pourquoi Windows me prévient-il lorsque j’exécute le programme d’installation ?",
-        "Installez depuis le Microsoft Store et vous ne verrez pas cet avertissement : Microsoft signe ce paquet lors de la certification et fournit les mises à jour via le Store. Le téléchargement direct du .exe n'est pas encore signé avec un certificat commercial, donc SmartScreen peut afficher « éditeur inconnu ». Vous pouvez comparer le fichier avec les sommes de contrôle listées dans la section téléchargements avant de l'exécuter. Notre politique de signature de code est liée depuis le pied de page du site."
+        "Le téléchargement direct du .exe n'est pas encore signé avec un certificat commercial, donc SmartScreen peut afficher « éditeur inconnu ». Vous pouvez comparer le fichier avec les sommes de contrôle listées dans la section téléchargements avant de l'exécuter. Notre politique de signature de code est liée depuis le pied de page du site."
       ]
     ]
   },

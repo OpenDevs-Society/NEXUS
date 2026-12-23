@@ -300,7 +300,7 @@ export const pl = {
       ],
       [
         "Dlaczego Windows ostrzega mnie podczas uruchamiania instalatora?",
-        "Zainstaluj z Microsoft Store, a nie zobaczysz tego ostrzeżenia: Microsoft podpisuje ten pakiet podczas certyfikacji i dostarcza aktualizacje przez Store. Bezpośrednie pobranie pliku .exe nie jest jeszcze podpisane komercyjnym certyfikatem, więc SmartScreen może pokazać „nieznany wydawca”. Możesz porównać plik z sumami kontrolnymi podanymi w sekcji pobierania przed jego uruchomieniem. Nasza polityka podpisywania kodu jest podlinkowana w stopce strony."
+        "Bezpośrednie pobranie pliku .exe nie jest jeszcze podpisane komercyjnym certyfikatem, więc SmartScreen może pokazać „nieznany wydawca”. Możesz porównać plik z sumami kontrolnymi podanymi w sekcji pobierania przed jego uruchomieniem. Nasza polityka podpisywania kodu jest podlinkowana w stopce strony."
       ]
     ]
   },

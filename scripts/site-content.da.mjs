@@ -300,7 +300,7 @@ export const da = {
       ],
       [
         "Hvorfor advarer Windows mig, når jeg kører installationsprogrammet?",
-        "Installér fra Microsoft Store, så ser du ikke denne advarsel: Microsoft signerer pakken under certificeringen og leverer opdateringer via Store. Den direkte .exe-download er endnu ikke signeret med et kommercielt certifikat, så SmartScreen kan vise “ukendt udgiver”. Du kan sammenligne filen med de kontrolsummer, der er angivet i downloadsektionen, før du kører den. Vores politik for kodesignering er linket i sidefoden."
+        "Den direkte .exe-download er endnu ikke signeret med et kommercielt certifikat, så SmartScreen kan vise “ukendt udgiver”. Du kan sammenligne filen med de kontrolsummer, der er angivet i downloadsektionen, før du kører den. Vores politik for kodesignering er linket i sidefoden."
       ]
     ]
   },

@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "చల్లబరచు", // EN: Cool down
     "Işık": "లైట్", // EN: Light
     "Kilit": "లాక్", // EN: Lock
     "Medya": "మీడియా", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u0c38\u0c46\u0c28\u0c4d\u0c38\u0c30\u0c4d \u0c32\u0c47\u0c26\u0c3e \u0c21\u0c3f\u0c35\u0c48\u0c38\u0c4d \u0c21\u0c47\u0c1f\u0c3e \u0c32\u0c47\u0c15\u0c41\u0c02\u0c21\u0c3e \u0c2e\u0c47\u0c2e\u0c41 \u0c39\u0c46\u0c32\u0c4d\u0c24\u0c4d \u0c38\u0c4d\u0c15\u0c4b\u0c30\u0c41 \u0c09\u0c24\u0c4d\u0c2a\u0c24\u0c4d\u0c24\u0c3f \u0c1a\u0c47\u0c2f\u0c2e\u0c41.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u0c38\u0c46\u0c28\u0c4d\u0c38\u0c30\u0c4d\u0c32\u0c41 \u0c2a\u0c4d\u0c30\u0c2e\u0c3e\u0c26\u0c3e\u0c28\u0c4d\u0c28\u0c3f \u0c17\u0c41\u0c30\u0c4d\u0c24\u0c3f\u0c02\u0c1a\u0c3f\u0c28\u0c2a\u0c4d\u0c2a\u0c41\u0c21\u0c41", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u0c38\u0c47\u0c35 \u0c15\u200c\u0c28\u0c46\u0c15\u0c4d\u0c1f\u0c4d \u0c05\u0c2f\u0c3f\u0c28\u0c24\u0c30\u0c41\u0c35\u0c3e\u0c24 \u0c15\u0c4a\u0c24\u0c4d\u0c24 \u0c35\u0c46\u0c30\u0c4d\u0c37\u0c28\u0c4d \u0c05\u0c32\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c41 \u0c2a\u0c4a\u0c02\u0c26\u0c02\u0c21\u0c3f.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "శబ్ధం {0}%", // EN: Volume {0}%
     "Ses": "\u0c36\u0c2c\u0c4d\u0c27\u0c02", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u0c35\u0c3e\u0c32\u0c4d\u0c2f\u0c42\u0c2e\u0c4d 35% (\u0c30\u0c3e\u0c24\u0c4d\u0c30\u0c3f \u0c2e\u0c4b\u0c21\u0c4d)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u0c35\u0c3e\u0c2f\u0c3f\u0c38\u0c4d \u0c05\u0c38\u0c3f\u0c38\u0c4d\u0c1f\u0c46\u0c02\u0c1f\u0c4d", // EN: Voice Assistant

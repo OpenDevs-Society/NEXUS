@@ -300,7 +300,7 @@ export const sw = {
       ],
       [
         "Kwa nini Windows hunionya ninapoendesha kisakinishi?",
-        "Sakinisha kutoka Microsoft Store na hutaona onyo hili: Microsoft hutia saini kifurushi hicho wakati wa uthibitishaji na hutoa masasisho kupitia Store. Upakuaji wa moja kwa moja wa .exe bado haujatiwa saini kwa cheti cha kibiashara, hivyo SmartScreen inaweza kuonyesha “mchapishaji asiyejulikana”. Unaweza kulinganisha faili na checksums zilizoorodheshwa kwenye sehemu ya upakuaji kabla ya kuiendesha. Sera yetu ya kutia saini msimbo imeunganishwa kwenye kijachini cha tovuti."
+        "Upakuaji wa moja kwa moja wa .exe bado haujatiwa saini kwa cheti cha kibiashara, hivyo SmartScreen inaweza kuonyesha “mchapishaji asiyejulikana”. Unaweza kulinganisha faili na checksums zilizoorodheshwa kwenye sehemu ya upakuaji kabla ya kuiendesha. Sera yetu ya kutia saini msimbo imeunganishwa kwenye kijachini cha tovuti."
       ]
     ]
   },

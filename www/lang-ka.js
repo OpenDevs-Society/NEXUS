@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "გაგრილება", // EN: Cool down
     "Işık": "განათება", // EN: Light
     "Kilit": "საკეტი", // EN: Lock
     "Medya": "მედია", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u10e9\u10d5\u10d4\u10dc \u10d0\u10e0 \u10d5\u10d0\u10ec\u10d5\u10d3\u10d8\u10d7 \u10ef\u10d0\u10dc\u10db\u10e0\u10d7\u10d4\u10da\u10dd\u10d1\u10d8\u10e1 \u10e5\u10e3\u10da\u10d0\u10e1 \u10e1\u10d4\u10dc\u10e1\u10dd\u10e0\u10d8\u10e1 \u10d0\u10dc \u10db\u10dd\u10ec\u10e7\u10dd\u10d1\u10d8\u10da\u10dd\u10d1\u10d8\u10e1 \u10db\u10dd\u10dc\u10d0\u10ea\u10d4\u10db\u10d4\u10d1\u10d8\u10e1 \u10d2\u10d0\u10e0\u10d4\u10e8\u10d4.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u10e0\u10dd\u10d3\u10d4\u10e1\u10d0\u10ea \u10e1\u10d4\u10dc\u10e1\u10dd\u10e0\u10d4\u10d1\u10d8 \u10e1\u10d0\u10e4\u10e0\u10d7\u10ee\u10d4\u10e1 \u10d0\u10e9\u10d4\u10dc\u10e1", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u10db\u10d8\u10e6\u10d4\u10d7 \u10d0\u10ee\u10d0\u10da\u10d8 \u10d5\u10d4\u10e0\u10e1\u10d8\u10d8\u10e1 \u10e8\u10d4\u10e2\u10e7\u10dd\u10d1\u10d8\u10dc\u10d4\u10d1\u10d4\u10d1\u10d8, \u10e0\u10dd\u10d3\u10d4\u10e1\u10d0\u10ea \u10e1\u10d4\u10e0\u10d5\u10d8\u10e1\u10d8 \u10d3\u10d0\u10d9\u10d0\u10d5\u10e8\u10d8\u10e0\u10d4\u10d1\u10e3\u10da\u10d8\u10d0.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "ხმაური {0}%", // EN: Volume {0}%
     "Ses": "\u10ee\u10db\u10d0\u10e3\u10e0\u10d8", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u10ee\u10db\u10d0 35% (\u10e6\u10d0\u10db\u10d8\u10e1 \u10e0\u10d4\u10df\u10d8\u10db\u10d8)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u10ee\u10db\u10dd\u10d5\u10d0\u10dc\u10d8 \u10d0\u10e1\u10d8\u10e1\u10e2\u10d4\u10dc\u10e2\u10d8", // EN: Voice Assistant

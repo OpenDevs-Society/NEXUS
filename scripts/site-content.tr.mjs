@@ -257,7 +257,7 @@ export const tr = {
       ],
       [
         "Windows kurulum dosyasını açarken neden uyarı alıyorum?",
-        "Microsoft Store'dan kurarsan bu uyarıyı görmezsin: o paketi Microsoft sertifikasyon sırasında imzalar ve güncellemeleri Store üzerinden iletir. Doğrudan indirilen .exe ise henüz ticari bir sertifikayla imzalı değil; bu yüzden SmartScreen “bilinmeyen yayıncı” gösterebilir. Çalıştırmadan önce dosyayı indirmeler bölümündeki sağlama değerleriyle karşılaştırabilirsin. Kod imzalama politikamız sitenin alt bilgisinden bağlantılıdır.",
+        "Doğrudan indirilen .exe ise henüz ticari bir sertifikayla imzalı değil; bu yüzden SmartScreen “bilinmeyen yayıncı” gösterebilir. Çalıştırmadan önce dosyayı indirmeler bölümündeki sağlama değerleriyle karşılaştırabilirsin. Kod imzalama politikamız sitenin alt bilgisinden bağlantılıdır.",
       ],
     ],
   },

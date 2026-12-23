@@ -300,7 +300,7 @@ export const eu = {
       ],
       [
         "Zergatik ohartarazten dit Windowsek instalatzailea exekutatzean?",
-        "Instalatu Microsoft Storetik eta ez duzu abisu hau ikusiko: Microsoftek pakete hori sinatzen du ziurtapenean eta eguneraketak Storetik bidaltzen ditu. .exe deskarga zuzena oraindik ez dago ziurtagiri komertzial batekin sinatuta, beraz SmartScreenek “argitaratzaile ezezaguna” erakutsi dezake. Fitxategia exekutatu aurretik deskargen atalean zerrendatutako egiaztatze-baturekin alderatu dezakezu. Gure kode-sinaduraren politika webguneko oinean dago estekatuta."
+        ".exe deskarga zuzena oraindik ez dago ziurtagiri komertzial batekin sinatuta, beraz SmartScreenek “argitaratzaile ezezaguna” erakutsi dezake. Fitxategia exekutatu aurretik deskargen atalean zerrendatutako egiaztatze-baturekin alderatu dezakezu. Gure kode-sinaduraren politika webguneko oinean dago estekatuta."
       ]
     ]
   },

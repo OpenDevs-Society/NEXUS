@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "ठंडा करें", // EN: Cool down
     "Işık": "लाइट", // EN: Light
     "Kilit": "लॉक", // EN: Lock
     "Medya": "मीडिया", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "\u0939\u092e \u0938\u0947\u0902\u0938\u0930 \u092f\u093e \u0921\u093f\u0935\u093e\u0907\u0938 \u0921\u0947\u091f\u093e \u0915\u0947 \u092c\u093f\u0928\u093e \u0938\u094d\u0935\u093e\u0938\u094d\u0925\u094d\u092f \u0938\u094d\u0915\u094b\u0930 \u0924\u0948\u092f\u093e\u0930 \u0928\u0939\u0940\u0902 \u0915\u0930\u0924\u0947 \u0939\u0948\u0902\u0964", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "\u091c\u092c \u0938\u0947\u0902\u0938\u0930 \u0915\u093f\u0938\u0940 \u0916\u0924\u0930\u0947 \u0915\u093e \u092a\u0924\u093e \u0932\u0917\u093e\u0924\u0947 \u0939\u0948\u0902", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "\u0938\u0947\u0935\u093e \u0915\u0928\u0947\u0915\u094d\u091f \u0939\u094b\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u0928\u090f \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u0905\u0932\u0930\u094d\u091f \u092a\u094d\u0930\u093e\u092a\u094d\u0924 \u0915\u0930\u0947\u0902\u0964", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "ध्वनि {0}%", // EN: Volume {0}%
     "Ses": "\u0927\u094d\u0935\u0928\u093f", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "\u0935\u0949\u0932\u094d\u092f\u0942\u092e 35% (\u0930\u093e\u0924 \u092e\u094b\u0921)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "\u0906\u0935\u093e\u091c \u0938\u0939\u093e\u092f\u0915", // EN: Voice Assistant

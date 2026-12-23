@@ -300,7 +300,7 @@ export const et = {
       ],
       [
         "Miks Windows paigaldaja käivitamisel hoiatab?",
-        "Paigalda Microsoft Store'ist ja seda hoiatust sa ei näe: Microsoft allkirjastab selle paketi sertifitseerimisel ja toimetab uuendused Store'i kaudu. Otse allalaaditav .exe pole veel kommertssertifikaadiga allkirjastatud, seega võib SmartScreen näidata „tundmatu avaldaja“. Enne käivitamist saad faili võrrelda allalaadimiste jaotises loetletud kontrollsummadega. Meie koodiallkirjastamise poliitika link on saidi jaluses."
+        "Otse allalaaditav .exe pole veel kommertssertifikaadiga allkirjastatud, seega võib SmartScreen näidata „tundmatu avaldaja“. Enne käivitamist saad faili võrrelda allalaadimiste jaotises loetletud kontrollsummadega. Meie koodiallkirjastamise poliitika link on saidi jaluses."
       ]
     ]
   },

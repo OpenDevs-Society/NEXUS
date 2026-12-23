@@ -300,7 +300,7 @@ export const ro = {
       ],
       [
         "De ce mă avertizează Windows când rulez programul de instalare?",
-        "Instalează din Microsoft Store și nu vei vedea acest avertisment: Microsoft semnează pachetul în timpul certificării și livrează actualizările prin Store. Descărcarea directă a fișierului .exe nu este încă semnată cu un certificat comercial, așa că SmartScreen poate afișa „editor necunoscut”. Poți compara fișierul cu sumele de control din secțiunea de descărcări înainte de a-l rula. Politica noastră de semnare a codului este legată din subsolul site-ului."
+        "Descărcarea directă a fișierului .exe nu este încă semnată cu un certificat comercial, așa că SmartScreen poate afișa „editor necunoscut”. Poți compara fișierul cu sumele de control din secțiunea de descărcări înainte de a-l rula. Politica noastră de semnare a codului este legată din subsolul site-ului."
       ]
     ]
   },

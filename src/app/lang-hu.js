@@ -2,6 +2,7 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Serinlet": "Hűtés", // EN: Cool down
     "Işık": "Lámpa", // EN: Light
     "Kilit": "Zár", // EN: Lock
     "Medya": "Média", // EN: Media
@@ -2276,6 +2277,7 @@ window.NEXUS_LANG = {
     "Sens\u00f6r veya cihaz verisi olmadan sa\u011fl\u0131k skoru \u00fcretmiyoruz.": "Nem k\u00e9sz\u00edt\u00fcnk \u00e1llapotpontsz\u00e1mot \u00e9rz\u00e9kel\u0151- vagy eszk\u00f6zadatok n\u00e9lk\u00fcl.", // EN: We don't produce a health score without sensor or device data.
     "Sens\u00f6rler bir tehlike alg\u0131lad\u0131\u011f\u0131nda": "Amikor az \u00e9rz\u00e9kel\u0151k vesz\u00e9lyt \u00e9szlelnek", // EN: When sensors detect a hazard
     "Servis ba\u011fland\u0131\u011f\u0131nda yeni s\u00fcr\u00fcm uyar\u0131lar\u0131 gelsin.": "A szolg\u00e1ltat\u00e1s csatlakoztat\u00e1sa ut\u00e1n \u00e9rtes\u00edt\u00e9st kaphat az \u00faj verzi\u00f3r\u00f3l.", // EN: Get new version alerts once the service is connected.
+    "Ses %{0}": "Hang {0}%", // EN: Volume {0}%
     "Ses": "Hang", // EN: Sound
     "Ses seviyesi %35 (Gece Modu)": "Hanger\u0151 35% (\u00e9jszakai m\u00f3d)", // EN: Volume 35% (Night Mode)
     "Sesli Asistan": "Voice Assistant", // EN: Voice Assistant
