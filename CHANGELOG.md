@@ -2,6 +2,14 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.73
+
+### 🐛 Fixed
+- app: close the gap on tall desktop home screens
+
+### 📚 Docs
+- shots: refresh the store and README screenshots for v1.0.72
+
 ## v1.0.72
 
 ### 🐛 Fixed
@@ -16,6 +24,9 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 - shots: recapture the site phone screenshots and drop stale captures
 - i18n: drop the removed Microsoft Store link from the Polish README
 - i18n: add Polish README and FAQ translations (#280)
+
+### 🧩 Other
+- v1.0.72: tidy wide screens and keep translated layouts intact
 
 ## v1.0.71
 
