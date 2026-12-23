@@ -558,6 +558,16 @@
       deskApi.getDesktopSettings().then(function (ds) {
         if (autostartToggle) autostartToggle.checked = !!(ds && ds.openAtLogin);
         if (bgToggle) bgToggle.checked = ds && ds.backgroundRun !== false;
+        // Microsoft Store paketinde güncellemeyi Store yapar, açılışta başlatma çalışmaz: ayarları gösterme.
+        if (ds && ds.store) {
+          [autostartToggle, document.getElementById('auto-download-toggle')].forEach(function (el) {
+            var row = el && el.closest('label');
+            if (row) row.style.display = 'none';
+          });
+          checkBtn.classList.add('hidden');
+          statusEl.textContent = T('Güncellemeler Microsoft Store’dan gelir', 'Updates come from the Microsoft Store');
+          syncCard();
+        }
       });
       if (autostartToggle) {
         autostartToggle.addEventListener('change', function () {

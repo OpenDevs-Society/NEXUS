@@ -324,6 +324,9 @@ function restartApp() {
 
 // Bilgisayarla başlarken pencere açılmaz: uygulama doğrudan tepsiye iner (--hidden).
 const LOGIN_ARGS = ["--hidden"];
+// Microsoft Store paketi: güncellemeyi Store yapar (pakette app-update.yml yoktur) ve paketli uygulamanın
+// yazdığı "Run" kaydı Windows açılışında çalışmaz. İkisi de sunulmaz.
+const STORE_BUILD = !!process.windowsStore;
 function setOpenAtLogin(on) {
   try {
     app.setLoginItemSettings({ openAtLogin: !!on, openAsHidden: true, args: LOGIN_ARGS });
@@ -398,7 +401,7 @@ function trayTemplate() {
     },
   );
   // Otomatik başlangıç Windows/macOS'ta anlamlı ve Electron destekli; Linux'ta yok.
-  if (process.platform !== "linux") {
+  if (process.platform !== "linux" && !STORE_BUILD) {
     items.push({
       label: L("Bilgisayar açıldığında otomatik başlat", "Launch on system startup"),
       type: "checkbox",
@@ -1000,6 +1003,7 @@ ipcMain.handle("desktop:settings:get", () => ({
   backgroundRun,
   openAtLogin: getOpenAtLogin(),
   platform: process.platform,
+  store: STORE_BUILD,
 }));
 
 // ---------- HomeKit (HAP) köprüsü: cihazları Apple Ev'e gerçek aksesuar olarak yayınlar ----------
@@ -1882,7 +1886,7 @@ ipcMain.on("app:language", (_e, lang) => {
 // ("unsupported") arayüz kontrolü sessizce geçersizleşir.
 let updatesWired = false;
 let updateState = {
-  state: "idle",
+  state: STORE_BUILD ? "unsupported" : "idle",
   currentVersion: app.getVersion(),
   availableVersion: null,
   progress: 0,
@@ -1890,6 +1894,7 @@ let updateState = {
 };
 
 function getAutoUpdater() {
+  if (STORE_BUILD) return null;
   try {
     return require("electron-updater").autoUpdater;
   } catch {
