@@ -2,16 +2,29 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.71
+
+### 🐛 Fixed
+- make the home power buttons reach the device, show real state; store listing and screenshots
+- security: keep the Home Assistant token and Hue key in the encrypted store
+- lan: verify against real Home Assistant; fix the climate bridge and unsupported controls
+- i18n: translate the light, lock, media and room-scene texts in every language
+
+### 📚 Docs
+- fix the share images, use real-device screenshots in the README, refresh announcement drafts
+
 ## v1.0.70
 
 ### ✨ Added
 - site: show the paid NEXUS Family plan next to the free household features
 
 ### 🐛 Fixed
-- app: the Family card no longer states a household limit the app does not enforce
 - security: close the last fixable CodeQL findings
 - security: resolve CodeQL code-scanning findings
 - site: do not promise a household size the app does not enforce
+
+### 🧩 Other
+- v1.0.70: security fixes, Family card wording, desktop lockfile
 
 ## v1.0.69
 
