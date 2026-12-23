@@ -426,8 +426,9 @@ html.nx-desk #favorites-grid { grid-template-columns: repeat(auto-fit, minmax(22
     grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.92fr);
     column-gap: 28px; row-gap: 18px;
     align-items: start; align-content: start;
-    /* Sağ paneldeki fazla yükseklik başlığın altına değil, favori satırının altına dağılır. */
-    grid-template-rows: auto auto 1fr;
+    /* Satırlar içerik kadar yer tutar. Esnek (1fr) satır, uzun pencerede boş yüksekliğin tamamını alıp
+       "Cihazlar"ı ekranın dibine itiyordu (2560×1440'ta 400 px boşluk). */
+    grid-template-rows: auto auto fit-content(100%);
   }
   html.nx-desk[data-nx-page="home"] #nx-status-strip { grid-column: 1 / -1; grid-row: 1; margin-bottom: 0; }
   html.nx-desk[data-nx-page="home"] main > [data-purpose="section-title"] { grid-column: 1; grid-row: 2; margin-bottom: 0 !important; }
