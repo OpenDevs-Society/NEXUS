@@ -63,8 +63,9 @@ for (const lang of ["en", "tr"]) {
   const out = join(ROOT, "store-out", lang);
   mkdirSync(out, { recursive: true });
   const ctx = await browser.newContext({
-    viewport: { width: 1536, height: 864 },
-    deviceScaleFactor: 1.25,
+    // 1440×810 × 4/3 = 1920×1080: içerik kareyi doldurur, mağazanın küçük önizlemesinde de okunur.
+    viewport: { width: 1440, height: 810 },
+    deviceScaleFactor: 4 / 3,
     locale: lang === "tr" ? "tr-TR" : "en-US",
   });
   await ctx.addInitScript((lang) => {

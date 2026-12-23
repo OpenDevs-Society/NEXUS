@@ -446,7 +446,7 @@ html.nx-desk #favorites-grid { grid-template-columns: repeat(auto-fit, minmax(22
   html.nx-desk[data-nx-page="home"] .nx-home-edit-wrap > a { width: auto; justify-content: center; border-radius: 9999px; }
 }
 @media (min-width: 1520px) {
-  html.nx-desk[data-nx-page="home"] #favorites-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  /* Favoriler 2x2 kalır: sağdaki özet paneliyle aynı yükseklikte olur, altında boşluk kalmaz. */
   html.nx-desk[data-nx-page="home"] #dynamic-devices-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 .nx-aside-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -910,6 +910,8 @@ html.nx-desk[data-nx-page="device"] .nx-lead-action { display: flex; }
 @media (min-width: 1320px) {
   html.nx-desk[data-nx-page="device"] #device-main {
     grid-template-columns: 350px minmax(0, 1fr) minmax(0, 1fr);
+    /* Yan yana duran kontrol kartları aynı boyda olur (ürün kartı kendi boyunda kalır). */
+    align-items: stretch;
   }
 }
 .nx-lead-action { display: none; }
@@ -1179,11 +1181,16 @@ html.nx-desk.nx-booting:not(.nx-booted) body { visibility: hidden !important; }
 html.nx-desk:is([data-nx-page="room-comfort"], [data-nx-page="privacy-mode"], [data-nx-page="sleep-prep"], [data-nx-page="leave-home-summary"], [data-nx-page="logs"], [data-nx-page="orders"], [data-nx-page="energy-devices"]) main .space-y-3 {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px;
 }
-html.nx-desk:is([data-nx-page="room-comfort"], [data-nx-page="privacy-mode"], [data-nx-page="sleep-prep"], [data-nx-page="leave-home-summary"], [data-nx-page="logs"], [data-nx-page="orders"], [data-nx-page="energy-devices"]) main .space-y-3:has(> :only-child) {
+html.nx-desk:is([data-nx-page="room-comfort"], [data-nx-page="privacy-mode"], [data-nx-page="sleep-prep"], [data-nx-page="logs"], [data-nx-page="orders"], [data-nx-page="energy-devices"]) main .space-y-3:has(> :only-child) {
   grid-template-columns: minmax(0, 680px); justify-content: center;
 }
+/* Evden çıkış özetinde iki liste alt alta: tek kalan kart üstteki sütunlarla aynı hizada durur. */
+html.nx-desk[data-nx-page="leave-home-summary"] main .space-y-3 {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
 html.nx-desk:is([data-nx-page="room-comfort"], [data-nx-page="privacy-mode"], [data-nx-page="sleep-prep"], [data-nx-page="leave-home-summary"], [data-nx-page="logs"], [data-nx-page="orders"], [data-nx-page="energy-devices"]) main .space-y-3 > * {
-  margin-top: 0 !important;
+  /* Izgarada aralığı gap verir; space-y'nin alt/üst boşluğu kalırsa yan yana kartlar farklı boyda olur. */
+  margin-block: 0 !important;
 }
 html.nx-desk[data-nx-page="home-health"] main > section.grid {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
