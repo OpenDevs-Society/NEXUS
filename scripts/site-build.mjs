@@ -609,13 +609,6 @@ html[data-theme=dark] .phone-inner-screen{background:#0F172A}
   padding:5px 10px;min-height:30px;display:inline-flex;align-items:center}
 .phone-mode-open:hover{text-decoration:underline}
 
-/* Alt Çubuk (Home Indicator) */
-.phone-home-indicator{
-  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
-  width:85px;height:3.5px;background:rgba(255,255,255,.75);border-radius:99px;z-index:35;
-  pointer-events:none;
-}
-
 /* Telefon Cam Parıltısı — taşmayı engellemek için kadrajın içinde kalır (ölçüldü:
    left:-50%/width:200% olan sürüm 390px'te belgeyi yatay kaydırıyordu). */
 .phone-glass-shine{
@@ -3463,7 +3456,6 @@ function renderHero(c, hasShots) {
           <div class="phone-screen-content">
             ${shots.map((s, i) => `<div class="shot-slide${i === 0 ? ' active' : ''}" data-shot="${s.file}" data-label="${esc(s.label)}"><img src="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-light="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-dark="/images/shots/${isTr ? '' : 'en/'}dark/${s.file}.png" alt="${esc(c.hero.shotAlt)} — ${esc(s.label)}" width="390" height="844"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n            ')}
           </div>
-          <div class="phone-home-indicator"></div>
           <div class="phone-glass-shine"></div>
         </div>
       </div>
