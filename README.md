@@ -11,6 +11,10 @@ vendor cloud, no subscription required (a free NEXUS account is). Windows · Lin
 > actually run, honest energy numbers. Anything not supported yet is clearly
 > labelled in the UI.
 
+### Other languages
+
+- [Polski](docs/translations/README.pl.md) ([FAQ](docs/translations/FAQ.pl.md))
+
 <p align="center">
   <img src="docs/store/screenshots/en/01-home.png" width="420" alt="Home screen on desktop with devices and their live state"/>
   <img src="docs/store/screenshots/en/02-light.png" width="420" alt="Light control: brightness, colour and tone"/>
