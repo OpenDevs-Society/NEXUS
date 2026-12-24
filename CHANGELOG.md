@@ -5,7 +5,14 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 ## v1.0.74
 
 ### 🐛 Fixed
+- app: repair erased parts of ten device pictures and use local device names in store shots
+- app: device pages, tablet portrait and empty first load found by comparing every screen with 1.0.73
+- app: keep the settings shortcut bar inside the screen on phones
+- app: phone crash on QR scan, stale screens after updating, shifted translations and hidden buttons
 - desktop: leave updates and startup to Windows in the Store build
+
+### 📚 Docs
+- shots: refresh store screenshots and store notes for 1.0.74
 
 ## v1.0.73
 
