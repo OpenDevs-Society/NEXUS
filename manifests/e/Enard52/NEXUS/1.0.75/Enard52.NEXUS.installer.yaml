@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 PackageIdentifier: Enard52.NEXUS
-PackageVersion: 1.0.74
+PackageVersion: 1.0.75
 InstallerType: nullsoft
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/Enard52/nexus-releases/releases/download/v1.0.74/NEXUS-Setup.exe
-    InstallerSha256: D6F79340B83D424BE16DADFDE65BAD679720ADB51195752F24EDC3B2E7239DA5
+    InstallerUrl: https://github.com/Enard52/nexus-releases/releases/download/v1.0.75/NEXUS-Setup.exe
+    InstallerSha256: 434A5993509CA126DD593C5B3C0B81B1ECE606755996989E5EAC169E308ABE88
 ManifestType: installer
 ManifestVersion: 1.6.0

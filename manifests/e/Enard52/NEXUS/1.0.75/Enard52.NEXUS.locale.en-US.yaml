@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
 PackageIdentifier: Enard52.NEXUS
-PackageVersion: 1.0.74
+PackageVersion: 1.0.75
 PackageLocale: en-US
 Publisher: Enard52
 PublisherUrl: https://github.com/OpenDevs-Society
