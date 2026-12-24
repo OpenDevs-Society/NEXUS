@@ -2,15 +2,15 @@
  * NEXUS — Masaüstü düzeni
  * Telefon tasarımına dokunmaz. Masaüstünde (masaüstü uygulaması ya da fareli geniş ekran)
  * aynı nexus sayfaları sol menülü, ortalanmış içerik sütunlu düzene geçer.
- * Telefon mobil tasarımı korur; 768px ve üzeri tablet/pencere kompakt sol menülü
- * masaüstü kabuğuna geçer. theme.js tarafından yüklenir.
+ * Telefon ve dikey tablet telefon tasarımını korur; 1024px ve üzeri pencere (bilgisayar, yatay tablet)
+ * sol menülü kabuğa geçer. theme.js tarafından yüklenir.
  */
 (function () {
   if (typeof window === "undefined") return;
   if (window.__nexusDesktop) return;
   window.__nexusDesktop = true;
 
-  var MQ = window.matchMedia("(min-width: 768px)");
+  var MQ = window.matchMedia("(min-width: 1024px)");
   var MQT = window.matchMedia("(min-width: 640px)");
   // Platform kimliği (theme.js ile senkron): desktop (Electron) | mobile (telefon) | tablet | web
   var PLAT = (function () {

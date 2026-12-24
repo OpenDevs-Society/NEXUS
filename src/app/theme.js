@@ -982,7 +982,7 @@ window.addEventListener('error', function(e) {
 })();
 
 
-// Masaüstü/tablet kabuğu (≥768px): ortak stil + kompakt sol menü. Telefon görünümünü etkilemez.
+// Masaüstü/tablet kabuğu (≥1024px): ortak stil + kompakt sol menü. Telefon görünümünü etkilemez.
 // Stil ve betik head ayrıştırılırken (document.write) eklenir: çözülmeleri boyamayı
 // engeller. Geç yüklenen dinamik eklemede masaüstü düzeni ilk boyamadan sonra
 // uygulanıp içeriği bir kez daha kaydırıyordu; sayfalar arası geçişler sabit kalsın.
@@ -1013,7 +1013,7 @@ window.addEventListener('error', function(e) {
     }
   } catch (e) {}
   if (document.getElementById('nexus-desktop-css')) return;
-  var mqDesk = !!(window.matchMedia && window.matchMedia('(min-width: 768px)').matches);
+  var mqDesk = !!(window.matchMedia && window.matchMedia('(min-width: 1024px)').matches);
   var mqTab = !!(window.matchMedia && window.matchMedia('(min-width: 640px)').matches);
   var deskOn = plat === 'desktop' || (plat !== 'mobile' && mqDesk);
   var tabOn = !deskOn && (plat === 'tablet' || (plat !== 'mobile' && mqTab));

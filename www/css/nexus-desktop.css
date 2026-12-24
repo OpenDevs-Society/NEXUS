@@ -1825,8 +1825,6 @@ html.nx-tab[data-nx-page="profile"] main.nx-has-rail > .nx-rail { margin-bottom:
     padding-bottom: 16px !important;
   }
 }
-/* Cihaz sayfasının tek sütunu geniş pencerede sola yaslı kalmasın */
-html.nx-desk[data-nx-page="device"] main > * { justify-self: center; }
 /* Telefonda/tablette sarmalayıcı kartları alt alta dizer. display: contents iken sayfanın space-y boşluğu
    sarmalayıcıya düşüyor, kartlar ve bölüm başlıkları birbirine yapışıyordu. */
 html:not(.nx-desk) .nx-settings-masonry,
@@ -2166,7 +2164,8 @@ html.nx-desk[data-nx-page="lighting-master"] #lighting-hero-card { aspect-ratio:
    ne de sola yapışır. (388 = 360 px yan panel + 28 px sütun arası.) */
 @media (min-width: 1180px) {
   html.nx-desk body div:has(> main.nx-has-rail) > footer:not(#x) {
-    position: sticky !important; bottom: 0; left: auto !important; right: auto !important;
+    /* Akışta kalır: yapışkan olsa altından kayan içerikle üst üste binerdi. */
+    position: static !important; left: auto !important; right: auto !important;
     width: 100% !important; max-width: var(--page-max) !important; margin-left: auto !important; margin-right: auto !important;
     padding-left: 0 !important; padding-right: 388px !important; box-sizing: border-box;
     background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
@@ -2196,9 +2195,8 @@ html.nx-desk #room-chips > button { padding-left: 14px !important; padding-right
 
 
 
-/* ---------- Kompakt tablet kabuğu (768–1199px) ----------
-   Tablet artık yalnız ortalanmış telefon sütunu değil: sol menü ve alt sekme çubuğu
-   yerine kompakt navigasyon kullanılır. Ayar sayfalarındaki bölüm listesi dikey
+/* ---------- Kompakt kabuk (1024–1199px) ----------
+   Dar pencerede ve yatay tablette sol menü kompakt kalır. Ayar sayfalarındaki bölüm listesi dikey
    tünel oluşturmasın; yatay, yapışkan chip'lerle aynı işlevi korur. */
 @media (max-width: 1199px) {
   html.nx-desk.nx-two-pane main { display: block !important; }

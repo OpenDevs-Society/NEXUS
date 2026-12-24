@@ -172,12 +172,18 @@
   // "klima çalışıyor", "kapılar kilitli"...). Artık yalnızca cihazların gerçek durumu ve okunmuş ölçümleri
   // gösterilir; okunmayan değer için hiçbir şey uydurulmaz.
   function loadEngine(cb) {
-    if (window.NX && window.NX.readDevices) return cb();
+    function ready() { return !!(window.NX && window.NX.readDevices); }
+    if (ready()) return cb();
     var files = ['supported-devices.js', 'lan-connectors.js', 'device-controls.js'].filter(function (f) {
       return !document.querySelector('script[src="' + f + '"]');
     });
+    // Etiketi başkası eklemiş ama daha inmemiş olabilir: motor hazır olana dek bekle, "cihaz yok" deme.
+    function wait(n) {
+      if (ready() || n > 100) return cb();
+      setTimeout(function () { wait(n + 1); }, 50);
+    }
     (function next() {
-      if (!files.length) return cb();
+      if (!files.length) return wait(0);
       var el = document.createElement('script');
       el.src = files.shift();
       el.onload = next;

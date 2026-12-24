@@ -48,14 +48,14 @@ for (const r of R) {
     if (!(isPublic && r.state !== "anonim") && !isDeskWebRedirect) buckets.redirect.push(`${tag}: → ${r.landedOn}`);
   }
 
-  // Mod beklentileri: telefon profilleri her yönde mobil kalmalı; 768px+ tablet kompakt nx-desk kabuğunu kullanır.
+  // Mod beklentileri: telefon profilleri her yönde mobil kalmalı; tablet dikey=nx-tab, yatay=nx-desk; Electron 900+=nx-desk
   if (["desktop", "desk_uw", "deskmin", "tablet_land"].includes(r.profile)) {
     if (!m.isDesk) buckets.mode.push(`${tag}: nx-desk AÇILMADI (masaüstü/yatay-tablet düzeni yok)`);
     if (m.isTab) buckets.mode.push(`${tag}: nx-desk açıkken nx-tab da aktif`);
   }
   if (r.profile === "tablet") {
-    if (!m.isDesk) buckets.mode.push(`${tag}: 768px+ tablet kompakt nx-desk kabuğu açılmadı`);
-    if (m.isTab) buckets.mode.push(`${tag}: tablet kompakt kabuk yerine nx-tab kullanıyor`);
+    if (!m.isTab) buckets.mode.push(`${tag}: nx-tab açılmadı`);
+    if (m.isDesk) buckets.mode.push(`${tag}: dikey tablette nx-desk açıldı`);
   }
   if (["phone_xs", "phone", "phone_land"].includes(r.profile) && (m.isDesk || m.isTab)) {
     buckets.mode.push(`${tag}: telefonda masaüstü/tablet sınıfı var`);

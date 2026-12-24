@@ -2056,14 +2056,15 @@ html[data-nx-page="smart"] main p { min-width: 0; overflow-wrap: anywhere; hyphe
 .nx-empty__cta, .nx-empty__actions .nx-empty__cta { white-space: normal; text-align: center; }
 /* Yazı + düğme satırları: yer kalmazsa düğme alta iner, yazı tek harflik sütuna dönmez. */
 footer > div.flex.items-center.justify-between { flex-wrap: wrap; gap: 10px; }
-footer > div.flex.items-center.justify-between > div:first-child { flex: 1 1 120px; min-width: 0; }
+/* 999: aynı satırdayken boş yer yazıya kalır, düğme yalnız alt satıra inince genişler. */
+footer > div.flex.items-center.justify-between > div:first-child { flex: 999 1 120px; min-width: 0; }
 footer > div.flex.items-center.justify-between > button { flex: 1 0 auto; max-width: 100%; white-space: normal; }
 html[data-nx-page="air-quality"] div.flex:has(> #air-purifier-add),
 html[data-nx-page="energy-strategy"] div.flex:has(> div > #device-name),
 html[data-nx-page="plus"] div.flex.items-start.justify-between { flex-wrap: wrap; }
 html[data-nx-page="air-quality"] div.flex:has(> #air-purifier-add) > div:first-child,
-html[data-nx-page="energy-strategy"] div.flex:has(> div > #device-name) > div.min-w-0,
 html[data-nx-page="plus"] div.flex.items-start.justify-between > div:first-child { flex: 1 1 180px; }
+html[data-nx-page="energy-strategy"] div.flex:has(> div > #device-name) > div.min-w-0 { flex: 1 1 100px; }
 html[data-nx-page="plus"] [data-plan] { min-width: 0; }
 html[data-nx-page="plus"] [data-plan] :is(h3, p) { overflow-wrap: anywhere; hyphens: auto; }
 html[data-nx-page="plus"] [data-plan] h3 { font-size: clamp(15px, 4.6vw, 20px); }

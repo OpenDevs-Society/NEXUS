@@ -176,8 +176,13 @@
         return !document.querySelector('script[src="' + f + '"]');
       },
     );
+    // Etiketi başka bir dosya eklemiş ama daha inmemiş olabilir: motor hazır olana dek bekle.
+    var tries = 0;
     (function next() {
-      if (!files.length) return cb();
+      if (!files.length) {
+        if (!(window.NX && window.NX.runScene) && tries++ < 100) return setTimeout(next, 50);
+        return cb();
+      }
       var el = document.createElement("script");
       el.src = files.shift();
       el.onload = next;

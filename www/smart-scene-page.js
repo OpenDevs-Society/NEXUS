@@ -128,8 +128,11 @@
     var files = ['supported-devices.js', 'lan-connectors.js', 'device-controls.js'].filter(function (f) {
       return !document.querySelector('script[src="' + f + '"]');
     });
+    // Etiketi başka bir dosya eklemiş ama daha inmemiş olabilir: motor hazır olana dek bekle.
+    var tries = 0;
     (function next() {
       if (!files.length) {
+        if (!(window.NX && window.NX.runScene) && tries++ < 100) return setTimeout(next, 50);
         engineLoading = false;
         var callbacks = engineCallbacks.splice(0);
         callbacks.forEach(function (fn) { fn(); });
