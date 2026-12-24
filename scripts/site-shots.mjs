@@ -120,7 +120,7 @@ const seedFn = (h) => {
   localStorage.setItem("shots@nexus.local_nexusThemeSystem", "false");
   localStorage.setItem("shots@nexus.local_nexusDarkMode", h.dark ? "true" : "false");
   localStorage.setItem("shots@nexus.local_nexusUserEmail", "shots@nexus.local");
-  localStorage.setItem("shots@nexus.local_nexusUserName", "NEXUS");
+  localStorage.setItem("shots@nexus.local_nexusUserName", "Alex");
   localStorage.setItem("shots@nexus.local_nexusNotifSetupDone", "1");
   localStorage.setItem("shots@nexus.local_nexusOnboarded", "true");
   localStorage.setItem("shots@nexus.local_nexusPairedDevices", JSON.stringify(h.devices));

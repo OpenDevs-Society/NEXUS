@@ -252,14 +252,23 @@
       if (!count) return "Henüz eklenmiş aydınlatma cihazı yok. Cihaz ekledikçe bu ekran canlı dolacak.";
       return count + " aydınlatma cihazı için " + selectedRoomTitle() + " oda görünümü hazır.";
     }
+    function isLightOn(device) {
+      // Liste yalnızca bağlantı durumunu taşır; açık/kapalı bilgisi kayıtlı cihazdan okunur.
+      if (device.state === "Ulaşılamıyor") return false;
+      var saved = [];
+      try { saved = JSON.parse(nexusGetItem("nexusPairedDevices") || "[]"); } catch (e) { saved = []; }
+      return saved.some(function (item) {
+        return !!(item && item.name === device.name && item.state && item.state.switch === true);
+      });
+    }
     function renderHero() {
       var devices = getLightingDevices();
       document.getElementById("selected-room-label").textContent = selectedRoomTitle();
-      document.getElementById("active-light-count").textContent = String(devices.length);
+      document.getElementById("active-light-count").textContent = String(devices.filter(isLightOn).length);
       document.getElementById("lighting-summary").textContent = lightingSummary();
       document.getElementById("hero-device-dots").innerHTML = (devices.length ? devices.slice(0, 5) : [{ name: "Hazır" }, { name: "Kontrol" }, { name: "Bekleniyor" }]).map(function (device, index) {
-        var active = index % 2 === 0 || devices.length < 2;
-        return '<div class="flex h-3.5 w-3.5 rounded-full ' + (active ? 'bg-[#4C7DFF]' : 'bg-white/60 dark:bg-slate-700') + '"></div>';
+        var active = isLightOn(device);
+        return '<div class="flex h-3.5 w-3.5 rounded-full ' + (active ? 'bg-[#4C7DFF]' : 'bg-slate-300 dark:bg-slate-600') + '"></div>';
       }).join("");
     }
     function renderRooms() {
