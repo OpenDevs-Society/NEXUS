@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const pl = {
   "title": "NEXUS — Twój inteligentny dom, zarządzany w Twojej własnej sieci",
   "ogImageAlt": "Ekosystem inteligentnego domu NEXUS na komputerach i urządzeniach mobilnych",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Steruj inteligentnymi urządzeniami w jednej aplikacji. Polecenia idą prosto do urządzeń przez sieć domową. Za darmo na Windows, macOS, Linux i Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const pl = {
     "eyebrow": "Inteligentny dom oparty na lokalnej sieci",
     "h1a": "Twój dom.",
     "h1b": "Cicho pod Twoją kontrolą.",
-    "lead": "Jeden spójny ekosystem dla świateł, klimatyzacji, rolet i czujników — komunikuje się bezpośrednio z urządzeniami w Twojej sieci lokalnej. Sprawne automatyzacje, pomiar mocy na żywo i sterowanie, które zostaje w Twojej sieci LAN.",
+    "lead": "Światła, klimat, zasłony i czujniki w jednej aplikacji. Polecenia idą prosto do urządzeń przez sieć domową: szybko i bez internetu.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const pl = {
     ]
   },
   "features": {
-    "heading": "Potężna infrastruktura. Bezproblemowa kontrola.",
+    "heading": "Szybko, prosto i po Twojemu.",
     "lead": "Każdy stan urządzenia, wskaźnik zużycia energii i zautomatyzowana scena działa bezpośrednio w Twojej lokalnej sieci bez zależności od zewnętrznej chmury.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const pl = {
       [
         "wifi",
         "Szybkość sieci lokalnej",
-        "Bezpośrednia komunikacja LAN przez HTTP, TCP i UDP z markami wymienionymi w Integracjach. Brak pośrednictwa chmury w ścieżce poleceń."
+        "Polecenie idzie prosto do urządzenia, bez internetu po drodze. Dotykasz i działa."
       ],
       [
         "lock",
         "Prywatność wbudowana w projekt",
-        "Konfiguracja domu i telemetria urządzeń pozostają na Twoim lokalnym sprzęcie. Konto jest wymagane do korzystania z NEXUS; przechowuje ono Twoją konfigurację w Twoim własnym wierszu z kontrolą dostępu na poziomie wiersza. Polecenia urządzeń nadal przechodzą przez Twoją sieć LAN."
+        "Polecenia nie opuszczają domu. Konto utrzymuje te same dane na ekranach, a inni użytkownicy ich nie widzą."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const pl = {
       ],
       [
         "layers",
-        "Otwórz Lokalne Protokoły",
-        "Bezpośrednie złącza komunikują się w Twojej sieci LAN. Matter i Zigbee łączą się przez Twój własny serwer Home Assistant — sekcja Integracje pokazuje, co jest bezpośrednie, a co mostkowane."
+        "Działa z wieloma markami",
+        "Obsługiwane marki łączą się bezpośrednio. Jeśli używasz Home Assistant, możesz przez niego dodać inne urządzenia."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const pl = {
     "lead": "Najpierw darmowe protokoły lokalne. Wszystko, co nie ma bezpośredniego łącznika, nadal działa przez mostek Home Assistant.",
     "groups": [
       [
-        "Lokalny HTTP — na każdej platformie",
+        "Na komputerze i telefonie",
         [
           "Shelly Gen1 i Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const pl = {
         "period": "forever",
         "features": [
           "Nieograniczona liczba urządzeń i pokoi w każdym obsługiwanym lokalnym protokole",
-          "Zero zależności od chmury: działa lokalnie w Twojej sieci LAN",
+          "Działa w domu nawet bez internetu",
           "30 codziennych poleceń NEXUS AI i działań urządzeń",
           "Zaplanowane lokalne automatyzacje i niestandardowe sceny",
           "Synchronizacja konta między wieloma urządzeniami (pokoje, urządzenia, sceny)",
@@ -200,7 +200,7 @@ export const pl = {
   },
   "downloads": {
     "heading": "Natychmiastowo na każdym komputerze. W domu na Twoim telefonie.",
-    "lead": "Zawsze darmowe. Każdy instalator posiada opublikowany sumę kontrolną SHA-256, dzięki czemu możesz zweryfikować to, co instalujesz.",
+    "lead": "Wszystko jest darmowe. Wybierz wersję dla swojego urządzenia.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const pl = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Pobierane bezpośrednio pliki Windows .exe i macOS .dmg/.zip nie są podpisane, dlatego Windows SmartScreen lub macOS Gatekeeper mogą wyświetlić ostrzeżenie — pobrane pliki możesz sprawdzić za pomocą opublikowanych sum SHA-256."
+    "smartScreenNote": "Windows i Mac mogą ostrzegać o „nieznanym deweloperze”, bo nie mamy jeszcze płatnego certyfikatu podpisu. Pobieraj tylko z tej strony."
   },
   "faq": {
     "heading": "Ważne pytania, odpowiedzi.",
     "items": [
       [
-        "Czy NEXUS działa całkowicie w mojej sieci lokalnej?",
-        "Tak. NEXUS opiera się na ściśle lokalnej architekturze. Twoje urządzenia, pokoje, sceny i dane z czujników są przetwarzane bezpośrednio na sprzęcie w Twoim domu. Obsługiwane polecenia trafiają do urządzeń przez sieć LAN, a nie przez chmurę producenta. Po zalogowaniu ustawienia bezpiecznie synchronizują się na wszystkich ekranach."
+        "Czy mój dom działa bez internetu?",
+        "Tak. Światła, sceny i zaplanowane zadania nadal działają w sieci domowej. Internetu wymagają tylko synchronizacja konta i AI."
       ],
       [
         "Czy muszę instalować NEXUS, czy działa on w przeglądarce?",
-        "Zainstaluj program na komputer (Windows lub Linux) lub aplikację na Androida. NEXUS nie jest oferowany jako aplikacja przeglądarkowa. Polecenia urządzeń są przesyłane przez Twoją lokalną sieć. Shelly, Philips Hue, ESPHome, Tasmota, WLED i Home Assistant korzystają z lokalnego HTTP w programie na komputer oraz na Androidzie. TP-Link Kasa i Yeelight wymagają surowego TCP, więc działają w programie na komputer. Ta strona służy do zarządzania kontem, pobierania plików i rozliczeń. Co dodaje plan NEXUS+?"
+        "Trzeba zainstalować: program na Windows, macOS i Linux albo aplikację na Androida. Wersji w przeglądarce nie ma."
       ],
       [
         "Co dodaje plan NEXUS+?",
@@ -259,16 +259,12 @@ export const pl = {
         "Adres e-mail użyty przy finalizacji zakupu. Zaloguj się na tej stronie lub w aplikacji przed dokonaniem płatności: wtedy ekran finalizacji zakupu otwiera się z wypełnionym adresem e-mail twojego konta, a subskrypcja pojawia się na każdym urządzeniu, na którym się zalogujesz. NEXUS+ nie można kupić bez konta. Jeśli zapłacisz innym adresem e-mail, subskrypcja zostanie przypisana do tego adresu i nie pojawi się na twoim koncie, dopóki się nim nie zalogujesz."
       ],
       [
-        "Jak działają automatyzacje i zaplanowane reguły?",
-        "Silnik automatyzacji NEXUS ocenia Twoje harmonogramy i zasady dotyczące czujników na urządzeniu, które cały czas działa — aplikacja desktopowa pozostaje w zasobniku systemowym i działa przez całą dobę, dzięki czemu rutyny dotyczące oświetlenia, energii i bezpieczeństwa nigdy nie czekają na chmurę. Sceny i timery wywoływane z telefonu działają natychmiast w Twojej sieci LAN. Nowe zdarzenia rozprzestrzeniają się na kanały powiadomień, które włączysz na stronie Natychmiastowych Powiadomień: pasek w aplikacji, powiadomienia systemowe, ntfy, Telegram lub własny webhook HTTPS. Jakie urządzenia i ekosystemy są obsługiwane?"
-      ],
-      [
         "Które urządzenia i ekosystemy są obsługiwane?",
-        "NEXUS obsługuje lokalny protokół każdego urządzenia: Shelly (Gen1 i Gen2+), Tasmota, WLED, ESPHome, Philips Hue i Home Assistant przez lokalny HTTP na każdej platformie, a także TP-Link Kasa, Yeelight, WiZ, Sonoff (tryb DIY) i Wake-on-LAN przez lokalną sieć w aplikacji desktopowej, bez konta ani klucza. Wszystkie inne urządzenia — Matter lub Zigbee — łączą się przez Twój własny serwer Home Assistant, który NEXUS traktuje jako jeden lokalny hub. Lokalna detekcja IP łączy urządzenia natychmiast, bez pośrednictwa chmury dostawcy. Jak zintegrowane są kamery bezpieczeństwa i czujniki?"
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue i Home Assistant; na komputerze także TP-Link Kasa, Yeelight, WiZ i Wake-on-LAN. Urządzenia Matter i Zigbee łączą się przez Home Assistant. Nie każdy model był testowany."
       ],
       [
         "Jak zintegrowane są kamery bezpieczeństwa i czujniki?",
-        "NEXUS konsoliduje twoje kamery bezpieczeństwa, czujniki ruchu i czujniki wejściowe w centralnym panelu bezpieczeństwa. Możesz automatyzować tryby prywatności, włączać rutyny nadzoru podczas wychodzenia z domu i zobaczyć każdy ruch lub zdarzenie kontaktowe w aplikacji — a także na kanałach powiadomień, które włączysz (powiadomienia systemowe, ntfy, Telegram lub własny webhook)."
+        "Obsługiwane czujniki ruchu i drzwi mogą wysyłać powiadomienia. Podglądu z kamer na żywo jeszcze nie ma."
       ],
       [
         "Czy mogę anulować NEXUS+ w dowolnym momencie?",
@@ -276,31 +272,23 @@ export const pl = {
       ],
       [
         "Czy mogę sterować moim domem, gdy mnie nie ma?",
-        "Nie przez chmurę NEXUS: NEXUS komunikuje się z Twoimi urządzeniami bezpośrednio w Twojej sieci domowej i nie korzysta z przekaźnika. Aby uzyskać do niego dostęp z zewnątrz, podłącz telefon lub laptop do sieci domowej przy użyciu VPN, takiego jak Tailscale (router podsieci) lub WireGuard na routerze; NEXUS wtedy działa dokładnie tak samo jak w domu. NEXUS nie ma jeszcze ustawienia adresu huba, więc VPN musi umożliwiać dostęp do Twojego lokalnego zakresu adresów, a skanowanie nowych urządzeń działa tylko w sieci domowej. Nigdy nie wystawiaj urządzenia do internetu za pomocą przekierowania portów. Przewodnik krok po kroku znajduje się w pliku docs/REMOTE-ACCESS.md w repozytorium."
+        "Nie bezpośrednio: NEXUS działa w sieci domowej. Aby połączyć się z zewnątrz, potrzebujesz VPN. Nigdy nie wystawiaj urządzeń prosto do internetu."
       ],
       [
         "Czy istnieje wersja na iPhone?",
-        "Nie ma aplikacji w App Store, ponieważ NEXUS nie korzysta z płatnego konta Apple Developer. Mając Maca i darmowe Apple ID, możesz zbudować ją dla własnego iPhone'a (przewodnik: docs/IOS-BUILD.md), a w wydaniu może również być dołączony niepodpisany plik IPA, który AltStore lub Sideloadly mogą podpisać za Ciebie; ta metoda nie została jeszcze zweryfikowana na prawdziwym iPhone'ie. Darmowe Apple ID powoduje wygaśnięcie aplikacji po 7 dniach, a powiadomienia podczas zamkniętej aplikacji nie są dostępne na iOS. Centrum domowe nadal działa jako aplikacja desktopowa; iPhone jest klientem."
-      ],
-      [
-        "Moje urządzenie nie znajduje się na liście. Co mogę zrobić?",
-        "NEXUS obsługuje tylko urządzenia z udokumentowanym lokalnym protokołem; urządzenia działające wyłącznie w chmurze nie są obsługiwane, ponieważ NEXUS nigdy nie łączy się z chmurą producenta. Lista kompatybilności (docs/COMPATIBILITY.md) obejmuje również Sonoff w trybie DIY, WiZ, LIFX, Govee (LAN) i Wake-on-LAN. Każde z nich ma zautomatyzowane testy protokołu, ale model jest uznawany za zweryfikowany tylko wtedy, gdy ktoś zgłosi, że działał na rzeczywistym urządzeniu. Napisz do nas poprzez formularz kontaktowy na tej stronie (wybierz „Żądanie nowego urządzenia / złącza”) lub e-mailem: marka i model, czego się spodziewałeś i co się wydarzyło. Powiadomienie nas, że model działał na Twoim rzeczywistym urządzeniu, oznacza go jako zweryfikowanego; nigdy nie podawaj haseł, kluczy lokalnych ani tokenów."
+        "W App Store nie ma aplikacji. Samodzielna instalacja na iPhonie wymaga Maca i wiedzy technicznej i nie została jeszcze sprawdzona."
       ],
       [
         "Czy potrzebuję konta? Co się stanie, jeśli serwer będzie niedostępny?",
-        "Tak: logujesz się raz za pomocą darmowego konta e-mail, aby otworzyć NEXUS. Od tego momentu kontrolowanie urządzeń i uruchamianie automatyzacji odbywa się w twojej własnej sieci i działa bez internetu. Konto dodaje synchronizację między twoimi urządzeniami, Funkcją Rodzina i asystentem AI, które korzystają z darmowych usług w chmurze z limitami. Gdy jedna z nich jest niedostępna, na przykład gdy darmowy projekt Supabase został wstrzymany po około tygodniu bez aktywności, ekrany w chmurze pokazują, że serwer jest niedostępny, zamiast pokazywać coś jako zapisane; urządzenia, automatyzacje i zasobnik wciąż działają. Jeśli quota lub usługa AI zostanie wyczerpana, asystent mówi, że nie mógł odpowiedzieć."
+        "Tak, darmowe konto e-mail. Gdy nasz serwer nie działa, urządzenia nadal działają w domu; wstrzymują się tylko synchronizacja, Rodzina i AI."
       ],
       [
         "Czy mogę zrobić kopię zapasową moich ustawień i przenieść je na inne urządzenie? Tak. Ustawienia mają sekcję kopii zapasowej, w której możesz wyeksportować swoje ustawienia i automatyzacje do pliku JSON i zaimportować go na innym urządzeniu lub po ponownej instalacji. Hasła, tokeny i lokalne klucze są usuwane z listy sparowanych urządzeń w pliku, więc należy je ponownie wprowadzić po przywróceniu. Zachowaj plik kopii zapasowej w tajemnicy. Czy mogę wyeksportować moje dane energetyczne?",
-        "Tak. W Ustawieniach jest sekcja kopii zapasowej, w której możesz wyeksportować ustawienia i automatyzacje do pliku JSON i zaimportować je na innym urządzeniu lub po ponownej instalacji. Hasła, tokeny i lokalne klucze są usuwane z listy sparowanych urządzeń w pliku, więc po przywróceniu wprowadź je ponownie. Przechowuj plik kopii zapasowej w tajemnicy."
-      ],
-      [
-        "Czy mogę wyeksportować dane o zużyciu energii?",
-        "Tak. Strona Energii może eksportować najnowsze odczyty rzeczywistej mocy z Twoich urządzeń w formie pliku CSV lub JSON. NEXUS posiada dane tylko dla urządzeń, które faktycznie raportują moc; jeśli żadne nie jest sparowane, nie ma nic do eksportu. Dlaczego Windows ostrzega mnie, gdy uruchamiam instalator?"
+        "Tak. Zapisz plik kopii w Ustawieniach i wczytaj go na drugim urządzeniu. Haseł urządzeń nie ma w pliku, więc wpiszesz je ponownie."
       ],
       [
         "Dlaczego Windows ostrzega mnie podczas uruchamiania instalatora?",
-        "Bezpośrednie pobranie pliku .exe nie jest jeszcze podpisane komercyjnym certyfikatem, więc SmartScreen może pokazać „nieznany wydawca”. Możesz porównać plik z sumami kontrolnymi podanymi w sekcji pobierania przed jego uruchomieniem. Nasza polityka podpisywania kodu jest podlinkowana w stopce strony."
+        "Nie mamy jeszcze płatnego certyfikatu podpisu, więc Windows może pokazać „nieznany wydawca”. Pobieraj tylko z tej strony."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const pl = {
     "lead": "Niezależna, lokalna platforma inteligentnego domu zaprojektowana z myślą o szybkości, całkowitej prywatności i prawdziwej własności sprzętu. Dzięki komunikacji bezpośrednio z Twoimi urządzeniami przez własną sieć domową, NEXUS na zawsze eliminuje uzależnienie od chmury.",
     "manifesto": {
       "heading": "Dlaczego stworzyliśmy NEXUS",
-      "text": "Nowoczesny przemysł inteligentnych domów skręcił w złym kierunku. Firmowe ekosystemy zmuszały właścicieli domów do obowiązkowych subskrypcji, opóźnień zależnych od chmury oraz inwazyjnego śledzenia telemetrii. Kiedy twoje połączenie internetowe przestaje działać, przełącznik w salonie nie powinien przestać działać. Stworzyliśmy NEXUS, ponieważ wierzymy, że twój dom jest twoją świątynią: twój plan piętra, stany kamer i codzienne rodzinne rutyny należą wyłącznie do twojego własnego sprzętu."
+      "text": "Wiele produktów smart home przestaje działać bez internetu, wymaga abonamentu i wysyła dane o domu na własne serwery. Zapalenie światła nie powinno wymagać internetu. Stworzyliśmy NEXUS, by kontrola i dane zostały u Ciebie."
     },
     "pillars": [
       {
         "title": "Lokalnie-przede wszystkim szybkość",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Polecenia idą prosto do urządzenia. Nie czekasz na daleki serwer."
       },
       {
         "title": "Bezkompromisowa prywatność",
-        "desc": "Brak analiz telemetrycznych, brak profilowania zachowań i brak sprzedaży twoich prywatnych rutyn. Konto jest wymagane; twoja konfiguracja jest przechowywana w twoim własnym wierszu konta chronionym na poziomie wiersza. Polecenia urządzeń pozostają wciąż w twojej sieci LAN."
+        "desc": "Twoje nawyki nie są sprzedawane ani używane w reklamach. Polecenia zostają w domu; konto przechowuje tylko to, co potrzebne do zgodności ekranów."
       },
       {
         "title": "Brak uzależnienia od dostawcy",
         "desc": "Najpierw otwarte lokalne protokoły: Shelly, Philips Hue, ESPHome, Tasmota i WLED odpowiadają bezpośrednio na NEXUS, a wszystko inne łączy się przez twój własny serwer Home Assistant zamiast chmury dostawcy."
       },
       {
-        "title": "Uczciwe, zrównoważone SaaS",
+        "title": "Otwarcie i uczciwie",
         "desc": "Podstawowe zarządzanie inteligentnym domem jest całkowicie darmowe i nieograniczone na zawsze. NEXUS+ to plan NEXUS AI i pomaga pokryć koszty korzystania z chmury."
       }
     ],
@@ -336,12 +324,12 @@ export const pl = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Program na Windows, macOS i Linux działa w tle i wykonuje zaplanowane zadania. Wersja na Maca nie jest podpisana i może wyświetlić ostrzeżenie."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Aplikacja na Androida pokazuje te same urządzenia w domu. Nie ma aplikacji na iPhone w App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const pl = {
     "linksTitle": "Praktyczne linki"
   },
   "footer": {
-    "tagline": "Steruj całym inteligentnym domem bezpośrednio przez sieć lokalną — bez uzależnienia od producenta. Polecenia dla urządzeń zostają w Twojej sieci LAN.",
+    "tagline": "Zarządzaj domem z jednego miejsca. Polecenia idą prosto do urządzeń przez sieć domową.",
     "product": "Produkt",
     "productLinks": [
       [

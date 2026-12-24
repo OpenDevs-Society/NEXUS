@@ -26,8 +26,8 @@ const privacy = {
       {
         h: "Hangi verileri işliyoruz",
         ul: [
-          "Hesap: e-posta adresiniz ve (varsa) adınız. Google ile girişte Google'ın verdiği e-posta ve profil adı. Şifreniz tek yönlü karma (hash) olarak Supabase Auth'ta tutulur; bize düz metin olarak görünmez.",
-          "Senkronize uygulama verisi (yalnızca hesapla giriş yaptığınızda): profil adı ve fotoğrafı, tema/dil/birim ayarları, aile üyeleri, sahneler ve otomasyonlar, favori kartlar, NEXUS AI sohbet geçmişi ve kullanım sayacı, olay günlüğü, ev konumu/hava durumu tercihi ve eklediğiniz cihazların listesi (ad, oda, protokol, yerel ağ adresi, son durum).",
+          "Hesap: e-posta adresiniz ve (varsa) adınız. Google ile girişte Google'ın verdiği e-posta ve profil adı. Şifreniz, giriş hizmetimiz (Supabase) tarafından okunamaz biçimde saklanır; biz göremeyiz.",
+          "Senkronize uygulama verisi (yalnızca hesapla giriş yaptığınızda): profil adı ve fotoğrafı, tema/dil/birim ayarları, aile üyeleri, sahneler ve otomasyonlar, favori kartlar, NEXUS AI sohbet geçmişi ve kullanım sayacı, olay günlüğü, ev konumu/hava durumu tercihi ve eklediğiniz cihazların listesi (ad, oda, bağlantı türü, ev ağınızdaki adres, son durum).",
           "Abonelik (NEXUS+ satın aldıysanız): e-posta, plan, durum, dönem sonu ve Whop üyelik kimliği. Kart bilgileriniz yalnızca Whop'ta işlenir, bize ulaşmaz.",
           "Destek yazışmaları: bize yazdığınızda e-postanız ve mesajınız.",
           "Teknik kayıtlar: giriş ve hata günlükleri (IP adresi dahil) barındırma ve kimlik doğrulama sağlayıcılarımızda kısa süre tutulur.",
@@ -43,7 +43,7 @@ const privacy = {
         h: "NEXUS AI",
         p: [
           "NEXUS AI iki parçadan oluşur. (1) Cihaz komutları (ışık açma, senaryo çalıştırma, durum sorma gibi) cihazınızda yerel olarak işlenir ve buluta gönderilmez. (2) Komut olmayan sohbet mesajlarınız ve soru-cevap istekleriniz yanıtlanmak üzere Cloudflare Workers AI hizmetine gönderilir; bununla birlikte cihaz adlarınız, türleriniz ve odalarınız bağlam olarak iletilir. Hesap bilgileriniz, e-postanız ve konumunuz iletilmez. Bu içerikleri yapay zekâ modellerini eğitmek için kullanmayız; Cloudflare ise hizmeti sunmak için işler. Gizlilik istiyorsanız sohbette yalnızca cihaz komutları kullanabilirsiniz. Sohbet geçmişiniz, hesapla giriş yaptıysanız diğer ayarlarınız gibi hesabınızla eşitlenir.",
-          "Sesle yazma: NEXUS AI sohbetindeki mikrofon düğmesine dokunduğunuzda konuşmanız metne dökülür. Tarayıcıda (Chrome/Edge) önce tarayıcının kendi konuşma tanıma hizmeti kullanılır; bu hizmete ulaşılamazsa veya masaüstü ya da mobil uygulamalarda kısa ses kaydı yalnızca metne dökülmek üzere Cloudflare Workers AI'ya (Whisper) gönderilir, saklanmaz ve hesabınıza kaydedilmez. Metne dökülen yazı yalnızca sohbet girişine eklenir; siz göndermeden hiçbir yere iletilmez.",
+          "Sesle yazma: NEXUS AI sohbetindeki mikrofon düğmesine dokunduğunuzda konuşmanız metne dökülür. Tarayıcıda (Chrome/Edge) önce tarayıcının kendi konuşma tanıma hizmeti kullanılır; bu hizmete ulaşılamazsa veya masaüstü ya da mobil uygulamalarda kısa ses kaydı yalnızca metne dökülmek üzere Cloudflare Workers AI'ya gönderilir, saklanmaz ve hesabınıza kaydedilmez. Metne dökülen yazı yalnızca sohbet girişine eklenir; siz göndermeden hiçbir yere iletilmez.",
         ],
       },
       {
@@ -65,7 +65,7 @@ const privacy = {
       {
         h: "Çerezler ve izleme",
         p: [
-          "Web sitemiz çerez kullanmaz ve analitik/reklam izleyicisi içermez. Uygulama, ayarlarınızı cihazınızın yerel depolamasında (localStorage) tutar.",
+          "Web sitemiz çerez kullanmaz ve analitik/reklam izleyicisi içermez. Uygulama, ayarlarınızı kendi cihazınızda tutar.",
         ],
       },
       {
@@ -87,7 +87,7 @@ const privacy = {
       {
         h: "Güvenlik",
         p: [
-          "Bağlantılar TLS ile şifrelenir. Veritabanında satır bazlı erişim denetimi vardır: her kullanıcı yalnızca kendi verisini okuyabilir ve yazabilir. Hiçbir sistem tamamen güvenli değildir; güçlü bir şifre kullanmanızı ve cihazlarınızı güncel tutmanızı öneririz.",
+          "Bağlantılar şifrelidir. Her kullanıcı yalnızca kendi bilgilerini görebilir ve değiştirebilir. Hiçbir sistem tamamen güvenli değildir; güçlü bir şifre kullanmanızı ve cihazlarınızı güncel tutmanızı öneririz.",
         ],
       },
       {
@@ -129,8 +129,8 @@ const privacy = {
       {
         h: "What data we process",
         ul: [
-          "Account: your email address and (if provided) your name. With Google sign-in, the email and profile name Google provides. Your password is stored only as a one-way hash in Supabase Auth; we cannot see it.",
-          "Synced app data (only when signed in): profile name and photo, theme/language/unit settings, household members, scenes and automations, favourite cards, NEXUS AI chat history and usage counter, event log, home location/weather preference and the list of devices you added (name, room, protocol, local network address, last state).",
+          "Account: your email address and (if provided) your name. With Google sign-in, the email and profile name Google provides. Your password is stored in scrambled form by our sign-in provider (Supabase); we cannot see it.",
+          "Synced app data (only when signed in): profile name and photo, theme/language/unit settings, household members, scenes and automations, favourite cards, NEXUS AI chat history and usage counter, event log, home location/weather preference and the list of devices you added (name, room, connection type, address on your home network, last state).",
           "Subscription (if you bought NEXUS+): email, plan, status, period end and Whop membership ID. Your card details are processed only by Whop and never reach us.",
           "Support messages: your email and message when you write to us.",
           "Technical logs: sign-in and error logs (including IP address) kept briefly by our hosting and authentication providers.",
@@ -146,7 +146,7 @@ const privacy = {
         h: "NEXUS AI",
         p: [
           "NEXUS AI has two parts. (1) Device commands (turn on a light, run a scene, ask for status) are processed locally on your device and are not sent to the cloud. (2) Messages that are not device commands, such as general chat and questions, are sent to Cloudflare Workers AI to be answered; the names, types and rooms of your devices are included as context. Your account details, email and location are not sent. We do not use this content to train AI models; Cloudflare processes it to provide the service. If you prefer, you can use only device commands in the chat. If you are signed in, your chat history syncs with your account like your other settings.",
-          "Voice input: when you tap the mic button in NEXUS AI chat, your speech is turned into text. In a browser (Chrome/Edge) the browser's own speech recognition service is used first; if it is unreachable, or in the desktop and mobile apps, the short recording is sent only to Cloudflare Workers AI (Whisper) for transcription, is not stored and is not saved to your account. The transcript is only placed in the chat input and is not sent anywhere until you press send.",
+          "Voice input: when you tap the mic button in NEXUS AI chat, your speech is turned into text. In a browser (Chrome/Edge) the browser's own speech recognition service is used first; if it is unreachable, or in the desktop and mobile apps, the short recording is sent only to Cloudflare Workers AI for transcription, is not stored and is not saved to your account. The transcript is only placed in the chat input and is not sent anywhere until you press send.",
         ],
       },
       {
@@ -168,7 +168,7 @@ const privacy = {
       {
         h: "Cookies and tracking",
         p: [
-          "Our website uses no cookies and contains no analytics or advertising trackers. The app keeps your settings in your device's local storage (localStorage).",
+          "Our website uses no cookies and contains no analytics or advertising trackers. The app keeps your settings on your own device.",
         ],
       },
       {
@@ -190,7 +190,7 @@ const privacy = {
       {
         h: "Security",
         p: [
-          "Connections are encrypted with TLS. The database enforces row-level access control: each user can read and write only their own data. No system is perfectly secure; we recommend a strong password and keeping your devices up to date.",
+          "Connections are encrypted. Each user can see and change only their own information. No system is perfectly secure; we recommend a strong password and keeping your devices up to date.",
         ],
       },
       {

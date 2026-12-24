@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const eu = {
   "title": "NEXUS — Zure etxe adimenduna, zure sarean kudeatua",
   "ogImageAlt": "NEXUS etxe adimenaren ekosistema mahaigainean eta mugikorrean",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Kontrolatu gailu adimendunak aplikazio bakarretik. Aginduak zuzenean iristen dira etxeko sarearen bidez. Doan Windows, macOS, Linux eta Android sistemetan.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const eu = {
     "eyebrow": "Tokiko-lehenengo etxe adimenduna",
     "h1a": "Zure etxea.",
     "h1b": "Isilean zure kontrolpean.",
-    "lead": "Ekosistema bakarra argi, klima, pertsiana eta sentsoreetarako: zuzenean hitz egiten du zure sare lokaleko gailuekin. Automatizazio bizkorrak, potentziaren zuzeneko neurketa eta zure LANetik irteten ez den kontrola.",
+    "lead": "Argiak, klima, errezelak eta sentsoreak aplikazio bakarrean. Aginduak zuzenean gailuetara doaz etxeko sarearen bidez: azkar eta internetik gabe.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const eu = {
     ]
   },
   "features": {
-    "heading": "Azpiegitura indartsua. Kontrol erraza.",
+    "heading": "Azkarra, erraza eta zurea.",
     "lead": "Gailu bakoitzaren egoera, energia-neurketa eta eszena automatizatu bakoitza zuzenean zure tokiko sarean exekutatzen da, kanpoko hodei-mendekotasunik gabe.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const eu = {
       [
         "wifi",
         "Tokiko sarearen abiadura",
-        "LAN bidezko komunikazio zuzena HTTP, TCP eta UDP bidez Integrazioak atalean zerrendatutako markekin. Komandoen bidean ez dago hodeirik."
+        "Agindua zuzenean gailura doa, internetetik pasatu gabe. Ukitu eta egin da."
       ],
       [
         "lock",
         "Pribatutasuna diseinutik",
-        "Zure etxearen konfigurazioa eta gailuen telemetria zure tokiko hardwarean geratzen dira. NEXUS erabiltzeko kontu bat behar da; zure konfigurazioa zure errenkada propioan gordetzen du, errenkada-mailako sarbide-kontrolaren pean. Gailuen komandoak LANetik joaten dira oraindik."
+        "Aginduak ez dira etxetik ateratzen. Kontuak pantailak berdin mantentzen ditu, eta beste erabiltzaileek ezin dute edukia ikusi."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const eu = {
       ],
       [
         "layers",
-        "Tokiko protokolo irekiak",
-        "Konektore zuzenek zure LANean hitz egiten dute. Matter eta Zigbee zure Home Assistant zerbitzariaren bidez batzen dira — Integrazioak atalak zerrendatzen du zer den zuzena eta zer zubi bidezkoa."
+        "Marka askorekin dabil",
+        "Onartutako markak zuzenean konektatzen dira. Home Assistant erabiltzen baduzu, haren bidez beste gailu batzuk gehi ditzakezu."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const eu = {
     "lead": "Doako tokiko protokoloak lehenik. Konektore zuzenik ez duen guztiak Home Assistant zubiaren bidez funtzionatzen du oraindik.",
     "groups": [
       [
-        "HTTP lokala — plataforma guztietan",
+        "Ordenagailuan eta mugikorrean",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const eu = {
         "period": "betiko",
         "features": [
           "Gailu eta gela mugagabeak onartutako tokiko protokolo guztietan",
-          "Hodei-mendekotasunik ez: tokian bertan exekutatzen da, zure LANean",
+          "Etxean internetik gabe ere badabil",
           "Egunean 30 NEXUS AI komando eta gailu-ekintza",
           "Programatutako tokiko automatizazioak eta eszena pertsonalizatuak",
           "Gailu anitzeko kontu-sinkronizazioa (gelak, gailuak, eszenak)",
@@ -200,7 +200,7 @@ export const eu = {
   },
   "downloads": {
     "heading": "Natiboa mahaigain guztietan. Etxean zure telefonoan.",
-    "lead": "Beti doakoa. Instalatzaile guztiek argitaratutako SHA-256 egiaztatze-batura dute, instalatzen duzuna egiazta dezazun.",
+    "lead": "Dena doakoa da. Aukeratu zure gailurako bertsioa.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const eu = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Zuzenean deskargatutako Windows .exe eta macOS .dmg/.zip fitxategiak sinatu gabe daude; horregatik, Windows SmartScreen edo macOS Gatekeeper-ek abisua erakuts dezakete. Deskargak argitaratutako SHA-256 baturekin egiazta ditzakezu."
+    "smartScreenNote": "Windows eta Mac-ek „garatzaile ezezaguna“ dela ohartaraz dezakete, oraindik ez baitugu ordainpeko sinadura-ziurtagiririk. Deskargatu gune honetatik bakarrik."
   },
   "faq": {
     "heading": "Galdera garrantzitsuak, erantzunda.",
     "items": [
       [
-        "NEXUS osorik nire tokiko sarean funtzionatzen al du?",
-        "Bai. NEXUS arkitektura zorrozki lokal batean oinarritzen da. Zure gailuak, gelak, eszenak eta sentsoreen datuak zuzenean zure etxeko hardwarean prozesatzen dira. Onartutako gailu-aginduak zure LANetik doaz, ez fabrikatzailearen hodeitik. Saioa hasteak zure ezarpenak modu seguruan sinkronizatzen ditu pantaila guztietan."
+        "Nire etxea internetik gabe dabil?",
+        "Bai. Argiak, eszenak eta programatutako lanak etxeko sarean dabiltza oraindik. Kontuaren sinkronizazioak eta AAk bakarrik behar dute internet."
       ],
       [
         "NEXUS instalatu behar al dut, ala nabigatzailean exekutatzen da?",
-        "Instalatu mahaigaineko programa (Windows edo Linux) edo Android aplikazioa. NEXUS ez da nabigatzaileko aplikazio gisa eskaintzen. Gailuen komandoak zure tokiko sarean zehar doaz. Shelly, Philips Hue, ESPHome, Tasmota, WLED eta Home Assistantek HTTP lokala erabiltzen dute mahaigaineko programan eta Androiden. TP-Link Kasak eta Yeelightek TCP gordina behar dute, beraz mahaigaineko programan exekutatzen dira. Gune hau kontua, deskargak eta faktura kudeatzeko da."
+        "Instalatu egin behar da: programa bat Windows, macOS eta Linuxerako, edo aplikazio bat Androiderako. Ez dago nabigatzaileko bertsiorik."
       ],
       [
         "Zer gehitzen du NEXUS+ planak?",
@@ -259,16 +259,12 @@ export const eu = {
         "Ordainketan erabilitako helbide elektronikoak. Hasi saioa gune honetan edo aplikazioan ordaindu aurretik: orduan ordainketa zure kontuaren helbide elektronikoarekin beteta irekitzen da, eta harpidetza saioa hasten duzun gailu guztietan agertzen da. NEXUS+ ezin da kontu gabe erosi. Beste helbide elektroniko batekin ordaintzen baduzu, harpidetza helbide horren pean gordetzen da eta ez da zure kontuan agertuko harekin saioa hasi arte."
       ],
       [
-        "Nola exekutatzen dira automatizazioak eta programatutako arauak?",
-        "NEXUS automatizazio-motorrak zure ordutegiak eta sentsore-arauak ebaluatzen ditu martxan mantentzen duzun gailuan — mahaigaineko aplikazioa sistemaren erretiluan geratzen da eta egun osoan exekutatzen da, beraz argiztapen, energia eta segurtasun errutinek ez dute inoiz hodeiaren zain egon behar. Zure telefonotik abiarazitako eszenak eta tenporizadoreak berehala aplikatzen dira zure LANean. Gertaera berriak Berehalako jakinarazpenak orrian gaitzen dituzun jakinarazpen-kanaletara bidaltzen dira: aplikazioko banda, sistemaren jakinarazpenak, ntfy, Telegram edo zure HTTPS webhook propioa."
-      ],
-      [
         "Zein gailu eta ekosistema onartzen dira?",
-        "NEXUS-ek gailu bakoitzaren tokiko protokoloa hitz egiten du: Shelly (Gen1 eta Gen2+), Tasmota, WLED, ESPHome, Philips Hue eta Home Assistant HTTP lokalaren bidez plataforma guztietan, eta TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY mode) eta Wake-on-LAN tokiko sarearen bidez mahaigaineko aplikazioan, konturik edo gakorik gabe. Beste guztia —Matter edo Zigbee gailuak— zure Home Assistant zerbitzariaren bidez batzen da, eta NEXUS-ek tokiko hub bakar gisa tratatzen du. IP lokalaren aurkikuntzak gailuak berehala parekatzen ditu, tartean fabrikatzailearen hodeirik gabe."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue eta Home Assistant; ordenagailuan TP-Link Kasa, Yeelight, WiZ eta Wake-on-LAN ere bai. Matter eta Zigbee gailuak Home Assistant bidez konektatzen dira. Ez dira eredu guztiak probatu."
       ],
       [
         "Nola integratzen dira segurtasun-kamerak eta sentsoreak?",
-        "NEXUS-ek zure segurtasun-kamerak, mugimendu-detektagailuak eta sarrera-sentsoreak segurtasun-panel zentralizatu batean biltzen ditu. Pribatutasun-moduak automatiza ditzakezu, etxetik irtetean zaintza-errutinak aktibatu eta mugimendu edo kontaktu-gertaera bakoitza aplikazioan ikusi — baita gaitzen dituzun jakinarazpen-kanaletan ere (sistemaren jakinarazpenak, ntfy, Telegram edo zure webhook propioa)."
+        "Onartutako mugimendu- eta ate-sentsoreek jakinarazpenak bidal ditzakete. Oraindik ez dago kameren zuzeneko irudirik."
       ],
       [
         "NEXUS+ edozein unetan bertan behera utz dezaket?",
@@ -276,31 +272,23 @@ export const eu = {
       ],
       [
         "Nire etxea kontrola dezaket kanpoan nagoenean?",
-        "NEXUS-en hodei baten bidez ez: NEXUS-ek zure gailuekin zuzenean hitz egiten du zure etxeko sarean eta ez du errelerik. Kanpotik iristeko, jarri zure telefonoa edo ordenagailu eramangarria etxeko sarean VPN batekin, adibidez Tailscale (subnet router) edo WireGuard zure routerrean; orduan NEXUS etxean bezala funtzionatzen du. NEXUS-ek ez du oraindik hub-helbideen ezarpenik, beraz VPNak zure tokiko helbide-tartea eskuragarri egin behar du, eta gailu berrien bilaketak etxeko sarean bakarrik funtzionatzen du. Ez utzi inoiz gailu bat internetera irekita portu-birbidalketarekin. Urratsez urratseko gida biltegiko docs/REMOTE-ACCESS.md fitxategia da."
+        "Zuzenean ez: NEXUS etxeko sarean dabil. Kanpotik konektatzeko VPN bat behar duzu. Inoiz ez ireki gailuak zuzenean internetera."
       ],
       [
         "iPhonerako bertsiorik badago?",
-        "Ez dago App Storeko aplikaziorik, NEXUS-ek ez baitu Apple Developer kontu ordaindurik erabiltzen. Mac batekin eta Apple ID doako batekin zure iPhonerako eraiki dezakezu (gida: docs/IOS-BUILD.md), eta argitalpen batek IPA sinatu gabe ere erants dezake, AltStorek edo Sideloadlyk zuretzat sina dezaketena; bide hori ez da oraindik benetako iPhone batean egiaztatu. Apple ID doakoak aplikazioa 7 egunera iraungitzen du, eta aplikazioa itxita dagoenean jakinarazpenak ez daude eskuragarri iOSen. Etxeko hub-a mahaigaineko aplikazioa da oraindik; iPhonea bezeroa da."
-      ],
-      [
-        "Nire gailua ez dago zerrendan. Zer egin dezaket?",
-        "NEXUS-ek tokiko protokolo dokumentatua duten gailuak soilik onartzen ditu; hodeia soilik duten gailuak ez dira onartzen NEXUS-ek ez baitu inoiz fabrikatzailearen hodeiarekin hitz egiten. Bateragarritasun-zerrendak (docs/COMPATIBILITY.md) DIY moduko Sonoff, WiZ, LIFX, Govee (LAN) eta Wake-on-LAN ere barne hartzen ditu. Horietako bakoitzak protokolo-proba automatizatuak ditu, baina eredu bat egiaztatutzat jotzen da norbaitek benetako gailu batean funtzionatu zuela jakinarazten duenean bakarrik. Idatzi iezaguzu gune honetako harremanetarako formularioaren bidez (aukeratu “New Device / Connector Request”) edo posta elektronikoz: marka eta modeloa, zer espero zenuen eta zer gertatu zen. Zure benetako gailuan eredu batek funtzionatu zuela esateak egiaztatutzat markatzen du; ez sartu inoiz pasahitzik, tokiko gakorik edo tokenik."
+        "App Store-n ez dago aplikaziorik. iPhonean zeuk instalatzeko Mac bat eta ezagutza teknikoa behar dira, eta oraindik ez da probatu."
       ],
       [
         "Konturik behar al dut? Zer gertatzen da zerbitzaria erori bada?",
-        "Bai: behin saioa hasten duzu doako posta elektronikoko kontu batekin NEXUS irekitzeko. Gero, gailuak kontrolatzea eta automatizazioak exekutatzea zure sarean gertatzen da eta internetik gabe funtzionatzen jarraitzen du. Kontuak gailuen arteko sinkronizazioa, Family eta AI laguntzailea gehitzen ditu, muga dituzten doako hodei-zerbitzuak erabiltzen dituztenak. Horietako bat eskuragarri ez dagoenean, adibidez Supabase proiektu doakoa astebete inguruko jarduerarik gabe gelditu denean, hodeiko pantailek zerbitzaria ez dagoela eskuragarri diote, zerbait gordeta dagoela erakutsi beharrean; gailuek, automatizazioek eta erretiluak funtzionatzen jarraitzen dute. AI kuota edo zerbitzua agortuta badago, laguntzaileak ezin izan duela erantzun esaten du."
+        "Bai, doako posta-kontu bat. Gure zerbitzaria eroriz gero, etxeko gailuek funtzionatzen jarraitzen dute; sinkronizazioa, Familia eta AA bakarrik gelditzen dira."
       ],
       [
         "Nire ezarpenen babeskopia egin eta beste gailu batera eraman al dezaket?",
-        "Bai. Ezarpenetan babeskopia-atal bat dago, non zure ezarpenak eta automatizazioak JSON fitxategi batera esportatu eta beste gailu batean edo berrinstalatu ondoren inportatu ditzakezun. Pasahitzak, tokenak eta tokiko gakoak fitxategiko parekatutako gailuen zerrendatik kentzen dira, beraz berriro sartu itzazu leheneratu ondoren. Mantendu babeskopia-fitxategia pribatu."
-      ],
-      [
-        "Nire energia-datuak esporta ditzaket?",
-        "Bai. Energia orriak zure gailuen azken benetako potentzia-irakurketak CSV edo JSON fitxategi gisa esporta ditzake. NEXUS-ek benetan potentzia jakinarazten duten gailuen datuak bakarrik ditu; bat ere parekatuta ez badago, ez dago esportatzeko ezer."
+        "Bai. Ezarpenetan gorde babeskopia eta kargatu beste gailuan. Gailuen pasahitzak ez daude fitxategian, berriro idatzi behar dira."
       ],
       [
         "Zergatik ohartarazten dit Windowsek instalatzailea exekutatzean?",
-        ".exe deskarga zuzena oraindik ez dago ziurtagiri komertzial batekin sinatuta, beraz SmartScreenek “argitaratzaile ezezaguna” erakutsi dezake. Fitxategia exekutatu aurretik deskargen atalean zerrendatutako egiaztatze-baturekin alderatu dezakezu. Gure kode-sinaduraren politika webguneko oinean dago estekatuta."
+        "Oraindik ez dugu ordainpeko sinadura-ziurtagiririk; horregatik Windows-ek „argitaratzaile ezezaguna“ erakuts dezake. Deskargatu gune honetatik bakarrik."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const eu = {
     "lead": "Plataforma independentea, tokiko-lehenengo etxe adimenduna, abiadura, pribatutasun absolutua eta benetako hardware-jabetzarako diseinatua. Zure gailuekin zuzenean zure etxeko sarean hitz eginez, NEXUS-ek betiko ezabatzen du hodeiaren mendekotasuna.",
     "manifesto": {
       "heading": "Zergatik eraiki dugun NEXUS",
-      "text": "Etxe adimenaren industria modernoak bide okerra hartu zuen. Ekosistema jabedunek etxe-jabeak derrigorrezko harpidetzetara, hodeiaren mendeko atzerapenera eta telemetria bidezko jarraipen intrusibora behartu zituzten. Zure interneteko konexioa erortzen denean, zure egongelako etengailuak ez luke funtzionatzeari utzi behar. NEXUS eraiki dugu uste dugulako zure etxea zure santutegia dela: zure oin-planoa, zure kamerek dituzten egoerak eta zure eguneroko familia-errutinak zure hardware propioan egon behar dute bakarrik."
+      "text": "Etxe adimenduneko produktu asko internetik gabe gelditzen dira, harpidetza eskatzen dute eta etxeko datuak beren zerbitzarietara bidaltzen dituzte. Argi bat pizteko ez luke internetik behar. NEXUS egin dugu kontrola eta datuak zurekin gera daitezen."
     },
     "pillars": [
       {
         "title": "Tokiko-lehenengo abiadura",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Aginduak zuzenean gailura doaz. Ez duzu urruneko zerbitzaririk itxaron behar."
       },
       {
         "title": "Pribatutasun konpromisorik gabea",
-        "desc": "Analitika-telemetriarik ez, portaera-profilik ez, eta zure errutina pribatuen salmentarik ez. Kontu bat behar da; zure konfigurazioa errenkada-mailako babesa duen zure kontuko errenkadan gordetzen da. Gailuen komandoak zure LANean geratzen dira oraindik."
+        "desc": "Zure ohiturak ez dira saltzen ez publizitaterako erabiltzen. Aginduak etxean geratzen dira; kontuak pantailak bat etortzeko behar dena baino ez du gordetzen."
       },
       {
         "title": "Fabrikatzailearen mendekotasunik ez",
         "desc": "Protokolo lokal irekiak lehenik: Shelly, Philips Hue, ESPHome, Tasmota eta WLEDk zuzenean erantzuten diote NEXUS-i, eta beste guztia zure Home Assistant zerbitzariaren bidez batzen da fabrikatzailearen hodei baten ordez."
       },
       {
-        "title": "SaaS zintzoa eta jasangarria",
+        "title": "Irekia eta zintzoa",
         "desc": "Etxe adimenaren oinarrizko kudeaketa guztiz doakoa eta mugagabea da betiko. NEXUS+ NEXUS AI plana da eta hodeiko erabilera hori estaltzen laguntzen du."
       }
     ],
@@ -336,12 +324,12 @@ export const eu = {
         {
           "icon": "layers",
           "title": "Mahaigaina",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Windows, macOS eta Linux programa atzeko planoan dabil eta programatutako lanak egiten ditu. Mac bertsioa sinatu gabe dago eta abisua ager daiteke."
         },
         {
           "icon": "wifi",
           "title": "Telefonoa",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Android aplikazioak etxeko gailu berberak erakusten ditu. App Store-n ez dago iPhone aplikaziorik."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const eu = {
     "linksTitle": "Esteka praktikoak"
   },
   "footer": {
-    "tagline": "Kontrolatu etxe adimendun osoa zuzenean sare lokaletik, fabrikatzaile bakar bati lotu gabe. Gailuen aginduak zure LANean geratzen dira.",
+    "tagline": "Kudeatu etxea leku bakar batetik. Aginduak zuzenean gailuetara doaz etxeko sarearen bidez.",
     "product": "Produktua",
     "productLinks": [
       [

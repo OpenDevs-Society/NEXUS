@@ -43,8 +43,8 @@ writeFileSync(
   join(dir, `${id}.locale.en-US.yaml`),
   schema("defaultLocale") +
     head("locale") +
-    "Publisher: Enard52\nPublisherUrl: https://github.com/Enard52\nPackageName: NEXUS\n" +
-    "PackageUrl: https://github.com/Enard52/NEXUS\nLicense: See repository\n" +
+    "Publisher: Enard52\nPublisherUrl: https://github.com/OpenDevs-Society\nPackageName: NEXUS\n" +
+    "PackageUrl: https://nexus-smarthome.pages.dev/\nLicense: Apache-2.0\n" +
     "ShortDescription: Local-first smart home control with no hub and no vendor cloud.\n" +
     "ManifestType: defaultLocale\nManifestVersion: 1.6.0\n",
 );

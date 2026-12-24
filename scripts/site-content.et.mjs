@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const et = {
   "title": "NEXUS — Sinu nutikodu, mida juhid oma kodivõrgus",
   "ogImageAlt": "NEXUS nutikodu ökosüsteem arvutis ja mobiilis",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Juhtige nutiseadmeid ühest rakendusest. Käsud lähevad koduvõrgu kaudu otse seadmetesse. Tasuta Windowsile, macOS-ile, Linuxile ja Androidile.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const et = {
     "eyebrow": "Kohalikku võrku eelistav nutikodu",
     "h1a": "Sinu kodu.",
     "h1b": "Vaikselt sinu kontrolli all.",
-    "lead": "Üks ühtne süsteem valgustitele, kliimale, ruloodele ja anduritele — suhtleb otse sinu kohtvõrgu seadmetega. Kiired automaatikad, reaalajas võimsuse mõõtmine ja juhtimine, mis jääb sinu kohtvõrku.",
+    "lead": "Valgustid, kliima, kardinad ja andurid ühes rakenduses. Käsud lähevad koduvõrgu kaudu otse seadmetesse: kiiresti ja internetita.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const et = {
     ]
   },
   "features": {
-    "heading": "Võimas taristu. Vaevatu juhtimine.",
+    "heading": "Kiire, lihtne ja teie käes.",
     "lead": "Iga seadme olek, elektritarbimise näit ja automatiseeritud stseen töötab otse sinu kohtvõrgus, ilma väliste pilvesõltuvusteta.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const et = {
       [
         "wifi",
         "Kohtvõrgu kiirus",
-        "Otseside kohtvõrgus HTTP, TCP ja UDP kaudu rubriigis Integratsioonid loetletud kaubamärkidega. Käsutee ei läbi pilve."
+        "Käsk läheb otse seadmesse, mitte interneti kaudu. Puudutate ja juhtubki."
       ],
       [
         "lock",
         "Privaatsus juba disainis",
-        "Sinu kodu seadistus ja seadmete telemeetria jäävad sinu enda riistvarasse. NEXUS-i kasutamiseks on vaja kontot; see salvestab sinu seadistuse sinu enda reale reataseme juurdepääsukontrolli all. Seadmete käsud liiguvad endiselt üle sinu kohtvõrgu."
+        "Käsud ei lahku kodust. Konto hoiab ekraanid ühesugused ja teised kasutajad selle sisu ei näe."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const et = {
       ],
       [
         "layers",
-        "Avatud kohalikud protokollid",
-        "Otsesed liidesed suhtlevad sinu kohtvõrgus. Matter ja Zigbee liituvad sinu enda Home Assistant serveri kaudu — rubriik Integratsioonid näitab, mis on otse ja mis sillatud."
+        "Töötab paljude tootjatega",
+        "Toetatud tootjad ühenduvad otse. Kui kasutate Home Assistanti, saate selle kaudu lisada teisi seadmeid."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const et = {
     "lead": "Tasuta kohalikud protokollid esikohal. Kõik, millel pole otsest liidest, töötab ikkagi Home Assistant silla kaudu.",
     "groups": [
       [
-        "Kohalik HTTP — igal platvormil",
+        "Arvutis ja telefonis",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const et = {
         "period": "alati",
         "features": [
           "Piiramatu arv seadmeid ja ruume kõigi toetatud kohalike protokollidega",
-          "Null pilvesõltuvust: töötab kohapeal sinu enda kohtvõrgus",
+          "Töötab kodus ka internetita",
           "30 NEXUS AI käsku ja seadmetoimingut päevas",
           "Ajastatud kohalikud automatiseeringud ja oma stseenid",
           "Mitme seadme kontosünkroonimine (ruumid, seadmed, stseenid)",
@@ -200,7 +200,7 @@ export const et = {
   },
   "downloads": {
     "heading": "Natiivne igal töölaual. Koduselt tunnete telefonis.",
-    "lead": "Alati tasuta. Iga paigaldaja tuleb avaldatud SHA-256 kontrollsummaga, et saaksid paigaldatavat kontrollida.",
+    "lead": "Kõik on tasuta. Valige oma seadmele sobiv versioon.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const et = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Otse alla laaditud Windowsi .exe ja macOS-i .dmg/.zip ei ole allkirjastatud, seetõttu võib Windows SmartScreen või macOS Gatekeeper kuvada hoiatuse — allalaadimisi saad kontrollida avaldatud SHA-256 kontrollsummadega."
+    "smartScreenNote": "Windows ja Mac võivad hoiatada „tundmatu arendaja“ eest, sest meil pole veel tasulist allkirjastamise sertifikaati. Laadige alla ainult sellelt saidilt."
   },
   "faq": {
     "heading": "Olulised küsimused, vastatud.",
     "items": [
       [
-        "Kas NEXUS töötab täielikult minu kohtvõrgus?",
-        "Jah. NEXUS põhineb rangelt kohalikul arhitektuuril. Sinu seadmeid, tube, stseene ja andurite andmeid töödeldakse otse sinu kodusel riistvaral. Toetatud seadmekäsud liiguvad sinu kohtvõrgus, mitte tootja pilves. Sisselogimine sünkroonib seaded turvaliselt kõigil ekraanidel."
+        "Kas mu kodu töötab internetita?",
+        "Jah. Valgustid, stseenid ja ajastatud ülesanded töötavad koduvõrgus edasi. Internetti vajavad ainult konto sünkroonimine ja tehisaru."
       ],
       [
         "Kas pean NEXUS-i paigaldama või töötab see brauseris?",
-        "Paigalda töölauaprogramm (Windows või Linux) või Androidi rakendus. NEXUS-i brauserirakendusena ei pakuta. Seadmete käsud liiguvad üle sinu enda kohtvõrgu. Shelly, Philips Hue, ESPHome, Tasmota, WLED ja Home Assistant kasutavad kohalikku HTTP-d nii töölauaprogrammis kui ka Androidis. TP-Link Kasa ja Yeelight vajavad toort TCP-d, seega töötavad need töölauaprogrammis. See sait on mõeldud konto, allalaadimiste ja arvelduse jaoks."
+        "See tuleb paigaldada: programm Windowsile, macOS-ile ja Linuxile või rakendus Androidile. Brauseriversiooni pole."
       ],
       [
         "Mida NEXUS+ plaan lisab?",
@@ -259,16 +259,12 @@ export const et = {
         "E-posti aadressile, mida kasutasid kassas. Logi enne maksmist sellel saidil või rakenduses sisse: siis avaneb kassa sinu konto e-posti aadressiga eeltäidetuna ja tellimus kuvatakse igal seadmel, kuhu sisse logid. NEXUS+ ei saa osta ilma kontota. Kui maksad mõne muu e-posti aadressiga, salvestatakse tellimus selle aadressi alla ega ilmu sinu kontole enne, kui logid sisse selle aadressiga."
       ],
       [
-        "Kuidas automatiseeringud ja ajastatud reeglid töötavad?",
-        "NEXUS-i automatiseerimismootor hindab sinu ajakavasid ja sensorireegleid seadmes, mida hoiad töös — töölauarakendus jääb süsteemisalve ja töötab ööpäevaringselt, nii et valgustuse, energia ja turvalisuse rutiinid ei oota kunagi pilve. Telefonist käivitatud stseenid ja taimerid rakenduvad kohe üle sinu kohtvõrgu. Uued sündmused jõuavad teavituskanalitesse, mille lubad lehel Kohesed teavitused: rakendusesisene riba, süsteemiteavitused, ntfy, Telegram või sinu enda HTTPS-veebikonks."
-      ],
-      [
         "Milliseid seadmeid ja ökosüsteeme toetatakse?",
-        "NEXUS räägib iga seadme enda kohalikku protokolli: Shelly (Gen1 ja Gen2+), Tasmota, WLED, ESPHome, Philips Hue ja Home Assistant kohaliku HTTP kaudu igal platvormil, lisaks TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY mode) ja Wake-on-LAN kohalikus võrgus töölauarakenduses, ilma konto või võtmeta. Kõik muu — Matter- või Zigbee-seadmed — liitub sinu enda Home Assistant serveri kaudu, mida NEXUS käsitleb ühe kohaliku sõlmena. Kohalik IP-avastus seob seadmed kohe, ilma tootja pilveta vahel."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue ja Home Assistant; arvutis ka TP-Link Kasa, Yeelight, WiZ ja Wake-on-LAN. Matteri ja Zigbee seadmed ühenduvad Home Assistanti kaudu. Kõiki mudeleid pole proovitud."
       ],
       [
         "Kuidas turvakaamerad ja sensorid integreeritakse?",
-        "NEXUS koondab sinu turvakaamerad, liikumisandurid ja sissepääsusensorid ühte keskset turvapaneeli. Saad automatiseerida privaatsusrežiime, aktiveerida valverutiine kodust lahkudes ning näha igat liikumis- või kontaktisündmust rakenduses — ja ka sinu lubatud teavituskanalites (süsteemiteavitused, ntfy, Telegram või sinu enda veebikonks)."
+        "Toetatud liikumis- ja ukseandurid saavad saata teavitusi. Kaamerate otsepilti veel pole."
       ],
       [
         "Kas saan NEXUS+ igal ajal tühistada?",
@@ -276,31 +272,23 @@ export const et = {
       ],
       [
         "Kas saan oma kodu juhtida, kui olen eemal?",
-        "Mitte NEXUS-i pilve kaudu: NEXUS suhtleb sinu seadmetega otse sinu kodu võrgus ja releed pole. Väljastpoolt ligipääsuks ühenda oma telefon või sülearvuti koduvõrku VPN-iga, näiteks Tailscale (alamvõrgu ruuter) või WireGuard sinu ruuteris; seejärel töötab NEXUS täpselt nagu kodus. NEXUS-il pole veel sõlme aadressi seadet, seega peab VPN muutma sinu kohaliku aadressivahemiku ligipääsetavaks ning uute seadmete skannimine töötab ainult koduvõrgus. Ära kunagi tee seadet portide edastamisega internetis kättesaadavaks. Samm-sammuline juhend on repositooriumis failis docs/REMOTE-ACCESS.md."
+        "Otse mitte: NEXUS töötab koduvõrgus. Väljast ühendumiseks on vaja VPN-i. Ärge kunagi avage seadmeid otse internetti."
       ],
       [
         "Kas on olemas iPhone'i versioon?",
-        "App Store'i rakendust pole, sest NEXUS ei kasuta tasulist Apple Developeri kontot. Macis ja tasuta Apple ID-ga saad selle oma iPhone'ile ise ehitada (juhend: docs/IOS-BUILD.md) ning väljalaskega võib kaasas olla ka allkirjastamata IPA, mille AltStore või Sideloadly sulle allkirjastada saab; seda teed pole päris iPhone'il veel kontrollitud. Tasuta Apple ID korral aegub rakendus 7 päeva pärast ning iOS-is pole teavitused saadaval, kui rakendus on suletud. Kodu sõlm on endiselt töölauarakendus; iPhone on klient."
-      ],
-      [
-        "Minu seadet pole nimekirjas. Mida teha?",
-        "NEXUS toetab ainult seadmeid dokumenteeritud kohaliku protokolliga; ainult pilvega seadmeid ei toetata, sest NEXUS ei suhtle kunagi tootja pilvega. Ühilduvusnimekiri (docs/COMPATIBILITY.md) sisaldab ka Sonoff DIY-režiimis, WiZ, LIFX, Govee (LAN) ja Wake-on-LAN. Igaühel neist on automatiseeritud protokollitestid, kuid mudel loetakse kontrollituks alles siis, kui keegi teatab, et see töötas päris seadmel. Kirjuta meile selle saidi kontaktivormi kaudu (vali „New Device / Connector Request“) või e-kirjaga: kaubamärk ja mudel, mida ootasid ja mis juhtus. Teade, et mudel töötas sinu päris seadmel, märgib selle kontrollituks; ära lisa kunagi paroole, kohalikke võtmeid ega tunnuseid."
+        "App Store’is rakendust pole. Ise iPhone’i paigaldamiseks on vaja Maci ja tehnilisi teadmisi ning seda pole veel proovitud."
       ],
       [
         "Kas mul on kontot vaja? Mis juhtub, kui server on maas?",
-        "Jah: NEXUS-i avamiseks logid korra sisse tasuta e-posti kontoga. Pärast seda toimub seadmete juhtimine ja automatiseeringute käitamine sinu enda võrgus ning töötab edasi ka ilma internetita. Konto lisab sünkroonimise seadmete vahel, Family plaani ja tehisintellekti assistendi, mis kasutavad piiranguga tasuta pilveteenuseid. Kui mõni neist pole saadaval, näiteks kui tasuta Supabase'i projekt on umbes nädala tegevusetuse järel peatatud, ütlevad pilveekraanid, et server pole kättesaadav, selle asemel et midagi salvestatuna näidata; seadmed, automatiseeringud ja süsteemisalv töötavad edasi. Kui AI kvoot või teenus on ammendatud, ütleb assistent, et ei saanud vastata."
+        "Jah, tasuta e-posti konto. Kui meie server ei tööta, töötavad seadmed kodus edasi; peatuvad ainult sünkroonimine, Pere ja tehisaru."
       ],
       [
         "Kas saan oma seaded varundada ja teise seadmesse tõsta?",
-        "Jah. Seadetes on varunduse jaotis, kus saad oma seaded ja automatiseeringud JSON-faili eksportida ning teisel seadmel või uuesti paigaldamise järel importida. Paroolid, tunnused ja kohalikud võtmed eemaldatakse failis seotud seadmete loendist, seega sisesta need pärast taastamist uuesti. Hoia varundusfail privaatsena."
-      ],
-      [
-        "Kas saan oma energiaandmeid eksportida?",
-        "Jah. Energialeht saab eksportida sinu seadmete viimased päris võimsusnäidud CSV- või JSON-failina. NEXUS-il on andmeid ainult seadmete kohta, mis tegelikult võimsust teatavad; kui ühtegi pole seotud, pole midagi eksportida."
+        "Jah. Salvestage seadetes varukoopia ja laadige see teises seadmes. Seadmete paroole failis pole, seega sisestage need uuesti."
       ],
       [
         "Miks Windows paigaldaja käivitamisel hoiatab?",
-        "Otse allalaaditav .exe pole veel kommertssertifikaadiga allkirjastatud, seega võib SmartScreen näidata „tundmatu avaldaja“. Enne käivitamist saad faili võrrelda allalaadimiste jaotises loetletud kontrollsummadega. Meie koodiallkirjastamise poliitika link on saidi jaluses."
+        "Meil pole veel tasulist allkirjastamise sertifikaati, seega võib Windows näidata „tundmatu väljaandja“. Laadige alla ainult sellelt saidilt."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const et = {
     "lead": "Sõltumatu, kohalikku võrku eelistav nutikodu platvorm, mis on loodud kiiruse, täieliku privaatsuse ja tõelise riistvaraomandi jaoks. Suheldes seadmetega otse sinu enda koduvõrgus, kaotab NEXUS pilvesõltuvuse igaveseks.",
     "manifesto": {
       "heading": "Miks me NEXUS-i ehitasime",
-      "text": "Tänapäeva nutikodutööstus keeras valele teele. Suletud ökosüsteemid sundisid koduomanikke kohustuslikesse tellimustesse, pilvest sõltuvasse viivitusse ja pealetükkivasse telemeetria jälgimisse. Kui sinu internetiühendus katkeb, ei tohiks sinu elutoa lüliti töötamist lõpetada. Ehitasime NEXUS-i, sest usume, et sinu kodu on sinu pelgupaik: sinu põrandaplaan, kaamerate olekud ja pere igapäevased rutiinid kuuluvad rangelt sinu enda riistvarasse."
+      "text": "Paljud nutitooted lakkavad internetita töötamast, nõuavad tellimust ja saadavad kodu andmeid oma serveritesse. Valguse süütamiseks ei peaks internetti vaja olema. Tegime NEXUSe, et juhtimine ja andmed jääksid teile."
     },
     "pillars": [
       {
         "title": "Kohalik kiirus",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Käsud lähevad otse seadmesse. Kauget serverit pole vaja oodata."
       },
       {
         "title": "Kompromissitu privaatsus",
-        "desc": "Ei mingit analüütilist telemeetriat, käitumisprofiilide koostamist ega sinu privaatsete rutiinide müüki. Konto on nõutav; sinu seadistus salvestatakse sinu enda reataseme kaitsega konto reale. Seadmete käsud jäävad endiselt sinu kohtvõrku."
+        "desc": "Teie harjumusi ei müüda ega kasutata reklaamiks. Käsud jäävad koju; konto hoiab ainult seda, mida on vaja ekraanide ühtsuseks."
       },
       {
         "title": "Ei mingit tootjasõltuvust",
         "desc": "Avatud kohalikud protokollid esikohal: Shelly, Philips Hue, ESPHome, Tasmota ja WLED vastavad NEXUS-ile otse ning kõik muu liitub sinu enda Home Assistant serveri kaudu tootja pilve asemel."
       },
       {
-        "title": "Aus ja jätkusuutlik SaaS",
+        "title": "Avatud ja aus",
         "desc": "Nutikodu põhihaldus on täiesti tasuta ja piiramatu igavesti. NEXUS+ on NEXUS AI plaan ja aitab katta selle pilvekasutuse."
       }
     ],
@@ -336,12 +324,12 @@ export const et = {
         {
           "icon": "layers",
           "title": "Töölaud",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Windowsi, macOS-i ja Linuxi programm töötab taustal ja täidab ajastatud ülesandeid. Maci versioon on allkirjata ja võib näidata hoiatust."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Androidi rakendus näitab samu kodu seadmeid. App Store’is iPhone’i rakendust pole."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const et = {
     "linksTitle": "Kasulikud lingid"
   },
   "footer": {
-    "tagline": "Juhi kogu nutikodu otse kohtvõrgu kaudu — ilma tootja külge aheldamata. Seadmekäsud jäävad sinu kohtvõrku.",
+    "tagline": "Hallake kodu ühest kohast. Käsud lähevad koduvõrgu kaudu otse seadmetesse.",
     "product": "Toode",
     "productLinks": [
       [

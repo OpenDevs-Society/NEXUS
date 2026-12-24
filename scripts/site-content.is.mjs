@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const is = {
   "title": "NEXUS — Snjallheimilið þitt, stjórnað á eigin neti",
   "ogImageAlt": "NEXUS snjallheimilisumhverfi á tölvu og farsíma",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Stjórnaðu snjalltækjum úr einu forriti. Skipanir fara beint í tækin um heimanetið. Ókeypis fyrir Windows, macOS, Linux og Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const is = {
     "eyebrow": "Staðbundið snjallheimili",
     "h1a": "Heimilífið þitt.",
     "h1b": "Þegjandi innan stjórnar þinnar.",
-    "lead": "Eitt sameinað kerfi fyrir ljós, hitastýringu, gardínur og skynjara — talar beint við tækin á þínu eigin staðarneti. Hraðar sjálfvirkniaðgerðir, rauntímamæling á orkunotkun og stýring sem helst á staðarnetinu.",
+    "lead": "Ljós, hitastýring, gluggatjöld og skynjarar í einu forriti. Skipanir fara beint í tækin um heimanetið: hratt og án nets.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const is = {
     ]
   },
   "features": {
-    "heading": "Öflug innviði. Einföld stjórn.",
+    "heading": "Hratt, einfalt og þitt.",
     "lead": "Hver ástand tækis, orkumæling og sjálfvirk atburðarrás keyrir beint yfir staðarnetið þitt án ytri skýjaðstoðar.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const is = {
       [
         "wifi",
         "Staðnetshraði",
-        "Bein LAN-samskipti yfir HTTP, TCP og UDP við vörumerkin sem eru talin upp undir Samþættingar. Engin ský-hop í skipanaleiðinni."
+        "Skipunin fer beint í tækið, ekki um internetið. Ýttu og það gerist."
       ],
       [
         "lock",
         "Persónuvernd eftir hönnun",
-        "Stillingar heimilisins þíns og tækjagögn verða áfram á staðbundnum búnaði þínum. Þörf er á að búa til reikning til að nota NEXUS; hann geymir uppsetninguna þína í þínum eigin röð undir aðgangsstýringu á röð, Device commands fara enn yfir LAN-netið þitt."
+        "Skipanir fara ekki út af heimilinu. Aðgangur heldur skjánum eins og aðrir notendur sjá ekki innihaldið."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const is = {
       ],
       [
         "layers",
-        "Opnir staðbundnir prófílar",
-        "Beinir tenglar tala á LAN-netinu þínu. Matter og Zigbee tengjast í gegnum þinn eigin Home Assistant netþjón — Hluti Samruna listar hvað er bein tenging og hvað er tengt í gegnum brú."
+        "Virkar með mörgum merkjum",
+        "Studd merki tengjast beint. Ef þú notar Home Assistant geturðu bætt við fleiri tækjum í gegnum það."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const is = {
     "lead": "Ókeypis, staðbundin samskiptareglur fyrst. Allt sem hefur ekki beinan tengil virkar samt í gegnum Home Assistant brýrinn.",
     "groups": [
       [
-        "Staðbundið HTTP — á öllum kerfum",
+        "Í tölvu og síma",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const is = {
         "period": "forever",
         "features": [
           "Ótakmörkuð tæki og herbergi í öllum studdum staðbundnum samskiptareglum",
-          "Engin skýjaráð: keyrir staðbundið á eigin staðneti",
+          "Virkar heima þótt netið vanti",
           "30 daglegar NEXUS AI skipanir & tæki aðgerðir",
           "Skipulagðar staðbundnar sjálfvirkni og sérsniðnar senur",
           "Samstilling reikninga milli margra tækja (herbergi, tæki, senur)",
@@ -200,7 +200,7 @@ export const is = {
   },
   "downloads": {
     "heading": "Innbyggt í öllum borðtölvum. Hjá þér á símanum.",
-    "lead": "Alltaf ókeypis. Hver uppsetningarpakki kemur með birtri SHA-256 tékklisti svo þú getir staðfest hvað þú setur upp.",
+    "lead": "Allt er ókeypis. Veldu útgáfu fyrir þitt tæki.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const is = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows .exe og macOS .dmg/.zip skrárnar sem sóttar eru beint eru óundirritaðar, svo Windows SmartScreen eða macOS Gatekeeper gætu sýnt viðvörun — þú getur sannreynt niðurhalið með birtum SHA-256 gátsummum."
+    "smartScreenNote": "Windows og Mac geta varað við „óþekktum þróunaraðila“ þar sem við eigum ekki enn keypt undirritunarskírteini. Sæktu aðeins af þessum vef."
   },
   "faq": {
     "heading": "Mikilvæg spurning, svarað.",
     "items": [
       [
-        "Starfar NEXUS alfarið á mínu staðarneti?",
-        "Já. NEXUS byggir á stranglega staðbundinni högun. Tækin þín, herbergin, senurnar og skynjaragögnin eru unnin beint á þínum eigin búnaði heima. Skipanir til studdra tækja fara um staðarnetið þitt en ekki ský framleiðanda. Innskráning samstillir stillingarnar þínar á öruggan hátt á öllum skjám."
+        "Virkar heimilið án nets?",
+        "Já. Ljós, senur og tímasett verk halda áfram á heimanetinu. Aðeins samstilling aðgangs og gervigreind þurfa internet."
       ],
       [
         "Þarftu að setja upp NEXUS, eða keyrir það í vafranum?",
-        "Settu upp skrifborðsforritið (Windows eða Linux) eða Android-forritið. NEXUS er ekki í boði sem vafraforrit. Tækniforritaskipanir fara yfir þitt eigið staðarnet. Shelly, Philips Hue, ESPHome, Tasmota, WLED og Home Assistant nota staðbundið HTTP í skrifborðsforritinu og á Android. TP-Link Kasa og Yeelight þurfa hráan TCP, svo þau keyra í skrifborðsforritinu. Þessi síða er fyrir reikninginn, niðurhal og greiðslur."
+        "Það þarf að setja upp: forrit fyrir Windows, macOS og Linux eða app fyrir Android. Engin vafraútgáfa er til."
       ],
       [
         "Hvað bætir NEXUS+ áætlunin?",
@@ -259,16 +259,12 @@ export const is = {
         "Netfangið sem notað er við afgreiðslu. Skráðu þig inn á þessum vef eða í appinu áður en þú greiðir: afgreiðsla opnast þá með netfangið í reikningnum þínum fyllt út, og áskriftin birtist á öllum tækjum sem þú skráir þig inn á. NEXUS+ er ekki hægt að kaupa án reiknings. Ef þú greiðir með öðru netfangi, þá er áskriftin geymd undir því netfangi og mun ekki birtast á reikningnum þínum fyrr en þú skráir þig inn með því."
       ],
       [
-        "Hvernig keyra sjálfvirknir og fyrirfram skipulagðar reglur?",
-        "NEXUS sjálfvirknivélin metur áætlanir þínar og skynjarareglur á tækinu sem þú heldur gangandi — skjáborðsforritið situr í kerfistrennu og keyrir allan sólarhringinn, svo ljós, orku- og öryggisrútínur þurfa aldrei að bíða eftir skýinu. Atriði og tímastillir sem kveikt er á frá símanum þínum gilda strax yfir LAN-netinu þínu. Ný atvik berast á tilkynningarrásirnar sem þú virkjar á síðu Samtímatilkynninga: stikuna í forritinu, kerfistilkynningar, ntfy, Telegram eða þinn eigin HTTPS vefkrækju."
-      ],
-      [
         "Hvaða tæki og vistkerfi eru studd?",
-        "NEXUS talar hvert tæki með eigin staðbundna samskiptareglum: Shelly (Gen1 og Gen2+), Tasmota, WLED, ESPHome, Philips Hue og Home Assistant yfir staðbundnu HTTP á hverri vettvang, auk TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY hamur) og Wake-on-LAN yfir staðnetið í skjáborðsforritinu, án reiknings eða lykils. Allt annað — Matter eða Zigbee tæki — tengist í gegnum þinn eigin Home Assistant netþjón, sem NEXUS tekur sem einn staðbundinn miðstöð. Staðbundin IP-uppgötvun tengir tæki samstundis, án ský þjónustu seljanda á milli. Hvernig eru öryggismyndavélar og skynjarar samþætt?"
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue og Home Assistant; í tölvu einnig TP-Link Kasa, Yeelight, WiZ og Wake-on-LAN. Matter- og Zigbee-tæki tengjast um Home Assistant. Ekki hafa allar gerðir verið prófaðar."
       ],
       [
         "Hvernig eru öryggismyndavélar og skynjarar samþættir?",
-        "NEXUS sameinar öryggismyndavélar þínar, hreyfiskynjara og inngangs-skynjara í miðlægt öryggisstjórnborð. Þú getur sjálfvirkt stillt persónuverndarham, virkjað eftirlitsvenjur þegar þú ferð úr húsi og séð alla hreyfingu eða snertiatburð í forritinu – auk á tilkynningarrásum sem þú virkjar (kerfistilkynningar, ntfy, Telegram eða eigin webhook)."
+        "Studdir hreyfi- og hurðaskynjarar geta sent tilkynningar. Bein myndútsending úr myndavélum er ekki komin."
       ],
       [
         "Get ég hætt við NEXUS+ hvenær sem er?",
@@ -276,31 +272,23 @@ export const is = {
       ],
       [
         "Get ég stjórnað heimilinu mínu þegar ég er fjarverandi?",
-        "Ekki í gegnum NEXUS ský: NEXUS talar beint við tækin þín á heimanetinu og hefur enga millilið. Til að ná til þess utan heimilisins, settu símann eða fartölvuna þína á heimanetið með VPN eins og Tailscale (subnet router) eða WireGuard á leiðarvini þínum; þá virkar NEXUS nákvæmlega eins og heima. NEXUS hefur enn enga stillingu fyrir hub-tölu, svo VPN þarf að gera innlenda netfangasvið þitt aðgengilegt, og skönnun fyrir nýjum tækjum virkar aðeins á heimanetinu. Aldrei sýna tæki á internetinu með port forwarding. Skref-fyrir-skref leiðbeiningarnar eru í docs/REMOTE-ACCESS.md í geymslunni."
+        "Ekki beint: NEXUS virkar á heimanetinu. Til að tengjast utan frá þarf VPN. Opnaðu tækin aldrei beint út á internetið."
       ],
       [
         "Er til iPhone útgáfa?",
-        "Það er engin App Store app, því NEXUS notar ekki greiddan Apple Developer reikning. Með Mac og ókeypis Apple ID geturðu búið það til fyrir eigin iPhone (leiðbeining: docs/IOS-BUILD.md), og útgáfa gæti einnig fylgt ósignuðu IPA sem AltStore eða Sideloadly geta undirritað fyrir þig; sú leið hefur ekki enn verið staðfest á raunverulegum iPhone. Ókeypis Apple ID rennur út eftir 7 daga, og tilkynningar meðan appið er lokað eru ekki fáanlegar á iOS. Heimahubbarinn er enn skrifborðsforritið; iPhone er viðskiptavinur."
-      ],
-      [
-        "Tækið mitt er ekki á listanum. Hvað get ég gert?",
-        "NEXUS styður aðeins tæki með skjalfest staðbundið samskiptaregluflæði; skýjatæki ein og sér eru ekki studd vegna þess að NEXUS talar aldrei við ský seljanda. Samhæfnislistinn (docs/COMPATIBILITY.md) inniheldur einnig Sonoff í DIY-ham, WiZ, LIFX, Govee (LAN) og Wake-on-LAN. Hvert þessara hefur sjálfvirkar prófanir prótókols, en líkan telst staðfest aðeins þegar einhver tilkynnir að það hafi virkað á raunverulegu tæki. Skrifaðu til okkar í gegnum tengingareyðublað á þessari síðu (veldu „New Device / Connector Request“) eða með tölvupósti: vörumerki og líkan, hvað þú bjóst við og hvað gerðist. Að segja okkur að líkan hafi virkað á raunverulegu tæki þínu er það sem staðfestir það; aldrei setja inn lykilorð, staðbundna lykla eða tákna."
+        "Ekkert forrit er í App Store. Að setja það sjálf(ur) upp á iPhone krefst Mac og tækniþekkingar og hefur ekki verið prófað."
       ],
       [
         "Þarf ég að hafa aðgang? Hvað gerist ef netþjónninn er niðri?",
-        "Já: þú skráir þig inn einu sinni með ókeypis netpóstfangi til að opna NEXUS. Eftir það fer stjórnun tækja og keyrsla sjálfvirkra aðgerða fram á þínu eigin neti og heldur áfram að virka án internets. Reikningurinn bætir samstillingu yfir tækin þín, Fjölskylduna og AI-aðstoðarann, sem nota ókeypis skýjaþjónustu með takmörkunum. Þegar ein af þessum þjónustum er ekki tiltæk, til dæmis þegar ókeypis Supabase verkefnið hefur verið stilstillt eftir um viku án virkni, segja skýjaskjáirnir að netþjónninn sé ekki náanlegur í stað þess að sýna eitthvað sem vistað; tækin, sjálfvirku aðgerðirnar og stýritáknið halda áfram að virka. Ef AI-kvóti eða þjónusta er fullnýtt, segir aðstoðarinn að hann gæti ekki svarað."
+        "Já, ókeypis netfangsaðgang. Ef netþjónninn okkar liggur niðri virka tækin áfram heima; aðeins samstilling, Fjölskylda og gervigreind stöðvast."
       ],
       [
         "Get ég tekið afrit af stillingum mínum og flutt þær yfir á annan búnað?",
-        "Já. Í stillingum er afritahluti þar sem þú getur flutt út stillingar og sjálfvirkni í JSON-skjal og flutt það inn á annan búnað eða eftir enduruppsetningu. Lykilorð, flýtirit og staðbundin lykla eru fjarlægð af samstilltum búnaði í skránni, svo sláðu þau inn aftur eftir að endurheimt hefur verið framkvæmd. Haltu afritaskránni einkamáli."
-      ],
-      [
-        "Get ég flutt út orkuupplýsingar mínar?",
-        "Já. Orkusíðan getur flutt nýjustu raunverulegu aflmælingarnar frá tækjunum þínum sem CSV- eða JSON-skjal. NEXUS hefur aðeins gögn fyrir tæki sem raunverulega senda afl; ef engin eru tengd er ekkert til að flytja út."
+        "Já. Vistaðu öryggisafrit í Stillingum og hladdu því inn á hinu tækinu. Lykilorð tækja eru ekki í skránni svo þú slærð þau inn aftur."
       ],
       [
         "Hvers vegna varar Windows mig þegar ég keyri uppsetningarskrána?",
-        "Beinni niðurhal .exe er enn ekki undirritað með viðskiptalegri vottun, svo SmartScreen gæti sýnt „óþekktan útgefanda“. Þú getur borið saman skrána við skammtana sem taldir eru upp í niðurhalsdeildinni áður en þú keyrir hana. Stefna okkar um undirritun kóða er tengd frá síðufótinum. Um NEXUS"
+        "Við eigum ekki enn keypt undirritunarskírteini, svo Windows getur sýnt „óþekktur útgefandi“. Sæktu aðeins af þessum vef."
       ]
     ]
   },
@@ -314,18 +302,18 @@ export const is = {
     "pillars": [
       {
         "title": "Staðbundinn hraði",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Skipanir fara beint í tækið. Þú bíður ekki eftir fjarlægum netþjóni."
       },
       {
         "title": "Óbilandi persónuvernd",
-        "desc": "Engin greiningargögn, engin hegðunarprófílun og engin sala á einkarútínum þínum. Reikningur er nauðsynlegur; uppsetningin þín er geymd í þinni eigin röð sem er vernduð á raðstigi. Tækjaskipanir haldast enn á LAN-inu þínu."
+        "desc": "Venjur þínar eru hvorki seldar né notaðar í auglýsingar. Skipanir verða heima; aðgangurinn geymir aðeins það sem þarf til að skjáirnir passi saman."
       },
       {
         "title": "Engin læsing hjá birgjum",
         "desc": "Opnaðu staðbundnar samskiptareglur fyrst: Shelly, Philips Hue, ESPHome, Tasmota og WLED svara NEXUS beint, og allt annað tengist í gegnum þinn eigin Home Assistant netþjón í stað skýja frá birgja."
       },
       {
-        "title": "Heiðarlegt, sjálfbært SaaS",
+        "title": "Opið og heiðarlegt",
         "desc": "Kjarni snjallheimilisumsjónar er algjörlega ókeypis og ótakmarkaður að eilífu. NEXUS+ er NEXUS AI áætlunin og hjálpar til við að standa undir notkun á skýinu."
       }
     ],
@@ -336,12 +324,12 @@ export const is = {
         {
           "icon": "layers",
           "title": "Skrifborð",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Forritið fyrir Windows, macOS og Linux keyrir í bakgrunni og sinnir tímasettum verkum. Mac-útgáfan er óundirrituð og getur sýnt viðvörun."
         },
         {
           "icon": "wifi",
           "title": "Sími",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Android-forritið sýnir sömu tæki heimilisins. Ekkert iPhone-forrit er í App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const is = {
     "linksTitle": "Hagnýt tenglar"
   },
   "footer": {
-    "tagline": "Stjórnaðu öllu snjallheimilinu beint um staðarnetið — án þess að vera bundinn einum framleiðanda. Skipanir til tækja haldast á staðarnetinu.",
+    "tagline": "Stjórnaðu heimilinu frá einum stað. Skipanir fara beint í tækin um heimanetið.",
     "product": "Vara",
     "productLinks": [
       [

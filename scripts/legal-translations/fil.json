@@ -30,7 +30,7 @@
     {
      "h": "Anong data ang pinoproseso namin",
      "ul": [
-      "Account: ang iyong email address at (kung ibinigay) ang iyong pangalan. Sa pag-sign in gamit ang Google, ang email at pangalan ng profile na ibinibigay ng Google. Ang iyong password ay iniimbak lamang bilang one-way hash sa Supabase Auth; hindi namin ito nakikita.",
+      "Account: ang iyong email address at (kung ibinigay) ang iyong pangalan. Sa pag-sign in gamit ang Google, ang email at pangalan ng profile na ibinibigay ng Google. Iniimbak ng aming serbisyo sa pag-sign in (Supabase) ang password mo sa anyong hindi nababasa; hindi namin ito nakikita.",
       "Naka-sync na data ng app (kapag naka-sign in lamang): pangalan at larawan ng profile, mga setting ng tema/wika/unit, mga miyembro ng sambahayan, mga eksena at automation, mga paboritong card, kasaysayan ng chat ng NEXUS AI at bilang ng paggamit, log ng mga kaganapan, kagustuhan sa lokasyon ng tahanan/panahon, at ang listahan ng mga device na idinagdag mo (pangalan, silid, protocol, address sa lokal na network, huling estado).",
       "Subscription (kung binili mo ang NEXUS+): email, plano, katayuan, katapusan ng panahon at Whop membership ID. Ang detalye ng iyong card ay pinoproseso lamang ng Whop at hindi kailanman umaabot sa amin.",
       "Mga mensahe sa suporta: ang iyong email at mensahe kapag sumulat ka sa amin.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "May dalawang bahagi ang NEXUS AI. (1) Ang mga utos sa device (magbukas ng ilaw, magpatakbo ng eksena, magtanong ng status) ay pinoproseso nang lokal sa iyong device at hindi ipinapadala sa cloud. (2) Ang mga mensaheng hindi utos sa device, gaya ng pangkalahatang chat at mga tanong, ay ipinapadala sa Cloudflare Workers AI upang sagutin; isinasama bilang konteksto ang mga pangalan, uri at silid ng iyong mga device. Hindi ipinapadala ang detalye ng iyong account, email at lokasyon. Hindi namin ginagamit ang nilalamang ito sa pagsasanay ng mga modelo ng AI; pinoproseso ito ng Cloudflare upang maibigay ang serbisyo. Kung nais mo, maaari mong gamitin ang mga utos sa device lamang sa chat. Kung naka-sign in ka, nagsi-sync ang kasaysayan ng iyong chat sa iyong account tulad ng iba mong mga setting.",
-      "Voice input: kapag tinapik mo ang mic button sa chat ng NEXUS AI, ginagawang teksto ang iyong pagsasalita. Sa browser (Chrome/Edge), unang ginagamit ang sariling serbisyo ng browser sa pagkilala ng pananalita; kung hindi ito maabot, o sa mga desktop at mobile app, ang maikling recording ay ipinapadala lamang sa Cloudflare Workers AI (Whisper) para isalin sa teksto, hindi iniimbak at hindi sine-save sa iyong account. Inilalagay lamang ang transcript sa input ng chat at hindi ipinapadala kahit saan hanggang sa pindutin mo ang send."
+      "Voice input: kapag tinapik mo ang mic button sa chat ng NEXUS AI, ginagawang teksto ang iyong pagsasalita. Sa browser (Chrome/Edge), unang ginagamit ang sariling serbisyo ng browser sa pagkilala ng pananalita; kung hindi ito maabot, o sa mga desktop at mobile app, ang maikling recording ay ipinapadala lamang sa Cloudflare Workers AI para isalin sa teksto, hindi iniimbak at hindi sine-save sa iyong account. Inilalagay lamang ang transcript sa input ng chat at hindi ipinapadala kahit saan hanggang sa pindutin mo ang send."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Mga cookie at pagsubaybay",
      "p": [
-      "Walang ginagamit na cookie ang aming website at walang analytics o advertising tracker. Iniingatan ng app ang iyong mga setting sa lokal na storage ng iyong device (localStorage)."
+      "Walang ginagamit na cookie ang aming website at walang analytics o advertising tracker. Iniingatan ng app ang iyong mga setting sa lokal na storage ng iyong device."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Seguridad",
      "p": [
-      "Naka-encrypt gamit ang TLS ang mga koneksyon. Ipinapatupad ng database ang row-level na kontrol sa access: ang bawat user ay makakabasa at makakasulat lamang ng sarili nilang data. Walang sistemang lubos na ligtas; inirerekomenda namin ang matibay na password at ang pagpapanatiling napapanahon ng iyong mga device."
+      "Naka-encrypt ang mga koneksyon. Sariling impormasyon lang ang nakikita at nababago ng bawat user. Walang sistemang ganap na ligtas; gumamit ng matibay na password at i-update ang devices."
      ]
     },
     {

@@ -18,8 +18,8 @@ describe("marketing site multi-language generation (Issue #190)", () => {
     const en = getContent("en");
     const tr = getContent("tr");
 
-    expect(en.features.heading).toBe("Powerful infrastructure. Effortless control.");
-    expect(tr.features.heading).toBe("Güçlü yerel altyapı. Zahmetsiz kontrol.");
+    expect(en.features.heading).toBe("Fast, simple and yours.");
+    expect(tr.features.heading).toBe("Hızlı, sade ve senin elinde.");
 
     expect(en.pricing.currencyNote).toBe("Prices in USD");
     expect(tr.pricing.currencyNote).toBe("Fiyatlar TL cinsinden");
@@ -28,14 +28,14 @@ describe("marketing site multi-language generation (Issue #190)", () => {
   it("falls back gracefully to English with USD pricing for any unregistered language", () => {
     const unk = getContent("unregistered");
     // Deep fallback should provide all keys from English
-    expect(unk.features.heading).toBe("Powerful infrastructure. Effortless control.");
+    expect(unk.features.heading).toBe("Fast, simple and yours.");
     expect(unk.pricing.currencyNote).toBe("Prices in USD");
     expect(unk.footer.rights).toContain("All rights reserved");
   });
 
   it("provides translated content for community languages like de", () => {
     const de = getContent("de");
-    expect(de.features.heading).toBe("Leistungsstarke Infrastruktur. Mühelose Steuerung.");
+    expect(de.features.heading).toBe("Schnell, einfach und in deiner Hand.");
   });
 
   it("builds pages for all registered site languages with correct canonical and hreflang tags", () => {

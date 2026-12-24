@@ -30,7 +30,7 @@
     {
      "h": "Na sonraí a phróiseálaimid",
      "ul": [
-      "Cuntas: do sheoladh ríomhphoist agus (más ann dó) d'ainm. Le síniú isteach Google, an ríomhphost agus ainm próifíle a sholáthraíonn Google. Ní stóráiltear do phasfhocal ach mar hais aontreoch in Supabase Auth; ní fheicimid é.",
+      "Cuntas: do sheoladh ríomhphoist agus (más ann dó) d'ainm. Le síniú isteach Google, an ríomhphost agus ainm próifíle a sholáthraíonn Google. Stórálann ár seirbhís síniú isteach (Supabase) do phasfhocal i bhfoirm doléite; ní fheicimid é.",
       "Sonraí aipe sioncronaithe (nuair atá tú sínithe isteach amháin): ainm agus grianghraf próifíle, socruithe téama/teanga/aonad, baill an teaghlaigh, radhairc agus uathoibriú, cártaí is fearr leat, stair comhrá NEXUS AI agus áireamh úsáide, loga imeachtaí, suíomh an bhaile/rogha aimsire agus liosta na bhfeistí a chuir tú leis (ainm, seomra, prótacal, seoladh líonra áitiúil, an staid dheireanach).",
       "Síntiús (má cheannaigh tú NEXUS+): ríomhphost, plean, stádas, deireadh na tréimhse agus ID ballraíochta Whop. Ní phróiseálann ach Whop sonraí do chárta agus ní shroicheann siad muid choíche.",
       "Teachtaireachtaí tacaíochta: do ríomhphost agus do theachtaireacht nuair a scríobhann tú chugainn.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "Tá dhá chuid ag NEXUS AI. (1) Próiseáiltear orduithe feistí (solas a chur ar siúl, radharc a rith, stádas a iarraidh) go háitiúil ar do fheiste agus ní sheoltar chuig an scamall iad. (2) Seoltar teachtaireachtaí nach orduithe feistí iad, amhail comhrá ginearálta agus ceisteanna, chuig Cloudflare Workers AI le freagra a fháil orthu; áirítear ainmneacha, cineálacha agus seomraí do fheistí mar chomhthéacs. Ní sheoltar sonraí do chuntais, do ríomhphost ná do shuíomh. Ní úsáidimid an t-ábhar seo chun samhlacha AI a oiliúint; próiseálann Cloudflare é chun an tseirbhís a sholáthar. Más fearr leat, is féidir leat orduithe feistí amháin a úsáid sa chomhrá. Má tá tú sínithe isteach, sioncronaítear do stair comhrá le do chuntas cosúil le do shocruithe eile.",
-      "Ionchur gutha: nuair a thapálann tú an cnaipe micreafóin i gcomhrá NEXUS AI, déantar do chaint a thiontú ina téacs. I mbrabhsálaí (Chrome/Edge) úsáidtear seirbhís aitheantais cainte an bhrabhsálaí féin ar dtús; mura féidir teagmháil a dhéanamh léi, nó sna haipeanna deisce agus soghluaiste, seoltar an taifeadadh gearr chuig Cloudflare Workers AI (Whisper) amháin lena thras-scríobh, ní stóráiltear é agus ní shábháiltear i do chuntas é. Ní chuirtear an tras-scríbhinn ach isteach i réimse ionchuir an chomhrá agus ní sheoltar áit ar bith í go dtí go mbrúnn tú seol."
+      "Ionchur gutha: nuair a thapálann tú an cnaipe micreafóin i gcomhrá NEXUS AI, déantar do chaint a thiontú ina téacs. I mbrabhsálaí (Chrome/Edge) úsáidtear seirbhís aitheantais cainte an bhrabhsálaí féin ar dtús; mura féidir teagmháil a dhéanamh léi, nó sna haipeanna deisce agus soghluaiste, seoltar an taifeadadh gearr chuig Cloudflare Workers AI amháin lena thras-scríobh, ní stóráiltear é agus ní shábháiltear i do chuntas é. Ní chuirtear an tras-scríbhinn ach isteach i réimse ionchuir an chomhrá agus ní sheoltar áit ar bith í go dtí go mbrúnn tú seol."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Fianáin agus rianú",
      "p": [
-      "Ní úsáideann ár suíomh gréasáin aon fhianáin agus níl aon anailísíocht ná rianaitheoirí fógraíochta ann. Coinníonn an aip do shocruithe i stóras áitiúil do fheiste (localStorage)."
+      "Ní úsáideann ár suíomh gréasáin aon fhianáin agus níl aon anailísíocht ná rianaitheoirí fógraíochta ann. Coinníonn an aip do shocruithe i stóras áitiúil do fheiste."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Slándáil",
      "p": [
-      "Tá naisc criptithe le TLS. Cuireann an bunachar sonraí rialú rochtana ar leibhéal na róa i bhfeidhm: ní féidir le gach úsáideoir ach a shonraí féin a léamh agus a scríobh. Níl aon chóras go hiomlán slán; molaimid pasfhocal láidir agus do chuid feistí a choinneáil cothrom le dáta."
+      "Tá na naisc criptithe. Ní fheiceann ná ní athraíonn gach úsáideoir ach a chuid faisnéise féin. Níl aon chóras go hiomlán slán; úsáid pasfhocal láidir agus coinnigh gléasanna nuashonraithe."
      ]
     },
     {

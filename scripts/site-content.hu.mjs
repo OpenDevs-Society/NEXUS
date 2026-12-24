@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const hu = {
   "title": "NEXUS — Az okosotthonod, a saját hálózatodon kezelve",
   "ogImageAlt": "A NEXUS okosotthon-ökoszisztéma asztali gépen és mobilon",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Irányítsa okoseszközeit egyetlen alkalmazásból. A parancsok az otthoni hálózaton egyenesen az eszközökhöz mennek. Ingyenes Windows, macOS, Linux és Android rendszerre.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const hu = {
     "eyebrow": "Helyi hálózatra épülő okosotthon",
     "h1a": "Az otthonod.",
     "h1b": "Csendben a kezedben.",
-    "lead": "Egyetlen egységes rendszer a világításhoz, klímához, redőnyökhöz és érzékelőkhöz — közvetlenül a helyi hálózatod eszközeivel beszél. Gyors automatizmusok, élő teljesítménymérés és olyan vezérlés, amely a helyi hálózaton marad.",
+    "lead": "Lámpák, klíma, függönyök és érzékelők egy alkalmazásban. A parancsok az otthoni hálózaton egyenesen az eszközökhöz mennek: gyorsan, internet nélkül.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const hu = {
     ]
   },
   "features": {
-    "heading": "Erős infrastruktúra. Fáradtság nélküli vezérlés.",
+    "heading": "Gyors, egyszerű és az Öné.",
     "lead": "Minden eszközállapot, teljesítménymérés és automatizált jelenet közvetlenül a helyi hálózatodon fut, külső felhőfüggőség nélkül.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const hu = {
       [
         "wifi",
         "Helyi hálózati sebesség",
-        "Közvetlen LAN-kommunikáció HTTP-n, TCP-n és UDP-n keresztül az Integrációk között felsorolt márkákkal. A parancsok útjában nincs felhős kitérő."
+        "A parancs egyenesen az eszközhöz megy, nem az interneten át. Koppint, és megtörténik."
       ],
       [
         "lock",
         "Tervezetten magánszféra-barát",
-        "Az otthoni konfigurációd és az eszközök telemetriája a helyi hardveren marad. A NEXUS használatához fiók szükséges; a beállításaidat a saját soraidban tárolja sorszintű hozzáférés-vezérlés mellett. Az eszközparancsok továbbra is a LAN-on mennek."
+        "A parancsok nem hagyják el az otthonát. A fiók egyformán tartja a képernyőit, más felhasználók pedig nem látnak bele."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const hu = {
       ],
       [
         "layers",
-        "Nyílt helyi protokollok",
-        "A közvetlen csatlakozók a LAN-odon kommunikálnak. A Matter és a Zigbee a saját Home Assistant szervereden keresztül csatlakozik — az Integrációk szakasz megmutatja, mi közvetlen és mi áthidalt."
+        "Sok márkával működik",
+        "A támogatott márkák közvetlenül csatlakoznak. Ha Home Assistantot használ, azon keresztül más eszközöket is hozzáadhat."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const hu = {
     "lead": "Először az ingyenes, helyi protokollok. Ami nem rendelkezik közvetlen csatlakozóval, az is működik a Home Assistant hídon keresztül.",
     "groups": [
       [
-        "Helyi HTTP — minden platformon",
+        "Számítógépen és telefonon",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const hu = {
         "period": "örökre",
         "features": [
           "Korlátlan számú eszköz és szoba minden támogatott helyi protokollon",
-          "Nulla felhőfüggőség: a saját LAN-odon fut helyben",
+          "Otthon internet nélkül is működik",
           "Napi 30 NEXUS AI-parancs és eszközművelet",
           "Ütemezett helyi automatizálások és egyéni jelenetek",
           "Többeszközös fiókszinkron (szobák, eszközök, jelenetek)",
@@ -200,7 +200,7 @@ export const hu = {
   },
   "downloads": {
     "heading": "Natív minden asztali gépen. Otthon van a telefonodon is.",
-    "lead": "Mindig ingyenes. Minden telepítőhöz közzétett SHA-256 ellenőrzőösszeg tartozik, így ellenőrizheted, mit telepítesz.",
+    "lead": "Minden ingyenes. Válassza az eszközéhez illő változatot.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const hu = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "A közvetlenül letöltött Windows .exe és macOS .dmg/.zip nincs aláírva, ezért a Windows SmartScreen vagy a macOS Gatekeeper figyelmeztetést jeleníthet meg — a letöltéseket a közzétett SHA-256 ellenőrzőösszegekkel ellenőrizheted."
+    "smartScreenNote": "A Windows és a Mac „ismeretlen fejlesztőre” figyelmeztethet, mert még nincs fizetős aláíró tanúsítványunk. Csak erről az oldalról töltse le."
   },
   "faq": {
     "heading": "A fontos kérdések, megválaszolva.",
     "items": [
       [
-        "A NEXUS teljesen a helyi hálózatomon működik?",
-        "Igen. A NEXUS szigorúan helyi elsőbbségű felépítésre épül. Az eszközeid, szobáid, jeleneteid és az érzékelők adatai közvetlenül az otthoni hardvereden dolgozódnak fel. A támogatott eszközparancsok a helyi hálózatodon haladnak, nem a gyártó felhőjében. A bejelentkezés biztonságosan szinkronizálja a beállításaidat minden képernyőn."
+        "Működik az otthonom internet nélkül?",
+        "Igen. A lámpák, jelenetek és ütemezett feladatok az otthoni hálózaton tovább működnek. Internet csak a fiók szinkronizálásához és az MI-hez kell."
       ],
       [
         "Telepítenem kell a NEXUS-t, vagy fut böngészőben is?",
-        "Telepítsd az asztali programot (Windows vagy Linux) vagy az Android-alkalmazást. A NEXUS nem érhető el böngészős alkalmazásként. Az eszközparancsok a saját helyi hálózatodon mennek át. A Shelly, a Philips Hue, az ESPHome, a Tasmota, a WLED és a Home Assistant helyi HTTP-t használ az asztali programban és Androidon. A TP-Link Kasa és a Yeelight nyers TCP-t igényel, ezért az asztali programban futnak. Ez az oldal a fiókot, a letöltéseket és a számlázást szolgálja."
+        "Telepíteni kell: program Windowsra, macOS-re és Linuxra, vagy alkalmazás Androidra. Böngészős változat nincs."
       ],
       [
         "Mit ad hozzá a NEXUS+ csomag?",
@@ -259,16 +259,12 @@ export const hu = {
         "Ahhoz az e-mail-címhez, amelyet a fizetésnél használtál. Fizetés előtt jelentkezz be ezen az oldalon vagy az alkalmazásban: a fizetési oldal ekkor a fiókod e-mail-címével kitöltve nyílik meg, és az előfizetés minden eszközön megjelenik, amelyre bejelentkezel. A NEXUS+ fiók nélkül nem vásárolható meg. Ha más e-mail-címmel fizetsz, az előfizetés az adott címhez kerül, és addig nem jelenik meg a fiókodban, amíg azzal be nem jelentkezel."
       ],
       [
-        "Hogyan futnak az automatizálások és az ütemezett szabályok?",
-        "A NEXUS automatizálási motorja az általad futtatva tartott eszközön értékeli az ütemezéseidet és az érzékelőszabályaidat — az asztali alkalmazás a tálcán marad, és éjjel-nappal fut, így a világítási, energia- és biztonsági rutinok soha nem várnak felhőre. A telefonról indított jelenetek és időzítők azonnal érvényesülnek a LAN-on. Az új események eljutnak azokra az értesítési csatornákra, amelyeket az Azonnali értesítések oldalon bekapcsolsz: az alkalmazáson belüli sáv, a rendszerértesítések, az ntfy, a Telegram vagy a saját HTTPS webhookod."
-      ],
-      [
         "Mely eszközök és ökoszisztémák támogatottak?",
-        "A NEXUS minden eszköz saját helyi protokollján beszél: Shelly (Gen1 és Gen2+), Tasmota, WLED, ESPHome, Philips Hue és Home Assistant helyi HTTP-n minden platformon, valamint TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY mode) és Wake-on-LAN a helyi hálózaton az asztali alkalmazásban, fiók és kulcs nélkül. Minden más — a Matter vagy Zigbee eszközök — a saját Home Assistant szervereden keresztül csatlakozik, amelyet a NEXUS egyetlen helyi központként kezel. A helyi IP-felderítés azonnal párosítja az eszközöket, gyártói felhő közbeiktatása nélkül."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue és Home Assistant; számítógépen TP-Link Kasa, Yeelight, WiZ és Wake-on-LAN is. A Matter és Zigbee eszközök Home Assistanton keresztül csatlakoznak. Nem minden modellt próbáltunk ki."
       ],
       [
         "Hogyan integrálódnak a biztonsági kamerák és érzékelők?",
-        "A NEXUS egyetlen központi biztonsági irányítópultba fogja össze a biztonsági kamerákat, mozgásérzékelőket és nyitásérzékelőket. Automatizálhatod a magánszféra módokat, élesítheted a megfigyelési rutinokat, amikor elmész otthonról, és az alkalmazásban láthatsz minden mozgás- vagy érintkezési eseményt — valamint azokon az értesítési csatornákon is, amelyeket bekapcsolsz (rendszerértesítések, ntfy, Telegram vagy a saját webhookod)."
+        "A támogatott mozgás- és ajtóérzékelők értesítést küldhetnek. Élő kamerakép még nincs."
       ],
       [
         "Bármikor lemondhatom a NEXUS+-t?",
@@ -276,31 +272,23 @@ export const hu = {
       ],
       [
         "Tudom vezérelni az otthonomat, ha távol vagyok?",
-        "NEXUS-felhőn keresztül nem: a NEXUS közvetlenül az otthoni hálózaton éri el az eszközeidet, és nincs közvetítő szervere. Kívülről úgy érheted el, hogy a telefonodat vagy laptopodat VPN-nel az otthoni hálózatra csatlakoztatod, például Tailscale-lel (subnet router) vagy a routereden futó WireGuarddal; a NEXUS ekkor pontosan úgy működik, mint otthon. A NEXUS-ban még nincs központcím-beállítás, ezért a VPN-nek elérhetővé kell tennie a helyi címtartományodat, az új eszközök keresése pedig csak az otthoni hálózaton működik. Soha ne tegyél ki eszközt az internetre portátirányítással. A lépésenkénti útmutató a docs/REMOTE-ACCESS.md fájl a tárolóban."
+        "Közvetlenül nem: a NEXUS az otthoni hálózaton működik. Kívülről VPN szükséges. Soha ne tegye eszközeit közvetlenül elérhetővé az internetről."
       ],
       [
         "Van iPhone-os verzió?",
-        "App Store-os alkalmazás nincs, mert a NEXUS nem használ fizetős Apple Developer-fiókot. Machez és ingyenes Apple ID-hoz hozzáférve saját iPhone-ra le tudod fordítani (útmutató: docs/IOS-BUILD.md), és egy kiadáshoz aláíratlan IPA is tartozhat, amelyet az AltStore vagy a Sideloadly alá tud írni neked; ezt az utat valódi iPhone-on még nem ellenőriztük. Az ingyenes Apple ID-vel az alkalmazás 7 nap után lejár, és iOS-en nem érhetők el értesítések, amíg az alkalmazás be van zárva. Az otthoni központ továbbra is az asztali alkalmazás; az iPhone kliens."
-      ],
-      [
-        "Az eszközöm nincs a listán. Mit tehetek?",
-        "A NEXUS csak dokumentált helyi protokollal rendelkező eszközöket támogat; a kizárólag felhős eszközök nem támogatottak, mert a NEXUS soha nem kommunikál gyártói felhővel. A kompatibilitási lista (docs/COMPATIBILITY.md) tartalmazza még a DIY módú Sonoffot, a WiZ-et, a LIFX-et, a Govee-t (LAN) és a Wake-on-LAN-t is. Mindegyikhez automatizált protokolltesztek tartoznak, de egy modell csak akkor számít ellenőrzöttnek, ha valaki jelzi, hogy valódi eszközön működött. Írj nekünk az oldalon lévő kapcsolatfelvételi űrlapon keresztül (válaszd az „Új eszköz / csatlakozó kérése” lehetőséget) vagy e-mailben: a márkát és a modellt, mire számítottál, és mi történt. Attól lesz egy modell ellenőrzött, ha jelzed, hogy működött a valódi eszközödön; soha ne küldj jelszavakat, helyi kulcsokat vagy tokeneket."
+        "Az App Store-ban nincs alkalmazás. A saját iPhone-ra telepítéshez Mac és szakértelem kell, és ezt még nem próbáltuk ki."
       ],
       [
         "Szükségem van fiókra? Mi történik, ha a szerver nem elérhető?",
-        "Igen: egyszer bejelentkezel egy ingyenes e-mail-fiókkal a NEXUS megnyitásához. Ezután az eszközök vezérlése és az automatizálások futtatása a saját hálózatodon történik, és internet nélkül is működik. A fiók hozzáadja az eszközök közötti szinkront, a Családot és az AI-asszisztenst, amelyek korlátozott, ingyenes felhőszolgáltatásokat használnak. Ha ezek egyike nem elérhető — például amikor az ingyenes Supabase-projekt körülbelül egy hét tétlenség után szünetel —, a felhős képernyők azt mondják, hogy a szerver nem érhető el, ahelyett hogy bármit mentettként mutatnának; az eszközök, az automatizálások és a tálcaikon tovább működnek. Ha az AI kvótája vagy szolgáltatása kimerült, az asszisztens jelzi, hogy nem tudott válaszolni."
+        "Igen, ingyenes e-mail fiók kell. Ha a szerverünk leáll, az eszközök otthon tovább működnek; csak a szinkronizálás, a Család és az MI szünetel."
       ],
       [
         "Menthetem a beállításaimat, és átvihetem őket másik eszközre?",
-        "Igen. A Beállításokban van egy biztonsági mentés szakasz, ahol JSON-fájlba exportálhatod a beállításaidat és automatizálásaidat, és importálhatod másik eszközön vagy újratelepítés után. A fájlban a párosított eszközök listájából eltávolítjuk a jelszavakat, tokeneket és helyi kulcsokat, ezért visszaállítás után add meg őket újra. Tartsd privátan a mentési fájlt."
-      ],
-      [
-        "Exportálhatom az energiaadataimat?",
-        "Igen. Az Energia oldal CSV- vagy JSON-fájlként exportálni tudja az eszközeid legfrissebb valódi teljesítményadatait. A NEXUS csak olyan eszközökről rendelkezik adatokkal, amelyek ténylegesen jelentenek teljesítményt; párosított eszköz nélkül nincs mit exportálni."
+        "Igen. Mentsen biztonsági fájlt a Beállításokban, és töltse be a másik eszközön. Az eszközjelszavak nincsenek a fájlban, ezért újra be kell írni őket."
       ],
       [
         "Miért figyelmeztet a Windows a telepítő futtatásakor?",
-        "A közvetlenül letölthető .exe még nincs kereskedelmi tanúsítvánnyal aláírva, ezért a SmartScreen „ismeretlen kiadó” üzenetet jeleníthet meg. Futtatás előtt összevetheted a fájlt a letöltések szakaszban felsorolt ellenőrzőösszegekkel. A kódaláírási szabályzatunk az oldal láblécéből érhető el."
+        "Még nincs fizetős aláíró tanúsítványunk, ezért a Windows „ismeretlen közzétevőt” jelezhet. Csak erről az oldalról töltse le."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const hu = {
     "lead": "Független, helyi hálózatra épülő okosotthon-platform, amelyet a sebességre, a teljes magánszférára és a valódi hardvertulajdonlásra terveztünk. Azzal, hogy a saját otthoni hálózatodon közvetlenül beszél az eszközeiddel, a NEXUS örökre megszünteti a felhőhöz kötöttséget.",
     "manifesto": {
       "heading": "Miért építettük a NEXUS-t",
-      "text": "A modern okosotthon-ipar rossz irányba fordult. A zárt ökoszisztémák kötelező előfizetésekbe, felhőfüggő késleltetésbe és tolakodó telemetriai követésbe kényszerítették a lakástulajdonosokat. Ha megszakad az internetkapcsolatod, a nappalid kapcsolójának nem szabadna leállnia. Azért építettük a NEXUS-t, mert hisszük, hogy az otthonod a menedéked: az alaprajzod, a kamerák állapota és a mindennapi családi rutinjaid kizárólag a saját hardveredre tartoznak."
+      "text": "Sok okosotthon-termék internet nélkül leáll, előfizetést kér, és otthona adatait saját szervereire küldi. Egy lámpa felkapcsolásához ne kelljen internet. Azért készítettük a NEXUS-t, hogy az irányítás és az adatok Önnél maradjanak."
     },
     "pillars": [
       {
         "title": "Helyi hálózati sebesség",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "A parancsok egyenesen az eszközhöz mennek. Nem kell távoli szerverre várni."
       },
       {
         "title": "Megalkuvás nélküli magánszféra",
-        "desc": "Nincs analitikai telemetria, nincs viselkedési profilalkotás, és nem adjuk el a privát rutinjaidat. Fiók szükséges; a beállításaid a saját, sorszinten védett fiókodban tárolódnak. Az eszközparancsok továbbra is a LAN-on maradnak."
+        "desc": "Szokásait nem adjuk el, és nem használjuk hirdetéshez. A parancsok otthon maradnak; a fiók csak a képernyők egyezéséhez szükséges adatokat tárolja."
       },
       {
         "title": "Nincs gyártóhoz kötöttség",
         "desc": "Először a nyílt helyi protokollok: a Shelly, a Philips Hue, az ESPHome, a Tasmota és a WLED közvetlenül válaszol a NEXUS-nak, minden más pedig a saját Home Assistant szervereden keresztül csatlakozik gyártói felhő helyett."
       },
       {
-        "title": "Őszinte, fenntartható SaaS",
+        "title": "Nyílt és őszinte",
         "desc": "Az alapvető okosotthon-kezelés örökre teljesen ingyenes és korlátlan. A NEXUS+ a NEXUS AI csomagja, és segít fedezni ezt a felhőhasználatot."
       }
     ],
@@ -336,12 +324,12 @@ export const hu = {
         {
           "icon": "layers",
           "title": "Asztali gép",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "A Windows, macOS és Linux program a háttérben fut, és elvégzi az ütemezett feladatokat. A Mac változat nincs aláírva, ezért figyelmeztethet."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Az Android alkalmazás ugyanazokat az eszközöket mutatja otthonában. iPhone alkalmazás nincs az App Store-ban."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const hu = {
     "linksTitle": "Hasznos hivatkozások"
   },
   "footer": {
-    "tagline": "Vezéreld az egész okosotthont közvetlenül a helyi hálózaton — gyártóhoz kötöttség nélkül. Az eszközparancsok a helyi hálózaton maradnak.",
+    "tagline": "Kezelje otthonát egy helyről. A parancsok az otthoni hálózaton egyenesen az eszközökhöz mennek.",
     "product": "Termék",
     "productLinks": [
       [

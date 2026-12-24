@@ -30,7 +30,7 @@
     {
      "h": "Koje podatke obrađujemo",
      "ul": [
-      "Račun: vaša adresa e-pošte i (ako je navedeno) vaše ime. Kod prijave putem Googlea, e-pošta i ime profila koje Google dostavi. Vaša lozinka pohranjuje se isključivo kao jednosmjerni hash u servisu Supabase Auth; ne možemo je vidjeti.",
+      "Račun: vaša adresa e-pošte i (ako je navedeno) vaše ime. Kod prijave putem Googlea, e-pošta i ime profila koje Google dostavi. Vašu lozinku naša usluga za prijavu (Supabase) čuva u nečitljivom obliku; ne možemo je vidjeti.",
       "Sinhronizirani podaci aplikacije (samo kada ste prijavljeni): ime i fotografija profila, postavke teme/jezika/mjernih jedinica, članovi domaćinstva, scene i automatizacije, omiljene kartice, historija NEXUS AI razgovora i brojač korištenja, dnevnik događaja, lokacija doma/postavke vremenske prognoze i lista uređaja koje ste dodali (naziv, prostorija, protokol, adresa u lokalnoj mreži, posljednje stanje).",
       "Pretplata (ako ste kupili NEXUS+): e-pošta, plan, status, kraj perioda i ID članstva u servisu Whop. Podatke o vašoj kartici obrađuje isključivo Whop i oni nikada ne dolaze do nas.",
       "Poruke podrške: vaša e-pošta i poruka kada nam pišete.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI ima dva dijela. (1) Komande uređajima (upalite svjetlo, pokrenite scenu, zatražite status) obrađuju se lokalno na vašem uređaju i ne šalju se u cloud. (2) Poruke koje nisu komande uređajima, poput općeg razgovora i pitanja, šalju se servisu Cloudflare Workers AI radi odgovora; kao kontekst uključeni su nazivi, vrste i prostorije vaših uređaja. Podaci o vašem računu, e-pošta i lokacija se ne šalju. Ne koristimo ovaj sadržaj za treniranje AI modela; Cloudflare ga obrađuje radi pružanja usluge. Ako želite, u chatu možete koristiti samo komande uređajima. Ako ste prijavljeni, vaša historija razgovora sinhronizira se s vašim računom kao i druge postavke.",
-      "Glasovni unos: kada dodirnete dugme mikrofona u NEXUS AI chatu, vaš govor se pretvara u tekst. U pregledniku (Chrome/Edge) prvo se koristi vlastita usluga prepoznavanja govora preglednika; ako je nedostupna, ili u desktop i mobilnim aplikacijama, kratki snimak šalje se isključivo servisu Cloudflare Workers AI (Whisper) radi transkripcije, ne pohranjuje se i ne sprema se na vaš račun. Transkript se samo upisuje u polje za unos u chatu i nigdje se ne šalje dok ne pritisnete slanje."
+      "Glasovni unos: kada dodirnete dugme mikrofona u NEXUS AI chatu, vaš govor se pretvara u tekst. U pregledniku (Chrome/Edge) prvo se koristi vlastita usluga prepoznavanja govora preglednika; ako je nedostupna, ili u desktop i mobilnim aplikacijama, kratki snimak šalje se isključivo servisu Cloudflare Workers AI radi transkripcije, ne pohranjuje se i ne sprema se na vaš račun. Transkript se samo upisuje u polje za unos u chatu i nigdje se ne šalje dok ne pritisnete slanje."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Kolačići i praćenje",
      "p": [
-      "Naša web stranica ne koristi kolačiće i ne sadrži analitičke niti reklamne alate za praćenje. Aplikacija čuva vaše postavke u lokalnoj pohrani vašeg uređaja (localStorage)."
+      "Naša web stranica ne koristi kolačiće i ne sadrži analitičke niti reklamne alate za praćenje. Aplikacija čuva vaše postavke u lokalnoj pohrani vašeg uređaja."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Sigurnost",
      "p": [
-      "Veze su šifrirane pomoću TLS-a. Baza podataka provodi kontrolu pristupa na nivou redova: svaki korisnik može čitati i mijenjati samo svoje podatke. Nijedan sistem nije savršeno siguran; preporučujemo jaku lozinku i redovno ažuriranje vaših uređaja."
+      "Veze su šifrirane. Svaki korisnik vidi i mijenja samo svoje podatke. Nijedan sistem nije potpuno siguran; koristite jaku lozinku i ažurirajte uređaje."
      ]
     },
     {

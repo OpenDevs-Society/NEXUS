@@ -30,7 +30,7 @@
     {
      "h": "Quais dados tratamos",
      "ul": [
-      "Conta: seu endereço de e-mail e (se informado) seu nome. Com o login do Google, o e-mail e o nome de perfil fornecidos pelo Google. Sua senha é armazenada apenas como um hash unidirecional no Supabase Auth; não conseguimos vê-la.",
+      "Conta: seu endereço de e-mail e (se informado) seu nome. Com o login do Google, o e-mail e o nome de perfil fornecidos pelo Google. Nosso serviço de login (Supabase) guarda sua senha de forma ilegível; não conseguimos vê-la.",
       "Dados do aplicativo sincronizados (somente com login): nome e foto do perfil, configurações de tema, idioma e unidades, membros da casa, cenas e automações, cartões favoritos, histórico do chat do NEXUS AI e contador de uso, registro de eventos, preferência de localização/clima da casa e a lista de dispositivos que você adicionou (nome, cômodo, protocolo, endereço na rede local, último estado).",
       "Assinatura (se você comprou o NEXUS+): e-mail, plano, status, fim do período e ID de associação da Whop. Os dados do seu cartão são processados somente pela Whop e nunca chegam até nós.",
       "Mensagens de suporte: seu e-mail e sua mensagem quando você nos escreve.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "O NEXUS AI tem duas partes. (1) Os comandos aos dispositivos (ligar uma luz, executar uma cena, pedir o status) são processados localmente no seu dispositivo e não são enviados à nuvem. (2) As mensagens que não são comandos aos dispositivos, como conversa geral e perguntas, são enviadas ao Cloudflare Workers AI para serem respondidas; nomes, tipos e cômodos dos seus dispositivos são incluídos como contexto. Os dados da sua conta, seu e-mail e sua localização não são enviados. Não usamos esse conteúdo para treinar modelos de IA; a Cloudflare o processa para prestar o serviço. Se preferir, você pode usar apenas comandos aos dispositivos no chat. Se você estiver com login, o histórico do chat é sincronizado com sua conta como as demais configurações.",
-      "Entrada de voz: quando você toca no botão do microfone no chat do NEXUS AI, sua fala é convertida em texto. Em um navegador (Chrome/Edge), o serviço de reconhecimento de voz do próprio navegador é usado primeiro; se ele estiver inacessível, ou nos aplicativos de desktop e móveis, a breve gravação é enviada apenas ao Cloudflare Workers AI (Whisper) para transcrição, não é armazenada e não é salva na sua conta. A transcrição é apenas colocada no campo de entrada do chat e não é enviada a lugar nenhum até você pressionar enviar."
+      "Entrada de voz: quando você toca no botão do microfone no chat do NEXUS AI, sua fala é convertida em texto. Em um navegador (Chrome/Edge), o serviço de reconhecimento de voz do próprio navegador é usado primeiro; se ele estiver inacessível, ou nos aplicativos de desktop e móveis, a breve gravação é enviada apenas ao Cloudflare Workers AI para transcrição, não é armazenada e não é salva na sua conta. A transcrição é apenas colocada no campo de entrada do chat e não é enviada a lugar nenhum até você pressionar enviar."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookies e rastreamento",
      "p": [
-      "Nosso site não usa cookies e não contém rastreadores de análise ou de publicidade. O aplicativo guarda suas configurações no armazenamento local do seu dispositivo (localStorage)."
+      "Nosso site não usa cookies e não contém rastreadores de análise ou de publicidade. O aplicativo guarda suas configurações no armazenamento local do seu dispositivo."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Segurança",
      "p": [
-      "As conexões são criptografadas com TLS. O banco de dados aplica controle de acesso por linha: cada usuário só pode ler e gravar seus próprios dados. Nenhum sistema é perfeitamente seguro; recomendamos uma senha forte e manter seus dispositivos atualizados."
+      "As conexões são criptografadas. Cada usuário só pode ver e alterar as próprias informações. Nenhum sistema é totalmente seguro; use uma senha forte e mantenha seus aparelhos atualizados."
      ]
     },
     {

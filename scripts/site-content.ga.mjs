@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const ga = {
   "title": "NEXUS — Do bhaile cliste, bainistithe ar do líonra féin",
   "ogImageAlt": "Éiceachóras baile cliste NEXUS ar dheasc agus ar fhón póca",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Rialaigh gléasanna cliste ó aip amháin. Téann orduithe díreach chucu thar líonra an tí. Saor in aisce ar Windows, macOS, Linux agus Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const ga = {
     "eyebrow": "Baile cliste áitiúil-ar-thábhacht",
     "h1a": "Do bhaile.",
     "h1b": "Chiúin faoi do smacht.",
-    "lead": "Éiceachóras aontaithe amháin do shoilse, aeráid, dallóga agus braiteoirí — labhraíonn sé go díreach leis na gléasanna ar do líonra áitiúil féin. Uathoibriú gasta, tomhas cumhachta beo agus rialú a fhanann ar do LAN.",
+    "lead": "Soilse, teas, cuirtíní agus braiteoirí in aon aip amháin. Téann orduithe díreach chuig na gléasanna thar líonra an tí: go tapa agus gan idirlíon.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const ga = {
     ]
   },
   "features": {
-    "heading": "Bonneagar cumhachtach. Rialú gan stró.",
+    "heading": "Tapa, simplí agus agatsa.",
     "lead": "Gach staid ghléas, méadar cumhachta, agus radharc uathoibrithe ag rith go díreach ar fud do líonra áitiúil gan spleáchais scamall seachtrach.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const ga = {
       [
         "wifi",
         "Luas Líonra Áitiúil",
-        "Cumarsáid LAN dhíreach thar HTTP, TCP agus UDP leis na brandaí atá liostaithe faoi Comhtháthú. Gan léim scamall sa bhealach ordaithe."
+        "Téann an t-ordú díreach chuig an ngléas, ní tríd an idirlíon. Tapáil agus tarlaíonn sé."
       ],
       [
         "lock",
         "Príobháideachas De réir Dearaidh",
-        "Fanann cumraíocht do bhaile agus teileametra an ghléis ar do chríochfort áitiúil. Tá cuntas riachtanach chun NEXUS a úsáid; stórálann sé do shocrúchán i do shraith féin faoi rialú rochtana ar leibhéal sraithe. Téann orduithe gléis fós thar do LAN."
+        "Ní fhágann orduithe do theach. Coinníonn cuntas do scáileáin mar a chéile, agus ní fheiceann úsáideoirí eile an t-ábhar."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const ga = {
       ],
       [
         "layers",
-        "Prótacail Áitiúla Oscailte",
-        "Bíonn na nascóirí díreacha ag labhairt ar do LAN. Déanann Matter agus Zigbee nasc tríd do fhreastalaí Home Assistant féin — liostaíonn an chuid Comhtháthaithe cad atá díreach gan bhrí agus cad atá brídiúil."
+        "Oibríonn le go leor brandaí",
+        "Ceanglaíonn brandaí tacaithe go díreach. Má úsáideann tú Home Assistant, is féidir gléasanna eile a chur leis tríd."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const ga = {
     "lead": "Saor in aisce, prótacail áitiúla ar dtús. Oibríonn aon rud gan nascóir díreach fós tríd an droichead Home Assistant.",
     "groups": [
       [
-        "HTTP áitiúil — ar gach ardán",
+        "Ar ríomhaire agus ar fhón",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const ga = {
         "period": "forever",
         "features": [
           "Gléasanna agus seomraí neamhtheoranta ar gach prótacal áitiúil tacaíochta",
-          "Neamh-brá an scamall: rithfidh sé go háitiúil ar do LAN féin",
+          "Oibríonn sa bhaile fiú gan idirlíon",
           "30 orduithe AI NEXUS laethúla & gníomhartha gléas",
           "Uathrialacha áitiúla sceidealta & radhairc saincheaptha",
           "Sábháil cuntas ilghléas (seomraí, gléasanna, radhairc)",
@@ -200,7 +200,7 @@ export const ga = {
   },
   "downloads": {
     "heading": "Dúchasach ar gach deisce. Ag baint taitneamh as ar do ghuthán sa bhaile.",
-    "lead": "I gcónaí saor in aisce. Seoltar gach suiteálaí le seiceáil SHA-256 foilsithe ionas gur féidir leat a fhíorú cad atá á shuiteáil agat.",
+    "lead": "Tá gach rud saor in aisce. Roghnaigh an leagan do do ghléas.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const ga = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Níl an Windows .exe ná an macOS .dmg/.zip díreach sínithe, mar sin d'fhéadfadh Windows SmartScreen nó macOS Gatekeeper rabhadh a thaispeáint — is féidir leat íoslódálacha a fhíorú leis na seiceshuimeanna SHA-256 foilsithe."
+    "smartScreenNote": "D’fhéadfadh Windows agus Mac rabhadh a thabhairt faoi “forbróir anaithnid”, mar níl teastas sínithe íoctha againn fós. Íoslódáil ón suíomh seo amháin."
   },
   "faq": {
     "heading": "Na ceisteanna tábhachtacha, freagartha.",
     "items": [
       [
-        "An bhfeidhmíonn NEXUS go hiomlán ar mo líonra áitiúil?",
-        "Is ea. Tá NEXUS tógtha ar ailtireacht a chuireann an líonra áitiúil chun tosaigh go docht. Próiseáiltear do ghléasanna, seomraí, radhairc agus sonraí braiteora go díreach ar do chrua-earraí baile féin. Téann orduithe na ngléasanna tacaithe trí do LAN, ní trí néal déantóra. Sioncronaíonn síniú isteach do shocruithe go slán ar do scáileáin uile."
+        "An oibríonn mo theach gan idirlíon?",
+        "Oibríonn. Leanann soilse, radhairc agus tascanna sceidealta ar líonra an tí. Níl idirlíon de dhíth ach do shioncronú an chuntais agus don IS."
       ],
       [
         "An bhfuil orm NEXUS a shuiteáil, nó an rith sé sa bhrabhsálaí?",
-        "Suiteáil an clár deisce (Windows nó Linux) nó an aip Android. Ní chuirtear NEXUS ar fáil mar aip brabhsálaí. Téann orduithe gléas trasna do líonra áitiúil féin. Úsáideann Shelly, Philips Hue, ESPHome, Tasmota, WLED agus Home Assistant HTTP áitiúil sa chláir deisce agus ar Android. Teastaíonn TCP amh ó TP-Link Kasa agus Yeelight, mar sin rithtear iad sa chláir deisce. Tá an suíomh seo do chuntas, íoslódálacha agus billeáil."
+        "Ní mór é a shuiteáil: clár do Windows, macOS agus Linux, nó aip do Android. Níl leagan brabhsálaí ann."
       ],
       [
         "Cad a chuir an plean NEXUS+ leis?",
@@ -259,16 +259,12 @@ export const ga = {
         "An seoladh ríomhphoist a úsáidtear ag seiceáil amach. Sín isteach ar an suíomh seo nó sa aip sula n-íoctar tú: osclaítear an seiceáil amach ansin le ríomhphost do chuntais líonta isteach, agus léirítear an síntiús ar gach gléas a shíníonn tú isteach air. Ní féidir NEXUS+ a cheannach gan cuntas. Má íocann tú le ríomhphost difriúil, stóráiltear an síntiús faoi r-phost sin agus ní thaispeánfar é ar do chuntas go dtí go síníonn tú isteach leis."
       ],
       [
-        "Conas a rithfidh uathoibrithe agus rialacha sceidealta?",
-        "Déanann inneall uathoibrithe NEXUS do sceidil agus rialacha braiteora a mheas ar an bhfeiste a choinneálann tú á rith — fanann an aip deisce sa tráidire córais agus feidhmíonn sé timpeall an chloig, mar sin ní bhíonn ar chórais soilsiú, fuinnimh agus slándála fanacht don scamall riamh. Cuirtear radhairc agus amaitheoirí a spreagann ón bhfón póca i bhfeidhm láithreach thar do LAN. Scaiptear imeachtaí nua chuig na bealaí fógra a ghníomhachtaíonn tú ar leathanach Fógraí Láithreach: an stríip san aip, fógraí córais, ntfy, Telegram, nó do webhook HTTPS féin."
-      ],
-      [
         "Cén fheiste agus cén córas comhshaoil atá tacaithe?",
-        "Labhraíonn NEXUS prótacal áitiúil gach gléas: Shelly (Gen1 agus Gen2+), Tasmota, WLED, ESPHome, Philips Hue agus Home Assistant trí HTTP áitiúil ar gach ardán, chomh maith le TP-Link Kasa, Yeelight, WiZ, Sonoff (modh DIY) agus Wake-on-LAN thar an líonra áitiúil san aip deisce, gan cuntas ná eochair. Gabhann gach rud eile — trealamh Matter nó Zigbee — trí do fhreastalaí Home Assistant féin, a dhéanann NEXUS a chóireáil mar lárionad áitiúil amháin. Déanann aimsiú IP áitiúil péireáil le gach gléas láithreach, gan scamall díoltóra idirghabhála."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue agus Home Assistant; ar ríomhaire freisin TP-Link Kasa, Yeelight, WiZ agus Wake-on-LAN. Ceanglaíonn gléasanna Matter agus Zigbee trí Home Assistant. Níor triaileadh gach samhail."
       ],
       [
         "Conas a chomhtháthaítear ceamaraí slándála agus braiteoirí?",
-        "Comhtháthaíonn NEXUS do cheamaraí slándála, braiteoirí gluaise, agus braiteoirí iontrála isteach i painéal lárnach slándála. Is féidir leat módanna príobháideachta a uathoibriú, nósanna faireachais a ghníomhachtú agus gach gluaiseacht nó eachtra teagmhála a fheiceáil san aip — chomh maith leis na cainéil fógra a ghníomhachtaíonn tú (fógraí an chórais, ntfy, Telegram, nó do own webhook). An féidir liom NEXUS+ a chealú am ar bith?"
+        "Is féidir le braiteoirí gluaisne agus dorais tacaithe fógraí a sheoladh. Níl amharc beo ceamara ann fós."
       ],
       [
         "An féidir liom NEXUS+ a chealú am ar bith?",
@@ -276,31 +272,23 @@ export const ga = {
       ],
       [
         "An féidir liom mo bhaile a rialú nuair atá mé ar shiúl?",
-        "Ní tríd scamall NEXUS: Labhraíonn NEXUS go díreach le d’ionstraimí ar do líonra baile agus níl aon athsheachadóir aige. Chun rochtain a fháil air ó lasmuigh, cuir do ghuthán nó do ríomhaire glúine ar an líonra baile le VPN cosúil le Tailscale (rútar fo-líonra) nó WireGuard ar do rótar; ansin oibríonn NEXUS díreach mar a dhéanann sé sa bhaile. Níl socrú seoladh lárionaid ag NEXUS fós, mar sin ní mór don VPN raon seoltaí áitiúla a dhéanamh inrochtana, agus ní oibríonn scanadh do ghléasanna nua ach ar an líonra baile. Ná nocht gléas ar an idirlíon le tarchur calafort. Is é an treoir chéim ar chéim ná docs/REMOTE-ACCESS.md sa stór."
+        "Ní go díreach: oibríonn NEXUS ar líonra an tí. Chun nascadh ón taobh amuigh tá VPN de dhíth. Ná hoscail gléasanna go díreach don idirlíon riamh."
       ],
       [
         "An bhfuil leagan iPhone ann?",
-        "Níl aon aip App Store ann, toisc nach n-úsáideann NEXUS cuntas Forbróra Apple íoctha. Le Mac agus ID Apple saor in aisce is féidir leat é a thógáil duitse féin don iPhone (treoir: docs/IOS-BUILD.md), agus d’fhéadfaí freisin IPA neamhshínithe a ghreamú le scaoileadh ar féidir le AltStore nó Sideloadly a shíniú duitse; níl an bealach sin fíoraithe fós ar iPhone fíor. Tarlaíonn go n-éireoidh aip in úsáid i dtaca le hID Apple saor tar éis 7 lá, agus níl fógraí ar fáil ar iOS nuair a dhúnann tú an aip. Is í an príomhionad teachd an aip deisce fós; is cliant é an iPhone."
-      ],
-      [
-        "Níl mo ghléas ar an liosta. Cad is féidir liom a dhéanamh?",
-        "Ní thacaíonn NEXUS ach le gléasanna a bhfuil prótacal áitiúil doiciméadaithe acu; ní thacaítear le gléasanna scamall-amach toisc nach labhraíonn NEXUS riamh le scamall díoltóra. Cuimsíonn an liosta comhoiriúnachta (docs/COMPATIBILITY.md) Sonoff freisin i mód DIY, WiZ, LIFX, Govee (LAN) agus Wake-on-LAN. Tá tástálacha prótacail uathoibrithe ag gach ceann acu seo, ach níl samhail á cumadh ach amháin nuair a thuairiscíonn duine é a d’oibrigh sé ar ghléas fíor. Scríobh chugainn tríd an bhfoirm teagmhála ar an láithreán seo (roghnaigh “New Device / Connector Request”) nó trí ríomhphost: an branda agus an samhail, cad a raibh tú ag súil leis agus cad a tharla. Is í rá go n-oibrigh samhail ar do ghléas fíor an rud a chuireann i bhfeidhm go bhfuil sé fíoraithe; ná hathraigh pasfhocail, eochracha áitiúla nó tonnsguinne."
+        "Níl aip san App Store. Teastaíonn Mac agus eolas teicniúil chun í a shuiteáil ar iPhone tú féin, agus níor triaileadh é fós."
       ],
       [
         "An bhfuil cuntar de dhíth orm? Cad a tharlóidh má tá an freastalaí síos?",
-        "Sea: síníonn tú isteach uair amháin le cuntas ríomhphoist saor in aisce chun NEXUS a oscailt. Ina dhiaidh sin, tarlóidh rialú gléasanna agus rith uathoibrithe ar do líonra féin agus leanfaidh sé ag obair gan an idirlíon. Cuidíonn an cuntas le comhréiteach a dhéanamh ar do ghléasanna, Clann agus an cúntóir AI, a úsáideann seirbhísí scamallacha saor in aisce le teorainneacha. Nuair nach bhfuil ceann acu ar fáil, mar shampla nuair a bhíonn tionscadal Supabase saor in aisce tar éis sos thart ar sheachtain gan gníomhaíocht, deir na scáileáin scamall nach bhfuil an freastalaí inrochtaineach seachas rud éigin atá sábháilte a thaispeáint; leanann gléasanna, uathoibrithe agus an rianaire ar aghaidh ag obair. Má tá cáilíocht AI nó seirbhís caite, deir an cúntóir nach bhféadfadh sé freagra a thabhairt."
+        "Is gá, cuntas ríomhphoist saor in aisce. Má bhíonn ár bhfreastalaí síos, leanann gléasanna sa bhaile; ní stopann ach sioncronú, Teaghlach agus IS."
       ],
       [
         "An féidir liom mo shocruithe a chúltaca agus iad a aistriú go gléas eile?",
-        "Tá. Tá alt cúltaca i Socruithe áit ar féidir leat do shocruithe agus uathoibrithe a easpórtáil go comhad JSON agus iad a iompórtáil ar ghléas eile nó tar éis athshuiteáil. Baintear pasfhocail, ticéid agus eochracha áitiúla ó liosta na bhfeistí péireáilte sa chomhad, mar sin cuir isteach iad arís tar éis an athshlánaithe. Coinnigh an comhad cúltaca príobháideach."
-      ],
-      [
-        "An féidir liom mo shonraí fuinnimh a easpórtáil?",
-        "Sea. Is féidir le leathanach Fuinnimh na léamhtheachtaí cumhachta fíor is déanaí ó do ghléasanna a easpórtáil mar chomhad CSV nó JSON. Níl ach sonraí ag NEXUS do ghléasanna a thuairiscíonn cumhacht i ndáiríre; gan aon cheann péireáilte, níl aon rud le easpórtáil."
+        "Is féidir. Sábháil cóip chúltaca sna Socruithe agus lódáil ar an ngléas eile í. Níl pasfhocail na ngléasanna sa chomhad, mar sin iontráil arís iad."
       ],
       [
         "Cén fáth a rabhraíonn Windows liom nuair a rithim an cód suiteála?",
-        "Níl an íoslódáil dhíreach .exe sínithe fós le deimhnithe trádála, mar sin d’fhéadfadh SmartScreen a thaispeáint “foilsitheoir anaithnid”. Is féidir leat an comhad a chur i gcomparáid leis na suimeanna seiceála atá liostaithe i rannóg na n-íoslódálacha sula rith tú é. Tá ár mbeartas sínithe cód nasctha ón chosán bunláir ar an suíomh. Maidir le NEXUS"
+        "Níl teastas sínithe íoctha againn fós, mar sin d’fhéadfadh Windows “foilsitheoir anaithnid” a thaispeáint. Íoslódáil ón suíomh seo amháin."
       ]
     ]
   },
@@ -314,18 +302,18 @@ export const ga = {
     "pillars": [
       {
         "title": "Ráschuid Áitiúil-Céad",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Téann orduithe díreach chuig an ngléas. Ní fhanann tú le freastalaí i bhfad uait."
       },
       {
         "title": "Príobháideacht Dúthrachtach",
-        "desc": "Gan aon teileaméadracht anailíse, gan aon phróifílú iompraíochta, agus gan aon dhíol do ghnáthamh príobháideach. Teastóidh cuntas; coinnítear do shocruithe i do shraith chuntais atá cosanta ar leibhéal sraitheanna féin. Fanann orduithe feiste ar do LAN fós."
+        "desc": "Ní dhíoltar do nósanna ná ní úsáidtear iad d’fhógraí. Fanann orduithe sa bhaile; ní choinníonn an cuntas ach a bhfuil gá leis chun na scáileáin a mheaitseáil."
       },
       {
         "title": "Gan Bannaí Díoltóra",
         "desc": "Prótacail áitiúla oscailte ar dtús: freagraíonn Shelly, Philips Hue, ESPHome, Tasmota agus WLED don NEXUS go díreach, agus ceanglaíonn aon rud eile trí do fhreastalaí Home Assistant féin in ionad scamall díoltóra."
       },
       {
-        "title": "SaaS Ionraic, Inbhuanaithe",
+        "title": "Oscailte agus macánta",
         "desc": "Tá bainistíocht bhunúsach bhaile cliste go hiomlán saor in aisce agus gan teorainn go deo. Is é NEXUS+ plean NEXUS AI agus cabhraíonn sé le húsáid na scamall sin a chlúdach."
       }
     ],
@@ -336,12 +324,12 @@ export const ga = {
         {
           "icon": "layers",
           "title": "Deisce",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Fanann an clár Windows, macOS agus Linux ar siúl sa chúlra agus déanann tascanna sceidealta. Níl leagan Mac sínithe agus d’fhéadfadh rabhadh teacht."
         },
         {
           "icon": "wifi",
           "title": "Fón",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Taispeánann an aip Android na gléasanna céanna sa teach. Níl aip iPhone san App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const ga = {
     "linksTitle": "Nascanna praiticiúla"
   },
   "footer": {
-    "tagline": "Rialaigh do theach cliste iomlán go díreach thar do líonra áitiúil — gan cheangal le haon díoltóir. Fanann orduithe na ngléasanna ar do LAN.",
+    "tagline": "Bainistigh do theach ó áit amháin. Téann orduithe díreach chuig na gléasanna thar líonra an tí.",
     "product": "Táirge",
     "productLinks": [
       [

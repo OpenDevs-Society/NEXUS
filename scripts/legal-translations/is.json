@@ -30,7 +30,7 @@
     {
      "h": "Hvaða gögn við vinnum",
      "ul": [
-      "Aðgangur: netfangið þitt og (ef það er gefið upp) nafn þitt. Við innskráningu með Google, netfangið og prófílnafnið sem Google lætur í té. Lykilorðið þitt er aðeins geymt sem einstefnu-hakk (hash) í Supabase Auth; við getum ekki séð það.",
+      "Aðgangur: netfangið þitt og (ef það er gefið upp) nafn þitt. Við innskráningu með Google, netfangið og prófílnafnið sem Google lætur í té. Innskráningarþjónustan okkar (Supabase) geymir lykilorðið þitt á ólæsilegu formi; við getum ekki séð það.",
       "Samstillt forritsgögn (aðeins þegar þú ert innskráð(ur)): prófílnafn og mynd, stillingar fyrir þema, tungumál og mælieiningar, heimilismeðlimir, senur og sjálfvirkni, uppáhaldsspjöld, NEXUS AI spjallsaga og notkunarteljari, atburðaskrá, staðsetning heimilis/veðurstillingar og listi yfir tæki sem þú bættir við (nafn, herbergi, samskiptamáti, staðarnetsfang, síðasta staða).",
       "Áskrift (ef þú keyptir NEXUS+): netfang, áskriftarleið, staða, lok tímabils og Whop-aðildarauðkenni. Kortaupplýsingar þínar eru eingöngu unnar af Whop og berast okkur aldrei.",
       "Skilaboð til þjónustuvers: netfangið þitt og skilaboðin þegar þú skrifar til okkar.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI hefur tvo hluta. (1) Skipanir til tækja (kveikja á ljósi, keyra senu, spyrja um stöðu) eru unnar staðbundið í tækinu þínu og ekki sendar í skýið. (2) Skilaboð sem eru ekki skipanir til tækja, svo sem almennt spjall og spurningar, eru send til Cloudflare Workers AI til að fá svar; heiti, gerðir og herbergi tækjanna þinna fylgja með sem samhengi. Aðgangsupplýsingar þínar, netfang og staðsetning eru ekki send. Við notum ekki þetta efni til að þjálfa gervigreindarlíkön; Cloudflare vinnur það til að veita þjónustuna. Ef þú kýst getur þú eingöngu notað skipanir til tækja í spjallinu. Ef þú ert innskráð(ur) er spjallsagan þín samstillt við aðganginn þinn eins og aðrar stillingar.",
-      "Raddinntak: þegar þú ýtir á hljóðnemahnappinn í NEXUS AI spjallinu er tal þitt umbreytt í texta. Í vafra (Chrome/Edge) er fyrst notuð eigin talgreiningarþjónusta vafrans; ef hún næst ekki, eða í skjáborðs- og farsímaforritum, er stutta upptakan send eingöngu til Cloudflare Workers AI (Whisper) til umritunar, hún er ekki vistuð og ekki geymd á aðgangi þínum. Umritunin er aðeins sett í innsláttarreit spjallsins og er hvergi send fyrr en þú ýtir á senda."
+      "Raddinntak: þegar þú ýtir á hljóðnemahnappinn í NEXUS AI spjallinu er tal þitt umbreytt í texta. Í vafra (Chrome/Edge) er fyrst notuð eigin talgreiningarþjónusta vafrans; ef hún næst ekki, eða í skjáborðs- og farsímaforritum, er stutta upptakan send eingöngu til Cloudflare Workers AI til umritunar, hún er ekki vistuð og ekki geymd á aðgangi þínum. Umritunin er aðeins sett í innsláttarreit spjallsins og er hvergi send fyrr en þú ýtir á senda."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Vefkökur og rakning",
      "p": [
-      "Vefsvæðið okkar notar engar vefkökur og inniheldur hvorki greiningar- né auglýsingarakningartól. Forritið geymir stillingar þínar í staðbundinni geymslu tækisins þíns (localStorage)."
+      "Vefsvæðið okkar notar engar vefkökur og inniheldur hvorki greiningar- né auglýsingarakningartól. Forritið geymir stillingar þínar í staðbundinni geymslu tækisins þíns."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Öryggi",
      "p": [
-      "Tengingar eru dulkóðaðar með TLS. Gagnagrunnurinn framfylgir aðgangsstýringu á línustigi: hver notandi getur aðeins lesið og skrifað eigin gögn. Ekkert kerfi er fullkomlega öruggt; við mælum með sterku lykilorði og að tækin þín séu uppfærð."
+      "Tengingar eru dulkóðaðar. Hver notandi sér og breytir aðeins sínum upplýsingum. Ekkert kerfi er fullkomlega öruggt; notaðu sterkt lykilorð og uppfærðu tækin."
      ]
     },
     {

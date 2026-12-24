@@ -30,7 +30,7 @@
     {
      "h": "Data tunayoichakata",
      "ul": [
-      "Akaunti: anwani yako ya barua pepe na (ikiwa umetoa) jina lako. Kwa kuingia kupitia Google, barua pepe na jina la wasifu ambavyo Google hutoa. Nenosiri lako huhifadhiwa tu kama heshi ya njia moja katika Supabase Auth; hatuwezi kuliona.",
+      "Akaunti: anwani yako ya barua pepe na (ikiwa umetoa) jina lako. Kwa kuingia kupitia Google, barua pepe na jina la wasifu ambavyo Google hutoa. Huduma yetu ya kuingia (Supabase) huhifadhi nenosiri lako katika hali isiyosomeka; hatuwezi kuliona.",
       "Data ya programu iliyosawazishwa (ukiwa umeingia tu): jina na picha ya wasifu, mipangilio ya mandhari/lugha/vipimo, wanakaya, matukio na uendeshaji otomatiki, kadi pendwa, historia ya mazungumzo ya NEXUS AI na kihesabu cha matumizi, kumbukumbu ya matukio, eneo la nyumbani/mapendeleo ya hali ya hewa na orodha ya vifaa ulivyoongeza (jina, chumba, itifaki, anwani ya mtandao wa ndani, hali ya mwisho).",
       "Usajili (ikiwa umenunua NEXUS+): barua pepe, mpango, hali, mwisho wa kipindi na kitambulisho cha uanachama cha Whop. Maelezo ya kadi yako huchakatwa na Whop pekee na hayatufikii kamwe.",
       "Ujumbe wa msaada: barua pepe yako na ujumbe wako unapotuandikia.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI ina sehemu mbili. (1) Amri za vifaa (washa taa, endesha tukio, uliza hali) huchakatwa ndani ya kifaa chako na hazitumwi kwenye wingu. (2) Ujumbe ambao si amri za vifaa, kama gumzo la kawaida na maswali, hutumwa kwa Cloudflare Workers AI ili ujibiwe; majina, aina na vyumba vya vifaa vyako hujumuishwa kama muktadha. Maelezo ya akaunti yako, barua pepe na eneo havitumwi. Hatutumii maudhui haya kufunza miundo ya AI; Cloudflare huyachakata ili kutoa huduma. Ukipenda, unaweza kutumia amri za vifaa pekee kwenye gumzo. Ikiwa umeingia, historia ya mazungumzo yako husawazishwa na akaunti yako kama mipangilio yako mingine.",
-      "Ingizo la sauti: unapogusa kitufe cha maikrofoni kwenye gumzo la NEXUS AI, usemi wako hugeuzwa kuwa maandishi. Kwenye kivinjari (Chrome/Edge) huduma ya utambuzi wa sauti ya kivinjari chenyewe hutumika kwanza; ikiwa haipatikani, au kwenye programu za kompyuta na simu, rekodi fupi hutumwa kwa Cloudflare Workers AI (Whisper) pekee ili inukuliwe, haihifadhiwi na haihifadhiwi kwenye akaunti yako. Nakala huwekwa tu kwenye sehemu ya kuingiza gumzo na haitumwi popote hadi ubonyeze tuma."
+      "Ingizo la sauti: unapogusa kitufe cha maikrofoni kwenye gumzo la NEXUS AI, usemi wako hugeuzwa kuwa maandishi. Kwenye kivinjari (Chrome/Edge) huduma ya utambuzi wa sauti ya kivinjari chenyewe hutumika kwanza; ikiwa haipatikani, au kwenye programu za kompyuta na simu, rekodi fupi hutumwa kwa Cloudflare Workers AI pekee ili inukuliwe, haihifadhiwi na haihifadhiwi kwenye akaunti yako. Nakala huwekwa tu kwenye sehemu ya kuingiza gumzo na haitumwi popote hadi ubonyeze tuma."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Vidakuzi na ufuatiliaji",
      "p": [
-      "Tovuti yetu haitumii vidakuzi na haina vifuatiliaji vya uchanganuzi wala vya matangazo. Programu huhifadhi mipangilio yako kwenye hifadhi ya ndani ya kifaa chako (localStorage)."
+      "Tovuti yetu haitumii vidakuzi na haina vifuatiliaji vya uchanganuzi wala vya matangazo. Programu huhifadhi mipangilio yako kwenye hifadhi ya ndani ya kifaa chako."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Usalama",
      "p": [
-      "Miunganisho husimbwa kwa TLS. Hifadhidata hutekeleza udhibiti wa ufikiaji kwa kila safu: kila mtumiaji anaweza kusoma na kuandika data yake mwenyewe pekee. Hakuna mfumo ulio salama kikamilifu; tunapendekeza nenosiri imara na kuweka vifaa vyako vikiwa vimesasishwa."
+      "Miunganisho imesimbwa. Kila mtumiaji anaona na kubadilisha taarifa zake tu. Hakuna mfumo ulio salama kabisa; tumia nenosiri imara na usasishe vifaa."
      ]
     },
     {

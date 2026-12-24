@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const lv = {
   "title": "NEXUS — jūsu viedā māja, ko pārvaldāt savā tīklā",
   "ogImageAlt": "NEXUS viedās mājas ekosistēma datorā un tālrunī",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Vadiet viedierīces no vienas lietotnes. Komandas nonāk tieši ierīcēs pa mājas tīklu. Bez maksas Windows, macOS, Linux un Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const lv = {
     "eyebrow": "Viedā māja vispirms vietējā tīklā",
     "h1a": "Jūsu māja.",
     "h1b": "Mierīgi jūsu rokās.",
-    "lead": "Viena vienota sistēma apgaismojumam, klimatam, žalūzijām un sensoriem — tā tieši sazinās ar ierīcēm jūsu lokālajā tīklā. Ātras automatizācijas, jaudas mērījumi reāllaikā un vadība, kas paliek jūsu lokālajā tīklā.",
+    "lead": "Gaismas, klimats, aizkari un sensori vienā lietotnē. Komandas nonāk tieši ierīcēs pa mājas tīklu: ātri un bez interneta.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const lv = {
     ]
   },
   "features": {
-    "heading": "Jaudīga infrastruktūra. Viegla vadība.",
+    "heading": "Ātri, vienkārši un jūsu rokās.",
     "lead": "Katra ierīces stāvokļa maiņa, jaudas rādītājs un automatizēta ainava tiek izpildīta tieši jūsu vietējā tīklā, nepaļaujoties uz ārējiem mākoņiem.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const lv = {
       [
         "wifi",
         "Vietējā tīkla ātrums",
-        "Tieša LAN saziņa, izmantojot HTTP, TCP un UDP, ar zīmoliem, kas uzskaitīti sadaļā Integrācijas. Komandu ceļā nav mākoņa."
+        "Komanda iet tieši uz ierīci, nevis caur internetu. Pieskarieties, un notiek."
       ],
       [
         "lock",
         "Privātums jau pēc dizaina",
-        "Jūsu mājas konfigurācija un ierīču telemetrija paliek jūsu vietējā aparatūrā. NEXUS lietošanai nepieciešams konts; tas glabā jūsu iestatījumus jūsu pašu rindā ar rindu līmeņa piekļuves kontroli. Ierīču komandas joprojām iet caur jūsu LAN."
+        "Komandas neatstāj māju. Konts uztur ekrānus vienādus, un citi lietotāji tā saturu neredz."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const lv = {
       ],
       [
         "layers",
-        "Atvērti vietējie protokoli",
-        "Tiešie savienotāji sazinās jūsu LAN tīklā. Matter un Zigbee pievienojas caur jūsu pašu Home Assistant serveri — sadaļā Integrācijas norādīts, kas ir tiešs un kas pieslēgts caur tiltu."
+        "Darbojas ar daudziem zīmoliem",
+        "Atbalstītie zīmoli savienojas tieši. Ja lietojat Home Assistant, caur to varat pievienot citas ierīces."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const lv = {
     "lead": "Vispirms bezmaksas vietējie protokoli. Viss, kam nav tiešā savienotāja, tik un tā darbojas caur Home Assistant tiltu.",
     "groups": [
       [
-        "Vietējais HTTP — visās platformās",
+        "Datorā un tālrunī",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const lv = {
         "period": "uz visiem laikiem",
         "features": [
           "Neierobežots ierīču un istabu skaits visos atbalstītajos vietējos protokolos",
-          "Nekādas atkarības no mākoņa: darbojas lokāli jūsu pašu LAN",
+          "Mājās darbojas arī bez interneta",
           "30 NEXUS AI komandas un ierīču darbības dienā",
           "Ieplānotas vietējās automatizācijas un pielāgotas ainavas",
           "Konta sinhronizācija starp vairākām ierīcēm (istabas, ierīces, ainavas)",
@@ -200,7 +200,7 @@ export const lv = {
   },
   "downloads": {
     "heading": "Dabiski katrā datorā. Ērti arī tālrunī.",
-    "lead": "Vienmēr bez maksas. Katram instalētājam ir publicēta SHA-256 kontrolsumma, lai varētu pārbaudīt, ko instalējat.",
+    "lead": "Viss ir bez maksas. Izvēlieties savai ierīcei piemēroto versiju.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const lv = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Tieši lejupielādētie Windows .exe un macOS .dmg/.zip faili nav parakstīti, tāpēc Windows SmartScreen vai macOS Gatekeeper var parādīt brīdinājumu — lejupielādes varat pārbaudīt ar publicētajām SHA-256 kontrolsummām."
+    "smartScreenNote": "Windows un Mac var brīdināt par „nezināmu izstrādātāju“, jo mums vēl nav maksas parakstīšanas sertifikāta. Lejupielādējiet tikai no šīs vietnes."
   },
   "faq": {
     "heading": "Svarīgie jautājumi — ar atbildēm.",
     "items": [
       [
-        "Vai NEXUS darbojas pilnībā manā vietējā tīklā?",
-        "Jā. NEXUS ir veidots pēc stingri lokālas arhitektūras. Jūsu ierīces, telpas, ainas un sensoru dati tiek apstrādāti tieši jūsu mājas aparatūrā. Atbalstīto ierīču komandas ceļo pa jūsu lokālo tīklu, nevis ražotāja mākoni. Pierakstīšanās droši sinhronizē iestatījumus visos ekrānos."
+        "Vai mana māja darbojas bez interneta?",
+        "Jā. Gaismas, ainas un ieplānotie uzdevumi turpina darboties mājas tīklā. Internets vajadzīgs tikai konta sinhronizācijai un MI."
       ],
       [
         "Vai NEXUS jāinstalē, vai tas darbojas pārlūkprogrammā?",
-        "Instalējiet datora programmu (Windows vai Linux) vai Android lietotni. NEXUS netiek piedāvāts kā pārlūka lietotne. Ierīču komandas iet pa jūsu pašu vietējo tīklu. Shelly, Philips Hue, ESPHome, Tasmota, WLED un Home Assistant izmanto vietējo HTTP datora programmā un Android ierīcēs. TP-Link Kasa un Yeelight nepieciešams neapstrādāts TCP, tāpēc tie darbojas datora programmā. Šī vietne paredzēta kontam, lejupielādēm un norēķiniem."
+        "Jāinstalē: programma Windows, macOS un Linux vai lietotne Android. Pārlūka versijas nav."
       ],
       [
         "Ko pievieno NEXUS+ plāns?",
@@ -259,16 +259,12 @@ export const lv = {
         "E-pasta adresei, kas izmantota norēķinos. Pirms maksāšanas pierakstieties šajā vietnē vai lietotnē: tad norēķinu lapa atveras ar jūsu konta e-pastu, un abonements parādās katrā ierīcē, kurā pierakstāties. NEXUS+ nevar iegādāties bez konta. Ja maksājat ar citu e-pastu, abonements tiek saglabāts pie šī e-pasta un jūsu kontā neparādīsies, kamēr nepierakstīsities ar to."
       ],
       [
-        "Kā darbojas automatizācijas un ieplānotie noteikumi?",
-        "NEXUS automatizāciju dzinējs izvērtē jūsu grafikus un sensoru noteikumus ierīcē, kuru turat ieslēgtu — datora lietotne paliek sistēmas joslā un darbojas visu diennakti, tāpēc apgaismojuma, enerģijas un drošības rutīnām nekad nav jāgaida mākonis. Ainavas un taimeri, kas palaisti no tālruņa, tiek pielietoti acumirklī caur jūsu LAN. Jaunie notikumi tiek nosūtīti uz paziņojumu kanāliem, ko ieslēdzat lapā Tūlītējie paziņojumi: lietotnes joslu, sistēmas paziņojumiem, ntfy, Telegram vai jūsu pašu HTTPS webhook."
-      ],
-      [
         "Kuras ierīces un ekosistēmas tiek atbalstītas?",
-        "NEXUS runā katras ierīces savā vietējā protokolā: Shelly (Gen1 un Gen2+), Tasmota, WLED, ESPHome, Philips Hue un Home Assistant caur vietējo HTTP visās platformās, kā arī TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY režīms) un Wake-on-LAN caur vietējo tīklu datora lietotnē, bez konta vai atslēgas. Viss pārējais — Matter vai Zigbee iekārtas — pievienojas caur jūsu pašu Home Assistant serveri, ko NEXUS uztver kā vienu vietējo centrmezglu. Vietējā IP atklāšana ierīces savieno acumirklī, bez ražotāja mākoņa pa vidu."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue un Home Assistant; datorā arī TP-Link Kasa, Yeelight, WiZ un Wake-on-LAN. Matter un Zigbee ierīces savienojas caur Home Assistant. Ne visi modeļi ir izmēģināti."
       ],
       [
         "Kā tiek integrētas drošības kameras un sensori?",
-        "NEXUS apvieno jūsu drošības kameras, kustības detektorus un ieejas sensorus vienā centralizētā drošības panelī. Varat automatizēt privātuma režīmus, aktivizēt novērošanas rutīnas, izejot no mājas, un redzēt katru kustības vai kontakta notikumu lietotnē — kā arī jūsu ieslēgtajos paziņojumu kanālos (sistēmas paziņojumi, ntfy, Telegram vai jūsu pašu webhook)."
+        "Atbalstītie kustības un durvju sensori var sūtīt paziņojumus. Tiešraides no kamerām vēl nav."
       ],
       [
         "Vai NEXUS+ var atcelt jebkurā laikā?",
@@ -276,31 +272,23 @@ export const lv = {
       ],
       [
         "Vai varu vadīt māju, kad esmu prom?",
-        "Ne caur NEXUS mākoni: NEXUS sazinās ar jūsu ierīcēm tieši mājas tīklā un nav starpnieka servera. Lai piekļūtu no ārpuses, pievienojiet tālruni vai klēpjdatoru mājas tīklam ar VPN, piemēram, Tailscale (apakštīkla maršrutētājs) vai WireGuard savā maršrutētājā; tad NEXUS darbojas tieši tāpat kā mājās. NEXUS vēl nav centrmezgla adreses iestatījuma, tāpēc VPN jāpadara sasniedzams jūsu vietējo adrešu diapazons, un jaunu ierīču meklēšana darbojas tikai mājas tīklā. Nekad neatveriet ierīci internetam ar portu pārsūtīšanu. Soli pa solim ceļvedis ir docs/REMOTE-ACCESS.md krātuvē."
+        "Tieši nē: NEXUS darbojas mājas tīklā. Lai pieslēgtos no ārpuses, vajag VPN. Nekad neatveriet ierīces tieši internetam."
       ],
       [
         "Vai ir iPhone versija?",
-        "App Store lietotnes nav, jo NEXUS neizmanto maksas Apple Developer kontu. Ar Mac un bezmaksas Apple ID varat to uzbūvēt savam iPhone (ceļvedis: docs/IOS-BUILD.md), un laidienam var tikt pievienots arī neparakstīts IPA, ko AltStore vai Sideloadly var parakstīt jūsu vietā; šis ceļš vēl nav pārbaudīts ar īstu iPhone. Bezmaksas Apple ID lietotni derīguma termiņš beidzas pēc 7 dienām, un paziņojumi, kamēr lietotne ir aizvērta, iOS nav pieejami. Mājas centrmezgls joprojām ir datora lietotne; iPhone ir klients."
-      ],
-      [
-        "Manas ierīces nav sarakstā. Ko darīt?",
-        "NEXUS atbalsta tikai ierīces ar dokumentētu vietējo protokolu; tikai mākoņa ierīces netiek atbalstītas, jo NEXUS nekad nesazinās ar ražotāja mākoni. Saderības sarakstā (docs/COMPATIBILITY.md) ir arī Sonoff DIY režīmā, WiZ, LIFX, Govee (LAN) un Wake-on-LAN. Katram no tiem ir automatizēti protokola testi, taču modelis tiek uzskatīts par pārbaudītu tikai tad, kad kāds ziņo, ka tas darbojies uz īstas ierīces. Rakstiet mums caur šīs vietnes kontaktu veidlapu (izvēlieties „New Device / Connector Request”) vai pa e-pastu: zīmols un modelis, ko gaidījāt un kas notika. Ziņa, ka modelis darbojies jūsu īstajā ierīcē, ir tā, kas to atzīmē kā pārbaudītu; nekad nepievienojiet paroles, vietējās atslēgas vai žetonus."
+        "App Store lietotnes nav. Pašam uzstādīt iPhone vajag Mac un tehniskas zināšanas, un tas vēl nav izmēģināts."
       ],
       [
         "Vai man vajadzīgs konts? Kas notiek, ja serveris nedarbojas?",
-        "Jā: jūs vienreiz pierakstāties ar bezmaksas e-pasta kontu, lai atvērtu NEXUS. Pēc tam ierīču vadība un automatizāciju izpilde notiek jūsu tīklā un turpina darboties bez interneta. Konts pievieno sinhronizāciju starp ierīcēm, Family un MI asistentu, kas izmanto bezmaksas mākoņa pakalpojumus ar ierobežojumiem. Kad kāds no tiem nav pieejams, piemēram, kad bezmaksas Supabase projekts apturēts pēc aptuveni nedēļas bez aktivitātes, mākoņa ekrāni saka, ka serveris nav sasniedzams, nevis rāda kaut ko kā saglabātu; ierīces, automatizācijas un sistēmas joslas lietotne turpina darboties. Ja MI kvota vai pakalpojums ir izsmelts, asistents saka, ka nevarēja atbildēt."
+        "Jā, bezmaksas e-pasta konts. Ja mūsu serveris nedarbojas, ierīces mājās turpina strādāt; apstājas tikai sinhronizācija, Ģimene un MI."
       ],
       [
         "Vai varu dublēt iestatījumus un pārnest tos uz citu ierīci?",
-        "Jā. Iestatījumos ir dublēšanas sadaļa, kur varat eksportēt iestatījumus un automatizācijas JSON failā un importēt to citā ierīcē vai pēc pārinstalēšanas. Paroles, žetoni un vietējās atslēgas tiek izņemti no faila savienoto ierīču saraksta, tāpēc pēc atjaunošanas ievadiet tos no jauna. Glabājiet dublējuma failu privāti."
-      ],
-      [
-        "Vai varu eksportēt enerģijas datus?",
-        "Jā. Enerģijas lapā var eksportēt jaunākos īstos jūsu ierīču jaudas rādījumus CSV vai JSON failā. NEXUS ir dati tikai par ierīcēm, kas patiešām ziņo jaudu; ja nav savienota neviena, nav ko eksportēt."
+        "Jā. Iestatījumos saglabājiet rezerves kopiju un ielādējiet to otrā ierīcē. Ierīču paroļu failā nav, tās jāievada vēlreiz."
       ],
       [
         "Kāpēc Windows mani brīdina, palaižot instalētāju?",
-        "Tieši lejupielādētais .exe vēl nav parakstīts ar komerciālu sertifikātu, tāpēc SmartScreen var rādīt „nezināms izdevējs”. Pirms palaišanas varat salīdzināt failu ar lejupielāžu sadaļā norādītajām kontrolsummām. Mūsu koda parakstīšanas politikas saite ir vietnes kājenē."
+        "Mums vēl nav maksas parakstīšanas sertifikāta, tāpēc Windows var rādīt „nezināms izdevējs“. Lejupielādējiet tikai no šīs vietnes."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const lv = {
     "lead": "Neatkarīga, vietējā tīkla principā balstīta viedās mājas platforma, kas veidota ātrumam, absolūtam privātumam un patiesai aparatūras īpašumtiesībām. Sarunājoties ar jūsu ierīcēm tieši jūsu mājas tīklā, NEXUS uz visiem laikiem likvidē atkarību no mākoņa.",
     "manifesto": {
       "heading": "Kāpēc mēs izveidojām NEXUS",
-      "text": "Mūsdienu viedās mājas nozare ir nogriezusies uz nepareizā ceļa. Slēgtas ekosistēmas piespieda mājas īpašniekus pie obligātiem abonementiem, no mākoņa atkarīgas aizkaves un uzbāzīgas telemetrijas izsekošanas. Kad pazūd internets, jūsu viesistabas slēdzim nevajadzētu pārstāt darboties. Mēs izveidojām NEXUS, jo ticam, ka jūsu māja ir jūsu patvērums: jūsu plānojums, kameru stāvokļi un ikdienas ģimenes rutīnas pieder tikai jūsu aparatūrai."
+      "text": "Daudzi viedie produkti bez interneta nedarbojas, prasa abonementu un sūta mājas datus uz saviem serveriem. Gaismas ieslēgšanai internetu nevajadzētu prasīt. Mēs radījām NEXUS, lai vadība un dati paliktu jums."
     },
     "pillars": [
       {
         "title": "Vietējā tīkla ātrums",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Komandas iet tieši uz ierīci. Nav jāgaida tāls serveris."
       },
       {
         "title": "Privātums bez kompromisiem",
-        "desc": "Nekādas analītikas telemetrijas, nekādas uzvedības profilēšanas un nekādas jūsu privāto rutīnu pārdošanas. Konts ir nepieciešams; jūsu iestatījumi tiek glabāti jūsu pašu, rindu līmenī aizsargātā konta rindā. Ierīču komandas joprojām paliek jūsu LAN."
+        "desc": "Jūsu paradumi netiek pārdoti un netiek izmantoti reklāmām. Komandas paliek mājās; kontā glabā tikai to, kas vajadzīgs vienādiem ekrāniem."
       },
       {
         "title": "Nekādas atkarības no ražotāja",
         "desc": "Vispirms atvērti vietējie protokoli: Shelly, Philips Hue, ESPHome, Tasmota un WLED atbild NEXUS tieši, un viss pārējais pievienojas caur jūsu pašu Home Assistant serveri, nevis ražotāja mākoni."
       },
       {
-        "title": "Godīgs, ilgtspējīgs SaaS",
+        "title": "Atklāti un godīgi",
         "desc": "Pamata viedās mājas pārvaldība ir pilnīgi bez maksas un neierobežota uz visiem laikiem. NEXUS+ ir NEXUS AI plāns, kas palīdz segt šo mākoņa lietojumu."
       }
     ],
@@ -336,12 +324,12 @@ export const lv = {
         {
           "icon": "layers",
           "title": "Dators",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Windows, macOS un Linux programma darbojas fonā un veic ieplānotos uzdevumus. Mac versija nav parakstīta un var parādīt brīdinājumu."
         },
         {
           "icon": "wifi",
           "title": "Tālrunis",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Android lietotne rāda tās pašas mājas ierīces. App Store nav iPhone lietotnes."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const lv = {
     "linksTitle": "Noderīgas saites"
   },
   "footer": {
-    "tagline": "Vadiet visu viedo māju tieši pa lokālo tīklu — bez piesaistes ražotājam. Ierīču komandas paliek jūsu lokālajā tīklā.",
+    "tagline": "Pārvaldiet māju no vienas vietas. Komandas nonāk tieši ierīcēs pa mājas tīklu.",
     "product": "Produkts",
     "productLinks": [
       [

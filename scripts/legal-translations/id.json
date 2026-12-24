@@ -30,7 +30,7 @@
     {
      "h": "Data apa yang kami proses",
      "ul": [
-      "Akun: alamat email Anda dan (jika diberikan) nama Anda. Dengan masuk melalui Google, email dan nama profil yang diberikan Google. Kata sandi Anda disimpan di Supabase Auth hanya sebagai hash satu arah; kami tidak dapat melihatnya.",
+      "Akun: alamat email Anda dan (jika diberikan) nama Anda. Dengan masuk melalui Google, email dan nama profil yang diberikan Google. Kata sandi Anda disimpan oleh layanan masuk kami (Supabase) dalam bentuk yang tidak bisa dibaca; kami tidak dapat melihatnya.",
       "Data aplikasi yang disinkronkan (hanya saat masuk): nama dan foto profil, pengaturan tema/bahasa/satuan, anggota rumah tangga, skena dan otomasi, kartu favorit, riwayat obrolan NEXUS AI dan penghitung penggunaan, log peristiwa, preferensi lokasi rumah/cuaca, serta daftar perangkat yang Anda tambahkan (nama, ruangan, protokol, alamat jaringan lokal, status terakhir).",
       "Langganan (jika Anda membeli NEXUS+): email, paket, status, akhir periode, dan ID keanggotaan Whop. Detail kartu Anda hanya diproses oleh Whop dan tidak pernah sampai kepada kami.",
       "Pesan dukungan: email dan pesan Anda saat Anda menghubungi kami.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI memiliki dua bagian. (1) Perintah perangkat (menyalakan lampu, menjalankan skena, menanyakan status) diproses secara lokal di perangkat Anda dan tidak dikirim ke cloud. (2) Pesan yang bukan perintah perangkat, seperti obrolan umum dan pertanyaan, dikirim ke Cloudflare Workers AI untuk dijawab; nama, jenis, dan ruangan perangkat Anda disertakan sebagai konteks. Detail akun, email, dan lokasi Anda tidak dikirim. Kami tidak menggunakan konten ini untuk melatih model AI; Cloudflare memprosesnya untuk menyediakan layanan. Jika Anda mau, Anda dapat menggunakan hanya perintah perangkat di obrolan. Jika Anda masuk, riwayat obrolan Anda disinkronkan dengan akun Anda seperti pengaturan lainnya.",
-      "Input suara: saat Anda mengetuk tombol mikrofon di obrolan NEXUS AI, ucapan Anda diubah menjadi teks. Di peramban (Chrome/Edge), layanan pengenalan suara bawaan peramban digunakan terlebih dahulu; jika tidak dapat dijangkau, atau di aplikasi desktop dan seluler, rekaman singkat dikirim hanya ke Cloudflare Workers AI (Whisper) untuk transkripsi, tidak disimpan, dan tidak disimpan ke akun Anda. Transkrip hanya ditempatkan di kolom input obrolan dan tidak dikirim ke mana pun sampai Anda menekan kirim."
+      "Input suara: saat Anda mengetuk tombol mikrofon di obrolan NEXUS AI, ucapan Anda diubah menjadi teks. Di peramban (Chrome/Edge), layanan pengenalan suara bawaan peramban digunakan terlebih dahulu; jika tidak dapat dijangkau, atau di aplikasi desktop dan seluler, rekaman singkat dikirim hanya ke Cloudflare Workers AI untuk transkripsi, tidak disimpan, dan tidak disimpan ke akun Anda. Transkrip hanya ditempatkan di kolom input obrolan dan tidak dikirim ke mana pun sampai Anda menekan kirim."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookie dan pelacakan",
      "p": [
-      "Situs web kami tidak menggunakan cookie dan tidak memuat pelacak analitik atau iklan. Aplikasi menyimpan pengaturan Anda di penyimpanan lokal perangkat Anda (localStorage)."
+      "Situs web kami tidak menggunakan cookie dan tidak memuat pelacak analitik atau iklan. Aplikasi menyimpan pengaturan Anda di penyimpanan lokal perangkat Anda."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Keamanan",
      "p": [
-      "Koneksi dienkripsi dengan TLS. Basis data menerapkan kontrol akses tingkat baris: setiap pengguna hanya dapat membaca dan menulis datanya sendiri. Tidak ada sistem yang sepenuhnya aman; kami menyarankan kata sandi yang kuat dan menjaga perangkat Anda tetap mutakhir."
+      "Sambungan dienkripsi. Setiap pengguna hanya bisa melihat dan mengubah datanya sendiri. Tidak ada sistem yang sempurna; pakai sandi kuat dan perbarui perangkat."
      ]
     },
     {

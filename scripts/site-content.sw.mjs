@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const sw = {
   "title": "NEXUS — Nyumba yako janja, inayodhibitiwa kwenye mtandao wako mwenyewe",
   "ogImageAlt": "Mfumo wa nyumba janja wa NEXUS kwenye kompyuta na simu",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Dhibiti vifaa mahiri kutoka programu moja. Amri huenda moja kwa moja kwenye vifaa kupitia mtandao wa nyumbani. Bure kwa Windows, macOS, Linux na Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const sw = {
     "eyebrow": "Nyumba janja inayotanguliza mtandao wa ndani",
     "h1a": "Nyumba yako.",
     "h1b": "Kimya kimya chini ya udhibiti wako.",
-    "lead": "Mfumo mmoja uliounganishwa kwa taa, hali ya hewa, mapazia na vihisi vyako — unawasiliana moja kwa moja na vifaa kwenye mtandao wako wa ndani. Utendaji otomatiki wa haraka, upimaji wa umeme wa moja kwa moja na udhibiti unaobaki kwenye LAN yako.",
+    "lead": "Taa, hewa, mapazia na vihisi katika programu moja. Amri huenda moja kwa moja kwenye vifaa kupitia mtandao wa nyumbani: haraka na bila intaneti.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const sw = {
     ]
   },
   "features": {
-    "heading": "Miundombinu yenye nguvu. Udhibiti usio na usumbufu.",
+    "heading": "Haraka, rahisi na mikononi mwako.",
     "lead": "Kila hali ya kifaa, kipimo cha umeme, na onyesho la otomatiki hufanya kazi moja kwa moja kwenye mtandao wako wa ndani bila kutegemea wingu la nje.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const sw = {
       [
         "wifi",
         "Kasi ya mtandao wa ndani",
-        "Mawasiliano ya moja kwa moja ya LAN kupitia HTTP, TCP na UDP na chapa zilizoorodheshwa chini ya Miunganisho. Hakuna kituo cha wingu katika njia ya amri."
+        "Amri yako huenda moja kwa moja kwenye kifaa, si kupitia intaneti. Gusa na inatokea."
       ],
       [
         "lock",
         "Faragha kwa muundo",
-        "Mipangilio ya nyumba yako na telemetria ya vifaa hubaki kwenye vifaa vyako vya ndani. Akaunti inahitajika ili kutumia NEXUS; huhifadhi mipangilio yako kwenye safu yako mwenyewe chini ya udhibiti wa ufikiaji wa kiwango cha safu. Amri za vifaa bado hupita kwenye LAN yako."
+        "Amri za vifaa hazitoki nyumbani kwako. Akaunti huweka skrini zako sawa, na watumiaji wengine hawawezi kuona yaliyomo."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const sw = {
       ],
       [
         "layers",
-        "Itifaki wazi za ndani",
-        "Viunganishi vya moja kwa moja huzungumza kwenye LAN yako. Matter na Zigbee huunganishwa kupitia seva yako mwenyewe ya Home Assistant — sehemu ya Miunganisho inaorodhesha lipi ni la moja kwa moja na lipi linapitia daraja."
+        "Inafanya kazi na chapa nyingi",
+        "Chapa zinazotumika huunganishwa moja kwa moja. Ukitumia Home Assistant, unaweza kuongeza vifaa vingine kupitia hiyo."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const sw = {
     "lead": "Itifaki za bure na za ndani kwanza. Kisicho na kiunganishi cha moja kwa moja bado kinafanya kazi kupitia daraja la Home Assistant.",
     "groups": [
       [
-        "HTTP ya ndani — kwenye kila jukwaa",
+        "Kwenye kompyuta na simu",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const sw = {
         "period": "milele",
         "features": [
           "Vifaa na vyumba bila kikomo kwenye kila itifaki ya ndani inayotumika",
-          "Hakuna utegemezi wa wingu: inafanya kazi ndani ya LAN yako mwenyewe",
+          "Inafanya kazi nyumbani hata bila intaneti",
           "Amri 30 za kila siku za NEXUS AI na vitendo vya vifaa",
           "Otomatiki za ndani zilizopangwa na maonyesho maalum",
           "Usawazishaji wa akaunti kwenye vifaa vingi (vyumba, vifaa, maonyesho)",
@@ -200,7 +200,7 @@ export const sw = {
   },
   "downloads": {
     "heading": "Asilia kwenye kila kompyuta. Nyumbani kwenye simu yako.",
-    "lead": "Daima bure. Kila kisakinishi huja na checksum ya SHA-256 iliyochapishwa ili uweze kuthibitisha unachosakinisha.",
+    "lead": "Kila kitu ni bure. Chagua toleo la kifaa chako.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const sw = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Faili za Windows .exe na macOS .dmg/.zip za kupakua moja kwa moja hazijatiwa saini, hivyo Windows SmartScreen au macOS Gatekeeper inaweza kuonyesha onyo — unaweza kuhakiki vipakuliwa kwa kutumia SHA-256 zilizochapishwa."
+    "smartScreenNote": "Windows na Mac zinaweza kuonya kuhusu “msanidi asiyejulikana” kwa sababu bado hatuna cheti cha kulipia cha kutia sahihi. Pakua kutoka tovuti hii tu."
   },
   "faq": {
     "heading": "Maswali muhimu, yamejibiwa.",
     "items": [
       [
-        "Je, NEXUS hufanya kazi kabisa kwenye mtandao wangu wa ndani?",
-        "Ndiyo. NEXUS imejengwa kwa muundo unaotanguliza kabisa mtandao wa ndani. Vifaa, vyumba, mandhari na data ya vihisi vyako huchakatwa moja kwa moja kwenye vifaa vya nyumbani kwako. Amri za vifaa vinavyotumika hupitia LAN yako, si wingu la mtengenezaji. Kuingia kwenye akaunti husawazisha mipangilio yako kwa usalama kwenye skrini zote."
+        "Je, nyumba yangu inafanya kazi bila intaneti?",
+        "Ndiyo. Taa, mandhari na kazi zilizopangwa huendelea kwenye mtandao wa nyumbani. Kusawazisha akaunti na AI pekee ndiyo huhitaji intaneti."
       ],
       [
         "Je, ninahitaji kusakinisha NEXUS, au inafanya kazi kwenye kivinjari?",
-        "Sakinisha programu ya kompyuta (Windows au Linux) au programu ya Android. NEXUS haitolewi kama programu ya kivinjari. Amri za vifaa hupita kwenye mtandao wako wa ndani. Shelly, Philips Hue, ESPHome, Tasmota, WLED na Home Assistant hutumia HTTP ya ndani kwenye programu ya kompyuta na kwenye Android. TP-Link Kasa na Yeelight zinahitaji TCP ghafi, hivyo zinafanya kazi kwenye programu ya kompyuta. Tovuti hii ni ya akaunti, upakuaji na bili."
+        "Ni lazima kusakinisha: programu ya Windows, macOS na Linux, au ya Android. Hakuna toleo la kivinjari."
       ],
       [
         "Mpango wa NEXUS+ unaongeza nini?",
@@ -259,16 +259,12 @@ export const sw = {
         "Anwani ya barua pepe iliyotumika wakati wa kulipa. Ingia kwenye tovuti hii au kwenye programu kabla ya kulipa: ukurasa wa malipo kisha hufunguka ukiwa na barua pepe ya akaunti yako tayari, na usajili huonekana kwenye kila kifaa unachoingia. NEXUS+ haiwezi kununuliwa bila akaunti. Ukilipa kwa barua pepe tofauti, usajili huhifadhiwa chini ya barua pepe hiyo na hautaonekana kwenye akaunti yako hadi uingie nayo."
       ],
       [
-        "Otomatiki na sheria zilizopangwa hufanya kazi vipi?",
-        "Injini ya otomatiki ya NEXUS hutathmini ratiba na sheria zako za vihisi kwenye kifaa unachokiacha kikiwa kimewashwa — programu ya kompyuta hubaki kwenye trei ya mfumo na hufanya kazi saa zote, hivyo taratibu za taa, nishati na usalama hazisubiri wingu kamwe. Maonyesho na vipima muda vinavyoanzishwa kutoka kwenye simu yako hutumika papo hapo kupitia LAN yako. Matukio mapya hutumwa kwenye njia za arifa unazowasha kwenye ukurasa wa Arifa za Papo Hapo: utepe ulio ndani ya programu, arifa za mfumo, ntfy, Telegram, au webhook yako ya HTTPS."
-      ],
-      [
         "Ni vifaa na mifumo gani inayotumika?",
-        "NEXUS huzungumza itifaki ya ndani ya kila kifaa: Shelly (Gen1 na Gen2+), Tasmota, WLED, ESPHome, Philips Hue na Home Assistant kupitia HTTP ya ndani kwenye kila jukwaa, pamoja na TP-Link Kasa, Yeelight, WiZ, Sonoff (hali ya DIY) na Wake-on-LAN kupitia mtandao wa ndani kwenye programu ya kompyuta, bila akaunti wala ufunguo. Kila kitu kingine — vifaa vya Matter au Zigbee — huunganishwa kupitia seva yako mwenyewe ya Home Assistant, ambayo NEXUS huichukulia kama kitovu kimoja cha ndani. Ugunduzi wa IP ya ndani huoanisha vifaa papo hapo, bila wingu la mtengenezaji katikati."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue na Home Assistant; kwenye kompyuta pia TP-Link Kasa, Yeelight, WiZ na Wake-on-LAN. Vifaa vya Matter na Zigbee huunganishwa kupitia Home Assistant. Si kila modeli imejaribiwa."
       ],
       [
         "Kamera za usalama na vihisi huunganishwaje?",
-        "NEXUS huunganisha kamera zako za usalama, vigunduzi vya mwendo na vihisi vya mlango katika dashibodi moja ya usalama. Unaweza kuweka otomatiki za hali za faragha, kuwasha taratibu za ulinzi unapoondoka nyumbani, na kuona kila tukio la mwendo au mguso ndani ya programu — pamoja na kwenye njia za arifa unazowasha (arifa za mfumo, ntfy, Telegram, au webhook yako mwenyewe)."
+        "Vihisi vya mwendo na mlango vinavyotumika vinaweza kutuma arifa. Bado hakuna picha ya moja kwa moja ya kamera."
       ],
       [
         "Naweza kughairi NEXUS+ wakati wowote?",
@@ -276,31 +272,23 @@ export const sw = {
       ],
       [
         "Naweza kudhibiti nyumba yangu nikiwa mbali?",
-        "Sio kupitia wingu la NEXUS: NEXUS huzungumza na vifaa vyako moja kwa moja kwenye mtandao wako wa nyumbani na haina kituo cha kupitisha. Ili kuufikia ukiwa nje, weka simu au kompyuta yako mpakato kwenye mtandao wa nyumbani kwa kutumia VPN kama Tailscale (subnet router) au WireGuard kwenye kipanga njia chako; NEXUS kisha hufanya kazi kama ilivyo nyumbani. NEXUS bado haina mpangilio wa anwani ya kitovu, hivyo VPN lazima ifanye safu ya anwani zako za ndani ipatikane, na kutafuta vifaa vipya kunafanya kazi kwenye mtandao wa nyumbani pekee. Kamwe usianike kifaa kwenye intaneti kwa kutumia port forwarding. Mwongozo wa hatua kwa hatua ni docs/REMOTE-ACCESS.md kwenye hazina ya msimbo."
+        "Si moja kwa moja: NEXUS hufanya kazi kwenye mtandao wa nyumbani. Kuunganisha ukiwa nje unahitaji VPN. Usifungue kamwe vifaa moja kwa moja kwa intaneti."
       ],
       [
         "Je, kuna toleo la iPhone?",
-        "Hakuna programu ya App Store, kwa sababu NEXUS haitumii akaunti ya Apple Developer inayolipiwa. Ukiwa na Mac na Apple ID ya bure unaweza kuijenga kwa ajili ya iPhone yako mwenyewe (mwongozo: docs/IOS-BUILD.md), na toleo linaweza pia kuambatisha IPA isiyotiwa saini ambayo AltStore au Sideloadly zinaweza kuitia saini kwa ajili yako; njia hiyo bado haijathibitishwa kwenye iPhone halisi. Apple ID ya bure hufanya programu iishe muda baada ya siku 7, na arifa programu ikiwa imefungwa hazipatikani kwenye iOS. Kitovu cha nyumbani bado ni programu ya kompyuta; iPhone ni mteja."
-      ],
-      [
-        "Kifaa changu hakipo kwenye orodha. Naweza kufanya nini?",
-        "NEXUS inasaidia vifaa vyenye itifaki ya ndani iliyoandikwa pekee; vifaa vya wingu pekee havitumiki kwa sababu NEXUS haizungumzi kamwe na wingu la mtengenezaji. Orodha ya utangamano (docs/COMPATIBILITY.md) pia inajumuisha Sonoff katika hali ya DIY, WiZ, LIFX, Govee (LAN) na Wake-on-LAN. Kila moja kati ya hizi ina majaribio ya kiotomatiki ya itifaki, lakini modeli huhesabiwa kuwa imethibitishwa pale tu mtu anaporipoti kwamba ilifanya kazi kwenye kifaa halisi. Tuandikie kupitia fomu ya mawasiliano kwenye tovuti hii (chagua “New Device / Connector Request”) au kwa barua pepe: chapa na modeli, ulichotarajia na kilichotokea. Kutuambia kwamba modeli ilifanya kazi kwenye kifaa chako halisi ndiko kunakoiweka alama ya kuthibitishwa; kamwe usijumuishe manenosiri, funguo za ndani au tokeni."
+        "Hakuna programu kwenye App Store. Kuisakinisha mwenyewe kwenye iPhone kunahitaji Mac na ujuzi wa kiufundi, na bado haijajaribiwa."
       ],
       [
         "Je, ninahitaji akaunti? Nini hutokea seva ikiwa chini?",
-        "Ndiyo: unaingia mara moja kwa akaunti ya barua pepe ya bure ili kufungua NEXUS. Baada ya hapo, kudhibiti vifaa na kuendesha otomatiki hufanyika kwenye mtandao wako mwenyewe na huendelea kufanya kazi bila intaneti. Akaunti huongeza usawazishaji kwenye vifaa vyako, Familia na msaidizi wa AI, vinavyotumia huduma za wingu za bure zenye mipaka. Moja ya hizo ikikosekana, kwa mfano pale mradi wa bure wa Supabase unaposimamishwa baada ya takriban wiki moja bila shughuli, skrini za wingu husema seva haipatikani badala ya kuonyesha kitu kama kilichohifadhiwa; vifaa, otomatiki na trei huendelea kufanya kazi. Kama kikomo cha AI au huduma kimeisha, msaidizi husema hakuweza kujibu."
+        "Ndiyo, akaunti ya barua pepe ya bure. Seva yetu ikiwa chini, vifaa vya nyumbani huendelea; usawazishaji, Familia na AI pekee husimama."
       ],
       [
         "Naweza kuhifadhi nakala ya mipangilio yangu na kuihamishia kifaa kingine?",
-        "Ndiyo. Mipangilio ina sehemu ya nakala rudufu ambapo unaweza kuhamisha mipangilio na otomatiki zako kwenye faili ya JSON na kuiingiza kwenye kifaa kingine au baada ya kusakinisha upya. Manenosiri, tokeni na funguo za ndani huondolewa kwenye orodha ya vifaa vilivyooanishwa ndani ya faili, hivyo viweke tena baada ya kurejesha. Weka faili ya nakala rudufu kuwa siri."
-      ],
-      [
-        "Naweza kuhamisha data yangu ya nishati?",
-        "Ndiyo. Ukurasa wa Nishati unaweza kuhamisha usomaji halisi wa hivi karibuni wa umeme kutoka kwenye vifaa vyako kama faili ya CSV au JSON. NEXUS ina data kwa vifaa vinavyoripoti umeme pekee; bila kifaa chochote kilichooanishwa, hakuna cha kuhamisha."
+        "Ndiyo. Hifadhi faili ya nakala kwenye Mipangilio kisha ipakie kwenye kifaa kingine. Manenosiri ya vifaa hayamo kwenye faili, yaandike tena."
       ],
       [
         "Kwa nini Windows hunionya ninapoendesha kisakinishi?",
-        "Upakuaji wa moja kwa moja wa .exe bado haujatiwa saini kwa cheti cha kibiashara, hivyo SmartScreen inaweza kuonyesha “mchapishaji asiyejulikana”. Unaweza kulinganisha faili na checksums zilizoorodheshwa kwenye sehemu ya upakuaji kabla ya kuiendesha. Sera yetu ya kutia saini msimbo imeunganishwa kwenye kijachini cha tovuti."
+        "Bado hatuna cheti cha kulipia cha kutia sahihi, kwa hiyo Windows inaweza kuonyesha “mchapishaji asiyejulikana”. Pakua kutoka tovuti hii tu."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const sw = {
     "lead": "Jukwaa huru la nyumba janja linalotanguliza mtandao wa ndani, lililobuniwa kwa kasi, faragha kamili na umiliki halisi wa vifaa. Kwa kuzungumza moja kwa moja na vifaa vyako kupitia mtandao wako wa nyumbani, NEXUS huondoa kabisa kufungwa na wingu.",
     "manifesto": {
       "heading": "Kwa nini tulijenga NEXUS",
-      "text": "Sekta ya kisasa ya nyumba janja ilichukua njia isiyo sahihi. Mifumo funge ililazimisha wamiliki wa nyumba kuingia kwenye usajili wa lazima, ucheleweshaji unaotegemea wingu na ufuatiliaji vamizi wa telemetria. Intaneti yako ikikatika, swichi ya sebuleni mwako haipaswi kuacha kufanya kazi. Tulijenga NEXUS kwa sababu tunaamini nyumba yako ni kimbilio lako: mpangilio wa nyumba yako, hali za kamera zako na taratibu zako za kila siku za familia ni mali ya vifaa vyako mwenyewe pekee."
+      "text": "Bidhaa nyingi za nyumba mahiri huacha kufanya kazi bila intaneti, hudai usajili na hutuma taarifa za nyumba kwenye seva zao. Kuwasha taa hakupaswi kuhitaji intaneti. Tuliunda NEXUS ili udhibiti na taarifa zibaki kwako."
     },
     "pillars": [
       {
         "title": "Kasi ya ndani kwanza",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Amri huenda moja kwa moja kwenye kifaa. Husubiri seva iliyo mbali."
       },
       {
         "title": "Faragha bila maelewano",
-        "desc": "Hakuna telemetria ya uchanganuzi, hakuna uainishaji wa tabia, na hakuna kuuza taratibu zako za faragha. Akaunti inahitajika; mipangilio yako huhifadhiwa kwenye safu yako ya akaunti iliyolindwa kwa kiwango cha safu. Amri za vifaa bado hubaki kwenye LAN yako."
+        "desc": "Tabia zako haziuzwi wala kutumika kwa matangazo. Amri hubaki nyumbani; akaunti huhifadhi tu kinachohitajika ili skrini zilingane."
       },
       {
         "title": "Hakuna kufungwa na mtengenezaji",
         "desc": "Itifaki wazi za ndani kwanza: Shelly, Philips Hue, ESPHome, Tasmota na WLED hujibu NEXUS moja kwa moja, na kingine chochote huunganishwa kupitia seva yako mwenyewe ya Home Assistant badala ya wingu la mtengenezaji."
       },
       {
-        "title": "SaaS ya uaminifu na endelevu",
+        "title": "Wazi na waaminifu",
         "desc": "Usimamizi msingi wa nyumba janja ni bure kabisa na bila kikomo milele. NEXUS+ ni mpango wa NEXUS AI na husaidia kugharamia matumizi hayo ya wingu."
       }
     ],
@@ -336,12 +324,12 @@ export const sw = {
         {
           "icon": "layers",
           "title": "Kompyuta",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Programu ya Windows, macOS na Linux hubaki ikifanya kazi nyuma na kutekeleza kazi zilizopangwa. Toleo la Mac halina sahihi na linaweza kuonyesha onyo."
         },
         {
           "icon": "wifi",
           "title": "Simu",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Programu ya Android huonyesha vifaa vilevile vya nyumbani. Hakuna programu ya iPhone kwenye App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const sw = {
     "linksTitle": "Viungo vya msaada"
   },
   "footer": {
-    "tagline": "Dhibiti nyumba yako janja yote moja kwa moja kupitia mtandao wa ndani — bila kufungwa na mtengenezaji mmoja. Amri za vifaa hubaki kwenye LAN yako.",
+    "tagline": "Simamia nyumba yako kutoka sehemu moja. Amri huenda moja kwa moja kwenye vifaa kupitia mtandao wa nyumbani.",
     "product": "Bidhaa",
     "productLinks": [
       [

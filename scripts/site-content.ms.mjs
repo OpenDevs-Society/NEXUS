@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const ms = {
   "title": "NEXUS — Rumah pintar anda, diurus pada rangkaian anda sendiri",
   "ogImageAlt": "Ekosistem rumah pintar NEXUS pada desktop dan mudah alih",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Kawal peranti pintar dari satu aplikasi. Arahan terus ke peranti melalui rangkaian rumah. Percuma untuk Windows, macOS, Linux dan Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const ms = {
     "eyebrow": "Rumah pintar yang mengutamakan setempat",
     "h1a": "Rumah anda.",
     "h1b": "Dalam kawalan anda secara senyap.",
-    "lead": "Satu ekosistem bersepadu untuk lampu, iklim, bidai dan penderia anda — berhubung terus dengan peranti pada rangkaian setempat anda sendiri. Automasi yang pantas, bacaan kuasa secara langsung dan kawalan yang kekal dalam LAN anda.",
+    "lead": "Lampu, penghawa, langsir dan penderia dalam satu aplikasi. Arahan terus ke peranti melalui rangkaian rumah: pantas dan tanpa internet.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const ms = {
     ]
   },
   "features": {
-    "heading": "Infrastruktur yang berkuasa. Kawalan tanpa usaha.",
+    "heading": "Pantas, mudah dan milik anda.",
     "lead": "Setiap keadaan peranti, metrik kuasa, dan senario automatik berjalan terus di seluruh rangkaian tempatan anda tanpa kebergantungan awan luaran.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const ms = {
       [
         "wifi",
         "Kelajuan Rangkaian Tempatan",
-        "Komunikasi LAN terus melalui HTTP, TCP dan UDP dengan jenama yang disenaraikan di bawah Integrasi. Tiada perantaraan awan dalam laluan arahan."
+        "Arahan terus ke peranti, bukan melalui internet. Sentuh dan ia berlaku."
       ],
       [
         "lock",
         "Privasi Mengikut Reka Bentuk",
-        "Konfigurasi rumah anda dan telemetri peranti tetap berada pada perkakasan tempatan anda. Akaun diperlukan untuk menggunakan NEXUS; ia menyimpan tetapan anda dalam baris anda sendiri di bawah kawalan capaian peringkat baris. Arahan peranti masih melalui LAN anda."
+        "Arahan peranti tidak keluar dari rumah. Akaun mengekalkan skrin anda sama, dan pengguna lain tidak boleh melihat isinya."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const ms = {
       ],
       [
         "layers",
-        "Protokol Tempatan Terbuka",
-        "Penyambung terus bercakap pada LAN anda. Matter dan Zigbee menyertai melalui pelayan Home Assistant anda sendiri — bahagian Integrasi menyenaraikan apa yang terus dan yang melalui jambatan."
+        "Serasi dengan banyak jenama",
+        "Jenama disokong bersambung terus. Jika guna Home Assistant, anda boleh tambah peranti lain melaluinya."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const ms = {
     "lead": "Protokol tempatan percuma terlebih dahulu. Apa sahaja tanpa penyambung langsung masih berfungsi melalui jambatan Home Assistant.",
     "groups": [
       [
-        "HTTP Tempatan — pada setiap platform",
+        "Di komputer dan telefon",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const ms = {
         "period": "forever",
         "features": [
           "Peranti dan bilik tanpa had merentasi setiap protokol tempatan yang disokong",
-          "Tiada pergantungan awan: beroperasi secara tempatan di LAN anda sendiri",
+          "Berfungsi di rumah walaupun tanpa internet",
           "30 arahan dan tindakan peranti NEXUS AI harian",
           "Automasi tempatan berjadual & pemandangan tersuai",
           "Penyegerakan akaun pelbagai peranti (bilik, peranti, pemandangan)",
@@ -200,7 +200,7 @@ export const ms = {
   },
   "downloads": {
     "heading": "Asli di setiap desktop. Nyaman di telefon anda.",
-    "lead": "Sentiasa percuma. Setiap pemasang dihantar dengan checksum SHA-256 yang diterbitkan supaya anda boleh mengesahkan apa yang anda pasang.",
+    "lead": "Semuanya percuma. Pilih versi untuk peranti anda.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const ms = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Fail Windows .exe dan macOS .dmg/.zip muat turun terus tidak ditandatangani, jadi Windows SmartScreen atau macOS Gatekeeper mungkin memaparkan amaran — anda boleh mengesahkan muat turun dengan jumlah semak SHA-256 yang diterbitkan."
+    "smartScreenNote": "Windows dan Mac mungkin memberi amaran “pembangun tidak dikenali” kerana kami belum ada sijil tandatangan berbayar. Muat turun hanya dari laman ini."
   },
   "faq": {
     "heading": "Soalan penting, dijawab.",
     "items": [
       [
-        "Adakah NEXUS beroperasi sepenuhnya pada rangkaian tempatan saya?",
-        "Ya. NEXUS dibina atas seni bina yang benar-benar mengutamakan rangkaian setempat. Peranti, bilik, babak dan data penderia anda diproses terus pada perkakasan rumah anda. Arahan peranti yang disokong melalui LAN anda, bukan awan pengeluar. Log masuk menyegerakkan tetapan anda dengan selamat pada semua skrin."
+        "Adakah rumah saya berfungsi tanpa internet?",
+        "Ya. Lampu, suasana dan tugas berjadual terus berjalan di rangkaian rumah. Hanya penyegerakan akaun dan AI perlukan internet."
       ],
       [
         "Adakah saya perlu memasang NEXUS, atau ia berjalan dalam pelayar?",
-        "Pasang program desktop (Windows atau Linux) atau aplikasi Android. NEXUS tidak ditawarkan sebagai aplikasi pelayar. Arahan peranti dihantar melalui rangkaian tempatan anda sendiri. Shelly, Philips Hue, ESPHome, Tasmota, WLED dan Home Assistant menggunakan HTTP tempatan dalam program desktop dan di Android. TP-Link Kasa dan Yeelight memerlukan TCP mentah, jadi ia dijalankan dalam program desktop. Laman ini adalah untuk akaun, muat turun dan pengebilan."
+        "Perlu dipasang: program untuk Windows, macOS dan Linux, atau aplikasi Android. Tiada versi pelayar."
       ],
       [
         "Apa yang ditambah oleh pelan NEXUS+?",
@@ -259,16 +259,12 @@ export const ms = {
         "Alamat emel yang digunakan semasa pembayaran. Log masuk di laman web ini atau dalam aplikasi sebelum anda membayar: halaman pembayaran kemudian dibuka dengan emel akaun anda diisi, dan langganan akan muncul di setiap peranti yang anda log masuk. NEXUS+ tidak boleh dibeli tanpa akaun. Jika anda membayar dengan emel lain, langganan akan disimpan di bawah emel tersebut dan tidak akan muncul di akaun anda sehingga anda log masuk dengan emel itu. Bagaimana automasi dan peraturan berjadual dijalankan?"
       ],
       [
-        "Bagaimanakah automasi dan peraturan berjadual dijalankan?",
-        "Enjin automasi NEXUS menilai jadual dan peraturan sensor anda pada peranti yang anda sentiasa jalankan — aplikasi desktop kekal di dulang sistem dan berfungsi sepanjang masa, jadi rutin pencahayaan, tenaga dan keselamatan tidak menunggu awan. Adegan dan pemasa yang dicetuskan dari telefon anda berlaku serta-merta melalui LAN anda. Acara baru disebarkan ke saluran notifikasi yang anda aktifkan di halaman Notifikasi Segera: jalur dalam aplikasi, notifikasi sistem, ntfy, Telegram, atau webhook HTTPS anda sendiri."
-      ],
-      [
         "Peranti dan ekosistem mana yang disokong?",
-        "NEXUS berbicara menggunakan protokol tempatan setiap peranti: Shelly (Gen1 dan Gen2+), Tasmota, WLED, ESPHome, Philips Hue dan Home Assistant melalui HTTP tempatan di setiap platform, ditambah TP-Link Kasa, Yeelight, WiZ, Sonoff (mod DIY) dan Wake-on-LAN melalui rangkaian tempatan dalam aplikasi desktop, tanpa akaun atau kunci. Semua yang lain — peralatan Matter atau Zigbee — bersambung melalui pelayan Home Assistant anda sendiri, yang NEXUS anggap sebagai satu hub tempatan. Penemuan IP tempatan memadankan peranti dengan segera, tanpa awan vendor di tengahnya. Kamera keselamatan dan sensor diintegrasikan bagaimana?"
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue dan Home Assistant; di komputer juga TP-Link Kasa, Yeelight, WiZ dan Wake-on-LAN. Peranti Matter dan Zigbee bersambung melalui Home Assistant. Tidak semua model diuji."
       ],
       [
         "Bagaimanakah kamera keselamatan dan penderia disepadukan?",
-        "NEXUS menggabungkan kamera keselamatan, pengesan pergerakan, dan sensor pintu anda ke dalam papan pemuka keselamatan berpusat. Anda boleh mengautomasikan mod privasi, mengaktifkan rutin pengawasan semasa meninggalkan rumah, dan melihat setiap pergerakan atau peristiwa sentuhan dalam aplikasi — serta pada saluran pemberitahuan yang anda aktifkan (pemberitahuan sistem, ntfy, Telegram, atau webhook anda sendiri)."
+        "Penderia gerakan dan pintu yang disokong boleh hantar pemberitahuan. Paparan kamera langsung belum ada."
       ],
       [
         "Bolehkah saya membatalkan NEXUS+ bila-bila masa?",
@@ -276,31 +272,23 @@ export const ms = {
       ],
       [
         "Bolehkah saya mengawal rumah saya apabila saya tiada?",
-        "Bukan melalui awan NEXUS: NEXUS berkomunikasi dengan peranti anda secara langsung di rangkaian rumah anda dan tidak mempunyai perantara. Untuk mengaksesnya dari luar, sambungkan telefon atau komputer riba anda ke rangkaian rumah dengan VPN seperti Tailscale (router subnet) atau WireGuard pada penghala anda; NEXUS kemudian berfungsi sama seperti di rumah. NEXUS masih belum mempunyai tetapan alamat hub, jadi VPN mesti menjadikan julat alamat tempatan anda boleh dicapai, dan pengimbasan peranti baru hanya berfungsi di rangkaian rumah. Jangan sekali-kali mendedahkan peranti ke internet melalui penerusan port. Panduan langkah demi langkah ada di docs/REMOTE-ACCESS.md dalam repositori."
+        "Tidak secara terus: NEXUS berfungsi di rangkaian rumah. Dari luar anda perlukan VPN. Jangan sekali-kali dedahkan peranti terus ke internet."
       ],
       [
         "Adakah terdapat versi iPhone?",
-        "Tiada aplikasi App Store, kerana NEXUS tidak menggunakan akaun Pemaju Apple berbayar. Dengan Mac dan Apple ID percuma, anda boleh membinanya untuk iPhone anda sendiri (panduan: docs/IOS-BUILD.md), dan satu keluaran juga mungkin melampirkan IPA yang tidak ditandatangani yang boleh ditandatangani oleh AltStore atau Sideloadly untuk anda; laluan itu belum disahkan pada iPhone sebenar lagi. Apple ID percuma menamatkan aplikasi selepas 7 hari, dan notifikasi ketika aplikasi ditutup tidak tersedia di iOS. Pusat utama masih aplikasi desktop; iPhone adalah klien."
-      ],
-      [
-        "Peranti saya tidak ada dalam senarai. Apa yang boleh saya lakukan?",
-        "NEXUS hanya menyokong peranti dengan protokol tempatan yang didokumenkan; peranti berasaskan awan sahaja tidak disokong kerana NEXUS tidak pernah berkomunikasi dengan awan vendor. Senarai keserasian (docs/COMPATIBILITY.md) juga termasuk Sonoff dalam mod DIY, WiZ, LIFX, Govee (LAN) dan Wake-on-LAN. Setiap satu daripada ini mempunyai ujian protokol automatik, tetapi sesuatu model hanya dikira disahkan apabila seseorang melaporkan bahawa ia berfungsi pada peranti sebenar. Hubungi kami melalui borang hubungan di laman web ini (pilih “Permintaan Peranti / Penyambung Baru”) atau melalui emel: jenama dan model, apa yang anda jangkakan dan apa yang berlaku. Memberitahu kami bahawa sesuatu model berfungsi pada peranti sebenar anda adalah apa yang menandakan ia disahkan; jangan sekali-kali sertakan kata laluan, kunci tempatan atau token."
+        "Tiada aplikasi di App Store. Memasang sendiri pada iPhone perlukan Mac dan pengetahuan teknikal, dan belum dicuba."
       ],
       [
         "Adakah saya memerlukan akaun? Apa yang berlaku jika pelayan tidak berfungsi?",
-        "Ya: anda log masuk sekali dengan akaun e-mel percuma untuk membuka NEXUS. Selepas itu, mengawal peranti dan menjalankan automasi berlaku di rangkaian anda sendiri dan terus berfungsi tanpa internet. Akaun itu menambah penyegerakan merentas peranti anda, Keluarga dan pembantu AI, yang menggunakan perkhidmatan awan percuma dengan had tertentu. Apabila salah satu daripada itu tidak tersedia, contohnya apabila projek Supabase percuma telah dihentikan setelah kira-kira seminggu tanpa aktiviti, skrin awan mengatakan pelayan tidak dapat dicapai dan bukannya menunjukkan sesuatu sebagai tersimpan; peranti, automasi dan dulang terus berfungsi. Jika kuota atau perkhidmatan AI habis, pembantu berkata ia tidak dapat membalas."
+        "Ya, akaun e-mel percuma. Jika pelayan kami terhenti, peranti di rumah terus berfungsi; hanya penyegerakan, Keluarga dan AI berhenti."
       ],
       [
         "Bolehkah saya membuat sandaran tetapan saya dan memindahkannya ke peranti lain? Ya. Tetapan mempunyai bahagian sandaran di mana anda boleh mengeksport tetapan dan automasi anda ke fail JSON dan mengimportnya ke peranti lain atau selepas pemasangan semula. Kata laluan, token dan kunci tempatan dibuang dari senarai peranti yang dipasangkan dalam fail, jadi masukkan semula selepas memulihkan. Simpan fail sandaran secara peribadi. Bolehkah saya mengeksport data tenaga saya?",
-        "Ya. Tetapan mempunyai bahagian sandaran di mana anda boleh mengeksport tetapan dan automasi anda ke fail JSON dan mengimportnya pada peranti lain atau selepas pemasangan semula. Kata laluan, token dan kunci setempat dibuang daripada senarai peranti berpasangan dalam fail, jadi masukkan semula selepas memulihkan. Simpan fail sandaran secara peribadi."
-      ],
-      [
-        "Bolehkah saya mengeksport data tenaga saya?",
-        "Ya. Halaman Tenaga boleh mengeksport bacaan kuasa sebenar terkini daripada peranti anda sebagai fail CSV atau JSON. NEXUS hanya mempunyai data untuk peranti yang benar-benar melaporkan kuasa; tanpa sebarang peranti yang dipasangkan, tiada apa yang boleh dieksport. Mengapa Windows memberi amaran kepada saya apabila saya menjalankan pemasang?"
+        "Ya. Simpan fail sandaran dalam Tetapan dan muatkannya pada peranti lain. Kata laluan peranti tiada dalam fail, jadi masukkan semula."
       ],
       [
         "Mengapakah Windows memberi amaran apabila saya menjalankan pemasang?",
-        "Muat turun .exe terus belum ditandatangani dengan sijil komersial, jadi SmartScreen mungkin menunjukkan “penerbit tidak diketahui”. Anda boleh membandingkan fail dengan jumlah semak yang disenaraikan di bahagian muat turun sebelum menjalankannya. Dasar penandatanganan kod kami dipautkan dari footer laman web. Tentang NEXUS"
+        "Kami belum ada sijil tandatangan berbayar, jadi Windows mungkin papar “penerbit tidak dikenali”. Muat turun hanya dari laman ini."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const ms = {
     "lead": "Platform rumah pintar yang bebas, mengutamakan tempatan, direka untuk kelajuan, privasi mutlak, dan pemilikan perkakasan sebenar. Dengan berkomunikasi terus dengan peranti anda melalui rangkaian rumah anda sendiri, NEXUS menghapuskan penguncian awan untuk selamanya.",
     "manifesto": {
       "heading": "Mengapa Kami Membangunkan NEXUS",
-      "text": "Industri rumah pintar moden telah mengambil jalan yang salah. Ekosistem proprietari memaksa pemilik rumah terikat kepada langganan wajib, kelewatan bergantung pada awan, dan penjejakan telemetri yang menyusup. Apabila sambungan internet anda terputus, suis ruang tamu anda tidak sepatutnya berhenti berfungsi. Kami membina NEXUS kerana kami percaya rumah anda adalah tempat perlindungan anda: pelan lantai anda, keadaan kamera anda, dan rutin harian keluarga anda sepenuhnya milik perkakasan anda sendiri."
+      "text": "Banyak produk rumah pintar berhenti tanpa internet, minta langganan dan hantar data rumah ke pelayan sendiri. Menyalakan lampu tidak sepatutnya perlukan internet. Kami bina NEXUS supaya kawalan dan data kekal milik anda."
     },
     "pillars": [
       {
         "title": "Kelajuan Lokal Terutamanya",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Arahan terus ke peranti. Tidak perlu menunggu pelayan yang jauh."
       },
       {
         "title": "Privasi Tanpa Kompromi",
-        "desc": "Tiada telemetri analitik, tiada profil tingkah laku, dan tiada penjualan rutin peribadi anda. Akaun diperlukan; tetapan anda disimpan dalam baris akaun anda sendiri yang dilindungi pada tahap baris. Arahan peranti masih kekal di LAN anda."
+        "desc": "Tabiat anda tidak dijual atau digunakan untuk iklan. Arahan kekal di rumah; akaun hanya simpan apa yang perlu supaya skrin anda sama."
       },
       {
         "title": "Tiada Penguncian Vendor",
         "desc": "Protokol tempatan terbuka dahulu: Shelly, Philips Hue, ESPHome, Tasmota dan WLED memberi jawapan terus kepada NEXUS, dan apa sahaja yang lain menyertai melalui pelayan Home Assistant anda sendiri dan bukannya awan vendor."
       },
       {
-        "title": "SaaS Jujur dan Mampan",
+        "title": "Terbuka dan jujur",
         "desc": "Pengurusan rumah pintar teras adalah sepenuhnya percuma dan tanpa had untuk selama-lamanya. NEXUS+ adalah pelan NEXUS AI dan membantu menampung penggunaan awan itu."
       }
     ],
@@ -336,12 +324,12 @@ export const ms = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Program Windows, macOS dan Linux terus berjalan di latar dan melaksanakan tugas berjadual. Versi Mac tidak ditandatangani dan mungkin papar amaran."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Aplikasi Android memaparkan peranti yang sama di rumah. Tiada aplikasi iPhone di App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const ms = {
     "linksTitle": "Pautan Praktikal"
   },
   "footer": {
-    "tagline": "Kawal seluruh rumah pintar anda terus melalui rangkaian setempat — tanpa terikat dengan mana-mana pengeluar. Arahan peranti kekal dalam LAN anda.",
+    "tagline": "Urus rumah dari satu tempat. Arahan terus ke peranti melalui rangkaian rumah.",
     "product": "Produk",
     "productLinks": [
       [

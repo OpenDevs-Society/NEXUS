@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const da = {
   "title": "NEXUS — Dit smarte hjem, styret på dit eget netværk",
   "ogImageAlt": "NEXUS-økosystemet til det smarte hjem på computer og mobil",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Styr dine smarte enheder fra én app. Kommandoer går direkte til dem via hjemmenetværket. Gratis til Windows, macOS, Linux og Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const da = {
     "eyebrow": "Smart hjem, lokalt først",
     "h1a": "Dit hjem.",
     "h1b": "Stille og roligt under din kontrol.",
-    "lead": "Ét samlet økosystem til dit lys, klima, gardiner og sensorer — det taler direkte med enhederne på dit eget lokale netværk. Hurtige automationer, live måling af strømforbrug og styring, der bliver på dit LAN.",
+    "lead": "Lys, klima, gardiner og sensorer i én app. Kommandoer går direkte til enhederne via hjemmenetværket: hurtigt og uden internet.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const da = {
     ]
   },
   "features": {
-    "heading": "Kraftfuld infrastruktur. Nem styring.",
+    "heading": "Hurtigt, enkelt og dit.",
     "lead": "Hver enhedstilstand, hver strømmåling og hver automatiseret scene kører direkte på dit lokale netværk uden afhængighed af en ekstern sky.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const da = {
       [
         "wifi",
         "Hastighed som på et lokalt netværk",
-        "Direkte LAN-kommunikation over HTTP, TCP og UDP med de mærker, der er nævnt under Integrationer. Ingen omvej via skyen i kommandoforløbet."
+        "Kommandoen går direkte til enheden, ikke via internettet. Tryk, så sker det."
       ],
       [
         "lock",
         "Privatliv fra start",
-        "Din hjemmekonfiguration og enhedstelemetri bliver på din lokale hardware. Du skal bruge en konto for at bruge NEXUS; den gemmer din opsætning i din egen række med adgangskontrol på rækkeniveau. Enhedskommandoer går stadig over dit LAN."
+        "Kommandoer forlader ikke hjemmet. En konto holder dine skærme ens, og andre brugere kan ikke se indholdet."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const da = {
       ],
       [
         "layers",
-        "Åbne lokale protokoller",
-        "Direkte konnektorer taler på dit LAN. Matter og Zigbee tilsluttes via din egen Home Assistant-server — afsnittet Integrationer viser, hvad der er direkte, og hvad der går via en bro."
+        "Virker med mange mærker",
+        "Understøttede mærker forbinder direkte. Bruger du Home Assistant, kan du tilføje flere enheder gennem det."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const da = {
     "lead": "Gratis, lokale protokoller først. Alt uden en direkte konnektor virker stadig via Home Assistant-broen.",
     "groups": [
       [
-        "Lokal HTTP — på alle platforme",
+        "På computer og telefon",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const da = {
         "period": "for altid",
         "features": [
           "Ubegrænset antal enheder og rum på tværs af alle understøttede lokale protokoller",
-          "Ingen afhængighed af skyen: kører lokalt på dit eget LAN",
+          "Virker derhjemme, også uden internet",
           "30 daglige NEXUS AI-kommandoer og enhedshandlinger",
           "Planlagte lokale automatiseringer og egne scener",
           "Kontosynkronisering på tværs af enheder (rum, enheder, scener)",
@@ -200,7 +200,7 @@ export const da = {
   },
   "downloads": {
     "heading": "Native på alle computere. Hjemme på din telefon.",
-    "lead": "Altid gratis. Hvert installationsprogram har en offentliggjort SHA-256-kontrolsum, så du kan kontrollere, hvad du installerer.",
+    "lead": "Alt er gratis. Vælg versionen til din enhed.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const da = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "De direkte hentede Windows .exe og macOS .dmg/.zip er ikke signeret, så Windows SmartScreen eller macOS Gatekeeper kan vise en advarsel — du kan kontrollere dine downloads med de offentliggjorte SHA-256-kontrolsummer."
+    "smartScreenNote": "Windows og Mac kan advare om en ”ukendt udvikler”, fordi vi endnu ikke har et betalt signeringscertifikat. Hent kun fra denne side."
   },
   "faq": {
     "heading": "De vigtige spørgsmål, besvaret.",
     "items": [
       [
-        "Kører NEXUS udelukkende på mit lokale netværk?",
-        "Ja. NEXUS er bygget på en streng lokal-først-arkitektur. Dine enheder, rum, scener og sensordata behandles direkte på dit eget udstyr i hjemmet. Understøttede enhedskommandoer går via dit LAN, ikke en producents sky. Når du logger ind, synkroniseres dine indstillinger sikkert på alle dine skærme."
+        "Virker hjemmet uden internet?",
+        "Ja. Lys, scener og planlagte opgaver fortsætter på hjemmenetværket. Kun kontosynkronisering og AI kræver internet."
       ],
       [
         "Skal jeg installere NEXUS, eller kører det i browseren?",
-        "Installér computerprogrammet (Windows eller Linux) eller Android-appen. NEXUS tilbydes ikke som en browserapp. Enhedskommandoer går over dit eget lokale netværk. Shelly, Philips Hue, ESPHome, Tasmota, WLED og Home Assistant bruger lokal HTTP i computerprogrammet og på Android. TP-Link Kasa og Yeelight kræver rå TCP, så de kører i computerprogrammet. Dette websted er til konto, downloads og fakturering."
+        "Du installerer det: et program til Windows, macOS og Linux eller en app til Android. Der er ingen browserversion."
       ],
       [
         "Hvad tilføjer NEXUS+-planen?",
@@ -259,16 +259,12 @@ export const da = {
         "Den e-mailadresse, der blev brugt ved betalingen. Log ind på dette websted eller i appen, før du betaler: betalingen åbner så med din kontos e-mail udfyldt, og abonnementet vises på alle enheder, du logger ind på. NEXUS+ kan ikke købes uden en konto. Hvis du betaler med en anden e-mail, gemmes abonnementet under den e-mail og vises ikke på din konto, før du logger ind med den."
       ],
       [
-        "Hvordan kører automatiseringer og planlagte regler?",
-        "NEXUS' automatiseringsmotor evaluerer dine tidsplaner og sensorregler på den enhed, du lader køre — computerprogrammet bliver i systembakken og kører døgnet rundt, så rutiner for belysning, energi og sikkerhed aldrig venter på en sky. Scener og timere, der udløses fra din telefon, træder i kraft øjeblikkeligt over dit LAN. Nye hændelser sendes videre til de notifikationskanaler, du aktiverer på siden Øjeblikkelige notifikationer: bjælken i appen, systemnotifikationer, ntfy, Telegram eller din egen HTTPS-webhook."
-      ],
-      [
         "Hvilke enheder og økosystemer understøttes?",
-        "NEXUS taler hver enheds eget lokale protokol: Shelly (Gen1 og Gen2+), Tasmota, WLED, ESPHome, Philips Hue og Home Assistant over lokal HTTP på alle platforme, plus TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY-tilstand) og Wake-on-LAN over det lokale netværk i computerprogrammet, uden konto eller nøgle. Alt andet — Matter- eller Zigbee-udstyr — tilsluttes via din egen Home Assistant-server, som NEXUS behandler som én lokal hub. Lokal IP-registrering parrer enheder med det samme, uden en producentsky imellem."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue og Home Assistant; på computer også TP-Link Kasa, Yeelight, WiZ og Wake-on-LAN. Matter- og Zigbee-enheder forbinder via Home Assistant. Ikke alle modeller er afprøvet."
       ],
       [
         "Hvordan integreres overvågningskameraer og sensorer?",
-        "NEXUS samler dine overvågningskameraer, bevægelsesdetektorer og indgangssensorer i et centralt sikkerhedsdashboard. Du kan automatisere privatlivstilstande, aktivere overvågningsrutiner, når du forlader hjemmet, og se hver bevægelses- eller kontakthændelse i appen — samt på de notifikationskanaler, du aktiverer (systemnotifikationer, ntfy, Telegram eller din egen webhook)."
+        "Understøttede bevægelses- og dørsensorer kan sende notifikationer. Der er endnu ikke livebillede fra kameraer."
       ],
       [
         "Kan jeg opsige NEXUS+ når som helst?",
@@ -276,31 +272,23 @@ export const da = {
       ],
       [
         "Kan jeg styre mit hjem, når jeg er væk?",
-        "Ikke gennem en NEXUS-sky: NEXUS taler direkte med dine enheder på dit hjemmenetværk og har ingen relæ. For at nå det udefra skal du sætte din telefon eller bærbare på hjemmenetværket med en VPN som Tailscale (subnet router) eller WireGuard på din router; NEXUS fungerer så præcis som hjemme. NEXUS har endnu ingen indstilling for hub-adresse, så VPN'en skal gøre dit lokale adresseområde tilgængeligt, og scanning efter nye enheder virker kun på hjemmenetværket. Udsæt aldrig en enhed for internettet med portvideresendelse. Trin-for-trin-vejledningen er docs/REMOTE-ACCESS.md i repositoriet."
+        "Ikke direkte: NEXUS virker på hjemmenetværket. Udefra kræver det en VPN. Åbn aldrig enhederne direkte mod internettet."
       ],
       [
         "Findes der en iPhone-version?",
-        "Der er ingen App Store-app, fordi NEXUS ikke bruger en betalt Apple Developer-konto. Med en Mac og et gratis Apple-ID kan du bygge den til din egen iPhone (vejledning: docs/IOS-BUILD.md), og en udgivelse kan også vedhæfte en usigneret IPA, som AltStore eller Sideloadly kan signere for dig; den vej er endnu ikke verificeret på en rigtig iPhone. Med et gratis Apple-ID udløber appen efter 7 dage, og notifikationer, mens appen er lukket, er ikke tilgængelige på iOS. Hjemmets hub er stadig computerprogrammet; iPhone er en klient."
-      ],
-      [
-        "Min enhed står ikke på listen. Hvad kan jeg gøre?",
-        "NEXUS understøtter kun enheder med en dokumenteret lokal protokol; enheder, der kun virker via skyen, understøttes ikke, fordi NEXUS aldrig taler med en producents sky. Kompatibilitetslisten (docs/COMPATIBILITY.md) omfatter også Sonoff i DIY-tilstand, WiZ, LIFX, Govee (LAN) og Wake-on-LAN. Hver af dem har automatiske protokoltests, men en model tæller kun som verificeret, når nogen melder, at den virkede på en rigtig enhed. Skriv til os via kontaktformularen på dette websted (vælg “New Device / Connector Request”) eller på e-mail: mærke og model, hvad du forventede, og hvad der skete. Din besked om, at en model virkede på din rigtige enhed, er det, der markerer den som verificeret; angiv aldrig adgangskoder, lokale nøgler eller tokens."
+        "Der er ingen app i App Store. Selv at installere på iPhone kræver en Mac og teknisk viden, og det er ikke afprøvet endnu."
       ],
       [
         "Har jeg brug for en konto? Hvad sker der, hvis serveren er nede?",
-        "Ja: du logger ind én gang med en gratis e-mailkonto for at åbne NEXUS. Derefter foregår styring af enheder og kørsel af automatiseringer på dit eget netværk og fortsætter uden internet. Kontoen tilføjer synkronisering på tværs af dine enheder, Family og AI-assistenten, som bruger gratis skytjenester med begrænsninger. Når en af dem ikke er tilgængelig, for eksempel når det gratis Supabase-projekt er sat på pause efter omkring en uges inaktivitet, siger skyskærmene, at serveren ikke kan nås, i stedet for at vise noget som gemt; enheder, automatiseringer og systembakken fortsætter med at fungere. Hvis AI-kvoten eller -tjenesten er opbrugt, siger assistenten, at den ikke kunne svare."
+        "Ja, en gratis e-mailkonto. Er vores server nede, virker enhederne fortsat derhjemme; kun synkronisering, Familie og AI holder pause."
       ],
       [
         "Kan jeg tage backup af mine indstillinger og flytte dem til en anden enhed?",
-        "Ja. Indstillinger har en backupsektion, hvor du kan eksportere dine indstillinger og automatiseringer til en JSON-fil og importere den på en anden enhed eller efter en ominstallation. Adgangskoder, tokens og lokale nøgler fjernes fra listen over parrede enheder i filen, så indtast dem igen efter gendannelsen. Hold backupfilen privat."
-      ],
-      [
-        "Kan jeg eksportere mine energidata?",
-        "Ja. Siden Energi kan eksportere de seneste rigtige strømmålinger fra dine enheder som en CSV- eller JSON-fil. NEXUS har kun data fra enheder, der faktisk rapporterer strøm; hvis der ikke er nogen parret, er der intet at eksportere."
+        "Ja. Gem en sikkerhedskopi i Indstillinger og indlæs den på den anden enhed. Enhedernes adgangskoder er ikke i filen, så du skriver dem igen."
       ],
       [
         "Hvorfor advarer Windows mig, når jeg kører installationsprogrammet?",
-        "Den direkte .exe-download er endnu ikke signeret med et kommercielt certifikat, så SmartScreen kan vise “ukendt udgiver”. Du kan sammenligne filen med de kontrolsummer, der er angivet i downloadsektionen, før du kører den. Vores politik for kodesignering er linket i sidefoden."
+        "Vi har endnu ikke et betalt signeringscertifikat, så Windows kan vise ”ukendt udgiver”. Hent kun fra denne side."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const da = {
     "lead": "En uafhængig, lokalt-først platform til det smarte hjem, designet til hastighed, absolut privatliv og ægte ejerskab over hardwaren. Ved at tale direkte med dine enheder over dit eget hjemmenetværk gør NEXUS en gang for alle op med afhængighed af en sky.",
     "manifesto": {
       "heading": "Hvorfor vi byggede NEXUS",
-      "text": "Branchen for det moderne smarte hjem tog en forkert afstikker. Lukkede økosystemer tvang boligejere ind i obligatoriske abonnementer, forsinkelser på grund af skyen og påtrængende sporing af telemetri. Når din internetforbindelse går ned, skal kontakten i din stue ikke holde op med at virke. Vi byggede NEXUS, fordi vi mener, at dit hjem er din fristed: din plantegning, dine kameraers tilstande og din families daglige rutiner hører udelukkende hjemme på din egen hardware."
+      "text": "Mange smarte produkter holder op med at virke uden internet, kræver abonnement og sender oplysninger om dit hjem til egne servere. At tænde lys bør ikke kræve internet. Vi lavede NEXUS, så styringen og oplysningerne bliver hos dig."
     },
     "pillars": [
       {
         "title": "Lokal hastighed",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Kommandoer går direkte til enheden. Du venter ikke på en fjern server."
       },
       {
         "title": "Privatliv uden kompromis",
-        "desc": "Ingen analysetelemetri, ingen adfærdsprofilering og intet salg af dine private rutiner. Der kræves en konto; din opsætning gemmes i din egen kontorække, beskyttet på rækkeniveau. Enhedskommandoer bliver stadig på dit LAN."
+        "desc": "Dine vaner sælges ikke og bruges ikke til reklamer. Kommandoer bliver hjemme; kontoen gemmer kun det, der skal til for ens skærme."
       },
       {
         "title": "Ingen leverandørbinding",
         "desc": "Åbne lokale protokoller først: Shelly, Philips Hue, ESPHome, Tasmota og WLED svarer direkte til NEXUS, og alt andet tilsluttes via din egen Home Assistant-server i stedet for en producentsky."
       },
       {
-        "title": "Ærlig, bæredygtig SaaS",
+        "title": "Åbent og ærligt",
         "desc": "Den grundlæggende styring af det smarte hjem er helt gratis og ubegrænset for altid. NEXUS+ er NEXUS AI-planen og er med til at dække det skyforbrug."
       }
     ],
@@ -336,12 +324,12 @@ export const da = {
         {
           "icon": "layers",
           "title": "Computer",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Programmet til Windows, macOS og Linux kører i baggrunden og udfører planlagte opgaver. Mac-versionen er usigneret og kan vise en advarsel."
         },
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Android-appen viser de samme enheder i hjemmet. Der er ingen iPhone-app i App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const da = {
     "linksTitle": "Praktiske links"
   },
   "footer": {
-    "tagline": "Styr hele dit smarte hjem direkte over dit lokale netværk — uden at være bundet til en leverandør. Enhedskommandoer bliver på dit LAN.",
+    "tagline": "Styr hjemmet fra ét sted. Kommandoer går direkte til enhederne via hjemmenetværket.",
     "product": "Produkt",
     "productLinks": [
       [

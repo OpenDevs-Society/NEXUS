@@ -30,7 +30,7 @@
     {
      "h": "Milliseid andmeid me töötleme",
      "ul": [
-      "Konto: teie e-posti aadress ja (kui esitatud) teie nimi. Google'iga sisselogimisel Google'i esitatud e-posti aadress ja profiili nimi. Teie parool salvestatakse Supabase Authis ainult ühesuunalise räsina; me ei näe seda.",
+      "Konto: teie e-posti aadress ja (kui esitatud) teie nimi. Google'iga sisselogimisel Google'i esitatud e-posti aadress ja profiili nimi. Teie parooli hoiab meie sisselogimisteenus (Supabase) loetamatul kujul; me ei näe seda.",
       "Sünkroonitud rakenduse andmed (ainult sisselogituna): profiili nimi ja foto, teema-, keele- ja ühikuseaded, leibkonna liikmed, stseenid ja automatiseeringud, lemmikkaardid, NEXUS AI vestluse ajalugu ja kasutusloendur, sündmuste logi, kodu asukoha ja ilmaeelistus ning teie lisatud seadmete loend (nimi, tuba, protokoll, kohtvõrgu aadress, viimane olek).",
       "Tellimus (kui ostsite NEXUS+): e-posti aadress, pakett, olek, perioodi lõpp ja Whopi liikmelisuse ID. Teie kaardiandmeid töötleb ainult Whop ja need ei jõua kunagi meieni.",
       "Toe sõnumid: teie e-posti aadress ja sõnum, kui meile kirjutate.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI koosneb kahest osast. (1) Seadme käske (lülita tuli sisse, käivita stseen, küsi olekut) töödeldakse kohapeal teie seadmes ja neid ei saadeta pilve. (2) Sõnumid, mis ei ole seadme käsud, näiteks üldine vestlus ja küsimused, saadetakse vastamiseks Cloudflare Workers AI-le; kontekstina lisatakse teie seadmete nimed, tüübid ja toad. Teie konto andmeid, e-posti aadressi ja asukohta ei saadeta. Me ei kasuta seda sisu tehisintellekti mudelite treenimiseks; Cloudflare töötleb seda teenuse osutamiseks. Soovi korral võite vestluses kasutada ainult seadme käske. Kui olete sisse logitud, sünkroonitakse teie vestluse ajalugu teie kontoga nagu teie muud seaded.",
-      "Häälsisend: kui puudutate NEXUS AI vestluses mikrofoninuppu, muudetakse teie kõne tekstiks. Brauseris (Chrome/Edge) kasutatakse esmalt brauseri enda kõnetuvastusteenust; kui see ei ole kättesaadav või kasutate töölaua- ja mobiilirakendusi, saadetakse lühike salvestis transkribeerimiseks ainult Cloudflare Workers AI-le (Whisper), seda ei salvestata ega talletata teie kontole. Transkriptsioon pannakse ainult vestluse sisestusväljale ja seda ei saadeta kuhugi enne, kui vajutate nuppu Saada."
+      "Häälsisend: kui puudutate NEXUS AI vestluses mikrofoninuppu, muudetakse teie kõne tekstiks. Brauseris (Chrome/Edge) kasutatakse esmalt brauseri enda kõnetuvastusteenust; kui see ei ole kättesaadav või kasutate töölaua- ja mobiilirakendusi, saadetakse lühike salvestis transkribeerimiseks ainult Cloudflare Workers AI-le, seda ei salvestata ega talletata teie kontole. Transkriptsioon pannakse ainult vestluse sisestusväljale ja seda ei saadeta kuhugi enne, kui vajutate nuppu Saada."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Küpsised ja jälgimine",
      "p": [
-      "Meie veebisait ei kasuta küpsiseid ega sisalda analüütika- ega reklaamijälgijaid. Rakendus hoiab teie seadeid teie seadme kohalikus salvestusruumis (localStorage)."
+      "Meie veebisait ei kasuta küpsiseid ega sisalda analüütika- ega reklaamijälgijaid. Rakendus hoiab teie seadeid teie seadme kohalikus salvestusruumis."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Turvalisus",
      "p": [
-      "Ühendused on krüpteeritud TLS-iga. Andmebaas jõustab reapõhise juurdepääsukontrolli: iga kasutaja saab lugeda ja kirjutada ainult oma andmeid. Ükski süsteem ei ole täiesti turvaline; soovitame tugevat parooli ja seadmete ajakohasena hoidmist."
+      "Ühendused on krüptitud. Iga kasutaja näeb ja muudab ainult oma andmeid. Ükski süsteem pole täiesti turvaline; kasutage tugevat parooli ja uuendage seadmeid."
      ]
     },
     {

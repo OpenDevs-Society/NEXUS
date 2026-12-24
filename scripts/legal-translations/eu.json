@@ -30,7 +30,7 @@
     {
      "h": "Zer datu tratatzen ditugun",
      "ul": [
-      "Kontua: zure helbide elektronikoa eta (eman bada) zure izena. Google bidez saioa hasten baduzu, Googlek emandako helbide elektronikoa eta profileko izena. Zure pasahitza Supabase Auth-en norabide bakarreko hash gisa soilik gordetzen da; ezin dugu ikusi.",
+      "Kontua: zure helbide elektronikoa eta (eman bada) zure izena. Google bidez saioa hasten baduzu, Googlek emandako helbide elektronikoa eta profileko izena. Zure pasahitza irakurri ezin den moduan gordetzen du gure saio-hasierako zerbitzuak (Supabase); ezin dugu ikusi.",
       "Aplikazioaren datu sinkronizatuak (saioa hasita dagoenean soilik): profileko izena eta argazkia, gaiaren/hizkuntzaren/unitateen ezarpenak, etxeko kideak, eszenak eta automatizazioak, gogoko txartelak, NEXUS AI txataren historia eta erabilera-kontagailua, gertaera-erregistroa, etxearen kokalekuaren/eguraldiaren lehentasuna eta zuk gehitutako gailuen zerrenda (izena, gela, protokoloa, sare lokaleko helbidea, azken egoera).",
       "Harpidetza (NEXUS+ erosi baduzu): helbide elektronikoa, plana, egoera, aldiaren amaiera eta Whop-eko kide-IDa. Zure txartelaren datuak Whop-ek soilik tratatzen ditu eta ez dira inoiz guregana iristen.",
       "Laguntza-mezuak: zure helbide elektronikoa eta mezua, guri idazten diguzunean.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI-k bi zati ditu. (1) Gailuen aginduak (argi bat piztu, eszena bat exekutatu, egoera galdetu) zure gailuan lokalean tratatzen dira eta ez dira hodeira bidaltzen. (2) Gailu-aginduak ez diren mezuak, adibidez txat orokorra eta galderak, Cloudflare Workers AI-ra bidaltzen dira erantzun daitezen; zure gailuen izenak, motak eta gelak testuinguru gisa sartzen dira. Zure kontuaren datuak, helbide elektronikoa eta kokalekua ez dira bidaltzen. Ez dugu eduki hau AA ereduak entrenatzeko erabiltzen; Cloudflare-k zerbitzua emateko tratatzen du. Nahi baduzu, txatean gailu-aginduak soilik erabil ditzakezu. Saioa hasita badaukazu, zure txataren historia zure kontuarekin sinkronizatzen da, zure gainerako ezarpenak bezala.",
-      "Ahots-sarrera: NEXUS AI txateko mikrofono-botoia ukitzen duzunean, zure hizketa testu bihurtzen da. Nabigatzaile batean (Chrome/Edge) lehenik nabigatzailearen berezko ahots-ezagutza-zerbitzua erabiltzen da; eskuraezina bada, edo mahaigaineko eta mugikorreko aplikazioetan, grabazio laburra Cloudflare Workers AI-ra (Whisper) soilik bidaltzen da transkribatzeko, ez da gordetzen eta ez da zure kontuan gordetzen. Transkripzioa txataren sarrera-eremuan soilik jartzen da eta ez da inora bidaltzen bidali sakatu arte."
+      "Ahots-sarrera: NEXUS AI txateko mikrofono-botoia ukitzen duzunean, zure hizketa testu bihurtzen da. Nabigatzaile batean (Chrome/Edge) lehenik nabigatzailearen berezko ahots-ezagutza-zerbitzua erabiltzen da; eskuraezina bada, edo mahaigaineko eta mugikorreko aplikazioetan, grabazio laburra Cloudflare Workers AI-ra soilik bidaltzen da transkribatzeko, ez da gordetzen eta ez da zure kontuan gordetzen. Transkripzioa txataren sarrera-eremuan soilik jartzen da eta ez da inora bidaltzen bidali sakatu arte."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookieak eta jarraipena",
      "p": [
-      "Gure webguneak ez du cookierik erabiltzen eta ez du analitika- edo publizitate-jarraitzailerik. Aplikazioak zure ezarpenak zure gailuaren biltegiratze lokalean (localStorage) gordetzen ditu."
+      "Gure webguneak ez du cookierik erabiltzen eta ez du analitika- edo publizitate-jarraitzailerik. Aplikazioak zure ezarpenak zure gailuaren biltegiratze lokalean gordetzen ditu."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Segurtasuna",
      "p": [
-      "Konexioak TLS bidez enkriptatzen dira. Datu-baseak errenkada mailako sarbide-kontrola ezartzen du: erabiltzaile bakoitzak bere datuak soilik irakur eta idatz ditzake. Ez dago sistema guztiz seguruik; pasahitz sendo bat erabiltzea eta zure gailuak eguneratuta mantentzea gomendatzen dugu."
+      "Konexioak zifratuta daude. Erabiltzaile bakoitzak bere datuak soilik ikus eta alda ditzake. Ez dago sistema erabat seururik; erabili pasahitz sendoa eta eguneratu gailuak."
      ]
     },
     {

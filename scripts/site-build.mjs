@@ -3482,8 +3482,8 @@ function renderHow(c) {
   const isTr = c.lang === 'tr';
   const stepIcons = ['wifi', 'zap', 'home'];
   const stepBadges = isTr
-    ? ['01 • AĞ KEŞFİ', '02 • ANINDA EŞLE', '03 • YEREL ÇALIŞTIR']
-    : [tx('01 • LAN SCAN'), tx('02 • INSTANT PAIR'), tx('03 • LOCAL RUN')];
+    ? ['01 • CİHAZ BUL', '02 • ANINDA EŞLE', '03 • YEREL ÇALIŞTIR']
+    : [tx('01 • FIND DEVICES'), tx('02 • INSTANT PAIR'), tx('03 • LOCAL RUN')];
   return `<section id="how">
   <div class="wrap">
     <div class="sec-head rv"><h2>${esc(c.how.heading)}</h2><p>${esc(c.how.lead)}</p></div>
@@ -3516,11 +3516,11 @@ function integrationGroups(c) {
   if (brands('all').length) {
     groups.push({
       kind: 'http',
-      kicker: isTr ? 'HTTP · her yüzey' : tx('HTTP · every surface'),
-      title: isTr ? 'Yerel HTTP' : tx('Local HTTP'),
+      kicker: isTr ? 'Tüm uygulamalar' : tx('All apps'),
+      title: isTr ? 'Bilgisayar ve telefon' : tx('Computer and phone'),
       hint: isTr
-        ? 'Masaüstü programı ve Android uygulaması aynı bağlayıcıları kullanır. Cihazın kendi HTTP arayüzüne, senin ağından.'
-        : tx('The desktop program and the Android app share these connectors. Straight to the device HTTP API on your LAN.'),
+        ? 'Bu markalar hem bilgisayar programında hem Android uygulamasında çalışır.'
+        : tx('These brands work in both the computer program and the Android app.'),
       items: brands('all'),
     });
   }
@@ -3528,10 +3528,10 @@ function integrationGroups(c) {
     groups.push({
       kind: 'desktop',
       kicker: isTr ? 'Masaüstü programında ekstra' : tx('Extra on the desktop program'),
-      title: isTr ? 'Masaüstünde yerel TCP' : tx('Local TCP on desktop'),
+      title: isTr ? 'Bilgisayarda fazlası' : tx('More on computer'),
       hint: isTr
-        ? 'Windows ve Linux programı yukarıdaki HTTP markalarının hepsini çalıştırır; buna yerel TCP/UDP ile aşağıdaki markalar eklenir. Android uygulamasında HTTP listesi durur. Hesap, anahtar ya da sunucu bilgisi gerekmez.'
-        : tx('The Windows and Linux programs run every HTTP brand above, and add the brands below over local TCP or UDP. The Android app keeps the HTTP list. No account, key or server details are needed.'),
+        ? 'Bilgisayar programı yukarıdaki markaların hepsini ve ayrıca bunları destekler. Ek bir hesap gerekmez.'
+        : tx('The computer program works with all the brands above and also these. No extra account is needed.'),
       items: brands('desktop'),
     });
   }
@@ -3539,7 +3539,7 @@ function integrationGroups(c) {
     groups.push({
       kind: 'soon',
       kicker: isTr ? 'Yakında' : tx('Coming soon'),
-      title: isTr ? 'Doğrudan bağlayıcı yakında' : tx('Direct connector coming soon'),
+      title: isTr ? 'Doğrudan destek yakında' : tx('Direct support coming soon'),
       hint: '',
       items: brands('soon'),
     });
@@ -3578,15 +3578,15 @@ function renderIntegrations(c) {
     </div>
     <div class="int-note int-bridge rv">
       <div>
-        <p class="int-bridge-kicker">${icon('layers')} ${isTr ? 'Köprü ile eklenenler' : tx('Added through a bridge')}</p>
+        <p class="int-bridge-kicker">${icon('layers')} ${isTr ? 'Home Assistant ile eklenenler' : tx('Added through Home Assistant')}</p>
         <h3>${isTr ? 'Matter ve Zigbee' : tx('Matter and Zigbee')}</h3>
         <p>${isTr
-          ? 'NEXUS’ta doğrudan Matter veya Zigbee bağlayıcısı yok. Bu cihazlar kendi Home Assistant sunucuna eklenir; NEXUS o sunucuyla yerel ağında konuşur.'
-          : tx('NEXUS has no direct Matter or Zigbee connector. Those devices join your own Home Assistant server; NEXUS talks to that server on your LAN.')}</p>
+          ? 'NEXUS, Matter ve Zigbee cihazlarına doğrudan bağlanmaz. Onları kendi Home Assistant’ın üzerinden kullanabilirsin.'
+          : tx('NEXUS does not connect to Matter or Zigbee devices directly. You can use them through your own Home Assistant.')}</p>
       </div>
       <ul class="int-bridge-points">
         <li>${getBrandLogo('Matter')}<span><b>Matter / Zigbee</b> — ${isTr ? 'yalnızca kendi Home Assistant sunucun üzerinden' : tx('only through your own Home Assistant server')}</span></li>
-        <li>${icon('wifi')}<span><b>${isTr ? 'Diğer markalar' : tx('Other brands')}</b> — ${isTr ? 'doğrudan yerel ağ, üretici bulutu yok' : tx('direct LAN, no vendor cloud in the path')}</span></li>
+        <li>${icon('wifi')}<span><b>${isTr ? 'Diğer markalar' : tx('Other brands')}</b> — ${isTr ? 'evindeki ağdan doğrudan bağlanır' : tx('connected straight over your home network')}</span></li>
       </ul>
     </div>
     <button type="button" class="int-more" onclick="nxOpenContactModal('${isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request')}')">${esc(c.integrations.more)} ${icon('arrow')}</button>
@@ -3686,7 +3686,7 @@ function renderDownloads(c) {
     linux: 'SHA256SUMS-Linux.txt',
     android: 'NEXUS-Android.apk.sha256.txt',
   };
-  const sumsLabel = c.lang === 'tr' ? 'Sağlama değerini gör' : tx('View the published checksum');
+  const sumsLabel = c.lang === 'tr' ? 'Dosya doğrulama kodunu gör' : tx('See the file verification code');
   return `<section id="downloads">
   <div class="wrap">
     <div class="sec-head rv"><h2>${esc(c.downloads.heading)}</h2><p>${esc(c.downloads.lead)}</p></div>
@@ -3702,7 +3702,7 @@ function renderDownloads(c) {
         <div class="dl-meta">
           <span><b data-nexus-ver>${APP_VERSION}</b></span>
           <span>${plat === 'windows' ? '.exe' : plat === 'android' ? 'APK' : '.deb'}</span>
-          <a class="dl-sums" href="${DL_BASE}/${SUMS[plat]}" target="_blank" rel="noopener" title="${sumsLabel}">SHA-256</a>
+          <a class="dl-sums" href="${DL_BASE}/${SUMS[plat]}" target="_blank" rel="noopener" title="${sumsLabel}">${c.lang === 'tr' ? 'Dosyayı doğrula' : tx('Verify file')}</a>
         </div>
         <a class="btn btn-primary" href="${DL_BASE}/${file}" download>${icon('download')}${c.lang === 'tr' ? 'İndir' : tx('Download')}</a>
       </div>`
@@ -3711,10 +3711,10 @@ function renderDownloads(c) {
     </div>
     <p class="dl-note">${esc(c.downloads.smartScreenNote)}</p>
     <div class="dl-chips">
-      <a class="dl-chip" href="${DL_BASE}/NEXUS-mac.dmg" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'macOS kurucusunu indir (.dmg, evrensel; imzasız — Gatekeeper uyarısı verebilir)' : tx('Download the macOS installer (.dmg, universal; unsigned — Gatekeeper may show a warning)')}">${LOGO_APPLE}macOS (.dmg)</a>
-      <a class="dl-chip" href="${DL_BASE}/SHA256SUMS-macOS.txt" target="_blank" rel="noopener" title="${sumsLabel}">${LOGO_APPLE}macOS SHA-256</a>
+      <a class="dl-chip" href="${DL_BASE}/NEXUS-mac.dmg" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'Mac için indir (imzasız olduğu için Mac uyarı gösterebilir)' : tx('Download for Mac (unsigned, so your Mac may show a warning)')}">${LOGO_APPLE}macOS (.dmg)</a>
+      <a class="dl-chip" href="${DL_BASE}/SHA256SUMS-macOS.txt" target="_blank" rel="noopener" title="${sumsLabel}">${LOGO_APPLE}macOS · ${c.lang === 'tr' ? 'Dosyayı doğrula' : tx('Verify file')}</a>
     </div>
-    <div class="dl-gh"><a class="btn btn-ghost" href="https://github.com/Enard52/nexus-releases" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'Tüm kurucular, SHA-256 dosyaları ve güncelleme listeleri bu depoda' : tx('Every installer, SHA-256 file and updater manifest lives in this repository')}">${icon('github')}${c.lang === 'tr' ? 'Kurulum deposunu gör' : tx('View the installer repository')}</a></div>
+    <div class="dl-gh"><a class="btn btn-ghost" href="https://github.com/Enard52/nexus-releases" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'Tüm indirme dosyaları burada' : tx('All download files are here')}">${icon('github')}${c.lang === 'tr' ? 'Tüm indirme dosyalarını gör' : tx('See all download files')}</a></div>
   </div>
 </section>`;
 }
@@ -3789,7 +3789,7 @@ function renderContactModal(c) {
         <label for="nxContactCategory" class="nx-field-label">${isTr ? 'Konu / Talep Türü' : tx('Subject / Topic')}</label>
         <select id="nxContactCategory" class="nx-app-input nx-app-select">
           <option value="${isTr ? 'Teknik Destek' : tx('Technical Support')}">${isTr ? 'Teknik Destek ve Kurulum' : tx('Technical Support & Setup')}</option>
-          <option value="${isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request')}">${isTr ? 'Yeni Cihaz & Bağlayıcı İsteği' : tx('New Device / Connector Request')}</option>
+          <option value="${isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request')}">${isTr ? 'Yeni Cihaz İsteği' : tx('New Device Request')}</option>
           <option value="${isTr ? 'NEXUS+ ve Abonelik' : tx('NEXUS+ & Billing')}">${isTr ? 'NEXUS+ ve Fatura / Abonelik' : tx('NEXUS+ & Billing Questions')}</option>
           <option value="${isTr ? 'Geri Bildirim & Öneri' : tx('Feedback & Suggestion')}">${isTr ? 'Geri Bildirim veya Öneri' : tx('General Feedback or Suggestion')}</option>
         </select>
@@ -4288,7 +4288,7 @@ ${renderHeader(c, path)}
 
   <div class="about-card about-cta rv">
     <h2>${isTr ? 'Kurulum dosyaları' : tx('Get the apps')}</h2>
-    <p style="margin:0 0 18px">${isTr ? 'Tüm platformlar ücretsiz: Windows, Linux, macOS ve Android hazır kurulumla gelir; iOS kaynaktan derlenir. Cihaz komutları yerel ağında kalır.' : tx('Every platform is free: ready installers for Windows, Linux, macOS and Android; iOS builds from source. Device commands stay on your LAN.')}</p>
+    <p style="margin:0 0 18px">${isTr ? 'Tüm sürümler ücretsiz: Windows, Linux, macOS ve Android hazır kurulumla gelir. App Store’da iPhone uygulaması yok. Cihaz komutların evinden çıkmaz.' : tx('Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.')}</p>
     <div class="about-cta-actions">
       ${platformDownloadBtn(`${c.canonical}#downloads`, 'btn btn-primary', isTr)}
       <a href="${c.canonical}#features" class="btn btn-ghost">${isTr ? 'Özellikler' : tx('Features')}</a>

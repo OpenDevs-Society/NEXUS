@@ -30,7 +30,7 @@
     {
      "h": "Welke gegevens we verwerken",
      "ul": [
-      "Account: je e-mailadres en (indien opgegeven) je naam. Bij inloggen met Google het e-mailadres en de profielnaam die Google levert. Je wachtwoord wordt alleen als eenrichtingshash in Supabase Auth bewaard; wij kunnen het niet zien.",
+      "Account: je e-mailadres en (indien opgegeven) je naam. Bij inloggen met Google het e-mailadres en de profielnaam die Google levert. Onze inlogdienst (Supabase) bewaart je wachtwoord in onleesbare vorm; wij kunnen het niet zien.",
       "Gesynchroniseerde app-gegevens (alleen wanneer je bent ingelogd): profielnaam en -foto, instellingen voor thema, taal en eenheden, huisgenoten, scènes en automatiseringen, favoriete kaarten, NEXUS AI-chatgeschiedenis en gebruiksteller, gebeurtenissenlogboek, voorkeur voor thuislocatie/weer en de lijst met apparaten die je hebt toegevoegd (naam, kamer, protocol, adres op het lokale netwerk, laatste status).",
       "Abonnement (als je NEXUS+ hebt gekocht): e-mailadres, abonnement, status, einde van de periode en Whop-lidmaatschaps-ID. Je kaartgegevens worden uitsluitend door Whop verwerkt en bereiken ons nooit.",
       "Supportberichten: je e-mailadres en bericht wanneer je ons schrijft.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI bestaat uit twee delen. (1) Apparaatopdrachten (een lamp aanzetten, een scène uitvoeren, de status opvragen) worden lokaal op je apparaat verwerkt en niet naar de cloud gestuurd. (2) Berichten die geen apparaatopdrachten zijn, zoals algemene chat en vragen, worden ter beantwoording naar Cloudflare Workers AI gestuurd; de namen, typen en kamers van je apparaten worden als context meegestuurd. Je accountgegevens, e-mailadres en locatie worden niet verstuurd. We gebruiken deze inhoud niet om AI-modellen te trainen; Cloudflare verwerkt haar om de dienst te leveren. Als je wilt, kun je in de chat alleen apparaatopdrachten gebruiken. Als je bent ingelogd, wordt je chatgeschiedenis net als je andere instellingen met je account gesynchroniseerd.",
-      "Spraakinvoer: wanneer je in de NEXUS AI-chat op de microfoonknop tikt, wordt je spraak omgezet in tekst. In een browser (Chrome/Edge) wordt eerst de spraakherkenningsdienst van de browser zelf gebruikt; als die onbereikbaar is, of in de desktop- en mobiele apps, wordt de korte opname uitsluitend naar Cloudflare Workers AI (Whisper) gestuurd voor transcriptie, niet bewaard en niet in je account opgeslagen. De transcriptie wordt alleen in het chatinvoerveld geplaatst en nergens heen gestuurd totdat je op verzenden drukt."
+      "Spraakinvoer: wanneer je in de NEXUS AI-chat op de microfoonknop tikt, wordt je spraak omgezet in tekst. In een browser (Chrome/Edge) wordt eerst de spraakherkenningsdienst van de browser zelf gebruikt; als die onbereikbaar is, of in de desktop- en mobiele apps, wordt de korte opname uitsluitend naar Cloudflare Workers AI gestuurd voor transcriptie, niet bewaard en niet in je account opgeslagen. De transcriptie wordt alleen in het chatinvoerveld geplaatst en nergens heen gestuurd totdat je op verzenden drukt."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookies en tracking",
      "p": [
-      "Onze website gebruikt geen cookies en bevat geen analyse- of advertentietrackers. De app bewaart je instellingen in de lokale opslag van je apparaat (localStorage)."
+      "Onze website gebruikt geen cookies en bevat geen analyse- of advertentietrackers. De app bewaart je instellingen in de lokale opslag van je apparaat."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Beveiliging",
      "p": [
-      "Verbindingen zijn versleuteld met TLS. De database dwingt toegangscontrole op rijniveau af: elke gebruiker kan alleen zijn eigen gegevens lezen en schrijven. Geen enkel systeem is volkomen veilig; we raden een sterk wachtwoord en actuele apparaten aan."
+      "Verbindingen zijn versleuteld. Elke gebruiker kan alleen zijn eigen gegevens zien en wijzigen. Geen systeem is volledig veilig; gebruik een sterk wachtwoord en houd je apparaten bijgewerkt."
      ]
     },
     {

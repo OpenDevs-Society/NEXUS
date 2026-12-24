@@ -30,7 +30,7 @@
     {
      "h": "Idatha esiyiphathayo",
      "ul": [
-      "I-akhawunti: ikheli lakho le-imeyili futhi (uma linikeziwe) igama lakho. Ngokungena nge-Google, i-imeyili negama lephrofayili elinikezwa yi-Google. Iphasiwedi yakho igcinwa kuphela njenge-hash eya ngohlangothi olulodwa ku-Supabase Auth; asikwazi ukuyibona.",
+      "I-akhawunti: ikheli lakho le-imeyili futhi (uma linikeziwe) igama lakho. Ngokungena nge-Google, i-imeyili negama lephrofayili elinikezwa yi-Google. Isevisi yethu yokungena (Supabase) igcina iphasiwedi yakho ngendlela engafundeki; asikwazi ukuyibona.",
       "Idatha ye-app evumelanisiwe (kuphela uma ungenile): igama nesithombe sephrofayili, izilungiselelo zethimu/ulimi/amayunithi, amalungu omndeni, izigcawu nokuzenzakalelayo, amakhadi akhethekile, umlando wengxoxo ye-NEXUS AI nesibali sokusetshenziswa, irekhodi lemicimbi, okuncamelayo kwendawo yasekhaya/isimo sezulu nohlu lwamadivayisi owengeze (igama, ikamelo, iphrothokholi, ikheli lenethiwekhi yasendaweni, isimo sokugcina).",
       "Ukubhalisela (uma uthenge i-NEXUS+): i-imeyili, uhlelo, isimo, ukuphela kwenkathi ne-ID yobulungu be-Whop. Imininingwane yekhadi lakho iphathwa yi-Whop kuphela futhi ayifiki kithi.",
       "Imilayezo yokweseka: i-imeyili yakho nomlayezo uma usibhalela.",
@@ -47,7 +47,7 @@
      "h": "I-NEXUS AI",
      "p": [
       "I-NEXUS AI inezingxenye ezimbili. (1) Imiyalo yamadivayisi (ukukhanyisa isibani, ukuqalisa isigcawu, ukubuza isimo) iphethwe ngasendaweni kudivayisi yakho futhi ayithunyelwa ku-cloud. (2) Imilayezo engeyona imiyalo yamadivayisi, njengengxoxo evamile nemibuzo, ithunyelwa ku-Cloudflare Workers AI ukuze iphendulwe; amagama, izinhlobo namakamelo amadivayisi akho afakwa njengomongo. Imininingwane ye-akhawunti yakho, i-imeyili nendawo akuthunyelwa. Asisebenzisi lokhu okuqukethwe ukuqeqesha amamodeli e-AI; i-Cloudflare iyakuphatha ukuze inikeze insizakalo. Uma uthanda, ungasebenzisa imiyalo yamadivayisi kuphela engxoxweni. Uma ungenile, umlando wengxoxo yakho uvumelaniswa ne-akhawunti yakho njengezinye izilungiselelo zakho.",
-      "Okokufaka ngezwi: uma uthinta inkinobho yemakrofoni engxoxweni ye-NEXUS AI, inkulumo yakho iguqulelwa embhalweni. Ku-browser (Chrome/Edge) kuqala kusetshenziswa insizakalo yokuqaphela inkulumo ye-browser uqobo; uma ingafinyeleleki, noma ezinhlelweni zekhompyutha nezeselula, irekhodi elifushane lithunyelwa kuphela ku-Cloudflare Workers AI (Whisper) ukuze liguqulelwe embhalweni, aligcinwa futhi alilondolozwa ku-akhawunti yakho. Umbhalo oguqulelwe ubekwa kuphela ebhokisini lokufaka lengxoxo futhi awuthunyelwandawo kuze kube uthinta ukuthumela."
+      "Okokufaka ngezwi: uma uthinta inkinobho yemakrofoni engxoxweni ye-NEXUS AI, inkulumo yakho iguqulelwa embhalweni. Ku-browser (Chrome/Edge) kuqala kusetshenziswa insizakalo yokuqaphela inkulumo ye-browser uqobo; uma ingafinyeleleki, noma ezinhlelweni zekhompyutha nezeselula, irekhodi elifushane lithunyelwa kuphela ku-Cloudflare Workers AI ukuze liguqulelwe embhalweni, aligcinwa futhi alilondolozwa ku-akhawunti yakho. Umbhalo oguqulelwe ubekwa kuphela ebhokisini lokufaka lengxoxo futhi awuthunyelwandawo kuze kube uthinta ukuthumela."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Amakhukhi nokulandelela",
      "p": [
-      "Iwebhusayithi yethu ayisebenzisi amakhukhi futhi ayinazo izilandeli zokuhlaziya noma zezikhangiso. I-app igcina izilungiselelo zakho esitoreji sendawo sedivayisi yakho (localStorage)."
+      "Iwebhusayithi yethu ayisebenzisi amakhukhi futhi ayinazo izilandeli zokuhlaziya noma zezikhangiso. I-app igcina izilungiselelo zakho esitoreji sendawo sedivayisi yakho."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Ukuphepha",
      "p": [
-      "Uxhumo luvikelwe nge-TLS. Isizindalwazi siphoqelela ukulawula ukufinyelela ezingeni lomugqa: umsebenzisi ngamunye angafunda futhi abhale idatha yakhe kuphela. Asikho isistimu ephephe ngokuphelele; sincoma iphasiwedi eqinile nokugcina amadivayisi akho esesikhathini."
+      "Ukuxhumana kubethelwe. Umsebenzisi ngamunye ubona futhi ashintshe imininingwane yakhe kuphela. Alukho uhlelo oluphephe ngokuphelele; sebenzisa iphasiwedi eqinile futhi ubuyekeze amadivayisi."
      ]
     },
     {

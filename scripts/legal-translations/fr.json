@@ -30,7 +30,7 @@
     {
      "h": "Données que nous traitons",
      "ul": [
-      "Compte : votre adresse e-mail et (si vous l’indiquez) votre nom. Avec la connexion Google, l’e-mail et le nom de profil fournis par Google. Votre mot de passe n’est stocké que sous forme de hachage à sens unique dans Supabase Auth ; nous ne pouvons pas le voir.",
+      "Compte : votre adresse e-mail et (si vous l’indiquez) votre nom. Avec la connexion Google, l’e-mail et le nom de profil fournis par Google. Notre service de connexion (Supabase) conserve votre mot de passe sous une forme illisible ; nous ne pouvons pas le voir.",
       "Données d’application synchronisées (uniquement lorsque vous êtes connecté) : nom et photo de profil, réglages de thème, de langue et d’unités, membres du foyer, scènes et automatisations, cartes favorites, historique des conversations NEXUS AI et compteur d’utilisation, journal d’événements, préférence de localisation/météo du domicile et liste des appareils que vous avez ajoutés (nom, pièce, protocole, adresse sur le réseau local, dernier état).",
       "Abonnement (si vous avez souscrit NEXUS+) : e-mail, formule, statut, fin de période et identifiant d’adhésion Whop. Vos données de carte sont traitées uniquement par Whop et ne nous parviennent jamais.",
       "Messages d’assistance : votre e-mail et votre message lorsque vous nous écrivez.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI comporte deux parties. (1) Les commandes d’appareils (allumer une lumière, lancer une scène, demander un état) sont traitées localement sur votre appareil et ne sont pas envoyées au cloud. (2) Les messages qui ne sont pas des commandes d’appareils, comme les discussions générales et les questions, sont envoyés à Cloudflare Workers AI pour obtenir une réponse ; les noms, types et pièces de vos appareils sont inclus comme contexte. Les informations de votre compte, votre e-mail et votre localisation ne sont pas envoyés. Nous n’utilisons pas ces contenus pour entraîner des modèles d’IA ; Cloudflare les traite pour fournir le service. Si vous préférez, vous pouvez n’utiliser que des commandes d’appareils dans le chat. Si vous êtes connecté, l’historique de vos conversations est synchronisé avec votre compte comme vos autres réglages.",
-      "Saisie vocale : lorsque vous touchez le bouton micro dans le chat NEXUS AI, votre voix est convertie en texte. Dans un navigateur (Chrome/Edge), le service de reconnaissance vocale du navigateur est utilisé en premier ; s’il est inaccessible, ou dans les applications de bureau et mobiles, le court enregistrement est envoyé uniquement à Cloudflare Workers AI (Whisper) pour transcription, n’est pas conservé et n’est pas enregistré dans votre compte. La transcription est simplement placée dans la zone de saisie du chat et n’est envoyée nulle part tant que vous n’appuyez pas sur envoyer."
+      "Saisie vocale : lorsque vous touchez le bouton micro dans le chat NEXUS AI, votre voix est convertie en texte. Dans un navigateur (Chrome/Edge), le service de reconnaissance vocale du navigateur est utilisé en premier ; s’il est inaccessible, ou dans les applications de bureau et mobiles, le court enregistrement est envoyé uniquement à Cloudflare Workers AI pour transcription, n’est pas conservé et n’est pas enregistré dans votre compte. La transcription est simplement placée dans la zone de saisie du chat et n’est envoyée nulle part tant que vous n’appuyez pas sur envoyer."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookies et suivi",
      "p": [
-      "Notre site web n’utilise aucun cookie et ne contient aucun traceur d’analyse ou de publicité. L’application conserve vos réglages dans le stockage local de votre appareil (localStorage)."
+      "Notre site web n’utilise aucun cookie et ne contient aucun traceur d’analyse ou de publicité. L’application conserve vos réglages dans le stockage local de votre appareil."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Sécurité",
      "p": [
-      "Les connexions sont chiffrées avec TLS. La base de données applique un contrôle d’accès au niveau des lignes : chaque utilisateur ne peut lire et écrire que ses propres données. Aucun système n’est parfaitement sûr ; nous recommandons un mot de passe robuste et des appareils à jour."
+      "Les connexions sont chiffrées. Chaque utilisateur ne peut voir et modifier que ses propres informations. Aucun système n’est parfaitement sûr ; choisissez un mot de passe solide et gardez vos appareils à jour."
      ]
     },
     {

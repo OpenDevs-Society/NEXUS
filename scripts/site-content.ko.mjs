@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const ko = {
   "title": "NEXUS — 내 네트워크에서 직접 관리하는 스마트홈",
   "ogImageAlt": "데스크톱과 모바일에서 실행되는 NEXUS 스마트홈 에코시스템",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "앱 하나로 스마트 기기를 제어하세요. 명령은 집 네트워크를 통해 기기로 바로 전달됩니다. Windows, macOS, Linux, Android용 무료.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const ko = {
     "eyebrow": "로컬 우선 스마트홈",
     "h1a": "당신의 집.",
     "h1b": "조용히, 당신의 손안에.",
-    "lead": "조명, 냉난방, 블라인드, 센서를 하나로 묶은 시스템입니다. 집 안 로컬 네트워크의 기기와 직접 통신합니다. 빠르게 반응하는 자동화, 실시간 전력 측정, 그리고 LAN 안에 머무는 제어.",
+    "lead": "조명, 냉난방, 커튼, 센서를 앱 하나에서. 명령이 집 네트워크로 기기에 바로 전달되어 빠르고, 인터넷이 필요 없습니다.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const ko = {
     ]
   },
   "features": {
-    "heading": "강력한 인프라. 손쉬운 제어.",
+    "heading": "빠르고 간단하게, 내 손안에서.",
     "lead": "모든 기기 상태, 전력 지표, 자동화 장면이 외부 클라우드에 의존하지 않고 로컬 네트워크에서 직접 실행됩니다.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const ko = {
       [
         "wifi",
         "로컬 네트워크의 속도",
-        "연동 항목에 나열된 브랜드와 HTTP, TCP, UDP로 LAN에서 직접 통신합니다. 명령 경로에 클라우드를 거치지 않습니다."
+        "명령은 인터넷을 거치지 않고 기기로 바로 갑니다. 누르면 바로 작동합니다."
       ],
       [
         "lock",
         "설계부터 프라이버시",
-        "집 구성과 기기 텔레메트리는 내 로컬 하드웨어에 남습니다. NEXUS를 사용하려면 계정이 필요하며, 설정은 행 수준 접근 제어가 적용된 내 전용 행에 저장됩니다. 기기 명령은 여전히 LAN을 통해 전달됩니다."
+        "기기 명령은 집 밖으로 나가지 않습니다. 계정으로 화면이 똑같이 유지되며 다른 사용자는 내용을 볼 수 없습니다."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const ko = {
       ],
       [
         "layers",
-        "개방형 로컬 프로토콜",
-        "직접 커넥터는 LAN에서 통신합니다. Matter와 Zigbee는 내 Home Assistant 서버를 통해 연결됩니다. 직접 연결과 브리지 연결의 구분은 연동 섹션에서 확인할 수 있습니다."
+        "다양한 브랜드 지원",
+        "지원 브랜드는 바로 연결됩니다. Home Assistant를 사용한다면 이를 통해 다른 기기도 추가할 수 있습니다."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const ko = {
     "lead": "무료 로컬 프로토콜이 우선입니다. 직접 커넥터가 없는 기기도 Home Assistant 브리지를 통해 사용할 수 있습니다.",
     "groups": [
       [
-        "로컬 HTTP — 모든 플랫폼에서",
+        "컴퓨터와 휴대폰에서",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const ko = {
         "period": "영원히",
         "features": [
           "지원되는 모든 로컬 프로토콜에서 기기와 방 수 무제한",
-          "클라우드 의존 제로: 내 LAN에서 로컬로 실행",
+          "인터넷 없이도 집에서 작동",
           "하루 30회의 NEXUS AI 명령 및 기기 동작",
           "예약된 로컬 자동화와 맞춤 장면",
           "다중 기기 계정 동기화(방, 기기, 장면)",
@@ -200,7 +200,7 @@ export const ko = {
   },
   "downloads": {
     "heading": "모든 데스크톱에서 네이티브로. 휴대폰에서도 편안하게.",
-    "lead": "언제나 무료. 모든 설치 파일에는 공개된 SHA-256 체크섬이 함께 제공되어 설치하는 파일을 직접 검증할 수 있습니다.",
+    "lead": "모두 무료입니다. 기기에 맞는 버전을 고르세요.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const ko = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "직접 내려받는 Windows .exe와 macOS .dmg/.zip 파일은 서명되어 있지 않아 Windows SmartScreen이나 macOS Gatekeeper가 경고를 표시할 수 있습니다. 공개된 SHA-256 체크섬으로 다운로드를 확인할 수 있습니다."
+    "smartScreenNote": "아직 유료 서명 인증서가 없어 Windows와 Mac에서 ‘알 수 없는 개발자’ 경고가 나올 수 있습니다. 이 사이트에서만 내려받으세요."
   },
   "faq": {
     "heading": "중요한 질문에 대한 답변.",
     "items": [
       [
-        "NEXUS는 전적으로 내 로컬 네트워크에서 작동하나요?",
-        "네. NEXUS는 철저한 로컬 우선 구조로 만들어졌습니다. 기기, 방, 장면, 센서 데이터는 집 안의 하드웨어에서 직접 처리됩니다. 지원되는 기기 명령은 제조사 클라우드가 아니라 LAN을 통해 전달됩니다. 로그인하면 모든 화면에서 설정이 안전하게 동기화됩니다."
+        "인터넷 없이도 집이 작동하나요?",
+        "네. 조명, 장면, 예약 작업은 집 네트워크에서 계속 작동합니다. 계정 동기화와 AI만 인터넷이 필요합니다."
       ],
       [
         "NEXUS를 설치해야 하나요, 아니면 브라우저에서 실행되나요?",
-        "데스크톱 프로그램(Windows 또는 Linux)이나 Android 앱을 설치하세요. NEXUS는 브라우저 앱으로 제공되지 않습니다. 기기 명령은 내 로컬 네트워크를 통해 전달됩니다. Shelly, Philips Hue, ESPHome, Tasmota, WLED, Home Assistant는 데스크톱 프로그램과 Android에서 로컬 HTTP를 사용합니다. TP-Link Kasa와 Yeelight는 원시 TCP가 필요하므로 데스크톱 프로그램에서 실행됩니다. 이 사이트는 계정, 다운로드, 결제를 위한 곳입니다."
+        "설치가 필요합니다. Windows, macOS, Linux용 프로그램이나 Android 앱을 사용합니다. 브라우저 버전은 없습니다."
       ],
       [
         "NEXUS+ 요금제는 무엇을 더해 주나요?",
@@ -259,16 +259,12 @@ export const ko = {
         "결제 시 사용한 이메일 주소입니다. 결제 전에 이 사이트나 앱에서 로그인하세요. 그러면 결제 창이 내 계정 이메일이 입력된 상태로 열리고, 구독이 로그인한 모든 기기에 표시됩니다. NEXUS+는 계정 없이 구매할 수 없습니다. 다른 이메일로 결제하면 구독은 그 이메일로 저장되며, 해당 이메일로 로그인하기 전까지는 내 계정에 나타나지 않습니다."
       ],
       [
-        "자동화와 예약 규칙은 어떻게 실행되나요?",
-        "NEXUS 자동화 엔진은 계속 켜 두는 기기에서 일정과 센서 규칙을 평가합니다. 데스크톱 앱은 시스템 트레이에 머물며 하루 종일 실행되므로 조명, 에너지, 보안 루틴이 클라우드를 기다리지 않습니다. 휴대폰 앱에서 실행한 장면과 타이머는 LAN을 통해 즉시 적용됩니다. 새 이벤트는 즉시 알림 페이지에서 켠 알림 채널(앱 내 알림 띠, 시스템 알림, ntfy, Telegram 또는 직접 설정한 HTTPS 웹훅)로 전달됩니다."
-      ],
-      [
         "어떤 기기와 에코시스템이 지원되나요?",
-        "NEXUS는 각 기기 고유의 로컬 프로토콜로 통신합니다. Shelly(Gen1 및 Gen2+), Tasmota, WLED, ESPHome, Philips Hue, Home Assistant는 모든 플랫폼에서 로컬 HTTP로, TP-Link Kasa, Yeelight, WiZ, Sonoff(DIY 모드), Wake-on-LAN은 데스크톱 앱에서 로컬 네트워크로 계정이나 키 없이 연결됩니다. 그 밖의 모든 기기 — Matter나 Zigbee 장비 — 는 내 Home Assistant 서버를 통해 연결되며, NEXUS는 이를 하나의 로컬 허브로 취급합니다. 로컬 IP 검색으로 기기가 즉시 페어링되며, 중간에 제조사 클라우드는 없습니다."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant를 지원하며 컴퓨터에서는 TP-Link Kasa, Yeelight, WiZ, Wake-on-LAN도 됩니다. Matter와 Zigbee 기기는 Home Assistant를 통해 연결합니다. 모든 모델을 시험한 것은 아닙니다."
       ],
       [
         "보안 카메라와 센서는 어떻게 통합되나요?",
-        "NEXUS는 보안 카메라, 모션 감지기, 출입 센서를 하나의 중앙 보안 대시보드로 모아 줍니다. 프라이버시 모드를 자동화하고, 외출할 때 감시 루틴을 활성화하며, 모든 움직임이나 접촉 이벤트를 앱에서 확인할 수 있습니다. 켜 둔 알림 채널(시스템 알림, ntfy, Telegram 또는 직접 설정한 웹훅)로도 받아볼 수 있습니다."
+        "지원되는 동작 및 문 센서는 알림을 보낼 수 있습니다. 카메라 실시간 화면은 아직 없습니다."
       ],
       [
         "NEXUS+는 언제든지 해지할 수 있나요?",
@@ -276,31 +272,23 @@ export const ko = {
       ],
       [
         "외출 중에도 집을 제어할 수 있나요?",
-        "NEXUS 클라우드를 통해서는 불가능합니다. NEXUS는 집 네트워크에서 기기와 직접 통신하며 중계 서버가 없습니다. 밖에서 접속하려면 Tailscale(서브넷 라우터)이나 공유기의 WireGuard 같은 VPN으로 휴대폰이나 노트북을 집 네트워크에 연결하세요. 그러면 NEXUS가 집에 있을 때와 똑같이 작동합니다. NEXUS에는 아직 허브 주소 설정이 없으므로 VPN이 로컬 주소 대역에 접근할 수 있어야 하며, 새 기기 검색은 집 네트워크에서만 가능합니다. 포트 포워딩으로 기기를 인터넷에 노출하지 마세요. 단계별 안내는 저장소의 docs/REMOTE-ACCESS.md에 있습니다."
+        "직접은 안 됩니다. NEXUS는 집 네트워크에서 작동합니다. 밖에서 연결하려면 VPN이 필요합니다. 기기를 인터넷에 직접 노출하지 마세요."
       ],
       [
         "iPhone 버전이 있나요?",
-        "NEXUS는 유료 Apple Developer 계정을 사용하지 않기 때문에 App Store 앱은 없습니다. Mac과 무료 Apple ID가 있으면 내 iPhone용으로 직접 빌드할 수 있고(안내: docs/IOS-BUILD.md), 릴리스에 서명되지 않은 IPA가 첨부될 수도 있으며 AltStore나 Sideloadly로 서명할 수 있습니다. 이 방법은 아직 실제 iPhone에서 검증되지 않았습니다. 무료 Apple ID로는 앱이 7일 후 만료되며, 앱이 닫혀 있을 때의 알림은 iOS에서 지원되지 않습니다. 홈 허브는 여전히 데스크톱 앱이고, iPhone은 클라이언트입니다."
-      ],
-      [
-        "내 기기가 목록에 없습니다. 어떻게 해야 하나요?",
-        "NEXUS는 문서화된 로컬 프로토콜이 있는 기기만 지원합니다. NEXUS는 제조사 클라우드와 통신하지 않으므로 클라우드 전용 기기는 지원되지 않습니다. 호환성 목록(docs/COMPATIBILITY.md)에는 DIY 모드의 Sonoff, WiZ, LIFX, Govee(LAN), Wake-on-LAN도 포함되어 있습니다. 이들은 각각 자동화된 프로토콜 테스트를 거쳤지만, 모델은 누군가 실제 기기에서 작동했다고 알려 줄 때에만 검증된 것으로 간주합니다. 이 사이트의 문의 양식(“새 기기 / 커넥터 요청” 선택) 또는 이메일로 브랜드와 모델, 기대한 동작과 실제 결과를 알려 주세요. 실제 기기에서 작동했다는 제보가 있어야 검증됨으로 표시됩니다. 비밀번호, 로컬 키, 토큰은 절대 포함하지 마세요."
+        "App Store에 앱이 없습니다. iPhone에 직접 설치하려면 Mac과 전문 지식이 필요하며 아직 시험되지 않았습니다."
       ],
       [
         "계정이 필요한가요? 서버가 다운되면 어떻게 되나요?",
-        "네. 무료 이메일 계정으로 한 번 로그인해야 NEXUS를 열 수 있습니다. 그 이후 기기 제어와 자동화 실행은 내 네트워크에서 이루어지며 인터넷 없이도 계속 작동합니다. 계정은 기기 간 동기화, Family, AI 어시스턴트를 추가하며, 이들은 제한이 있는 무료 클라우드 서비스를 사용합니다. 이 중 하나를 사용할 수 없을 때, 예를 들어 무료 Supabase 프로젝트가 약 일주일간 활동이 없어 일시 중지된 경우, 클라우드 화면은 저장된 것처럼 보이게 하는 대신 서버에 연결할 수 없다고 알려 줍니다. 기기, 자동화, 트레이는 계속 작동합니다. AI 할당량이나 서비스가 소진되면 어시스턴트가 답변하지 못했다고 알려 줍니다."
+        "네, 무료 이메일 계정이 필요합니다. 서버가 멈춰도 집의 기기는 계속 작동하고 동기화, 가족 기능, AI만 잠시 멈춥니다."
       ],
       [
         "설정을 백업해서 다른 기기로 옮길 수 있나요?",
-        "네. 설정에 백업 섹션이 있어 설정과 자동화를 JSON 파일로 내보내고, 다른 기기나 재설치 후에 가져올 수 있습니다. 파일에 담기는 페어링된 기기 목록에서는 비밀번호, 토큰, 로컬 키가 제거되므로 복원 후 다시 입력해야 합니다. 백업 파일은 비공개로 보관하세요."
-      ],
-      [
-        "에너지 데이터를 내보낼 수 있나요?",
-        "네. 에너지 페이지에서 기기의 최신 실제 전력 측정값을 CSV 또는 JSON 파일로 내보낼 수 있습니다. NEXUS는 실제로 전력을 보고하는 기기의 데이터만 가지고 있으므로, 페어링된 기기가 없으면 내보낼 데이터도 없습니다."
+        "네. 설정에서 백업 파일을 저장해 다른 기기에서 불러오세요. 기기 비밀번호는 파일에 없으니 다시 입력해야 합니다."
       ],
       [
         "설치 프로그램을 실행하면 Windows가 왜 경고를 표시하나요?",
-        "직접 받는 .exe는 아직 상용 인증서로 서명되지 않아 SmartScreen이 “알 수 없는 게시자”를 표시할 수 있습니다. 실행하기 전에 다운로드 섹션에 나열된 체크섬과 파일을 비교해 볼 수 있습니다. 코드 서명 정책은 사이트 푸터에 링크되어 있습니다."
+        "아직 유료 서명 인증서가 없어 Windows에 ‘알 수 없는 게시자’가 표시될 수 있습니다. 이 사이트에서만 내려받으세요."
       ]
     ]
   },
@@ -314,18 +302,18 @@ export const ko = {
     "pillars": [
       {
         "title": "로컬 우선의 속도",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "명령은 기기로 바로 갑니다. 멀리 있는 서버를 기다리지 않습니다."
       },
       {
         "title": "타협 없는 프라이버시",
-        "desc": "분석용 텔레메트리도, 행동 프로파일링도, 개인 루틴의 판매도 없습니다. 계정은 필요하며, 설정은 행 수준으로 보호되는 내 계정 행에 저장됩니다. 기기 명령은 여전히 LAN 안에 머뭅니다."
+        "desc": "생활 습관은 판매되거나 광고에 쓰이지 않습니다. 명령은 집에 남고, 계정에는 화면을 맞추는 데 필요한 정보만 저장됩니다."
       },
       {
         "title": "벤더 종속 없음",
         "desc": "개방형 로컬 프로토콜이 우선입니다. Shelly, Philips Hue, ESPHome, Tasmota, WLED는 NEXUS에 직접 응답하며, 그 밖의 기기는 제조사 클라우드 대신 내 Home Assistant 서버를 통해 연결됩니다."
       },
       {
-        "title": "정직하고 지속 가능한 SaaS",
+        "title": "열려 있고 정직하게",
         "desc": "핵심 스마트홈 관리는 영원히 완전 무료이며 무제한입니다. NEXUS+는 NEXUS AI 요금제로, 그 클라우드 사용 비용을 충당하는 데 도움이 됩니다."
       }
     ],
@@ -336,12 +324,12 @@ export const ko = {
         {
           "icon": "layers",
           "title": "데스크톱",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Windows, macOS, Linux 프로그램은 백그라운드에서 실행되며 예약 작업을 수행합니다. Mac 버전은 서명이 없어 경고가 나올 수 있습니다."
         },
         {
           "icon": "wifi",
           "title": "휴대폰",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Android 앱은 집의 같은 기기를 보여줍니다. App Store에는 iPhone 앱이 없습니다."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const ko = {
     "linksTitle": "유용한 링크"
   },
   "footer": {
-    "tagline": "로컬 네트워크로 스마트 홈 전체를 직접 제어하세요. 특정 제조사에 묶이지 않습니다. 기기 명령은 LAN 안에 머뭅니다.",
+    "tagline": "한곳에서 집을 관리하세요. 명령은 집 네트워크를 통해 기기로 바로 전달됩니다.",
     "product": "제품",
     "productLinks": [
       [

@@ -30,7 +30,7 @@
     {
      "h": "Çfarë të dhënash përpunojmë",
      "ul": [
-      "Llogaria: adresa juaj e emailit dhe (nëse e keni dhënë) emri juaj. Me hyrjen përmes Google, emaili dhe emri i profilit që jep Google. Fjalëkalimi juaj ruhet në Supabase Auth vetëm si hash njëkahësh; ne nuk mund ta shohim.",
+      "Llogaria: adresa juaj e emailit dhe (nëse e keni dhënë) emri juaj. Me hyrjen përmes Google, emaili dhe emri i profilit që jep Google. Shërbimi ynë i hyrjes (Supabase) e ruan fjalëkalimin tuaj në formë të palexueshme; ne nuk mund ta shohim.",
       "Të dhënat e sinkronizuara të aplikacionit (vetëm kur jeni i identifikuar): emri dhe fotoja e profilit, cilësimet e temës, gjuhës dhe njësive, anëtarët e familjes, skenat dhe automatizimet, kartat e preferuara, historiku i bisedës me NEXUS AI dhe numëruesi i përdorimit, regjistri i ngjarjeve, preferenca e vendndodhjes së shtëpisë/motit dhe lista e pajisjeve që keni shtuar (emri, dhoma, protokolli, adresa në rrjetin lokal, gjendja e fundit).",
       "Abonimi (nëse keni blerë NEXUS+): emaili, plani, statusi, fundi i periudhës dhe ID-ja e anëtarësimit në Whop. Të dhënat e kartës suaj përpunohen vetëm nga Whop dhe nuk na arrijnë kurrë neve.",
       "Mesazhet e mbështetjes: emaili juaj dhe mesazhi kur na shkruani.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI ka dy pjesë. (1) Komandat e pajisjeve (ndiz një dritë, ekzekuto një skenë, kërko gjendjen) përpunohen lokalisht në pajisjen tuaj dhe nuk dërgohen në cloud. (2) Mesazhet që nuk janë komanda pajisjesh, si biseda e përgjithshme dhe pyetjet, dërgohen te Cloudflare Workers AI për t'u përgjigjur; emrat, llojet dhe dhomat e pajisjeve tuaja përfshihen si kontekst. Të dhënat e llogarisë suaj, emaili dhe vendndodhja nuk dërgohen. Nuk e përdorim këtë përmbajtje për të trajnuar modele të inteligjencës artificiale; Cloudflare e përpunon për të ofruar shërbimin. Nëse preferoni, mund të përdorni vetëm komanda pajisjesh në bisedë. Nëse jeni i identifikuar, historiku i bisedës sinkronizohet me llogarinë tuaj si cilësimet e tjera.",
-      "Hyrja me zë: kur prekni butonin e mikrofonit në bisedën e NEXUS AI, të folurit tuaj shndërrohet në tekst. Në një shfletues (Chrome/Edge) përdoret fillimisht shërbimi i vetë shfletuesit për njohjen e të folurit; nëse nuk arrihet dot, ose në aplikacionet për desktop dhe celular, regjistrimi i shkurtër dërgohet vetëm te Cloudflare Workers AI (Whisper) për transkriptim, nuk ruhet dhe nuk ruhet në llogarinë tuaj. Transkripti vendoset vetëm në fushën e hyrjes së bisedës dhe nuk dërgohet askund derisa të shtypni dërgo."
+      "Hyrja me zë: kur prekni butonin e mikrofonit në bisedën e NEXUS AI, të folurit tuaj shndërrohet në tekst. Në një shfletues (Chrome/Edge) përdoret fillimisht shërbimi i vetë shfletuesit për njohjen e të folurit; nëse nuk arrihet dot, ose në aplikacionet për desktop dhe celular, regjistrimi i shkurtër dërgohet vetëm te Cloudflare Workers AI për transkriptim, nuk ruhet dhe nuk ruhet në llogarinë tuaj. Transkripti vendoset vetëm në fushën e hyrjes së bisedës dhe nuk dërgohet askund derisa të shtypni dërgo."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookies dhe gjurmimi",
      "p": [
-      "Faqja jonë e internetit nuk përdor cookies dhe nuk përmban gjurmues analitikë apo reklamash. Aplikacioni i ruan cilësimet tuaja në ruajtjen lokale të pajisjes suaj (localStorage)."
+      "Faqja jonë e internetit nuk përdor cookies dhe nuk përmban gjurmues analitikë apo reklamash. Aplikacioni i ruan cilësimet tuaja në ruajtjen lokale të pajisjes suaj."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Siguria",
      "p": [
-      "Lidhjet janë të enkriptuara me TLS. Baza e të dhënave zbaton kontroll qasjeje në nivel rreshti: çdo përdorues mund të lexojë dhe të shkruajë vetëm të dhënat e veta. Asnjë sistem nuk është plotësisht i sigurt; rekomandojmë një fjalëkalim të fortë dhe mbajtjen e pajisjeve tuaja të përditësuara."
+      "Lidhjet janë të koduara. Çdo përdorues sheh dhe ndryshon vetëm të dhënat e veta. Asnjë sistem nuk është plotësisht i sigurt; përdorni fjalëkalim të fortë dhe përditësoni pajisjet."
      ]
     },
     {

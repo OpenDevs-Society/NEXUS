@@ -30,7 +30,7 @@
     {
      "h": "Quines dades tractem",
      "ul": [
-      "Compte: la vostra adreça de correu electrònic i (si s'ha facilitat) el vostre nom. Amb l'inici de sessió amb Google, el correu electrònic i el nom de perfil que proporciona Google. La vostra contrasenya només es desa com a hash unidireccional a Supabase Auth; no la podem veure.",
+      "Compte: la vostra adreça de correu electrònic i (si s'ha facilitat) el vostre nom. Amb l'inici de sessió amb Google, el correu electrònic i el nom de perfil que proporciona Google. El nostre servei d’inici de sessió (Supabase) desa la contrasenya de manera il·legible; no la podem veure.",
       "Dades de l'aplicació sincronitzades (només amb la sessió iniciada): nom i foto del perfil, configuració de tema, idioma i unitats, membres de la llar, escenes i automatitzacions, targetes preferides, historial de xat de NEXUS AI i comptador d'ús, registre d'esdeveniments, ubicació de la llar i preferència de meteorologia, i la llista de dispositius que heu afegit (nom, estança, protocol, adreça a la xarxa local, darrer estat).",
       "Subscripció (si heu comprat NEXUS+): correu electrònic, pla, estat, final del període i identificador de membre de Whop. Les dades de la vostra targeta només les tracta Whop i mai no ens arriben.",
       "Missatges de suport: el vostre correu electrònic i el missatge quan ens escriviu.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI té dues parts. (1) Les ordres als dispositius (encendre un llum, executar una escena, demanar l'estat) es tracten localment al vostre dispositiu i no s'envien al núvol. (2) Els missatges que no són ordres a dispositius, com ara la conversa general i les preguntes, s'envien a Cloudflare Workers AI perquè els respongui; s'hi inclouen com a context els noms, els tipus i les estances dels vostres dispositius. Les dades del vostre compte, el correu electrònic i la ubicació no s'envien. No utilitzem aquest contingut per entrenar models d'IA; Cloudflare el tracta per prestar el servei. Si ho preferiu, podeu utilitzar només ordres a dispositius al xat. Si heu iniciat la sessió, el vostre historial de xat se sincronitza amb el vostre compte com la resta de la configuració.",
-      "Entrada de veu: quan toqueu el botó del micròfon al xat de NEXUS AI, la vostra veu es converteix en text. En un navegador (Chrome/Edge) s'utilitza en primer lloc el servei de reconeixement de veu del mateix navegador; si no és accessible, o a les aplicacions d'escriptori i mòbils, l'enregistrament breu s'envia només a Cloudflare Workers AI (Whisper) per transcriure'l, no es conserva i no es desa al vostre compte. La transcripció només es col·loca al camp d'entrada del xat i no s'envia enlloc fins que premeu enviar."
+      "Entrada de veu: quan toqueu el botó del micròfon al xat de NEXUS AI, la vostra veu es converteix en text. En un navegador (Chrome/Edge) s'utilitza en primer lloc el servei de reconeixement de veu del mateix navegador; si no és accessible, o a les aplicacions d'escriptori i mòbils, l'enregistrament breu s'envia només a Cloudflare Workers AI per transcriure'l, no es conserva i no es desa al vostre compte. La transcripció només es col·loca al camp d'entrada del xat i no s'envia enlloc fins que premeu enviar."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Galetes i seguiment",
      "p": [
-      "El nostre lloc web no utilitza galetes i no conté eines d'analítica ni de seguiment publicitari. L'aplicació desa la vostra configuració a l'emmagatzematge local del vostre dispositiu (localStorage)."
+      "El nostre lloc web no utilitza galetes i no conté eines d'analítica ni de seguiment publicitari. L'aplicació desa la vostra configuració a l'emmagatzematge local del vostre dispositiu."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Seguretat",
      "p": [
-      "Les connexions es xifren amb TLS. La base de dades aplica un control d'accés a nivell de fila: cada usuari només pot llegir i escriure les seves pròpies dades. Cap sistema és perfectament segur; us recomanem una contrasenya forta i mantenir els vostres dispositius actualitzats."
+      "Les connexions van xifrades. Cada usuari només pot veure i canviar la seva informació. Cap sistema és del tot segur; fes servir una contrasenya forta i actualitza els dispositius."
      ]
     },
     {

@@ -30,7 +30,7 @@
     {
      "h": "Hvilke data vi behandler",
      "ul": [
-      "Konto: din e-mailadresse og (hvis oplyst) dit navn. Ved login med Google den e-mail og det profilnavn, som Google leverer. Din adgangskode gemmes kun som en envejs-hash i Supabase Auth; vi kan ikke se den.",
+      "Konto: din e-mailadresse og (hvis oplyst) dit navn. Ved login med Google den e-mail og det profilnavn, som Google leverer. Din adgangskode gemmes i ulæselig form af vores login-tjeneste (Supabase); vi kan ikke se den.",
       "Synkroniserede appdata (kun når du er logget ind): profilnavn og -foto, indstillinger for tema, sprog og enheder, husstandsmedlemmer, scener og automatiseringer, foretrukne kort, chathistorik og forbrugstæller for NEXUS AI, hændelseslog, hjemmets placering og vejrpræference samt listen over enheder, du har tilføjet (navn, rum, protokol, adresse på det lokale netværk, seneste tilstand).",
       "Abonnement (hvis du har købt NEXUS+): e-mail, abonnementstype, status, periodens slutning og Whop-medlemskabs-ID. Dine kortoplysninger behandles udelukkende af Whop og når aldrig til os.",
       "Supporthenvendelser: din e-mail og din besked, når du skriver til os.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI har to dele. (1) Enhedskommandoer (tænd et lys, kør en scene, bed om status) behandles lokalt på din enhed og sendes ikke til skyen. (2) Beskeder, der ikke er enhedskommandoer, såsom almindelig samtale og spørgsmål, sendes til Cloudflare Workers AI for at blive besvaret; navne, typer og rum for dine enheder medsendes som kontekst. Dine kontooplysninger, din e-mail og din placering sendes ikke. Vi bruger ikke dette indhold til at træne AI-modeller; Cloudflare behandler det for at levere tjenesten. Hvis du foretrækker det, kan du kun bruge enhedskommandoer i chatten. Hvis du er logget ind, synkroniseres din chathistorik med din konto ligesom dine øvrige indstillinger.",
-      "Stemmeinput: når du trykker på mikrofonknappen i NEXUS AI-chatten, omdannes din tale til tekst. I en browser (Chrome/Edge) bruges browserens egen talegenkendelsestjeneste først; hvis den ikke kan nås, eller i desktop- og mobilapps, sendes den korte optagelse udelukkende til Cloudflare Workers AI (Whisper) til transskription, gemmes ikke og gemmes ikke på din konto. Transskriptionen placeres kun i chattens inputfelt og sendes ikke nogen steder hen, før du trykker på send."
+      "Stemmeinput: når du trykker på mikrofonknappen i NEXUS AI-chatten, omdannes din tale til tekst. I en browser (Chrome/Edge) bruges browserens egen talegenkendelsestjeneste først; hvis den ikke kan nås, eller i desktop- og mobilapps, sendes den korte optagelse udelukkende til Cloudflare Workers AI til transskription, gemmes ikke og gemmes ikke på din konto. Transskriptionen placeres kun i chattens inputfelt og sendes ikke nogen steder hen, før du trykker på send."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookies og sporing",
      "p": [
-      "Vores hjemmeside bruger ingen cookies og indeholder ingen analyse- eller reklamesporere. Appen gemmer dine indstillinger i din enheds lokale lager (localStorage)."
+      "Vores hjemmeside bruger ingen cookies og indeholder ingen analyse- eller reklamesporere. Appen gemmer dine indstillinger i din enheds lokale lager."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Sikkerhed",
      "p": [
-      "Forbindelser er krypteret med TLS. Databasen håndhæver adgangskontrol på rækkeniveau: hver bruger kan kun læse og skrive sine egne data. Intet system er fuldstændig sikkert; vi anbefaler en stærk adgangskode og at holde dine enheder opdaterede."
+      "Forbindelserne er krypterede. Hver bruger kan kun se og ændre sine egne oplysninger. Intet system er helt sikkert; brug en stærk adgangskode og hold enhederne opdaterede."
      ]
     },
     {

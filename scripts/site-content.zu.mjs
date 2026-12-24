@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const zu = {
   "title": "NEXUS — Ikhaya lakho elihlakaniphile, liphathwe ngenethiwekhi yakho",
   "ogImageAlt": "Uhlelo lwekhaya elihlakaniphile lwe-NEXUS ku-desktop nakwi-mobile",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Lawula amadivayisi ahlakaniphile nge-app eyodwa. Imiyalo iya ngqo kuwo ngenethiwekhi yasekhaya. Mahhala ku-Windows, macOS, Linux ne-Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const zu = {
     "eyebrow": "Ikhaya elihlakaniphile eliqala ngendawo",
     "h1a": "Ikhaya lakho.",
     "h1b": "Ngokuthula ngaphansi kokulawula kwakho.",
-    "lead": "Uhlelo olulodwa oluhlanganisiwe lwezibani, isimo sezulu, amakhethini nezinzwa zakho — lukhuluma ngqo namadivayisi kunethiwekhi yakho yasekhaya. Ama-automation asheshayo, ukukalwa kwamandla bukhoma nokulawula okuhlala ku-LAN yakho.",
+    "lead": "Izibani, isimo sezulu sendlu, amakhethini nezinzwa ku-app eyodwa. Imiyalo iya ngqo kumadivayisi ngenethiwekhi yasekhaya: ngokushesha, ngaphandle kwe-inthanethi.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const zu = {
     ]
   },
   "features": {
-    "heading": "Ukwakheka okunamandla. Ukulawula okulula.",
+    "heading": "Kuyashesha, kulula, futhi kusezandleni zakho.",
     "lead": "Isimo ngasinye sedivayisi, ukukala kwamandla, nesigcawu esizenzakalelayo sisebenza ngqo kunethiwekhi yakho yendawo ngaphandle kokuthembela efwini langaphandle.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const zu = {
       [
         "wifi",
         "Isivinini Senethiwekhi Yendawo",
-        "Ukuxhumana okuqondile kwe-LAN nge-HTTP, TCP ne-UDP namabhulogi abhalwe ngaphansi kwe-Integrations. Akukho ukuxhumeka efini endleleni yomlayezo."
+        "Umyalo wakho uya ngqo kudivayisi, hhayi nge-inthanethi. Thinta bese kwenzeka."
       ],
       [
         "lock",
         "Ubumfihlo Ngokwakhiwa",
-        "Uhlelo lwakho lwasendlini kanye nolwazi lwedivayisi luhlala kumadivayisi akho wendawo. I-akhawunti iyadingeka ukuze usebenzise i-NEXUS; igcina ukusethwa kwakho kumugqa wakho ngaphansi kokulawulwa kokufinyelela komugqa ngamunye. Imiyalelo yedivayisi isaqhubeka ihamba nge-LAN yakho."
+        "Imiyalo yamadivayisi ayiphumi ekhaya lakho. I-akhawunti igcina izikrini zakho zifana, futhi abanye abasebenzisi abakwazi ukubona okuqukethwe."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const zu = {
       ],
       [
         "layers",
-        "Vula Izivumelwano Zasendaweni",
-        "Oxhumana ngqo baxoxa ku-LAN yakho. I-Matter ne-Zigbee zixhumana nge-server yakho ye-Home Assistant — isahluko se-Integrations sichaza ukuthi yini exhumene ngokuqondile nokuthi yini edlulisiwe."
+        "Isebenza nezinhlobo eziningi",
+        "Izinhlobo ezisekelwayo zixhuma ngqo. Uma usebenzisa i-Home Assistant, ungangeza amanye amadivayisi ngayo."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const zu = {
     "lead": "Mahhala, izivumelwano zendawo kuqala. Noma yini engenaxhumano oluqondile isasebenza ngebhuloho le-Home Assistant.",
     "groups": [
       [
-        "Izindawo zasendaweni ze-HTTP — kuzo zonke izinkundla",
+        "Kukhompyutha nasefonini",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const zu = {
         "period": "forever",
         "features": [
           "Amadivayisi namakamelo angenamkhawulo kuwo wonke umthetho wendawo osekelwe",
-          "Azincikile efwini: isebenza endaweni yakho ye-LAN",
+          "Isebenza ekhaya ngisho ngaphandle kwe-inthanethi",
           "Imiyalo nezenzo zedivayisi eziyi-30 zansuku zonke ze-NEXUS AI",
           "Okuhlelwe ngokuzenzakalelayo kwendawo & izigcawu ezenziwe ngokwezifiso",
           "Ukuvumelanisa i-akhawunti yezinsiza eziningi (amagumbi, amadivayisi, izigcawu)",
@@ -200,7 +200,7 @@ export const zu = {
   },
   "downloads": {
     "heading": "Kuyakhona ngqo kukhompyutha ngayinye. Kukhona endlini yakho efonini.",
-    "lead": "Kuhlale kumahhala. Wonke umshayeli ufaka okukhiphayo i-SHA-256 ejwayelekile ukuze ukwazi ukuqinisekisa lokho okufakayo.",
+    "lead": "Konke kumahhala. Khetha inguqulo yedivayisi yakho.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const zu = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Amafayela e-Windows .exe nawe-macOS .dmg/.zip alandwa ngqo awasayiniwe, ngakho i-Windows SmartScreen noma i-macOS Gatekeeper ingase ibonise isexwayiso — ungaqinisekisa okulandiwe ngama-checksum e-SHA-256 ashicilelwe."
+    "smartScreenNote": "I-Windows ne-Mac zingaxwayisa ngo “mthuthukisi ongaziwa”, ngoba asikabi naso isitifiketi sokusayina esikhokhelwayo. Landa kule sayithi kuphela."
   },
   "faq": {
     "heading": "Imibuzo ebalulekile, iphenduliwe.",
     "items": [
       [
-        "Ingabe i-NEXUS isebenza ngokuphelele kwinethiwekhi yami yangaphakathi?",
-        "Yebo. I-NEXUS yakhelwe phezu kwesakhiwo esibeka phambili inethiwekhi yasekhaya ngokuqinile. Amadivayisi akho, amakamelo, izigcawu nedatha yezinzwa kucutshungulwa ngqo kumishini yasekhaya kwakho. Imiyalo yamadivayisi asekelwayo ihamba nge-LAN yakho, hhayi ifu lomkhiqizi. Ukungena ngemvume kuvumelanisa izilungiselelo zakho ngokuphephile kuzo zonke izikrini."
+        "Ingabe ikhaya lami liyasebenza ngaphandle kwe-inthanethi?",
+        "Yebo. Izibani, izigcawu nemisebenzi ehleliwe kuyaqhubeka kunethiwekhi yasekhaya. Ukuvumelanisa i-akhawunti ne-AI kuphela okudinga i-inthanethi."
       ],
       [
         "Ngidinga yini ukufaka i-NEXUS, noma isebenza ku-browser?",
-        "Faka uhlelo lwe-desktop (Windows noma Linux) noma uhlelo lokusebenza lwe-Android. I-NEXUS ayitholakali njenge-app yesiphequluli. Imiyalo yedivayisi idlula kunethiwekhi yakho yangakini. I-Shelly, i-Philips Hue, i-ESPHome, i-Tasmota, i-WLED kanye ne-Home Assistant zisebenzisa i-HTTP yangakini kuhlelo lwe-desktop nakwi-Android. I-TP-Link Kasa ne-Yeelight zidinga i-TCP eluhlaza, ngakho zisebenza kuhlelo lwe-desktop. Le sayithi iyatholakala nge-akhawunti, izilanda kanye nezimali."
+        "Kufanele uyifake: uhlelo lwe-Windows, macOS ne-Linux, noma i-app ye-Android. Ayikho inguqulo yesiphequluli."
       ],
       [
         "Yini ehlekisana nohlelo lwe-NEXUS+?",
@@ -259,16 +259,12 @@ export const zu = {
         "Ikheli le-imeyili elisetshenziselwa ekhokhweni. Ngena kule sayithi noma kuhlelo lokusebenza ngaphambi kokukhokha: ukhokho luyavulwa nge-imeyili ye-akhawunti yakho egcwalisiwe, futhi ubhaliso luyavela kuwo wonke amadivayisi owangena kuwo. I-NEXUS+ ayinakuthengwa ngaphandle kwe-akhawunti. Uma ukhokha nge-imeyili ehlukile, ubhaliso lugcinwa ngaphansi kwaleyo imeyili futhi ngeke lubonakale ku-akhawunti yakho kuze kube uyangenela kukho."
       ],
       [
-        "Izinhlelo zokuzisebenzisela kanye nemithetho ehleliwe ziphumeleliswa kanjani?",
-        "Injini ye-NEXUS yokuzisholo ihlola izinhlelo zakho nezimiso zokuzwa kumshini ogcina usebenza — uhlelo lokusebenza lwe-desktop luhlala ku-system tray futhi lusebenza amahora onke, ngakho izinhlelo zokukhanyisa, amandla kanye nokuphepha azilindeli igagasi. Izimo nezikhathi ezibangelwa ifoni yakho zisebenza ngokushesha ku-LAN yakho. Izenzakalo ezintsha zisakazeka emigqeni yezaziso oyivulile ekhasini Lezaziso Ezisheshayo: umugqa ohambisana nohlelo, izaziso zesistimu, ntfy, iTelegram, noma i-HTTPS webhook yakho siqu. Yiziphi izinsiza nemvelo ezisekelwa?"
-      ],
-      [
         "Yiziphi izinsiza nezinhlelo ezixhasiwe?",
-        "I-NEXUS ikhuluma ngohlelo ngalunye lwedivayisi lwendawo yalo: i-Shelly (i-Gen1 ne-Gen2+), i-Tasmota, i-WLED, i-ESPHome, i-Philips Hue ne-Home Assistant ngezinga lendawo le-HTTP kuzo zonke izinhlelo, kanye ne-TP-Link Kasa, i-Yeelight, i-WiZ, i-Sonoff (imodi ye-DIY) ne-Wake-on-LAN ngenethiwekhi yendawo kuhlelo lwedeskithophu, ngaphandle kwe-akhawunti noma ukhiye. Konke okunye — izinto ze-Matter noma i-Zigbee — kujoyina useva yakho ye-Home Assistant uqobo, okuyi-NEXUS ekubheka njengesikhungo sendawo esisodwa. Ukutholwa kwe-IP kwendawo kuhlanganisa amadivayisi ngokushesha, ngaphandle kwamafu womkhiqizi phakathi. Izibuko zokuphepha kanye nezinzwa zixhunywa kanjani?"
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue ne-Home Assistant; kukhompyutha nakho TP-Link Kasa, Yeelight, WiZ ne-Wake-on-LAN. Amadivayisi e-Matter ne-Zigbee axhuma nge-Home Assistant. Akuwona wonke amamodeli ahloliwe."
       ],
       [
         "Amakhamera ezokuphepha nezinzwa ahlanganiswa kanjani?",
-        "I-NEXUS ihlanganisa amakhamera akho okuphepha, izinzwa zokunyakaza, nezinsiza zokungena zibe ku-dashboard yokuphepha ehlanganisiwe. Ungakwazi ukwenza ngokuzenzakalelayo izindlela zobumfihlo, uqale izinhlelo zokubhekwa uma ushiya ikhaya, futhi ubone yonke inyakazo noma umcimbi wokuxhumana kuhlelo lokusebenza — futhi nasemigudwini yezaziso oyivulile (izaziso zesistimu, ntfy, iTelegram, noma i-webhook yakho)."
+        "Izinzwa zokunyakaza nezomnyango ezisekelwayo zingathumela izaziso. Ukubuka ikhamera ngqo akukabi khona."
       ],
       [
         "Ngiyakwazi yini ukumisa i-NEXUS+ noma yinini?",
@@ -276,31 +272,23 @@ export const zu = {
       ],
       [
         "Ngingakwazi yini ukulawula ikhaya lami lapho ngingekho?",
-        "Hhayi ngefu le-NEXUS: I-NEXUS ikhuluma namadivayisi akho ngqo kwinethiwekhi yakho yasekhaya futhi ayinayo indlela edluliselwayo. Ukuze uyifinyelele ngaphandle, faka ifoni yakho noma ilaptop yakho kwinethiwekhi yasekhaya usebenzisa i-VPN efana ne-Tailscale (umzila we-subnet) noma i-WireGuard kumzila wakho; i-NEXUS khona-ke isebenza ngqo njengasekhaya. I-NEXUS ayikakayifaki isethingi yekheli le-hub, ngakho-ke i-VPN kumele yenze uhla lwamakheli endawo lufinyeleleke, futhi ukuskena amadivayisi amasha kusebenza kuphela kwinethiwekhi yasekhaya. Ungalokothi uveze idivayisi ku-inthanethi usebenzisa ukudlulisa amapoti. Umhlahlandlela wesinyathelo ngesinyathelo use-docs/REMOTE-ACCESS.md esitokisini."
+        "Hhayi ngqo: i-NEXUS isebenza kunethiwekhi yasekhaya. Ukuze uxhume ungaphandle udinga i-VPN. Ungalokothi uvulele amadivayisi ngqo ku-inthanethi."
       ],
       [
         "Kukhona inguqulo ye-iPhone?",
-        "Ayikho i-App Store app, ngoba i-NEXUS ayisebenzisi i-akhawunti ekhokhelwayo ye-Apple Developer. Ngokusebenzisa i-Mac ne-Apple ID yamahhala ungayakha ku-iPhone yakho (isikhokhelo: docs/IOS-BUILD.md), kanti ukukhululwa kungase futhi kufake i-IPA engasayinishiweyo i-AltStore noma i-Sideloadly engayisayina ngawe; le ndlela ayikazanywa kwi-iPhone yangempela okwamanje. I-Apple ID yamahhala iphela uhlelo lokusebenza ngemva kwezinsuku ezi-7, futhi izaziso ngesikhathi uhlelo lokusebenza luvaliwe azitholakali ku-iOS. Isizinda sasekhaya sisengumsebenzi wedeskithophu; i-iPhone iwumaklayenti."
-      ],
-      [
-        "Idivayisi yami ayikho ohlwini. Ngingayenza kanjani?",
-        "I-NEXUS isekela kuphela amadivayisi anenhlaka yendawo ebalwe phansi; amadivayisi asebenzisa amafu kuphela awasekelwa ngoba i-NEXUS ayikhulumi nanini ngefu lomhlinzeki. Uhlu lokuhambisana (docs/COMPATIBILITY.md) luhlanganisa futhi i-Sonoff kwimodi ye-DIY, i-WiZ, i-LIFX, i-Govee (LAN) kanye ne-Wake-on-LAN. Ngayinye yalezi ineziqu zokuhlola ngokuzenzakalelayo, kodwa imodeli ibalwa njengokuqinisekisiwe kuphela uma othile ebika ukuthi isebenze kudivayisi yangempela. Bhala kithi usebenzisa ifomu lokuxhumana kule sayithi (khetha “New Device / Connector Request”) noma nge-imeyili: uphawu nemodeli, obukulindele nokwenzekile. Ukusitshela ukuthi imodeli isebenze kudivayisi yakho yangempela yilokho okukwenza iqinisekiswe; ungafaki amaphasiwedi, izikhi noma amatokheni asekhaya."
+        "Ayikho i-app ku-App Store. Ukuyifaka ngokwakho ku-iPhone kudinga i-Mac nolwazi lobuchwepheshe, futhi akukazanywa."
       ],
       [
         "Ngidinga i-akhawunti? Kwenzekani uma iseva iwile?",
-        "Yebo: uyaqinisekisa kanye kuphela nge-akhawunti ye-imeyili yamahhala ukuze uvule i-NEXUS. Ngemva kwalokho, ukulawula amadivayisi nokusebenza kwama-automations kwenzeka kunethiwekhi yakho uqobo futhi kuqhubeka kusebenza ngaphandle kwe-inthanethi. I-akhawunti ingeza ukuhlanganiswa phakathi kwamadivayisi akho, Umndeni kanye nosizo lwe-AI, olusebenzisa izinsiza zamafu zamahhala ezinomkhawulo. Uma omunye walabo engatholakali, isibonelo lapho iphrojekthi yamahhala ye-Supabase ime emva kwesonto cishe ingasebenzi, amasikrini wamafu atshengisa ukuthi iseva ayifinyeleleki esikhundleni sokubonisa okuthile kugcwalisiwe; amadivayisi, ama-automations nekhabhathi kuqhubeka kusebenza. Uma i-quota ye-AI noma insiza iphelile, umsizi uthi akakwazanga ukuphendula."
+        "Yebo, i-akhawunti ye-imeyili yamahhala. Uma iseva yethu ingasebenzi, amadivayisi ekhaya ayaqhubeka; ukuvumelanisa, Umndeni ne-AI kuphela okuma."
       ],
       [
         "Ngiyakwazi yini ukwenza isipele sezilungiselelo zami bese ngisidlulisa kwenye idivayisi? Yebo. Izilungiselelo zinecala lesipele lapho ungathumela khona izilungiselelo zakho nezinto ezenzekayo kufayela le-JSON bese ulifaka kwenye idivayisi noma ngemuva kokufaka kabusha. Amaphasiwedi, amathokheni nezikhiye zendawo zisusiwe ohlwini lwamadivayisi ahambisanayo kufayela, ngakho ungazifaka kabusha ngemuva kokubuyisela. Gcina ifayela lesipele liyimfihlo. Ngiyakwazi yini ukuthumela idatha yami yamandla?",
-        "Yebo. Amasethingi anesigaba sokwenza ikhophi yokulondoloza lapho ungathumela khona amasethingi akho nokwenza ngokuzenzakalela kufayela le-JSON bese ulifaka kolunye idivayisi noma ngemva kokufaka kabusha. Amaphasiwedi, amathokheni nezihluthulelo zasendaweni kususwa ohlwini lwamadivayisi ahlanganisiwe kufayela, ngakho zifake futhi ngemva kokubuyisela. Gcina ifayela lokulondoloza liyimfihlo."
-      ],
-      [
-        "Ngingakwazi yini ukuthumela idatha yami yamandla ngaphandle?",
-        "Yebo. Ikhasi Lamandla lingakhipha ukufundwa kwamandla kwangempela kwakamuva kusuka kumadivayisi akho njengefayela le-CSV noma i-JSON. I-NEXUS inedatha kuphela yamadivayisi aqopha amandla ngempela; uma kungekho axhunyiwe, akukho lutho olungakhishwa."
+        "Yebo. Londoloza ifayela eliyisipele ku-Izilungiselelo bese ulivula kwenye idivayisi. Amaphasiwedi amadivayisi awekho efayeleni, wafake futhi."
       ],
       [
         "Kungani i-Windows ingixwayisa uma ngiqhuba umfaki-software?",
-        "Ukulanda okuqondile kwe-.exe akukayiswa ngesitifiketi sokuhweba okwamanje, ngakho i-SmartScreen ingase ikhombise “umshicileli ongaziwa”. Ungaqhathanisa ifayela namakheshikhasi abhalwe esigabeni sokulanda ngaphambi kokuliqhuba. Inqubomgomo yethu yokusayina ikhodi ixhunyiwe kusuka kumgogodla wesayithi. Mayelana NEXUS"
+        "Asikabi naso isitifiketi sokusayina esikhokhelwayo, ngakho i-Windows ingabonisa “umshicileli ongaziwa”. Landa kule sayithi kuphela."
       ]
     ]
   },
@@ -314,18 +302,18 @@ export const zu = {
     "pillars": [
       {
         "title": "Isivinini Sokuqala Sendawo",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Imiyalo iya ngqo kudivayisi. Awulindi iseva ekude."
       },
       {
         "title": "Ubumfihlo Obungenakudumazeka",
-        "desc": "Ayikho i-analytics telemetry, akukho ukuhlaziywa kokuziphatha, futhi akukho ukuthengiswa kwemikhuba yakho yangasese. I-akhawunti iyadingeka; izilungiselelo zakho zigcinwa kumugqa wakho we-akhawunti ovikelwe ngendlela yomugqa. Imiyalelo yedivayisi isaqhubeka nokuhlala ku-LAN yakho."
+        "desc": "Imikhuba yakho ayithengiswa futhi ayisetshenziselwa izikhangiso. Imiyalo ihlala ekhaya; i-akhawunti igcina kuphela okudingekayo ukuze izikrini zifane."
       },
       {
         "title": "Ayikho Imigoqo Yomhlinzeki",
         "desc": "Iphrothokholi yasendaweni evulekile kuqala: i-Shelly, i-Philips Hue, i-ESPHome, i-Tasmota ne-WLED ziphendula ku-NEXUS ngokuqondile, futhi noma yini enye iyahlanganyela nge-server yakho ye-Home Assistant esikhundleni sefayela lefu lohmhlinzeki."
       },
       {
-        "title": "I-SaaS Ethembekile, Eqhubekayo",
+        "title": "Sivulekile futhi sethembekile",
         "desc": "Ukuphathwa okuyinhloko kwekhaya elihlakaniphile kumahhala ngokuphelele futhi akunamkhawulo kuze kube phakade. I-NEXUS+ uhlelo lwe-NEXUS AI futhi isiza ukuhlanganisa ukusetshenziswa kwalelo lifu."
       }
     ],
@@ -336,12 +324,12 @@ export const zu = {
         {
           "icon": "layers",
           "title": "Ideski",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Uhlelo lwe-Windows, macOS ne-Linux luhlala lusebenza ngemuva futhi lwenza imisebenzi ehleliwe. Inguqulo ye-Mac ayisayiniwe ngakho ingabonisa isexwayiso."
         },
         {
           "icon": "wifi",
           "title": "Ucingo",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "I-app ye-Android ibonisa amadivayisi afanayo ekhaya. Ayikho i-app ye-iPhone ku-App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const zu = {
     "linksTitle": "Izixhumanisi ezisebenzayo"
   },
   "footer": {
-    "tagline": "Lawula ikhaya lakho elihlakaniphile lonke ngqo ngenethiwekhi yasekhaya — ngaphandle kokuboshelwa kumkhiqizi oyedwa. Imiyalo yamadivayisi ihlala ku-LAN yakho.",
+    "tagline": "Phatha ikhaya lakho endaweni eyodwa. Imiyalo iya ngqo kumadivayisi ngenethiwekhi yasekhaya.",
     "product": "Umkhiqizo",
     "productLinks": [
       [

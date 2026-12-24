@@ -30,7 +30,7 @@
     {
      "h": "Aké údaje spracúvame",
      "ul": [
-      "Účet: vaša e-mailová adresa a (ak ste ho uviedli) vaše meno. Pri prihlásení cez Google e-mail a meno profilu, ktoré poskytne Google. Vaše heslo sa v Supabase Auth ukladá iba ako jednosmerný hash; nemôžeme ho vidieť.",
+      "Účet: vaša e-mailová adresa a (ak ste ho uviedli) vaše meno. Pri prihlásení cez Google e-mail a meno profilu, ktoré poskytne Google. Vaše heslo ukladá naša prihlasovacia služba (Supabase) v nečitateľnej podobe; nevidíme ho.",
       "Synchronizované údaje aplikácie (iba pri prihlásení): meno a fotografia profilu, nastavenia témy, jazyka a jednotiek, členovia domácnosti, scény a automatizácie, obľúbené karty, história četu NEXUS AI a počítadlo využitia, denník udalostí, preferencia domácej polohy a počasia a zoznam zariadení, ktoré ste pridali (názov, miestnosť, protokol, adresa v lokálnej sieti, posledný stav).",
       "Predplatné (ak ste si kúpili NEXUS+): e-mail, plán, stav, koniec obdobia a ID členstva vo Whop. Údaje o vašej karte spracúva výhradne Whop a k nám sa nikdy nedostanú.",
       "Správy podpore: váš e-mail a správa, keď nám napíšete.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI má dve časti. (1) Príkazy pre zariadenia (zapnúť svetlo, spustiť scénu, opýtať sa na stav) sa spracúvajú lokálne na vašom zariadení a neodosielajú sa do cloudu. (2) Správy, ktoré nie sú príkazmi pre zariadenia, napríklad všeobecný čet a otázky, sa odosielajú do Cloudflare Workers AI na zodpovedanie; ako kontext sa pripájajú názvy, typy a miestnosti vašich zariadení. Údaje o vašom účte, e-mail a poloha sa neodosielajú. Tento obsah nepoužívame na trénovanie modelov AI; Cloudflare ho spracúva na poskytnutie služby. Ak chcete, môžete v čete používať iba príkazy pre zariadenia. Ak ste prihlásený, vaša história četu sa synchronizuje s vaším účtom ako vaše ostatné nastavenia.",
-      "Hlasový vstup: keď ťuknete na tlačidlo mikrofónu v čete NEXUS AI, vaša reč sa prevedie na text. V prehliadači (Chrome/Edge) sa najprv použije vlastná služba rozpoznávania reči prehliadača; ak je nedostupná alebo v aplikáciách pre počítač a mobil, krátka nahrávka sa odošle iba do Cloudflare Workers AI (Whisper) na prepis, neukladá sa a neukladá sa do vášho účtu. Prepis sa iba vloží do vstupného poľa četu a nikam sa neodošle, kým nestlačíte tlačidlo odoslať."
+      "Hlasový vstup: keď ťuknete na tlačidlo mikrofónu v čete NEXUS AI, vaša reč sa prevedie na text. V prehliadači (Chrome/Edge) sa najprv použije vlastná služba rozpoznávania reči prehliadača; ak je nedostupná alebo v aplikáciách pre počítač a mobil, krátka nahrávka sa odošle iba do Cloudflare Workers AI na prepis, neukladá sa a neukladá sa do vášho účtu. Prepis sa iba vloží do vstupného poľa četu a nikam sa neodošle, kým nestlačíte tlačidlo odoslať."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookies a sledovanie",
      "p": [
-      "Naša webová stránka nepoužíva žiadne cookies a neobsahuje analytické ani reklamné sledovače. Aplikácia uchováva vaše nastavenia v lokálnom úložisku vášho zariadenia (localStorage)."
+      "Naša webová stránka nepoužíva žiadne cookies a neobsahuje analytické ani reklamné sledovače. Aplikácia uchováva vaše nastavenia v lokálnom úložisku vášho zariadenia."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Bezpečnosť",
      "p": [
-      "Pripojenia sú šifrované pomocou TLS. Databáza vynucuje riadenie prístupu na úrovni riadkov: každý používateľ môže čítať a zapisovať iba svoje vlastné údaje. Žiadny systém nie je dokonale bezpečný; odporúčame silné heslo a aktualizáciu vašich zariadení."
+      "Spojenia sú šifrované. Každý používateľ vidí a mení len svoje údaje. Žiadny systém nie je úplne bezpečný; používajte silné heslo a zariadenia aktualizujte."
      ]
     },
     {

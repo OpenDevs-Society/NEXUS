@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const lt = {
   "title": "NEXUS — jūsų išmanieji namai, valdomi jūsų pačių tinkle",
   "ogImageAlt": "NEXUS išmaniųjų namų ekosistema kompiuteryje ir telefone",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Valdykite išmaniuosius įrenginius viena programėle. Komandos eina tiesiai į juos per namų tinklą. Nemokama Windows, macOS, Linux ir Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const lt = {
     "eyebrow": "Išmanieji namai pirmiausia vietiniame tinkle",
     "h1a": "Jūsų namai.",
     "h1b": "Ramiai jūsų rankose.",
-    "lead": "Viena bendra sistema šviesoms, klimatui, žaliuzėms ir jutikliams — tiesiogiai bendrauja su įrenginiais jūsų vietiniame tinkle. Greitos automatizacijos, galios matavimas realiuoju laiku ir valdymas, kuris lieka jūsų vietiniame tinkle.",
+    "lead": "Šviesos, klimatas, užuolaidos ir jutikliai vienoje programėlėje. Komandos eina tiesiai į įrenginius per namų tinklą: greitai ir be interneto.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const lt = {
     ]
   },
   "features": {
-    "heading": "Galinga infrastruktūra. Lengvas valdymas.",
+    "heading": "Greita, paprasta ir jūsų rankose.",
     "lead": "Kiekvienas įrenginio būsenos pokytis, galios rodiklis ir automatizuota scena vykdoma tiesiogiai jūsų vietiniame tinkle, nepriklausant nuo išorinių debesų.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const lt = {
       [
         "wifi",
         "Vietinio tinklo greitis",
-        "Tiesioginis LAN ryšys per HTTP, TCP ir UDP su skyriuje Integracijos išvardytais gamintojais. Komandų kelyje nėra debesies."
+        "Komanda eina tiesiai į įrenginį, ne per internetą. Paliečiate ir įvyksta."
       ],
       [
         "lock",
         "Privatumas nuo pat pradžių",
-        "Jūsų namų konfigūracija ir įrenginių telemetrija lieka jūsų vietinėje įrangoje. NEXUS naudoti reikia paskyros; ji saugo jūsų sąranką jūsų pačių eilutėje, apsaugotoje eilučių lygio prieigos kontrole. Įrenginių komandos vis tiek keliauja per jūsų LAN."
+        "Komandos nepalieka namų. Paskyra išlaiko ekranus vienodus, o kiti naudotojai jos turinio nemato."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const lt = {
       ],
       [
         "layers",
-        "Atviri vietiniai protokolai",
-        "Tiesioginiai jungtukai bendrauja jūsų LAN tinkle. Matter ir Zigbee jungiami per jūsų pačių Home Assistant serverį — skyriuje Integracijos nurodyta, kas jungiama tiesiogiai, o kas per tiltą."
+        "Veikia su daugeliu gamintojų",
+        "Palaikomi gamintojai jungiasi tiesiogiai. Jei naudojate Home Assistant, per jį galite pridėti kitų įrenginių."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const lt = {
     "lead": "Pirmiausia nemokami vietiniai protokolai. Viskas, kam nėra tiesioginio jungtuko, vis tiek veikia per Home Assistant tiltą.",
     "groups": [
       [
-        "Vietinis HTTP — visose platformose",
+        "Kompiuteryje ir telefone",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const lt = {
         "period": "visam laikui",
         "features": [
           "Neribotas įrenginių ir kambarių skaičius visuose palaikomuose vietiniuose protokoluose",
-          "Jokios priklausomybės nuo debesies: veikia vietoje, jūsų LAN",
+          "Namuose veikia ir be interneto",
           "30 NEXUS AI komandų ir įrenginių veiksmų per dieną",
           "Suplanuotos vietinės automatizacijos ir pritaikytos scenos",
           "Paskyros sinchronizavimas tarp kelių įrenginių (kambariai, įrenginiai, scenos)",
@@ -200,7 +200,7 @@ export const lt = {
   },
   "downloads": {
     "heading": "Savaiminė programa kiekvienam kompiuteriui. Patogi ir telefone.",
-    "lead": "Visada nemokama. Prie kiekvienos diegimo programos pateikiama paskelbta SHA-256 kontrolinė suma, kad galėtumėte patikrinti, ką diegiate.",
+    "lead": "Viskas nemokama. Pasirinkite savo įrenginiui skirtą versiją.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const lt = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Tiesiogiai atsisiunčiami Windows .exe ir macOS .dmg/.zip failai nepasirašyti, todėl Windows SmartScreen arba macOS Gatekeeper gali rodyti įspėjimą — atsisiuntimus galite patikrinti paskelbtomis SHA-256 kontrolinėmis sumomis."
+    "smartScreenNote": "Windows ir Mac gali įspėti apie „nežinomą kūrėją“, nes dar neturime mokamo pasirašymo sertifikato. Atsisiųskite tik iš šios svetainės."
   },
   "faq": {
     "heading": "Svarbūs klausimai — atsakymai.",
     "items": [
       [
-        "Ar NEXUS veikia vien tik mano vietiniame tinkle?",
-        "Taip. NEXUS sukurtas pagal griežtai vietinę architektūrą. Jūsų įrenginiai, kambariai, scenos ir jutiklių duomenys apdorojami tiesiogiai jūsų namų įrangoje. Palaikomos įrenginių komandos keliauja vietiniu tinklu, o ne gamintojo debesimi. Prisijungus nustatymai saugiai sinchronizuojami visuose ekranuose."
+        "Ar mano namai veikia be interneto?",
+        "Taip. Šviesos, scenos ir suplanuotos užduotys toliau veikia namų tinkle. Interneto reikia tik paskyros sinchronizavimui ir DI."
       ],
       [
         "Ar NEXUS reikia įdiegti, ar ji veikia naršyklėje?",
-        "Įdiekite kompiuterio programą (Windows ar Linux) arba Android programėlę. NEXUS nėra siūloma kaip naršyklės programa. Įrenginių komandos keliauja jūsų vietiniu tinklu. Shelly, Philips Hue, ESPHome, Tasmota, WLED ir Home Assistant naudoja vietinį HTTP kompiuterio programoje ir Android. TP-Link Kasa ir Yeelight reikalingas neapdorotas TCP, todėl jie veikia kompiuterio programoje. Ši svetainė skirta paskyrai, atsisiuntimams ir atsiskaitymui."
+        "Reikia įdiegti: programą Windows, macOS ir Linux arba programėlę Android. Naršyklės versijos nėra."
       ],
       [
         "Ką prideda NEXUS+ planas?",
@@ -259,16 +259,12 @@ export const lt = {
         "El. pašto adresui, naudotam atsiskaitant. Prieš mokėdami prisijunkite šioje svetainėje arba programoje: tada atsiskaitymas atsidaro su jūsų paskyros el. paštu, o prenumerata rodoma kiekviename įrenginyje, kuriame prisijungiate. NEXUS+ negalima įsigyti be paskyros. Jei sumokėsite naudodami kitą el. paštą, prenumerata bus saugoma pagal tą el. paštą ir jūsų paskyroje neatsiras, kol neprisijungsite su juo."
       ],
       [
-        "Kaip vykdomos automatizacijos ir suplanuotos taisyklės?",
-        "NEXUS automatizacijų variklis vertina jūsų tvarkaraščius ir jutiklių taisykles įrenginyje, kurį laikote įjungtą — kompiuterio programa lieka sistemos juostoje ir veikia visą parą, todėl apšvietimo, energijos ir saugumo rutinos niekada nelaukia debesies. Scenos ir laikmačiai, paleisti iš telefono, pritaikomi akimirksniu per jūsų LAN. Nauji įvykiai siunčiami į pranešimų kanalus, kuriuos įjungiate puslapyje Tiesioginiai pranešimai: programos juostą, sistemos pranešimus, ntfy, Telegram arba savo HTTPS webhook."
-      ],
-      [
         "Kokie įrenginiai ir ekosistemos palaikomi?",
-        "NEXUS kalba kiekvieno įrenginio savo vietiniu protokolu: Shelly (Gen1 ir Gen2+), Tasmota, WLED, ESPHome, Philips Hue ir Home Assistant per vietinį HTTP visose platformose, o TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY režimas) ir Wake-on-LAN — vietiniu tinklu kompiuterio programoje, be paskyros ar rakto. Visa kita — Matter ar Zigbee įranga — jungiama per jūsų pačių Home Assistant serverį, kurį NEXUS traktuoja kaip vieną vietinį centrą. Vietinis IP aptikimas įrenginius suporuoja akimirksniu, be gamintojo debesies per vidurį."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue ir Home Assistant; kompiuteryje dar TP-Link Kasa, Yeelight, WiZ ir Wake-on-LAN. Matter ir Zigbee įrenginiai jungiasi per Home Assistant. Išbandyti ne visi modeliai."
       ],
       [
         "Kaip integruojamos apsaugos kameros ir jutikliai?",
-        "NEXUS sujungia jūsų apsaugos kameras, judesio detektorius ir įėjimo jutiklius į vieną centralizuotą saugumo skydelį. Galite automatizuoti privatumo režimus, įjungti stebėjimo rutinas išeinant iš namų ir matyti kiekvieną judesio ar kontakto įvykį programoje — taip pat jūsų įjungtuose pranešimų kanaluose (sistemos pranešimai, ntfy, Telegram arba savo webhook)."
+        "Palaikomi judesio ir durų jutikliai gali siųsti pranešimus. Tiesioginio kamerų vaizdo dar nėra."
       ],
       [
         "Ar galiu bet kada atsisakyti NEXUS+?",
@@ -276,31 +272,23 @@ export const lt = {
       ],
       [
         "Ar galiu valdyti namus, kai manęs nėra?",
-        "Ne per NEXUS debesį: NEXUS bendrauja su jūsų įrenginiais tiesiogiai namų tinkle ir neturi tarpinio serverio. Norėdami prisijungti iš išorės, prijunkite telefoną ar nešiojamąjį prie namų tinklo per VPN, pavyzdžiui, Tailscale (potinklio maršrutizatorius) arba WireGuard savo maršrutizatoriuje; tada NEXUS veikia lygiai taip pat, kaip namuose. NEXUS dar neturi centro adreso nustatymo, todėl VPN turi padaryti prieinamą jūsų vietinių adresų diapazoną, o naujų įrenginių paieška veikia tik namų tinkle. Niekada neatverkite įrenginio internetui nukreipdami prievadus. Žingsnis po žingsnio gidas yra docs/REMOTE-ACCESS.md saugykloje."
+        "Tiesiogiai ne: NEXUS veikia namų tinkle. Jungiantis iš išorės reikia VPN. Niekada neatverkite įrenginių tiesiai į internetą."
       ],
       [
         "Ar yra iPhone versija?",
-        "App Store programėlės nėra, nes NEXUS nenaudoja mokamos Apple Developer paskyros. Su Mac ir nemokamu Apple ID galite sukompiliuoti ją savo iPhone (gidas: docs/IOS-BUILD.md), o leidime gali būti pridėtas ir nepasirašytas IPA, kurį AltStore ar Sideloadly gali pasirašyti už jus; šis kelias dar nepatikrintas su tikru iPhone. Nemokamas Apple ID programėlę nustoja galioti po 7 dienų, o pranešimai uždarius programą iOS sistemoje nepasiekiami. Namų centras vis dar yra kompiuterio programa; iPhone yra klientas."
-      ],
-      [
-        "Mano įrenginio sąraše nėra. Ką daryti?",
-        "NEXUS palaiko tik įrenginius su dokumentuotu vietiniu protokolu; tik debesies įrenginiai nepalaikomi, nes NEXUS niekada nebendrauja su gamintojo debesimi. Suderinamumo sąraše (docs/COMPATIBILITY.md) taip pat yra Sonoff DIY režimu, WiZ, LIFX, Govee (LAN) ir Wake-on-LAN. Kiekvienas jų turi automatizuotus protokolo testus, tačiau modelis laikomas patikrintu tik tada, kai kas nors praneša, kad jis veikė su tikru įrenginiu. Parašykite mums per šios svetainės kontaktų formą (pasirinkite „New Device / Connector Request“) arba el. paštu: gamintoją ir modelį, ko tikėjotės ir kas įvyko. Žinia, kad modelis veikė jūsų tikrame įrenginyje, ir yra tai, kas pažymi jį kaip patikrintą; niekada neįtraukite slaptažodžių, vietinių raktų ar žetonų."
+        "App Store programėlės nėra. Norint patiems įdiegti į iPhone, reikia Mac ir techninių žinių, ir tai dar neišbandyta."
       ],
       [
         "Ar man reikia paskyros? Kas nutinka, jei serveris neveikia?",
-        "Taip: vieną kartą prisijungiate su nemokama el. pašto paskyra, kad atidarytumėte NEXUS. Po to įrenginių valdymas ir automatizacijų vykdymas vyksta jūsų tinkle ir toliau veikia be interneto. Paskyra prideda sinchronizavimą tarp įrenginių, Family ir DI asistentą, kurie naudoja nemokamas debesies paslaugas su apribojimais. Kai viena iš jų nepasiekiama, pavyzdžiui, kai nemokamas Supabase projektas sustabdomas po maždaug savaitės be veiklos, debesies ekranai pasako, kad serveris nepasiekiamas, o ne rodo, kad kažkas išsaugota; įrenginiai, automatizacijos ir sistemos juostos programa toliau veikia. Jei DI kvota ar paslauga išnaudota, asistentas pasako, kad negalėjo atsakyti."
+        "Taip, nemokamos el. pašto paskyros. Jei mūsų serveris neveikia, įrenginiai namuose veikia toliau; sustoja tik sinchronizavimas, Šeima ir DI."
       ],
       [
         "Ar galiu sukurti nustatymų atsarginę kopiją ir perkelti į kitą įrenginį?",
-        "Taip. Nustatymuose yra atsarginių kopijų skiltis, kur galite eksportuoti nustatymus ir automatizacijas į JSON failą ir importuoti jį kitame įrenginyje ar iš naujo įdiegę. Slaptažodžiai, žetonai ir vietiniai raktai pašalinami iš failo suporuotų įrenginių sąrašo, todėl atkūrę įveskite juos iš naujo. Laikykite atsarginės kopijos failą privatų."
-      ],
-      [
-        "Ar galiu eksportuoti energijos duomenis?",
-        "Taip. Energijos puslapyje galima eksportuoti naujausius tikrus jūsų įrenginių galios rodmenis CSV arba JSON failu. NEXUS turi duomenų tik apie įrenginius, kurie iš tikrųjų praneša galią; jei nesuporuota nė vieno, nėra ko eksportuoti."
+        "Taip. Nustatymuose išsaugokite atsarginę kopiją ir įkelkite ją kitame įrenginyje. Įrenginių slaptažodžių faile nėra, juos įveskite iš naujo."
       ],
       [
         "Kodėl Windows įspėja mane paleidžiant diegimo programą?",
-        "Tiesiogiai atsisiųstas .exe dar nepasirašytas komerciniu sertifikatu, todėl SmartScreen gali rodyti „nežinomas leidėjas“. Prieš paleisdami galite palyginti failą su atsisiuntimų skiltyje nurodytomis kontrolinėmis sumomis. Mūsų kodo pasirašymo politikos nuoroda yra svetainės poraštėje."
+        "Dar neturime mokamo pasirašymo sertifikato, todėl Windows gali rodyti „nežinomas leidėjas“. Atsisiųskite tik iš šios svetainės."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const lt = {
     "lead": "Nepriklausoma, vietinio tinklo principu veikianti išmaniųjų namų platforma, sukurta greičiui, absoliučiam privatumui ir tikrai nuosavybei savo įrangai. Kalbėdama su jūsų įrenginiais tiesiogiai jūsų namų tinkle, NEXUS visiems laikams panaikina priklausomybę nuo debesies.",
     "manifesto": {
       "heading": "Kodėl sukūrėme NEXUS",
-      "text": "Šiuolaikinė išmaniųjų namų pramonė pasuko klaidingu keliu. Uždaros ekosistemos privertė namų savininkus prie privalomų prenumeratų, nuo debesies priklausančio vėlavimo ir įkyraus telemetrijos sekimo. Dingus internetui, jūsų svetainės jungiklis neturėtų nustoti veikti. Sukūrėme NEXUS, nes tikime, kad jūsų namai yra jūsų prieglobstis: jūsų planas, kamerų būsenos ir kasdienės šeimos rutinos turi priklausyti tik jūsų įrangai."
+      "text": "Daug išmanių gaminių be interneto neveikia, reikalauja prenumeratos ir siunčia namų duomenis į savo serverius. Šviesai įjungti interneto neturėtų reikėti. NEXUS sukūrėme, kad valdymas ir duomenys liktų jums."
     },
     "pillars": [
       {
         "title": "Vietinio tinklo greitis",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Komandos eina tiesiai į įrenginį. Nereikia laukti tolimo serverio."
       },
       {
         "title": "Privatumas be kompromisų",
-        "desc": "Jokios analitinės telemetrijos, jokio elgsenos profiliavimo ir jokio jūsų privačių rutinų pardavimo. Paskyra būtina; jūsų sąranka saugoma jūsų pačių, eilučių lygiu apsaugotoje paskyros eilutėje. Įrenginių komandos vis tiek lieka jūsų LAN."
+        "desc": "Jūsų įpročiai neparduodami ir nenaudojami reklamai. Komandos lieka namuose; paskyroje saugoma tik tai, ko reikia vienodiems ekranams."
       },
       {
         "title": "Jokios priklausomybės nuo gamintojo",
         "desc": "Pirmiausia atviri vietiniai protokolai: Shelly, Philips Hue, ESPHome, Tasmota ir WLED atsako NEXUS tiesiogiai, o viskas kita jungiasi per jūsų pačių Home Assistant serverį, o ne per gamintojo debesį."
       },
       {
-        "title": "Sąžiningas, tvarus SaaS",
+        "title": "Atvira ir sąžininga",
         "desc": "Pagrindinis išmaniųjų namų valdymas visiškai nemokamas ir neribotas visam laikui. NEXUS+ yra NEXUS AI planas, padedantis padengti tą debesies naudojimą."
       }
     ],
@@ -336,12 +324,12 @@ export const lt = {
         {
           "icon": "layers",
           "title": "Kompiuteris",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Windows, macOS ir Linux programa veikia fone ir atlieka suplanuotas užduotis. Mac versija nepasirašyta ir gali rodyti įspėjimą."
         },
         {
           "icon": "wifi",
           "title": "Telefonas",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Android programėlė rodo tuos pačius namų įrenginius. App Store nėra iPhone programėlės."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const lt = {
     "linksTitle": "Naudingos nuorodos"
   },
   "footer": {
-    "tagline": "Valdykite visus išmaniuosius namus tiesiogiai per vietinį tinklą — neprisirišdami prie gamintojo. Įrenginių komandos lieka jūsų vietiniame tinkle.",
+    "tagline": "Tvarkykite namus iš vienos vietos. Komandos eina tiesiai į įrenginius per namų tinklą.",
     "product": "Produktas",
     "productLinks": [
       [

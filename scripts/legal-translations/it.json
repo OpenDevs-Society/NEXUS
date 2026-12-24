@@ -30,7 +30,7 @@
     {
      "h": "Quali dati trattiamo",
      "ul": [
-      "Account: il tuo indirizzo e-mail e (se fornito) il tuo nome. Con l’accesso tramite Google, l’e-mail e il nome del profilo forniti da Google. La tua password è archiviata solo come hash unidirezionale in Supabase Auth; non possiamo vederla.",
+      "Account: il tuo indirizzo e-mail e (se fornito) il tuo nome. Con l’accesso tramite Google, l’e-mail e il nome del profilo forniti da Google. Il nostro servizio di accesso (Supabase) conserva la password in forma illeggibile; non possiamo vederla.",
       "Dati dell’app sincronizzati (solo se hai effettuato l’accesso): nome e foto del profilo, impostazioni di tema, lingua e unità, membri della famiglia, scene e automazioni, schede preferite, cronologia della chat di NEXUS AI e contatore di utilizzo, registro eventi, preferenza di posizione/meteo della casa ed elenco dei dispositivi aggiunti (nome, stanza, protocollo, indirizzo sulla rete locale, ultimo stato).",
       "Abbonamento (se hai acquistato NEXUS+): e-mail, piano, stato, fine del periodo e ID di appartenenza Whop. I dati della tua carta sono trattati solo da Whop e non ci raggiungono mai.",
       "Messaggi di assistenza: la tua e-mail e il tuo messaggio quando ci scrivi.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI ha due parti. (1) I comandi ai dispositivi (accendere una luce, eseguire una scena, chiedere lo stato) sono elaborati localmente sul tuo dispositivo e non vengono inviati al cloud. (2) I messaggi che non sono comandi ai dispositivi, come la conversazione generale e le domande, vengono inviati a Cloudflare Workers AI per ricevere una risposta; come contesto sono inclusi nomi, tipi e stanze dei tuoi dispositivi. I dati dell’account, l’e-mail e la posizione non vengono inviati. Non usiamo questi contenuti per addestrare modelli di IA; Cloudflare li elabora per fornire il servizio. Se preferisci, puoi usare nella chat solo comandi ai dispositivi. Se hai effettuato l’accesso, la cronologia della chat si sincronizza con il tuo account come le altre impostazioni.",
-      "Input vocale: quando tocchi il pulsante del microfono nella chat di NEXUS AI, la tua voce viene convertita in testo. In un browser (Chrome/Edge) viene usato per primo il servizio di riconoscimento vocale del browser; se non è raggiungibile, oppure nelle app desktop e mobili, la breve registrazione viene inviata solo a Cloudflare Workers AI (Whisper) per la trascrizione, non viene conservata e non è salvata nel tuo account. La trascrizione viene inserita solo nel campo della chat e non viene inviata da nessuna parte finché non premi invio."
+      "Input vocale: quando tocchi il pulsante del microfono nella chat di NEXUS AI, la tua voce viene convertita in testo. In un browser (Chrome/Edge) viene usato per primo il servizio di riconoscimento vocale del browser; se non è raggiungibile, oppure nelle app desktop e mobili, la breve registrazione viene inviata solo a Cloudflare Workers AI per la trascrizione, non viene conservata e non è salvata nel tuo account. La trascrizione viene inserita solo nel campo della chat e non viene inviata da nessuna parte finché non premi invio."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookie e tracciamento",
      "p": [
-      "Il nostro sito web non usa cookie e non contiene strumenti di analisi o tracker pubblicitari. L’app conserva le tue impostazioni nella memoria locale del dispositivo (localStorage)."
+      "Il nostro sito web non usa cookie e non contiene strumenti di analisi o tracker pubblicitari. L’app conserva le tue impostazioni nella memoria locale del dispositivo."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Sicurezza",
      "p": [
-      "Le connessioni sono cifrate con TLS. Il database applica il controllo degli accessi a livello di riga: ogni utente può leggere e scrivere solo i propri dati. Nessun sistema è perfettamente sicuro; consigliamo una password robusta e di tenere aggiornati i dispositivi."
+      "Le connessioni sono cifrate. Ogni utente può vedere e modificare solo le proprie informazioni. Nessun sistema è perfettamente sicuro; usa una password robusta e tieni aggiornati i dispositivi."
      ]
     },
     {

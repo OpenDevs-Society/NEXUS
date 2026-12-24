@@ -30,7 +30,7 @@
     {
      "h": "Kādus datus mēs apstrādājam",
      "ul": [
-      "Konts: jūsu e-pasta adrese un (ja norādīts) vārds. Pierakstoties ar Google — Google sniegtā e-pasta adrese un profila vārds. Jūsu parole Supabase Auth tiek glabāta tikai kā vienvirziena jaucējkods; mēs to nevaram redzēt.",
+      "Konts: jūsu e-pasta adrese un (ja norādīts) vārds. Pierakstoties ar Google — Google sniegtā e-pasta adrese un profila vārds. Jūsu paroli mūsu pierakstīšanās pakalpojums (Supabase) glabā nelasāmā veidā; mēs to nevaram redzēt.",
       "Sinhronizētie lietotnes dati (tikai pēc pierakstīšanās): profila vārds un foto, motīva, valodas un mērvienību iestatījumi, mājsaimniecības locekļi, ainas un automatizācijas, izlases kartes, NEXUS AI tērzēšanas vēsture un lietojuma skaitītājs, notikumu žurnāls, mājas atrašanās vietas un laikapstākļu izvēle un jūsu pievienoto ierīču saraksts (nosaukums, telpa, protokols, lokālā tīkla adrese, pēdējais stāvoklis).",
       "Abonements (ja iegādājāties NEXUS+): e-pasts, plāns, statuss, perioda beigas un Whop dalības ID. Jūsu kartes datus apstrādā tikai Whop, un tie mūs nekad nesasniedz.",
       "Atbalsta ziņojumi: jūsu e-pasts un ziņojums, kad mums rakstāt.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI sastāv no divām daļām. (1) Ierīču komandas (ieslēgt gaismu, palaist ainu, pieprasīt stāvokli) tiek apstrādātas lokāli jūsu ierīcē un netiek sūtītas uz mākoni. (2) Ziņojumi, kas nav ierīču komandas, piemēram, vispārīga tērzēšana un jautājumi, tiek nosūtīti uz Cloudflare Workers AI, lai uz tiem atbildētu; kā konteksts tiek iekļauti jūsu ierīču nosaukumi, veidi un telpas. Jūsu konta dati, e-pasts un atrašanās vieta netiek sūtīti. Mēs neizmantojam šo saturu mākslīgā intelekta modeļu apmācībai; Cloudflare to apstrādā, lai sniegtu pakalpojumu. Ja vēlaties, tērzēšanā varat izmantot tikai ierīču komandas. Ja esat pierakstījies, jūsu tērzēšanas vēsture tiek sinhronizēta ar kontu tāpat kā citi iestatījumi.",
-      "Balss ievade: kad NEXUS AI tērzēšanā pieskaraties mikrofona pogai, jūsu runa tiek pārvērsta tekstā. Pārlūkprogrammā (Chrome/Edge) vispirms tiek izmantots paša pārlūka runas atpazīšanas pakalpojums; ja tas nav pieejams, vai darbvirsmas un mobilajās lietotnēs, īsais ieraksts tiek nosūtīts tikai uz Cloudflare Workers AI (Whisper) pārrakstīšanai, netiek glabāts un netiek saglabāts jūsu kontā. Pārraksts tiek ievietots tikai tērzēšanas ievades laukā un nekur netiek sūtīts, kamēr nospiežat sūtīt."
+      "Balss ievade: kad NEXUS AI tērzēšanā pieskaraties mikrofona pogai, jūsu runa tiek pārvērsta tekstā. Pārlūkprogrammā (Chrome/Edge) vispirms tiek izmantots paša pārlūka runas atpazīšanas pakalpojums; ja tas nav pieejams, vai darbvirsmas un mobilajās lietotnēs, īsais ieraksts tiek nosūtīts tikai uz Cloudflare Workers AI pārrakstīšanai, netiek glabāts un netiek saglabāts jūsu kontā. Pārraksts tiek ievietots tikai tērzēšanas ievades laukā un nekur netiek sūtīts, kamēr nospiežat sūtīt."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Sīkdatnes un izsekošana",
      "p": [
-      "Mūsu vietne neizmanto sīkdatnes un nesatur analītikas vai reklāmas izsekotājus. Lietotne glabā jūsu iestatījumus jūsu ierīces lokālajā krātuvē (localStorage)."
+      "Mūsu vietne neizmanto sīkdatnes un nesatur analītikas vai reklāmas izsekotājus. Lietotne glabā jūsu iestatījumus jūsu ierīces lokālajā krātuvē."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Drošība",
      "p": [
-      "Savienojumi tiek šifrēti ar TLS. Datubāzē tiek ieviesta rindu līmeņa piekļuves kontrole: katrs lietotājs var lasīt un rakstīt tikai savus datus. Neviena sistēma nav pilnīgi droša; iesakām izmantot spēcīgu paroli un uzturēt savas ierīces atjauninātas."
+      "Savienojumi ir šifrēti. Katrs lietotājs redz un maina tikai savus datus. Neviena sistēma nav pilnīgi droša; lietojiet stipru paroli un atjauniniet ierīces."
      ]
     },
     {

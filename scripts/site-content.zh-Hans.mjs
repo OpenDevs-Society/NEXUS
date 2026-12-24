@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const zh_Hans = {
   "title": "NEXUS — 在您自己的网络上管理智能家居",
   "ogImageAlt": "NEXUS 智能家居生态系统，适用于桌面和移动设备",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "用一个应用控制智能设备。指令通过家里的网络直接发给设备。Windows、macOS、Linux 和 Android 版免费。",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const zh_Hans = {
     "eyebrow": "本地优先智能家居",
     "h1a": "您的家。",
     "h1b": "静静地由您掌控。",
-    "lead": "灯光、温控、窗帘和传感器的统一系统——直接与您本地网络中的设备通信。响应迅速的自动化、实时功率计量，控制始终留在您的局域网内。",
+    "lead": "灯光、空调、窗帘和传感器都在一个应用里。指令通过家里的网络直接发给设备，速度快，也不需要互联网。",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const zh_Hans = {
     ]
   },
   "features": {
-    "heading": "强大的基础设施。轻松的控制。",
+    "heading": "快速、简单，由你掌控。",
     "lead": "每个设备状态、功率指标和自动化场景都直接在本地网络上运行，无需外部云依赖。",
     "items": [
       [
@@ -66,12 +66,12 @@ export const zh_Hans = {
       [
         "wifi",
         "本地网络速度",
-        "通过 HTTP、TCP 和 UDP 与集成列表中的品牌进行直接局域网通信。命令路径中无云端中转。"
+        "指令直接发给设备，不绕道互联网。轻轻一点，立即执行。"
       ],
       [
         "lock",
         "隐私设计",
-        "您的家庭配置和设备遥测数据保留在本地硬件上。使用 NEXUS 需要账户；它会在行级访问控制下将您的设置存储在您自己的行中。设备命令仍然通过您的局域网发送。"
+        "设备指令不会离开你家。账户让各个屏幕保持一致，其他用户看不到里面的内容。"
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const zh_Hans = {
       ],
       [
         "layers",
-        "开放本地协议",
-        "直接连接器在您的局域网内通信。Matter 和 Zigbee 通过您自己的 Home Assistant 服务器加入——集成部分列出了哪些是直接连接的，哪些是通过桥接的。"
+        "支持多种品牌",
+        "支持的品牌可直接连接。如果你使用 Home Assistant，还可以通过它添加其他设备。"
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const zh_Hans = {
     "lead": "免费，本地协议优先。任何没有直接连接器的设备仍然可以通过 Home Assistant 桥接器工作。",
     "groups": [
       [
-        "本地 HTTP — 支持所有平台",
+        "电脑和手机通用",
         [
           "Shelly 第1代 & 第2代+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const zh_Hans = {
         "period": "forever",
         "features": [
           "支持所有本地协议的无限设备和房间",
-          "零云依赖：完全在您自己的局域网中运行",
+          "没有互联网，在家也能用",
           "每天 30 次 NEXUS AI 命令和设备操作",
           "计划本地自动化和自定义场景",
           "多设备账户同步（房间、设备、场景）",
@@ -200,7 +200,7 @@ export const zh_Hans = {
   },
   "downloads": {
     "heading": "每台桌面设备原生支持。在手机上也能使用。",
-    "lead": "始终免费。每个安装程序都附带发布的 SHA-256 校验和，以便您验证安装内容。",
+    "lead": "全部免费。请选择适合你设备的版本。",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const zh_Hans = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "直接下载的 Windows .exe 与 macOS .dmg/.zip 未经签名，因此 Windows SmartScreen 或 macOS Gatekeeper 可能会显示警告。您可以用公布的 SHA-256 校验值核对下载文件。"
+    "smartScreenNote": "由于我们还没有付费签名证书，Windows 和 Mac 可能提示“未知开发者”。请只从本网站下载。"
   },
   "faq": {
     "heading": "重要的问题，已回答。",
     "items": [
       [
-        "NEXUS 是否完全在我的本地网络上运行？",
-        "是的。NEXUS 基于严格的本地优先架构。您的设备、房间、场景和传感器数据直接在您自己的家中硬件上处理。受支持的设备指令经由您的局域网传输，而不是厂商云端。登录后，设置会安全地同步到您的所有屏幕。"
+        "没有互联网，我家还能用吗？",
+        "能。灯光、场景和定时任务继续在家里的网络上运行。只有账户同步和 AI 需要互联网。"
       ],
       [
         "我需要安装 NEXUS 吗，还是可以在浏览器中运行？",
-        "安装桌面程序（Windows 或 Linux）或 Android 应用。NEXUS 不提供浏览器应用。设备命令通过您自己的本地网络传输。Shelly、Philips Hue、ESPHome、Tasmota、WLED 和 Home Assistant 在桌面程序和 Android 上使用本地 HTTP。TP-Link Kasa 和 Yeelight 需要原始 TCP，因此它们在桌面程序中运行。本网站用于账户、下载和账单。"
+        "需要安装：Windows、macOS 和 Linux 有程序，Android 有应用。没有网页版。"
       ],
       [
         "NEXUS+ 计划增加了什么？",
@@ -259,16 +259,12 @@ export const zh_Hans = {
         "结账时使用的电子邮件地址。在付款前，请先在本网站或应用中登录：结账页面会自动填入您账户的电子邮件，订阅将显示在您登录的每台设备上。没有账户无法购买 NEXUS+。如果您使用其他电子邮件付款，订阅将存储在该电子邮件下，并且在您使用该电子邮件登录之前不会显示在您的账户中。"
       ],
       [
-        "自动化和定时规则如何运行？",
-        "NEXUS 自动化引擎会在你一直运行的设备上评估你的日程和传感器规则——桌面应用会驻留在系统托盘中并全天候运行，因此照明、能源和安全程序无需等待云端即可执行。从你的手机触发的场景和定时器会立即通过局域网生效。新的事件会分发到你在即时通知页面启用的通知渠道：应用内条、系统通知、ntfy、Telegram 或你自己的 HTTPS webhook。哪些设备和生态系统受到支持？"
-      ],
-      [
         "支持哪些设备和生态系统？",
-        "NEXUS 使用每个设备自己的本地协议：Shelly（第1代和第2代+）、Tasmota、WLED、ESPHome、飞利浦 Hue 和 Home Assistant，通过每个平台的本地 HTTP，以及 TP-Link Kasa、Yeelight、WiZ、Sonoff（DIY 模式）和 Wake-on-LAN，通过桌面应用在本地网络通信，无需账户或密钥。其他设备——包括 Matter 或 Zigbee 设备——通过你自己的 Home Assistant 服务器接入，NEXUS 将其视为单一本地集线器。通过本地 IP 发现功能，设备可以瞬间配对，中间不经过厂商云服务。"
+        "支持 Shelly、Tasmota、WLED、ESPHome、Philips Hue 和 Home Assistant；电脑上还支持 TP-Link Kasa、Yeelight、WiZ 和 Wake-on-LAN。Matter 和 Zigbee 设备通过 Home Assistant 连接。并非所有型号都测试过。"
       ],
       [
         "安全摄像头和传感器是如何集成的？",
-        "NEXUS 将您的安全摄像头、运动探测器和入口传感器整合到一个集中管理的安全仪表板中。您可以自动化隐私模式、在离家时启动监控程序，并在应用中查看每一次移动或接触事件——以及在您启用的通知渠道上查看（系统通知、ntfy、Telegram 或您自己的 webhook）。"
+        "支持的人体和门窗传感器可以发送通知。目前还不能看摄像头实时画面。"
       ],
       [
         "我可以随时取消 NEXUS+ 吗？",
@@ -276,31 +272,23 @@ export const zh_Hans = {
       ],
       [
         "我在外出时可以控制我的家吗？",
-        "不是通过 NEXUS 云：NEXUS 直接在您的家庭网络上与您的设备通信，没有中继。要从外部访问它，请将您的手机或笔记本电脑通过带有 VPN（如 Tailscale（子网路由器）或路由器上的 WireGuard）的家庭网络连接；然后 NEXUS 的工作方式与在家完全相同。NEXUS 还没有中心地址设置，因此 VPN 必须使您的本地地址范围可达，并且扫描新设备仅在家庭网络上有效。绝不要通过端口转发将设备暴露在互联网上。逐步指南在仓库中的 docs/REMOTE-ACCESS.md 文件。"
+        "不能直接控制：NEXUS 在家里的网络上工作。从外面连接需要 VPN。切勿把设备直接暴露在互联网上。"
       ],
       [
         "有 iPhone 版本吗？",
-        "没有 App Store 应用，因为 NEXUS 没有使用付费的 Apple 开发者账号。使用 Mac 和免费的 Apple ID，你可以为自己的 iPhone 构建应用（指南：docs/IOS-BUILD.md），发布版本也可能会附带一个未签名的 IPA 文件，AltStore 或 Sideloadly 可以帮你签名；这条路径尚未在真实 iPhone 上验证。免费 Apple ID 构建的应用在 7 天后会过期，并且在 iOS 上应用关闭时无法接收通知。家庭中心仍然是桌面应用；iPhone 是客户端。"
-      ],
-      [
-        "我的设备不在列表中。我该怎么办？",
-        "NEXUS 仅支持具有文档化本地协议的设备；云端设备不受支持，因为 NEXUS 从不与供应商云通信。兼容性列表（docs/COMPATIBILITY.md）还包括 DIY 模式下的 Sonoff、WiZ、LIFX、Govee（LAN）和 Wake-on-LAN。每种设备都有自动化协议测试，但只有当有人报告它在真实设备上工作时，某个型号才算被验证。请通过本网站的联系表格（选择“新设备/连接器请求”）或电子邮件与我们联系：提供品牌和型号、您的预期以及实际情况。告知我们某型号在您的真实设备上可用才表示它已验证；切勿提供密码、本地密钥或令牌。"
+        "App Store 中没有应用。自行安装到 iPhone 需要 Mac 和专业知识，且尚未实际试过。"
       ],
       [
         "我需要一个账户吗？如果服务器宕机，会发生什么？",
-        "是的：你只需使用一个免费的电子邮件账户登录一次即可打开 NEXUS。之后，控制设备和运行自动化操作会在你自己的网络上进行，即使没有互联网也能继续工作。该账户可以在你的设备、家庭和 AI 助手之间进行同步，这些功能使用的是有限的免费云服务。当其中一个服务不可用时，例如当免费的 Supabase 项目在大约一周未活动后暂停，云端屏幕会显示服务器无法访问，而不是显示数据已保存；设备、自动化和托盘仍会正常工作。如果 AI 配额或服务耗尽，助手会提示无法回复。"
+        "需要，一个免费的邮箱账户。如果我们的服务器故障，家里的设备照常工作；只有同步、家庭功能和 AI 暂停。"
       ],
       [
         "我可以备份我的设置并将其移动到另一台设备吗？",
-        "可以。在“设置”中有一个备份部分，您可以将设置和自动化导出为 JSON 文件，并在另一台设备上或重新安装后导入。文件中的已配对设备列表会去除密码、令牌和本地密钥，因此在恢复后需要重新输入它们。请保管好备份文件。"
-      ],
-      [
-        "我可以导出我的能源数据吗？",
-        "是的。“能量”页面可以将您的设备的最新实际功率读数导出为 CSV 或 JSON 文件。NEXUS 仅包含实际报告功率的设备的数据；如果没有配对设备，则没有可导出的内容。"
+        "可以。在设置中保存备份文件，然后在另一台设备上载入。文件里不含设备密码，需要重新输入。"
       ],
       [
         "为什么运行安装程序时 Windows 会发出警告？",
-        "直接下载的 .exe 文件尚未使用商业证书签名，因此 SmartScreen 可能会显示“未知发布者”。在运行之前，您可以将该文件与下载部分列出的校验和进行比较。我们的网站底部链接了我们的代码签名政策。"
+        "我们还没有付费签名证书，所以 Windows 可能显示“未知发布者”。请只从本网站下载。"
       ]
     ]
   },
@@ -314,18 +302,18 @@ export const zh_Hans = {
     "pillars": [
       {
         "title": "本地优先的速度",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "指令直接发给设备，不用等远处的服务器。"
       },
       {
         "title": "毫不妥协的隐私",
-        "desc": "无分析遥测，无行为分析，也不出售您的私人操作。需要账户；您的设置存储在您自己受行级保护的账户行中。设备命令仍然停留在您的局域网内。"
+        "desc": "你的生活习惯不会被出售或用于广告。指令留在家里；账户只保存让各屏幕一致所需的信息。"
       },
       {
         "title": "无供应商锁定",
         "desc": "优先开放本地协议：Shelly、Philips Hue、ESPHome、Tasmota 和 WLED 可直接响应 NEXUS，其他设备则通过您自己的 Home Assistant 服务器而非供应商云接入。"
       },
       {
-        "title": "诚信、可持续的 SaaS",
+        "title": "开放、诚实",
         "desc": "核心智能家居管理完全免费且永久无限制。NEXUS+ 是 NEXUS AI 计划的一部分，有助于覆盖云端使用费用。"
       }
     ],
@@ -336,12 +324,12 @@ export const zh_Hans = {
         {
           "icon": "layers",
           "title": "桌面端",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Windows、macOS 和 Linux 程序在后台运行，执行你的定时任务。Mac 版未签名，可能出现警告。"
         },
         {
           "icon": "wifi",
           "title": "手机",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Android 应用显示家中相同的设备。App Store 中没有 iPhone 应用。"
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const zh_Hans = {
     "linksTitle": "实用链接"
   },
   "footer": {
-    "tagline": "直接通过本地网络控制整个智能家居，不受任何厂商锁定。设备指令留在您的局域网内。",
+    "tagline": "在一个地方管理你的家。指令通过家里的网络直接发给设备。",
     "product": "产品",
     "productLinks": [
       [

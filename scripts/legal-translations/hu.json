@@ -30,7 +30,7 @@
     {
      "h": "Milyen adatokat dolgozunk fel",
      "ul": [
-      "Fiók: az e-mail-címe és (megadás esetén) a neve. Google-fiókkal történő bejelentkezés esetén a Google által megadott e-mail-cím és profilnév. A jelszavát a Supabase Auth kizárólag egyirányú hash formájában tárolja; mi nem láthatjuk.",
+      "Fiók: az e-mail-címe és (megadás esetén) a neve. Google-fiókkal történő bejelentkezés esetén a Google által megadott e-mail-cím és profilnév. A jelszavát a bejelentkezési szolgáltatónk (Supabase) olvashatatlan formában tárolja; mi nem láthatjuk.",
       "Szinkronizált alkalmazásadatok (csak bejelentkezett állapotban): profilnév és fénykép, téma-, nyelv- és mértékegység-beállítások, háztartási tagok, jelenetek és automatizálások, kedvenc kártyák, NEXUS AI csevegési előzmények és használati számláló, eseménynapló, az otthon helye/időjárási beállítás, valamint az Ön által hozzáadott eszközök listája (név, helyiség, protokoll, helyi hálózati cím, utolsó állapot).",
       "Előfizetés (ha NEXUS+ csomagot vásárolt): e-mail-cím, csomag, állapot, az időszak vége és a Whop-tagsági azonosító. A bankkártyaadatait kizárólag a Whop dolgozza fel, és azok soha nem jutnak el hozzánk.",
       "Ügyfélszolgálati üzenetek: az e-mail-címe és az üzenete, amikor írt nekünk.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "A NEXUS AI két részből áll. (1) Az eszközparancsokat (lámpa felkapcsolása, jelenet futtatása, állapot lekérdezése) helyben, az Ön eszközén dolgozzuk fel, és nem küldjük el a felhőbe. (2) Azokat az üzeneteket, amelyek nem eszközparancsok, például az általános csevegést és a kérdéseket, megválaszolás céljából a Cloudflare Workers AI szolgáltatásnak küldjük el; ennek során az eszközei nevei, típusai és helyiségei kontextusként szerepelnek. A fiókadatait, az e-mail-címét és a tartózkodási helyét nem küldjük el. Ezt a tartalmat nem használjuk AI-modellek tanítására; a Cloudflare a szolgáltatás nyújtása érdekében dolgozza fel. Ha szeretné, a csevegésben kizárólag eszközparancsokat is használhat. Bejelentkezett állapotban a csevegési előzményei a többi beállításhoz hasonlóan szinkronizálódnak a fiókjával.",
-      "Hangbevitel: amikor a NEXUS AI csevegésben megérinti a mikrofon gombot, a beszédét szöveggé alakítjuk. Böngészőben (Chrome/Edge) először a böngésző saját beszédfelismerő szolgáltatását használjuk; ha az nem érhető el, illetve az asztali és mobilalkalmazásokban, a rövid felvételt kizárólag a Cloudflare Workers AI (Whisper) szolgáltatásnak küldjük át átíráshoz; a felvételt nem tároljuk, és nem mentjük a fiókjába. Az átirat csak a csevegés beviteli mezőjébe kerül, és addig nem kerül sehová elküldésre, amíg Ön a küldés gombot meg nem nyomja."
+      "Hangbevitel: amikor a NEXUS AI csevegésben megérinti a mikrofon gombot, a beszédét szöveggé alakítjuk. Böngészőben (Chrome/Edge) először a böngésző saját beszédfelismerő szolgáltatását használjuk; ha az nem érhető el, illetve az asztali és mobilalkalmazásokban, a rövid felvételt kizárólag a Cloudflare Workers AI szolgáltatásnak küldjük át átíráshoz; a felvételt nem tároljuk, és nem mentjük a fiókjába. Az átirat csak a csevegés beviteli mezőjébe kerül, és addig nem kerül sehová elküldésre, amíg Ön a küldés gombot meg nem nyomja."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Sütik és nyomon követés",
      "p": [
-      "A weboldalunk nem használ sütiket, és nem tartalmaz analitikai vagy hirdetési nyomkövetőket. Az alkalmazás a beállításait az eszköze helyi tárhelyén (localStorage) őrzi."
+      "A weboldalunk nem használ sütiket, és nem tartalmaz analitikai vagy hirdetési nyomkövetőket. Az alkalmazás a beállításait az eszköze helyi tárhelyén őrzi."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Biztonság",
      "p": [
-      "A kapcsolatokat TLS titkosítja. Az adatbázis sorszintű hozzáférés-szabályozást alkalmaz: minden felhasználó csak a saját adatait olvashatja és írhatja. Egyetlen rendszer sem tökéletesen biztonságos; erős jelszót és az eszközei naprakészen tartását javasoljuk."
+      "A kapcsolatok titkosítottak. Minden felhasználó csak a saját adatait láthatja és módosíthatja. Egyetlen rendszer sem tökéletesen biztonságos; használjon erős jelszót, és frissítse eszközeit."
      ]
     },
     {

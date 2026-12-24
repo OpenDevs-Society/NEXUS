@@ -30,7 +30,7 @@
     {
      "h": "Ce date prelucrăm",
      "ul": [
-      "Cont: adresa dumneavoastră de e-mail și (dacă este furnizat) numele dumneavoastră. În cazul autentificării cu Google, adresa de e-mail și numele de profil furnizate de Google. Parola dumneavoastră este stocată în Supabase Auth numai sub forma unui hash unidirecțional; nu o putem vedea.",
+      "Cont: adresa dumneavoastră de e-mail și (dacă este furnizat) numele dumneavoastră. În cazul autentificării cu Google, adresa de e-mail și numele de profil furnizate de Google. Serviciul nostru de autentificare (Supabase) păstrează parola într-o formă care nu poate fi citită; nu o putem vedea.",
       "Date de aplicație sincronizate (numai când sunteți autentificat): numele și fotografia de profil, setările de temă, limbă și unități, membrii gospodăriei, scenele și automatizările, cardurile favorite, istoricul conversațiilor NEXUS AI și contorul de utilizare, jurnalul de evenimente, locația locuinței și preferința pentru vreme, precum și lista dispozitivelor adăugate de dumneavoastră (nume, cameră, protocol, adresă în rețeaua locală, ultima stare).",
       "Abonament (dacă ați cumpărat NEXUS+): e-mail, plan, stare, sfârșitul perioadei și ID-ul de membru Whop. Datele cardului dumneavoastră sunt prelucrate exclusiv de Whop și nu ajung niciodată la noi.",
       "Mesaje către asistență: adresa dumneavoastră de e-mail și mesajul atunci când ne scrieți.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI are două componente. (1) Comenzile pentru dispozitive (aprinderea unei lumini, rularea unei scene, solicitarea stării) sunt prelucrate local pe dispozitivul dumneavoastră și nu sunt trimise în cloud. (2) Mesajele care nu sunt comenzi pentru dispozitive, precum conversația generală și întrebările, sunt trimise către Cloudflare Workers AI pentru a primi un răspuns; numele, tipurile și camerele dispozitivelor dumneavoastră sunt incluse drept context. Datele contului, adresa de e-mail și locația dumneavoastră nu sunt trimise. Nu folosim acest conținut pentru antrenarea modelelor de IA; Cloudflare îl prelucrează pentru a furniza serviciul. Dacă preferați, puteți folosi în conversație numai comenzi pentru dispozitive. Dacă sunteți autentificat, istoricul conversațiilor dumneavoastră se sincronizează cu contul, la fel ca celelalte setări.",
-      "Intrare vocală: atunci când apăsați butonul microfonului din conversația NEXUS AI, vocea dumneavoastră este transformată în text. Într-un browser (Chrome/Edge) este utilizat mai întâi serviciul propriu de recunoaștere vocală al browserului; dacă acesta este inaccesibil, sau în aplicațiile pentru desktop și mobil, înregistrarea scurtă este trimisă exclusiv către Cloudflare Workers AI (Whisper) pentru transcriere, nu este stocată și nu este salvată în contul dumneavoastră. Transcrierea este doar plasată în câmpul de introducere al conversației și nu este trimisă nicăieri până când apăsați pe trimitere."
+      "Intrare vocală: atunci când apăsați butonul microfonului din conversația NEXUS AI, vocea dumneavoastră este transformată în text. Într-un browser (Chrome/Edge) este utilizat mai întâi serviciul propriu de recunoaștere vocală al browserului; dacă acesta este inaccesibil, sau în aplicațiile pentru desktop și mobil, înregistrarea scurtă este trimisă exclusiv către Cloudflare Workers AI pentru transcriere, nu este stocată și nu este salvată în contul dumneavoastră. Transcrierea este doar plasată în câmpul de introducere al conversației și nu este trimisă nicăieri până când apăsați pe trimitere."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookie-uri și urmărire",
      "p": [
-      "Site-ul nostru nu folosește cookie-uri și nu conține instrumente de analiză sau de urmărire publicitară. Aplicația își păstrează setările în stocarea locală a dispozitivului dumneavoastră (localStorage)."
+      "Site-ul nostru nu folosește cookie-uri și nu conține instrumente de analiză sau de urmărire publicitară. Aplicația își păstrează setările în stocarea locală a dispozitivului dumneavoastră."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Securitate",
      "p": [
-      "Conexiunile sunt criptate cu TLS. Baza de date impune controlul accesului la nivel de rând: fiecare utilizator poate citi și scrie numai propriile date. Niciun sistem nu este perfect sigur; vă recomandăm o parolă puternică și menținerea dispozitivelor actualizate."
+      "Conexiunile sunt criptate. Fiecare utilizator vede și modifică doar datele lui. Niciun sistem nu este perfect sigur; folosește o parolă puternică și ține dispozitivele actualizate."
      ]
     },
     {

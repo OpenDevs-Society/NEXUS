@@ -30,7 +30,7 @@
     {
      "h": "Mitä tietoja käsittelemme",
      "ul": [
-      "Tili: sähköpostiosoitteesi ja (jos annettu) nimesi. Googlella kirjauduttaessa Googlen antama sähköpostiosoite ja profiilinimi. Salasanasi tallennetaan Supabase Authiin vain yksisuuntaisena tiivisteenä; emme näe sitä.",
+      "Tili: sähköpostiosoitteesi ja (jos annettu) nimesi. Googlella kirjauduttaessa Googlen antama sähköpostiosoite ja profiilinimi. Kirjautumispalvelumme (Supabase) säilyttää salasanasi lukukelvottomassa muodossa; emme näe sitä.",
       "Synkronoidut sovellustiedot (vain kirjautuneena): profiilinimi ja -kuva, teeman, kielen ja yksiköiden asetukset, kotitalouden jäsenet, skenaariot ja automaatiot, suosikkikortit, NEXUS AI -keskusteluhistoria ja käyttölaskuri, tapahtumaloki, kodin sijainti- ja säämääritys sekä lisäämiesi laitteiden luettelo (nimi, huone, protokolla, paikallisverkon osoite, viimeisin tila).",
       "Tilaus (jos ostit NEXUS+:n): sähköposti, tilaussuunnitelma, tila, jakson loppu ja Whop-jäsentunnus. Korttitietosi käsittelee vain Whop, eivätkä ne koskaan tavoita meitä.",
       "Tukiviestit: sähköpostiosoitteesi ja viestisi, kun kirjoitat meille.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI koostuu kahdesta osasta. (1) Laitekomennot (sytytä valo, suorita skenaario, kysy tila) käsitellään paikallisesti laitteellasi, eikä niitä lähetetä pilveen. (2) Viestit, jotka eivät ole laitekomentoja, kuten yleinen keskustelu ja kysymykset, lähetetään vastattavaksi Cloudflare Workers AI:lle; laitteidesi nimet, tyypit ja huoneet lähetetään taustatietona. Tilitietojasi, sähköpostiosoitettasi ja sijaintiasi ei lähetetä. Emme käytä tätä sisältöä tekoälymallien kouluttamiseen; Cloudflare käsittelee sen palvelun tarjoamiseksi. Halutessasi voit käyttää keskustelussa vain laitekomentoja. Jos olet kirjautuneena, keskusteluhistoriasi synkronoidaan tilisi kanssa kuten muut asetuksesi.",
-      "Puhesyöte: kun napautat mikrofonipainiketta NEXUS AI -keskustelussa, puheesi muunnetaan tekstiksi. Selaimessa (Chrome/Edge) käytetään ensin selaimen omaa puheentunnistuspalvelua; jos se ei ole tavoitettavissa tai käytät työpöytä- ja mobiilisovelluksia, lyhyt tallenne lähetetään litteroitavaksi vain Cloudflare Workers AI:lle (Whisper), sitä ei säilytetä eikä tallenneta tilillesi. Litteraatti sijoitetaan vain keskustelun syöttökenttään, eikä sitä lähetetä mihinkään ennen kuin painat lähetä."
+      "Puhesyöte: kun napautat mikrofonipainiketta NEXUS AI -keskustelussa, puheesi muunnetaan tekstiksi. Selaimessa (Chrome/Edge) käytetään ensin selaimen omaa puheentunnistuspalvelua; jos se ei ole tavoitettavissa tai käytät työpöytä- ja mobiilisovelluksia, lyhyt tallenne lähetetään litteroitavaksi vain Cloudflare Workers AI:lle, sitä ei säilytetä eikä tallenneta tilillesi. Litteraatti sijoitetaan vain keskustelun syöttökenttään, eikä sitä lähetetä mihinkään ennen kuin painat lähetä."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Evästeet ja seuranta",
      "p": [
-      "Verkkosivustomme ei käytä evästeitä eikä sisällä analytiikka- tai mainosseurantaa. Sovellus säilyttää asetuksesi laitteesi paikallisessa tallennustilassa (localStorage)."
+      "Verkkosivustomme ei käytä evästeitä eikä sisällä analytiikka- tai mainosseurantaa. Sovellus säilyttää asetuksesi laitteesi paikallisessa tallennustilassa."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Tietoturva",
      "p": [
-      "Yhteydet salataan TLS:llä. Tietokanta pakottaa rivitason pääsynhallinnan: jokainen käyttäjä voi lukea ja kirjoittaa vain omia tietojaan. Mikään järjestelmä ei ole täysin turvallinen; suosittelemme vahvaa salasanaa ja laitteidesi pitämistä ajan tasalla."
+      "Yhteydet on salattu. Jokainen käyttäjä näkee ja muuttaa vain omia tietojaan. Mikään järjestelmä ei ole täysin turvallinen; käytä vahvaa salasanaa ja pidä laitteet ajan tasalla."
      ]
     },
     {

@@ -30,7 +30,7 @@
     {
      "h": "Katere podatke obdelujemo",
      "ul": [
-      "Račun: vaš e-poštni naslov in (če ste ga navedli) vaše ime. Pri prijavi z Google e-poštni naslov in ime profila, ki ju posreduje Google. Vaše geslo je v Supabase Auth shranjeno le kot enosmerni zgoščeni zapis (hash); ne moremo ga videti.",
+      "Račun: vaš e-poštni naslov in (če ste ga navedli) vaše ime. Pri prijavi z Google e-poštni naslov in ime profila, ki ju posreduje Google. Vaše geslo naša prijavna storitev (Supabase) hrani v neberljivi obliki; ne moremo ga videti.",
       "Sinhronizirani podatki aplikacije (samo ob prijavi): ime in fotografija profila, nastavitve teme, jezika in enot, člani gospodinjstva, prizori in avtomatizacije, priljubljene kartice, zgodovina klepeta NEXUS AI in števec porabe, dnevnik dogodkov, nastavitev domače lokacije in vremena ter seznam naprav, ki ste jih dodali (ime, soba, protokol, naslov v lokalnem omrežju, zadnje stanje).",
       "Naročnina (če ste kupili NEXUS+): e-poštni naslov, paket, stanje, konec obdobja in ID članstva pri Whop. Podatke o vaši kartici obdeluje izključno Whop in do nas nikoli ne pridejo.",
       "Sporočila podpori: vaš e-poštni naslov in sporočilo, ko nam pišete.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI ima dva dela. (1) Ukazi napravam (prižgi luč, zaženi prizor, vprašaj za stanje) se obdelajo lokalno na vaši napravi in se ne pošiljajo v oblak. (2) Sporočila, ki niso ukazi napravam, na primer splošni klepet in vprašanja, se pošljejo v Cloudflare Workers AI, da nanje odgovori; kot kontekst so vključena imena, vrste in sobe vaših naprav. Podatki o vašem računu, e-poštni naslov in lokacija se ne pošiljajo. Te vsebine ne uporabljamo za učenje modelov umetne inteligence; Cloudflare jo obdeluje za zagotavljanje storitve. Če želite, lahko v klepetu uporabljate samo ukaze napravam. Če ste prijavljeni, se zgodovina klepeta sinhronizira z vašim računom kot vaše druge nastavitve.",
-      "Glasovni vnos: ko tapnete gumb za mikrofon v klepetu NEXUS AI, se vaš govor pretvori v besedilo. V brskalniku (Chrome/Edge) se najprej uporabi brskalnikova lastna storitev za prepoznavanje govora; če ta ni dosegljiva ali v namiznih in mobilnih aplikacijah, se kratek posnetek pošlje samo v Cloudflare Workers AI (Whisper) za prepis, se ne shrani in se ne shrani v vaš račun. Prepis se le vstavi v vnosno polje klepeta in se nikamor ne pošlje, dokler ne pritisnete pošlji."
+      "Glasovni vnos: ko tapnete gumb za mikrofon v klepetu NEXUS AI, se vaš govor pretvori v besedilo. V brskalniku (Chrome/Edge) se najprej uporabi brskalnikova lastna storitev za prepoznavanje govora; če ta ni dosegljiva ali v namiznih in mobilnih aplikacijah, se kratek posnetek pošlje samo v Cloudflare Workers AI za prepis, se ne shrani in se ne shrani v vaš račun. Prepis se le vstavi v vnosno polje klepeta in se nikamor ne pošlje, dokler ne pritisnete pošlji."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Piškotki in sledenje",
      "p": [
-      "Naše spletno mesto ne uporablja piškotkov in ne vsebuje analitičnih ali oglaševalskih sledilnikov. Aplikacija shranjuje vaše nastavitve v lokalni pomnilnik naprave (localStorage)."
+      "Naše spletno mesto ne uporablja piškotkov in ne vsebuje analitičnih ali oglaševalskih sledilnikov. Aplikacija shranjuje vaše nastavitve v lokalni pomnilnik naprave."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Varnost",
      "p": [
-      "Povezave so šifrirane s TLS. Zbirka podatkov uveljavlja nadzor dostopa na ravni vrstic: vsak uporabnik lahko bere in zapisuje samo svoje podatke. Noben sistem ni popolnoma varen; priporočamo močno geslo in redno posodabljanje naprav."
+      "Povezave so šifrirane. Vsak uporabnik vidi in spreminja le svoje podatke. Noben sistem ni popolnoma varen; uporabite močno geslo in posodabljajte naprave."
      ]
     },
     {

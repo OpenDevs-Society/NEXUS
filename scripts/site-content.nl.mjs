@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const nl = {
   "title": "NEXUS — Je slimme huis, beheerd op je eigen netwerk",
   "ogImageAlt": "NEXUS smarthome-ecosysteem op desktop en mobiel",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Bedien je slimme apparaten met één app. Opdrachten gaan via je thuisnetwerk rechtstreeks naar de apparaten. Gratis voor Windows, macOS, Linux en Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const nl = {
     "eyebrow": "Lokaal-eerst smarthome",
     "h1a": "Jouw huis.",
     "h1b": "Rustig onder jouw controle.",
-    "lead": "Eén samenhangend systeem voor je verlichting, klimaat, raambekleding en sensoren — het praat rechtstreeks met de apparaten op je eigen lokale netwerk. Vlotte automatiseringen, live vermogensmeting en bediening die op je LAN blijft.",
+    "lead": "Lampen, klimaat, gordijnen en sensoren in één app. Opdrachten gaan via je thuisnetwerk rechtstreeks naar de apparaten: snel en zonder internet.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const nl = {
     ]
   },
   "features": {
-    "heading": "Krachtige infrastructuur. Moeiteloze bediening.",
+    "heading": "Snel, eenvoudig en van jou.",
     "lead": "Elke apparaatstatus, elke stroomwaarde en elke geautomatiseerde scène draait rechtstreeks over je lokale netwerk, zonder afhankelijkheid van externe clouds.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const nl = {
       [
         "wifi",
         "Snelheid van het lokale netwerk",
-        "Directe LAN-communicatie via HTTP, TCP en UDP met de merken die onder Integraties staan. Geen omweg via de cloud in het opdrachtpad."
+        "Je opdracht gaat rechtstreeks naar het apparaat, niet via internet. Tik en het gebeurt."
       ],
       [
         "lock",
         "Privacy door ontwerp",
-        "Je thuisconfiguratie en apparaattelemetrie blijven op je lokale hardware. Voor NEXUS is een account nodig; dat slaat je configuratie op in je eigen rij met toegangsbeheer op rijniveau. Apparaatopdrachten gaan nog steeds via je LAN."
+        "Opdrachten verlaten je huis niet. Een account houdt je schermen gelijk en andere gebruikers kunnen er niet in kijken."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const nl = {
       ],
       [
         "layers",
-        "Open lokale protocollen",
-        "Directe connectoren praten op je LAN. Matter en Zigbee sluiten aan via je eigen Home Assistant-server — het onderdeel Integraties laat zien wat direct is en wat via een brug loopt."
+        "Werkt met veel merken",
+        "Ondersteunde merken verbinden rechtstreeks. Gebruik je Home Assistant, dan kun je daarmee andere apparaten toevoegen."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const nl = {
     "lead": "Gratis, lokale protocollen eerst. Alles zonder directe connector werkt nog steeds via de Home Assistant-brug.",
     "groups": [
       [
-        "Lokale HTTP — op elk platform",
+        "Op computer en telefoon",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const nl = {
         "period": "voor altijd",
         "features": [
           "Onbeperkt aantal apparaten en kamers via elk ondersteund lokaal protocol",
-          "Geen enkele cloudafhankelijkheid: draait lokaal op je eigen LAN",
+          "Werkt thuis ook zonder internet",
           "30 NEXUS AI-opdrachten en apparaatacties per dag",
           "Geplande lokale automatiseringen en eigen scènes",
           "Accountsynchronisatie tussen meerdere apparaten (kamers, apparaten, scènes)",
@@ -200,7 +200,7 @@ export const nl = {
   },
   "downloads": {
     "heading": "Native op elke desktop. Thuis op je telefoon.",
-    "lead": "Altijd gratis. Elk installatieprogramma wordt geleverd met een gepubliceerde SHA-256-checksum, zodat je kunt controleren wat je installeert.",
+    "lead": "Alles is gratis. Kies de versie voor jouw apparaat.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const nl = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "De rechtstreeks gedownloade Windows .exe en macOS .dmg/.zip zijn niet ondertekend, dus Windows SmartScreen of macOS Gatekeeper kan een waarschuwing tonen — je kunt downloads controleren met de gepubliceerde SHA-256-controlesommen."
+    "smartScreenNote": "Windows en Mac kunnen waarschuwen voor een “onbekende ontwikkelaar”, omdat we nog geen betaald ondertekeningscertificaat hebben. Download alleen van deze site."
   },
   "faq": {
     "heading": "De belangrijke vragen, beantwoord.",
     "items": [
       [
-        "Werkt NEXUS volledig op mijn lokale netwerk?",
-        "Ja. NEXUS is gebouwd op een strikt lokale architectuur. Je apparaten, kamers, scènes en sensorgegevens worden rechtstreeks op je eigen hardware in huis verwerkt. Ondersteunde apparaatopdrachten lopen via je LAN, niet via de cloud van een fabrikant. Inloggen synchroniseert je instellingen veilig op al je schermen."
+        "Werkt mijn huis zonder internet?",
+        "Ja. Lampen, scènes en geplande taken blijven werken op je thuisnetwerk. Alleen het synchroniseren van je account en de AI hebben internet nodig."
       ],
       [
         "Moet ik NEXUS installeren, of draait het in de browser?",
-        "Installeer het desktopprogramma (Windows of Linux) of de Android-app. NEXUS wordt niet aangeboden als browser-app. Apparaatopdrachten gaan via je eigen lokale netwerk. Shelly, Philips Hue, ESPHome, Tasmota, WLED en Home Assistant gebruiken lokale HTTP in het desktopprogramma en op Android. TP-Link Kasa en Yeelight hebben ruwe TCP nodig, dus die draaien in het desktopprogramma. Deze site is bedoeld voor het account, downloads en facturering."
+        "Je installeert het: een programma voor Windows, macOS en Linux, of een app voor Android. Er is geen browserversie."
       ],
       [
         "Wat voegt het NEXUS+-abonnement toe?",
@@ -259,16 +259,12 @@ export const nl = {
         "Bij het e-mailadres dat bij het afrekenen is gebruikt. Log in op deze site of in de app voordat je betaalt: de checkout opent dan met het e-mailadres van je account al ingevuld, en het abonnement verschijnt op elk apparaat waarop je inlogt. NEXUS+ kan niet zonder account worden gekocht. Als je met een ander e-mailadres betaalt, wordt het abonnement onder dat adres opgeslagen en verschijnt het pas op je account als je met dat adres inlogt."
       ],
       [
-        "Hoe worden automatiseringen en geplande regels uitgevoerd?",
-        "De NEXUS-automatiseringsengine beoordeelt je schema's en sensorregels op het apparaat dat je aan laat staan — de desktop-app blijft in het systeemvak en draait de klok rond, zodat verlichting-, energie- en beveiligingsroutines nooit op een cloud wachten. Scènes en timers die je vanaf je telefoon start, worden direct via je LAN toegepast. Nieuwe gebeurtenissen worden doorgestuurd naar de meldingskanalen die je inschakelt op de pagina Directe meldingen: de strook in de app, systeemmeldingen, ntfy, Telegram of je eigen HTTPS-webhook."
-      ],
-      [
         "Welke apparaten en ecosystemen worden ondersteund?",
-        "NEXUS spreekt het eigen lokale protocol van elk apparaat: Shelly (Gen1 en Gen2+), Tasmota, WLED, ESPHome, Philips Hue en Home Assistant via lokale HTTP op elk platform, plus TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY-modus) en Wake-on-LAN via het lokale netwerk in de desktop-app, zonder account of sleutel. Al het andere — Matter- of Zigbee-apparatuur — sluit aan via je eigen Home Assistant-server, die NEXUS als één lokale hub behandelt. Lokale IP-detectie koppelt apparaten direct, zonder cloud van de fabrikant ertussen."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue en Home Assistant; op de computer ook TP-Link Kasa, Yeelight, WiZ en Wake-on-LAN. Matter- en Zigbee-apparaten verbinden via Home Assistant. Niet elk model is getest."
       ],
       [
         "Hoe worden beveiligingscamera's en sensoren geïntegreerd?",
-        "NEXUS brengt je beveiligingscamera's, bewegingsmelders en toegangssensoren samen in één centraal beveiligingsdashboard. Je kunt privacymodi automatiseren, bewakingsroutines activeren als je het huis verlaat en elke beweging of contactgebeurtenis zien in de app — en op de meldingskanalen die je inschakelt (systeemmeldingen, ntfy, Telegram of je eigen webhook)."
+        "Ondersteunde bewegings- en deursensoren kunnen meldingen sturen. Live camerabeeld is er nog niet."
       ],
       [
         "Kan ik NEXUS+ op elk moment opzeggen?",
@@ -276,31 +272,23 @@ export const nl = {
       ],
       [
         "Kan ik mijn huis bedienen als ik weg ben?",
-        "Niet via een NEXUS-cloud: NEXUS praat rechtstreeks met je apparaten op je thuisnetwerk en heeft geen relay. Om er van buitenaf bij te komen, zet je je telefoon of laptop op het thuisnetwerk met een VPN zoals Tailscale (subnet router) of WireGuard op je router; NEXUS werkt dan precies zoals thuis. NEXUS heeft nog geen instelling voor een hubadres, dus de VPN moet je lokale adresbereik bereikbaar maken, en scannen naar nieuwe apparaten werkt alleen op het thuisnetwerk. Stel een apparaat nooit bloot aan het internet met port forwarding. De stapsgewijze handleiding is docs/REMOTE-ACCESS.md in de repository."
+        "Niet rechtstreeks: NEXUS werkt op je thuisnetwerk. Voor toegang van buitenaf heb je een VPN nodig. Zet je apparaten nooit rechtstreeks open naar internet."
       ],
       [
         "Is er een iPhone-versie?",
-        "Er is geen App Store-app, omdat NEXUS geen betaald Apple Developer-account gebruikt. Met een Mac en een gratis Apple ID kun je de app voor je eigen iPhone bouwen (handleiding: docs/IOS-BUILD.md), en een release kan ook een niet-ondertekende IPA bijvoegen die AltStore of Sideloadly voor je kan ondertekenen; die route is nog niet geverifieerd op een echte iPhone. Met een gratis Apple ID verloopt de app na 7 dagen, en meldingen terwijl de app gesloten is, zijn op iOS niet beschikbaar. De thuishub blijft de desktop-app; de iPhone is een client."
-      ],
-      [
-        "Mijn apparaat staat niet op de lijst. Wat kan ik doen?",
-        "NEXUS ondersteunt alleen apparaten met een gedocumenteerd lokaal protocol; apparaten die alleen via de cloud werken, worden niet ondersteund omdat NEXUS nooit met een cloud van een fabrikant praat. De compatibiliteitslijst (docs/COMPATIBILITY.md) bevat ook Sonoff in DIY-modus, WiZ, LIFX, Govee (LAN) en Wake-on-LAN. Elk daarvan heeft geautomatiseerde protocoltests, maar een model geldt pas als geverifieerd wanneer iemand meldt dat het op een echt apparaat werkte. Schrijf ons via het contactformulier op deze site (kies “New Device / Connector Request”) of per e-mail: het merk en model, wat je verwachtte en wat er gebeurde. Als je ons laat weten dat een model op jouw echte apparaat werkte, wordt het als geverifieerd gemarkeerd; stuur nooit wachtwoorden, lokale sleutels of tokens mee."
+        "Er is geen app in de App Store. Zelf installeren op een iPhone vraagt een Mac en technische kennis, en dit is nog niet getest."
       ],
       [
         "Heb ik een account nodig? Wat gebeurt er als de server onbereikbaar is?",
-        "Ja: je logt eenmalig in met een gratis e-mailaccount om NEXUS te openen. Daarna gebeurt het bedienen van apparaten en het uitvoeren van automatiseringen op je eigen netwerk en dat blijft werken zonder internet. Het account voegt synchronisatie tussen je apparaten, Gezin en de AI-assistent toe, die gebruikmaken van gratis clouddiensten met limieten. Als een daarvan niet beschikbaar is, bijvoorbeeld wanneer het gratis Supabase-project na ongeveer een week zonder activiteit is gepauzeerd, melden de cloudschermen dat de server onbereikbaar is in plaats van iets als opgeslagen te tonen; apparaten, automatiseringen en het systeemvak blijven werken. Als het AI-quotum of de AI-dienst is uitgeput, zegt de assistent dat hij niet kon antwoorden."
+        "Ja, een gratis e-mailaccount. Ligt onze server plat, dan blijven je apparaten thuis werken; alleen synchroniseren, Familie en AI pauzeren."
       ],
       [
         "Kan ik een back-up van mijn instellingen maken en die naar een ander apparaat verplaatsen?",
-        "Ja. Bij Instellingen vind je een back-upgedeelte waar je je instellingen en automatiseringen kunt exporteren naar een JSON-bestand en dat op een ander apparaat of na een herinstallatie kunt importeren. Wachtwoorden, tokens en lokale sleutels worden uit de lijst met gekoppelde apparaten in het bestand verwijderd, dus voer ze na het herstellen opnieuw in. Houd het back-upbestand privé."
-      ],
-      [
-        "Kan ik mijn energiegegevens exporteren?",
-        "Ja. De pagina Energie kan de nieuwste echte vermogensmetingen van je apparaten exporteren als CSV- of JSON-bestand. NEXUS heeft alleen gegevens van apparaten die daadwerkelijk vermogen rapporteren; als er geen enkel apparaat is gekoppeld, valt er niets te exporteren."
+        "Ja. Bewaar in Instellingen een back-upbestand en laad het op het andere apparaat. Apparaatwachtwoorden staan er niet in, die voer je opnieuw in."
       ],
       [
         "Waarom waarschuwt Windows me als ik het installatieprogramma uitvoer?",
-        "De directe .exe-download is nog niet ondertekend met een commercieel certificaat, dus SmartScreen kan “onbekende uitgever” tonen. Je kunt het bestand vergelijken met de checksums in het downloadgedeelte voordat je het uitvoert. Ons beleid voor codeondertekening staat via een link in de footer van de site."
+        "We hebben nog geen betaald ondertekeningscertificaat, dus Windows kan “onbekende uitgever” melden. Download alleen van deze site."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const nl = {
     "lead": "Een onafhankelijk, lokaal-eerst smarthome-platform, ontworpen voor snelheid, absolute privacy en echt eigendom van je hardware. Door rechtstreeks met je apparaten te praten via je eigen thuisnetwerk, maakt NEXUS voorgoed een einde aan cloud-lock-in.",
     "manifesto": {
       "heading": "Waarom we NEXUS hebben gebouwd",
-      "text": "De moderne smarthome-industrie nam een verkeerde afslag. Gesloten ecosystemen dwongen huiseigenaren tot verplichte abonnementen, van de cloud afhankelijke vertraging en opdringerige telemetrietracking. Als je internetverbinding uitvalt, hoort de schakelaar in je woonkamer niet op te houden met werken. We bouwden NEXUS omdat we geloven dat je huis je toevluchtsoord is: je plattegrond, de status van je camera's en de dagelijkse routines van je gezin horen uitsluitend op je eigen hardware thuis."
+      "text": "Veel slimme producten stoppen zonder internet, vragen een abonnement en sturen gegevens over je huis naar eigen servers. Voor een lamp hoort geen internet nodig te zijn. We maakten NEXUS zodat bediening en gegevens bij jou blijven."
     },
     "pillars": [
       {
         "title": "Lokaal-eerst snelheid",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Opdrachten gaan rechtstreeks naar je apparaat. Je wacht niet op een server ver weg."
       },
       {
         "title": "Compromisloze privacy",
-        "desc": "Geen analysetelemetrie, geen gedragsprofilering en geen verkoop van je privéroutines. Een account is vereist; je configuratie wordt opgeslagen in je eigen accountrij die op rijniveau is beveiligd. Apparaatopdrachten blijven op je LAN."
+        "desc": "Je gewoontes worden niet verkocht of voor reclame gebruikt. Opdrachten blijven thuis; je account bewaart alleen wat nodig is om je schermen gelijk te houden."
       },
       {
         "title": "Geen vendor lock-in",
         "desc": "Open lokale protocollen eerst: Shelly, Philips Hue, ESPHome, Tasmota en WLED antwoorden NEXUS rechtstreeks, en al het andere sluit aan via je eigen Home Assistant-server in plaats van via een cloud van de fabrikant."
       },
       {
-        "title": "Eerlijke, duurzame SaaS",
+        "title": "Open en eerlijk",
         "desc": "Het kernbeheer van je smarthome is voor altijd volledig gratis en onbeperkt. NEXUS+ is het NEXUS AI-abonnement en helpt dat cloudgebruik te dekken."
       }
     ],
@@ -336,12 +324,12 @@ export const nl = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Het programma voor Windows, macOS en Linux blijft op de achtergrond open en voert geplande taken uit. De Mac-versie is niet ondertekend en kan een waarschuwing tonen."
         },
         {
           "icon": "wifi",
           "title": "Telefoon",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "De Android-app toont dezelfde apparaten in je huis. Er is geen iPhone-app in de App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const nl = {
     "linksTitle": "Handige links"
   },
   "footer": {
-    "tagline": "Bedien je hele slimme huis rechtstreeks via je lokale netwerk — zonder vast te zitten aan een leverancier. Apparaatopdrachten blijven op je LAN.",
+    "tagline": "Bedien je huis vanaf één plek. Opdrachten gaan via je thuisnetwerk rechtstreeks naar de apparaten.",
     "product": "Product",
     "productLinks": [
       [

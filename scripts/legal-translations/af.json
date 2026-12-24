@@ -30,7 +30,7 @@
     {
      "h": "Watter data ons verwerk",
      "ul": [
-      "Rekening: u e-posadres en (indien verskaf) u naam. By Google-aanmelding, die e-pos en profielnaam wat Google verskaf. U wagwoord word slegs as 'n eenrigting-hash in Supabase Auth gestoor; ons kan dit nie sien nie.",
+      "Rekening: u e-posadres en (indien verskaf) u naam. By Google-aanmelding, die e-pos en profielnaam wat Google verskaf. U wagwoord word in onleesbare vorm deur ons aanmelddiens (Supabase) gestoor; ons kan dit nie sien nie.",
       "Gesinchroniseerde toepdata (slegs wanneer aangemeld): profielnaam en foto, instellings vir tema, taal en eenhede, huishoudelede, tonele en outomatiserings, gunstelingkaarte, NEXUS AI-kletsgeskiedenis en gebruikstelling, gebeurtenislogboek, tuisligging- en weervoorkeur, en die lys toestelle wat u bygevoeg het (naam, kamer, protokol, plaaslike netwerkadres, laaste toestand).",
       "Intekening (indien u NEXUS+ gekoop het): e-pos, plan, status, einde van die tydperk en Whop-lidmaatskap-ID. U kaartbesonderhede word slegs deur Whop verwerk en bereik ons nooit.",
       "Ondersteuningsboodskappe: u e-pos en boodskap wanneer u ons skryf.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI het twee dele. (1) Toestelopdragte (skakel 'n lig aan, laat loop 'n toneel, vra vir status) word plaaslik op u toestel verwerk en nie na die wolk gestuur nie. (2) Boodskappe wat nie toestelopdragte is nie, soos algemene klets en vrae, word na Cloudflare Workers AI gestuur om beantwoord te word; die name, tipes en kamers van u toestelle word as konteks ingesluit. U rekeningbesonderhede, e-pos en ligging word nie gestuur nie. Ons gebruik nie hierdie inhoud om KI-modelle op te lei nie; Cloudflare verwerk dit om die diens te lewer. Indien u verkies, kan u in die klets slegs toestelopdragte gebruik. Indien u aangemeld is, word u kletsgeskiedenis soos u ander instellings met u rekening gesinchroniseer.",
-      "Steminvoer: wanneer u op die mikrofoonknoppie in die NEXUS AI-klets tik, word u spraak in teks omgeskakel. In 'n blaaier (Chrome/Edge) word eers die blaaier se eie spraakherkenningsdiens gebruik; indien dit onbereikbaar is, of in die rekenaar- en mobiele toepassings, word die kort opname slegs na Cloudflare Workers AI (Whisper) gestuur vir transkripsie, word nie gestoor nie en word nie in u rekening gestoor nie. Die transkripsie word slegs in die kletsinvoer geplaas en nêrens heen gestuur totdat u op stuur druk nie."
+      "Steminvoer: wanneer u op die mikrofoonknoppie in die NEXUS AI-klets tik, word u spraak in teks omgeskakel. In 'n blaaier (Chrome/Edge) word eers die blaaier se eie spraakherkenningsdiens gebruik; indien dit onbereikbaar is, of in die rekenaar- en mobiele toepassings, word die kort opname slegs na Cloudflare Workers AI gestuur vir transkripsie, word nie gestoor nie en word nie in u rekening gestoor nie. Die transkripsie word slegs in die kletsinvoer geplaas en nêrens heen gestuur totdat u op stuur druk nie."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Koekies en naspeuring",
      "p": [
-      "Ons webwerf gebruik geen koekies nie en bevat geen ontleding- of advertensienaspeurders nie. Die toepassing hou u instellings in u toestel se plaaslike berging (localStorage)."
+      "Ons webwerf gebruik geen koekies nie en bevat geen ontleding- of advertensienaspeurders nie. Die toepassing hou u instellings in u toestel se plaaslike berging."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Sekuriteit",
      "p": [
-      "Verbindings word met TLS geënkripteer. Die databasis dwing toegangsbeheer op ryvlak af: elke gebruiker kan slegs sy of haar eie data lees en skryf. Geen stelsel is volkome veilig nie; ons beveel 'n sterk wagwoord aan en dat u u toestelle op datum hou."
+      "Verbindings is geënkripteer. Elke gebruiker kan net sy eie inligting sien en verander. Geen stelsel is heeltemal veilig nie; gebruik ’n sterk wagwoord en hou toestelle opgedateer."
      ]
     },
     {

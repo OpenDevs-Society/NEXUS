@@ -30,7 +30,7 @@
     {
      "h": "Welche Daten wir verarbeiten",
      "ul": [
-      "Konto: Ihre E-Mail-Adresse und (falls angegeben) Ihr Name. Bei der Anmeldung mit Google die von Google bereitgestellte E-Mail-Adresse und der Profilname. Ihr Passwort wird in Supabase Auth nur als Einweg-Hash gespeichert; wir können es nicht einsehen.",
+      "Konto: Ihre E-Mail-Adresse und (falls angegeben) Ihr Name. Bei der Anmeldung mit Google die von Google bereitgestellte E-Mail-Adresse und der Profilname. Unser Anmeldedienst (Supabase) speichert Ihr Passwort in unlesbarer Form; wir können es nicht einsehen.",
       "Synchronisierte App-Daten (nur bei Anmeldung): Profilname und -foto, Einstellungen für Design, Sprache und Einheiten, Haushaltsmitglieder, Szenen und Automatisierungen, favorisierte Karten, NEXUS-AI-Chatverlauf und Nutzungszähler, Ereignisprotokoll, Standort-/Wetterpräferenz des Zuhauses sowie die Liste der von Ihnen hinzugefügten Geräte (Name, Raum, Protokoll, Adresse im lokalen Netzwerk, letzter Zustand).",
       "Abonnement (falls Sie NEXUS+ gekauft haben): E-Mail-Adresse, Tarif, Status, Laufzeitende und Whop-Mitgliedschafts-ID. Ihre Kartendaten werden ausschließlich von Whop verarbeitet und erreichen uns nie.",
       "Support-Nachrichten: Ihre E-Mail-Adresse und Ihre Nachricht, wenn Sie uns schreiben.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI besteht aus zwei Teilen. (1) Gerätebefehle (Licht einschalten, Szene ausführen, Status abfragen) werden lokal auf Ihrem Gerät verarbeitet und nicht an die Cloud gesendet. (2) Nachrichten, die keine Gerätebefehle sind, etwa allgemeiner Chat und Fragen, werden zur Beantwortung an Cloudflare Workers AI gesendet; dabei werden die Namen, Typen und Räume Ihrer Geräte als Kontext mitgeschickt. Ihre Kontodaten, E-Mail-Adresse und Ihr Standort werden nicht gesendet. Wir verwenden diese Inhalte nicht zum Training von KI-Modellen; Cloudflare verarbeitet sie zur Bereitstellung des Dienstes. Wenn Sie möchten, können Sie im Chat ausschließlich Gerätebefehle verwenden. Wenn Sie angemeldet sind, wird Ihr Chatverlauf wie Ihre übrigen Einstellungen mit Ihrem Konto synchronisiert.",
-      "Spracheingabe: Wenn Sie im NEXUS-AI-Chat auf die Mikrofontaste tippen, wird Ihre Sprache in Text umgewandelt. In einem Browser (Chrome/Edge) wird zuerst der browsereigene Spracherkennungsdienst verwendet; ist dieser nicht erreichbar oder nutzen Sie die Desktop- und Mobil-Apps, wird die kurze Aufnahme ausschließlich zur Transkription an Cloudflare Workers AI (Whisper) gesendet, nicht gespeichert und nicht in Ihrem Konto abgelegt. Das Transkript wird nur in das Chat-Eingabefeld eingefügt und erst gesendet, wenn Sie auf Senden drücken."
+      "Spracheingabe: Wenn Sie im NEXUS-AI-Chat auf die Mikrofontaste tippen, wird Ihre Sprache in Text umgewandelt. In einem Browser (Chrome/Edge) wird zuerst der browsereigene Spracherkennungsdienst verwendet; ist dieser nicht erreichbar oder nutzen Sie die Desktop- und Mobil-Apps, wird die kurze Aufnahme ausschließlich zur Transkription an Cloudflare Workers AI gesendet, nicht gespeichert und nicht in Ihrem Konto abgelegt. Das Transkript wird nur in das Chat-Eingabefeld eingefügt und erst gesendet, wenn Sie auf Senden drücken."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Cookies und Tracking",
      "p": [
-      "Unsere Website verwendet keine Cookies und enthält keine Analyse- oder Werbe-Tracker. Die App speichert Ihre Einstellungen im lokalen Speicher Ihres Geräts (localStorage)."
+      "Unsere Website verwendet keine Cookies und enthält keine Analyse- oder Werbe-Tracker. Die App speichert Ihre Einstellungen im lokalen Speicher Ihres Geräts."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Sicherheit",
      "p": [
-      "Verbindungen sind mit TLS verschlüsselt. Die Datenbank erzwingt zeilenbasierte Zugriffskontrolle: Jeder Nutzer kann nur seine eigenen Daten lesen und schreiben. Kein System ist vollkommen sicher; wir empfehlen ein starkes Passwort und aktuelle Geräte."
+      "Die Verbindungen sind verschlüsselt. Jeder Nutzer kann nur seine eigenen Daten sehen und ändern. Kein System ist völlig sicher; nutze ein starkes Passwort und halte deine Geräte aktuell."
      ]
     },
     {

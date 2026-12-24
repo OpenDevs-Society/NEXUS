@@ -30,7 +30,7 @@
     {
      "h": "Jakie dane przetwarzamy",
      "ul": [
-      "Konto: Twój adres e-mail i (jeśli został podany) Twoje imię. W przypadku logowania przez Google – adres e-mail i nazwa profilu udostępnione przez Google. Twoje hasło jest przechowywane w Supabase Auth wyłącznie w postaci jednokierunkowego skrótu (hash); nie możemy go zobaczyć.",
+      "Konto: Twój adres e-mail i (jeśli został podany) Twoje imię. W przypadku logowania przez Google – adres e-mail i nazwa profilu udostępnione przez Google. Nasza usługa logowania (Supabase) przechowuje hasło w nieczytelnej postaci; nie możemy go zobaczyć.",
       "Zsynchronizowane dane aplikacji (tylko po zalogowaniu): nazwa i zdjęcie profilu, ustawienia motywu, języka i jednostek, członkowie gospodarstwa domowego, sceny i automatyzacje, ulubione karty, historia czatu NEXUS AI i licznik zużycia, dziennik zdarzeń, lokalizacja domu i preferencje dotyczące pogody oraz lista dodanych przez Ciebie urządzeń (nazwa, pomieszczenie, protokół, adres w sieci lokalnej, ostatni stan).",
       "Subskrypcja (jeśli kupiono NEXUS+): adres e-mail, plan, status, koniec okresu rozliczeniowego oraz identyfikator członkostwa w Whop. Dane Twojej karty są przetwarzane wyłącznie przez Whop i nigdy do nas nie docierają.",
       "Wiadomości do pomocy technicznej: Twój adres e-mail i treść wiadomości, gdy do nas piszesz.",
@@ -47,7 +47,7 @@
      "h": "NEXUS AI",
      "p": [
       "NEXUS AI składa się z dwóch części. (1) Polecenia dla urządzeń (włączenie światła, uruchomienie sceny, zapytanie o stan) są przetwarzane lokalnie na Twoim urządzeniu i nie są wysyłane do chmury. (2) Wiadomości, które nie są poleceniami dla urządzeń, takie jak ogólna rozmowa i pytania, są wysyłane do Cloudflare Workers AI w celu udzielenia odpowiedzi; jako kontekst dołączane są nazwy, typy i pomieszczenia Twoich urządzeń. Dane Twojego konta, adres e-mail i lokalizacja nie są wysyłane. Nie wykorzystujemy tych treści do trenowania modeli AI; Cloudflare przetwarza je w celu świadczenia usługi. Jeśli wolisz, możesz używać na czacie wyłącznie poleceń dla urządzeń. Jeśli jesteś zalogowany, historia Twojego czatu synchronizuje się z kontem tak samo jak pozostałe ustawienia.",
-      "Wprowadzanie głosowe: gdy dotkniesz przycisku mikrofonu na czacie NEXUS AI, Twoja mowa jest zamieniana na tekst. W przeglądarce (Chrome/Edge) najpierw używana jest własna usługa rozpoznawania mowy przeglądarki; jeśli jest ona niedostępna, a także w aplikacjach na komputery i urządzenia mobilne, krótkie nagranie jest wysyłane wyłącznie do Cloudflare Workers AI (Whisper) w celu transkrypcji, nie jest przechowywane i nie jest zapisywane na Twoim koncie. Transkrypcja jest jedynie umieszczana w polu wprowadzania czatu i nie jest nigdzie wysyłana, dopóki nie naciśniesz przycisku wysyłania."
+      "Wprowadzanie głosowe: gdy dotkniesz przycisku mikrofonu na czacie NEXUS AI, Twoja mowa jest zamieniana na tekst. W przeglądarce (Chrome/Edge) najpierw używana jest własna usługa rozpoznawania mowy przeglądarki; jeśli jest ona niedostępna, a także w aplikacjach na komputery i urządzenia mobilne, krótkie nagranie jest wysyłane wyłącznie do Cloudflare Workers AI w celu transkrypcji, nie jest przechowywane i nie jest zapisywane na Twoim koncie. Transkrypcja jest jedynie umieszczana w polu wprowadzania czatu i nie jest nigdzie wysyłana, dopóki nie naciśniesz przycisku wysyłania."
      ]
     },
     {
@@ -69,7 +69,7 @@
     {
      "h": "Pliki cookie i śledzenie",
      "p": [
-      "Nasza strona internetowa nie używa plików cookie i nie zawiera narzędzi analitycznych ani reklamowych mechanizmów śledzących. Aplikacja przechowuje Twoje ustawienia w pamięci lokalnej Twojego urządzenia (localStorage)."
+      "Nasza strona internetowa nie używa plików cookie i nie zawiera narzędzi analitycznych ani reklamowych mechanizmów śledzących. Aplikacja przechowuje Twoje ustawienia w pamięci lokalnej Twojego urządzenia."
      ]
     },
     {
@@ -87,7 +87,7 @@
     {
      "h": "Bezpieczeństwo",
      "p": [
-      "Połączenia są szyfrowane za pomocą TLS. Baza danych wymusza kontrolę dostępu na poziomie wierszy: każdy użytkownik może odczytywać i zapisywać wyłącznie własne dane. Żaden system nie jest w pełni bezpieczny; zalecamy silne hasło i aktualizowanie urządzeń."
+      "Połączenia są szyfrowane. Każdy użytkownik widzi i zmienia tylko swoje dane. Żaden system nie jest w pełni bezpieczny; używaj silnego hasła i aktualizuj urządzenia."
      ]
     },
     {

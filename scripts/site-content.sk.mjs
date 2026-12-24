@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const sk = {
   "title": "NEXUS — Váš inteligentný domov, spravovaný vo vašej vlastnej sieti",
   "ogImageAlt": "NEXUS ekosystém inteligentného domova na počítači a mobile",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Ovládajte inteligentné zariadenia z jednej aplikácie. Príkazy idú priamo do zariadení cez domácu sieť. Zadarmo pre Windows, macOS, Linux a Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const sk = {
     "eyebrow": "Inteligentný domov s prioritou lokality",
     "h1a": "Váš domov.",
     "h1b": "Ticho pod vašou kontrolou.",
-    "lead": "Jeden zjednotený ekosystém pre svetlá, klímu, rolety a senzory — komunikuje priamo so zariadeniami vo vašej miestnej sieti. Pohotové automatizácie, živé meranie príkonu a ovládanie, ktoré zostáva vo vašej LAN.",
+    "lead": "Svetlá, klíma, závesy a snímače v jednej aplikácii. Príkazy idú priamo do zariadení cez domácu sieť: rýchlo a bez internetu.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const sk = {
     ]
   },
   "features": {
-    "heading": "Výkonná infraštruktúra. Jednoduché ovládanie.",
+    "heading": "Rýchle, jednoduché a vaše.",
     "lead": "Každý stav zariadenia, meranie výkonu a automatizovaná scéna beží priamo vo vašej lokálnej sieti bez závislosti na externom cloude.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const sk = {
       [
         "wifi",
         "Rýchlosť lokálnej siete",
-        "Priama komunikácia LAN cez HTTP, TCP a UDP s značkami uvedenými v Integráciách. Žiadne preposielanie cez cloud v ceste príkazu."
+        "Príkaz ide rovno do zariadenia, nie cez internet. Ťuknete a stane sa."
       ],
       [
         "lock",
         "Súkromie navrhnuté dizajnom",
-        "Konfigurácia vášho domova a telemetria zariadení zostávajú na vašom lokálnom hardvéri. Na používanie NEXUSu je potrebný účet; ukladá vaše nastavenia v riadku, ktorému máte prístup na úrovni riadkov. Príkazy zariadení stále prechádzajú cez vašu LAN sieť."
+        "Príkazy neopúšťajú váš domov. Účet udržuje obrazovky rovnaké a iní používatelia doň nevidia."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const sk = {
       ],
       [
         "layers",
-        "Otvorte lokálne protokoly",
-        "Priame konektory komunikujú cez vašu LAN. Matter a Zigbee sa pripájajú cez váš vlastný server Home Assistant — sekcia Integrácie uvádza, čo je priame a čo cez most."
+        "Funguje s mnohými značkami",
+        "Podporované značky sa pripoja priamo. Ak používate Home Assistant, môžete cez neho pridať ďalšie zariadenia."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const sk = {
     "lead": "Najprv bezplatné lokálne protokoly. Čokoľvek bez priameho konektora stále funguje cez Home Assistant most.",
     "groups": [
       [
-        "Lokálne HTTP — na každej platforme",
+        "Na počítači aj telefóne",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const sk = {
         "period": "forever",
         "features": [
           "Neobmedzené zariadenia a miestnosti cez každý podporovaný lokálny protokol",
-          "Žiadna závislosť od cloudu: funguje lokálne vo vašej vlastnej LAN",
+          "Funguje doma aj bez internetu",
           "30 denných príkazov NEXUS AI a akcií zariadení",
           "Plánované lokálne automatizácie a vlastné scény",
           "Synchronizácia účtov na viacerých zariadeniach (miestnosti, zariadenia, scény)",
@@ -200,7 +200,7 @@ export const sk = {
   },
   "downloads": {
     "heading": "Nativne na každom desktope. Doma na vašom telefóne.",
-    "lead": "Vždy zadarmo. Každá inštalácia obsahuje publikovaný SHA-256 kontrolný súčet, aby ste mohli overiť, čo inštalujete.",
+    "lead": "Všetko je zadarmo. Vyberte verziu pre svoje zariadenie.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const sk = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Priamo sťahované súbory Windows .exe a macOS .dmg/.zip nie sú podpísané, takže Windows SmartScreen alebo macOS Gatekeeper môžu zobraziť upozornenie — stiahnuté súbory si môžete overiť zverejnenými kontrolnými súčtami SHA-256."
+    "smartScreenNote": "Windows a Mac môžu upozorniť na „neznámeho vývojára“, lebo zatiaľ nemáme platený podpisový certifikát. Sťahujte len z tejto stránky."
   },
   "faq": {
     "heading": "Dôležité otázky, zodpovedané.",
     "items": [
       [
-        "Funguje NEXUS výhradne v mojej lokálnej sieti?",
-        "Áno. NEXUS stojí na dôsledne lokálnej architektúre. Vaše zariadenia, miestnosti, scény a údaje zo senzorov sa spracúvajú priamo na vašom domácom hardvéri. Príkazy podporovaným zariadeniam putujú vašou LAN, nie cloudom výrobcu. Prihlásenie bezpečne synchronizuje nastavenia na všetkých obrazovkách."
+        "Funguje môj domov bez internetu?",
+        "Áno. Svetlá, scény a naplánované úlohy fungujú v domácej sieti ďalej. Internet potrebuje len synchronizácia účtu a AI."
       ],
       [
         "Musím nainštalovať NEXUS, alebo funguje v prehliadači?",
-        "Nainštalujte desktopový program (Windows alebo Linux) alebo aplikáciu pre Android. NEXUS nie je ponúkaný ako prehliadačová aplikácia. Príkazy zariadení sa posielajú cez vašu lokálnu sieť. Shelly, Philips Hue, ESPHome, Tasmota, WLED a Home Assistant používajú lokálne HTTP v desktopovom programe a na Androide. TP-Link Kasa a Yeelight potrebujú surové TCP, takže fungujú v desktopovom programe. Táto stránka slúži na účet, stiahnutia a fakturáciu."
+        "Treba inštalovať: program pre Windows, macOS a Linux, alebo aplikáciu pre Android. Verzia v prehliadači nie je."
       ],
       [
         "Čo pridáva plán NEXUS+?",
@@ -259,16 +259,12 @@ export const sk = {
         "E-mailová adresa použitá pri pokladni. Pred zaplatením sa prihláste na tejto stránke alebo v aplikácii: pokladňa sa potom otvorí s vyplneným e-mailom vášho účtu a predplatné sa zobrazí na každom zariadení, na ktorom sa prihlásite. NEXUS+ sa nedá kúpiť bez účtu. Ak zaplatíte s iným e-mailom, predplatné sa uloží pod týmto e-mailom a na vašom účte sa nezobrazí, kým sa s ním neprihlásite."
       ],
       [
-        "Ako fungujú automatizácie a naplánované pravidlá?",
-        "Automatizačný engine NEXUS vyhodnocuje vaše harmonogramy a pravidlá senzorov na zariadení, ktoré máte neustále spustené — desktopová aplikácia zostáva v systémovej lište a funguje nonstop, takže osvetlenie, energetické a bezpečnostné rutiny nikdy nečakajú na cloud. Scény a časovače spustené z vášho telefónu sa prejavia okamžite cez vašu LAN. Nové udalosti sa rozšíria do notifikačných kanálov, ktoré povolíte na stránke Okamžité upozornenia: pruh v aplikácii, systémové upozornenia, ntfy, Telegram alebo váš vlastný HTTPS webhook."
-      ],
-      [
         "Aké zariadenia a ekosystémy sú podporované?",
-        "NEXUS komunikuje s každým zariadením prostredníctvom jeho vlastného lokálneho protokolu: Shelly (Gen1 a Gen2+), Tasmota, WLED, ESPHome, Philips Hue a Home Assistant cez lokálny HTTP na každej platforme, plus TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY režim) a Wake-on-LAN cez lokálnu sieť v desktopovej aplikácii, bez potreby účtu alebo kľúča. Všetko ostatné — zariadenia Matter alebo Zigbee — sa pripája cez váš vlastný server Home Assistant, ktorý NEXUS považuje za jeden lokálny hub. Lokálne zisťovanie IP páruje zariadenia okamžite, bez medzičlánku v podobe vendor cloud-u."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue a Home Assistant; na počítači aj TP-Link Kasa, Yeelight, WiZ a Wake-on-LAN. Zariadenia Matter a Zigbee sa pripájajú cez Home Assistant. Nie každý model bol vyskúšaný."
       ],
       [
         "Ako sú integrované bezpečnostné kamery a senzory?",
-        "NEXUS zjednocuje vaše bezpečnostné kamery, pohybové senzory a senzory vstupu do centralizovaného bezpečnostného panela. Môžete automatizovať režimy súkromia, aktivovať dohľadové rutiny pri odchode z domu a vidieť každý pohyb alebo udalosť kontaktu v aplikácii — plus v notifikačných kanáloch, ktoré povolíte (systémové upozornenia, ntfy, Telegram alebo vlastný webhook)."
+        "Podporované pohybové a dverové snímače môžu posielať upozornenia. Živý obraz z kamier zatiaľ nie je."
       ],
       [
         "Môžem kedykoľvek zrušiť NEXUS+?",
@@ -276,31 +272,23 @@ export const sk = {
       ],
       [
         "Môžem ovládať svoj domov, keď som preč?",
-        "Nie cez NEXUS cloud: NEXUS komunikuje s vašimi zariadeniami priamo v domácej sieti a nemá žiadny relé. Ak sa chcete pripojiť zvonku, pripojte svoj telefón alebo laptop do domácej siete cez VPN, ako je Tailscale (subnet router) alebo WireGuard na vašom routeri; NEXUS potom funguje presne tak, ako doma. NEXUS zatiaľ nemá nastavenie adresy hubu, takže VPN musí umožniť prístup k vášmu lokálnemu rozsahu adries a skenovanie nových zariadení funguje iba v domácej sieti. Nikdy neexponujte zariadenie na internet pomocou presmerovania portov. Krok za krokom návod je v docs/REMOTE-ACCESS.md v repozitári."
+        "Priamo nie: NEXUS funguje v domácej sieti. Na pripojenie zvonku potrebujete VPN. Nikdy nevystavujte zariadenia priamo do internetu."
       ],
       [
         "Existuje verzia pre iPhone?",
-        "Neexistuje žiadna aplikácia v App Store, pretože NEXUS nepoužíva platený účet Apple Developer. S Macom a bezplatným Apple ID si ju môžete vytvoriť pre svoj vlastný iPhone (návod: docs/IOS-BUILD.md) a vydanie môže tiež priložiť nepodpísaný súbor IPA, ktorý môže AltStore alebo Sideloadly podpísať za vás; táto cesta ešte nebola overená na skutočnom iPhone. Bezplatné Apple ID vyprší po 7 dňoch a notifikácie, keď je aplikácia zatvorená, na iOS nie sú k dispozícii. Hlavný hub je stále desktopová aplikácia; iPhone je klient."
-      ],
-      [
-        "Môje zariadenie nie je na zozname. Čo môžem robiť?",
-        "NEXUS podporuje len zariadenia s dokumentovaným lokálnym protokolom; zariadenia, ktoré fungujú výlučne cez cloud, nie sú podporované, pretože NEXUS nikdy nekomunikuje s cloudom výrobcu. Zoznam kompatibility (docs/COMPATIBILITY.md) zahŕňa aj Sonoff v DIY režime, WiZ, LIFX, Govee (LAN) a Wake-on-LAN. Každé z týchto zariadení má automatizované testy protokolu, ale model sa považuje za overený iba vtedy, keď niekto nahlási, že fungoval na skutočnom zariadení. Napíšte nám prostredníctvom kontaktného formulára na tejto stránke (vyberte „Žiadosť o nové zariadenie / konektor“) alebo e-mailom: uveďte značku a model, čo ste očakávali a čo sa stalo. Informovanie nás, že model fungoval na vašom skutočnom zariadení, je to, čo ho označuje za overený; nikdy nezahrňujte heslá, lokálne kľúče alebo tokeny."
+        "V App Store aplikácia nie je. Vlastná inštalácia na iPhone vyžaduje Mac a technické znalosti a zatiaľ nebola vyskúšaná."
       ],
       [
         "Potrebujem účet? Čo sa stane, ak je server mimo prevádzky?",
-        "Áno: prihlásite sa raz pomocou bezplatného e-mailového účtu na otvorenie NEXUSu. Potom ovládanie zariadení a spúšťanie automatizácií prebieha vo vašej vlastnej sieti a pokračuje aj bez internetu. Účet pridáva synchronizáciu medzi vašimi zariadeniami, Rodinou a AI asistentom, ktorí používajú bezplatné cloudové služby s obmedzeniami. Keď niektorá z týchto služieb nie je dostupná, napríklad keď bol bezplatný projekt Supabase pozastavený po približne týždni nečinnosti, cloudové obrazovky zobrazia, že server je nedostupný, namiesto toho, aby ukázali niečo ako uložené; zariadenia, automatizácie a panel dávok pokračujú vo fungovaní. Ak je kvóta alebo služba AI vyčerpaná, asistent povie, že nemohol odpovedať."
+        "Áno, bezplatný e-mailový účet. Keď náš server nefunguje, zariadenia doma bežia ďalej; pozastaví sa len synchronizácia, Rodina a AI."
       ],
       [
         "Môžem zálohovať svoje nastavenia a preniesť ich na iné zariadenie?",
-        "Áno. Nastavenia majú sekciu zálohovania, kde môžete exportovať svoje nastavenia a automatizácie do súboru JSON a importovať ich na inom zariadení alebo po preinštalovaní. Heslá, tokeny a miestne kľúče sú zoznamom spárovaných zariadení v súbore odstránené, takže ich po obnovení znovu zadajte. Zachovajte záložný súbor v súkromí."
-      ],
-      [
-        "Môžem exportovať svoje energetické údaje?",
-        "Áno. Stránka Energia môže exportovať najnovšie merania skutočného výkonu z vašich zariadení ako súbor CSV alebo JSON. NEXUS má údaje iba pre zariadenia, ktoré skutočne hlásia výkon; ak nie sú spárované žiadne, nie je čo exportovať."
+        "Áno. V Nastaveniach uložte záložný súbor a načítajte ho na druhom zariadení. Heslá zariadení v súbore nie sú, zadáte ich znova."
       ],
       [
         "Prečo ma Windows upozorní, keď spustím inštalátor?",
-        "Priame sťahovanie .exe ešte nie je podpísané obchodným certifikátom, takže SmartScreen môže zobraziť „neznámy vydavateľ“. Súbor si môžete pred jeho spustením porovnať s kontrolnými súčtami uvedenými v sekcii na stiahnutie. Naša politika podpisovania kódu je uvedená v pätičke stránky."
+        "Zatiaľ nemáme platený podpisový certifikát, preto môže Windows hlásiť „neznámy vydavateľ“. Sťahujte len z tejto stránky."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const sk = {
     "lead": "Nezávislá, lokálne orientovaná platforma inteligentnej domácnosti navrhnutá pre rýchlosť, absolútnu ochranu súkromia a skutočné vlastníctvo hardvéru. Tým, že komunikuje priamo s vašimi zariadeniami cez vašu domácu sieť, NEXUS navždy odstraňuje väzbu na cloud.",
     "manifesto": {
       "heading": "Prečo sme vytvorili NEXUS",
-      "text": "Moderný priemysel inteligentných domácností sa vybral zlou cestou. Vlastné ekosystémy nútili majiteľov domov k povinným predplatným, zavislej meškania v cloude a invazívnemu sledovaniu telemetrie. Keď internetové pripojenie vypadne, váš vypínač v obývačke by nemal prestať fungovať. NEXUS sme vytvorili preto, že veríme, že váš domov je vaše útočisko: pôdorys, stavy kamier a vaše každodenné rodinné rutiny patria výlučne na váš vlastný hardvér."
+      "text": "Mnoho inteligentných výrobkov bez internetu nefunguje, chce predplatné a posiela údaje o domácnosti na svoje servery. Zapnúť svetlo by internet vyžadovať nemalo. NEXUS sme vytvorili, aby ovládanie aj údaje zostali u vás."
     },
     "pillars": [
       {
         "title": "Rýchlosť na lokálnej úrovni",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Príkazy idú rovno do zariadenia. Nečakáte na vzdialený server."
       },
       {
         "title": "Bez kompromisov v oblasti súkromia",
-        "desc": "Žiadna analytická telemetria, žiadne profilovanie správania a žiadny predaj vašich súkromných rutín. Účet je povinný; vaše nastavenia sú uložené vo vašom vlastnom zázname účtu s ochranou na úrovni riadku. Príkazy zariadení zostávajú na vašej LAN."
+        "desc": "Vaše zvyky nepredávame ani nepoužívame na reklamu. Príkazy zostávajú doma; v účte je len to, čo zjednocuje vaše obrazovky."
       },
       {
         "title": "Žiadne viazanie na dodávateľa",
         "desc": "Otvorené lokálne protokoly najprv: Shelly, Philips Hue, ESPHome, Tasmota a WLED odpovedajú priamo NEXUS-u, a všetko ostatné sa pripája cez váš vlastný Home Assistant server namiesto cloudového riešenia dodávateľa."
       },
       {
-        "title": "Úprimný, udržateľný SaaS",
+        "title": "Otvorene a poctivo",
         "desc": "Základné riadenie inteligentnej domácnosti je úplne zadarmo a neobmedzené navždy. NEXUS+ je plán NEXUS AI a pomáha pokryť používanie cloudu."
       }
     ],
@@ -336,12 +324,12 @@ export const sk = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Program pre Windows, macOS a Linux beží na pozadí a plní naplánované úlohy. Verzia pre Mac nie je podpísaná a môže zobraziť varovanie."
         },
         {
           "icon": "wifi",
           "title": "Telefón",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Aplikácia pre Android ukazuje rovnaké zariadenia doma. Aplikácia pre iPhone v App Store nie je."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const sk = {
     "linksTitle": "Praktické odkazy"
   },
   "footer": {
-    "tagline": "Ovládajte celú inteligentnú domácnosť priamo cez miestnu sieť — bez závislosti od výrobcu. Príkazy zariadeniam zostávajú vo vašej LAN.",
+    "tagline": "Ovládajte domácnosť z jedného miesta. Príkazy idú priamo do zariadení cez domácu sieť.",
     "product": "Produkt",
     "productLinks": [
       [

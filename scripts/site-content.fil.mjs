@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const fil = {
   "title": "NEXUS — Ang iyong matalinong tahanan, pinamamahalaan sa iyong sariling network",
   "ogImageAlt": "NEXUS smart home ecosystem sa desktop at mobile",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Kontrolin ang smart devices mula sa isang app. Diretso sa device ang utos gamit ang network sa bahay. Libre para sa Windows, macOS, Linux at Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const fil = {
     "eyebrow": "Lokal-primer na smart home",
     "h1a": "Ang iyong tahanan.",
     "h1b": "Tahimik na nasa iyong kontrol.",
-    "lead": "Isang pinag-isang sistema para sa iyong mga ilaw, klima, kurtina, at sensor — direktang nakikipag-usap sa mga device sa sarili mong lokal na network. Mabilis na automation, live na pagsukat ng kuryente, at kontrol na nananatili sa iyong LAN.",
+    "lead": "Ilaw, aircon, kurtina at sensor sa isang app. Diretso sa device ang utos gamit ang network sa bahay: mabilis at walang internet.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const fil = {
     ]
   },
   "features": {
-    "heading": "Makapangyarihang imprastruktura. Madaling kontrol.",
+    "heading": "Mabilis, simple at sa iyo.",
     "lead": "Bawat estado ng aparato, sukatan ng kuryente, at awtomatikong eksena ay tumatakbo nang direkta sa iyong lokal na network nang walang depensiya sa panlabas na cloud.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const fil = {
       [
         "wifi",
         "Bilisan ng Lokal na Network",
-        "Direktang LAN na komunikasyon sa pamamagitan ng HTTP, TCP, at UDP sa mga brand na nakalista sa ilalim ng Integrations. Walang cloud hop sa path ng utos."
+        "Diretso sa device ang utos, hindi dumadaan sa internet. Pindutin at mangyayari."
       ],
       [
         "lock",
         "Privacy sa Pamamagitan ng Disenyo",
-        "Ang iyong home configuration at device telemetry ay nananatili sa iyong lokal na hardware. Kinakailangan ang isang account upang magamit ang NEXUS; ito ay nag-iimbak ng iyong setup sa iyong sariling row sa ilalim ng row-level access control. Ang mga utos ng device ay dumadaan pa rin sa iyong LAN."
+        "Hindi lumalabas ng bahay ang mga utos. Pinananatiling pareho ng account ang mga screen mo, at hindi ito makikita ng ibang user."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const fil = {
       ],
       [
         "layers",
-        "Buksan ang Lokal na mga Protocol",
-        "Ang direktang connectors ay nakikipag-usap sa iyong LAN. Ang Matter at Zigbee ay sumasali sa pamamagitan ng iyong sariling Home Assistant server — ang seksyon ng Integrations ay naglilista kung alin ang direktang konektado at alin ang bridged."
+        "Gumagana sa maraming brand",
+        "Direktang kumokonekta ang mga suportadong brand. Kung may Home Assistant ka, puwedeng magdagdag ng ibang device doon."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const fil = {
     "lead": "Libre, unang lokal na mga protocol. Kahit ano na walang direktang connector ay gumagana pa rin sa pamamagitan ng Home Assistant bridge.",
     "groups": [
       [
-        "Lokal na HTTP — sa lahat ng platform",
+        "Sa computer at telepono",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const fil = {
         "period": "forever",
         "features": [
           "Walang limitasyon sa mga device at kuwarto sa bawat suportadong lokal na protocol",
-          "Walang pag-asa sa cloud: tumatakbo sa iyong sariling LAN",
+          "Gumagana sa bahay kahit walang internet",
           "30 araw-araw na NEXUS AI commands at device actions",
           "Nakatakdang lokal na automasyon at pasadyang mga eksena",
           "Pag-sync ng multi-device account (mga kwarto, device, eksena)",
@@ -200,7 +200,7 @@ export const fil = {
   },
   "downloads": {
     "heading": "Katutubong nasa bawat desktop. Komportable sa iyong telepono.",
-    "lead": "Palaging libre. Bawat installer ay may kasamang inilathalang SHA-256 checksum upang maaari mong beripikahin ang iyong ini-install.",
+    "lead": "Libre ang lahat. Piliin ang bersyon para sa device mo.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const fil = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Hindi nakapirma ang direktang Windows .exe at macOS .dmg/.zip, kaya maaaring magpakita ng babala ang Windows SmartScreen o macOS Gatekeeper — maaari mong beripikahin ang mga na-download gamit ang nakalathalang SHA-256 checksum."
+    "smartScreenNote": "Maaaring magbabala ang Windows at Mac ng “hindi kilalang developer” dahil wala pa kaming bayad na signing certificate. Dito lang mag-download."
   },
   "faq": {
     "heading": "Ang mga mahahalagang tanong, sinagot.",
     "items": [
       [
-        "Ang NEXUS ba ay nagpapatakbo nang buong buo sa aking lokal na network?",
-        "Oo. Ang NEXUS ay nakabatay sa mahigpit na local-first na arkitektura. Ang iyong mga device, kuwarto, eksena, at datos ng sensor ay direktang pinoproseso sa sarili mong kagamitan sa bahay. Ang mga sinusuportahang utos sa device ay dumaraan sa iyong LAN, hindi sa cloud ng gumawa. Ligtas na isini-sync ng pag-sign in ang iyong mga setting sa lahat ng screen mo."
+        "Gagana ba ang bahay ko kahit walang internet?",
+        "Oo. Tuloy ang ilaw, eksena at naka-iskedyul na gawain sa network sa bahay. Ang pag-sync ng account at AI lang ang nangangailangan ng internet."
       ],
       [
         "Kailangan ko ba i-install ang NEXUS, o maaari ba itong patakbuhin sa browser?",
-        "I-install ang desktop na programa (Windows o Linux) o ang Android app. Hindi inaalok ang NEXUS bilang browser app. Ang mga utos ng device ay dumadaan sa iyong sariling lokal na network. Ginagamit ng Shelly, Philips Hue, ESPHome, Tasmota, WLED at Home Assistant ang lokal na HTTP sa desktop na programa at sa Android. Nangangailangan ang TP-Link Kasa at Yeelight ng raw TCP, kaya tumatakbo sila sa desktop na programa. Ang site na ito ay para sa account, downloads at billing. Ano ang idinadagdag ng NEXUS+ plan?"
+        "Kailangang i-install: program para sa Windows, macOS at Linux, o app para sa Android. Walang bersyon sa browser."
       ],
       [
         "Ano ang idinaragdag ng NEXUS+ plan?",
@@ -259,16 +259,12 @@ export const fil = {
         "Ang email address na ginamit sa pag-checkout. Mag-sign in sa site na ito o sa app bago ka magbayad: magbubukas ang checkout na may nakalagay na email ng iyong account, at lilitaw ang subscription sa bawat device na iyong inilalog-inan. Hindi mabibili ang NEXUS+ nang walang account. Kung magbabayad ka gamit ang ibang email, ang subscription ay itatago sa email na iyon at hindi lalabas sa iyong account hanggang sa mag-sign in ka gamit ito. Paano tumatakbo ang mga awtomasyon at mga iskedyul na patakaran?"
       ],
       [
-        "Paano tumatakbo ang mga automation at naka-iskedyul na panuntunan?",
-        "Sinusuri ng NEXUS automation engine ang iyong mga iskedyul at sensor rules sa device na patuloy mong pinapatakbo — nananatili ang desktop app sa system tray at nagpapatupad ng 24/7, kaya ang mga routine sa pag-iilaw, enerhiya at seguridad ay hindi kailanman naghihintay sa cloud. Ang mga eksena at timer na pinapagana mula sa iyong telepono ay agad na naaaplay sa iyong LAN. Ang mga bagong kaganapan ay kumakalat sa mga notification channel na pinapagana mo sa pahina ng Instant Notifications: ang in-app strip, system notifications, ntfy, Telegram, o iyong sariling HTTPS webhook."
-      ],
-      [
         "Aling mga device at ecosystem ang sinusuportahan?",
-        "Nagsasalita ang NEXUS ng sariling lokal na protocol ng bawat device: Shelly (Gen1 at Gen2+), Tasmota, WLED, ESPHome, Philips Hue at Home Assistant sa lokal na HTTP sa bawat platform, kasama ang TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY mode) at Wake-on-LAN sa lokal na network sa desktop app, nang walang account o key. Ang lahat ng iba pa — Matter o Zigbee na kagamitan — ay sumasali sa pamamagitan ng sarili mong Home Assistant server, na itinuturing ng NEXUS bilang isang solong lokal na hub. Agad na nagkapares ang mga device sa lokal na pagtuklas ng IP, nang walang vendor cloud sa pagitan. Paano isinasama ang mga security camera at sensor?"
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue at Home Assistant; sa computer mayroon ding TP-Link Kasa, Yeelight, WiZ at Wake-on-LAN. Kumokonekta ang Matter at Zigbee devices sa Home Assistant. Hindi pa nasubukan ang lahat ng modelo."
       ],
       [
         "Paano isinasama ang mga security camera at sensor?",
-        "Pinagsasama ng NEXUS ang iyong mga security camera, motion detector, at entry sensor sa isang sentralisadong security dashboard. Maaari mong i-automate ang mga privacy mode, i-arm ang mga surveillance routine kapag umaalis sa bahay, at makita ang bawat galaw o contact event sa app — pati na rin sa mga notification channel na iyong pinagana (system notifications, ntfy, Telegram, o iyong sariling webhook). Maaari ko bang kanselahin ang NEXUS+ anumang oras?"
+        "Makakapagpadala ng abiso ang mga suportadong motion at door sensor. Wala pang live na kuha ng camera."
       ],
       [
         "Maaari ko bang kanselahin ang NEXUS+ anumang oras?",
@@ -276,31 +272,23 @@ export const fil = {
       ],
       [
         "Makokontrol ko ba ang aking tahanan kapag wala ako?",
-        "Hindi sa pamamagitan ng NEXUS cloud: Direktang nakikipag-usap ang NEXUS sa iyong mga device sa iyong home network at wala itong relay. Para maabot ito mula sa labas, ilagay ang iyong telepono o laptop sa home network gamit ang VPN tulad ng Tailscale (subnet router) o WireGuard sa iyong router; gagana ang NEXUS eksakto tulad ng sa bahay. Wala pang setting ng hub-address ang NEXUS, kaya kailangan ng VPN na maging maabot ang iyong lokal na address range, at gumagana lamang ang pag-scan para sa mga bagong device sa home network. Huwag kailanman ibukas ang isang device sa internet gamit ang port forwarding. Ang step-by-step na gabay ay nasa docs/REMOTE-ACCESS.md sa repository."
+        "Hindi direkta: gumagana ang NEXUS sa network sa bahay. Mula sa labas, kailangan ng VPN. Huwag kailanman direktang buksan sa internet ang devices."
       ],
       [
         "Mayroon bang bersyon para sa iPhone?",
-        "Walang app sa App Store, dahil hindi gumagamit ang NEXUS ng bayad na Apple Developer account. Sa isang Mac at libreng Apple ID, maaari mo itong i-build para sa iyong sariling iPhone (gabay: docs/IOS-BUILD.md), at maaaring maglakip din ang isang release ng unsigned na IPA na maaaring pirmahan ng AltStore o Sideloadly para sa iyo; ang pamamaraan na iyon ay hindi pa napatunayan sa isang totoong iPhone. Ang libreng Apple ID ay nagpapawalang bisa sa app pagkatapos ng 7 araw, at ang mga notipikasyon habang nakasara ang app ay hindi available sa iOS. Ang home hub ay nananatiling desktop app; ang iPhone ay isang kliyente."
-      ],
-      [
-        "Hindi kabilang ang aking device sa listahan. Ano ang maaari kong gawin?",
-        "Sinusuportahan lamang ng NEXUS ang mga device na may dokumentadong lokal na protocol; ang mga cloud-only na device ay hindi sinusuportahan dahil hindi kailanman nakikipag-usap ang NEXUS sa cloud ng vendor. Kasama rin sa listahan ng pagiging compatible (docs/COMPATIBILITY.md) ang Sonoff sa DIY mode, WiZ, LIFX, Govee (LAN) at Wake-on-LAN. Bawat isa sa mga ito ay may awtomatikong pagsubok sa protocol, ngunit ang isang modelo ay binibilang na beripikado lamang kapag may nag-ulat na gumana ito sa isang totoong device. Sumulat sa amin sa pamamagitan ng contact form sa site na ito (piliin ang “New Device / Connector Request”) o sa pamamagitan ng e-mail: ang brand at modelo, kung ano ang iyong inaasahan at kung ano ang nangyari. Ang pagsasabi sa amin na gumana ang isang modelo sa iyong totoong device ang siyang nagpapakita na ito ay beripikado; huwag kailanman isama ang mga password, lokal na key o token."
+        "Walang app sa App Store. Ang sariling pag-install sa iPhone ay nangangailangan ng Mac at teknikal na kaalaman, at hindi pa ito nasusubukan."
       ],
       [
         "Kailangan ko ba ng account? Ano ang mangyayari kung bumaba ang server?",
-        "Oo: mag-sign in ka ng isang beses gamit ang libreng email account upang buksan ang NEXUS. Pagkatapos nito, ang pagkontrol sa mga device at pagpapatakbo ng mga automation ay nangyayari sa iyong sariling network at patuloy na gumagana kahit walang internet. Ang account ay nagdaragdag ng sync sa iyong mga device, Pamilya at ang AI assistant, na gumagamit ng libreng cloud services na may limitasyon. Kapag ang isa sa mga ito ay hindi available, halimbawa kapag ang libreng Supabase project ay na-pause matapos ang halos isang linggo na walang aktibidad, sinasabi ng cloud screens na hindi maabot ang server sa halip na ipakita na ang isang bagay ay naisave; ang mga device, automation, at tray ay patuloy na gumagana. Kung maubos ang AI quota o serbisyo, sasabihin ng assistant na hindi ito makasagot."
+        "Oo, libreng email account. Kung down ang server namin, gumagana pa rin ang devices sa bahay; sync, Pamilya at AI lang ang hihinto."
       ],
       [
         "Pwede ko bang i-back up ang aking mga setting at ilipat ang mga ito sa ibang device?",
-        "Oo. May seksyon ang Settings para sa backup kung saan maaari mong i-export ang iyong mga setting at automation sa isang JSON file at i-import ito sa ibang device o pagkatapos ng muling pag-install. Ang mga password, token, at lokal na key ay tinatanggal mula sa listahan ng naka-paired na device sa file, kaya kailangan mo itong muling ilagay pagkatapos ng pag-restore. Panatilihing pribado ang backup file."
-      ],
-      [
-        "Pwede ko bang i-export ang aking data sa enerhiya?",
-        "Oo. Maaaring i-export ng pahina ng Enerhiya ang pinakabagong mga pagbasa ng totoong lakas mula sa iyong mga aparato bilang isang CSV o JSON na file. Ang NEXUS ay may datos lamang para sa mga aparatong aktwal na nag-uulat ng lakas; kung walang naka-pair, wala nang ma-e-export."
+        "Oo. Mag-save ng backup file sa Settings at i-load sa kabilang device. Wala sa file ang mga password ng device kaya ilagay muli."
       ],
       [
         "Bakit ako binabalaan ng Windows kapag pinapatakbo ko ang installer?",
-        "Ang direktang .exe na pag-download ay hindi pa pinipirmahan gamit ang commercial certificate, kaya maaaring ipakita ng SmartScreen ang “unknown publisher”. Maaari mong ikumpara ang file sa mga checksums na nakalista sa seksyon ng pag-download bago ito patakbuhin. Ang aming patakaran sa pag-sign ng code ay naka-link mula sa footer ng site."
+        "Wala pa kaming bayad na signing certificate, kaya maaaring lumabas sa Windows ang “hindi kilalang publisher”. Dito lang mag-download."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const fil = {
     "lead": "Isang independyente, lokal-unang smart home na plataporma na idinisenyo para sa bilis, ganap na privacy, at tunay na pagmamay-ari ng hardware. Sa pamamagitan ng direktang pakikipag-usap sa iyong mga device sa pamamagitan ng sarili mong home network, tinatanggal ng NEXUS ang cloud lock-in magpakailanman.",
     "manifesto": {
       "heading": "Bakit Nilikha Namin ang NEXUS",
-      "text": "Ang modernong industriya ng smart home ay nagkamali ng direksyon. Pinilit ng mga proprietary ecosystem ang mga may-ari ng bahay na sumunod sa mga obligadong subscription, cloud-dependent na pagkaantala, at mapanghimasok na telemetry tracking. Kapag bumaba ang iyong koneksyon sa internet, hindi dapat huminto ang paggana ng switch sa iyong sala. Binuo namin ang NEXUS dahil naniniwala kami na ang iyong bahay ay iyong santuwaryo: ang iyong floor plan, estado ng iyong mga camera, at pang-araw-araw na gawain ng pamilya ay nararapat lamang na nasa iyong sariling hardware."
+      "text": "Maraming smart home na produkto ang humihinto kapag walang internet, humihingi ng subscription at nagpapadala ng datos ng bahay sa sarili nilang server. Hindi dapat kailangan ng internet para magbukas ng ilaw. Ginawa namin ang NEXUS para manatili sa iyo ang kontrol at datos."
     },
     "pillars": [
       {
         "title": "Bilis na Una ang Lokal",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Diretso sa device ang utos. Hindi ka maghihintay ng malayong server."
       },
       {
         "title": "Hindi Matitinag na Privacy",
-        "desc": "Walang analytics telemetry, walang behavioral profiling, at walang pagbebenta ng iyong mga pribadong gawain. Kinakailangan ang isang account; ang iyong setup ay nakaimbak sa iyong sariling row-level-protected account row. Ang mga utos ng device ay nananatili pa rin sa iyong LAN."
+        "desc": "Hindi ibinebenta o ginagamit sa ads ang mga gawi mo. Nananatili sa bahay ang utos; ang account ay nag-iingat lang ng kailangan para magpareho ang screen."
       },
       {
         "title": "Walang Vendor Lock-In",
         "desc": "Buksan muna ang mga lokal na protocol: direktang sumasagot ang Shelly, Philips Hue, ESPHome, Tasmota at WLED sa NEXUS, at ang iba pa ay sasali sa pamamagitan ng iyong sariling Home Assistant server sa halip na sa cloud ng vendor."
       },
       {
-        "title": "Tapat, Napapanatiling SaaS",
+        "title": "Bukas at tapat",
         "desc": "Ang pangunahing pamamahala ng matalinong bahay ay ganap na libre at walang limitasyon magpakailanman. Ang NEXUS+ ay ang plano ng NEXUS AI at tumutulong na masakop ang paggamit ng cloud na iyon."
       }
     ],
@@ -336,12 +324,12 @@ export const fil = {
         {
           "icon": "layers",
           "title": "Desktop",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Ang program sa Windows, macOS at Linux ay tumatakbo sa background at gumagawa ng naka-iskedyul na gawain. Walang pirma ang bersyon sa Mac kaya maaaring magbabala."
         },
         {
           "icon": "wifi",
           "title": "Telepono",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Ipinapakita ng Android app ang parehong devices sa bahay. Walang iPhone app sa App Store."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const fil = {
     "linksTitle": "Praktikal na mga link"
   },
   "footer": {
-    "tagline": "Kontrolin ang buong smart home mo nang direkta sa lokal na network — nang hindi nakatali sa iisang gumawa. Nananatili sa iyong LAN ang mga utos sa device.",
+    "tagline": "Pamahalaan ang bahay sa iisang lugar. Diretso sa device ang utos gamit ang network sa bahay.",
     "product": "Produkto",
     "productLinks": [
       [

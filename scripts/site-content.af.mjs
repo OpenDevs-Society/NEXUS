@@ -3,7 +3,7 @@ import { RELEASES_URL } from "./site-constants.mjs";
 export const af = {
   "title": "NEXUS — Jou slimhuis, bestuur op jou eie netwerk",
   "ogImageAlt": "NEXUS-slimhuis-ekosisteem op rekenaar en foon",
-  "description": "NEXUS is a local-first smart home ecosystem for Windows, macOS, Linux and Android. Direct device control over your own local network, responsive automations, and live energy metrics. Free forever; optional NEXUS+ plan.",
+  "description": "Beheer slimtoestelle uit een app. Opdragte gaan regstreeks na die toestelle oor die huisnetwerk. Gratis vir Windows, macOS, Linux en Android.",
   "nav": [
     [
       "#features",
@@ -35,7 +35,7 @@ export const af = {
     "eyebrow": "Plaaslik-eerste slimhuis",
     "h1a": "Jou huis.",
     "h1b": "Stilweg onder jou beheer.",
-    "lead": "Een verenigde ekosisteem vir jou ligte, klimaat, blindings en sensors — praat direk met die toestelle op jou eie plaaslike netwerk. Vinnige outomatisering, lewendige kragmeting en beheer wat op jou LAN bly.",
+    "lead": "Ligte, klimaat, gordyne en sensors in een app. Opdragte gaan regstreeks na die toestelle oor die huisnetwerk: vinnig en sonder internet.",
     "primary": {
       "label": "Windows · macOS · Linux · Android",
       "href": "#downloads"
@@ -50,7 +50,7 @@ export const af = {
     ]
   },
   "features": {
-    "heading": "Kragtige infrastruktuur. Moeitelose beheer.",
+    "heading": "Vinnig, eenvoudig en joune.",
     "lead": "Elke toestelstatus, kragmeting en outomatiese toneel loop direk oor jou plaaslike netwerk, sonder eksterne wolkafhanklikhede.",
     "items": [
       [
@@ -66,12 +66,12 @@ export const af = {
       [
         "wifi",
         "Plaaslike netwerkspoed",
-        "Direkte LAN-kommunikasie oor HTTP, TCP en UDP met die handelsmerke wat onder Integrasies gelys word. Geen wolk-omweg in die opdragpad nie."
+        "Jou opdrag gaan regstreeks na die toestel, nie deur die internet nie. Tik en dit gebeur."
       ],
       [
         "lock",
         "Privaatheid by ontwerp",
-        "Jou huisopstelling en toestel-telemetrie bly op jou plaaslike hardeware. 'n Rekening is nodig om NEXUS te gebruik; dit stoor jou opstelling in jou eie ry onder toegangsbeheer op rynvlak. Toestelopdragte gaan steeds oor jou LAN."
+        "Opdragte verlaat nie jou huis nie. ’n Rekening hou jou skerms dieselfde, en ander gebruikers kan nie sien wat daarin is nie."
       ],
       [
         "sparkles",
@@ -80,8 +80,8 @@ export const af = {
       ],
       [
         "layers",
-        "Oop plaaslike protokolle",
-        "Direkte koppelaars praat op jou LAN. Matter en Zigbee sluit aan via jou eie Home Assistant-bediener — die afdeling Integrasies lys wat direk teenoor oorbrug is."
+        "Werk met baie handelsmerke",
+        "Ondersteunde handelsmerke koppel regstreeks. Gebruik jy Home Assistant, kan jy ander toestelle daardeur byvoeg."
       ]
     ]
   },
@@ -110,7 +110,7 @@ export const af = {
     "lead": "Gratis, plaaslike protokolle eerste. Enigiets sonder 'n direkte koppelaar werk steeds deur die Home Assistant-brug.",
     "groups": [
       [
-        "Plaaslike HTTP — op elke platform",
+        "Op rekenaar en foon",
         [
           "Shelly Gen1 & Gen2+",
           "Tasmota",
@@ -145,7 +145,7 @@ export const af = {
         "period": "vir ewig",
         "features": [
           "Onbeperkte toestelle en kamers oor elke ondersteunde plaaslike protokol",
-          "Geen wolkafhanklikheid nie: loop plaaslik op jou eie LAN",
+          "Werk tuis selfs sonder internet",
           "30 daaglikse NEXUS AI-opdragte en toestelhandelinge",
           "Geskeduleerde plaaslike outomatiserings en pasgemaakte tonele",
           "Multi-toestel-rekeningsinkronisering (kamers, toestelle, tonele)",
@@ -200,7 +200,7 @@ export const af = {
   },
   "downloads": {
     "heading": "Inheems op elke rekenaar. Tuis op jou foon.",
-    "lead": "Altyd gratis. Elke installeerder kom met 'n gepubliseerde SHA-256-kontrolesom sodat jy kan verifieer wat jy installeer.",
+    "lead": "Alles is gratis. Kies die weergawe vir jou toestel.",
     "cards": [
       [
         "windows",
@@ -237,18 +237,18 @@ export const af = {
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Die direkte Windows .exe en die macOS .dmg/.zip is nie onderteken nie, so Windows SmartScreen of macOS Gatekeeper kan 'n waarskuwing wys — jy kan aflaaie met die gepubliseerde SHA-256-kontrolesomme verifieer."
+    "smartScreenNote": "Windows en Mac kan waarsku oor ’n “onbekende ontwikkelaar”, omdat ons nog nie ’n betaalde ondertekeningsertifikaat het nie. Laai net van hierdie werf af."
   },
   "faq": {
     "heading": "Die belangrike vrae, beantwoord.",
     "items": [
       [
-        "Werk NEXUS heeltemal op my plaaslike netwerk?",
-        "Ja. NEXUS is op 'n streng plaaslik-eerste argitektuur gebou. Jou toestelle, kamers, tonele en sensordata word direk op jou eie tuishardeware verwerk. Ondersteunde toestelopdragte loop oor jou LAN, nie 'n verskaffer se wolk nie. Aanmelding sinkroniseer jou instellings veilig op al jou skerms."
+        "Werk my huis sonder internet?",
+        "Ja. Ligte, tonele en geskeduleerde take werk aan op die huisnetwerk. Net rekeningsinkronisering en KI het internet nodig."
       ],
       [
         "Moet ek NEXUS installeer, of loop dit in die blaaier?",
-        "Installeer die rekenaarprogram (Windows of Linux) of die Android-toepassing. NEXUS word nie as 'n blaaier-toepassing aangebied nie. Toestelopdragte gaan oor jou eie plaaslike netwerk. Shelly, Philips Hue, ESPHome, Tasmota, WLED en Home Assistant gebruik plaaslike HTTP in die rekenaarprogram en op Android. TP-Link Kasa en Yeelight benodig rou TCP, so hulle loop in die rekenaarprogram. Hierdie webwerf is vir die rekening, aflaaie en fakturering."
+        "Jy moet dit installeer: ’n program vir Windows, macOS en Linux, of ’n app vir Android. Daar is geen blaaierweergawe nie."
       ],
       [
         "Wat voeg die NEXUS+-plan by?",
@@ -259,16 +259,12 @@ export const af = {
         "Die e-posadres wat by afrekening gebruik is. Meld aan op hierdie webwerf of in die toepassing voordat jy betaal: afrekening maak dan oop met jou rekening se e-pos reeds ingevul, en die intekening verskyn op elke toestel waarop jy aanmeld. NEXUS+ kan nie sonder 'n rekening gekoop word nie. As jy met 'n ander e-pos betaal, word die intekening onder daardie e-pos gestoor en sal dit nie op jou rekening verskyn totdat jy daarmee aanmeld nie."
       ],
       [
-        "Hoe loop outomatiserings en geskeduleerde reëls?",
-        "Die NEXUS-outomatiseringsenjin evalueer jou skedules en sensorreëls op die toestel wat jy aan die gang hou — die rekenaartoepassing bly in die stelselbalk en voer dag en nag uit, so beligting-, energie- en sekuriteitsroetines wag nooit op 'n wolk nie. Tonele en taimers wat vanaf jou foon geaktiveer word, geld onmiddellik oor jou LAN. Nuwe gebeure word versprei na die kennisgewingkanale wat jy op die Instant Notifications-bladsy aktiveer: die strook in die toepassing, stelselkennisgewings, ntfy, Telegram of jou eie HTTPS-webhook."
-      ],
-      [
         "Watter toestelle en ekosisteme word ondersteun?",
-        "NEXUS praat elke toestel se eie plaaslike protokol: Shelly (Gen1 en Gen2+), Tasmota, WLED, ESPHome, Philips Hue en Home Assistant oor plaaslike HTTP op elke platform, plus TP-Link Kasa, Yeelight, WiZ, Sonoff (DIY-modus) en Wake-on-LAN oor die plaaslike netwerk in die rekenaartoepassing, sonder rekening of sleutel. Alles anders — Matter- of Zigbee-toerusting — sluit aan deur jou eie Home Assistant-bediener, wat NEXUS as 'n enkele plaaslike spilpunt beskou. Plaaslike IP-ontdekking koppel toestelle onmiddellik, sonder 'n verkoperwolk tussenin."
+        "Shelly, Tasmota, WLED, ESPHome, Philips Hue en Home Assistant; op rekenaar ook TP-Link Kasa, Yeelight, WiZ en Wake-on-LAN. Matter- en Zigbee-toestelle koppel deur Home Assistant. Nie elke model is getoets nie."
       ],
       [
         "Hoe word sekuriteitskameras en sensors geïntegreer?",
-        "NEXUS bring jou sekuriteitskameras, bewegingsmelders en toegangsensors saam in 'n gesentraliseerde sekuriteitspaneelbord. Jy kan privaatheidsmodusse outomatiseer, toesigroetines aktiveer wanneer jy die huis verlaat, en elke beweging- of kontakgebeurtenis in die toepassing sien — asook op die kennisgewingkanale wat jy aktiveer (stelselkennisgewings, ntfy, Telegram of jou eie webhook)."
+        "Ondersteunde bewegings- en deursensors kan kennisgewings stuur. Regstreekse kamerabeeld is nog nie beskikbaar nie."
       ],
       [
         "Kan ek NEXUS+ enige tyd kanselleer?",
@@ -276,31 +272,23 @@ export const af = {
       ],
       [
         "Kan ek my huis beheer wanneer ek weg is?",
-        "Nie deur 'n NEXUS-wolk nie: NEXUS praat direk met jou toestelle op jou tuisnetwerk en het geen relay nie. Om dit van buite te bereik, plaas jou foon of skootrekenaar op die tuisnetwerk met 'n VPN soos Tailscale (subnet router) of WireGuard op jou router; NEXUS werk dan presies soos tuis. NEXUS het nog nie 'n spilpuntadres-instelling nie, so die VPN moet jou plaaslike adresreeks bereikbaar maak, en skandering vir nuwe toestelle werk net op die tuisnetwerk. Stel nooit 'n toestel met poortaanstuur aan die internet bloot nie. Die stap-vir-stap-gids is docs/REMOTE-ACCESS.md in die bewaarplek."
+        "Nie regstreeks nie: NEXUS werk op jou huisnetwerk. Van buite het jy ’n VPN nodig. Moet nooit toestelle regstreeks na die internet oopmaak nie."
       ],
       [
         "Is daar 'n iPhone-weergawe?",
-        "Daar is geen App Store-toepassing nie, omdat NEXUS nie 'n betaalde Apple Developer-rekening gebruik nie. Met 'n Mac en 'n gratis Apple ID kan jy dit vir jou eie iPhone bou (gids: docs/IOS-BUILD.md), en 'n vrystelling kan ook 'n onderteken-loos IPA aanheg wat AltStore of Sideloadly vir jou kan onderteken; daardie roete is nog nie op 'n regte iPhone geverifieer nie. 'n Gratis Apple ID laat die toepassing na 7 dae verval, en kennisgewings terwyl die toepassing toe is, is nie op iOS beskikbaar nie. Die tuisspilpunt is steeds die rekenaartoepassing; die iPhone is 'n kliënt."
-      ],
-      [
-        "My toestel is nie op die lys nie. Wat kan ek doen?",
-        "NEXUS ondersteun slegs toestelle met 'n gedokumenteerde plaaslike protokol; slegs-wolk-toestelle word nie ondersteun nie omdat NEXUS nooit met 'n verkoperwolk praat nie. Die versoenbaarheidslys (docs/COMPATIBILITY.md) sluit ook Sonoff in DIY-modus, WiZ, LIFX, Govee (LAN) en Wake-on-LAN in. Elkeen hiervan het outomatiese protokoltoetse, maar 'n model geld eers as geverifieer wanneer iemand rapporteer dat dit op 'n regte toestel gewerk het. Skryf aan ons deur die kontakvorm op hierdie webwerf (kies “New Device / Connector Request”) of per e-pos: die handelsmerk en model, wat jy verwag het en wat gebeur het. Om ons te sê dat 'n model op jou regte toestel gewerk het, is wat dit as geverifieer merk; sluit nooit wagwoorde, plaaslike sleutels of tekens in nie."
+        "Daar is geen app in die App Store nie. Om dit self op ’n iPhone te installeer, vereis ’n Mac en tegniese kennis, en dit is nog nie probeer nie."
       ],
       [
         "Het ek 'n rekening nodig? Wat gebeur as die bediener af is?",
-        "Ja: jy meld een keer aan met 'n gratis e-posrekening om NEXUS oop te maak. Daarna gebeur toestelbeheer en die uitvoer van outomatiserings op jou eie netwerk en bly dit werk sonder internet. Die rekening voeg sinkronisering oor jou toestelle, Family en die KI-assistent by, wat gratis wolkdienste met perke gebruik. Wanneer een daarvan onbeskikbaar is, byvoorbeeld wanneer die gratis Supabase-projek na ongeveer 'n week sonder aktiwiteit gepouseer het, sê die wolkskerms dat die bediener onbereikbaar is in plaas daarvan om iets as gestoor te wys; toestelle, outomatiserings en die stelselbalk bly werk. As die KI-kwota of -diens uitgeput is, sê die assistent dat dit nie kon antwoord nie."
+        "Ja, ’n gratis e-posrekening. As ons bediener af is, werk jou toestelle tuis aan; net sinkronisering, Familie en KI wag."
       ],
       [
         "Kan ek my instellings rugsteun en na 'n ander toestel skuif?",
-        "Ja. Instellings het 'n rugsteunafdeling waar jy jou instellings en outomatiserings na 'n JSON-lêer kan uitvoer en op 'n ander toestel of ná 'n herinstallasie kan invoer. Wagwoorde, tekens en plaaslike sleutels word uit die gekoppelde toestellys in die lêer verwyder, so voer hulle weer in nadat jy herstel het. Hou die rugsteunlêer privaat."
-      ],
-      [
-        "Kan ek my energiedata uitvoer?",
-        "Ja. Die Energy-bladsy kan die nuutste regte kragmetings van jou toestelle as 'n CSV- of JSON-lêer uitvoer. NEXUS het slegs data vir toestelle wat werklik krag rapporteer; as geen gekoppel is nie, is daar niks om uit te voer nie."
+        "Ja. Stoor ’n rugsteunlêer in Instellings en laai dit op die ander toestel. Toestelwagwoorde is nie in die lêer nie, so tik hulle weer in."
       ],
       [
         "Hoekom waarsku Windows my wanneer ek die installeerder laat loop?",
-        "Die direkte .exe-aflaai is nog nie met 'n kommersiële sertifikaat onderteken nie, so SmartScreen kan “onbekende uitgewer” wys. Jy kan die lêer vergelyk met die kontrolesomme wat in die aflaai-afdeling gelys word voordat jy dit laat loop. Ons kodeondertekeningsbeleid is vanaf die webwerf se voetstuk gekoppel."
+        "Ons het nog nie ’n betaalde ondertekeningsertifikaat nie, so Windows kan “onbekende uitgewer” wys. Laai net van hierdie werf af."
       ]
     ]
   },
@@ -309,23 +297,23 @@ export const af = {
     "lead": "'n Onafhanklike, plaaslik-eerste slimhuisplatform ontwerp vir spoed, absolute privaatheid en ware hardeware-eienaarskap. Deur direk oor jou eie tuisnetwerk met jou toestelle te praat, skakel NEXUS wolk-afhanklikheid vir altyd uit.",
     "manifesto": {
       "heading": "Hoekom ons NEXUS gebou het",
-      "text": "Die moderne slimhuisbedryf het 'n verkeerde draai geneem. Eie ekosisteme het huiseienaars in verpligte intekeninge, wolkafhanklike vertraging en indringende telemetrie-opsporing gedwing. Wanneer jou internetverbinding afgaan, moet jou sitkamerskakelaar nie ophou werk nie. Ons het NEXUS gebou omdat ons glo jou huis is jou toevlugsoord: jou vloerplan, jou kamerastatusse en jou daaglikse gesinsroetines behoort streng op jou eie hardeware."
+      "text": "Baie slimhuisprodukte hou op sonder internet, vra ’n intekening en stuur inligting oor jou huis na hul eie bedieners. Om ’n lig aan te skakel, behoort nie internet te vereis nie. Ons het NEXUS gemaak sodat beheer en inligting by jou bly."
     },
     "pillars": [
       {
         "title": "Plaaslik-eerste spoed",
-        "desc": "Every automation and command executes over your local LAN. No roundtrips to remote cloud servers."
+        "desc": "Opdragte gaan regstreeks na die toestel. Jy wag nie vir ’n verre bediener nie."
       },
       {
         "title": "Kompromislose privaatheid",
-        "desc": "Geen analitiese telemetrie, geen gedragsprofilering en geen verkoop van jou private roetines nie. 'n Rekening is nodig; jou opstelling word in jou eie rynvlak-beskermde rekeningry gestoor. Toestelopdragte bly steeds op jou LAN."
+        "desc": "Jou gewoontes word nie verkoop of vir advertensies gebruik nie. Opdragte bly tuis; die rekening hou net wat nodig is om skerms te laat ooreenstem."
       },
       {
         "title": "Geen verkoper-vassluiting nie",
         "desc": "Oop plaaslike protokolle eerste: Shelly, Philips Hue, ESPHome, Tasmota en WLED antwoord NEXUS direk, en alles anders sluit aan deur jou eie Home Assistant-bediener in plaas van 'n verkoperwolk."
       },
       {
-        "title": "Eerlike, volhoubare SaaS",
+        "title": "Oop en eerlik",
         "desc": "Kern-slimhuisbestuur is heeltemal gratis en vir ewig onbeperk. NEXUS+ is die NEXUS AI-plan en help om daardie wolkgebruik te dek."
       }
     ],
@@ -336,12 +324,12 @@ export const af = {
         {
           "icon": "layers",
           "title": "Rekenaar",
-          "desc": "The Windows, macOS and Linux apps stay in the system tray and keep local schedules and sensor rules running while the computer is on. Windows, Linux and macOS ship as ready installers; the macOS build is unsigned and not notarized, so Gatekeeper may show a warning."
+          "desc": "Die program vir Windows, macOS en Linux bly in die agtergrond oop en doen geskeduleerde take. Die Mac-weergawe is nie onderteken nie en kan ’n waarskuwing wys."
         },
         {
           "icon": "wifi",
           "title": "Foon",
-          "desc": "The Android app opens onto the same local network; device commands still go across your LAN. Android ships as a signed APK. There is no App Store app; iOS can be built from source with Xcode and a free Apple ID."
+          "desc": "Die Android-app wys dieselfde toestelle in jou huis. Daar is geen iPhone-app in die App Store nie."
         },
         {
           "icon": "lock",
@@ -353,7 +341,7 @@ export const af = {
     "linksTitle": "Praktiese skakels"
   },
   "footer": {
-    "tagline": "Beheer jou hele slimhuis direk oor jou plaaslike netwerk — sonder enige verskaffer-vasbinding. Toestelopdragte bly op jou LAN.",
+    "tagline": "Bestuur jou huis van een plek. Opdragte gaan regstreeks na die toestelle oor die huisnetwerk.",
     "product": "Produk",
     "productLinks": [
       [
