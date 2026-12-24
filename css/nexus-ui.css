@@ -1973,6 +1973,8 @@ html.dark .nx-mob-jump button.is-active, html.dark .nx-mob-jump a.is-active {
     background: color-mix(in srgb, var(--nx-page, #ECE9FD) 90%, transparent);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
+  /* Ayarlar'ın gövdesi 16 px dolguludur; 20 px taşırmak sayfayı yana kaydırır. */
+  html.nx-mobile #settings-jump { margin: 0 -16px; padding: 8px 16px; }
   html.nx-mobile #discover-jump {
     position: sticky; top: 0; z-index: 35;
     margin: 0 -20px; padding: 8px 20px; box-sizing: border-box;
