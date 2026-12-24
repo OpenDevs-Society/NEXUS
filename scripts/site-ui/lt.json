@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Jūsų žinutė siunčiama tiesiai kūrėjams. Atsakome per 24 val.",
   "Your password has been updated and you are signed in.": "Jūsų slaptažodis atnaujintas ir jūs prisijungėte.",
   "Zero Cloud Dependency": "Jokios priklausomybės nuo debesies",
-  "e.g. Alex Morgan": "pvz., Jonas Jonaitis",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "tik per jūsų pačių Home Assistant serverį",
   "Read this page in Turkish:": "Skaitykite šį puslapį turkų kalba:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Visos versijos nemokamos, yra paruoštos Windows, Linux, macOS ir Android diegyklės. Parduotuvėje nėra iPhone programėlės. Komandos lieka namuose.",
   "New Device Request": "Prašyti įrenginio",
   "Added through Home Assistant": "Pridedami per Home Assistant",
-  "Verify file": "Patikrinti failą"
+  "Verify file": "Patikrinti failą",
+  "Full name": "Full name"
 }

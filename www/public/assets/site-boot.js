@@ -6,76 +6,38 @@ if(location.hostname==='enard52.github.io'){
 }
 (function(){
   try{
-    var L=location, p=L.pathname, isTrPage=(p==='/tr/'||p.indexOf('/tr/')!==-1);
-    var q=new URLSearchParams(L.search).get('lang');
+    var L=location, p=L.pathname, SITE=["en","tr","de","es","fr","pt-BR","ru","ar","it","ja","zh-Hans","nl","pl","uk","cs","sk","hu","ro","bg","el","sv","da","nb","fi","ko","zh-Hant","hi","bn","ur","fa","he","id","ms","vi","th","fil","sr","hr","sl","lt","lv","et","ca","eu","gl","is","ga","af","sw","ta","te","mr","gu","kn","ml","pa","ne","si","my","km","ka","hy","mn","sq","mk","bs","am","zu"];
+    var find=function(code){
+      var low=String(code||'').toLowerCase();
+      for(var i=0;i<SITE.length;i++){ if(SITE[i].toLowerCase()===low) return SITE[i]; }
+      return null;
+    };
+    var q=find(new URLSearchParams(L.search).get('lang'));
     if(q){
       try{localStorage.setItem('nx-lang',q);localStorage.setItem('nx-lang-manual','1');}catch(e){}
     }
-    var manual=false;
-    try{manual=localStorage.getItem('nx-lang-manual')==='1';}catch(e){}
-    var saved=null;
-    try{saved=localStorage.getItem('nx-lang');}catch(e){}
-
-    var COUNTRY_MAP={
-      TR:'tr',AZ:'tr',KZ:'tr',UZ:'tr',KG:'tr',TM:'tr',CY:'tr',
-      DE:'de',AT:'de',CH:'de',LI:'de',
-      FR:'fr',BE:'fr',MC:'fr',
-      ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',
-      IT:'it',SM:'it',VA:'it',
-      PT:'pt-BR',BR:'pt-BR',
-      RU:'ru',BY:'ru',UA:'uk',PL:'pl',CZ:'cs',SK:'sk',BG:'bg',
-      NL:'nl',SE:'sv',NO:'nb',DK:'da',FI:'fi',
-      JP:'ja',KR:'ko',CN:'zh-Hans',TW:'zh-Hant',HK:'zh-Hant',
-      SA:'ar',AE:'ar',EG:'ar',
-      US:'en',GB:'en',CA:'en',AU:'en',NZ:'en',IE:'en'
-    };
 
     var navLangs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]).filter(Boolean);
     var turkic=/^(tr|az|kk|uz|ky|tk|tt|ba|crh|gag)$/;
-    var home=false;
-    for(var i=0;i<navLangs.length;i++){
-      var bits=String(navLangs[i]).toLowerCase().replace('_','-').split('-');
-      if(turkic.test(bits[0])||bits.slice(1).some(function(b){return /^(tr|az|kz|uz|kg|tm)$/.test(b);})){home=true;break;}
-    }
-    if(home) document.documentElement.setAttribute('data-home-lang','tr');
-
-    var isProd=(location.hostname==='nexus-smarthome.pages.dev'||location.hostname==='enard52.github.io');
-
-    // IP / Ülke tabanlı dinamik tespit (Cloudflare /cdn-cgi/trace)
-    if(isProd && !manual && typeof fetch==='function'){
-      fetch('/cdn-cgi/trace', {cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-        var m=t.match(/\bloc=([A-Z]{2})\b/i);
-        if(!m||!m[1])return;
-        var cc=m[1].toUpperCase();
-        var detected=COUNTRY_MAP[cc]||'en';
-        var curLang='en';
-        var mPath=p.match(/^\/([a-zA-Z-]+)(\/|$)/);
-        if(mPath&&mPath[1]) curLang=mPath[1];
-        if(detected!==curLang){
-          try{localStorage.setItem('nx-lang',detected);}catch(e){}
-          var newPath=p;
-          if(curLang!=='en') newPath=p.replace(/^\/[a-zA-Z-]+/, '');
-          if(!newPath.startsWith('/')) newPath='/'+newPath;
-          if(newPath==='/index.html') newPath='/';
-          var dest=(detected==='en')?newPath:('/'+detected+(newPath==='/'?'/':newPath));
-          L.replace(dest+L.search+L.hash);
-        }
-      }).catch(function(){});
-    }
-
-    var targetLang=home?(saved||'tr'):'en';
-    if(isProd && manual){
-      if(targetLang==='tr'&&!isTrPage){
-        var rel=p;
-        while(rel.charAt(0)==='/')rel=rel.slice(1);
-        if(rel==='index.html')rel='';
-        L.replace('/tr/'+rel+L.search+L.hash);
-      }else if(targetLang==='en'&&isTrPage){
-        var rel=p.slice(3);
-        while(rel.charAt(0)==='/')rel=rel.slice(1);
-        if(rel==='index.html')rel='';
-        L.replace('/'+rel+L.search+L.hash);
+    var alias={pt:'pt-BR',zh:'zh-Hans','zh-cn':'zh-Hans','zh-sg':'zh-Hans','zh-tw':'zh-Hant','zh-hk':'zh-Hant','zh-mo':'zh-Hant',no:'nb',nn:'nb',tl:'fil',iw:'he','in':'id'};
+    var fromBrowser=function(){
+      for(var i=0;i<navLangs.length;i++){
+        var tag=String(navLangs[i]).toLowerCase().replace('_','-'), bits=tag.split('-');
+        var hit=find(tag)||find(alias[tag])||(bits.length>2&&find(bits[0]+'-'+bits[1]))||find(bits[0])||find(alias[bits[0]]);
+        if(hit) return hit;
+        if(turkic.test(bits[0])) return find('tr');
       }
+      return null;
+    };
+    var browserLang=fromBrowser();
+    if(browserLang==='tr') document.documentElement.setAttribute('data-home-lang','tr');
+
+    var isProd=(L.hostname==='nexus-smarthome.pages.dev'||L.hostname==='enard52.github.io');
+    if(isProd && !q && (p==='/'||p==='/index.html')){
+      var manual=false, saved=null;
+      try{manual=localStorage.getItem('nx-lang-manual')==='1';saved=find(localStorage.getItem('nx-lang'));}catch(e){}
+      var target=(manual&&saved)?saved:browserLang;
+      if(target&&target!=='en') L.replace('/'+target+'/'+L.search+L.hash);
     }
   }catch(e){}
   /* Scroll-reveal etiketi: ilk boyamadan ÖNCE eklenir (parlama olmasın). site.js

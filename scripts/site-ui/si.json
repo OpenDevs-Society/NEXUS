@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "ඔබේ පණිවිඩය කෙලින්ම සංවර්ධකයන්ට යවයි. පැය 24ක් ඇතුළත පිළිතුරු.",
   "Your password has been updated and you are signed in.": "ඔබේ මුරපදය යාවත්කාලීන කර ඇති අතර ඔබ පිවිස ඇත.",
   "Zero Cloud Dependency": "ක්ලවුඩ් පරායත්තතාව බිංදුවයි",
-  "e.g. Alex Morgan": "උදා. Alex Morgan",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "ඔබේම Home Assistant සේවාදායකය හරහා පමණි",
   "Read this page in Turkish:": "මෙම පිටුව තුර්කි භාෂාවෙන් කියවන්න:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "සියලු අනුවාද නොමිලේ; Windows, Linux, macOS සහ Android ස්ථාපක සූදානම්. වෙළඳසැලේ iPhone යෙදුමක් නැත. විධාන නිවසේම රැඳේ.",
   "New Device Request": "උපාංගයක් ඉල්ලන්න",
   "Added through Home Assistant": "Home Assistant හරහා එක් වන",
-  "Verify file": "ගොනුව පරීක්ෂා කරන්න"
+  "Verify file": "ගොනුව පරීක්ෂා කරන්න",
+  "Full name": "Full name"
 }

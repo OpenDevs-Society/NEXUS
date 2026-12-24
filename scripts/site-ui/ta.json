@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "உங்கள் செய்தி நேரடியாக உருவாக்குநர்களுக்கு அனுப்பப்படும். 24 மணி நேரத்திற்குள் பதில்.",
   "Your password has been updated and you are signed in.": "உங்கள் கடவுச்சொல் புதுப்பிக்கப்பட்டு நீங்கள் உள்நுழைந்துள்ளீர்கள்.",
   "Zero Cloud Dependency": "கிளவுட் சார்பு இல்லை",
-  "e.g. Alex Morgan": "எ.கா. அருண் குமார்",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "உங்கள் சொந்த Home Assistant சேவையகம் வழியாக மட்டுமே",
   "Read this page in Turkish:": "இந்தப் பக்கத்தை துருக்கிய மொழியில் படிக்கவும்:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "எல்லாப் பதிப்புகளும் இலவசம்; Windows, Linux, macOS, Android நிறுவிகள் தயார். கடையில் iPhone செயலி இல்லை. கட்டளைகள் வீட்டிலேயே இருக்கும்.",
   "New Device Request": "சாதனம் கோருக",
   "Added through Home Assistant": "Home Assistant வழியாகச் சேர்ப்பவை",
-  "Verify file": "கோப்பைச் சரிபார்"
+  "Verify file": "கோப்பைச் சரிபார்",
+  "Full name": "Full name"
 }

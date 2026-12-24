@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Mesajul tău ajunge direct la dezvoltatori. Răspundem în 24 de ore.",
   "Your password has been updated and you are signed in.": "Parola ta a fost actualizată și ești autentificat.",
   "Zero Cloud Dependency": "Zero dependență de cloud",
-  "e.g. Alex Morgan": "ex. Alex Morgan",
   "name@example.com": "nume@exemplu.com",
   "only through your own Home Assistant server": "doar prin propriul tău server Home Assistant",
   "Read this page in Turkish:": "Citește această pagină în turcă:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Toate versiunile sunt gratuite, cu instalatoare gata pentru Windows, Linux, macOS și Android. Nu există aplicație iPhone în magazin. Comenzile rămân acasă.",
   "New Device Request": "Cere un dispozitiv",
   "Added through Home Assistant": "Adăugate prin Home Assistant",
-  "Verify file": "Verifică fișierul"
+  "Verify file": "Verifică fișierul",
+  "Full name": "Full name"
 }

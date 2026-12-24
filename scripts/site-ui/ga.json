@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Seoltar do theachtaireacht go díreach chuig na forbróirí. Freagraí laistigh de 24 uair.",
   "Your password has been updated and you are signed in.": "Nuashonraíodh do focal faire agus tá tú sínithe isteach.",
   "Zero Cloud Dependency": "Gan Spleáchas Scamall",
-  "e.g. Alex Morgan": "m.sh. Alex Morgan",
   "name@example.com": "ainm@example.com",
   "only through your own Home Assistant server": "trí do fhreastalaí Home Assistant féin amháin",
   "Read this page in Turkish:": "Léigh an leathanach seo i dTurcais:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Tá gach leagan saor in aisce, le suiteálaithe réidh do Windows, Linux, macOS agus Android. Níl aip iPhone sa siopa. Fanann orduithe sa bhaile.",
   "New Device Request": "Iarr gléas",
   "Added through Home Assistant": "Curtha leis trí Home Assistant",
-  "Verify file": "Fíoraigh an comhad"
+  "Verify file": "Fíoraigh an comhad",
+  "Full name": "Full name"
 }

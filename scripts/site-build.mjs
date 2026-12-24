@@ -167,6 +167,7 @@ const BRAND_LOGOS = {
   wiz: `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#00A6D6"/><path d="M6 8l3 8 3-8 3 8 3-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
   lifx: `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#E5007D"/><path fill="#fff" d="M12 5a4.5 4.5 0 0 0-4.5 4.5c0 1.8 1.1 3.3 2.6 4v2.5a.9.9 0 0 0 .9.9h2a.9.9 0 0 0 .9-.9v-2.5c1.5-.7 2.6-2.2 2.6-4A4.5 4.5 0 0 0 12 5z"/></svg>`,
   govee: `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1B6EF3"/><path d="M16 8h-5a4 4 0 0 0 0 8h5v-4h-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+  nanoleaf: `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><path fill="#72BF44" d="M12 2.2c-1.1 0-2 .9-2 2v1.2C7.7 4.8 5.5 6.3 4.5 8.5l-1 .2c-1.2.2-1.9 1.4-1.5 2.5l.4 1.1c-.5 2.5.5 5.2 2.8 6.6l.3 1.1c.3 1.2 1.5 1.8 2.6 1.3l1-.5c2.4.6 5.1-.2 6.7-2.3l1.1-.2c1.2-.2 1.9-1.4 1.5-2.5l-.4-1.1c.5-2.5-.5-5.2-2.8-6.6l-.3-1.1c-.3-1.2-1.5-1.8-2.6-1.3l-1 .5z"/><circle cx="9" cy="9" r="1.25" fill="#fff"/><circle cx="14.5" cy="10.5" r="1.25" fill="#fff"/><circle cx="11.5" cy="15" r="1.25" fill="#fff"/></svg>`,
   matter: `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#4B5562"/><path d="M12 6v6m0 0l-5 3m5-3l5 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`,
   zigbee: `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#EB0443"/><path d="M7 8h10l-10 8h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
   wled: `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#E040FB"/><path fill="#fff" d="M12 4a5 5 0 0 0-5 5c0 1.95 1.12 3.64 2.76 4.47V16a1 1 0 0 0 1 1h2.48a1 1 0 0 0 1-1v-2.53A5 5 0 0 0 17 9a5 5 0 0 0-5-5zm-1.5 14h3v1.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75V18z"/></svg>`,
@@ -188,6 +189,17 @@ function getBrandLogo(name) {
     : n.includes('zigbee') ? siZigbee
     : n.includes('mqtt') ? siMqtt : null;
   if (official) return `<svg viewBox="0 0 24 24" class="brand-svg" aria-hidden="true"><path fill="#${official.hex}" d="${official.path}"/></svg>`;
+  // simple-icons bu üretici logolarını içermiyor; sitede tanımlı marka işaretlerini kullan.
+  const local = n.includes('matter') ? BRAND_LOGOS.matter
+    : n.includes('wled') ? BRAND_LOGOS.wled
+    : n.includes('sonoff') ? BRAND_LOGOS.sonoff
+    : n.includes('yeelight') ? BRAND_LOGOS.yeelight
+    : n === 'wiz' ? BRAND_LOGOS.wiz
+    : n.includes('govee') ? BRAND_LOGOS.govee
+    : n.includes('nanoleaf') ? BRAND_LOGOS.nanoleaf
+    : n.includes('wake-on-lan') ? BRAND_LOGOS.wol
+    : null;
+  if (local) return local;
   // Resmî vektör yoksa başka bir markanın logosunu andıran çizim gösterme.
   return icon('plug');
 }
@@ -3780,7 +3792,7 @@ function renderContactModal(c) {
     <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="${isTr ? 'Gönderiliyor…' : tx('Sending…')}">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">${isTr ? 'Adınız Soyadınız' : tx('Your Name')}</label>
-        <input type="text" id="nxContactName" class="nx-app-input" required placeholder="${isTr ? 'Örn. Can Demir' : tx('e.g. Alex Morgan')}" autocomplete="name">
+        <input type="text" id="nxContactName" class="nx-app-input" required placeholder="${isTr ? 'Ad ve soyad' : tx('Full name')}" autocomplete="name">
       </div>
       <div class="nx-auth-field-wrap">
         <label for="nxContactEmail" class="nx-field-label">${isTr ? 'E-posta Adresiniz (Yanıt bu adrese iletilecektir)' : tx('Your Email (We will reply here)')}</label>

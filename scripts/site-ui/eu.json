@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Zure mezua zuzenean garatzaileei bidaltzen zaie. Erantzuna 24 orduko epean.",
   "Your password has been updated and you are signed in.": "Zure pasahitza eguneratu da eta saioa hasi duzu.",
   "Zero Cloud Dependency": "Hodeiarekiko menpekotasunik ez",
-  "e.g. Alex Morgan": "adib. Alex Morgan",
   "name@example.com": "izena@adibidea.eus",
   "only through your own Home Assistant server": "zure Home Assistant zerbitzariaren bidez soilik",
   "Read this page in Turkish:": "Irakurri orri hau turkieraz:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Bertsio guztiak doakoak dira, Windows, Linux, macOS eta Androiderako instalatzaileekin. Dendan ez dago iPhone aplikaziorik. Aginduak etxean geratzen dira.",
   "New Device Request": "Eskatu gailu bat",
   "Added through Home Assistant": "Home Assistant bidez gehitzen dira",
-  "Verify file": "Egiaztatu fitxategia"
+  "Verify file": "Egiaztatu fitxategia",
+  "Full name": "Full name"
 }

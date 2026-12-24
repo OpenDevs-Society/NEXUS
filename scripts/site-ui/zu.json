@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Umlayezo wakho uthunyelwa ngqo kubathuthukisi. Izimpendulo ngaphakathi kwamahora angama-24.",
   "Your password has been updated and you are signed in.": "Iphasiwedi yakho ibuyekeziwe futhi sewungenile.",
   "Zero Cloud Dependency": "Akukho ukuncika efwini",
-  "e.g. Alex Morgan": "isb. Sipho Dlamini",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "kuphela ngesiphakeli sakho se-Home Assistant",
   "Read this page in Turkish:": "Funda leli khasi ngesiThekishi:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Zonke izinguqulo zimahhala, nezifaki ezilungele i-Windows, Linux, macOS ne-Android. Ayikho i-app ye-iPhone esitolo. Imiyalo ihlala ekhaya.",
   "New Device Request": "Cela idivayisi",
   "Added through Home Assistant": "Kungezwa nge-Home Assistant",
-  "Verify file": "Qinisekisa ifayela"
+  "Verify file": "Qinisekisa ifayela",
+  "Full name": "Full name"
 }

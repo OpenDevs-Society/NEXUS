@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Ihre Nachricht geht direkt an die Entwickler. Antwort innerhalb von 24 Stunden.",
   "Your password has been updated and you are signed in.": "Ihr Passwort wurde aktualisiert und Sie sind angemeldet.",
   "Zero Cloud Dependency": "Keine Cloud-Abhängigkeit",
-  "e.g. Alex Morgan": "z. B. Alex Morgan",
   "name@example.com": "name@beispiel.de",
   "only through your own Home Assistant server": "nur über Ihren eigenen Home-Assistant-Server",
   "Read this page in Turkish:": "Diese Seite auf Türkisch lesen:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Alle Versionen sind kostenlos, mit fertigen Installationen für Windows, Linux, macOS und Android. Eine iPhone-App im Store gibt es nicht. Gerätebefehle bleiben zu Hause.",
   "New Device Request": "Neues Gerät anfragen",
   "Added through Home Assistant": "Über Home Assistant hinzugefügt",
-  "Verify file": "Datei prüfen"
+  "Verify file": "Datei prüfen",
+  "Full name": "Full name"
 }

@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Ձեր հաղորդագրությունն ուղարկվում է ուղիղ մշակողներին։ Պատասխան՝ 24 ժամվա ընթացքում։",
   "Your password has been updated and you are signed in.": "Ձեր գաղտնաբառը թարմացվեց, և դուք մուտք եք գործել։",
   "Zero Cloud Dependency": "Զրո կախվածություն ամպից",
-  "e.g. Alex Morgan": "օր․ Ալեքս Մորգան",
   "name@example.com": "anun@example.com",
   "only through your own Home Assistant server": "միայն ձեր սեփական Home Assistant սերվերի միջոցով",
   "Read this page in Turkish:": "Կարդացեք այս էջը թուրքերեն:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Բոլոր տարբերակներն անվճար են՝ պատրաստի տեղադրիչներով Windows-ի, Linux-ի, macOS-ի և Android-ի համար։ Խանութում iPhone հավելված չկա։ Հրամանները մնում են տանը։",
   "New Device Request": "Սարքի հայտ",
   "Added through Home Assistant": "Ավելացվում են Home Assistant-ով",
-  "Verify file": "Ստուգել ֆայլը"
+  "Verify file": "Ստուգել ֆայլը",
+  "Full name": "Full name"
 }

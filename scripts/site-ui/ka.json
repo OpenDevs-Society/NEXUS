@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "თქვენი შეტყობინება პირდაპირ დეველოპერებს ეგზავნება. პასუხი 24 საათში.",
   "Your password has been updated and you are signed in.": "თქვენი პაროლი განახლდა და თქვენ შესული ხართ.",
   "Zero Cloud Dependency": "ღრუბელზე ნულოვანი დამოკიდებულება",
-  "e.g. Alex Morgan": "მაგ., გიორგი ბერიძე",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "მხოლოდ თქვენი საკუთარი Home Assistant სერვერის გავლით",
   "Read this page in Turkish:": "წაიკითხეთ ეს გვერდი თურქულად:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "ყველა ვერსია უფასოა, მზად არის ინსტალატორები Windows, Linux, macOS და Android-ისთვის. მაღაზიაში iPhone აპი არ არის. ბრძანებები სახლში რჩება.",
   "New Device Request": "მოწყობილობის მოთხოვნა",
   "Added through Home Assistant": "ემატება Home Assistant-ით",
-  "Verify file": "ფაილის შემოწმება"
+  "Verify file": "ფაილის შემოწმება",
+  "Full name": "Full name"
 }

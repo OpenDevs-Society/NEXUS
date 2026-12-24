@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Таны мессеж хөгжүүлэгчид рүү шууд очно. 24 цагийн дотор хариулна.",
   "Your password has been updated and you are signed in.": "Таны нууц үг шинэчлэгдэж, та нэвтэрлээ.",
   "Zero Cloud Dependency": "Үүлнээс огт хамааралгүй",
-  "e.g. Alex Morgan": "жишээ нь Бат-Эрдэнэ",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "зөвхөн өөрийн Home Assistant серверээр дамжуулан",
   "Read this page in Turkish:": "Энэ хуудсыг турк хэлээр унших:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Бүх хувилбар үнэгүй; Windows, Linux, macOS, Android суулгагч бэлэн. Дэлгүүрт iPhone апп байхгүй. Тушаал гэртээ үлдэнэ.",
   "New Device Request": "Төхөөрөмж хүсэх",
   "Added through Home Assistant": "Home Assistant-аар нэмэгддэг",
-  "Verify file": "Файл шалгах"
+  "Verify file": "Файл шалгах",
+  "Full name": "Full name"
 }

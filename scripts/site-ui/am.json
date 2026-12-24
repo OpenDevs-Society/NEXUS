@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "መልዕክትዎ በቀጥታ ወደ ገንቢዎች ይላካል። በ24 ሰዓት ውስጥ መልስ እንሰጣለን።",
   "Your password has been updated and you are signed in.": "የይለፍ ቃልዎ ተዘምኗል እና ገብተዋል።",
   "Zero Cloud Dependency": "ከደመና ጋር ዜሮ ጥገኝነት",
-  "e.g. Alex Morgan": "ለምሳሌ አበበ ከበደ",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "በራስዎ Home Assistant አገልጋይ ብቻ",
   "Read this page in Turkish:": "ይህን ገጽ በቱርክኛ ያንብቡ:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "ሁሉም ስሪቶች ነፃ ናቸው፤ ለ Windows፣ Linux፣ macOS እና Android መጫኛዎች ተዘጋጅተዋል። በመደብሩ የ iPhone መተግበሪያ የለም። ትዕዛዞች በቤት ይቆያሉ።",
   "New Device Request": "መሣሪያ ይጠይቁ",
   "Added through Home Assistant": "በ Home Assistant የሚጨመሩ",
-  "Verify file": "ፋይሉን ያረጋግጡ"
+  "Verify file": "ፋይሉን ያረጋግጡ",
+  "Full name": "Full name"
 }

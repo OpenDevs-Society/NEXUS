@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Sinu sõnum saadetakse otse arendajatele. Vastus 24 tunni jooksul.",
   "Your password has been updated and you are signed in.": "Sinu parool on uuendatud ja oled sisse logitud.",
   "Zero Cloud Dependency": "Null pilvesõltuvust",
-  "e.g. Alex Morgan": "nt Alex Morgan",
   "name@example.com": "nimi@naide.ee",
   "only through your own Home Assistant server": "ainult sinu enda Home Assistant serveri kaudu",
   "Read this page in Turkish:": "Loe seda lehte türgi keeles:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Kõik versioonid on tasuta, valmis paigaldajad Windowsile, Linuxile, macOS-ile ja Androidile. Poes iPhone’i rakendust pole. Käsud jäävad koju.",
   "New Device Request": "Küsi seadet",
   "Added through Home Assistant": "Lisatakse Home Assistanti kaudu",
-  "Verify file": "Kontrolli faili"
+  "Verify file": "Kontrolli faili",
+  "Full name": "Full name"
 }

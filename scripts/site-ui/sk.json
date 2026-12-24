@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Vaša správa ide priamo vývojárom. Odpovedáme do 24 hodín.",
   "Your password has been updated and you are signed in.": "Vaše heslo bolo aktualizované a ste prihlásený.",
   "Zero Cloud Dependency": "Nulová závislosť od cloudu",
-  "e.g. Alex Morgan": "napr. Alex Morgan",
   "name@example.com": "meno@priklad.sk",
   "only through your own Home Assistant server": "len cez váš vlastný server Home Assistant",
   "Read this page in Turkish:": "Prečítajte si túto stránku v turečtine:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Všetky verzie sú zadarmo, s hotovými inštalátormi pre Windows, Linux, macOS a Android. Aplikácia pre iPhone v obchode nie je. Príkazy zostávajú doma.",
   "New Device Request": "Požiadať o zariadenie",
   "Added through Home Assistant": "Pridané cez Home Assistant",
-  "Verify file": "Overiť súbor"
+  "Verify file": "Overiť súbor",
+  "Full name": "Full name"
 }

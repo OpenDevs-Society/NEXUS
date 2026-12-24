@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Jou boodskap word direk na die ontwikkelaars gestuur. Antwoord binne 24 uur.",
   "Your password has been updated and you are signed in.": "Jou wagwoord is opgedateer en jy is ingeteken.",
   "Zero Cloud Dependency": "Geen wolkafhanklikheid",
-  "e.g. Alex Morgan": "bv. Alex Morgan",
   "name@example.com": "naam@voorbeeld.com",
   "only through your own Home Assistant server": "slegs deur jou eie Home Assistant-bediener",
   "Read this page in Turkish:": "Lees hierdie bladsy in Turks:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Alle weergawes is gratis, met gereed installeerders vir Windows, Linux, macOS en Android. Daar is geen iPhone-app in die winkel nie. Opdragte bly tuis.",
   "New Device Request": "Versoek ’n toestel",
   "Added through Home Assistant": "Bygevoeg deur Home Assistant",
-  "Verify file": "Verifieer lêer"
+  "Verify file": "Verifieer lêer",
+  "Full name": "Full name"
 }

@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Tin nhắn của bạn được gửi thẳng đến các nhà phát triển. Phản hồi trong vòng 24 giờ.",
   "Your password has been updated and you are signed in.": "Mật khẩu của bạn đã được cập nhật và bạn đã đăng nhập.",
   "Zero Cloud Dependency": "Không phụ thuộc đám mây",
-  "e.g. Alex Morgan": "ví dụ: Nguyễn Minh Anh",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "chỉ thông qua máy chủ Home Assistant của riêng bạn",
   "Read this page in Turkish:": "Đọc trang này bằng tiếng Thổ Nhĩ Kỳ:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Mọi bản đều miễn phí, có sẵn bộ cài cho Windows, Linux, macOS và Android. Cửa hàng không có ứng dụng iPhone. Lệnh ở lại trong nhà.",
   "New Device Request": "Yêu cầu thiết bị",
   "Added through Home Assistant": "Thêm qua Home Assistant",
-  "Verify file": "Kiểm tra tệp"
+  "Verify file": "Kiểm tra tệp",
+  "Full name": "Full name"
 }

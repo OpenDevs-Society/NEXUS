@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Direktang ipinapadala ang iyong mensahe sa mga developer. Sagot sa loob ng 24 oras.",
   "Your password has been updated and you are signed in.": "Na-update na ang iyong password at naka-sign in ka na.",
   "Zero Cloud Dependency": "Walang Pag-asa sa Cloud",
-  "e.g. Alex Morgan": "hal. Alex Morgan",
   "name@example.com": "pangalan@halimbawa.com",
   "only through your own Home Assistant server": "sa pamamagitan lamang ng sarili mong Home Assistant server",
   "Read this page in Turkish:": "Basahin ang pahinang ito sa Turkish:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Libre ang lahat ng bersyon, may handang installer para sa Windows, Linux, macOS at Android. Walang iPhone app sa store. Nananatili sa bahay ang utos.",
   "New Device Request": "Humiling ng device",
   "Added through Home Assistant": "Idinadagdag sa Home Assistant",
-  "Verify file": "Suriin ang file"
+  "Verify file": "Suriin ang file",
+  "Full name": "Full name"
 }

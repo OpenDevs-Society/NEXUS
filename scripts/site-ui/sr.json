@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Ваша порука иде директно програмерима. Одговор у року од 24 сата.",
   "Your password has been updated and you are signed in.": "Ваша лозинка је ажурирана и пријављени сте.",
   "Zero Cloud Dependency": "Без зависности од облака",
-  "e.g. Alex Morgan": "нпр. Алекса Марковић",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "само преко вашег Home Assistant сервера",
   "Read this page in Turkish:": "Прочитајте ову страницу на турском:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Све верзије су бесплатне, са готовим инсталацијама за Windows, Linux, macOS и Android. У продавници нема апликације за iPhone. Команде остају код куће.",
   "New Device Request": "Затражи уређај",
   "Added through Home Assistant": "Додају се преко Home Assistant-а",
-  "Verify file": "Провери датотеку"
+  "Verify file": "Провери датотеку",
+  "Full name": "Full name"
 }

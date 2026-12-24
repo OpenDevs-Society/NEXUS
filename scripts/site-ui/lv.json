@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Jūsu ziņa tiek nosūtīta tieši izstrādātājiem. Atbilde 24 stundu laikā.",
   "Your password has been updated and you are signed in.": "Jūsu parole ir atjaunināta, un jūs esat pieteicies.",
   "Zero Cloud Dependency": "Nulle atkarības no mākoņa",
-  "e.g. Alex Morgan": "piem., Jānis Bērziņš",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "tikai caur jūsu paša Home Assistant serveri",
   "Read this page in Turkish:": "Lasiet šo lapu turku valodā:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Visas versijas ir bez maksas, ir gatavi Windows, Linux, macOS un Android instalētāji. Veikalā nav iPhone lietotnes. Komandas paliek mājās.",
   "New Device Request": "Pieprasīt ierīci",
   "Added through Home Assistant": "Pievieno caur Home Assistant",
-  "Verify file": "Pārbaudīt failu"
+  "Verify file": "Pārbaudīt failu",
+  "Full name": "Full name"
 }

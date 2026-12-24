@@ -19,6 +19,7 @@ function nxFilterLangMenu(d, q){
   var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
   if(clr)clr.hidden=!term;
   if(!list)return;
+  list.classList.toggle('searching',!!term);
   var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
   for(var i=0;i<total;i++){
     var b=btns[i],hay=b.getAttribute('data-q')||b.textContent.toLowerCase();
@@ -39,7 +40,7 @@ document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
   document.documentElement.classList.toggle('nx-lang-open',!!d.open);
   var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
-  if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
+  if(!d.open){d.classList.remove('show-all');if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
   if(m){
     if(innerWidth<=600){
       m.style.setProperty('--lang-shift','0px');
@@ -69,6 +70,12 @@ document.addEventListener('click',function(ev){
   if(clr){
     var sw=clr.closest('.lang-switch'),inp=sw&&sw.querySelector('.lang-search');
     if(inp){inp.value='';nxFilterLangMenu(sw,'');inp.focus();}
+    return;
+  }
+  var more=ev.target.closest?ev.target.closest('.lang-more'):null;
+  if(more){
+    var swm=more.closest('.lang-switch');
+    if(swm){swm.classList.add('show-all');var nxt=swm.querySelector('.lang-rest .lang-btn');if(nxt)try{nxt.focus({preventScroll:true})}catch(e){}}
     return;
   }
   var cls=ev.target.closest?ev.target.closest('.lang-close,.lang-backdrop'):null;
@@ -1095,7 +1102,7 @@ function nxSignOut(){
 // Rakamlar ve indirim oranı build'de PRICES'tan enjekte edilir (tek kaynak cloud-sync.js);
 // elle yazılan fiyatlar zam geldiğinde yalan söylüyordu. site.js tek dosya olduğu için
 // para birimi sayfanın dilinden seçilir (TR → TL, diğerleri → USD; cloud-sync.js de öyle yapıyor).
-var NX_BILLING = {"tr":{"price":{"monthly":"₺499,99","yearly":"₺3.999,99","perMonthOfYear":"₺333,33"},"save":33},"en":{"price":{"monthly":"$11.99","yearly":"$89.99","perMonthOfYear":"$7.50"},"save":37}};
+var NX_BILLING = {"tr":{"price":{"monthly":"₺499,99","yearly":"₺3.999,99","perMonthOfYear":"₺333,33","familyYearly":"₺5.999,99"},"save":33},"en":{"price":{"monthly":"$11.99","yearly":"$89.99","perMonthOfYear":"$7.50","familyYearly":"$134.99"},"save":37}};
 function nxSetBilling(period){
   var isYearly=period==='yearly';
   var btnM=document.getElementById('billingMonthly');
@@ -1569,7 +1576,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // İndirme: GitHub sürümü kaynak sürümüne yetişmişse oradan, değilse geçici kayıttan.
   // Etiket yine açılınca (Actions) latest bağlantıları kendiliğinden kullanılır.
-  var NX_VER="1.0.67";
+  var NX_VER="1.0.75";
   function nxVerLess(a,b){
     var pa=String(a).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;});
     var pb=String(b).replace(/^v/,'').split('.').map(function(n){return parseInt(n,10)||0;});

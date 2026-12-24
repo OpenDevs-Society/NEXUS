@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "پیام شما مستقیماً برای توسعه‌دهندگان ارسال می‌شود. پاسخ ظرف ۲۴ ساعت.",
   "Your password has been updated and you are signed in.": "گذرواژه شما به‌روز شد و وارد شده‌اید.",
   "Zero Cloud Dependency": "بدون وابستگی به ابر",
-  "e.g. Alex Morgan": "مثلاً علی احمدی",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "فقط از طریق سرور Home Assistant خودتان",
   "Read this page in Turkish:": "این صفحه را به ترکی بخوانید:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "همه نسخه‌ها رایگان‌اند و نصب‌کننده آماده برای Windows، Linux، macOS و Android دارند. برنامه iPhone در فروشگاه نیست. فرمان‌ها در خانه می‌مانند.",
   "New Device Request": "درخواست دستگاه",
   "Added through Home Assistant": "از راه Home Assistant افزوده می‌شود",
-  "Verify file": "بررسی فایل"
+  "Verify file": "بررسی فایل",
+  "Full name": "Full name"
 }

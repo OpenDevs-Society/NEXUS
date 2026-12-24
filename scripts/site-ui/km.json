@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "សាររបស់អ្នកត្រូវបានផ្ញើដោយផ្ទាល់ទៅអ្នកអភិវឌ្ឍន៍។ ឆ្លើយតបក្នុងរយៈពេល ២៤ម៉ោង។",
   "Your password has been updated and you are signed in.": "ពាក្យសម្ងាត់របស់អ្នកត្រូវបានធ្វើបច្ចុប្បន្នភាព ហើយអ្នកបានចូលរួចរាល់។",
   "Zero Cloud Dependency": "មិនពឹងលើ Cloud សោះ",
-  "e.g. Alex Morgan": "ឧ. សុខា ចាន់",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "តែតាមរយៈម៉ាស៊ីនមេ Home Assistant របស់អ្នកផ្ទាល់ប៉ុណ្ណោះ",
   "Read this page in Turkish:": "អានទំព័រនេះជាភាសាទួរគី:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "គ្រប់កំណែឥតគិតថ្លៃ មានកម្មវិធីដំឡើងសម្រាប់ Windows, Linux, macOS និង Android។ គ្មានកម្មវិធី iPhone ក្នុងហាងទេ។ ពាក្យបញ្ជានៅក្នុងផ្ទះ។",
   "New Device Request": "ស្នើសុំឧបករណ៍",
   "Added through Home Assistant": "បន្ថែមតាម Home Assistant",
-  "Verify file": "ផ្ទៀងផ្ទាត់ឯកសារ"
+  "Verify file": "ផ្ទៀងផ្ទាត់ឯកសារ",
+  "Full name": "Full name"
 }

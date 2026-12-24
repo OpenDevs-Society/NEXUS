@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "ನಿಮ್ಮ ಸಂದೇಶ ನೇರವಾಗಿ ಡೆವಲಪರ್‌ಗಳಿಗೆ ಹೋಗುತ್ತದೆ. 24 ಗಂಟೆಗಳಲ್ಲಿ ಉತ್ತರ.",
   "Your password has been updated and you are signed in.": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಲಾಗಿದೆ ಮತ್ತು ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.",
   "Zero Cloud Dependency": "ಕ್ಲೌಡ್ ಮೇಲೆ ಶೂನ್ಯ ಅವಲಂಬನೆ",
-  "e.g. Alex Morgan": "ಉದಾ. ಅರುಣ್ ಕುಮಾರ್",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "ನಿಮ್ಮ ಸ್ವಂತ Home Assistant ಸರ್ವರ್ ಮೂಲಕ ಮಾತ್ರ",
   "Read this page in Turkish:": "ಈ ಪುಟವನ್ನು ಟರ್ಕಿಶ್ ಭಾಷೆಯಲ್ಲಿ ಓದಿ:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "ಎಲ್ಲ ಆವೃತ್ತಿಗಳು ಉಚಿತ; Windows, Linux, macOS, Android ಇನ್‌ಸ್ಟಾಲರ್‌ಗಳು ಸಿದ್ಧ. ಸ್ಟೋರ್‌ನಲ್ಲಿ iPhone ಆ್ಯಪ್ ಇಲ್ಲ. ಆದೇಶಗಳು ಮನೆಯಲ್ಲೇ ಇರುತ್ತವೆ.",
   "New Device Request": "ಸಾಧನ ಕೋರಿ",
   "Added through Home Assistant": "Home Assistant ಮೂಲಕ ಸೇರುವವು",
-  "Verify file": "ಫೈಲ್ ಪರಿಶೀಲಿಸಿ"
+  "Verify file": "ಫೈಲ್ ಪರಿಶೀಲಿಸಿ",
+  "Full name": "Full name"
 }

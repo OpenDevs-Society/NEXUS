@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Az üzeneted közvetlenül a fejlesztőkhöz kerül. Válasz 24 órán belül.",
   "Your password has been updated and you are signed in.": "A jelszavad frissült, és be vagy jelentkezve.",
   "Zero Cloud Dependency": "Nulla felhőfüggőség",
-  "e.g. Alex Morgan": "pl. Kovács Anna",
   "name@example.com": "nev@example.com",
   "only through your own Home Assistant server": "csak a saját Home Assistant szervereden keresztül",
   "Read this page in Turkish:": "Olvasd el ezt az oldalt törökül:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Minden változat ingyenes, kész telepítővel Windows, Linux, macOS és Android rendszerre. Az áruházban nincs iPhone alkalmazás. A parancsok otthon maradnak.",
   "New Device Request": "Eszköz kérése",
   "Added through Home Assistant": "Home Assistanton keresztül",
-  "Verify file": "Fájl ellenőrzése"
+  "Verify file": "Fájl ellenőrzése",
+  "Full name": "Full name"
 }

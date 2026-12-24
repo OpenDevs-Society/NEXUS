@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "আপনার বার্তা সরাসরি ডেভেলপারদের কাছে যায়। ২৪ ঘণ্টার মধ্যে উত্তর।",
   "Your password has been updated and you are signed in.": "আপনার পাসওয়ার্ড আপডেট হয়েছে এবং আপনি সাইন ইন করেছেন।",
   "Zero Cloud Dependency": "ক্লাউডের ওপর শূন্য নির্ভরতা",
-  "e.g. Alex Morgan": "যেমন: রহিম উদ্দিন",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "শুধু আপনার নিজের Home Assistant সার্ভারের মাধ্যমে",
   "Read this page in Turkish:": "এই পৃষ্ঠাটি তুর্কি ভাষায় পড়ুন:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "সব সংস্করণ বিনামূল্যে, Windows, Linux, macOS ও Android-এর তৈরি ইনস্টলার আছে। স্টোরে iPhone অ্যাপ নেই। নির্দেশ বাড়িতেই থাকে।",
   "New Device Request": "ডিভাইসের অনুরোধ",
   "Added through Home Assistant": "Home Assistant দিয়ে যোগ হয়",
-  "Verify file": "ফাইল যাচাই করুন"
+  "Verify file": "ফাইল যাচাই করুন",
+  "Full name": "Full name"
 }

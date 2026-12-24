@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "你的消息将直接发送给开发者，24 小时内回复。",
   "Your password has been updated and you are signed in.": "你的密码已更新，并已登录。",
   "Zero Cloud Dependency": "零云依赖",
-  "e.g. Alex Morgan": "例如：张伟",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "仅通过你自己的 Home Assistant 服务器",
   "Read this page in Turkish:": "用土耳其语阅读此页面:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "所有版本免费，提供 Windows、Linux、macOS 和 Android 安装包。应用商店中没有 iPhone 应用。设备指令留在家里。",
   "New Device Request": "申请支持设备",
   "Added through Home Assistant": "通过 Home Assistant 添加",
-  "Verify file": "校验文件"
+  "Verify file": "校验文件",
+  "Full name": "Full name"
 }

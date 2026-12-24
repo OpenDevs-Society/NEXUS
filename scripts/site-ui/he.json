@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "ההודעה נשלחת ישירות למפתחים. מענה תוך 24 שעות.",
   "Your password has been updated and you are signed in.": "הסיסמה עודכנה ואתם מחוברים.",
   "Zero Cloud Dependency": "אפס תלות בענן",
-  "e.g. Alex Morgan": "לדוגמה: Alex Morgan",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "רק דרך שרת Home Assistant שלכם",
   "Read this page in Turkish:": "קראו את הדף הזה בטורקית:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "כל הגרסאות בחינם, עם התקנות מוכנות ל-Windows, Linux, macOS ו-Android. אין אפליקציית iPhone בחנות. הפקודות נשארות בבית.",
   "New Device Request": "בקשת מכשיר",
   "Added through Home Assistant": "מתווספים דרך Home Assistant",
-  "Verify file": "אימות הקובץ"
+  "Verify file": "אימות הקובץ",
+  "Full name": "Full name"
 }

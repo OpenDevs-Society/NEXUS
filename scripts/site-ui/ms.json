@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Mesej anda dihantar terus kepada pembangun. Balasan dalam masa 24 jam.",
   "Your password has been updated and you are signed in.": "Kata laluan anda telah dikemas kini dan anda telah log masuk.",
   "Zero Cloud Dependency": "Tiada Kebergantungan Awan",
-  "e.g. Alex Morgan": "cth. Ahmad Razak",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "hanya melalui pelayan Home Assistant anda sendiri",
   "Read this page in Turkish:": "Baca halaman ini dalam bahasa Turki:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Semua versi percuma, dengan pemasang sedia untuk Windows, Linux, macOS dan Android. Tiada aplikasi iPhone di gedung. Arahan kekal di rumah.",
   "New Device Request": "Minta peranti",
   "Added through Home Assistant": "Ditambah melalui Home Assistant",
-  "Verify file": "Sahkan fail"
+  "Verify file": "Sahkan fail",
+  "Full name": "Full name"
 }

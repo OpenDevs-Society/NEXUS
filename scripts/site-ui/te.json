@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "మీ సందేశం నేరుగా డెవలపర్లకు పంపబడుతుంది. 24 గంటల్లో సమాధానం.",
   "Your password has been updated and you are signed in.": "మీ పాస్‌వర్డ్ నవీకరించబడింది మరియు మీరు సైన్ ఇన్ అయ్యారు.",
   "Zero Cloud Dependency": "క్లౌడ్ ఆధారపడటం లేదు",
-  "e.g. Alex Morgan": "ఉదా. రవి కుమార్",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "మీ సొంత Home Assistant సర్వర్ ద్వారా మాత్రమే",
   "Read this page in Turkish:": "ఈ పేజీని టర్కిష్ భాషలో చదవండి:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "అన్ని వెర్షన్లు ఉచితం; Windows, Linux, macOS, Android ఇన్‌స్టాలర్లు సిద్ధం. స్టోర్‌లో iPhone యాప్ లేదు. ఆదేశాలు ఇంట్లోనే ఉంటాయి.",
   "New Device Request": "పరికరం కోరండి",
   "Added through Home Assistant": "Home Assistant ద్వారా చేర్చేవి",
-  "Verify file": "ఫైల్ తనిఖీ చేయండి"
+  "Verify file": "ఫైల్ తనిఖీ చేయండి",
+  "Full name": "Full name"
 }

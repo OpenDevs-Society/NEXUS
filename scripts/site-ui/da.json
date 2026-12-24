@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Din besked sendes direkte til udviklerne. Svar inden for 24 timer.",
   "Your password has been updated and you are signed in.": "Din adgangskode er opdateret, og du er logget ind.",
   "Zero Cloud Dependency": "Ingen cloudafhængighed",
-  "e.g. Alex Morgan": "f.eks. Alex Morgan",
   "name@example.com": "navn@eksempel.dk",
   "only through your own Home Assistant server": "kun via din egen Home Assistant-server",
   "Read this page in Turkish:": "Læs denne side på tyrkisk:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Alle versioner er gratis, med færdige installationer til Windows, Linux, macOS og Android. Der er ingen iPhone-app i butikken. Kommandoer bliver hjemme.",
   "New Device Request": "Ønsk en enhed",
   "Added through Home Assistant": "Tilføjes via Home Assistant",
-  "Verify file": "Kontrollér filen"
+  "Verify file": "Kontrollér filen",
+  "Full name": "Full name"
 }

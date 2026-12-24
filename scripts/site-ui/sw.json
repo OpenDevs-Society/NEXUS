@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Ujumbe wako hutumwa moja kwa moja kwa watengenezaji. Majibu ndani ya saa 24.",
   "Your password has been updated and you are signed in.": "Nenosiri lako limesasishwa na umeingia.",
   "Zero Cloud Dependency": "Bila kutegemea wingu",
-  "e.g. Alex Morgan": "mfano: Amina Juma",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "kupitia seva yako mwenyewe ya Home Assistant pekee",
   "Read this page in Turkish:": "Soma ukurasa huu kwa Kituruki:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Matoleo yote ni bure, yenye visakinishi vya Windows, Linux, macOS na Android. Hakuna programu ya iPhone dukani. Amri hubaki nyumbani.",
   "New Device Request": "Omba kifaa",
   "Added through Home Assistant": "Huongezwa kupitia Home Assistant",
-  "Verify file": "Thibitisha faili"
+  "Verify file": "Thibitisha faili",
+  "Full name": "Full name"
 }

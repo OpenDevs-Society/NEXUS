@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "သင့်စာကို ဆော့ဖ်ဝဲရေးသူများထံ တိုက်ရိုက်ပို့သည်။ ၂၄ နာရီအတွင်း ပြန်ကြားမည်။",
   "Your password has been updated and you are signed in.": "သင့်စကားဝှက်ကို အပ်ဒိတ်လုပ်ပြီး လက်မှတ်ထိုးဝင်ပြီးပါပြီ။",
   "Zero Cloud Dependency": "Cloud အပေါ် မမှီခိုမှု လုံးဝမရှိ",
-  "e.g. Alex Morgan": "ဥပမာ မောင်မောင်",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "သင့်ကိုယ်ပိုင် Home Assistant ဆာဗာမှတစ်ဆင့်သာ",
   "Read this page in Turkish:": "ဤစာမျက်နှာကို တူရကီဘာသာဖြင့် ဖတ်ပါ:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "ဗားရှင်းအားလုံး အခမဲ့ဖြစ်ပြီး Windows၊ Linux၊ macOS၊ Android အတွက် ထည့်သွင်းဖိုင် အသင့်ရှိပါသည်။ စတိုးတွင် iPhone အက်ပ်မရှိပါ။ အမိန့်များ အိမ်တွင်ပင် ရှိပါသည်။",
   "New Device Request": "ကိရိယာ တောင်းဆိုရန်",
   "Added through Home Assistant": "Home Assistant မှ ထည့်သည်များ",
-  "Verify file": "ဖိုင်စစ်ဆေးရန်"
+  "Verify file": "ဖိုင်စစ်ဆေးရန်",
+  "Full name": "Full name"
 }

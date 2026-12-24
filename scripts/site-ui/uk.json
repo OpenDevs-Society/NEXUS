@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Ваше повідомлення надходить безпосередньо розробникам. Відповідь протягом 24 годин.",
   "Your password has been updated and you are signed in.": "Ваш пароль оновлено, і ви увійшли.",
   "Zero Cloud Dependency": "Жодної залежності від хмари",
-  "e.g. Alex Morgan": "напр., Олексій Мороз",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "лише через ваш власний сервер Home Assistant",
   "Read this page in Turkish:": "Читайте цю сторінку турецькою:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Усі версії безкоштовні, є готові інсталятори для Windows, Linux, macOS та Android. Застосунку для iPhone в магазині немає. Команди лишаються вдома.",
   "New Device Request": "Запитати пристрій",
   "Added through Home Assistant": "Додаються через Home Assistant",
-  "Verify file": "Перевірити файл"
+  "Verify file": "Перевірити файл",
+  "Full name": "Full name"
 }

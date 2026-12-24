@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "メッセージは開発者に直接届きます。24時間以内に返信します。",
   "Your password has been updated and you are signed in.": "パスワードを更新し、サインインしました。",
   "Zero Cloud Dependency": "クラウド依存ゼロ",
-  "e.g. Alex Morgan": "例: 山田 太郎",
   "name@example.com": "name@example.com",
   "only through your own Home Assistant server": "ご自身のHome Assistantサーバー経由のみ",
   "Read this page in Turkish:": "このページをトルコ語で読む:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "全版が無料で、Windows・Linux・macOS・Android用のインストーラーがあります。ストアにiPhoneアプリはありません。命令は家の中にとどまります。",
   "New Device Request": "機器をリクエスト",
   "Added through Home Assistant": "Home Assistant経由で追加",
-  "Verify file": "ファイルを確認"
+  "Verify file": "ファイルを確認",
+  "Full name": "Full name"
 }

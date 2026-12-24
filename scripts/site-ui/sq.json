@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Mesazhi juaj i dërgohet drejtpërdrejt zhvilluesve. Përgjigje brenda 24 orësh.",
   "Your password has been updated and you are signed in.": "Fjalëkalimi juaj u përditësua dhe jeni identifikuar.",
   "Zero Cloud Dependency": "Zero varësi nga cloud",
-  "e.g. Alex Morgan": "p.sh. Alex Morgan",
   "name@example.com": "emri@shembull.com",
   "only through your own Home Assistant server": "vetëm përmes serverit tuaj Home Assistant",
   "Read this page in Turkish:": "Lexoje këtë faqe në turqisht:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Të gjitha versionet janë falas, me instalues gati për Windows, Linux, macOS dhe Android. Nuk ka aplikacion iPhone në dyqan. Komandat qëndrojnë në shtëpi.",
   "New Device Request": "Kërko një pajisje",
   "Added through Home Assistant": "Shtohen përmes Home Assistant",
-  "Verify file": "Verifiko skedarin"
+  "Verify file": "Verifiko skedarin",
+  "Full name": "Full name"
 }

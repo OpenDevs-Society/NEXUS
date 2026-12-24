@@ -170,7 +170,6 @@
   "Your message is sent directly to developers. Replies within 24h.": "Το μήνυμά σας στέλνεται απευθείας στους προγραμματιστές. Απάντηση εντός 24 ωρών.",
   "Your password has been updated and you are signed in.": "Ο κωδικός σας ενημερώθηκε και έχετε συνδεθεί.",
   "Zero Cloud Dependency": "Μηδενική εξάρτηση από το cloud",
-  "e.g. Alex Morgan": "π.χ. Αλέξανδρος Μορφής",
   "name@example.com": "onoma@example.com",
   "only through your own Home Assistant server": "μόνο μέσω του δικού σας διακομιστή Home Assistant",
   "Read this page in Turkish:": "Διαβάστε αυτή τη σελίδα στα τουρκικά:",
@@ -202,5 +201,6 @@
   "Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.": "Όλες οι εκδόσεις είναι δωρεάν, με έτοιμη εγκατάσταση για Windows, Linux, macOS και Android. Δεν υπάρχει εφαρμογή iPhone στο κατάστημα. Οι εντολές μένουν στο σπίτι.",
   "New Device Request": "Αίτημα συσκευής",
   "Added through Home Assistant": "Προστίθενται μέσω Home Assistant",
-  "Verify file": "Επαλήθευση αρχείου"
+  "Verify file": "Επαλήθευση αρχείου",
+  "Full name": "Full name"
 }
