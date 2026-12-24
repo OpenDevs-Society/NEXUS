@@ -14,15 +14,23 @@ on:
         description: "Sürüme eklenecek etiket (örn. v1.0.34); boşsa yalnızca artifact"
         required: false
         default: ""
+      runner:
+        description: "Mac makinesi (arm64 kuyruğu doluysa macos-26-intel seç)"
+        type: choice
+        options: [macos-latest, macos-26-intel]
+        default: macos-latest
 
 permissions:
   contents: read
 
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner }}
     steps:
+      # Etiket verildiyse sürümdeki kod derlenir; diğer platformlarla aynı kaynaktan çıkar.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       # iOS projesi eklentileri node_modules içindeki yerel Swift paketlerinden alır
       # (CapApp-SPM/Package.swift); bağımlılıklar kurulmadan paket çözümlenemez.
