@@ -3652,18 +3652,19 @@ function renderPricing(c) {
         </a>
       </div>
 
-      <!-- 3. Aile Planı -->
+      <!-- 3. Aile Planı: ücretli paket üstte, herkese ücretsiz olanlar ayrı başlık altında -->
       <div class="plan rv">
         <span class="plan-badge" style="background:linear-gradient(135deg,#10B981,#059669)">${esc(c.pricing.plans[2].badge)}</span>
         <div class="plan-head">
-          <h3>${esc(c.pricing.plans[2].name)}</h3>
-          <div class="price">${esc(c.pricing.plans[2].price)} <small>/ ${esc(c.pricing.plans[2].period)}</small></div>
+          <h3>NEXUS Family</h3>
+          <div class="price">${p.familyYearly} <small>${isTr ? '/yıl' : tx('/yr')}</small></div>
           <p class="price-note">${isTr ? 'Tüm aile fertleri için hazır' : tx('Ready for the whole family')}</p>
         </div>
-        <ul>
-          ${c.pricing.plans[2].features.map((f) => `<li>${icon('check')}${esc(f)}</li>`).join('\n          ')}
-        </ul>
         <p class="price-note" style="margin:0 0 16px">${esc((isTr ? 'NEXUS Family: NEXUS+ özellikleri ve ev halkının ortak kullandığı ayda 2.000 AI yanıtı. Yıllık {0}, 7 gün ücretsiz deneme. Uygulamanın içinden alınır.' : tx('NEXUS Family: NEXUS+ features and 2,000 AI replies a month shared by your household, {0} a year with a 7-day free trial. Bought inside the app.')).replace('{0}', p.familyYearly))}</p>
+        <p class="price-note" style="margin:0 0 10px"><strong>${esc(isTr ? 'Her evde zaten ücretsiz:' : tx('Already free in every home:'))}</strong></p>
+        <ul>
+          ${c.pricing.plans[2].features.slice(0, -1).map((f) => `<li>${icon('check')}${esc(f)}</li>`).join('\n          ')}
+        </ul>
         <a class="btn btn-ghost" href="${c.pricing.plans[2].cta.href}">${esc(c.pricing.plans[2].cta.label)}</a>
       </div>
     </div>
