@@ -47,6 +47,24 @@ const ROOMS = {
   en: { living: "Living room", kitchen: "Kitchen", bedroom: "Bedroom", entrance: "Entrance" },
   tr: { living: "Salon", kitchen: "Mutfak", bedroom: "Yatak odası", entrance: "Giriş" },
 };
+// Cihazlara kullanıcının vereceği adlar (Home Assistant demo adları İngilizce gelir).
+const NAMES = {
+  en: { "climate.hvac": "Air conditioner" },
+  tr: {
+    "light.ceiling_lights": "Tavan lambası",
+    "light.kitchen_lights": "Mutfak lambası",
+    "light.bed_light": "Yatak lambası",
+    "climate.hvac": "Klima",
+    "cover.living_room_window": "Salon penceresi",
+    "lock.front_door": "Giriş kapısı",
+    "media_player.living_room": "Televizyon",
+    "fan.living_room_fan": "Vantilatör",
+    "switch.decorative_lights": "Dekor ışığı",
+    "vacuum.demo_vacuum_0_ground_floor": "Robot süpürge",
+    "sensor.outside_temperature": "Dış sıcaklık",
+    "sensor.outside_humidity": "Dış nem",
+  },
+};
 const SHOTS = [
   ["01-home", () => "nexus-home.html"],
   ["02-light", (at) => `nexus-device.html?i=${at("light.ceiling_lights")}`],
@@ -104,15 +122,18 @@ for (const lang of ["en", "tr"]) {
   console.log(`${lang}: ${added}/${Object.keys(PICK).length} demo cihazı eklendi`);
   if (added < 8) throw new Error("demo cihazları eklenemedi");
 
-  // Kullanıcının yapacağı gibi cihazlara oda ver.
+  // Kullanıcının yapacağı gibi cihazlara oda ve ad ver.
   const order = await page.evaluate(
-    ({ pick, rooms }) => {
+    ({ pick, rooms, names }) => {
       const list = JSON.parse(window.nexusGetItem("nexusPairedDevices") || "[]");
-      for (const d of list) if (pick[d.entity]) d.room = rooms[pick[d.entity]];
+      for (const d of list) {
+        if (pick[d.entity]) d.room = rooms[pick[d.entity]];
+        if (names[d.entity]) d.name = names[d.entity];
+      }
       window.nexusSetItem("nexusPairedDevices", JSON.stringify(list));
       return list.map((d) => d.entity);
     },
-    { pick: PICK, rooms: ROOMS[lang] },
+    { pick: PICK, rooms: ROOMS[lang], names: NAMES[lang] },
   );
   const at = (id) => order.indexOf(id);
 
