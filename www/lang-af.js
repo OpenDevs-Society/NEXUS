@@ -19,7 +19,7 @@ window.NEXUS_LANG = {
     "Yeni e-posta adresi": "Nuwe e-posadres", // EN: New email address
     "Android": "Android", // EN: Android
     "Add a device first": "Voeg eers 'n toestel by", // EN: Add a device first
-    "AQI": "Lugkwaliteitindeks (AQI)", // EN: AQI
+    "AQI": "AQI", // EN: AQI
     "NEXUS+": "NEXUS+", // EN: NEXUS+
     "NEXUS logo": "NEXUS-logo", // EN: NEXUS logo
     "NEXUS AI": "NEXUS KI", // EN: NEXUS AI
@@ -527,23 +527,23 @@ window.NEXUS_LANG = {
     "Alt\u0131na inince": "Val onder", // EN: Falls below
     "E\u015fik de\u011fer": "Drempelwaarde", // EN: Threshold value
     "Ev konumu se\u00e7ilmedi, hava verisi okunamaz. \u00d6nce": "Geen tuisplek is gestel nie, dus kan weer nie gelees word nie. Kies eers 'n ligging", // EN: No home location is set, so weather can't be read. First
-    "konum se\u00e7": "Kies eers jou tuisplek.", // EN: choose a location
-    "\u00d6nce ev konumunu se\u00e7.": "Voer 'n drempelwaarde in.", // EN: Choose your home location first.
-    "Bir e\u015fik de\u011fer gir.": "Weer-trigge: geen tuisplek gestel nie.", // EN: Enter a threshold value.
-    "Hava durumu tetikleyicisi: ev konumu se\u00e7ilmedi.": "Scenario om te laat loop wanneer dit getrig word", // EN: Weather trigger: no home location set.
-    "Tetiklenince \u00c7al\u0131\u015facak Senaryo": "Slegs kennisgewing", // EN: Scenario to Run When Triggered
-    "Yaln\u0131zca bildirim": "Geskeduleerde outomatisasies loop terwyl die app oop is; op die lessenaar bly hulle loop terwyl die app in die lade bly.", // EN: Notification only
-    "Zamanlamal\u0131 otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "Outomatisasies loop terwyl die app oop is; op die lessenaar gaan skedules voort terwyl die app in die lade bly.", // EN: Scheduled automations run while the app is open; on desktop they keep running while the app stays in the tray.
-    "Otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "Nog nie uitgevoer nie", // EN: Automations run while the app is open; on desktop, schedules continue while the app stays in the tray.
-    "Hen\u00fcz \u00e7al\u0131\u015fmad\u0131": "(gemist)", // EN: Not run yet
-    "(ka\u00e7\u0131r\u0131ld\u0131)": "(gemis)", // EN: (missed)
+    "konum se\u00e7": "", // EN: choose a location
+    "\u00d6nce ev konumunu se\u00e7.": "Kies eers jou tuisplek.", // EN: Choose your home location first.
+    "Bir e\u015fik de\u011fer gir.": "Voer 'n drempelwaarde in.", // EN: Enter a threshold value.
+    "Hava durumu tetikleyicisi: ev konumu se\u00e7ilmedi.": "Weer-trigge: geen tuisplek gestel nie.", // EN: Weather trigger: no home location set.
+    "Tetiklenince \u00c7al\u0131\u015facak Senaryo": "Scenario om te laat loop wanneer dit getrig word", // EN: Scenario to Run When Triggered
+    "Yaln\u0131zca bildirim": "Slegs kennisgewing", // EN: Notification only
+    "Zamanlamal\u0131 otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "Geskeduleerde outomatisasies loop terwyl die app oop is; op die lessenaar bly hulle loop terwyl die app in die lade bly.", // EN: Scheduled automations run while the app is open; on desktop they keep running while the app stays in the tray.
+    "Otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "Outomatisasies loop terwyl die app oop is; op die lessenaar gaan skedules voort terwyl die app in die lade bly.", // EN: Automations run while the app is open; on desktop, schedules continue while the app stays in the tray.
+    "Hen\u00fcz \u00e7al\u0131\u015fmad\u0131": "", // EN: Not run yet
+    "(ka\u00e7\u0131r\u0131ld\u0131)": "(gemist)", // EN: (missed)
     "{0} cihaz g\u00fcncellendi.": "{0} toestel(le) opgedateer.", // EN: {0} device(s) updated.
     "tetiklendi; tan\u0131ml\u0131 eylem yok (Senaryo Ayarlar\u0131'ndan bir senaryo se\u00e7ebilirsin).": "geaktiveer; geen aksie gedefinieer nie (kies 'n toneel in Toneelinstellings).", // EN: triggered; no action defined (pick a scenario from Scenario Settings).
     "{0} cihaz\u0131n g\u00fcc\u00fc kesildi.": "krag na {0} toestel(le) afgesny.", // EN: power cut to {0} device(s).
-    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "Energiestrategie uitgevoer", // EN: Night strategy triggered; no selected energy devices.
-    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Sononder trigge: geen tuisplek gestel nie.", // EN: Energy strategy ran
-    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Trigge tyd gemis (die app was gesluit).", // EN: Sunset trigger: no home location set.
-    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Kamers", // EN: Trigger time missed (the app was closed).
+    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "", // EN: Night strategy triggered; no selected energy devices.
+    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Energiestrategie uitgevoer", // EN: Energy strategy ran
+    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Sononder trigge: geen tuisplek gestel nie.", // EN: Sunset trigger: no home location set.
+    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Trigge tyd gemis (die app was gesluit).", // EN: Trigger time missed (the app was closed).
     "Kameralar": "Kameras", // EN: Cameras
     "Kamera Cihazlar\u0131m": "My Kameras", // EN: My Cameras
     "Kamera ekleyince durumunu ve gizlilik ayar\u0131n\u0131 buradan izlersin. Video ak\u0131\u015f\u0131 (RTSP) deste\u011fi yak\u0131nda.": "Voeg 'n kamera by om sy status en privaatheidinstelling hier te monitor. Video streaming (RTSP) ondersteuning kom binnekort.", // EN: Add a camera to monitor its status and privacy setting here. Video streaming (RTSP) support is coming soon.
@@ -585,33 +585,33 @@ window.NEXUS_LANG = {
     "NEXUS'u telefonunda ana ekrana ekle (PWA); ara\u00e7ta kontrol i\u00e7in senaryo ve otomasyonlar arka planda \u00e7al\u0131\u015f\u0131r.": "Voeg NEXUS by jou foon se tuisskerm (PWA); vir beheer in die motor, hardloop scenario's en outomatisasies op die agtergrond.", // EN: Add NEXUS to your phone's home screen (PWA); for in-car control, scenarios and automations run in the background.
     "\"Eve Geldim\" senaryosunu tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131r: \u0131\u015f\u0131klar, klima ve perdeler haz\u0131r.": "Voer die \"Welkom Tuis\"-toneel met een tik uit: ligte, lugversorging en gordyne gereed.", // EN: Run the "Welcome Home" scenario with one tap: lights, AC and covers ready.
     "Zamanlanm\u0131\u015f otomasyonlar (\u00f6r. gece enerji kesme) sen ara\u00e7ta de\u011filken de \u00e7al\u0131\u015f\u0131r.": "Hardloop die \"Welcome Home\" scenario met een tik: ligte, AC en bedekkings gereed.", // EN: Scheduled automations (e.g. night power cut) run even while you're away.
-    "Senaryolar\u0131 ve Otomasyonlar\u0131 A\u00e7": "Maak Tonele en Outomatiserings oop", // EN: Open Scenarios & Automations
-    "G\u00f6r\u00fc\u015flerini payla\u015f": "Geskeduleerde outomatisasies (bv. nagkragonderbreking) hardloop selfs terwyl jy weg is.", // EN: Share your feedback
-    "Zamanlanm\u0131\u015f otomasyon yok": "Geen geskeduleerde outomatiserings nie", // EN: No scheduled automations
-    "Saat belirleyen bir otomasyon ekleyince bug\u00fcn\u00fcn plan\u0131 burada listelenir.": "Maak Scenario's & Outomatisasies oop", // EN: Add an automation with a time and today's plan will be listed here.
-    "Otomasyon Ekle": "Deel jou terugvoer", // EN: Add Automation
-    "Enerji tasarruf stratejisi": "Geen geskeduleerde outomatisasies nie", // EN: Energy saving strategy
-    "Kamera kontrol paneli \u00b7 durum ve gizlilik": "Voeg 'n outomatisasie met 'n tyd by en vandag se plan sal hier gelys word.", // EN: Camera control panel · status & privacy
-    "Sesle yaz": "Voeg Outomatisasie by", // EN: Voice input
-    "Sesli giri\u015f bu taray\u0131c\u0131da desteklenmiyor (Chrome veya Edge kullan).": "Energie besparing strategie", // EN: Voice input isn't supported in this browser (use Chrome or Edge).
-    "Mikrofon izni verilmedi.": "Kamera beheerpaneel \u00b7 status & privaatheid", // EN: Microphone permission was denied.
-    "Ses tan\u0131namad\u0131, tekrar dene.": "Stem invoer", // EN: Couldn't recognize speech, try again.
-    "Fabrika s\u0131f\u0131rlama": "Stem invoer word nie in hierdie blaaier ondersteun nie (gebruik Chrome of Edge).", // EN: Factory reset
-    "Shelly: cihaz \u00fczerindeki d\u00fc\u011fmeyi ~10 sn bas\u0131l\u0131 tut (LED h\u0131zl\u0131 yan\u0131p s\u00f6ner).": "Microfoon toestemming is geweier.", // EN: Shelly: hold the button on the device for ~10 s (LED blinks fast).
-    "Tasmota: ayarlar \u2192 Reset \u2192 Reset device. Veya d\u00fc\u011fmeyi 40 sn bas\u0131l\u0131 tut.": "Kon nie spraak herken nie, probeer weer.", // EN: Tasmota: Settings → Reset → Reset device, or hold the button for 40 s.
+    "Senaryolar\u0131 ve Otomasyonlar\u0131 A\u00e7": "", // EN: Open Scenarios & Automations
+    "G\u00f6r\u00fc\u015flerini payla\u015f": "", // EN: Share your feedback
+    "Zamanlanm\u0131\u015f otomasyon yok": "", // EN: No scheduled automations
+    "Saat belirleyen bir otomasyon ekleyince bug\u00fcn\u00fcn plan\u0131 burada listelenir.": "", // EN: Add an automation with a time and today's plan will be listed here.
+    "Otomasyon Ekle": "", // EN: Add Automation
+    "Enerji tasarruf stratejisi": "", // EN: Energy saving strategy
+    "Kamera kontrol paneli \u00b7 durum ve gizlilik": "", // EN: Camera control panel · status & privacy
+    "Sesle yaz": "", // EN: Voice input
+    "Sesli giri\u015f bu taray\u0131c\u0131da desteklenmiyor (Chrome veya Edge kullan).": "", // EN: Voice input isn't supported in this browser (use Chrome or Edge).
+    "Mikrofon izni verilmedi.": "", // EN: Microphone permission was denied.
+    "Ses tan\u0131namad\u0131, tekrar dene.": "", // EN: Couldn't recognize speech, try again.
+    "Fabrika s\u0131f\u0131rlama": "", // EN: Factory reset
+    "Shelly: cihaz \u00fczerindeki d\u00fc\u011fmeyi ~10 sn bas\u0131l\u0131 tut (LED h\u0131zl\u0131 yan\u0131p s\u00f6ner).": "", // EN: Shelly: hold the button on the device for ~10 s (LED blinks fast).
+    "Tasmota: ayarlar \u2192 Reset \u2192 Reset device. Veya d\u00fc\u011fmeyi 40 sn bas\u0131l\u0131 tut.": "", // EN: Tasmota: Settings → Reset → Reset device, or hold the button for 40 s.
     "WLED: ayarlar \u2192 Security & Updates \u2192 Factory reset.": "WLED: Instellings \u2192 Sekuriteit & Opdaterings \u2192 Fabrieksinstelling.", // EN: WLED: Settings → Security & Updates → Factory reset.
-    "ESPHome: cihaz donan\u0131m\u0131na g\u00f6re d\u00fc\u011fmeyle veya config'ten 'factory_reset' eylemi.": "ESPHome: via die toestelknoppie of die 'factory_reset'-aksie in sy konfigurasie.", // EN: ESPHome: via the device button or the 'factory_reset' action in its config.
-    "Hue: ampul\u00fc kapat-a\u00e7 s\u0131ras\u0131yla (4 kez) fabrika moduna al\u0131r; k\u00f6pr\u00fc s\u0131f\u0131rlamalar\u0131 Hue uygulamas\u0131ndan.": "Hue: skakel die gloeilamp 4 keer aan en af vir fabrieksmodus; brugterugstellings word in die Hue-app gedoen.", // EN: Hue: power-cycle the bulb 4 times for factory mode; bridge resets are done in the Hue app.
-    "Kasa: cihaz\u0131 5 sn prize tak-\u00e7\u0131kar; tekrar e\u015fle\u015ftirme gerekir.": "Kasa: trek die toestel uit / prop dit weer in vir 5 s; jy sal dit weer moet koppel.", // EN: Kasa: unplug/replug the device for 5 s; you'll need to pair it again.
-    "Yeelight: duvar d\u00fc\u011fmesini 5 kez a\u00e7-kapa (reset modu).": "Yeelight: skakel die muurskakelaar 5 keer af-en-aan (herstelmodus).", // EN: Yeelight: flip the wall switch off-on 5 times (reset mode).
-    "WiZ: duvar d\u00fc\u011fmesini h\u0131zl\u0131ca 5 kez a\u00e7-kapa.": "WiZ: skakel die muurskakelaar vinnig 5 keer af-en-aan.", // EN: WiZ: flip the wall switch off-on quickly 5 times.
+    "ESPHome: cihaz donan\u0131m\u0131na g\u00f6re d\u00fc\u011fmeyle veya config'ten 'factory_reset' eylemi.": "", // EN: ESPHome: via the device button or the 'factory_reset' action in its config.
+    "Hue: ampul\u00fc kapat-a\u00e7 s\u0131ras\u0131yla (4 kez) fabrika moduna al\u0131r; k\u00f6pr\u00fc s\u0131f\u0131rlamalar\u0131 Hue uygulamas\u0131ndan.": "", // EN: Hue: power-cycle the bulb 4 times for factory mode; bridge resets are done in the Hue app.
+    "Kasa: cihaz\u0131 5 sn prize tak-\u00e7\u0131kar; tekrar e\u015fle\u015ftirme gerekir.": "", // EN: Kasa: unplug/replug the device for 5 s; you'll need to pair it again.
+    "Yeelight: duvar d\u00fc\u011fmesini 5 kez a\u00e7-kapa (reset modu).": "", // EN: Yeelight: flip the wall switch off-on 5 times (reset mode).
+    "WiZ: duvar d\u00fc\u011fmesini h\u0131zl\u0131ca 5 kez a\u00e7-kapa.": "", // EN: WiZ: flip the wall switch off-on quickly 5 times.
     "LIFX: d\u00fc\u011fmeyi bas\u0131l\u0131 tutun (LED beyaz d\u00f6ner) sonra b\u0131rak\u0131n.": "LIFX: hou die knoppie in (LED siklus wit), los dan.", // EN: LIFX: hold the button (LED cycles white), then release.
     "Govee LAN: cihaz\u0131n kendi d\u00fc\u011fmesiyle veya Govee uygulamas\u0131ndan.": "Govee LAN: met die toestel se eie knoppie of vanaf die Govee-app.", // EN: Govee LAN: with the device's own button or from the Govee app.
     "Sonoff DIY: d\u00fc\u011fmeyi 5+ sn bas\u0131l\u0131 tut.": "Sonoff DIY: hou die knoppie vir 5+ sekondes in.", // EN: Sonoff DIY: hold the button for 5+ seconds.
     "Tapo: uygulamas\u0131ndan ayarlar \u2192 cihaz\u0131 kald\u0131r/s\u0131f\u0131rla; kamera ise SETUP d\u00fc\u011fmesi 5 sn.": "Tapo: vanaf sy app, Instellings \u2192 verwyder/herstel die toestel; kameras gebruik die SETUP-knoppie vir 5 s.", // EN: Tapo: from its app, Settings → remove/reset the device; cameras use the SETUP button for 5 s.
     "Cihaz\u0131 s\u0131f\u0131rlamak i\u00e7in \u00fcreticinin uygulamas\u0131ndaki Fabrika S\u0131f\u0131rlama ad\u0131m\u0131n\u0131 kullan.": "Om die toestel te herstel, gebruik die Fabrieksherstelstap in die vervaardiger se app.", // EN: To reset the device, use the Factory Reset step in the manufacturer's app.
     "En az 8 karakter; harf + rakam kullan.": "Minstens 8 karakters; gebruik letters + syfers.", // EN: At least 8 characters; use letters + digits.
-    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "Baie swak \u2014 gebruik ten minste 8 karakters. Swak \u2014 voeg letters + syfers by. Redelik \u2014 voeg 'n hoofletter of simbool by. Goed. Sterk wagwoord. Binnekort (TOTP-appkodes) Besig om na te gaan Beskikbaar met 'n wolk-rekening Meld eers aan met jou wolk-rekening. Kon nie die status laai nie. Outentiseerderkode is aan Twee-stap verifikasi\u00eb benodig 'n wolk-rekening. Voer die outentiseerderkode in om dit af te skakel. Skandeer die kode met jou outentiseerder app, dan voer die 6 syfers in. Opstellingskode As jy dit nie kan skandeer nie, tik hierdie sleutel in die app in: Die kode moet 6 syfers wees. Die kode is verkeerd of het verval. Die kode is verkeerd of het verval. Kodes stem nie ooreen as jou foon se klok nie outomaties ingestel is nie; stel dit op outomaties en probeer die verfriste kode eenmaal. Die kode kon nie verifieer word nie. Die aksie kon nie voltooi word nie.", // EN: Very weak — use at least 8 characters.
+    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "", // EN: Very weak — use at least 8 characters.
     "Zay\u0131f \u2014 harf + rakam ekle.": "Swak \u2014 voeg letters + syfers by.", // EN: Weak — add letters + digits.
     "Orta \u2014 b\u00fcy\u00fck harf veya simge ekle.": "Redelik \u2014 voeg 'n hoofletter of simbool by.", // EN: Fair — add an uppercase letter or symbol.
     "\u0130yi.": "Goed.", // EN: Good.
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Jou rekening en data is verwyder.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Om NEXUS-data op hierdie toestel te verwyder, is Instellings \u2192 Teken uit genoeg; daar is geen wolk-rekening nie.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Die bediener-kant verwydering van rekeninge is nog nie uitgerol nie. Jy kan vir nou uitteken.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Ek het Moet Nie Steur nie aangeskakel; geen kennisgewings sal jou pla nie. [AKSIE: AKTIVEER_MOET_NIE_STEUR_NIE]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Ek het Moet Nie Steur nie aangeskakel; geen kennisgewings sal jou pla nie. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"scenario kan vir nou met een tik vanaf die Tik om te Hardloop-kaart op die tuisskerm uitgevoer word. Sodra NEXUS in die App Store is, sal jy dit direk van hierdie skerm na Siri kan voeg.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" en al sy instellings sal permanent verwyder word. Is jy seker?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% gelaai \u2022 Mandjie leeg", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Open JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Proppe, rel\u00eae en gloeilampe met oopbron-firmware", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Ligte tema aangeskakel", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Oorgeskuif na die ligte tema. [AKSIE: SKAKEL_LIGTE_MODUS_SAAM]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Oorgeskuif na die ligte tema. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Aan \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Aan \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Aan \u00b7 Volume %", // EN: On · Volume %
@@ -1060,7 +1060,7 @@ window.NEXUS_LANG = {
     "Bilgisayar\u0131ndan da sohbet et; konu\u015fmalar\u0131n t\u00fcm cihazlar\u0131nda senkronize kal\u0131r.": "Gesels ook vanaf jou rekenaar; jou gesprekke bly gesinchroniseer oor jou toestelle.", // EN: Chat from your computer too; your conversations stay in sync across your devices.
     "Bir Eve Kat\u0131l": "Sluit aan by 'n Huis", // EN: Join a Home
     "Bir cihaz a\u00e7\u0131ld\u0131\u011f\u0131nda veya kapand\u0131\u011f\u0131nda": "Wanneer 'n toestel aan- of afskakel", // EN: When a device turns on or off
-    "Bir cihaza dokununca panelin kontrol ekran\u0131 a\u00e7\u0131l\u0131r; ekranda yaln\u0131zca o cihaz\u0131n destekledi\u011fi \u00f6zellikler g\u00f6r\u00fcn\u00fcr. Shelly, WLED ve ESPHome cihazlar\u0131nda a\u00e7/kapat ve parlakl\u0131k do\u011frudan cihaza gider.": "Tik op 'n toestel om die paneel se beheerskerm te open; dit wys slegs die funksies wat daardie toestel ondersteun. Vir Shelly-, WLED- en ESPHome-toestelle gaan aan/af en helderheid direk na die toestel. Hierdie kode word gebruik op die Sluit by 'n Huis-skerm. Een tik is al wat nodig is. Sodra jy 'n plan skep, sal tye en aksies hier verskyn met werklike data. Dit sal hier verskyn sodra jy 'n plan skep. Iets verkeerd? Stuur terugvoer. Gekombineerde Poort. Fietslaaienhede. Einde. Plantmoniter. Biometriese Slot. Vertel ons wat jy dink... Brussel. Hierdie 8-syfer kode is vir Apple HomeKit-koppeling en werk slegs met die Apple Home-app. As die toestel 'n plaaslike API soos Shelly, WLED of Tasmota ondersteun, kan jy dit vanaf jou plaaslike netwerk byvoeg. Hierdie Toestel", // EN: Tap a device to open the panel's control screen; it shows only the features that device supports. For Shelly, WLED and ESPHome devices, on/off and brightness go straight to the device.
+    "Bir cihaza dokununca panelin kontrol ekran\u0131 a\u00e7\u0131l\u0131r; ekranda yaln\u0131zca o cihaz\u0131n destekledi\u011fi \u00f6zellikler g\u00f6r\u00fcn\u00fcr. Shelly, WLED ve ESPHome cihazlar\u0131nda a\u00e7/kapat ve parlakl\u0131k do\u011frudan cihaza gider.": "", // EN: Tap a device to open the panel's control screen; it shows only the features that device supports. For Shelly, WLED and ESPHome devices, on/off and brightness go straight to the device.
     "Bir eve kat\u0131l ekran\u0131nda bu kod kullan\u0131l\u0131r.": "Hierdie kode word op die Sluit by 'n Huis-skerm gebruik.", // EN: This code is used on the Join a Home screen.
     "Bir kez dokunman\u0131z yeterli": "Een tik is al wat nodig is", // EN: One tap is all it takes
     "Bir plan olu\u015fturdu\u011funda saat ve aksiyonlar burada ger\u00e7ek verilerle g\u00f6r\u00fcnecek.": "Sodra jy 'n plan skep, sal tye en aksies hier met werklike data verskyn.", // EN: Once you create a plan, times and actions will appear here with real data.
@@ -1369,7 +1369,7 @@ window.NEXUS_LANG = {
     "Evde yok": "Weg", // EN: Away
     "Evde yokken": "Wanneer weg", // EN: When away
     "Evdeki ayd\u0131nlatma cihazlar\u0131n\u0131 oda bazl\u0131 tek bir ak\u0131\u015f i\u00e7inde y\u00f6net. A\u00e7 kapa, parlakl\u0131k, renk s\u0131cakl\u0131\u011f\u0131 ve h\u0131zl\u0131 sahne k\u0131sayollar\u0131 ayn\u0131 uygulamada toplans\u0131n.": "Bestuur die ligte in jou huis kamer vir kamer in een vloei. Aan/af, helderheid, kleuretemperatuur en vinnige toneelskakelings in een app.", // EN: Manage the lights in your home room by room in one flow. On/off, brightness, color temperature and quick scene shortcuts in one app.
-    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "Gee gereed opdragte, vinnige outomatisasies en slim app-aanbevelings gebaseer op die toestelle by die huis. Skep 'n klimaatbeheer-app wat die AC's en termostate in jou huis vanaf een paneel bestuur. Sluit temperatuurbeheer, vinnige modi, ekostaatmodus en kamer-gebaseerde aksies in. Wat is die status van my toestelle? Weg van die huis Weg van die huis-toneel Som energie- en sekuriteitskontroles op wanneer jy die huis verlaat. Weg van die huis Verlaat die huis Verlaat die huis-ondersoek Verlaat die huis-toneel Verlaat die huis-opsum Finish Leaving Home Skep 'n verlaat-huis-ondersoek-app wat toestelle wat aan is, slotstatus en energiestellings op een skerm wys. Voeg vinnige afskakel- en sekuriteitsaktiwasi-knoppies by. Kontroleer toestelle wat aan is, slotte en energiestatus in een vloei wanneer jy die huis verlaat.", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
+    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
     "Evdeki klima ve termostatlar\u0131 tek panelde y\u00f6neten bir iklim konfor uygulamas\u0131 olu\u015ftur. S\u0131cakl\u0131k ayar\u0131, h\u0131zl\u0131 mod se\u00e7enekleri, eko modu ve oda bazl\u0131 kontrol aksiyonlar\u0131 olsun.": "Skep 'n klimaatkomfort-toep wat die lugversorgers en termostate in jou huis vanaf een paneel bestuur. Sluit temperatuurbeheer, vinnige modusse, eko-modus en kamergebaseerde aksies in.", // EN: Create a climate comfort app that manages the ACs and thermostats in your home from one panel. Include temperature control, quick modes, eco mode and room-based actions.
     "Evimdeki cihazlar\u0131n durumu nedir?": "Wat is die status van my toestelle?", // EN: What is the status of my devices?
     "Evden Uzakta": "Weg van die Huis", // EN: Away from Home
@@ -1571,7 +1571,7 @@ window.NEXUS_LANG = {
     "G\u00fcvenlik \u0130hlalleri": "Sekuriteitsbreeksels", // EN: Security Breaches
     "G\u00fc\u00e7 Transformat\u00f6rleri": "Kragaansluittransformers", // EN: Power Transformers
     "G\u00fc\u00e7l\u00fc": "Sterk", // EN: Strong
-    "G\u0130ZLE": "VERSTE", // EN: HIDE
+    "G\u0130ZLE": "VERSTEEK", // EN: HIDE
     "G\u0131da Termometresi": "Voedseltermometer", // EN: Food Thermometer
     "Hafta i\u00e7i": "Weekdae", // EN: Weekdays
     "Hafta sonu": "Naweke", // EN: Weekends
@@ -1586,42 +1586,42 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Bewegingskennisgewings af", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Bewegingsensors", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Sien Goed uit", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Goeie idee! Ek het 'n uitvoerbare slim scenario van jou besonderhede gebou en dit by die lys gevoeg. Kyk hieronder! [AKSIE: SKEP_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Goeie idee! Ek het 'n nuwe slim scenario gebou uit jou besonderhede en dit by die \"Tik om te hardloop\"-oortjie gevoeg. Kyk hieronder!", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Goeie idee! Ek het 'n uitvoerbare slim scenario van jou besonderhede gebou en dit by die lys gevoeg. Kyk hieronder! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Goeie idee! Ek het 'n nuwe slim scenario gebou uit jou besonderhede en dit by die \"Tik om te hardloop\"-oortjie gevoeg. Kyk hieronder! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Presisie-kombuisskaal", // EN: Precision Kitchen Scale
-    "Hata Bildirimi": "[AKSIE: SKEP_SCENARIO]", // EN: Bug Report
-    "Hava": "Presisie Kombuisskaal", // EN: Air
-    "Hava Durumu": "Foutverslag", // EN: Weather
-    "Hava Durumu Hizmeti": "Lug", // EN: Weather Service
-    "Hava Durumu Konumu": "Weer", // EN: Weather Location
-    "Hava Kalitesi": "Weerdienst", // EN: Air Quality
-    "Hava Kalitesi Sens\u00f6r\u00fc": "Weerligging", // EN: Air Quality Sensor
-    "Hava Kaynakl\u0131 Su Is\u0131t\u0131c\u0131s\u0131": "Lugkwaliteit", // EN: Air Source Water Heater
-    "Hava Kompres\u00f6r\u00fc": "Lugkwaliteitsensor", // EN: Air Compressor
-    "Hava Kutusu": "Lugbron Waterverhitter", // EN: Air Box
-    "Hava Nemlendirici": "Lugkompressor", // EN: Humidifier
-    "Hava Temizleme": "Lugkas", // EN: Air Purification
-    "Hava Temizleyici": "Lugbevochtiger", // EN: Air Purifier
-    "Hava kalitesi": "Lugversorging", // EN: Air quality
-    "Hava kalitesini korumak i\u00e7in fan\u0131 art\u0131r\u0131n.": "Lugreiniger", // EN: Increase the fan to keep the air quality up.
-    "Hava sens\u00f6r\u00fc ba\u011flan\u0131nca \u00f6l\u00e7\u00fcm g\u00f6r\u00fcnecek.": "Lugkwaliteit", // EN: Readings will appear once an air sensor is connected.
-    "Havaland\u0131rma Sistemi": "Verhoog die waaier om die lugkwaliteit te handhaaf.", // EN: Ventilation System
-    "Havaland\u0131rma Sistemi (Gateway)": "Lesings sal verskyn sodra 'n lugsensor gekoppel is.", // EN: Ventilation System (Gateway)
-    "Havaland\u0131rma ve \u0130klimlendirme (HVAC)": "Ventilasie Stelsel", // EN: Heating, Ventilation and AC (HVAC)
-    "Haz\u0131r": "Ventilasie Stelsel (Gateway)", // EN: Ready
-    "Haz\u0131r ayarlar": "Verhitting, Ventilasie en Lugversorging (HVAC)", // EN: Presets
-    "Haz\u0131r bekliyor": "Gereed", // EN: Ready
-    "Haz\u0131r m\u0131s\u0131n?": "Voorafinstellings", // EN: Ready?
-    "Haz\u0131r. Ayn\u0131 Wi-Fi a\u011f\u0131nda olman yeterli.": "Gereed", // EN: Ready. You just need to be on the same Wi-Fi network.
-    "Haz\u0131rl\u0131\u011f\u0131 Bitir": "Gereed?", // EN: Finish Preparation
-    "Hedef Odalar": "Gereed. Jy hoef net op dieselfde Wi-Fi-netwerk te wees.", // EN: Target Rooms
+    "Hata Bildirimi": "Foutverslag", // EN: Bug Report
+    "Hava": "Lug", // EN: Air
+    "Hava Durumu": "Weer", // EN: Weather
+    "Hava Durumu Hizmeti": "Weerdienst", // EN: Weather Service
+    "Hava Durumu Konumu": "Weerligging", // EN: Weather Location
+    "Hava Kalitesi": "Lugkwaliteit", // EN: Air Quality
+    "Hava Kalitesi Sens\u00f6r\u00fc": "Lugkwaliteitsensor", // EN: Air Quality Sensor
+    "Hava Kaynakl\u0131 Su Is\u0131t\u0131c\u0131s\u0131": "Lugbron Waterverhitter", // EN: Air Source Water Heater
+    "Hava Kompres\u00f6r\u00fc": "Lugkompressor", // EN: Air Compressor
+    "Hava Kutusu": "Lugkas", // EN: Air Box
+    "Hava Nemlendirici": "Lugbevochtiger", // EN: Humidifier
+    "Hava Temizleme": "Lugversorging", // EN: Air Purification
+    "Hava Temizleyici": "", // EN: Air Purifier
+    "Hava kalitesi": "", // EN: Air quality
+    "Hava kalitesini korumak i\u00e7in fan\u0131 art\u0131r\u0131n.": "Verhoog die waaier om die lugkwaliteit te handhaaf.", // EN: Increase the fan to keep the air quality up.
+    "Hava sens\u00f6r\u00fc ba\u011flan\u0131nca \u00f6l\u00e7\u00fcm g\u00f6r\u00fcnecek.": "Lesings sal verskyn sodra 'n lugsensor gekoppel is.", // EN: Readings will appear once an air sensor is connected.
+    "Havaland\u0131rma Sistemi": "Ventilasie Stelsel", // EN: Ventilation System
+    "Havaland\u0131rma Sistemi (Gateway)": "Ventilasie Stelsel (Gateway)", // EN: Ventilation System (Gateway)
+    "Havaland\u0131rma ve \u0130klimlendirme (HVAC)": "Verhitting, Ventilasie en Lugversorging (HVAC)", // EN: Heating, Ventilation and AC (HVAC)
+    "Haz\u0131r": "Gereed", // EN: Ready
+    "Haz\u0131r ayarlar": "Voorafinstellings", // EN: Presets
+    "Haz\u0131r bekliyor": "", // EN: Ready
+    "Haz\u0131r m\u0131s\u0131n?": "Gereed?", // EN: Ready?
+    "Haz\u0131r. Ayn\u0131 Wi-Fi a\u011f\u0131nda olman yeterli.": "Gereed. Jy hoef net op dieselfde Wi-Fi-netwerk te wees.", // EN: Ready. You just need to be on the same Wi-Fi network.
+    "Haz\u0131rl\u0131\u011f\u0131 Bitir": "", // EN: Finish Preparation
+    "Hedef Odalar": "", // EN: Target Rooms
     "Hedef S\u0131cakl\u0131k": "Voltooi Voorbereiding", // EN: Target Temperature
     "Hedef s\u0131cakl\u0131k": "Teikenkamers", // EN: Target temperature
     "Hedef {0}\u00b0": "Teiken {0}\u00b0", // EN: Target {0}°
     "Hemen Ba\u015fla": "Teikentemperatuur", // EN: Get Started
     "Hemen Ba\u015flat": "Begin Nou", // EN: Start Now
     "Hemen devreye girsin": "Begin", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Skakel nou die donkertema aan, makliker op jou o\u00eb. [AKSIE: SKAKEL_DONKER_MODUS_AAN]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Skakel nou die donkertema aan, makliker op jou oë. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Nog nie gevoer nie", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Nog geen toestelle nie", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Nog geen beligtingstoestelle bygevoeg nie. Hierdie skerm vul lewendig in soos jy toestelle byvoeg.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1968,7 +1968,7 @@ window.NEXUS_LANG = {
     "Misafir WiFi": "Gaste Wi-Fi", // EN: Guest Wi-Fi
     "Misafir a\u011f\u0131 ayarlan\u0131nca burada g\u00f6r\u00fcn\u00fcr.": "Dit sal hier verskyn sodra die gaste-netwerk opgestel is.", // EN: It will appear here once the guest network is set up.
     "Misafir geldi\u011fi anda giri\u015f, ayd\u0131nlatma ve ortak alan cihazlar\u0131n\u0131 haz\u0131rlayan bir misafir modu uygulamas\u0131 olu\u015ftur. Kar\u015f\u0131lama \u0131\u015f\u0131\u011f\u0131, sessiz bildirim ve misafir eri\u015fim ad\u0131mlar\u0131 olsun.": "Skep 'n gasmodus-app wat die ingang, beligting en gedeelde-area toestelle voorberei sodra gaste arriveer. Sluit 'n verwelkomingslig, stil kennisgewings en gaste-toegangsstappe in.", // EN: Create a guest mode app that prepares the entrance, lighting and shared-area devices as soon as guests arrive. Include a welcome light, quiet notifications and guest access steps.
-    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "Lig-, toegang- en atmosfeerinstellings om te gebruik sodra gaste aankom. Berei die ingang, beligting, gedeelde areas en vermaakstoestelle op een paneel voor gaste aankom. Skep 'n ontspanne maar veilige verwelkomingsvloei by die huis. Gaste-modus Gaste-modus nie opgestel nie Gasthokkie-temperatuur vasgestel op 22 grade Maak jou huis reg met een tik voordat jou gaste aankom. Modus Pers Kanielamp Kombuis Kombuisapparatuur Kombuislugventilasie benodig Kombuiskamera Kombuisvenster Voedselverwerker Kontroleer kombuisapparatuur Berei geskikte kombuistoestelle voor met een tik. Kombuis, Sitkamer, Gang Uitstekend Begin Musiek Musiekdiens VOCHTIGHEID NEXUS - KI Beskerming NEXUS - Slim App NEXUS - Onmiddellike Kennisgewings NEXUS - Assistent NEXUS - Instellings NEXUS - Beligtingsmeester NEXUS - Toestel NEXUS - Voeg Toestel Voeg", // EN: Light, access and ambience settings to use as soon as guests arrive.
+    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "", // EN: Light, access and ambience settings to use as soon as guests arrive.
     "Misafir gelmeden \u00f6nce giri\u015f, ayd\u0131nlatma, ortak alan ve e\u011flence cihazlar\u0131n\u0131 tek panelde haz\u0131rla. Ev i\u00e7inde rahat ama g\u00fcvenli bir kar\u015f\u0131lama ak\u0131\u015f\u0131 olu\u015ftur.": "Berei die ingang, beligting, gedeelde areas en vermaaktoestelle op een paneel voor voordat gaste opdaag. Skep 'n ontspanne maar veilige verwelkomingsvloei by die huis.", // EN: Prepare the entrance, lighting, shared areas and entertainment devices on one panel before guests arrive. Create a relaxed but secure welcome flow at home.
     "Misafir modu": "Gasmodus", // EN: Guest mode
     "Misafir modu ayarlanmad\u0131": "Gasmodus is nie opgestel nie", // EN: Guest mode not set up
@@ -2043,17 +2043,17 @@ window.NEXUS_LANG = {
     "NEXUS Haz\u0131r": "NEXUS Gereed", // EN: NEXUS Ready
     "NEXUS HomeKit K\u00f6pr\u00fcs\u00fc": "NEXUS HomeKit-brug", // EN: NEXUS HomeKit Bridge
     "NEXUS Y\u00f6nlendiriliyor...": "Word oorgeskakel na NEXUS...", // EN: Redirecting to NEXUS...
-    "NEXUS i\u00e7inde \"Bir Eve Kat\u0131l\" alan\u0131na bu kodu girerek kat\u0131labilirsin.": "Jy kan aansluit deur hierdie kode in \"Sluit by 'n Huis aan\" binne NEXUS in te voer.\\nVoer jou NEXUS-scenario's per stem met Siri binne sekondes uit.", // EN: You can join by entering this code in "Join a Home" inside NEXUS.
-    "NEXUS senaryolar\u0131n\u0131z\u0131 Siri komutlar\u0131yla saniyeler i\u00e7inde sesle \u00e7al\u0131\u015ft\u0131r\u0131n.": "NEXUS is plaaslik-prim\u00ear: jou toesteldata bly op hierdie toestel, toestelle-opdragte gaan direk oor jou plaaslike netwerk, en niks word met derde partye gedeel nie.", // EN: Run your NEXUS scenarios by voice with Siri in seconds.
-    "NEXUS yerel \u00f6ncelikli \u00e7al\u0131\u015f\u0131r: cihaz verilerin bu cihazda kal\u0131r, cihaz komutlar\u0131 do\u011frudan yerel a\u011fdan gider ve \u00fc\u00e7\u00fcnc\u00fc taraflarla payla\u015f\u0131lmaz.": "NEXUS \u00b7 Teken In", // EN: NEXUS is local-first: your device data stays on this device, device commands go straight over your local network, and nothing is shared with third parties.
-    "NEXUS \u00b7 Giri\u015f Yap": "NEXUS \u2014 KI Energie Besparing", // EN: NEXUS · Sign In
-    "NEXUS \u2014 AI Enerji Tasarrufu": "NEXUS \u2014 Slim", // EN: NEXUS — AI Energy Saving
-    "NEXUS \u2014 Ak\u0131ll\u0131": "NEXUS \u2014 Slim Tonele", // EN: NEXUS — Smart
-    "NEXUS \u2014 Ak\u0131ll\u0131 Senaryolar": "NEXUS \u2014 Tuis-skerm", // EN: NEXUS — Smart Scenes
-    "NEXUS \u2014 Ana Ekran": "NEXUS \u2014 Kies Toestel", // EN: NEXUS — Home Screen
-    "NEXUS \u2014 Cihaz\u0131 Se\u00e7": "NEXUS \u2014 Logs", // EN: NEXUS — Select Device
-    "NEXUS \u2014 G\u00fcnl\u00fckler": "NEXUS \u2014 HomeKit-inligting", // EN: NEXUS — Logs
-    "NEXUS \u2014 HomeKit Bilgileri": "NEXUS \u2014 Ontdek", // EN: NEXUS — HomeKit Info
+    "NEXUS i\u00e7inde \"Bir Eve Kat\u0131l\" alan\u0131na bu kodu girerek kat\u0131labilirsin.": "", // EN: You can join by entering this code in "Join a Home" inside NEXUS.
+    "NEXUS senaryolar\u0131n\u0131z\u0131 Siri komutlar\u0131yla saniyeler i\u00e7inde sesle \u00e7al\u0131\u015ft\u0131r\u0131n.": "Jy kan aansluit deur hierdie kode in \"Sluit by 'n Huis aan\" binne NEXUS in te voer.\\nVoer jou NEXUS-scenario's per stem met Siri binne sekondes uit.", // EN: Run your NEXUS scenarios by voice with Siri in seconds.
+    "NEXUS yerel \u00f6ncelikli \u00e7al\u0131\u015f\u0131r: cihaz verilerin bu cihazda kal\u0131r, cihaz komutlar\u0131 do\u011frudan yerel a\u011fdan gider ve \u00fc\u00e7\u00fcnc\u00fc taraflarla payla\u015f\u0131lmaz.": "", // EN: NEXUS is local-first: your device data stays on this device, device commands go straight over your local network, and nothing is shared with third parties.
+    "NEXUS \u00b7 Giri\u015f Yap": "", // EN: NEXUS · Sign In
+    "NEXUS \u2014 AI Enerji Tasarrufu": "NEXUS — KI Energie Besparing", // EN: NEXUS — AI Energy Saving
+    "NEXUS \u2014 Ak\u0131ll\u0131": "NEXUS — Slim", // EN: NEXUS — Smart
+    "NEXUS \u2014 Ak\u0131ll\u0131 Senaryolar": "NEXUS — Slim Tonele", // EN: NEXUS — Smart Scenes
+    "NEXUS \u2014 Ana Ekran": "NEXUS — Tuis-skerm", // EN: NEXUS — Home Screen
+    "NEXUS \u2014 Cihaz\u0131 Se\u00e7": "NEXUS — Kies Toestel", // EN: NEXUS — Select Device
+    "NEXUS \u2014 G\u00fcnl\u00fckler": "NEXUS — Logs", // EN: NEXUS — Logs
+    "NEXUS \u2014 HomeKit Bilgileri": "NEXUS — HomeKit-inligting", // EN: NEXUS — HomeKit Info
     "NEXUS \u2014 Ke\u015ffet": "NEXUS \u2014 Ontdek", // EN: NEXUS — Discover
     "NEXUS \u2014 Konum Se\u00e7": "NEXUS \u2014 Kies Ligging", // EN: NEXUS — Choose Location
     "NEXUS \u2014 Kullan\u0131c\u0131 Bilgileri": "NEXUS \u2014 Gebruiker-inligting", // EN: NEXUS — User Information
@@ -2338,13 +2338,13 @@ window.NEXUS_LANG = {
     "Su Ar\u0131tma Cihaz\u0131": "Waterzuiveraar", // EN: Water Purifier
     "Su Ar\u0131tma Cihaz\u0131 (Gateway)": "Waterzuiveraar (Gateway)", // EN: Water Purifier (Gateway)
     "Su Basman Sens\u00f6r\u00fc": "Waterverspuiter)", // EN: Water Leak Sensor
-    "Su Basman Sens\u00f6r\u00fc (Bluetooth)": "Waterversensorsensor)", // EN: Water Leak Sensor (Bluetooth)
-    "Su Basman Sens\u00f6r\u00fc (ZigBee)": "Waterleksensor (Bluetooth)", // EN: Water Leak Sensor (ZigBee)
-    "Su Is\u0131t\u0131c\u0131lar\u0131": "Waterleksensor (ZigBee)", // EN: Water Heaters
-    "Su Is\u0131t\u0131c\u0131s\u0131": "Waternawuers", // EN: Water Heater
-    "Su Is\u0131t\u0131c\u0131s\u0131 (Kazan Tipi)": "Waterverwarmer", // EN: Water Heater (Tank Type)
-    "Su Saya\u00e7lar\u0131": "Waterverwarmer (Tenktipe)", // EN: Water Meters
-    "Su Vanas\u0131 Kumandas\u0131": "Watermeters", // EN: Water Valve Controller
+    "Su Basman Sens\u00f6r\u00fc (Bluetooth)": "Waterleksensor (Bluetooth)", // EN: Water Leak Sensor (Bluetooth)
+    "Su Basman Sens\u00f6r\u00fc (ZigBee)": "Waterleksensor (ZigBee)", // EN: Water Leak Sensor (ZigBee)
+    "Su Is\u0131t\u0131c\u0131lar\u0131": "Waternawuers", // EN: Water Heaters
+    "Su Is\u0131t\u0131c\u0131s\u0131": "Waterverwarmer", // EN: Water Heater
+    "Su Is\u0131t\u0131c\u0131s\u0131 (Kazan Tipi)": "Waterverwarmer (Tenktipe)", // EN: Water Heater (Tank Type)
+    "Su Saya\u00e7lar\u0131": "Watermeters", // EN: Water Meters
+    "Su Vanas\u0131 Kumandas\u0131": "", // EN: Water Valve Controller
     "Su Vanas\u0131 Kumandas\u0131 (Gateway)": "Waterklepbeheerder (Gateway)", // EN: Water Valve Controller (Gateway)
     "Sulama Fiskiyesi": "Besproeier", // EN: Sprinkler
     "Sulama program\u0131": "Besproeiingskedule", // EN: Watering schedule
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Werk op alle NEXUS-toestelle", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Alle Kompatibele Toestelle", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Bestuur al jou toestelle van een plek af, met jou stem of met outomatiese scenario's.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Skep 'n slim beligtingspaneel wat die hele huis kamer vir kamer beheer. Sluit aan/af, helderheid en kleure temperatuurbeheer vir elke kamer in. Voeg gereed-vir-gebruik vinnige persentasies en alle-aan/alle-af aksies by.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Skep 'n slim beligtingspaneel wat die hele huis kamer vir kamer beheer. Sluit aan/af, helderheid en kleure temperatuurbeheer vir elke kamer in. Voeg gereed-vir-gebruik vinnige persentasies en alle-aan/alle-af aksies by.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Alle privaatheidsbeskermings is afgeskakel.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Alle kamera's", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Alle deure oop", // EN: All doors open
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Daaglikse terugstelling", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Maandelikse toewysing opgebruik; stel die volgende maand terug", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Daaglikse toewysing opgebruik; stel m\u00f4re terug", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Bestuur", // EN: Manage
+    "Hesap Oluştur": "Skep rekening", // EN: Create Account
+    "Sahneler": "Tonele", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

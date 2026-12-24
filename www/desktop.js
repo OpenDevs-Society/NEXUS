@@ -2,15 +2,15 @@
  * NEXUS — Masaüstü düzeni
  * Telefon tasarımına dokunmaz. Masaüstünde (masaüstü uygulaması ya da fareli geniş ekran)
  * aynı nexus sayfaları sol menülü, ortalanmış içerik sütunlu düzene geçer.
- * Telefon ve tablette (Android/iOS uygulaması ya da dokunmatik cihaz) her zaman telefon
- * tasarımı kullanılır; tablette yalnızca ortalanır. theme.js tarafından yüklenir.
+ * Telefon mobil tasarımı korur; 768px ve üzeri tablet/pencere kompakt sol menülü
+ * masaüstü kabuğuna geçer. theme.js tarafından yüklenir.
  */
 (function () {
   if (typeof window === "undefined") return;
   if (window.__nexusDesktop) return;
   window.__nexusDesktop = true;
 
-  var MQ = window.matchMedia("(min-width: 1024px)");
+  var MQ = window.matchMedia("(min-width: 768px)");
   var MQT = window.matchMedia("(min-width: 640px)");
   // Platform kimliği (theme.js ile senkron): desktop (Electron) | mobile (telefon) | tablet | web
   var PLAT = (function () {
@@ -357,8 +357,8 @@
       btn.hidden = !show;
       btn.disabled = st.state === "downloading";
       btn.classList.toggle("is-available", st.state === "available" || st.state === "ready");
-      if (st.state === "available") { btn.innerHTML = ICON_DOWN; setLabel(T("Yeni sürüm" + v + " — indir", "New version" + v + " — download")); }
-      else if (st.state === "downloading") { btn.innerHTML = '<span class="nx-side-upd-pct">' + (st.progress || 0) + "</span>"; setLabel(T("İndiriliyor %" + (st.progress || 0), "Downloading " + (st.progress || 0) + "%")); }
+      if (st.state === "available") { btn.innerHTML = ICON_DOWN; setLabel(T("Yeni sürüm{0} — indir", "New version{0} — download").split("{0}").join(v)); }
+      else if (st.state === "downloading") { btn.innerHTML = '<span class="nx-side-upd-pct">' + (st.progress || 0) + "</span>"; setLabel(T("İndiriliyor %{0}", "Downloading {0}%").split("{0}").join(st.progress || 0)); }
       else if (st.state === "ready") { btn.innerHTML = ICON_RESTART; setLabel(T("Güncelleme hazır — kur ve yeniden başlat", "Update ready — install and restart")); }
     }
     btn.addEventListener("click", function () {
@@ -748,6 +748,63 @@
     railScript.src = "desktop-rail.js";
     (document.head || root).appendChild(railScript);
   }
+
+  // Geniş ve yüksek pencerede seyrek sayfalar üste yığılıp altı boş kalmasın: yalnız kısa
+  // sayfaların dikey dengesi korunur. Geniş ekran zoom'u kullanılmaz; tipografi ve içerik
+  // genişliği tüm sayfalarda aynı kalır. Kullanıcı sayfaya dokunduktan sonra yer değiştirmez.
+  (function balanceTallScreens() {
+    if (isAuthPage() || /^(chat|map|scan)$/.test(root.getAttribute("data-nx-page") || "")) return;
+    var touched = false, frame = 0;
+    function contentBottom(scope) {
+      var bottom = 0;
+      scope.forEach(function (box) {
+        Array.prototype.forEach.call(box.querySelectorAll("*"), function (el) {
+          if (!el.getClientRects().length) return;
+          var s = getComputedStyle(el);
+          if (s.visibility === "hidden" || Number(s.opacity) === 0 || s.position === "fixed") return;
+          var leaf = /^(IMG|svg|INPUT|BUTTON|SELECT|TEXTAREA|CANVAS)$/.test(el.tagName) ||
+            Array.prototype.some.call(el.childNodes, function (c) { return c.nodeType === 3 && c.nodeValue.trim(); });
+          if (leaf) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+      });
+      return bottom;
+    }
+    var observer = null;
+    function balance() {
+      frame = 0;
+      var main = document.querySelector("main");
+      if (!main) return;
+      var roomy = isDesk() && window.innerWidth >= 1700 && window.innerHeight >= 900;
+      main.style.marginTop = "";
+      // Zoom, 1920px gibi geniş pencerelerde bazı sayfaların içerik sütununu ve yazısını
+      // diğerlerinden büyütüyordu. Dikey denge için margin yeterlidir; ölçek sabit kalır.
+      // Yalnız kısa sayfalar aşağı alınır. Başlığı <main> içinde olanlar (ana sayfa vb.) ve uzun sayfalar
+      // yukarıda kalır; yoksa başlıkla içerik arasında boşluk açılır ya da sayfanın altı taşar.
+      if (roomy && window.scrollY === 0 && !main.querySelector(":scope > header")) {
+        var footer = main.parentElement.querySelector(":scope > footer");
+        var bottom = contentBottom(footer ? [main, footer] : [main]);
+        if (bottom > 0 && bottom < window.innerHeight * 0.62) {
+          main.style.marginTop = Math.round((window.innerHeight - bottom - 32) * 0.4) + "px";
+        }
+      }
+      if (observer) observer.takeRecords(); // kendi stil değişikliğimiz yeni bir tur başlatmasın
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(balance); }
+    function watch() {
+      var main = document.querySelector("main");
+      if (!main) return;
+      schedule();
+      observer = new MutationObserver(function () { if (!touched) schedule(); });
+      observer.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
+      ["pointerdown", "keydown", "wheel"].forEach(function (type) {
+        window.addEventListener(type, function () { touched = true; observer.disconnect(); }, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () { if (!touched) schedule(); });
+      window.addEventListener("resize", schedule);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
+    else watch();
+  })();
 
   window.nexusLayout = { isDesk: isDesk, isTab: isTab, isMobileDevice: MOBILE_DEVICE, refresh: function () { classifyFixed(); transferBackground(); } };
 })();

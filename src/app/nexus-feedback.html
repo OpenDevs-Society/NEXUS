@@ -165,7 +165,7 @@
     // Geri bildirim gerçekten iletilir: konu ve mesaj doldurulmuş bir e-posta taslağı açılır (ücretsiz, sunucu gerekmez)
     function sendFeedback() {
       var text = document.getElementById('feedback-text').value.trim();
-      if (!text) return;
+      if (!text) { document.getElementById('feedback-text').focus(); return; }
       var topic = document.getElementById('feedback-topic');
       var subject = 'NEXUS — ' + (topic ? topic.options[topic.selectedIndex].text : nexusT('Geri bildirim', 'Feedback'));
       var body = text + '\n\n— ' + navigator.userAgent;

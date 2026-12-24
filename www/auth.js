@@ -9,6 +9,9 @@
   // ve doğrudan sekmede açıldığında da sayfalar arası gezinti boyunca önizleme modu korunsun.
   const isPreviewMode = (function() {
     try {
+      // Önizleme yalnızca web sitesinindir: kurulu uygulamada adres eki girişi atlatamaz.
+      var cap = window.Capacitor;
+      if (window.nexusDesktop || (cap && cap.isNativePlatform && cap.isNativePlatform())) return false;
       if (/[?&](preview|demo)=1/.test(window.location.search)) {
         sessionStorage.setItem('nexusPreviewMode', '1');
         return true;

@@ -51,7 +51,7 @@ window.NEXUS_LANG = {
     "Ses Efektleri": "Imiphumela Yomsindo", // EN: Sound Effects
     "Titre\u015fim": "Ukuvungula", // EN: Vibration
     "Animasyonlar": "Izithombe ezihambayo", // EN: Animations
-    "Uyar\u0131 kategorileri, sessiz saatler ve d\u0131\u015fa d\u00f6n\u00fck kanallar.": "Izigaba zesexwayiso, amahora okuthula neziteshi zokuphuma. Ukubukeka & Okujwayelekile Isihloko, izinto nemininingwane. Izibuyekezo zeFirmware Zedivayisi I-NEXUS Siri Iphaneli Yokuthokozisa Isimo Sezulu Afghanistan Kabul \u00b7 GMT+4:30 Albania Tirane \u00b7 GMT+1 Algeria Algiers \u00b7 GMT+1 Andorra Andorra \u00b7 GMT+1 Angola Luanda \u00b7 GMT+1 Antigua & Barbuda Antigua \u00b7 GMT-4 Argentina Buenos Aires \u00b7 GMT-3 Armenia Yerevan \u00b7 GMT+4 Australia Sydney \u00b7 GMT+11 Austria Vienna \u00b7 GMT+1 Azerbaijan Baku \u00b7 GMT+4 Bahamas Nassau \u00b7 GMT-4 Bahrain Bahrain \u00b7 GMT+3 Bangladesh Dhaka \u00b7 GMT+6 Barbados Barbados \u00b7 GMT-4 Belarus Minsk \u00b7 GMT+3 Belgium Belize Belize \u00b7 GMT-6 Benin Porto-Novo \u00b7 GMT+1 Bhutan Thimphu \u00b7 GMT+6 Bolivia La Paz \u00b7 GMT-4 Bosnia & Herzegovina Sarajevo \u00b7 GMT+1 Botswana Gaborone \u00b7 GMT+2 Brazil Sao Paulo \u00b7 GMT-3 Brunei Brunei \u00b7 GMT+8 Bulgaria Sofia \u00b7 GMT+2", // EN: Alert categories, quiet hours and outbound channels.
+    "Uyar\u0131 kategorileri, sessiz saatler ve d\u0131\u015fa d\u00f6n\u00fck kanallar.": "", // EN: Alert categories, quiet hours and outbound channels.
     "G\u00f6r\u00fcn\u00fcm ve Genel": "Ukubukeka Nokujwayelekile", // EN: Appearance & General
     "Tema, birimler ve dil.": "Itimu, amayunithi nolimi.", // EN: Theme, units and language.
     "Cihaz Yaz\u0131l\u0131m G\u00fcncellemeleri": "Izibuyekezo Ze-Firmware Yedivayisi", // EN: Device Firmware Updates
@@ -492,7 +492,7 @@ window.NEXUS_LANG = {
     "Ses ve Titre\u015fim": "Umsindo Nokudlidliza", // EN: Sound and Vibration
     "Kritik uyar\u0131lar her zaman sesli gelir. Titre\u015fim yaln\u0131zca telefonda ge\u00e7erlidir; Android'de ses ve titre\u015fim ayr\u0131ca telefonun bildirim ayarlar\u0131ndan da de\u011fi\u015ftirilebilir.": "Izexwayiso ezibalulekile njalo zidlala umsindo. Ukudlidliza kusebenza kumafoni kuphela; ku-Android, umsindo nokudlidliza kungashintshwa futhi kuzilungiselelo zezaziso zesistimu.", // EN: Critical alerts always sound. Vibration applies on phones only; on Android, sound and vibration can also be changed in the system notification settings.
     "Bilgisayar a\u00e7\u0131l\u0131nca ba\u015flat": "Qalisa ngekhompyutha", // EN: Start with computer
-    "Bilgisayar a\u00e7\u0131ld\u0131\u011f\u0131nda NEXUS arka planda a\u00e7\u0131ls\u0131n.": "Vula i-NEXUS ngemuva ngemuva uma ikhompyutha yakho iqala.", // EN: Launch NEXUS in the background when your computer starts.
+    "Bilgisayar a\u00e7\u0131ld\u0131\u011f\u0131nda NEXUS arka planda a\u00e7\u0131ls\u0131n.": "Vula i-NEXUS ngemuva uma ikhompyutha yakho iqala.", // EN: Launch NEXUS in the background when your computer starts.
     "Kapat\u0131nca arka planda \u00e7al\u0131\u015ft\u0131r": "Qhubeka usebenze ngemuva lapho uvala", // EN: Keep running in background when closed
     "Pencere kapat\u0131lsa da otomasyonlar tepside \u00e7al\u0131\u015fmaya devam etsin.": "I-automation iyaqhubeka isebenza kubha yesistimu lapho ifasitela livaliwe.", // EN: Automations keep running in system tray when the window is closed.
     "Yenilemek i\u00e7in \u00e7ekin": "Hudula ukuze uvuselele", // EN: Pull to refresh
@@ -675,10 +675,10 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "I-akhawunti yakho nedatha isusiwe.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Ukususa idatha ye-NEXUS kule divayisi, Izilungiselelo \u2192 Phuma kwanele; akukho akhawunti yelifu.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Ukususwa kwe-akhawunti eseceleni lesiphakeli (server-side) akukathunyelwa okwamanje. Ungaphuma okwamanje.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Ngivule i-Do Not Disturb; akukho izaziso ezizokuphazamisa. [ISENZO: VULA_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Ngivule i-Do Not Disturb; akukho izaziso ezizokuphazamisa. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "Isimo esiboniswe lapha singaqalwa ngokuthinta okukodwa kusuka ekhadini le-Tap to Run esikrinini sasekhaya okwamanje. Uma i-NEXUS isisendaweni yokulanda izinhlelo zokusebenza, uzokwazi ukuyengeza ku-Siri ngokuqondile kusuka kulesi sikrini.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "Futhi zonke izilungiselelo zayo zizokhishwa unomphelo. Uqinisekile?", // EN: " and all its settings will be deleted permanently. Are you sure?
-    "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "Ishajiwe ngokuphelele \u2022 Isiqalekiso asinaso", // EN: 100% charged • Bin empty
+    "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "", // EN: 100% charged • Bin empty
     "%20 Karartma": "Ukuncishiswa kwamandla ngama-20%", // EN: 20% Dimming
     "%{0} a\u00e7\u0131k": "{0}% kuvulekile", // EN: {0}% open
     "(otomatik alg\u0131land\u0131)": "(kutholakele ngokuzenzakalelayo)", // EN: (detected automatically)
@@ -946,12 +946,12 @@ window.NEXUS_LANG = {
     "Ayn\u0131 i\u015flevi g\u00f6ren cihazlar tek panelde": "Izinsiza ezinegunya elifanayo zabelana ngephaneli eyodwa", // EN: Devices with the same function share one panel
     "A\u00e7": "Vula", // EN: Open
     "A\u00e7mak i\u00e7in dokun": "Thinta ukuze uvule", // EN: Tap to open
-    "A\u00e7\u0131k": "Ku-on", // EN: On
+    "A\u00e7\u0131k": "Kuvuliwe", // EN: On
     "A\u00e7\u0131k Cihaz \u00d6zeti": "Isifinyezo Sezinsiza Ezisebenzayo", // EN: Active Device Summary
     "A\u00e7\u0131k JSON API": "Vula i-JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Amamojuli, ama-releyi kanye nezibani ezine-firmware evulekile", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Isihloko sokukhanya sivuliwe", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Shintshela esihlokweni sokukhanya. [ISENZO: VULA_IMODI_YOKUKHANYA]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Shintshela esihlokweni sokukhanya. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Vulwe \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Vulwe \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Vulwe \u00b7 Ivamvo levolumu %", // EN: On · Volume %
@@ -1178,7 +1178,7 @@ window.NEXUS_LANG = {
     "G\u00fcncellemeleri Kontrol Et": "Hlola Izibuyekezo", // EN: Check for Updates
     "Yeniden Ba\u015flat ve Y\u00fckle": "Qala Kabusha Futhi Faka", // EN: Restart and Install
     "Cihazlar\u0131n durumu de\u011fi\u015fti\u011finde di\u011fer senaryolar\u0131 otomatik olarak tetikleyin.": "Qalisa ezinye izimo ngokuzenzakalela uma isimo samadivayisi akho sishintsha.", // EN: Trigger other scenarios automatically when your devices' status changes.
-    "Cihazlar\u0131na dair i\u00e7g\u00f6r\u00fcler edin, stratejilerle otomatik tasarruf et.": "Thola ukuqonda ngemishini yakho futhi wonge ngokuzenzakalela ngezindlela. Ungangeza imishini yakho ngokuhlola ngokuzenzakalela, ikhodi ye-QR, ikhodi yokusetha noma ikhalenda yezandla. Thola ukuqonda ngemishini yakho kanye namacebiso wamandla. Qinisekisa Umshini Khetha Umshini Susa umshini Kungani umshini wami ubonakala ungaxhunywanga? Thayipha ikheli le-IP lomshini bese i-NEXUS ibona ukuthi iyiphi iprotokholi ekhuluma ngayo. Hlola uxhumano lwe-Wi-Fi lomshini wakho kanye ne-router yakho. Uma inkinga iqhubeka, susa umshini bese uwengeza futhi. Izinyathelo: Imishini > khetha umshini > Susa. Hlola uxhumano lwe-Wi-Fi lomshini kanye ne-router yakho. Uma inkinga iqhubeka, susa umshini kuhlelo lokusebenza lwe-NEXUS bese uwengeza futhi. Uma umshini wakho ungaveli, sebenzisa ukuhlola ikhodi ye-QR noma ikhodi yokusetha. Ungavula ikhasi losizo ukuthola ukwesekwa nomhlahlandlela.", // EN: Get insights about your devices and save automatically with strategies.
+    "Cihazlar\u0131na dair i\u00e7g\u00f6r\u00fcler edin, stratejilerle otomatik tasarruf et.": "", // EN: Get insights about your devices and save automatically with strategies.
     "Cihazlar\u0131n\u0131 otomatik tarama, QR kod, kurulum kodu ya da manuel katalog ile ekleyebilirsin.": "Ungangeza amadivayisi akho ngokuskena okuzenzakalelayo, ikhodi ye-QR, ikhodi yokusetha noma ikhathalogi yokwenza ngesandla.", // EN: You can add your devices with automatic scan, QR code, setup code or the manual catalog.
     "Cihazlar\u0131n\u0131za dair i\u00e7g\u00f6r\u00fcler edinin ve enerji ipu\u00e7lar\u0131 al\u0131n.": "Thola ulwazi ngamadivayisi akho namathiphu emandla kagesi.", // EN: Get insights about your devices and energy tips.
     "Cihaz\u0131 Do\u011frula": "Qinisekisa Idivayisi", // EN: Verify Device
@@ -1513,7 +1513,7 @@ window.NEXUS_LANG = {
     "Giri\u015f Ekran\u0131na D\u00f6n": "Buyela ekuBhaliseni", // EN: Back to Sign In
     "Giri\u015f Kontrol \u00dcr\u00fcnleri": "Imikhiqizo Yokulawula Ukufinyelela", // EN: Access Control Products
     "Giri\u015f Lambas\u0131": "Isibani Somnyango", // EN: Entrance Lamp
-    "Giri\u015f Yap": "Bhalisela", // EN: Sign In
+    "Giri\u015f Yap": "Ngena ngemvume", // EN: Sign In
     "Giri\u015f Y\u00f6ntemleri": "Izindlela Zokungena", // EN: Sign-in Methods
     "Giri\u015f ve Salon %80": "Ukungena NeGumbi Lokuhlala 80%", // EN: Entrance and Living Room 80%
     "Giri\u015f yap\u0131lamad\u0131.": "Akukwazi ukungena.", // EN: Couldn't sign in.
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Izaziso zokuNyakaza zivaliwe", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Izixwayiso zokunyakaza", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Kubukeka Kukuhle", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Umbono omuhle! Ngakha isimo esihlakaniphile esingaqhutshwa kusuka emininingwaneni yakho futhi ngasifaka ohlwini. Bheka ngezansi! [ISENZO: DALA_ISIMO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Umbono omuhle! Ngihlele isimo esisha esihlakaniphile kusukela eminye imininingwane yakho futhi ngasifaka kuthebhu ethi \"Thepha ukuze usebenze\". Bheka ngezansi! [ISINYATHELO: DALA_ISIMO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Umbono omuhle! Ngakha isimo esihlakaniphile esingaqhutshwa kusuka emininingwaneni yakho futhi ngasifaka ohlwini. Bheka ngezansi! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Umbono omuhle! Ngihlele isimo esisha esihlakaniphile kusukela eminye imininingwane yakho futhi ngasifaka kuthebhu ethi \"Thepha ukuze usebenze\". Bheka ngezansi! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Isikali sasekhishini esinembile", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Umbiko we-bug", // EN: Bug Report
     "Hava": "Umoya", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Qala", // EN: Get Started
     "Hemen Ba\u015flat": "Qala Manje", // EN: Start Now
     "Hemen devreye girsin": "Qala ngokushesha", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Ukucisha itimu emnyama manje, kulula emehlweni akho. [ISENZO: QHUBEKA_IMODI_EMNYAMA]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Ukucisha itimu emnyama manje, kulula emehlweni akho. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Awukadli", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Ayikho idivayisi okwamanje", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Awukho amadivayisi wokukhanyisa owengeziwe okwamanje. Lesi sikrini sigcwalisa bukhoma njengoba wengeza amadivayisi.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -2076,7 +2076,7 @@ window.NEXUS_LANG = {
     "NEXUS+ aboneli\u011fi iptal edildi": "Ukubhaliswa kweNEXUS+ kumisiwe", // EN: NEXUS+ subscription cancelled
     "NEXUS+ hen\u00fcz sat\u0131\u015fta de\u011fil. Cihaz ekleme, kontrol panelleri, senaryolar ve NEXUS AI \u015fu an tamamen \u00fccretsiz; abonelik a\u00e7\u0131ld\u0131\u011f\u0131nda buradan haber verece\u011fiz.": "INEXUS+ ayikakabi sathengiswa okwamanje. Ukwengeza amadivayisi, izimo kanye neNEXUS AI kuyikhululekile ngokuphelele okwamanje; sizokutshela lapha lapho ukubhaliswa kuvulwa.", // EN: NEXUS+ isn't on sale yet. Adding devices, scenarios and NEXUS AI are completely free right now; we'll let you know here when subscriptions open.
     "NEXUS+ yak\u0131nda": "INEXUS+ ikusasa eliseduze", // EN: NEXUS+ coming soon
-    "NEXUS, \u00e7er\u00e7eve i\u00e7indeki kodu otomatik alg\u0131lar ve e\u015fle\u015fmeyi ba\u015flat\u0131r.": "I-NEXUS ithola ikhodi ngaphakathi kwifreyimu ngokuzenzakalelayo futhi iqala ukuhlanganisa. I-NEXUS_CARD_CATALOG ayichaziwe. Ingabe i-data.js ilayishiwe? Indlela Yokusetha Ngingasiza Kanjani? Umhwamuko I-Dehumidifier Umhwamuko Dala Uhlelo Lokusebenza Lomhwamuko I-Humidifier Cacisa Ukukhanya Okumhlophe I-Nexus AI: Siyakwamukela I-Nexus AI: Bhalisela Okungalukhethile I-No-Neutral Switch (1 Gang) I-No-Neutral Switch (2 Gang) I-No-Neutral Switch (3 Gang) I-No-Neutral Switch (4 Gang) IMODE YOKUZIPHATHA Igumbi Susa igumbi Uzenzakalelayo wangemuva Ukushintshwa kweGumbi-ngokugumbi Umbono Osuselwa Ezigumbini Ukulawula igumbi ngamunye Izibani zegumbi Induduzo yegumbi Ukutholakala kwegumbi Izimo zegumbi Ukukhetha igumbi Ukuphathwa kwegumbi Induduzo yegumbi Kuzovela lapha uma isimo segumbi sikhethiwe Akukhethwanga isimo segumbi Akukhethwanga igumbi Izinga lokushisa kwegumbi Qalisa uma izinga lokushisa legumbi liphezulu kuka-25\u00b0C Ukuphathwa kwegumbi Bonisa Egumbini Gxila I-Oximeter", // EN: NEXUS detects the code inside the frame automatically and starts pairing.
+    "NEXUS, \u00e7er\u00e7eve i\u00e7indeki kodu otomatik alg\u0131lar ve e\u015fle\u015fmeyi ba\u015flat\u0131r.": "", // EN: NEXUS detects the code inside the frame automatically and starts pairing.
     "NEXUS_CARD_CATALOG tan\u0131ml\u0131 de\u011fil. data.js y\u00fcklendi mi?": "I-NEXUS_CARD_CATALOG ayichazwanga. Ingabe i-data.js ilayishiwe?", // EN: NEXUS_CARD_CATALOG is not defined. Was data.js loaded?
     "Nas\u0131l Kurulur?": "Indlela Yokusetha", // EN: How to Set Up
     "Nas\u0131l yard\u0131mc\u0131 olabilirim?": "Ngingakusiza kanjani?", // EN: How can I help?
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Kusebenza kuzo zonke izisetshenziswa ze-NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Zonke Izisetshenziswa Ezihambisanayo", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Lawula zonke izisetshenziswa zakho endaweni eyodwa, usebenzisa izwi lakho noma ngezimo ezenzakalelayo.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Dala iphaneli yokukhanyisa ehlakaniphile elawula yonke indlu ngokwamagumbi. Faka izilawuli zokuvula/ukucima, ukukhanya kanye nobushushu bembala begumbi ngalinye. Faka amaphesenti alungele ukusetshenziswa ngokushesha kanye nezinyathelo zokuvula konke/ukucima konke.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Dala iphaneli yokukhanyisa ehlakaniphile elawula yonke indlu ngokwamagumbi. Faka izilawuli zokuvula/ukucima, ukukhanya kanye nobushushu bembala begumbi ngalinye. Faka amaphesenti alungele ukusetshenziswa ngokushesha kanye nezinyathelo zokuvula konke/ukucima konke.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Konke ukuvikelwa kobumfihlo kuvuliwe.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Zonke izikhamera", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Zonke izicabha zivulekile", // EN: All doors open
@@ -2896,39 +2896,39 @@ window.NEXUS_LANG = {
     "\u0130kili Ak\u0131ll\u0131 Anahtar": "Ishintsha Elihlakaniphile Lamabutho Amabili", // EN: Two-gang Smart Switch
     "\u0130kili Dokunmatik Anahtar": "Ishintsha Lokuthinta Lamabutho Amabili", // EN: Two-gang Touch Switch
     "\u0130kili Kablosuz Anahtar": "Ishintsha Elingenantambo Lamabutho Amabili", // EN: Two-gang Wireless Switch
-    "\u0130kili N\u00f6trs\u00fcz Anahtar": "Ayikho", // EN: Two-gang No-Neutral Switch
-    "\u0130kisi": "Induduzo Yesimo Sezulu", // EN: Both
-    "\u0130klim Konforu": "Isimo Sezulu Nokushisa", // EN: Climate Comfort
-    "\u0130klim ve s\u0131cakl\u0131k": "Iphaneli Yesimo Sezulu Nokushisa", // EN: Climate and temperature
-    "\u0130klim ve s\u0131cakl\u0131k paneli": "Ukulawula Isimo Sezulu", // EN: Climate and temperature panel
-    "\u0130klimlendirme": "Induduzo Yesimo Sezulu 22\u00b0C", // EN: Climate Control
-    "\u0130klimlendirme 22\u00b0C Konfor Modu": "Okulandelayo", // EN: Climate 22°C Comfort Mode
-    "\u0130leri": "I-imeyili Yokuxhumana", // EN: Next
-    "\u0130leti\u015fim E-postas\u0131": "Kufaka ku-listi yezigcawu zegumbi ezihlobene", // EN: Contact Email
-    "\u0130lgili oda sahneleri listesine ekler": "Usuku lokukhokha lokuqala", // EN: Adds it to the related room scenes list
-    "\u0130lk \u00f6deme tarihi": "Isikhathi Sobukhona Bomuntu", // EN: First payment date
-    "\u0130nsan Varl\u0131\u011f\u0131 Sens\u00f6r\u00fc": "Isikhathi Sobukhona Bomuntu (Bluetooth)", // EN: Human Presence Sensor
-    "\u0130nsan Varl\u0131\u011f\u0131 Sens\u00f6r\u00fc (Bluetooth)": "Umzimba Womuntu Sensor", // EN: Human Presence Sensor (Bluetooth)
-    "\u0130nsan V\u00fccudu Sens\u00f6r\u00fc": "Umzimba Womuntu Sensor (Bluetooth)", // EN: Human Body Sensor
-    "\u0130nsan V\u00fccudu Sens\u00f6r\u00fc (Bluetooth)": "Umzimba Womuntu Sensor (ZigBee)", // EN: Human Body Sensor (Bluetooth)
-    "\u0130nsan V\u00fccudu Sens\u00f6r\u00fc (ZigBee)": "I-inverter", // EN: Human Body Sensor (ZigBee)
-    "\u0130nvert\u00f6r": "Ama-inverter", // EN: Inverter
-    "\u0130nvert\u00f6rler": "Khansela", // EN: Inverters
+    "\u0130kili N\u00f6trs\u00fcz Anahtar": "", // EN: Two-gang No-Neutral Switch
+    "\u0130kisi": "Ayikho", // EN: Both
+    "\u0130klim Konforu": "Induduzo Yesimo Sezulu", // EN: Climate Comfort
+    "\u0130klim ve s\u0131cakl\u0131k": "Isimo Sezulu Nokushisa", // EN: Climate and temperature
+    "\u0130klim ve s\u0131cakl\u0131k paneli": "Iphaneli Yesimo Sezulu Nokushisa", // EN: Climate and temperature panel
+    "\u0130klimlendirme": "Ukulawula Isimo Sezulu", // EN: Climate Control
+    "\u0130klimlendirme 22\u00b0C Konfor Modu": "Induduzo Yesimo Sezulu 22°C", // EN: Climate 22°C Comfort Mode
+    "\u0130leri": "", // EN: Next
+    "\u0130leti\u015fim E-postas\u0131": "I-imeyili Yokuxhumana", // EN: Contact Email
+    "\u0130lgili oda sahneleri listesine ekler": "Kufaka ku-listi yezigcawu zegumbi ezihlobene", // EN: Adds it to the related room scenes list
+    "\u0130lk \u00f6deme tarihi": "Usuku lokukhokha lokuqala", // EN: First payment date
+    "\u0130nsan Varl\u0131\u011f\u0131 Sens\u00f6r\u00fc": "Isikhathi Sobukhona Bomuntu", // EN: Human Presence Sensor
+    "\u0130nsan Varl\u0131\u011f\u0131 Sens\u00f6r\u00fc (Bluetooth)": "Isikhathi Sobukhona Bomuntu (Bluetooth)", // EN: Human Presence Sensor (Bluetooth)
+    "\u0130nsan V\u00fccudu Sens\u00f6r\u00fc": "Umzimba Womuntu Sensor", // EN: Human Body Sensor
+    "\u0130nsan V\u00fccudu Sens\u00f6r\u00fc (Bluetooth)": "Umzimba Womuntu Sensor (Bluetooth)", // EN: Human Body Sensor (Bluetooth)
+    "\u0130nsan V\u00fccudu Sens\u00f6r\u00fc (ZigBee)": "Umzimba Womuntu Sensor (ZigBee)", // EN: Human Body Sensor (ZigBee)
+    "\u0130nvert\u00f6r": "I-inverter", // EN: Inverter
+    "\u0130nvert\u00f6rler": "Ama-inverter", // EN: Inverters
     "\u0130ptal": "Khansela", // EN: Cancel
-    "\u0130ptal Et": "Istanbul", // EN: Cancel
-    "\u0130stanbul": "Uhlelo lwasekhaya olungagijimayo olulungele izimo ofuna.", // EN: Istanbul
-    "\u0130stedi\u011fin ko\u015fullara g\u00f6re haz\u0131rlanan uygulanabilir ev rutini.": "Kuhle", // EN: A runnable home routine prepared for the conditions you want.
-    "\u0130yi": "Phumula kahle", // EN: Good
-    "\u0130yi dinlenmeler": "Ubusuku obuhle", // EN: Rest well
-    "\u0130yi geceler": "Phatha Imvume", // EN: Good night
-    "\u0130zinleri Y\u00f6net": "Lungiselela izinyathelo zokukhanya, amakhethini nezokuzijabulisa zokubukela.", // EN: Manage Permissions
-    "\u0130zleme ortam\u0131 i\u00e7in \u0131\u015f\u0131k, perde ve medya ad\u0131mlar\u0131n\u0131 haz\u0131rlar.": "Ukuqapha", // EN: Prepares light, curtain and media steps for watching.
-    "\u0130zlemede": "Umzila", // EN: Monitoring
-    "\u0130zleyici": "Umzila (GPRS)", // EN: Tracker
-    "\u0130zleyici (GPRS)": "Umzila (NB-IoT)\\nukushisa", // EN: Tracker (GPRS)
-    "\u0130zleyici (NB-IoT)": "ukukhanya", // EN: Tracker (NB-IoT)
-    "\u0131s\u0131t": "IDumasi", // EN: heat
-    "\u0131\u015f\u0131k": "Isipholisi Sowayini", // EN: light
+    "\u0130ptal Et": "Khansela", // EN: Cancel
+    "\u0130stanbul": "Istanbul", // EN: Istanbul
+    "\u0130stedi\u011fin ko\u015fullara g\u00f6re haz\u0131rlanan uygulanabilir ev rutini.": "", // EN: A runnable home routine prepared for the conditions you want.
+    "\u0130yi": "", // EN: Good
+    "\u0130yi dinlenmeler": "Phumula kahle", // EN: Rest well
+    "\u0130yi geceler": "Ubusuku obuhle", // EN: Good night
+    "\u0130zinleri Y\u00f6net": "Phatha Imvume", // EN: Manage Permissions
+    "\u0130zleme ortam\u0131 i\u00e7in \u0131\u015f\u0131k, perde ve medya ad\u0131mlar\u0131n\u0131 haz\u0131rlar.": "Lungiselela izinyathelo zokukhanya, amakhethini nezokuzijabulisa zokubukela.", // EN: Prepares light, curtain and media steps for watching.
+    "\u0130zlemede": "", // EN: Monitoring
+    "\u0130zleyici": "Umzila", // EN: Tracker
+    "\u0130zleyici (GPRS)": "Umzila (GPRS)", // EN: Tracker (GPRS)
+    "\u0130zleyici (NB-IoT)": "Umzila (NB-IoT)\\nukushisa", // EN: Tracker (NB-IoT)
+    "\u0131s\u0131t": "ukukhanya", // EN: heat
+    "\u0131\u015f\u0131k": "IDumasi", // EN: light
     "\u015eam": "Ukushaja", // EN: Damascus
     "\u015earap Dolab\u0131": "Iqoqo Lokuqhathanisa Ngokukhanya", // EN: Wine Cooler
     "\u015earjda": "Iyashaja", // EN: Charging
@@ -3187,7 +3187,7 @@ window.NEXUS_LANG = {
     "Ayr\u0131l": "Shiya", // EN: Leave
     "Davet e-postas\u0131ndaki kodu gir. Kod tek kullan\u0131ml\u0131kt\u0131r ve yaln\u0131zca davet edilen e-posta adresiyle \u00e7al\u0131\u015f\u0131r.": "Faka ikhodi evela ku-imeyili yesimemo. Ikhodi isetshenziselwa kanye kuphela futhi isebenza futhi ne-imeyili eseqokiwe kuphela.", // EN: Enter the code from the invitation email. The code is single-use and only works with the invited email address.
     "Oturum gerekli": "Ukungena kudinga", // EN: Sign-in required
-    "\u00dcye davet etmek i\u00e7in \u00f6nce oturum a\u00e7; evin hesab\u0131na otomatik ba\u011flan\u0131r.": "Ngena kuqala ukuze umeme amalungu; uzoxhunywa ngokuzenzakalelayo ku-akhawunti yasekhaya lakho. I-imeyili ayikwazanga ukuthunyelwa kusuka kuseva Isimemo sakhiwe kodwa i-imeyili ezenzakalelayo ayikwazanga ukuthunyelwa. Ingabe silungise umbhalo wesimemo nge-app yakho ye-imeyili? Vula uhlelo lwe-imeyili Ibanga lokukhanya Ingcindezi Ukunyakaza kutholakele Akukho nyakazo Akuzenzekanga ukuxhuma kudivayisi. Qiniseka ukuthi ifakwe kunethiwekhi efanayo Akuzenzekanga ukuxhuma kudivayisi. Qiniseka ukuthi ikwi-nethiwekhi efanayo futhi ikheli le-IP kanye nokhiye wendawo kulungile Ivula izibani ngobunono bokushisa, ivula amalambu njalo ibeka i-AC ku-22\u00b0. Ivula izibani futhi ivula amalambu, iqhuba i-AC ku-22\u00b0 futhi ithumela i-vacuum ukuthi ibuyisele ekushajeni Ivele izibani zivaliwe, i-TV ne-AC, ivale amalambu futhi ivale umnyango.", // EN: Sign in first to invite members; you'll be connected to your home's account automatically.
+    "\u00dcye davet etmek i\u00e7in \u00f6nce oturum a\u00e7; evin hesab\u0131na otomatik ba\u011flan\u0131r.": "", // EN: Sign in first to invite members; you'll be connected to your home's account automatically.
     "E-posta sunucudan g\u00f6nderilemedi": "I-imeyili ayikwazanga ukuthunyelwa kusuka kuseva", // EN: The email couldn't be sent from the server
     "Davet olu\u015fturuldu ama otomatik e-posta g\u00f6nderilemedi. Kendi posta uygulamanla davet metnini haz\u0131rlayal\u0131m m\u0131?": "Isimemo sidaliwe kodwa i-imeyili ezenzakalelayo ayikwazanga ukuthunyelwa. Ingabe silungiselele umbhalo wesimemo nge-app yakho yeposi?", // EN: The invite was created but the automatic email couldn't be sent. Shall we prepare the invitation text with your own mail app?
     "Posta Uygulamas\u0131n\u0131 A\u00e7": "Vula I-App Yeposi", // EN: Open Mail App
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Ukuqala kabusha kwansuku zonke", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Imali yanyanga zonke isetshenzisiwe; izoqala kabusha ngenyanga ezayo", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Imali yansuku zonke isetshenzisiwe; izoqala kabusha kusasa", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Phatha", // EN: Manage
+    "Hesap Oluştur": "Dala i-akhawunti", // EN: Create Account
+    "Sahneler": "Izigcawu", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

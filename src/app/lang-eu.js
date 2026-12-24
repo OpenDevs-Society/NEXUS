@@ -19,7 +19,7 @@ window.NEXUS_LANG = {
     "Yeni e-posta adresi": "Helbide elektroniko berria", // EN: New email address
     "Android": "Android", // EN: Android
     "Add a device first": "Gailu bat gehitu lehenik", // EN: Add a device first
-    "AQI": "Aire Kualitate Indizea (AQI)", // EN: AQI
+    "AQI": "AQI", // EN: AQI
     "NEXUS+": "NEXUS+", // EN: NEXUS+
     "NEXUS logo": "NEXUS logoa", // EN: NEXUS logo
     "NEXUS AI": "NEXUS AI", // EN: NEXUS AI
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Zure kontua eta datuak ezabatu ziren.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Gailu honetan NEXUS datuak kentzeko, Ezarpenak \u2192 Saioa amaitu nahikoa da; ez dago hodeiko konturik.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Zerbitzariaren aldeko kontu ezabaketa oraindik ez da abian jarri. Une honetan saioa amai dezakezu.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Ez Ezarri Nahastu piztu dut; alertarik ez zait molestatuko. [EKINTZA: DND_Gaitu]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Ez Ezarri Nahastu piztu dut; alertarik ez zait molestatuko. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"egoera\" bat exekutatu daiteke orain etxeko pantailako Tap to Run txartel batetik klik batekin. NEXUS App Store-n eskuragarri dagoenean, Siri-ri zuzenean gehitu ahal izango diozu pantaila honetatik.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "eta bere ezarpen guztiak betirako ezabatuko dira. Ziur zaude?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "%100 kargatuta \u2022 Zaborrontzia hutsik", // EN: 100% charged • Bin empty
@@ -895,7 +895,7 @@ window.NEXUS_LANG = {
     "Anl\u0131k Bildirimler": "Instant Notifikazioak", // EN: Instant Notifications
     "Anl\u0131k g\u00fc\u00e7": "Bizitza-energia", // EN: Live power
     "Antialerji Modu Aktif": "Antialergia Modua Piztuta", // EN: Anti-allergy Mode On
-    "Antre ve Salon %40 S\u0131cak Beyaz": "Sarrera eta Egongela 40% Berde Berde", // EN: Hallway and Living Room 40% Warm White
+    "Antre ve Salon %40 S\u0131cak Beyaz": "Sarrera eta Egongela 40% Zuri Bero", // EN: Hallway and Living Room 40% Warm White
     "Antre ve Salon \u0131\u015f\u0131klar\u0131 optimize edildi": "Sarrera eta egongelako argiak optimizatuak", // EN: Hallway and living room lights optimized
     "Apple Ev uygulamas\u0131nda bu kodu girerek NEXUS cihazlar\u0131n\u0131 HomeKit'e ekle.": "Sartu kode hau Apple Home aplikazioan NEXUS gailuak HomeKit-era gehitzeko.", // EN: Enter this code in the Apple Home app to add NEXUS devices to HomeKit.
     "Arabanda NEXUS": "NEXUS zure autoan", // EN: NEXUS in Your Car
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "JSON API irekia", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Konektoreak, errelak eta bonbillak firmware irekiarekin", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Argi gaia piztuta", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Argi gaia aldatu da. [EKINTZA: ARGIA_GAITU]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Argi gaia aldatu da. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Berritasuna \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Berritasuna \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Berritasuna \u00b7 Bolumena %", // EN: On · Volume %
@@ -1145,14 +1145,14 @@ window.NEXUS_LANG = {
     "Yaln\u0131zca bu cihazda saklan\u0131r; hi\u00e7bir yere y\u00fcklenmez.": "Gailu honetan bakarrik gorde da; inon ere ez da igo.", // EN: Stored only on this device; never uploaded anywhere.
     "Foto\u011fraf ekle": "Argazkia gehitu", // EN: Add photo
     "Foto\u011fraf\u0131 de\u011fi\u015ftir": "Argazkia ordezkatu", // EN: Replace photo
-    "Foto\u011fraf\u0131 kald\u0131r": "Argazkia ez da gorde; gailuaren biltegia beteak egon daiteke.", // EN: Remove photo
+    "Foto\u011fraf\u0131 kald\u0131r": "", // EN: Remove photo
     "Foto\u011fraf kaydedilemedi; cihaz depolamas\u0131 dolu olabilir.": "Hautatutako fitxategia ez da irudi bat.", // EN: Couldn't save the photo; device storage may be full.
     "Se\u00e7ilen dosya bir resim de\u011fil.": "Argazkia oraindik handiegia da; saiatu irudi txikiago batekin.", // EN: The selected file is not an image.
     "Foto\u011fraf \u00e7ok b\u00fcy\u00fck kald\u0131; daha k\u00fc\u00e7\u00fck bir resim dene.": "Argazkia ezin izan da irakurri; saiatu beste fitxategi batekin.", // EN: The photo is still too large; try a smaller image.
     "Foto\u011fraf okunamad\u0131; ba\u015fka bir dosya dene.": "Argazkia ezin izan da kendu.", // EN: Couldn't read the photo; try another file.
     "Foto\u011fraf kald\u0131r\u0131lamad\u0131.": "Gailu baten egoera aldatzen denean eszenarioak abiarazi", // EN: Couldn't remove the photo.
-    "Cihaz durumu de\u011fi\u015fti\u011finde senaryolar\u0131 tetikle": "Gailua gehitu", // EN: Trigger scenarios when a device's status changes
-    "Cihaz ekle": "Panelak hemen agertzen dira gailuak gehitzen dituzun heinean", // EN: Add device
+    "Cihaz durumu de\u011fi\u015fti\u011finde senaryolar\u0131 tetikle": "", // EN: Trigger scenarios when a device's status changes
+    "Cihaz ekle": "", // EN: Add device
     "Cihaz ekledik\u00e7e paneller burada olu\u015fur": "Gailuak gehitu ahala, panelak hemen agertuko dira", // EN: Panels appear here as you add devices
     "Cihaz ekledik\u00e7e tasarrufun burada g\u00f6r\u00fcn\u00fcr.": "Gordailuak hemen agertzen dira gailuak gehitzen dituzunean.", // EN: Your savings appear here as you add devices.
     "Cihaz ekleme merkezi": "Gailu zentroa", // EN: Device center
@@ -1368,7 +1368,7 @@ window.NEXUS_LANG = {
     "Evde ve D\u0131\u015far\u0131da": "Etxean eta Kanpoan", // EN: At Home and Away
     "Evde yok": "Kanpoan", // EN: Away
     "Evde yokken": "Kanpoal", // EN: When away
-    "Evdeki ayd\u0131nlatma cihazlar\u0131n\u0131 oda bazl\u0131 tek bir ak\u0131\u015f i\u00e7inde y\u00f6net. A\u00e7 kapa, parlakl\u0131k, renk s\u0131cakl\u0131\u011f\u0131 ve h\u0131zl\u0131 sahne k\u0131sayollar\u0131 ayn\u0131 uygulamada toplans\u0131n.": "Kanpoan zaudenean", // EN: Manage the lights in your home room by room in one flow. On/off, brightness, color temperature and quick scene shortcuts in one app.
+    "Evdeki ayd\u0131nlatma cihazlar\u0131n\u0131 oda bazl\u0131 tek bir ak\u0131\u015f i\u00e7inde y\u00f6net. A\u00e7 kapa, parlakl\u0131k, renk s\u0131cakl\u0131\u011f\u0131 ve h\u0131zl\u0131 sahne k\u0131sayollar\u0131 ayn\u0131 uygulamada toplans\u0131n.": "", // EN: Manage the lights in your home room by room in one flow. On/off, brightness, color temperature and quick scene shortcuts in one app.
     "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "Prestatu komandoak eman, automatizazio azkarrak eta gailuetan oinarritutako aplikazio adimentsuak eskaini etxean.", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
     "Evdeki klima ve termostatlar\u0131 tek panelde y\u00f6neten bir iklim konfor uygulamas\u0131 olu\u015ftur. S\u0131cakl\u0131k ayar\u0131, h\u0131zl\u0131 mod se\u00e7enekleri, eko modu ve oda bazl\u0131 kontrol aksiyonlar\u0131 olsun.": "Sortu klimatizazio erosotasun aplikazio bat, zure etxeko ACak eta termostatoak panel bakar batetik kudeatzen dituena. Barne hartu tenperatura kontrola, modu azkarrak, modu ekologiko eta gela bakoitzeko ekintzak.", // EN: Create a climate comfort app that manages the ACs and thermostats in your home from one panel. Include temperature control, quick modes, eco mode and room-based actions.
     "Evimdeki cihazlar\u0131n durumu nedir?": "Zein da nire gailuen egoera?", // EN: What is the status of my devices?
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Mugimendu jakinarazpenak itzalita", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Mugimendu sentsoreak", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Oso ondo", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Idea bikaina! Zure xehetasunetatik exekutagarri den egoera jakintsua sortu dut eta zerrendan gehitu dut. Begiratu behean! [EKINTZA: SOR_EGOERA]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Ideia bikaina! Zure xehetasunetatik eszenario adimentsu berri bat sortu dut eta \"Tap to Run\" fitxan gehitu dut. Begiratu behean! [EKINTZA: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Idea bikaina! Zure xehetasunetatik exekutagarri den egoera jakintsua sortu dut eta zerrendan gehitu dut. Begiratu behean! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Ideia bikaina! Zure xehetasunetatik eszenario adimentsu berri bat sortu dut eta \"Tap to Run\" fitxan gehitu dut. Begiratu behean! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Sukalde Eskala Zehatza", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Akatsen Txostena", // EN: Bug Report
     "Hava": "Aire", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Hasi", // EN: Get Started
     "Hemen Ba\u015flat": "Hasiera Orain", // EN: Start Now
     "Hemen devreye girsin": "Berehala hasi", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Orain gaueko gaiari ekiten, begietarako errazagoa. [EKINTZA: GAUEKO_MODOA_GAITU]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Orain gaueko gaiari ekiten, begietarako errazagoa. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Oraindik ez da elikatu", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Oraindik ez dago gailurik", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Oraindik ez dira argiztapen gailurik gehiagotu. Pantaila honek bizirik betetzen du gailuak gehitzen dituzun heinean.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -2291,25 +2291,25 @@ window.NEXUS_LANG = {
     "Sessiz saatler biti\u015fi": "Isil orduak amaitu", // EN: Quiet hours end
     "Se\u00e7enekler": "Aukerak", // EN: Options
     "Se\u00e7ilmedi": "Hautatu gabe", // EN: Not selected
-    "Se\u00e7ti\u011fin saat aral\u0131\u011f\u0131nda bildirimler otomatik sessize al\u0131n\u0131r.": "Aukeratutako denbora tartean jakinarazpenak automatikoki isilarazten dira.\\nEzabatu", // EN: Notifications are silenced automatically during the time range you choose.
-    "Sil": "Zinema", // EN: Delete
-    "Sinema": "Film Gauean", // EN: Cinema
-    "Sinema Gecesi": "Zinema Modua", // EN: Movie Night
-    "Sinema Modu": "Siri Laburrak", // EN: Cinema Mode
-    "Siri K\u0131sayollar\u0131": "Siri laguntza iOS aplikazioarekin etorriko da", // EN: Siri Shortcuts
-    "Siri deste\u011fi iOS uygulamas\u0131yla gelecek": "Gehitu Siri-ri", // EN: Siri support will come with the iOS app
-    "Siri'ye Ekle": "Siri-ri gehitzeko, lehen aplikazioan \"Tap to Run\" eszenatoki berria sortu.", // EN: Add to Siri
-    "Siri'ye ekleyebilmek i\u00e7in \u00f6nce uygulaman\u0131zda yeni bir \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" senaryosu olu\u015fturmal\u0131s\u0131n\u0131z.": "Sistema Ezarpena", // EN: To add to Siri, first create a new "Tap to Run" scenario in the app.
-    "Sistem Ayar\u0131": "Sistema iragarkiak", // EN: System Setting
-    "Sistem duyurular\u0131": "Detektatu sistema kokapena edo aldatu eskuz.", // EN: System announcements
-    "Sistem konumunu alg\u0131lat veya elle d\u00fczenle.": "Ez da argiztapen gailurik aurkitu sisteman. Mesedez, gehitu gailu bat eta saiatu berriro.", // EN: Detect the system location or edit it manually.
-    "Sistemde ekli hi\u00e7bir ayd\u0131nlatma cihaz\u0131 bulunamad\u0131. L\u00fctfen cihaz ekleyip tekrar deneyin.": "Puntuazioa", // EN: No lighting devices were found in the system. Please add a device and try again.
-    "Skor": "Txat Historiala", // EN: Score
-    "Sohbet Ge\u00e7mi\u015fi": "Txataren historia", // EN: Chat History
-    "Sohbet Ge\u00e7mi\u015fini Sakla": "Txat Historioa Gorde", // EN: Keep Chat History
-    "Sohbet ge\u00e7mi\u015fin telefon ve web aras\u0131nda senkronize": "Zure txat historia telefonoaren eta webaren artean sinkronizatzen da", // EN: Your chat history syncs between phone and web
-    "Sohbeti \u015eimdi Dene": "Saiatu Orain Txateatzen", // EN: Try the Chat Now
-    "Soket": "Soketa", // EN: Socket
+    "Se\u00e7ti\u011fin saat aral\u0131\u011f\u0131nda bildirimler otomatik sessize al\u0131n\u0131r.": "", // EN: Notifications are silenced automatically during the time range you choose.
+    "Sil": "Ezabatu", // EN: Delete
+    "Sinema": "", // EN: Cinema
+    "Sinema Gecesi": "", // EN: Movie Night
+    "Sinema Modu": "", // EN: Cinema Mode
+    "Siri K\u0131sayollar\u0131": "", // EN: Siri Shortcuts
+    "Siri deste\u011fi iOS uygulamas\u0131yla gelecek": "", // EN: Siri support will come with the iOS app
+    "Siri'ye Ekle": "", // EN: Add to Siri
+    "Siri'ye ekleyebilmek i\u00e7in \u00f6nce uygulaman\u0131zda yeni bir \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" senaryosu olu\u015fturmal\u0131s\u0131n\u0131z.": "", // EN: To add to Siri, first create a new "Tap to Run" scenario in the app.
+    "Sistem Ayar\u0131": "", // EN: System Setting
+    "Sistem duyurular\u0131": "", // EN: System announcements
+    "Sistem konumunu alg\u0131lat veya elle d\u00fczenle.": "", // EN: Detect the system location or edit it manually.
+    "Sistemde ekli hi\u00e7bir ayd\u0131nlatma cihaz\u0131 bulunamad\u0131. L\u00fctfen cihaz ekleyip tekrar deneyin.": "", // EN: No lighting devices were found in the system. Please add a device and try again.
+    "Skor": "", // EN: Score
+    "Sohbet Ge\u00e7mi\u015fi": "", // EN: Chat History
+    "Sohbet Ge\u00e7mi\u015fini Sakla": "", // EN: Keep Chat History
+    "Sohbet ge\u00e7mi\u015fin telefon ve web aras\u0131nda senkronize": "", // EN: Your chat history syncs between phone and web
+    "Sohbeti \u015eimdi Dene": "", // EN: Try the Chat Now
+    "Soket": "", // EN: Socket
     "Son Kontrol \u00d6zeti": "Azken Egiaztapen Laburpena", // EN: Final Check Summary
     "Son Kontroller": "Azken Egiaztapenak", // EN: Final Checks
     "Son durum": "Azken egoera", // EN: Last state
@@ -2464,27 +2464,27 @@ window.NEXUS_LANG = {
     "Titre\u015fim Sens\u00f6r\u00fc (Bluetooth)": "Tremolor Sentsorea (Bluetooth)", // EN: Vibration Sensor (Bluetooth)
     "Titre\u015fim Sens\u00f6r\u00fc (ZigBee)": "Tremolor Sentsorea (ZigBee)\\nLurreko Sentsorea", // EN: Vibration Sensor (ZigBee)
     "Toprak Sens\u00f6r\u00fc": "Transformadoreak", // EN: Soil Sensor
-    "Transformat\u00f6rler": "Tuya (modu lokal)", // EN: Transformers
-    "Tuya (yerel mod)": "Tuya Smart Plug", // EN: Tuya (local mode)
-    "Tuya Ak\u0131ll\u0131 Priz": "Tuya Ate Sentsorea", // EN: Tuya Smart Plug
-    "Tuya Kap\u0131 Sens\u00f6r\u00fc": "Tuya RGB Bonbila", // EN: Tuya Door Sensor
-    "Tuya RGB Ampul": "Kontsumoa", // EN: Tuya RGB Bulb
-    "T\u00fcketim": "Erabilera Laburpena", // EN: Consumption
-    "T\u00fcketim \u00d6zeti": "Gailu Guztiak", // EN: Usage Summary
-    "T\u00fcm Cihazlar": "Gailu Guztiak Egiaztatu", // EN: All Devices
-    "T\u00fcm Cihazlar\u0131 Kontrol Et": "Etxe Osoa", // EN: Check All Devices
-    "T\u00fcm Ev": "Etxe Osoaren Argiztapen Kontrola", // EN: Whole Home
-    "T\u00fcm Ev Ayd\u0131nlatma Kontrol\u00fc": "Piztu Argiak Guztiak", // EN: Whole Home Lighting Control
-    "T\u00fcm I\u015f\u0131klar\u0131 A\u00e7": "Itzali Argiak Guztiak", // EN: Turn All Lights On
-    "T\u00fcm I\u015f\u0131klar\u0131 Kapat": "Kamera Guztiak", // EN: Turn All Lights Off
-    "T\u00fcm Kameralar": "Kamera Guztiak (Live)", // EN: All Cameras
-    "T\u00fcm Kameralar (Canl\u0131)": "Ikusi Katalogo Osoa", // EN: All Cameras (Live)
-    "T\u00fcm Katalo\u011fu G\u00f6r": "Mikrofono Guztiak", // EN: See Full Catalog
-    "T\u00fcm Mikrofonlar": "NEXUS gailu guztietan funtzionatzen du", // EN: All Microphones
-    "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Gailu Bateragarri Guztiak", // EN: Works on all NEXUS devices
-    "T\u00fcm Uyumlu Cihazlar": "Kudeatu zure gailu guztiak tokian batean, zure ahotsarekin edo eszenario automatikoekin.", // EN: All Compatible Devices
-    "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Sortu etxea toki guztietan kontrolatzen duen argiztapen panela gelak gelaz. Gehitu piztu/itzali, distira eta kolore-tenperatura kontrolak gela bakoitzeko. Gehitu prest dauden ehunekotan azkarrak eta guztiak piztu/guztiak itzali ekintzak.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Pribatutasun babes guztiak itzalita daude.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Transformat\u00f6rler": "", // EN: Transformers
+    "Tuya (yerel mod)": "Tuya (modu lokal)", // EN: Tuya (local mode)
+    "Tuya Ak\u0131ll\u0131 Priz": "Tuya Smart Plug", // EN: Tuya Smart Plug
+    "Tuya Kap\u0131 Sens\u00f6r\u00fc": "Tuya Ate Sentsorea", // EN: Tuya Door Sensor
+    "Tuya RGB Ampul": "Tuya RGB Bonbila", // EN: Tuya RGB Bulb
+    "T\u00fcketim": "Kontsumoa", // EN: Consumption
+    "T\u00fcketim \u00d6zeti": "Erabilera Laburpena", // EN: Usage Summary
+    "T\u00fcm Cihazlar": "Gailu Guztiak", // EN: All Devices
+    "T\u00fcm Cihazlar\u0131 Kontrol Et": "Gailu Guztiak Egiaztatu", // EN: Check All Devices
+    "T\u00fcm Ev": "Etxe Osoa", // EN: Whole Home
+    "T\u00fcm Ev Ayd\u0131nlatma Kontrol\u00fc": "Etxe Osoaren Argiztapen Kontrola", // EN: Whole Home Lighting Control
+    "T\u00fcm I\u015f\u0131klar\u0131 A\u00e7": "Piztu Argiak Guztiak", // EN: Turn All Lights On
+    "T\u00fcm I\u015f\u0131klar\u0131 Kapat": "Itzali Argiak Guztiak", // EN: Turn All Lights Off
+    "T\u00fcm Kameralar": "Kamera Guztiak", // EN: All Cameras
+    "T\u00fcm Kameralar (Canl\u0131)": "Kamera Guztiak (Live)", // EN: All Cameras (Live)
+    "T\u00fcm Katalo\u011fu G\u00f6r": "Ikusi Katalogo Osoa", // EN: See Full Catalog
+    "T\u00fcm Mikrofonlar": "Mikrofono Guztiak", // EN: All Microphones
+    "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "NEXUS gailu guztietan funtzionatzen du", // EN: Works on all NEXUS devices
+    "T\u00fcm Uyumlu Cihazlar": "Gailu Bateragarri Guztiak", // EN: All Compatible Devices
+    "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Kudeatu zure gailu guztiak tokian batean, zure ahotsarekin edo eszenario automatikoekin.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Pribatutasun-babes guztiak desgaituta daude.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Jatingailu guztiak", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Ate guztiak zabalik", // EN: All doors open
@@ -2868,22 +2868,22 @@ window.NEXUS_LANG = {
     "\u00dclkeni se\u00e7; senaryo ve programlar\u0131n bu \u00fclkenin saatine g\u00f6re \u00e7al\u0131\u015f\u0131r.": "Aukeratu zure herrialdea; zure eszenategiak eta ordutegiak herrialde horretako orduan exekutatzen dira.", // EN: Choose your country; your scenarios and schedules run on that country's time.
     "\u00dcr\u00fcn katalo\u011fu": "Produktuen katalogoa", // EN: Product catalog
     "\u00dcsse d\u00f6n": "Oinarriara itzuli", // EN: Return to base
-    "\u00dcst gezinme": "Idatzi egin nahi duzuna goiko eremuan, edo aukeratu eszenatoki bat eskuz.", // EN: Top navigation
-    "\u00dcstteki alana ne yapmak istedi\u011fini yaz ya da manuel olarak bir senaryo se\u00e7.": "Idatzi automatizazioa goiko eremuan, edo sortu trigger bat aukeratuz.", // EN: Type what you want to do in the field above, or choose a scenario manually.
-    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "Kidea", // EN: Type the automation in the field above, or create it by choosing a trigger.
-    "\u00dcye": "Gonbidatu Kidea", // EN: Member
-    "\u00dcye Davet Et": "Gonbidatu kidea", // EN: Invite Member
-    "\u00dcye davet et": "Editatu Kidea", // EN: Invite member
-    "\u00dcyeyi D\u00fczenle": "Kendu Kidea", // EN: Edit Member
-    "\u00dcyeyi \u00c7\u0131kar": "Hiru-kanpo", // EN: Remove Member
-    "\u00dc\u00e7l\u00fc": "Hiru-kanpo Adimendun Aldatzailea", // EN: Three-gang
-    "\u00dc\u00e7l\u00fc Ak\u0131ll\u0131 Anahtar": "Hiru-kanpo Ukimen Aldatzailea", // EN: Three-gang Smart Switch
-    "\u00dc\u00e7l\u00fc Dokunmatik Anahtar": "Hiru-kanpo Haririk Gabeko Aldatzailea", // EN: Three-gang Touch Switch
-    "\u00dc\u00e7l\u00fc Kablosuz Anahtar": "Hiru-kanpo Neutralrik Gabeko Aldatzailea", // EN: Three-gang Wireless Switch
-    "\u00dc\u00e7l\u00fc N\u00f6trs\u00fcz Anahtar": "Hirugarren Aldeko Gailuak eta Zerbitzuak", // EN: Three-gang No-Neutral Switch
-    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "Hirugarren Aldeko Zerbitzuak", // EN: Third-Party Devices and Services
-    "\u00dc\u00e7\u00fcnc\u00fc Taraf Hizmetler": "exekutatu.", // EN: Third-Party Services
-    "\u00e7al\u0131\u015ft\u0131r\u0131ld\u0131.": "ingurunea", // EN: run.
+    "\u00dcst gezinme": "", // EN: Top navigation
+    "\u00dcstteki alana ne yapmak istedi\u011fini yaz ya da manuel olarak bir senaryo se\u00e7.": "Idatzi egin nahi duzuna goiko eremuan, edo aukeratu eszenatoki bat eskuz.", // EN: Type what you want to do in the field above, or choose a scenario manually.
+    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "Idatzi automatizazioa goiko eremuan, edo sortu trigger bat aukeratuz.", // EN: Type the automation in the field above, or create it by choosing a trigger.
+    "\u00dcye": "", // EN: Member
+    "\u00dcye Davet Et": "Gonbidatu Kidea", // EN: Invite Member
+    "\u00dcye davet et": "Gonbidatu kidea", // EN: Invite member
+    "\u00dcyeyi D\u00fczenle": "Editatu Kidea", // EN: Edit Member
+    "\u00dcyeyi \u00c7\u0131kar": "Kendu Kidea", // EN: Remove Member
+    "\u00dc\u00e7l\u00fc": "Hiru-kanpo", // EN: Three-gang
+    "\u00dc\u00e7l\u00fc Ak\u0131ll\u0131 Anahtar": "Hiru-kanpo Adimendun Aldatzailea", // EN: Three-gang Smart Switch
+    "\u00dc\u00e7l\u00fc Dokunmatik Anahtar": "Hiru-kanpo Ukimen Aldatzailea", // EN: Three-gang Touch Switch
+    "\u00dc\u00e7l\u00fc Kablosuz Anahtar": "Hiru-kanpo Haririk Gabeko Aldatzailea", // EN: Three-gang Wireless Switch
+    "\u00dc\u00e7l\u00fc N\u00f6trs\u00fcz Anahtar": "Hiru-kanpo Neutralrik Gabeko Aldatzailea", // EN: Three-gang No-Neutral Switch
+    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "Hirugarren Aldeko Gailuak eta Zerbitzuak", // EN: Third-Party Devices and Services
+    "\u00dc\u00e7\u00fcnc\u00fc Taraf Hizmetler": "Hirugarren Aldeko Zerbitzuak", // EN: Third-Party Services
+    "\u00e7al\u0131\u015ft\u0131r\u0131ld\u0131.": "exekutatu.", // EN: run.
     "\u00e7evre": "frankizian", // EN: environment
     "\u00e7evrimd\u0131\u015f\u0131": "linean", // EN: offline
     "\u00e7evrimi\u00e7i": "kidea", // EN: online
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Eguneko berrezarpena", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Hilabeteko muga erabilita; hurrengo hilabetean berriro ezartzen da", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Eguneko muga erabilita; bihar berriro ezartzen da", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Kudeatu", // EN: Manage
+    "Hesap Oluştur": "Sortu kontua", // EN: Create Account
+    "Sahneler": "Eszenak", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

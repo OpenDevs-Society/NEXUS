@@ -170,7 +170,7 @@
     btn.type = "button";
     btn.className = "nx-undo-btn";
     btn.textContent = T("Geri al", "Undo");
-    btn.setAttribute("aria-label", T(label + " — geri al", label + " — undo"));
+    btn.setAttribute("aria-label", T("{0} — geri al", "{0} — undo").split("{0}").join(label));
     btn.addEventListener("click", function () {
       var snap = pending;
       if (!snap) return;

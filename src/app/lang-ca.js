@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "El teu compte i les dades han estat eliminats.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Per eliminar les dades de NEXUS d\u2019aquest dispositiu, \u00e9s suficient amb Configuraci\u00f3 \u2192 Tancar sessi\u00f3; no hi ha cap compte al n\u00favol.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "L\u2019eliminaci\u00f3 del compte en el costat del servidor encara no est\u00e0 desplegada. Pots tancar sessi\u00f3 de moment.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! He activat No molestar; cap notificaci\u00f3 et molestar\u00e0. [ACCIONA: ACTIVAR_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! He activat No molestar; cap notificació et molestarà. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"El escenari es pot executar amb un sol toc des de la targeta 'Toca per executar' a la pantalla d'inici per ara. Un cop NEXUS estigui a l'App Store, podr\u00e0s afegir-lo directament a Siri des d'aquesta pantalla.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" i totes les seves configuracions s'eliminaran de manera permanent. N'est\u00e0s segur?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% carregat \u2022 Paperera buida", // EN: 100% charged • Bin empty
@@ -859,18 +859,18 @@ window.NEXUS_LANG = {
     "Ak\u0131ll\u0131 prizler ve enerji t\u00fcketen cihazlar\u0131 tek merkezde topla. Hemen uygulanabilen tasarruf profilleri ve zamanl\u0131 eko aksiyonlar\u0131 olu\u015ftur.": "Reuneix els endolls intel\u00b7ligents i els dispositius que consumeixen energia en un sol lloc. Crea perfils d'estalvi instantanis i accions ecol\u00f2giques programades.", // EN: Bring smart plugs and energy-consuming devices together in one place. Create instant saving profiles and scheduled eco actions.
     "Ak\u0131ll\u0131 prizleri ve enerji t\u00fcketen cihazlar\u0131 y\u00f6neten bir enerji tasarruf paneli olu\u015ftur. H\u0131zl\u0131 kapatma, eko profiller, zamanlanm\u0131\u015f tasarruf ve t\u00fcketim \u00f6zetleri ekle.": "Crea un panell d'estalvi d'energia que gestioni endolls intel\u00b7ligents i dispositius que consumeixen energia. Afegeix apagada r\u00e0pida, perfils ecol\u00f2gics, estalvi programat i resums d'\u00fas.\\nRellotge despertador intel\u00b7ligent", // EN: Create an energy saving panel that manages smart plugs and energy-consuming devices. Add quick shut-off, eco profiles, scheduled saving and usage summaries.
     "Ak\u0131ll\u0131 \u00c7alar Saat": "Endoll doble intel\u00b7ligent", // EN: Smart Alarm Clock
-    "Ak\u0131ll\u0131 \u00c7iftli Priz": "Endoll doble intel\u00b7ligent (BLE+Wi-Fi)", // EN: Smart Double Plug
-    "Ak\u0131ll\u0131 \u00c7iftli Priz (BLE+Wi-Fi)": "Cubell de escombraries intel\u00b7ligent", // EN: Smart Double Plug (BLE+Wi-Fi)
-    "Ak\u0131ll\u0131 \u00c7\u00f6p Tenekesi": "Suggeriments intel\u00b7ligents", // EN: Smart Trash Can
-    "Ak\u0131ll\u0131 \u00d6neriler": "Cordes de saltar intel\u00b7ligents", // EN: Smart Suggestions
-    "Ak\u0131ll\u0131 \u0130p Atlama": "Vespre 19:00", // EN: Smart Jump Rope
-    "Ak\u015fam 19:00": "Il\u00b7luminaci\u00f3 del vespre (", // EN: Evening 19:00
-    "Ak\u015fam Ayd\u0131nlatmas\u0131 (": "Quan s'activa l'alarma", // EN: Evening Lighting (
-    "Alarm Tetiklendi\u011finde": "Notificaci\u00f3 d'alarma", // EN: When the Alarm Triggers
-    "Alarm bildirimi": "Quan canvia l'estat del sistema d'alarma", // EN: Alarm notification
-    "Alarm sistemi durumu de\u011fi\u015fti\u011finde": "Activar el sistema d'alarma", // EN: When the alarm system status changes
-    "Alarm sistemini kur": "Escaneig d'\u00e0lbum fallit.", // EN: Arm the alarm system
-    "Alb\u00fcm taramas\u0131 ba\u015far\u0131s\u0131z.": "Escanejar des de l'\u00e0lbum", // EN: Album scan failed.
+    "Ak\u0131ll\u0131 \u00c7iftli Priz": "", // EN: Smart Double Plug
+    "Ak\u0131ll\u0131 \u00c7iftli Priz (BLE+Wi-Fi)": "Endoll doble intel·ligent (BLE+Wi-Fi)", // EN: Smart Double Plug (BLE+Wi-Fi)
+    "Ak\u0131ll\u0131 \u00c7\u00f6p Tenekesi": "", // EN: Smart Trash Can
+    "Ak\u0131ll\u0131 \u00d6neriler": "", // EN: Smart Suggestions
+    "Ak\u0131ll\u0131 \u0130p Atlama": "", // EN: Smart Jump Rope
+    "Ak\u015fam 19:00": "Vespre 19:00", // EN: Evening 19:00
+    "Ak\u015fam Ayd\u0131nlatmas\u0131 (": "", // EN: Evening Lighting (
+    "Alarm Tetiklendi\u011finde": "Quan s'activa l'alarma", // EN: When the Alarm Triggers
+    "Alarm bildirimi": "Notificació d'alarma", // EN: Alarm notification
+    "Alarm sistemi durumu de\u011fi\u015fti\u011finde": "Quan canvia l'estat del sistema d'alarma", // EN: When the alarm system status changes
+    "Alarm sistemini kur": "Activar el sistema d'alarma", // EN: Arm the alarm system
+    "Alb\u00fcm taramas\u0131 ba\u015far\u0131s\u0131z.": "Escaneig d'àlbum fallit.", // EN: Album scan failed.
     "Alt a\u011f \u00f6n eki": "Prefix de subxarxa", // EN: Subnet prefix
     "Alt a\u011f \u00f6neki ge\u00e7ersiz. \u00d6rnek: 192.168.1": "Prefix de subxarxa inv\u00e0lid. Exemple: 192.168.1", // EN: Invalid subnet prefix. Example: 192.168.1
     "Alttan Is\u0131tmal\u0131 Masa": "Taula calefactada", // EN: Heated Table
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Obre l'API JSON", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Preses, rel\u00e9s i bombetes amb programari de codi obert", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Tema clar activat", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "S'ha canviat al tema clar. [ACCIONA: ACTIVAR_MODE_CLAR]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "S'ha canviat al tema clar. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Enc\u00e8s \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Enc\u00e8s \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Enc\u00e8s \u00b7 Volum %", // EN: On · Volume %
@@ -1369,7 +1369,7 @@ window.NEXUS_LANG = {
     "Evde yok": "Fora", // EN: Away
     "Evde yokken": "Quan estiguis fora", // EN: When away
     "Evdeki ayd\u0131nlatma cihazlar\u0131n\u0131 oda bazl\u0131 tek bir ak\u0131\u015f i\u00e7inde y\u00f6net. A\u00e7 kapa, parlakl\u0131k, renk s\u0131cakl\u0131\u011f\u0131 ve h\u0131zl\u0131 sahne k\u0131sayollar\u0131 ayn\u0131 uygulamada toplans\u0131n.": "Gestiona les llums de la teva llar habitaci\u00f3 per habitaci\u00f3 en un sol flux. Enc\u00e9s/apagat, brillantor, temperatura de color i dreceres de escena r\u00e0pides en una sola aplicaci\u00f3.", // EN: Manage the lights in your home room by room in one flow. On/off, brightness, color temperature and quick scene shortcuts in one app.
-    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "D\u00f3na ordres llestes, automatitzacions r\u00e0pides i suggeriments intel\u00b7ligents d'aplicacions basats en els dispositius de casa. Crea una aplicaci\u00f3 de confort clim\u00e0tic que gestioni els aires condicionats i els term\u00f2stats de casa teva des d'un panell. Inclou control de temperatura, modes r\u00e0pids, mode eco i accions segons l'habitaci\u00f3. Quin \u00e9s l'estat dels meus dispositius? Fora de Casa Escena Fora de Casa Comprova energia i seguretat quan surts de casa. Fora de casa Sortint de Casa Comprovaci\u00f3 de Sortida de Casa Escena de Sortida de Casa Resum de Sortida de Casa Acaba la Sortida de Casa Crea una aplicaci\u00f3 de comprovaci\u00f3 de sortida de casa que mostri els dispositius encesos, l'estat de les portes i la configuraci\u00f3 energ\u00e8tica en una sola pantalla. Afegeix botons de tancament r\u00e0pid i activaci\u00f3 de seguretat. Comprova els dispositius encesos, les portes i l'estat energ\u00e8tic en un sol flux quan surts de casa.", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
+    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
     "Evdeki klima ve termostatlar\u0131 tek panelde y\u00f6neten bir iklim konfor uygulamas\u0131 olu\u015ftur. S\u0131cakl\u0131k ayar\u0131, h\u0131zl\u0131 mod se\u00e7enekleri, eko modu ve oda bazl\u0131 kontrol aksiyonlar\u0131 olsun.": "Crea una aplicaci\u00f3 de confort clim\u00e0tic que gestioni els aires condicionats i els term\u00f2stats de casa des d'un sol panell. Inclou control de temperatura, modes r\u00e0pids, mode eco i accions per habitaci\u00f3.", // EN: Create a climate comfort app that manages the ACs and thermostats in your home from one panel. Include temperature control, quick modes, eco mode and room-based actions.
     "Evimdeki cihazlar\u0131n durumu nedir?": "Quin \u00e9s l'estat dels meus dispositius?", // EN: What is the status of my devices?
     "Evden Uzakta": "Fora de casa", // EN: Away from Home
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Notificacions de moviment desactivades", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Sensors de moviment", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "T\u00e9 molt bona pinta", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Bona idea! He creat un escenari intel\u00b7ligent executable amb els teus detalls i l'he afegit a la llista. Fes-hi una ullada a continuaci\u00f3! [ACCIONS: CREA_ESCENARI]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Gran idea! He creat un nou escenari intel\u00b7ligent a partir dels teus detalls i l'he afegit a la pestanya \"Toca per executar\". Mira-ho a continuaci\u00f3! [ACCIO: CREAR_ESCENARI]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Bona idea! He creat un escenari intel·ligent executable amb els teus detalls i l'he afegit a la llista. Fes-hi una ullada a continuació! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Gran idea! He creat un nou escenari intel·ligent a partir dels teus detalls i l'he afegit a la pestanya \"Toca per executar\". Mira-ho a continuació! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Balan\u00e7a de precisi\u00f3 de cuina", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Informe de errors", // EN: Bug Report
     "Hava": "Aire", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Comen\u00e7ar", // EN: Get Started
     "Hemen Ba\u015flat": "Comen\u00e7ar ara", // EN: Start Now
     "Hemen devreye girsin": "Comen\u00e7a immediatament", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Activant el tema fosc ara, m\u00e9s f\u00e0cil per als teus ulls. [ACCIO: ACTIVAR_MODE_FOSC]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Activant el tema fosc ara, més fàcil per als teus ulls. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Encara no s'ha alimentat", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Encara no hi ha dispositius", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Encara no s'ha afegit cap dispositiu d'il\u00b7luminaci\u00f3. Aquesta pantalla es completa en viu a mesura que afegeixes dispositius.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -2076,7 +2076,7 @@ window.NEXUS_LANG = {
     "NEXUS+ aboneli\u011fi iptal edildi": "Subscripci\u00f3 NEXUS+ cancel\u00b7lada", // EN: NEXUS+ subscription cancelled
     "NEXUS+ hen\u00fcz sat\u0131\u015fta de\u011fil. Cihaz ekleme, kontrol panelleri, senaryolar ve NEXUS AI \u015fu an tamamen \u00fccretsiz; abonelik a\u00e7\u0131ld\u0131\u011f\u0131nda buradan haber verece\u011fiz.": "NEXUS+ encara no est\u00e0 a la venda. Afegir dispositius, escenaris i NEXUS AI \u00e9s completament gratu\u00eft ara mateix; t'ho farem saber aqu\u00ed quan s'obrin les subscripcions.", // EN: NEXUS+ isn't on sale yet. Adding devices, scenarios and NEXUS AI are completely free right now; we'll let you know here when subscriptions open.
     "NEXUS+ yak\u0131nda": "NEXUS+ pr\u00f2ximament", // EN: NEXUS+ coming soon
-    "NEXUS, \u00e7er\u00e7eve i\u00e7indeki kodu otomatik alg\u0131lar ve e\u015fle\u015fmeyi ba\u015flat\u0131r.": "NEXUS detecta autom\u00e0ticament el codi dins del marc i comen\u00e7a l'enlla\u00e7. NEXUS_CARD_CATALOG no est\u00e0 definit. S'ha carregat data.js? Com Configurar Com puc ajudar? Humitat Deshumidificador Humitat Crear rutina d'humitat Humidificador Esborrar llum blanca Nexus AI: Benvingut Nexus AI: Inscriu-te Neutral Interruptor sense neutre (1 via) Interruptor sense neutre (2 vies) Interruptor sense neutre (3 vies) Interruptor sense neutre (4 vies) MODE AUTOM\u00c0TIC Habitaci\u00f3 Eliminar habitaci\u00f3 Automatitzaci\u00f3 de fons Commutaci\u00f3 habitaci\u00f3 per habitaci\u00f3 Vista basada en habitacions Control habitaci\u00f3 per habitaci\u00f3 Llums de l'habitaci\u00f3 Confort de l'habitaci\u00f3 Disponibilitat de l'habitaci\u00f3 Escenes de l'habitaci\u00f3 Selecci\u00f3 d'habitaci\u00f3 Gesti\u00f3 d'habitacions Confort de l'habitaci\u00f3 Apareixer\u00e0 aqu\u00ed un cop s'hagi seleccionat una escena d'habitaci\u00f3 Cap escena d'habitaci\u00f3 seleccionada Cap habitaci\u00f3 seleccionada Temperatura de l'habitaci\u00f3 Executar si la temperatura de l'habitaci\u00f3 supera els 25\u00b0C Gesti\u00f3 d'habitacions Mostrar a l'habitaci\u00f3 Centrar Ox\u00edmetre", // EN: NEXUS detects the code inside the frame automatically and starts pairing.
+    "NEXUS, \u00e7er\u00e7eve i\u00e7indeki kodu otomatik alg\u0131lar ve e\u015fle\u015fmeyi ba\u015flat\u0131r.": "", // EN: NEXUS detects the code inside the frame automatically and starts pairing.
     "NEXUS_CARD_CATALOG tan\u0131ml\u0131 de\u011fil. data.js y\u00fcklendi mi?": "NEXUS_CARD_CATALOG no est\u00e0 definit. S'ha carregat data.js?", // EN: NEXUS_CARD_CATALOG is not defined. Was data.js loaded?
     "Nas\u0131l Kurulur?": "Com configurar-ho", // EN: How to Set Up
     "Nas\u0131l yard\u0131mc\u0131 olabilirim?": "Com et puc ajudar?", // EN: How can I help?
@@ -2369,13 +2369,13 @@ window.NEXUS_LANG = {
     "S\u0131cakl\u0131k Komutu": "Comanda de temperatura", // EN: Temperature Command
     "S\u0131cakl\u0131k Kontrol\u00fc (": "Control de temperatura (", // EN: Temperature Control (
     "S\u0131cakl\u0131k ayar\u0131 i\u00e7in e\u015fle\u015fmi\u015f bir klima bulunamad\u0131. \u00d6nce Cihazlar b\u00f6l\u00fcm\u00fcnden cihaz\u0131n\u0131 e\u015fle\u015ftir.": "No s'ha trobat cap AC emparellat per al control de temperatura. Emparella el teu dispositiu a la secci\u00f3 Dispositius primer.", // EN: No paired AC found for temperature control. Pair your device in the Devices section first.
-    "S\u0131cakl\u0131k cihazlar\u0131n\u0131 dengeli profile \u00e7ek.": "Mou els dispositius de temperatura a un perfil equilibrat.\\nLa teva comanda de temperatura s'ha enviat als dispositius emparellats.", // EN: Move temperature devices to a balanced profile.
-    "S\u0131cakl\u0131k komutun e\u015fle\u015fmi\u015f cihazlar\u0131na iletildi.": "Sensor de temperatura i humitat", // EN: Your temperature command was sent to your paired devices.
-    "S\u0131cakl\u0131k ve Nem Sens\u00f6r\u00fc": "Sensor de temperatura i humitat (BLE)", // EN: Temperature and Humidity Sensor
-    "S\u0131cakl\u0131k ve Nem Sens\u00f6r\u00fc (BLE)": "Sensor de temperatura i humitat (Zigbee)", // EN: Temperature and Humidity Sensor (BLE)
-    "S\u0131cakl\u0131k ve Nem Sens\u00f6r\u00fc (Zigbee)": "Quan la temperatura, la humitat o el vent canvi\u00efn", // EN: Temperature and Humidity Sensor (Zigbee)
-    "S\u0131cakl\u0131k, nem veya r\u00fczgar de\u011fi\u015fti\u011finde": "Augmentar la temperatura", // EN: When temperature, humidity or wind changes
-    "S\u0131cakl\u0131\u011f\u0131 art\u0131r": "Augmenta la temperatura", // EN: Increase temperature
+    "S\u0131cakl\u0131k cihazlar\u0131n\u0131 dengeli profile \u00e7ek.": "", // EN: Move temperature devices to a balanced profile.
+    "S\u0131cakl\u0131k komutun e\u015fle\u015fmi\u015f cihazlar\u0131na iletildi.": "Mou els dispositius de temperatura a un perfil equilibrat.\\nLa teva comanda de temperatura s'ha enviat als dispositius emparellats.", // EN: Your temperature command was sent to your paired devices.
+    "S\u0131cakl\u0131k ve Nem Sens\u00f6r\u00fc": "Sensor de temperatura i humitat", // EN: Temperature and Humidity Sensor
+    "S\u0131cakl\u0131k ve Nem Sens\u00f6r\u00fc (BLE)": "Sensor de temperatura i humitat (BLE)", // EN: Temperature and Humidity Sensor (BLE)
+    "S\u0131cakl\u0131k ve Nem Sens\u00f6r\u00fc (Zigbee)": "Sensor de temperatura i humitat (Zigbee)", // EN: Temperature and Humidity Sensor (Zigbee)
+    "S\u0131cakl\u0131k, nem veya r\u00fczgar de\u011fi\u015fti\u011finde": "Quan la temperatura, la humitat o el vent canviïn", // EN: When temperature, humidity or wind changes
+    "S\u0131cakl\u0131\u011f\u0131 art\u0131r": "Augmentar la temperatura", // EN: Increase temperature
     "S\u0131cakl\u0131\u011f\u0131 azalt": "Disminuir la temperatura", // EN: Decrease temperature
     "S\u0131f\u0131rla": "Restablir", // EN: Reset
     "S\u0131f\u0131rlama Ba\u011flant\u0131s\u0131 G\u00f6nder": "Envia l'enlla\u00e7 de restabliment", // EN: Send Reset Link
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Funciona amb tots els dispositius NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Tots els Dispositius Compatibles", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Gestiona tots els teus dispositius des d'un sol lloc, amb la teva veu o amb escenaris autom\u00e0tics.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Crea un panell d'il\u00b7luminaci\u00f3 intel\u00b7ligent que controli tota la casa habitaci\u00f3 per habitaci\u00f3. Inclou controls d'encesa/apagada, brillantor i temperatura de color per a cada habitaci\u00f3. Afegeix percentatges r\u00e0pids i ja preparats i totes les accions d'encesa/totes apagades.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Crea un panell d'il\u00b7luminaci\u00f3 intel\u00b7ligent que controli tota la casa habitaci\u00f3 per habitaci\u00f3. Inclou controls d'encesa/apagada, brillantor i temperatura de color per a cada habitaci\u00f3. Afegeix percentatges r\u00e0pids i ja preparats i totes les accions d'encesa/totes apagades.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Totes les proteccions de privadesa estan desactivades.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Totes les c\u00e0meres", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Totes les portes obertes", // EN: All doors open
@@ -3198,7 +3198,7 @@ window.NEXUS_LANG = {
     "Cihaza ba\u011flan\u0131lamad\u0131. Ayn\u0131 a\u011fda oldu\u011fundan emin ol.": "No s'ha pogut connectar al dispositiu. Assegureu-vos que estigui a la mateixa xarxa.", // EN: Couldn't connect to the device. Make sure it's on the same network.
     "Cihaza ba\u011flan\u0131lamad\u0131. Ayn\u0131 a\u011fda oldu\u011fundan, IP adresinin ve yerel anahtar\u0131n do\u011fru oldu\u011fundan emin ol.": "No s'ha pogut connectar al dispositiu. Assegureu-vos que estigui a la mateixa xarxa i que l'adre\u00e7a IP i la clau local siguin correctes.\\nEnc\u00e9n els llums amb un to c\u00e0lid, obre les cortines i ajusta l'aire condicionat a 22\u00b0.", // EN: Couldn't connect to the device. Make sure it's on the same network and that the IP address and local key are correct.
     "I\u015f\u0131klar\u0131 s\u0131cak tonda a\u00e7ar, perdeleri a\u00e7ar, klimay\u0131 22\u00b0 yapar.": "Enc\u00e9n els llums i obre les cortines, posa l'aire condicionat a 22\u00b0 i envia l'aspirador de tornada a carregar.", // EN: Turns the lights on in a warm tone, opens the curtains and sets the AC to 22°.
-    "I\u015f\u0131klar\u0131 ve perdeleri a\u00e7ar, klimay\u0131 22\u00b0 \u00e7al\u0131\u015ft\u0131r\u0131r, s\u00fcp\u00fcrgeyi \u015farja g\u00f6nderir.": "Apaga els llums, la televisi\u00f3 i l'aire condicionat, tanca les cortines i tanca la porta.", // EN: Turns on the lights and opens the curtains, runs the AC at 22° and sends the vacuum back to charge.
+    "I\u015f\u0131klar\u0131 ve perdeleri a\u00e7ar, klimay\u0131 22\u00b0 \u00e7al\u0131\u015ft\u0131r\u0131r, s\u00fcp\u00fcrgeyi \u015farja g\u00f6nderir.": "", // EN: Turns on the lights and opens the curtains, runs the AC at 22° and sends the vacuum back to charge.
     "I\u015f\u0131k, TV ve klimay\u0131 kapat\u0131r, perdeleri kapat\u0131r, kap\u0131y\u0131 kilitler.": "Apaga els llums, la tele i l'aire condicionat, tanca les cortines i tanca la porta amb clau.", // EN: Turns off the lights, TV and AC, closes the curtains and locks the door.
     "I\u015f\u0131klar\u0131 ve TV'yi kapat\u0131r, perdeleri kapat\u0131r, kap\u0131y\u0131 kilitler.": "Apaga els llums i la televisi\u00f3, tanca les cortines i bloqueja la porta.", // EN: Turns off the lights and TV, closes the curtains and locks the door.
     "I\u015f\u0131klar\u0131 %15 s\u0131cak tona getirir, perdeleri kapat\u0131r, TV'yi a\u00e7ar.": "Configura els llums a un to c\u00e0lid al 15%, tanca les cortines i enc\u00e9n la televisi\u00f3.", // EN: Sets the lights to a warm tone at 15%, closes the curtains and turns on the TV.
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Reinici diari", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Franja mensual utilitzada; es reinicia el mes seg\u00fcent", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Franja di\u00e0ria utilitzada; es reinicia dem\u00e0", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Gestiona", // EN: Manage
+    "Hesap Oluştur": "Crea un compte", // EN: Create Account
+    "Sahneler": "Escenes", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

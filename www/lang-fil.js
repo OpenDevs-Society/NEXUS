@@ -16,39 +16,39 @@ window.NEXUS_LANG = {
     "Mevcut adres: \u2014": "Kasalukuyang address: \u2014", // EN: Current address: —
     "Do\u011frulama Ba\u011flant\u0131s\u0131 G\u00f6nder": "Ipadala ang Link para sa Pagpapatunay", // EN: Send Verification Link
     "Do\u011frulama ba\u011flant\u0131s\u0131 yeni adresine gider; ba\u011flant\u0131y\u0131 onaylayana kadar giri\u015fte eski adresin ge\u00e7erli kal\u0131r.": "Ang link ng pagpapatunay ay pupunta sa iyong bagong address; ang lumang address mo ay mananatiling wasto para sa pag-sign in hanggang sa iyong kumpirmahin ito.\\nBagong email address", // EN: The verification link goes to your new address; your old address stays valid for sign-in until you confirm it.
-    "Yeni e-posta adresi": "Android", // EN: New email address
-    "Android": "Magdagdag muna ng device", // EN: Android
-    "Add a device first": "AQI", // EN: Add a device first
-    "AQI": "NEXUS+", // EN: AQI
-    "NEXUS+": "Logo ng NEXUS", // EN: NEXUS+
-    "NEXUS logo": "NEXUS AI", // EN: NEXUS logo
-    "NEXUS AI": "Plus", // EN: NEXUS AI
-    "Plus": "Masayang makita kang muli!", // EN: Plus
-    "Great to see you again!": "Paano kita matutulungan?", // EN: Great to see you again!
-    "How can I help you?": "Larawan mula sa gallery", // EN: How can I help you?
-    "Photo from gallery": "Kumuha ng larawan", // EN: Photo from gallery
-    "Take photo": "Normal", // EN: Take photo
-    "Normal": "Turbo", // EN: Normal
-    "Turbo": "HANDA NA", // EN: Turbo
-    "READY": "Mga Estratehiya sa Enerhiya", // EN: READY
-    "Enerji Stratejileri": "HomeKit Bridge", // EN: Energy Strategies
-    "HomeKit Bridge": "Webhook", // EN: HomeKit Bridge
-    "Webhook": "Telegram", // EN: Webhook
-    "Telegram": "Thermostat Switch", // EN: Telegram
-    "Thermostat Switch": "\u00a9 OpenStreetMap", // EN: Thermostat Switch
-    "\u00a9 OpenStreetMap": "Silid-Pelikula", // EN: © OpenStreetMap
-    "Cinema Room": "Mga Plug at Switch", // EN: Cinema Room
-    "Priz ve Anahtar": "NEXUS AI Plus", // EN: Plugs & Switches
-    "NEXUS AI Plus": "Plano", // EN: NEXUS AI Plus
+    "Yeni e-posta adresi": "", // EN: New email address
+    "Android": "Android", // EN: Android
+    "Add a device first": "Magdagdag muna ng device", // EN: Add a device first
+    "AQI": "AQI", // EN: AQI
+    "NEXUS+": "", // EN: NEXUS+
+    "NEXUS logo": "Logo ng NEXUS", // EN: NEXUS logo
+    "NEXUS AI": "NEXUS AI", // EN: NEXUS AI
+    "Plus": "Plus", // EN: Plus
+    "Great to see you again!": "Masayang makita kang muli!", // EN: Great to see you again!
+    "How can I help you?": "Paano kita matutulungan?", // EN: How can I help you?
+    "Photo from gallery": "Larawan mula sa gallery", // EN: Photo from gallery
+    "Take photo": "Kumuha ng larawan", // EN: Take photo
+    "Normal": "Normal", // EN: Normal
+    "Turbo": "Turbo", // EN: Turbo
+    "READY": "HANDA NA", // EN: READY
+    "Enerji Stratejileri": "", // EN: Energy Strategies
+    "HomeKit Bridge": "HomeKit Bridge", // EN: HomeKit Bridge
+    "Webhook": "Webhook", // EN: Webhook
+    "Telegram": "Telegram", // EN: Telegram
+    "Thermostat Switch": "Thermostat Switch", // EN: Thermostat Switch
+    "\u00a9 OpenStreetMap": "© OpenStreetMap", // EN: © OpenStreetMap
+    "Cinema Room": "Silid-Pelikula", // EN: Cinema Room
+    "Priz ve Anahtar": "Mga Plug at Switch", // EN: Plugs & Switches
+    "NEXUS AI Plus": "NEXUS AI Plus", // EN: NEXUS AI Plus
     "Plan": "Plano", // EN: Plan
     "$7.50/month": "$7.50/buwan", // EN: $7.50/month
     "/month": "/buwan", // EN: /month
     "7 days free, then just $89.99 per year. Cancel anytime.": "7 araw na libre, pagkatapos ay $89.99 lang kada taon. Puwedeng magkansela anumang oras.", // EN: 7 days free, then just $89.99 per year. Cancel anytime.
-    "CarPlay": "Gabay", // EN: CarPlay
-    "Rehber": "Tunog at Galaw", // EN: Guide
-    "Ses ve Hareket": "Tunog ng app, panginginig at mga epekto ng galaw.", // EN: Sound & Motion
-    "Uygulama sesleri, titre\u015fim ve hareketli efektler.": "Mga Epekto ng Tunog", // EN: App sounds, vibration and motion effects.
-    "Ses Efektleri": "Panginginig", // EN: Sound Effects
+    "CarPlay": "", // EN: CarPlay
+    "Rehber": "Gabay", // EN: Guide
+    "Ses ve Hareket": "Tunog at Galaw", // EN: Sound & Motion
+    "Uygulama sesleri, titre\u015fim ve hareketli efektler.": "Tunog ng app, panginginig at mga epekto ng galaw.", // EN: App sounds, vibration and motion effects.
+    "Ses Efektleri": "Mga Epekto ng Tunog", // EN: Sound Effects
     "Titre\u015fim": "Mga Animasyon", // EN: Vibration
     "Animasyonlar": "Mga animation", // EN: Animations
     "Uyar\u0131 kategorileri, sessiz saatler ve d\u0131\u015fa d\u00f6n\u00fck kanallar.": "Mga kategorya ng alerto, tahimik na oras at mga outbound na channel.", // EN: Alert categories, quiet hours and outbound channels.
@@ -540,10 +540,10 @@ window.NEXUS_LANG = {
     "{0} cihaz g\u00fcncellendi.": "{0} device ang na-update.", // EN: {0} device(s) updated.
     "tetiklendi; tan\u0131ml\u0131 eylem yok (Senaryo Ayarlar\u0131'ndan bir senaryo se\u00e7ebilirsin).": "na-trigger; walang tinukoy na aksyon (pumili ng senaryo sa Mga Setting ng Senaryo).", // EN: triggered; no action defined (pick a scenario from Scenario Settings).
     "{0} cihaz\u0131n g\u00fcc\u00fc kesildi.": "naputol ang kuryente sa {0} device.", // EN: power cut to {0} device(s).
-    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "Naganap ang energy strategy", // EN: Night strategy triggered; no selected energy devices.
-    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Trigger sa paglubog ng araw: walang itinalagang lokasyon ng tahanan.", // EN: Energy strategy ran
-    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Na-miss ang oras ng trigger (nakasara ang app).", // EN: Sunset trigger: no home location set.
-    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Mga Kamera", // EN: Trigger time missed (the app was closed).
+    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "", // EN: Night strategy triggered; no selected energy devices.
+    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Naganap ang energy strategy", // EN: Energy strategy ran
+    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Trigger sa paglubog ng araw: walang itinalagang lokasyon ng tahanan.", // EN: Sunset trigger: no home location set.
+    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Na-miss ang oras ng trigger (nakasara ang app).", // EN: Trigger time missed (the app was closed).
     "Kameralar": "Mga camera", // EN: Cameras
     "Kamera Cihazlar\u0131m": "Aking Mga Kamera", // EN: My Cameras
     "Kamera ekleyince durumunu ve gizlilik ayar\u0131n\u0131 buradan izlersin. Video ak\u0131\u015f\u0131 (RTSP) deste\u011fi yak\u0131nda.": "Magdagdag ng kamera upang masubaybayan ang status at setting ng privacy nito dito. Suporta sa video streaming (RTSP) ay darating sa lalong madaling panahon.", // EN: Add a camera to monitor its status and privacy setting here. Video streaming (RTSP) support is coming soon.
@@ -599,7 +599,7 @@ window.NEXUS_LANG = {
     "Fabrika s\u0131f\u0131rlama": "Factory reset", // EN: Factory reset
     "Shelly: cihaz \u00fczerindeki d\u00fc\u011fmeyi ~10 sn bas\u0131l\u0131 tut (LED h\u0131zl\u0131 yan\u0131p s\u00f6ner).": "Shelly: pindutin ang button sa device sa loob ng ~10 s (mabilis na kumikislap ang LED).", // EN: Shelly: hold the button on the device for ~10 s (LED blinks fast).
     "Tasmota: ayarlar \u2192 Reset \u2192 Reset device. Veya d\u00fc\u011fmeyi 40 sn bas\u0131l\u0131 tut.": "Tasmota: Mga Setting \u2192 I-reset \u2192 I-reset ang device, o pindutin ang button sa loob ng 40 s.", // EN: Tasmota: Settings → Reset → Reset device, or hold the button for 40 s.
-    "WLED: ayarlar \u2192 Security & Updates \u2192 Factory reset.": "WLED: Mga Setting \u2192 Seguridad at Mga Update \u2192 I-reset sa Pabrika. ESPHome: sa pamamagitan ng pindutan ng aparato o ang 'factory_reset' na aksyon sa config nito. Hue: i-power cycle ang bombilya ng 4 na beses para sa mode ng pabrika; ang mga reset ng bridge ay ginagawa sa Hue app. Kasa: i-unplug/i-replug ang aparato sa loob ng 5 s; kailangan mo itong i-pair muli. Yeelight: i-flip ang wall switch nang off-on ng 5 beses (mode ng reset). WiZ: i-flip ang wall switch nang off-on ng mabilis ng 5 beses. LIFX: hawakan ang pindutan (umiikot ang LED sa puti), pagkatapos ay bitawan. Govee LAN: gamit ang sariling pindutan ng aparato o mula sa Govee app. Sonoff DIY: hawakan ang pindutan ng higit sa 5 segundo. Tapo: mula sa app nito, Mga Setting \u2192 alisin/i-reset ang aparato; ang mga camera ay gumagamit ng SETUP na pindutan sa loob ng 5 s. Upang i-reset ang aparato, gamitin ang hakbang ng Factory Reset sa app ng gumawa. Hindi bababa sa 8 karakter; gumamit ng mga letra + numero.", // EN: WLED: Settings → Security & Updates → Factory reset.
+    "WLED: ayarlar \u2192 Security & Updates \u2192 Factory reset.": "", // EN: WLED: Settings → Security & Updates → Factory reset.
     "ESPHome: cihaz donan\u0131m\u0131na g\u00f6re d\u00fc\u011fmeyle veya config'ten 'factory_reset' eylemi.": "ESPHome: gamit ang button ng device o ang 'factory_reset' na aksyon sa config nito.", // EN: ESPHome: via the device button or the 'factory_reset' action in its config.
     "Hue: ampul\u00fc kapat-a\u00e7 s\u0131ras\u0131yla (4 kez) fabrika moduna al\u0131r; k\u00f6pr\u00fc s\u0131f\u0131rlamalar\u0131 Hue uygulamas\u0131ndan.": "Hue: i-power cycle ang bombilya nang 4 na beses para sa factory mode; ang pag-reset ng bridge ay ginagawa sa Hue app.", // EN: Hue: power-cycle the bulb 4 times for factory mode; bridge resets are done in the Hue app.
     "Kasa: cihaz\u0131 5 sn prize tak-\u00e7\u0131kar; tekrar e\u015fle\u015ftirme gerekir.": "Kasa: hugutin at isaksak muli ang device sa loob ng 5 s; kakailanganin mo itong i-pair ulit.", // EN: Kasa: unplug/replug the device for 5 s; you'll need to pair it again.
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Ang iyong account at data ay tinanggal.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Upang alisin ang NEXUS data sa device na ito, sapat na ang Settings \u2192 Mag-sign out; wala nang cloud account.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Ang server-side na pagtanggal ng account ay hindi pa inilalagay. Maaari kang mag-sign out pansamantala.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Binuksan ko ang Do Not Disturb; walang abiso ang makakaistorbo sa iyo. [AKSYON: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Binuksan ko ang Do Not Disturb; walang abiso ang makakaistorbo sa iyo. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"Maaaring patakbuhin ang scenario na ito nang isang tap lang mula sa Tap to Run card sa home screen sa ngayon. Kapag available na ang NEXUS sa App Store, maaari mo na itong idagdag sa Siri direkta mula sa screen na ito.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\"at lahat ng mga setting nito ay permanenteng mabubura. Sigurado ka ba?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% na na-charge \u2022 Walang laman ang Basurahan", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Buksan ang JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Mga plugs, relays at bombilya na may open-source firmware", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Buksan ang light theme", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Lumipat sa light theme. [AKSYON: PAG-ENABLE_NG_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Lumipat sa light theme. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Naka-on \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Naka-on \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Naka-on \u00b7 Dami ng Boses %", // EN: On · Volume %
@@ -2325,25 +2325,25 @@ window.NEXUS_LANG = {
     "So\u011fut": "Cool", // EN: Cool
     "Spor Ekipmanlar\u0131": "Kagamitan sa Palakasan", // EN: Sports Equipment
     "Spor Test \u00dcr\u00fcnleri": "Mga Produktong Pagsusuri sa Palakasan", // EN: Sports Testing Products
-    "Spor ekipmanlar\u0131": "Kagamitan sa palakasang panel", // EN: Sports equipment
-    "Spor ekipmanlar\u0131 paneli": "Gym", // EN: Sports equipment panel
-    "Spor odas\u0131": "Spotlight", // EN: Gym
-    "Spot Lamba": "Pangkaraniwan", // EN: Spotlight
-    "Standart": "Sterilizer", // EN: Standard
-    "Sterilizat\u00f6r": "Kabineta ng Sterilizer", // EN: Sterilizer
-    "Sterilizat\u00f6r Kabini": "Steel Pot ng Sterilizer", // EN: Sterilizer Cabinet
-    "Sterilizat\u00f6r \u00c7elik Tencere": "Walang estratehiya", // EN: Sterilizer Steel Pot
-    "Strateji yok": "Buksan ang estratehiya", // EN: No strategy
-    "Stratejiyi etkinle\u015ftir": "Panglinis ng Tubig", // EN: Turn on strategy
-    "Su Ar\u0131tma Cihaz\u0131": "Panglinis ng Tubig (Gateway)", // EN: Water Purifier
-    "Su Ar\u0131tma Cihaz\u0131 (Gateway)": "Sensor ng Tagas ng Tubig", // EN: Water Purifier (Gateway)
-    "Su Basman Sens\u00f6r\u00fc": "Sensor ng Tagas ng Tubig (Bluetooth)", // EN: Water Leak Sensor
-    "Su Basman Sens\u00f6r\u00fc (Bluetooth)": "Sensor ng Tagas ng Tubig (ZigBee)", // EN: Water Leak Sensor (Bluetooth)
-    "Su Basman Sens\u00f6r\u00fc (ZigBee)": "Mga Pampainit ng Tubig", // EN: Water Leak Sensor (ZigBee)
-    "Su Is\u0131t\u0131c\u0131lar\u0131": "Pampainit ng Tubig", // EN: Water Heaters
-    "Su Is\u0131t\u0131c\u0131s\u0131": "Pampainit ng Tubig (Uri ng Tangke)", // EN: Water Heater
-    "Su Is\u0131t\u0131c\u0131s\u0131 (Kazan Tipi)": "Mga Metro ng Tubig", // EN: Water Heater (Tank Type)
-    "Su Saya\u00e7lar\u0131": "Kontroler ng Balbula ng Tubig", // EN: Water Meters
+    "Spor ekipmanlar\u0131": "", // EN: Sports equipment
+    "Spor ekipmanlar\u0131 paneli": "Kagamitan sa palakasang panel", // EN: Sports equipment panel
+    "Spor odas\u0131": "Gym", // EN: Gym
+    "Spot Lamba": "Spotlight", // EN: Spotlight
+    "Standart": "Pangkaraniwan", // EN: Standard
+    "Sterilizat\u00f6r": "Sterilizer", // EN: Sterilizer
+    "Sterilizat\u00f6r Kabini": "Kabineta ng Sterilizer", // EN: Sterilizer Cabinet
+    "Sterilizat\u00f6r \u00c7elik Tencere": "Steel Pot ng Sterilizer", // EN: Sterilizer Steel Pot
+    "Strateji yok": "Walang estratehiya", // EN: No strategy
+    "Stratejiyi etkinle\u015ftir": "Buksan ang estratehiya", // EN: Turn on strategy
+    "Su Ar\u0131tma Cihaz\u0131": "Panglinis ng Tubig", // EN: Water Purifier
+    "Su Ar\u0131tma Cihaz\u0131 (Gateway)": "Panglinis ng Tubig (Gateway)", // EN: Water Purifier (Gateway)
+    "Su Basman Sens\u00f6r\u00fc": "Sensor ng Tagas ng Tubig", // EN: Water Leak Sensor
+    "Su Basman Sens\u00f6r\u00fc (Bluetooth)": "Sensor ng Tagas ng Tubig (Bluetooth)", // EN: Water Leak Sensor (Bluetooth)
+    "Su Basman Sens\u00f6r\u00fc (ZigBee)": "Sensor ng Tagas ng Tubig (ZigBee)", // EN: Water Leak Sensor (ZigBee)
+    "Su Is\u0131t\u0131c\u0131lar\u0131": "Mga Pampainit ng Tubig", // EN: Water Heaters
+    "Su Is\u0131t\u0131c\u0131s\u0131": "Pampainit ng Tubig", // EN: Water Heater
+    "Su Is\u0131t\u0131c\u0131s\u0131 (Kazan Tipi)": "Pampainit ng Tubig (Uri ng Tangke)", // EN: Water Heater (Tank Type)
+    "Su Saya\u00e7lar\u0131": "Mga Metro ng Tubig", // EN: Water Meters
     "Su Vanas\u0131 Kumandas\u0131": "Controller ng Water Valve", // EN: Water Valve Controller
     "Su Vanas\u0131 Kumandas\u0131 (Gateway)": "Controller ng Water Valve (Gateway)", // EN: Water Valve Controller (Gateway)
     "Sulama Fiskiyesi": "Sprinkler", // EN: Sprinkler
@@ -2388,45 +2388,45 @@ window.NEXUS_LANG = {
     "TV, medya kutusu ve ortam \u0131\u015f\u0131klar\u0131n\u0131 tek aksiyonda birle\u015ftir. Film ba\u015flat, gece modu ve dikkat da\u011f\u0131tmayan e\u011flence sahneleri kolayca kurulabilsin.": "Pagsamahin ang TV, media box at ambient lights sa isang aksyon. Gawing madali ang pagsasaayos ng pagsimula ng pelikula, night mode at mga eksenang libangan na walang istorbo.", // EN: Combine the TV, media box and ambient lights in one action. Make it easy to set up start movie, night mode and distraction-free entertainment scenes.
     "Tabii ki! Senin i\u00e7in harika bir ak\u0131ll\u0131 senaryo kurgulayabilirim. Bana biraz detay verir misin? \u00d6rne\u011fin: \"Sabah uyand\u0131\u011f\u0131mda kahve makinesi \u00e7al\u0131\u015fs\u0131n\" veya \"Film izlerken \u0131\u015f\u0131klar tamamen k\u0131s\u0131ls\u0131n\" gibi bir istekte bulunabilirsin.": "Siyempre! Maaari akong gumawa ng mahusay na smart scenario para sa iyo. Maaari mo bang ibigay sa akin ang ilang detalye? Halimbawa: \"Pagsimulan ang coffee machine kapag ako ay nagigising\" o \"Patayin ng husto ang mga ilaw kapag nanonood ako ng pelikula\".", // EN: Of course! I can put together a great smart scenario for you. Could you give me a few details? For example: "Start the coffee machine when I wake up" or "Dim the lights fully when I watch a movie".
     "Takip Cihazlar\u0131": "Mga Tracker", // EN: Trackers
-    "Tam sohbeti a\u00e7": "Buksan ang buong chat", // EN: Open full chat
+    "Tam sohbeti a\u00e7": "", // EN: Open full chat
     "Tamam": "OK", // EN: OK
-    "Tamamen a\u00e7\u0131k": "Ganap na bukas", // EN: Fully open
-    "Tamamland\u0131": "Tapos na", // EN: Done
-    "Taray\u0131c\u0131da otomatik a\u011f taramas\u0131 yap\u0131lamaz. Cihaz adresini elle gir ya da masa\u00fcst\u00fc/telefon uygulamas\u0131n\u0131 kullan.": "Awtomatikong pag-scan ng network ay hindi available sa browser. Ipasok ang address ng device nang manu-mano o gamitin ang desktop/phone app.", // EN: Automatic network scanning isn't available in the browser. Enter the device address manually or use the desktop/phone app.
-    "Tansiyon Aleti": "Monitor ng Blood Pressure", // EN: Blood Pressure Monitor
-    "Tapo C210 Kamera": "Monitor ng Presyon ng Dugo", // EN: Tapo C210 Camera
-    "Tapo L530E Ampul": "Tapo C210 Camera", // EN: Tapo L530E Bulb
-    "Tapo P110 Ak\u0131ll\u0131 Priz": "Tapo L530E Bombilya", // EN: Tapo P110 Smart Plug
-    "Tapo S265 Termostat": "Tapo P110 Smart Plug", // EN: Tapo S265 Thermostat
-    "Tara": "Tapo S265 Thermostat", // EN: Scan
-    "Tarama Merkezini A\u00e7": "I-scan", // EN: Open Scan Center
-    "Tarama durduruldu.": "Buksan ang Scan Center", // EN: Scan stopped.
-    "Tarama tamamlanamad\u0131. Cihazlar\u0131n ayn\u0131 a\u011fda oldu\u011fundan emin ol.": "Tumigil ang scan.", // EN: The scan couldn't finish. Make sure your devices are on the same network.
-    "Tarama \u0130pu\u00e7lar\u0131": "Hindi natapos ang scan. Siguraduhing ang mga device mo ay nasa parehong network.", // EN: Scanning Tips
-    "Taran\u0131yor\u2026": "Mga Tip sa Pag-scan", // EN: Scanning…
-    "Tasarruf Ba\u015flat": "Nag-scan\u2026", // EN: Start Saving
-    "Tasarruf Modu": "Simulan ang Pag-save", // EN: Saving Mode
-    "Tasarruf Stratejileri": "Mode ng Pag-save", // EN: Saving Strategies
-    "Tasmota Priz": "Mga Estratehiya sa Pag-save", // EN: Tasmota Plug
-    "Tasmota RGB Ampul": "Tasmota Plug", // EN: Tasmota RGB Bulb
-    "Tasmota R\u00f6le": "Tasmota RGB Bombilya", // EN: Tasmota Relay
-    "Tatil G\u00fcvenlik Modu": "Tasmota Relay", // EN: Vacation Security Mode
-    "Tavan Lambas\u0131": "Mode ng Seguridad sa Bakasyon", // EN: Ceiling Light
-    "Tavan Lambas\u0131 (BLE+Wi-Fi)": "Ilaw sa Kisame", // EN: Ceiling Light (BLE+Wi-Fi)
-    "Tavan Lambas\u0131 (Bluetooth)": "Ilaw sa Kisame (BLE+Wi-Fi)", // EN: Ceiling Light (Bluetooth)
-    "Tavan Lambas\u0131 (ZigBee)": "Ilaw sa Kisame (Bluetooth)", // EN: Ceiling Light (ZigBee)
-    "Tavan Vantilat\u00f6r\u00fc Lambas\u0131": "Ilaw sa Kisame (ZigBee)", // EN: Ceiling Fan Light
-    "Ta\u015f\u0131nabilir G\u00fc\u00e7 \u0130stasyonu": "Ilaw sa Bentilador sa Kisame", // EN: Portable Power Station
-    "Ta\u015f\u0131nabilir Klima": "Portable na Istasyon ng Kuryente", // EN: Portable AC
-    "Ta\u015f\u0131nabilir Klima (Bluetooth)": "Portable na AC", // EN: Portable AC (Bluetooth)
-    "Tek Dokunu\u015f Haz\u0131rl\u0131k": "Portable na AC (Bluetooth)", // EN: One-Tap Preparation
-    "Tek kullan\u0131ml\u0131k kod g\u00f6nderilir": "Isang Tapik na Paghahanda", // EN: A one-time code is sent
-    "Tekli Ak\u0131ll\u0131 Anahtar": "Isang beses na code ang ipinapadala", // EN: Single Smart Switch
-    "Tekli Dokunmatik Anahtar": "Single Smart Switch", // EN: Single Touch Switch
-    "Tekli Kablosuz Anahtar": "Single Touch Switch", // EN: Single Wireless Switch
-    "Tekli N\u00f6trs\u00fcz Anahtar": "Single Wireless Switch", // EN: Single No-Neutral Switch
-    "Tekrar Ho\u015f Geldin": "Single No-Neutral Switch", // EN: Welcome Back
-    "Tekrar Y\u00fckle": "Maligayang Pagbabalik", // EN: Reload
+    "Tamamen a\u00e7\u0131k": "", // EN: Fully open
+    "Tamamland\u0131": "", // EN: Done
+    "Taray\u0131c\u0131da otomatik a\u011f taramas\u0131 yap\u0131lamaz. Cihaz adresini elle gir ya da masa\u00fcst\u00fc/telefon uygulamas\u0131n\u0131 kullan.": "", // EN: Automatic network scanning isn't available in the browser. Enter the device address manually or use the desktop/phone app.
+    "Tansiyon Aleti": "", // EN: Blood Pressure Monitor
+    "Tapo C210 Kamera": "", // EN: Tapo C210 Camera
+    "Tapo L530E Ampul": "", // EN: Tapo L530E Bulb
+    "Tapo P110 Ak\u0131ll\u0131 Priz": "", // EN: Tapo P110 Smart Plug
+    "Tapo S265 Termostat": "", // EN: Tapo S265 Thermostat
+    "Tara": "", // EN: Scan
+    "Tarama Merkezini A\u00e7": "", // EN: Open Scan Center
+    "Tarama durduruldu.": "", // EN: Scan stopped.
+    "Tarama tamamlanamad\u0131. Cihazlar\u0131n ayn\u0131 a\u011fda oldu\u011fundan emin ol.": "", // EN: The scan couldn't finish. Make sure your devices are on the same network.
+    "Tarama \u0130pu\u00e7lar\u0131": "", // EN: Scanning Tips
+    "Taran\u0131yor\u2026": "", // EN: Scanning…
+    "Tasarruf Ba\u015flat": "", // EN: Start Saving
+    "Tasarruf Modu": "", // EN: Saving Mode
+    "Tasarruf Stratejileri": "", // EN: Saving Strategies
+    "Tasmota Priz": "", // EN: Tasmota Plug
+    "Tasmota RGB Ampul": "Tasmota RGB Bombilya", // EN: Tasmota RGB Bulb
+    "Tasmota R\u00f6le": "Tasmota Relay", // EN: Tasmota Relay
+    "Tatil G\u00fcvenlik Modu": "Mode ng Seguridad sa Bakasyon", // EN: Vacation Security Mode
+    "Tavan Lambas\u0131": "Ilaw sa Kisame", // EN: Ceiling Light
+    "Tavan Lambas\u0131 (BLE+Wi-Fi)": "Ilaw sa Kisame (BLE+Wi-Fi)", // EN: Ceiling Light (BLE+Wi-Fi)
+    "Tavan Lambas\u0131 (Bluetooth)": "Ilaw sa Kisame (Bluetooth)", // EN: Ceiling Light (Bluetooth)
+    "Tavan Lambas\u0131 (ZigBee)": "Ilaw sa Kisame (ZigBee)", // EN: Ceiling Light (ZigBee)
+    "Tavan Vantilat\u00f6r\u00fc Lambas\u0131": "Ilaw sa Bentilador sa Kisame", // EN: Ceiling Fan Light
+    "Ta\u015f\u0131nabilir G\u00fc\u00e7 \u0130stasyonu": "Portable na Istasyon ng Kuryente", // EN: Portable Power Station
+    "Ta\u015f\u0131nabilir Klima": "Portable na AC", // EN: Portable AC
+    "Ta\u015f\u0131nabilir Klima (Bluetooth)": "Portable na AC (Bluetooth)", // EN: Portable AC (Bluetooth)
+    "Tek Dokunu\u015f Haz\u0131rl\u0131k": "Isang Tapik na Paghahanda", // EN: One-Tap Preparation
+    "Tek kullan\u0131ml\u0131k kod g\u00f6nderilir": "Isang beses na code ang ipinapadala", // EN: A one-time code is sent
+    "Tekli Ak\u0131ll\u0131 Anahtar": "Single Smart Switch", // EN: Single Smart Switch
+    "Tekli Dokunmatik Anahtar": "Single Touch Switch", // EN: Single Touch Switch
+    "Tekli Kablosuz Anahtar": "Single Wireless Switch", // EN: Single Wireless Switch
+    "Tekli N\u00f6trs\u00fcz Anahtar": "Single No-Neutral Switch", // EN: Single No-Neutral Switch
+    "Tekrar Ho\u015f Geldin": "Maligayang Pagbabalik", // EN: Welcome Back
+    "Tekrar Y\u00fckle": "", // EN: Reload
     "Tekrar g\u00f6r\u00fc\u015fmek g\u00fczel!": "Masaya kitang makita muli!", // EN: Good to see you again!
     "Tekrar ho\u015f geldin,": "Maligayang pagbabalik,", // EN: Welcome back,
     "Tekrar tara": "Mag-scan muli", // EN: Scan again
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Gumagana sa lahat ng NEXUS device", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Lahat ng Compatible na Device", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Pamahalaan ang lahat ng iyong device mula sa isang lugar, gamit ang iyong boses o sa pamamagitan ng awtomatikong mga scenario.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Gumawa ng smart lighting panel na kumokontrol sa buong bahay, kuwarto bawat kuwarto. Isama ang on/off, kontrol ng liwanag at kulay ng temperatura para sa bawat kuwarto. Magdagdag ng handa nang gamitin na mabilis na porsyento at lahat ng on/lahat ng off na aksyon.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Gumawa ng smart lighting panel na kumokontrol sa buong bahay, kuwarto bawat kuwarto. Isama ang on/off, kontrol ng liwanag at kulay ng temperatura para sa bawat kuwarto. Magdagdag ng handa nang gamitin na mabilis na porsyento at lahat ng on/lahat ng off na aksyon.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Lahat ng proteksyon sa privacy ay naka-off.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Lahat ng kamera", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Lahat ng pinto bukas", // EN: All doors open
@@ -3134,7 +3134,7 @@ window.NEXUS_LANG = {
     "Son 7 g\u00fcn \u00b7 yaln\u0131zca bu cihazdaki ger\u00e7ek \u00f6l\u00e7\u00fcmlerden": "Huling 7 araw \u00b7 mula sa totoong mga pagsukat sa device na ito lamang", // EN: Last 7 days · from real measurements on this device only
     "Son 7 g\u00fcn": "Huling 7 araw", // EN: Last 7 days
     "Hen\u00fcz kay\u0131tl\u0131 \u00f6l\u00e7\u00fcm yok. G\u00fc\u00e7 \u00f6l\u00e7en bir cihaz ekleyip bu sayfay\u0131 a\u00e7t\u0131\u011f\u0131nda okumalar burada birikir.": "Wala pang naitalang pagsukat. Magdagdag ng device na sumusukat ng power at buksan ang pahinang ito; dito bubuuin ang mga readings.", // EN: No measurements recorded yet. Add a device that measures power and open this page; readings will build up here.
-    "\u00d6l\u00e7\u00fcm al\u0131nmayan aral\u0131klar hesaba kat\u0131lmaz; bu y\u00fczden de\u011ferler ger\u00e7ek t\u00fcketimden d\u00fc\u015f\u00fck olabilir.": "Ang mga pagitan na walang sukat ay hindi binibilang, kaya ang mga halaga ay maaaring mas mababa kaysa sa aktwal na konsumo. Presyo ng kuryente (bawat kWh) Halimbawa: 2.50 Pera Tinatayang gastos, hindi isang bill. Ang presyo ay nakaimbak lamang sa device na ito. Araw-araw na paggamit, huling 7 araw (kWh) walang data Tinatayang gastos Ipasok ang presyo bawat yunit para tantyahin ang gastos. Ipasok ang tamang presyo (hal. 2.50). Alerto Buwanang target Oras ng pagsisimula Oras ng pagtatapos Lingguhang buod Pumili ng tahanan Bagong password (hindi bababa sa 6 na karakter) Bagong password (muli) Tunog at panginginig sa seguridad Tunog at panginginig sa emerhensiya Tunog at panginginig para sa enerhiya Tunog at panginginig para sa mungkahing AI Kulay ng Accent Linisin ang paghahanap Pumili ng backup na file I-save ang eksena Pumili ng sariling kulay I-reset sa default (asul) I-collapse ang menu (Ctrl+B) Palawakin ang menu (Ctrl+B) Mag-sign in Hindi naka-sign in Kailangan mong mag-sign in para sa chat ng pamilya.", // EN: Intervals without measurements are not counted, so values may be lower than actual consumption.
+    "\u00d6l\u00e7\u00fcm al\u0131nmayan aral\u0131klar hesaba kat\u0131lmaz; bu y\u00fczden de\u011ferler ger\u00e7ek t\u00fcketimden d\u00fc\u015f\u00fck olabilir.": "", // EN: Intervals without measurements are not counted, so values may be lower than actual consumption.
     "Elektrik birim fiyat\u0131 (kWh ba\u015f\u0131na)": "Presyo ng kuryente (kada kWh)", // EN: Electricity price (per kWh)
     "\u00d6rn. 2,50": "hal. 2.50", // EN: e.g. 2.50
     "Para birimi": "Currency", // EN: Currency
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Araw-araw na reset", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Nagamit na ang pang-buwang allowance; nagre-reset sa susunod na buwan", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Nagamit na ang pang-araw-araw na allowance; magre-reset bukas", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Pamahalaan", // EN: Manage
+    "Hesap Oluştur": "Gumawa ng account", // EN: Create Account
+    "Sahneler": "Mga eksena", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

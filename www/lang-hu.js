@@ -922,7 +922,7 @@ window.NEXUS_LANG = {
     "Ayakkab\u0131 Sterilizat\u00f6r Dolab\u0131": "Cip\u0151 steriliz\u00e1l\u00f3 szekr\u00e9ny", // EN: Shoe Sterilizer Cabinet
     "Ayakl\u0131 Klima": "\u00c1ll\u00f3 AC", // EN: Floor-Standing AC
     "Ayarlanmad\u0131": "Nincs be\u00e1ll\u00edtva", // EN: Not set
-    "Ayarlar": "Be\u00e1ll\u00edt\u00e1sok elemre", // EN: Settings
+    "Ayarlar": "Beállítások", // EN: Settings
     "Ayarlar b\u00f6l\u00fcm\u00fcnden Ev Konumu se\u00e7": "V\u00e1lasszon egy otthoni helyet a Be\u00e1ll\u00edt\u00e1sokban", // EN: Choose a Home Location in Settings
     "Ayarlar\u0131 Kaydet": "Be\u00e1ll\u00edt\u00e1sok ment\u00e9se", // EN: Save Settings
     "Ayd\u0131nlatma": "Vil\u00e1g\u00edt\u00e1s", // EN: Lighting
@@ -1501,7 +1501,7 @@ window.NEXUS_LANG = {
     "Genel": "General", // EN: General
     "Genel / Di\u011fer": "General / Other", // EN: General / Other
     "Gereksiz t\u00fcketimi azaltmak i\u00e7in enerji ad\u0131mlar\u0131n\u0131 \u00e7al\u0131\u015ft\u0131r\u0131r.": "Energial\u00e9p\u00e9seket hajt v\u00e9gre a sz\u00fcks\u00e9gtelen fogyaszt\u00e1s cs\u00f6kkent\u00e9se \u00e9rdek\u00e9ben.", // EN: Runs energy steps to cut unnecessary consumption.
-    "Geri": "Back", // EN: Back
+    "Geri": "Vissza", // EN: Back
     "Geri Bildirim ve \u00d6neriler": "Feedback and Suggestions", // EN: Feedback and Suggestions
     "Geri bildirim": "Visszajelz\u00e9s", // EN: Feedback
     "Geri bildirimin bize ula\u015ft\u0131. NEXUS'u birlikte daha iyi yap\u0131yoruz.": "Your feedback reached us.Egy\u00fctt jobb\u00e1 tessz\u00fck a NEXUS-t.", // EN: Your feedback reached us. We're making NEXUS better together.
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Minden NEXUS eszk\u00f6z\u00f6n m\u0171k\u00f6dik", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Minden kompatibilis eszk\u00f6z", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Kezelje minden eszk\u00f6z\u00e9t egy helyr\u0151l, hangj\u00e1val vagy automatikus forgat\u00f3k\u00f6nyvekkel.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Hozzon l\u00e9tre egy intelligens vil\u00e1g\u00edt\u00e1si panelt, amely szob\u00e1nk\u00e9nt vez\u00e9rli az eg\u00e9sz otthont.Tartalmazza a be-/kikapcsol\u00e1st, a f\u00e9nyer\u0151t \u00e9s a sz\u00ednh\u0151m\u00e9rs\u00e9kletet minden helyis\u00e9ghez.Adjon hozz\u00e1 haszn\u00e1latra k\u00e9sz gyors sz\u00e1zal\u00e9kokat \u00e9s minden be-/kikapcsol\u00e1si m\u0171veletet.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Hozzon l\u00e9tre egy intelligens vil\u00e1g\u00edt\u00e1si panelt, amely szob\u00e1nk\u00e9nt vez\u00e9rli az eg\u00e9sz otthont.Tartalmazza a be-/kikapcsol\u00e1st, a f\u00e9nyer\u0151t \u00e9s a sz\u00ednh\u0151m\u00e9rs\u00e9kletet minden helyis\u00e9ghez.Adjon hozz\u00e1 haszn\u00e1latra k\u00e9sz gyors sz\u00e1zal\u00e9kokat \u00e9s minden be-/kikapcsol\u00e1si m\u0171veletet.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Minden adatv\u00e9delem ki van kapcsolva.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Minden kamera", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Minden ajt\u00f3 kiny\u00edlik", // EN: All doors open
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Napi vissza\u00e1ll\u00edt\u00e1s", // EN: Daily reset
     "Monthly allowance used up; resets next month": "A havi juttat\u00e1s felhaszn\u00e1lva;a k\u00f6vetkez\u0151 h\u00f3napban \u00fajraindul", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "A napid\u00edj elhaszn\u00e1l\u00f3dott;holnap \u00fajraindul", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Kezelés", // EN: Manage
+    "Hesap Oluştur": "Fiók létrehozása", // EN: Create Account
+    "Sahneler": "Jelenetek", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "A k\u00f6vetkez\u0151, {0} \u00f6sszeg\u0171 befizet\u00e9s a k\u00f6vetkez\u0151 napon ker\u00fcl felsz\u00e1m\u00edt\u00e1sra: {1}.", // EN: Next payment of {0} will be charged on {1}.

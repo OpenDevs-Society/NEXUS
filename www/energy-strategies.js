@@ -145,7 +145,7 @@
     host.innerHTML = ranked.map(function (r) {
       var s = r.strategy;
       var meter = r.devices.filter(metered).length;
-      var sub = T(s.trigger, s.trigger === "Konum tabanlı" ? "Location-based" : "Schedule-based") + " · " + names(r.devices) +
+      var sub = (s.trigger === "Konum tabanlı" ? T("Konum tabanlı", "Location-based") : T("Zamanlama tabanlı", "Schedule-based")) + " · " + names(r.devices) +
         (meter ? " · " + T("güç okunuyor", "power readings available") : "");
       return '<a class="block bg-white rounded-3xl card-shadow p-5 flex items-center gap-4 active:scale-[0.99] transition-transform" href="nexus-energy-strategy.html"' +
         ' data-strategy="' + esc(s.id) + '" data-desc="' + esc(s.desc) + '" data-device="' + esc(s.category) + '" data-title="' + esc(s.title) + '">' +

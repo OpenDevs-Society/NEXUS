@@ -146,6 +146,9 @@
       ? 'nexusCustomAutomations'
       : 'nexusCustomClickRun';
 
+    // Senaryo yoksa (silinmiş ya da bağlantısız açılış) kaydedilecek bir şey de yok: listeye dön.
+    if (!scenarioId || !scenarioType) location.replace('nexus-smart.html');
+
     // ── Mevcut veriyi yükle ──────────────────────────────────────────────────
     let currentItem = scenarioId
       ? (findItemById('nexusCustomAutomations', scenarioId) ||

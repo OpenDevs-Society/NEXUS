@@ -394,12 +394,14 @@ html.nx-desk[data-nx-page="scan"] body > .nx-desk-col {
   background: #000 !important;
   min-height: 100vh;
 }
-html.nx-desk[data-nx-page="scan"] header { background: transparent !important; color: #fff !important; }
+html.nx-desk[data-nx-page="scan"] header { background: transparent !important; color: #fff !important; padding-left: 24px !important; padding-right: 24px !important; }
+/* Kısa pencerelerde (720px) alttaki üç düğme ekranın dışında kalmasın. */
+html.nx-desk[data-nx-page="scan"] #manual-add-cta { margin: 10px 0 14px !important; }
 html.nx-desk[data-nx-page="scan"] header .text-white\/70,
 html.nx-desk[data-nx-page="scan"] header button { color: #fff !important; }
 html.nx-desk[data-nx-page="scan"] .scan-frame {
-  width: min(420px, 52vh) !important;
-  height: min(420px, 52vh) !important;
+  width: min(420px, 40vh) !important;
+  height: min(420px, 40vh) !important;
 }
 
 /* Aile / Ev Ayarı: tam ekran alt sayfa menünün sağında, ortalanmış sütunda açılır */
@@ -669,12 +671,6 @@ html.nx-desk[data-nx-page="household"] main > section:last-of-type {
 html.nx-desk[data-nx-page="household"] main > section:last-of-type > button {
   margin: 0 !important; width: auto !important; min-width: 220px; padding: 14px 28px !important; border-radius: 9999px !important;
 }
-html.nx-desk[data-nx-page="household"] main > section:last-of-type > button.nx-text-link {
-  background: rgba(255, 255, 255, 0.90); border: 1px solid rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.25); text-decoration: none;
-}
-html.nx-desk.dark[data-nx-page="household"] main > section:last-of-type > button.nx-text-link {
-  background: rgba(30, 41, 59, 0.88); border-color: rgba(148, 163, 184, 0.25);
-}
 
 /* Faturalandırma, Üçüncü Taraf Hizmetler, HomeKit, Asistan Ayarları, Program, Yetenekler */
 @media (min-width: 960px) {
@@ -782,6 +778,7 @@ html.nx-desk[data-nx-page="setup-code"] .phone {
   border-radius: 0 !important; box-shadow: none !important;
   min-height: auto !important; overflow: visible !important;
 }
+html.nx-desk.dark[data-nx-page="setup-code"] .phone::after { right: 0 !important; }
 html.nx-desk[data-nx-page="setup-code"] .topbar {
   height: auto; padding: 14px 0 16px; margin-bottom: 22px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
@@ -891,8 +888,8 @@ html.nx-desk.nx-desk-auth body > header.nx-desk-col {
 
 /* Dar içerik sütunu (ve kaydırmayla sabit kalmayan başlığı) kendi düz rengini boyamaz: geniş pencerede
    sayfa zemininin üstünde dikdörtgen bir şerit gibi görünüyordu. */
-html.nx-desk:not(.dark) body > .nx-desk-col[class*="bg-[#ECE9FD]"],
-html.nx-desk:not(.dark) body > .nx-desk-col[class*="bg-[#ECE9FD]"] > header.shrink-0,
+html.nx-desk body > .nx-desk-col[class*="bg-[#ECE9FD]"],
+html.nx-desk body > .nx-desk-col[class*="bg-[#ECE9FD]"] > header.shrink-0,
 html.nx-desk:not(.dark)[data-nx-page="plus"] body > header.nx-desk-col { background: transparent !important; }
 
 @media (min-width: 1024px) {
@@ -1217,6 +1214,29 @@ html.nx-desk main > section + section > h3:first-child,
 html.nx-desk main > div + section > h3:first-child {
   margin-top: 18px !important;
 }
+/* Yan yana duran ikinci sütunun başlığı alt alta dizilmiş sayılmaz: ilk sütunla aynı hizadan başlar. */
+@media (min-width: 960px) {
+  html.nx-desk:is([data-nx-page="ai-protect"], [data-nx-page="air-quality"]) main > section:nth-of-type(2) > h3:first-child { margin-top: 0 !important; }
+  /* Asistan ayarları: soldaki kart, sağ sütunun başlığı altındaki kartla aynı hizada (başlık 28px + 16px). */
+  html.nx-desk[data-nx-page="menu"] [data-purpose="nexus-points-card"] { margin-top: 2.75rem !important; }
+  /* Senaryo ayarları: aynı satırdaki iki kart aynı boyda. */
+  html.nx-desk[data-nx-page="scenario-settings"] main > section:not(.hidden):not([hidden]) {
+    align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+  }
+  /* Hava kalitesi: dar masaüstünde de iki kart aynı boyda. */
+  html.nx-desk[data-nx-page="air-quality"] main { align-items: stretch !important; }
+  /* Uzak erişim: iki sütunun kartları ortak satır yüksekliğini paylaşır. */
+  html.nx-desk[data-nx-page="settings-remote"] main[data-purpose="remote-main"] { grid-template-rows: auto auto; align-content: safe center; }
+  html.nx-desk[data-nx-page="settings-remote"] [data-purpose="remote-main"] > div {
+    display: grid; grid-row: 1 / span 2; grid-template-rows: subgrid; row-gap: 20px; align-self: stretch; margin: 0 !important;
+  }
+  html.nx-desk[data-nx-page="settings-remote"] [data-purpose="remote-main"] > div > * { margin: 0 !important; }
+  /* Hesap ve güvenlik: yan yana bölümlerin kartları aynı boyda. */
+  html.nx-desk.nx-two-pane[data-nx-page="account-security"] main > section[id^="nx-pane-"]:not(.hidden):not([hidden]) {
+    align-self: stretch; display: flex; flex-direction: column; margin-bottom: 24px !important;
+  }
+  html.nx-desk.nx-two-pane[data-nx-page="account-security"] main > section[id^="nx-pane-"] > div { flex: 1 1 auto; }
+}
 html.nx-desk[data-nx-page="home-schedule"] main > section:has(.grid) {
   margin-top: 20px !important;
 }
@@ -1256,10 +1276,13 @@ html.nx-desk[data-nx-page="dnd"] body > footer.px-6 { padding-top: 8px; }
   html.nx-desk.nx-two-pane main {
     display: grid !important;
     grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr) !important;
-    column-gap: 22px !important; row-gap: 18px !important;
+    /* row-gap 0: sol menü 40 satır kaplar; satır aralığı olsaydı boş satırlar sayfanın altında
+       yüzlerce piksellik bomboş bir kaydırma alanı bırakırdı. Aralığı öğelerin alt boşluğu verir. */
+    column-gap: 22px !important; row-gap: 0 !important;
     align-items: start; align-content: start;
     grid-auto-flow: row dense;
   }
+  html.nx-desk.nx-two-pane main > :not(.nx-pane-nav) { margin-bottom: 18px; }
   html.nx-desk.nx-two-pane main > * { grid-column: auto !important; margin-top: 0 !important; }
   html.nx-desk.nx-two-pane main > .nx-pane-nav { grid-column: 1 !important; grid-row: 1 / span 40 !important; }
   html.nx-desk.nx-two-pane main > .relative,
@@ -1615,7 +1638,7 @@ html.nx-tab .nx-empty-guide {
 }
 html.nx-tab .nx-empty-guide__card {
   background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 20px; padding: 14px; display: flex; align-items: center; gap: 10px;
+  border-radius: 20px; padding: 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
 }
 html.nx-tab.dark .nx-empty-guide__card { background: rgba(30, 41, 59, 0.88); border-color: rgba(148, 163, 184, 0.18); }
@@ -1635,10 +1658,10 @@ html.nx-tab[data-nx-page="cards"] #picker-list .picker-row { border-top: 0 !impo
 html.nx-tab[data-nx-page="cards"] #picker-list .picker-row:last-child:nth-child(odd) { grid-column: 1 / -1; }
 html.nx-tab.dark[data-nx-page="cards"] #picker-list .picker-row { border-bottom-color: rgba(51, 65, 85, 0.65); }
 html.nx-tab[data-nx-page="logs"] .nx-log-types {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 20px; text-align: left;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 20px; text-align: center;
 }
 html.nx-tab[data-nx-page="logs"] .nx-log-type-card {
-  display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 10px; border-radius: 16px;
   background: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.18);
 }
 html.nx-tab.dark[data-nx-page="logs"] .nx-log-type-card { background: rgba(15, 23, 42, 0.72); border-color: rgba(148, 163, 184, 0.18); }
@@ -1651,7 +1674,7 @@ html.nx-tab[data-nx-page="messages"] .nx-msg-types {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
 }
 html.nx-tab[data-nx-page="messages"] .nx-msg-type-card {
-  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 14px 10px; border-radius: 18px;
   background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(148, 163, 184, 0.18);
 }
 html.nx-tab.dark[data-nx-page="messages"] .nx-msg-type-card { background: rgba(30, 41, 59, 0.88); border-color: rgba(148, 163, 184, 0.18); }
@@ -1731,6 +1754,10 @@ html.nx-tab[data-nx-page="profile"] main.nx-has-rail > .nx-rail { margin-bottom:
 @media (min-width: 1180px) {
   html.nx-desk[data-nx-page] main.nx-has-rail.nx-has-rail > .nx-empty,
   html.nx-desk[data-nx-page] main.nx-has-rail.nx-has-rail > .nx-empty--page { grid-column: 1 !important; grid-row: auto !important; margin: 0 !important; max-width: none !important; width: 100% !important; padding: 48px 36px !important; box-sizing: border-box; }
+  /* Sol sütun ile sağ ray aynı hizadan başlar (sarmalayıcı içindeki boş durum kartı ve space-y payı). */
+  html.nx-desk[data-nx-page] main.nx-has-rail > :not(.nx-rail) > .nx-empty--page:first-child { margin-top: 0 !important; }
+  html.nx-desk[data-nx-page] main.nx-has-rail.nx-has-rail > .nx-rail { margin-top: 0 !important; }
+  html.nx-desk[data-nx-page="smart-app-detail"] main.nx-has-rail.nx-has-rail > .nx-rail { grid-row: 2 / span 10 !important; }
   /* Tüm senaryo/mod sayfalarında (.nx-has-rail) içerik kartları 1. kolonda (solda), .nx-rail 2. kolonda (sağda) kalır */
   html.nx-desk[data-nx-page] main.nx-has-rail {
     align-content: start !important;
@@ -1798,24 +1825,31 @@ html.nx-tab[data-nx-page="profile"] main.nx-has-rail > .nx-rail { margin-bottom:
     padding-bottom: 16px !important;
   }
 }
+/* Cihaz sayfasının tek sütunu geniş pencerede sola yaslı kalmasın */
+html.nx-desk[data-nx-page="device"] main > * { justify-self: center; }
+/* Telefonda/tablette sarmalayıcı kartları alt alta dizer. display: contents iken sayfanın space-y boşluğu
+   sarmalayıcıya düşüyor, kartlar ve bölüm başlıkları birbirine yapışıyordu. */
 html:not(.nx-desk) .nx-settings-masonry,
-html:not(.nx-desk) .nx-notif-masonry { display: contents; }
+html:not(.nx-desk) .nx-notif-masonry { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 1199px) {
   .nx-settings-masonry,
-  .nx-notif-masonry { display: contents; }
+  .nx-notif-masonry { display: flex; flex-direction: column; gap: 16px; }
 }
 /* Alt aksiyon çubuğunu boşluğa düşürmeden içeriğin hemen altında tut (ai-protect, device-updates, dnd) */
 @media (min-width: 1100px) {
+  html.nx-desk[data-nx-page="leave-home-summary"] body > div.min-h-screen,
   html.nx-desk[data-nx-page="ai-protect"] body > div.min-h-screen,
   html.nx-desk[data-nx-page="device-updates"] body > div.min-h-screen,
   html.nx-desk[data-nx-page="dnd"] body {
     justify-content: flex-start;
   }
+  html.nx-desk[data-nx-page="leave-home-summary"] main,
   html.nx-desk[data-nx-page="ai-protect"] main,
   html.nx-desk[data-nx-page="device-updates"] main,
   html.nx-desk[data-nx-page="dnd"] main {
     flex: 0 0 auto !important;
   }
+  html.nx-desk[data-nx-page="leave-home-summary"] body > div > footer,
   html.nx-desk[data-nx-page="ai-protect"] body > div > footer,
   html.nx-desk[data-nx-page="device-updates"] body > div > footer,
   html.nx-desk[data-nx-page="dnd"] body > footer {
@@ -1963,7 +1997,7 @@ html:not(.nx-desk) .nx-notif-masonry { display: contents; }
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px;
   }
   html.nx-desk[data-nx-page="messages"] .nx-msg-type-card {
-    display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 14px 10px; border-radius: 20px;
     background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(148, 163, 184, 0.18);
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   }
@@ -2040,10 +2074,10 @@ html.nx-desk main.nx-has-rail > .nx-empty-wrap { grid-column: 1 !important; max-
   /* Günlükler (boş durum): 3 kategorili mini kartlarla sağ rayla hizalı */
   html.nx-desk[data-nx-page="logs"] .nx-log-types {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
-    width: 100%; margin-top: 22px; text-align: left;
+    width: 100%; margin-top: 22px; text-align: center;
   }
   html.nx-desk[data-nx-page="logs"] .nx-log-type-card {
-    display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 10px; border-radius: 16px;
     background: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.18);
   }
   html.nx-desk.dark[data-nx-page="logs"] .nx-log-type-card {
@@ -2076,6 +2110,9 @@ html.nx-sec-guest main > nav { display: none !important; }
 html.nx-sec-guest:not(.nx-desk)[data-nx-page="account-security"] #guest-account-card { margin: 24px auto !important; width: 100%; max-width: 440px; }
 .nx-aq-guide-grid, .nx-aq-links-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .nx-empty-guide { display: none; }
+/* Kullanıcı bilgileri: sayfaya özel zemin, geniş ekranda ortada ayrı bir kutu gibi duruyordu. */
+html.nx-desk[data-nx-page="user-info"] main.bg-nexus-tint,
+html.nx-tab[data-nx-page="user-info"] main.bg-nexus-tint { background: transparent !important; }
 @media (min-width: 1100px) {
   html.nx-desk .nx-empty-guide {
     grid-column: 1 !important;
@@ -2090,10 +2127,12 @@ html.nx-sec-guest:not(.nx-desk)[data-nx-page="account-security"] #guest-account-
     background: rgba(255, 255, 255, 0.88);
     border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 20px;
-    padding: 16px;
+    padding: 16px 14px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+    text-align: center;
+    gap: 10px;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   }
   html.nx-desk.dark .nx-empty-guide__card {
@@ -2114,4 +2153,119 @@ html.nx-sec-guest:not(.nx-desk)[data-nx-page="account-security"] #guest-account-
     display: block; font-size: 12px; color: #64748b; line-height: 1.45; margin-top: 2px;
   }
   html.nx-desk.dark .nx-empty-guide__card > div > span { color: #cbd5e1; }
+}
+
+/* Yan panelli sayfalar üst boşluğu sıfırlar; alttaki geri bildirim bağlantısı ve kamera rehber kartları
+   yukarıdakine yapışmasın. (:not(#x) o genel kuralı yenebilmek için.) */
+html.nx-desk:is([data-nx-page="energy-devices"], [data-nx-page="orders"]) main > [data-purpose="feedback-link"]:not(#x) { margin-top: 24px !important; }
+html.nx-desk[data-nx-page="multi-video"] main > #camera-list ~ .grid:not(#x) { margin-top: 10px !important; }
+/* Canlı önizleme kartı geniş ekranda 4:3 oranıyla dev bir boşluğa dönüşmesin. */
+html.nx-desk[data-nx-page="lighting-master"] #lighting-hero-card { aspect-ratio: auto !important; height: 220px !important; min-height: 0 !important; }
+
+/* Yan panelli sayfalarda alt düğmeler sol sütunun ortasında durur: ne sayfanın ortasına kayar
+   ne de sola yapışır. (388 = 360 px yan panel + 28 px sütun arası.) */
+@media (min-width: 1180px) {
+  html.nx-desk body div:has(> main.nx-has-rail) > footer:not(#x) {
+    position: sticky !important; bottom: 0; left: auto !important; right: auto !important;
+    width: 100% !important; max-width: var(--page-max) !important; margin-left: auto !important; margin-right: auto !important;
+    padding-left: 0 !important; padding-right: 388px !important; box-sizing: border-box;
+    background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
+  }
+  html.nx-desk body div:has(> main.nx-has-rail) > footer:not(#x) > * {
+    width: 100% !important; max-width: 440px !important; margin-left: auto !important; margin-right: auto !important;
+  }
+}
+/* Cihaz ekle: bütün kutular aynı genişlikte. */
+html.nx-desk[data-nx-page="pair"] main > *:not(#x) { width: 100% !important; max-width: 36rem !important; margin-left: auto !important; margin-right: auto !important; }
+/* Aydınlatma: oda düğmeleri bilgisayarda kesilmez, alt satıra geçer. */
+html.nx-desk #room-chips { flex-wrap: wrap; overflow: visible; gap: 8px; }
+html.nx-desk #room-chips > button { padding-left: 14px !important; padding-right: 14px !important; }
+
+/* Kısa pencerede (ör. 1920x1080 %150 = 1280x672) yan panel sıkılaşır: sayfanın sonunda sol taraf
+   boş kalıp yalnızca panelin kaydığı bir görüntü oluşmasın. */
+@media (min-width: 1180px) and (max-height: 820px) {
+  html.nx-desk main.nx-has-rail > .nx-rail { gap: 10px !important; }
+  html.nx-desk .nx-rail .nx-rail-card { padding: 12px 14px !important; }
+  html.nx-desk .nx-rail .nx-rail-devs { display: none !important; }
+  html.nx-desk .nx-rail .nx-rail-list { font-size: 12px; line-height: 1.4; }
+  html.nx-desk .nx-rail .nx-rail-list li { margin-top: 4px !important; margin-bottom: 0 !important; }
+  html.nx-desk .nx-rail .nx-rail-link { min-height: 0 !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+}
+
+/* Vurgu renkleri tek sırada durur (dar sütunda sonuncusu alt satıra düşüyordu). */
+
+
+
+/* ---------- Kompakt tablet kabuğu (768–1199px) ----------
+   Tablet artık yalnız ortalanmış telefon sütunu değil: sol menü ve alt sekme çubuğu
+   yerine kompakt navigasyon kullanılır. Ayar sayfalarındaki bölüm listesi dikey
+   tünel oluşturmasın; yatay, yapışkan chip'lerle aynı işlevi korur. */
+@media (max-width: 1199px) {
+  html.nx-desk.nx-two-pane main { display: block !important; }
+  html.nx-desk.nx-two-pane .nx-pane-nav {
+    display: flex !important; flex-direction: row !important; align-items: center;
+    position: sticky; z-index: 30; top: 16px;
+    width: 100%; box-sizing: border-box; gap: 8px;
+    margin: 0 0 16px !important; padding: 8px 0 12px !important;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    background: color-mix(in srgb, var(--nx-page, #ECE9FD) 88%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  html.nx-desk.nx-two-pane .nx-pane-nav::-webkit-scrollbar { display: none; }
+  html.nx-desk.nx-two-pane .nx-pane-nav a {
+    display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
+    min-height: 40px; padding: 8px 14px !important; border-radius: 9999px !important;
+    background: rgba(255,255,255,.78) !important; color: #334155 !important;
+    font-size: 13px !important; font-weight: 600 !important; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  html.nx-desk.nx-two-pane .nx-pane-nav a.is-active {
+    background: var(--nx-accent,#4C7DFF) !important; color: #fff !important;
+    box-shadow: 0 5px 14px rgba(var(--nx-accent-rgbc,76,125,255),.24);
+  }
+  html.nx-desk.dark.nx-two-pane .nx-pane-nav a {
+    background: rgba(30,41,59,.88) !important; color: #cbd5e1 !important;
+  }
+  html.nx-desk.dark.nx-two-pane .nx-pane-nav a.is-active {
+    background: var(--nx-accent,#4C7DFF) !important; color: #fff !important;
+  }
+  /* Settings ve bildirimler: dar tablet'te iki kartlı ızgara, tek kolonlu uzun tünel değil. */
+  html.nx-desk[data-nx-page="instant-notifications"] .nx-notif-masonry {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-count: initial !important; gap: 16px !important; align-items: start;
+  }
+  html.nx-desk[data-nx-page="settings"] .nx-settings-masonry > [data-purpose="settings-card"]:not(.hidden),
+  html.nx-desk[data-nx-page="instant-notifications"] .nx-notif-masonry > * {
+    break-inside: avoid; page-break-inside: avoid; margin: 0 !important; min-width: 0;
+  }
+}
+
+/* Kompakt tablet kurulum kartında 8 haneli kod kartı taşırıp kesilmesin. */
+@media (max-width: 1199px) {
+  html.nx-desk[data-nx-page="setup-code"] .code-container { width: 100%; min-width: 0; }
+  html.nx-desk[data-nx-page="setup-code"] .code-row { width: 100%; gap: 6px; }
+  html.nx-desk[data-nx-page="setup-code"] #digit-boxes .digit {
+    flex: 1 1 0; width: auto !important; min-width: 0; max-width: 40px;
+  }
+  html.nx-desk[data-nx-page="setup-code"] #digit-boxes .digit:nth-child(4) { margin-right: 4px; }
+}
+
+/* Ayarlar ve Bildirimler: dar ekranda yan menü süzme düğmelerinin aynısını ikinci sıra olarak gösteriyordu. */
+@media (max-width: 1199px) {
+  html.nx-desk.nx-two-pane:is([data-nx-page="settings"], [data-nx-page="instant-notifications"]) main > .nx-pane-nav:not(#x) { display: none !important; }
+}
+
+/* Dar ekranda ayar kartları sütun akışıyla dizilir; satır hizalı ızgara kısa kartın altında büyük boşluk bırakıyordu. */
+@media (max-width: 1199px) {
+  html.nx-desk[data-nx-page="settings"] .nx-settings-masonry:not(#x) { display: block !important; column-count: 2 !important; column-gap: 16px !important; }
+  html.nx-desk[data-nx-page="settings"] .nx-settings-masonry.nx-masonry-single:not(#x) { column-count: 1 !important; }
+  html.nx-desk[data-nx-page="settings"] .nx-settings-masonry > :is([data-purpose="settings-card"]:not(.hidden), .nx-settings-logout):not(#x) {
+    display: block; width: 100%; break-inside: avoid; margin: 0 0 16px !important;
+  }
+}
+/* Dik tablette sahne sayfaları tek sütun: yan yana düzende başlık kartı ile liste aynı hizada durmuyordu. */
+@media (max-width: 899px) {
+  html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child):not(#x) { grid-template-columns: minmax(0, 640px) !important; justify-content: center; }
+  html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child):not(#x) > * { grid-column: 1 !important; }
+  html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child):not(#x) > section:first-child { grid-row: auto !important; position: static !important; margin-bottom: 16px !important; }
 }

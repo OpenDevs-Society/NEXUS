@@ -55,6 +55,13 @@ describe("katalog destek filtresi", () => {
     }
   });
 
+  it("İngilizce adlı hoparlör ve TV de medya cihazı sayılır (film modu onları atlamasın)", () => {
+    const w = load();
+    for (const name of ["Living Room Speaker", "Bedroom TV", "Soundbar", "Television"]) {
+      expect(w.nexusResolveDevice(name, "").caps, name).toContain("media");
+    }
+  });
+
   it("desteklenmeyen işlevleri gizler (katalog verisi silinmez)", () => {
     const w = load();
     for (const [name, group] of [

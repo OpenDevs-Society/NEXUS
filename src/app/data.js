@@ -108,8 +108,8 @@ const NEXUS_SMART_APP_TEMPLATES = [
         heroImage: 'assets/photos/photo-1586023492125-27b2c045efd7.jpg',
         introduction: 'Evdeki aydınlatma cihazlarını oda bazlı tek bir akış içinde yönet. Aç kapa, parlaklık, renk sıcaklığı ve hızlı sahne kısayolları aynı uygulamada toplansın.',
         features: ['Işık Aç/Kapat', 'Renk Sıcaklığı', 'Parlaklık Kontrolü', 'Hızlı Yüzdeler', 'Oda Bazlı Geçiş'],
-        prompt: 'Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için ac/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yuzdeler ve tumunu ac/tumunu kapat aksiyonları ekle.',
-        quickRunLabel: 'Aksam Ortami'
+        prompt: 'Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.',
+        quickRunLabel: 'Akşam Ortamı'
     },
     {
         id: 'climate-comfort-panel',
@@ -181,7 +181,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         introduction: 'Yatmadan önce gerekli tüm ev kontrollerini tek merkezde topla. Işık azaltma, rahatsız etme, kilit kontrolü ve gece iklim ayarları tek ekranda yönetilsin.',
         features: ['Işık Azaltma', 'Rahatsız Etme', 'Kilit Kontrolü', 'Gece Sıcaklığı', 'Son Kontrol Özeti'],
         prompt: 'Yatmadan önce ışık, sessiz mod, kilit ve iklim ayarlarını yöneten bir uykuya hazırlık merkezi oluştur. Son kontrol özeti ve tek dokunuş gece modu ekle.',
-        quickRunLabel: 'Uykuya Gec'
+        quickRunLabel: 'Uykuya Geç'
     },
     {
         id: 'leave-home-control',
@@ -193,7 +193,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         introduction: 'Evden çıkmadan önce açık kalan ışık, priz, klima ve güvenlik ayarlarını tek panelde gör. Hızlı kapatma ve güvenlik aktif etme adımlarını tek akışa topla.',
         features: ['Açık Cihaz Özeti', 'Hızlı Kapatma', 'Kilit Durumu', 'Enerji Kontrolü', 'Çıkış Hazırlığı'],
         prompt: 'Evden çıkarken açık cihazları, kilit durumunu ve enerji ayarlarını tek ekranda gösteren bir çıkış kontrolü uygulaması oluştur. Hızlı kapatma ve güvenlik aktif etme butonları ekle.',
-        quickRunLabel: 'Evden Cikiyorum'
+        quickRunLabel: 'Evden Çıkıyorum'
     },
     {
         id: 'morning-flow',
@@ -866,7 +866,7 @@ window.getRecommendedQuickRuns = function(limit = 4) {
     if (profile.counts.lighting > 0) {
         actions.push(
             { id: 'lights-on', title: 'Tüm Işıkları Aç', desc: 'Aydınlatma cihazlarını açık moda al.', icon: 'sun', bgClass: 'bg-amber-500/10', colorClass: 'text-amber-500', category: 'lighting', recommended: true, source: 'system' },
-            { id: 'lights-evening', title: 'Aksam Ortami', desc: 'Daha sakin bir aydınlatma sahnesi başlat.', icon: 'moon', bgClass: 'bg-blue-500/10', colorClass: 'text-blue-500', category: 'lighting', recommended: true, source: 'system' },
+            { id: 'lights-evening', title: 'Akşam Ortamı', desc: 'Daha sakin bir aydınlatma sahnesi başlat.', icon: 'moon', bgClass: 'bg-blue-500/10', colorClass: 'text-blue-500', category: 'lighting', recommended: true, source: 'system' },
             { id: 'all-lights-off', title: 'Tüm Işıkları Kapat', desc: 'Evde açık kalan tüm aydınlatma gruplarını kapat.', icon: 'moon', bgClass: 'bg-slate-500/10', colorClass: 'text-slate-500', category: 'lighting', recommended: true, source: 'system' }
         );
     }
@@ -879,7 +879,7 @@ window.getRecommendedQuickRuns = function(limit = 4) {
     if (profile.counts.security > 0) {
         actions.push(
             { id: 'security-check', title: 'Güvenlik Kontrolü', desc: 'Güvenlik cihazları için hızlı durum kontrolü başlat.', icon: 'shield', bgClass: 'bg-emerald-500/10', colorClass: 'text-emerald-500', category: 'security', recommended: true, source: 'system' },
-            { id: 'secure-home', title: 'Guvenligi Aktif Et', desc: 'Kilit ve sensör odaklı ev güvenliğini hızla devreye al.', icon: 'shield', bgClass: 'bg-sky-500/10', colorClass: 'text-sky-500', category: 'security', recommended: true, source: 'system' }
+            { id: 'secure-home', title: 'Güvenliği Aktif Et', desc: 'Kilit ve sensör odaklı ev güvenliğini hızla devreye al.', icon: 'shield', bgClass: 'bg-sky-500/10', colorClass: 'text-sky-500', category: 'security', recommended: true, source: 'system' }
         );
     }
     if (profile.counts.media > 0) {
@@ -902,7 +902,7 @@ window.getRecommendedAutomationItems = function(limit = 3) {
     return window.getRecommendedQuickRuns(limit).map(item => ({
         ...item,
         id: `${item.id}-auto`,
-        title: `${item.title} Otomasyonu`,
+        title: `${item.title} · Otomasyon`,
         desc: `${item.desc} Otomatik tetikleyici olarak kullan.`,
         active: false
     }));
@@ -1623,13 +1623,13 @@ function renderStatusStrip() {
         else if ((kind === 'ac' || kind === 'thermostat') && !climate) climate = s;
     });
     const chips = [];
-    if (lights) chips.push({ on: lightsOn > 0, text: lightsOn ? T('Işıklar: ' + lightsOn + ' açık', 'Lights: ' + lightsOn + ' on') : T('Işıklar kapalı', 'Lights off') });
+    if (lights) chips.push({ on: lightsOn > 0, text: lightsOn ? T('Işıklar: {0} açık', 'Lights: {0} on').split('{0}').join(lightsOn) : T('Işıklar kapalı', 'Lights off') });
     if (climate) {
         const on = climate.switch === true;
         const t = typeof climate.target === 'number' && isFinite(climate.target) && NX.fmtTemp ? NX.fmtTemp(climate.target) : '';
-        chips.push({ on, text: on ? (t ? T('İklim: ' + t, 'Climate: ' + t) : T('İklim açık', 'Climate on')) : T('İklim kapalı', 'Climate off') });
+        chips.push({ on, text: on ? (t ? T('İklim: {0}', 'Climate: {0}').split('{0}').join(t) : T('İklim açık', 'Climate on')) : T('İklim kapalı', 'Climate off') });
     }
-    if (waiting) chips.push({ warn: true, text: T(waiting + ' cihaz bağlı değil', waiting + ' not connected') });
+    if (waiting) chips.push({ warn: true, text: T('{0} cihaz bağlı değil', '{0} not connected').split('{0}').join(waiting) });
     if (!chips.length) { host.hidden = true; host.innerHTML = ''; return; }
     host.hidden = false;
     host.innerHTML = chips.map(c => `<span class="nx-status-chip${c.on ? ' is-on' : ''}${c.warn ? ' is-warn' : ''}"><i aria-hidden="true"></i>${c.text}</span>`).join('');

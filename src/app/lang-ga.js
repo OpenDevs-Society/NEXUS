@@ -540,10 +540,10 @@ window.NEXUS_LANG = {
     "{0} cihaz g\u00fcncellendi.": "Nuashonra\u00edodh {0} ngl\u00e9as.", // EN: {0} device(s) updated.
     "tetiklendi; tan\u0131ml\u0131 eylem yok (Senaryo Ayarlar\u0131'ndan bir senaryo se\u00e7ebilirsin).": "spreagtha; n\u00edl aon ghn\u00edomh sainithe (roghnaigh c\u00e1s \u00f3 Shocruithe C\u00e1sanna).", // EN: triggered; no action defined (pick a scenario from Scenario Settings).
     "{0} cihaz\u0131n g\u00fcc\u00fc kesildi.": "gearradh cumhacht chuig {0} ngl\u00e9as.", // EN: power cut to {0} device(s).
-    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "Rith strait\u00e9is fuinnimh", // EN: Night strategy triggered; no selected energy devices.
-    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Spreagadh grianstad: n\u00edl aon l\u00e1thair ch\u00f3naithe socraithe.", // EN: Energy strategy ran
-    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Am spreagtha caillte (d\u00fanadh an aip).", // EN: Sunset trigger: no home location set.
-    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Ceamara\u00ed", // EN: Trigger time missed (the app was closed).
+    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "", // EN: Night strategy triggered; no selected energy devices.
+    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Rith straitéis fuinnimh", // EN: Energy strategy ran
+    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Spreagadh grianstad: níl aon láthair chónaithe socraithe.", // EN: Sunset trigger: no home location set.
+    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Am spreagtha caillte (dúnadh an aip).", // EN: Trigger time missed (the app was closed).
     "Kameralar": "Ceamara\u00ed", // EN: Cameras
     "Kamera Cihazlar\u0131m": "Mo Ceamara\u00ed", // EN: My Cameras
     "Kamera ekleyince durumunu ve gizlilik ayar\u0131n\u0131 buradan izlersin. Video ak\u0131\u015f\u0131 (RTSP) deste\u011fi yak\u0131nda.": "Cuir ceamara le haghaidh monat\u00f3ireachta a st\u00e1dais agus a shocraithe pr\u00edobh\u00e1ideachta anseo. T\u00e1 taca\u00edocht sruth\u00fa f\u00edse\u00e1in (RTSP) ag teacht go luath.", // EN: Add a camera to monitor its status and privacy setting here. Video streaming (RTSP) support is coming soon.
@@ -611,7 +611,7 @@ window.NEXUS_LANG = {
     "Tapo: uygulamas\u0131ndan ayarlar \u2192 cihaz\u0131 kald\u0131r/s\u0131f\u0131rla; kamera ise SETUP d\u00fc\u011fmesi 5 sn.": "Tapo: \u00f3n aip aige, Socruithe \u2192 Bain/athshocraigh an gl\u00e9as; \u00fas\u00e1ideann ceamara\u00ed an cnaipe SETUP ar feadh 5 s.", // EN: Tapo: from its app, Settings → remove/reset the device; cameras use the SETUP button for 5 s.
     "Cihaz\u0131 s\u0131f\u0131rlamak i\u00e7in \u00fcreticinin uygulamas\u0131ndaki Fabrika S\u0131f\u0131rlama ad\u0131m\u0131n\u0131 kullan.": "Chun an gl\u00e9as a athshocr\u00fa, \u00fas\u00e1id an ch\u00e9im Athshocruithe Saotharlainne san aip d\u00e9ant\u00f3ra.", // EN: To reset the device, use the Factory Reset step in the manufacturer's app.
     "En az 8 karakter; harf + rakam kullan.": "Ar a laghad 8 carachtar; \u00fas\u00e1id litreacha + uimhreacha.", // EN: At least 8 characters; use letters + digits.
-    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "An-lag \u2014 \u00fas\u00e1id ar a laghad 8 gcarachtar. Lag \u2014 cuir litreacha + uimhreacha. Measartha \u2014 cuir litir mh\u00f3r n\u00f3 siombail leis. Maith. Pasfhocal l\u00e1idir. Ag teacht go luath (c\u00f3id aipe TOTP) Ag seice\u00e1il Ar f\u00e1il le cuntas scamall S\u00edn isteach le do chuntas scamall ar dt\u00fas. N\u00edorbh fh\u00e9idir st\u00e1das a lucht\u00fa T\u00e1 c\u00f3d an fh\u00edoraithe ar si\u00fal Teasta\u00edonn cuntas scamall le haghaidh f\u00edor\u00fa dh\u00e1 ch\u00e9im. Cuir isteach an c\u00f3d f\u00edoraithe chun \u00e9 a mh\u00fachadh. Scan\u00e1il an c\u00f3d leis an aip f\u00edoraithe, ansin cuir isteach na 6 dhigit. C\u00f3d socruithe Mura f\u00e9idir leat \u00e9 a scan\u00e1il, cl\u00f3scr\u00edobh an eochair seo san aip: Caithfidh an c\u00f3d a bheith 6 dhigit. T\u00e1 an c\u00f3d m\u00edcheart n\u00f3 t\u00e1 s\u00e9 \u00e9ag. T\u00e1 an c\u00f3d m\u00edcheart n\u00f3 t\u00e1 s\u00e9 \u00e9ag. N\u00ed dh\u00e9anann na c\u00f3id comhoiri\u00fan\u00fa m\u00e1 t\u00e1 clog do fh\u00f3in socraithe de l\u00e1imh; socraigh \u00e9 go huathoibr\u00edoch agus bain triail as an gc\u00f3d athnuaite uair amh\u00e1in. N\u00edorbh fh\u00e9idir an c\u00f3d a fh\u00edor\u00fa. N\u00edorbh fh\u00e9idir an t-gn\u00edomh a chr\u00edochn\u00fa.", // EN: Very weak — use at least 8 characters.
+    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "", // EN: Very weak — use at least 8 characters.
     "Zay\u0131f \u2014 harf + rakam ekle.": "Lag \u2014 cuir litreacha + digit\u00ed leis.", // EN: Weak — add letters + digits.
     "Orta \u2014 b\u00fcy\u00fck harf veya simge ekle.": "Measartha \u2014 cuir ceannlitir n\u00f3 siombail leis.", // EN: Fair — add an uppercase letter or symbol.
     "\u0130yi.": "Maith.", // EN: Good.
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Scriosta\u00edodh do chuntas agus do shonra\u00ed.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Chun sonra\u00ed NEXUS a bhaint \u00f3n bhfeiste seo, n\u00edl le d\u00e9anamh ach Socruithe \u2192 Log\u00e1il Amach; n\u00edl cuntas scamall ann.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "N\u00edl an scriosadh cuntas ar thaobh an fhreastala\u00ed curtha i bhfeidhm go f\u00f3ill. F\u00e9adfaidh t\u00fa log\u00e1il amach anois.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Chas m\u00e9 Do Not Disturb air; n\u00ed bheidh f\u00f3gra\u00ed ag cur isteach ort. [GN\u00cdOMH: CEADAIGH_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Chas mé Do Not Disturb air; ní bheidh fógraí ag cur isteach ort. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "is f\u00e9idir le radharc \"scenario\" a rith le tap amh\u00e1in \u00f3n gc\u00e1rta Tap to Run ar an sc\u00e1ile\u00e1n baile faoi l\u00e1thair. Nuair a bheidh NEXUS ar an App Store, beidh t\u00fa in ann \u00e9 a chur le Siri go d\u00edreach \u00f3n sc\u00e1ile\u00e1n seo.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" agus scriostar a shocruithe go l\u00e9ir go buan. An bhfuil t\u00fa cinnte?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% luchtaithe \u2022 Binni\u00fa folamh", // EN: 100% charged • Bin empty
@@ -721,14 +721,14 @@ window.NEXUS_LANG = {
     "Aboneli\u011fi Y\u00f6net": "Bainistigh S\u00ednti\u00fas", // EN: Manage Subscription
     "Aboneli\u011fi \u0130ptal Et": "Cealaigh S\u00ednti\u00fas", // EN: Cancel Subscription
     "Aboneli\u011fin hemen sona erer ve bir sonraki \u00f6deme al\u0131nmaz.": "Cr\u00edochna\u00edonn do sh\u00ednti\u00fas l\u00e1ithreach agus n\u00ed glacfar aon \u00edoca\u00edocht eile.\\nN\u00edl s\u00ednti\u00fais agat.", // EN: Your subscription ends immediately and no further payment is taken.
-    "Aboneli\u011finiz bulunmuyor.": "N\u00edl s\u00ednti\u00fais agat \u2014 t\u00e1 gach gn\u00e9 saor in aisce faoi l\u00e1thair. T\u00e1 NEXUS+ ag teacht go luath.", // EN: You don't have a subscription.
-    "Aboneli\u011finiz yok \u2014 t\u00fcm \u00f6zellikler \u015fu an \u00fccretsiz. NEXUS+ yak\u0131nda.": "Cnaipe \u00c9igeand\u00e1la", // EN: You don't have a subscription — every feature is free right now. NEXUS+ is coming soon.
-    "Acil Durum D\u00fc\u011fmesi": "Cnaipe \u00c9igeand\u00e1la (Bluetooth)", // EN: Emergency Button
-    "Acil Durum D\u00fc\u011fmesi (Bluetooth)": "Cnaipe \u00c9igeand\u00e1la (Zigbee)", // EN: Emergency Button (Bluetooth)
-    "Acil Durum D\u00fc\u011fmesi (Zigbee)": "\u00c9igeand\u00e1la", // EN: Emergency Button (Zigbee)
-    "Acil Durumlar": "Ainm", // EN: Emergencies
-    "Ad": "Ainm Ioml\u00e1n", // EN: Name
-    "Ad Soyad": "Ainm \u00das\u00e1ideora", // EN: Full Name
+    "Aboneli\u011finiz bulunmuyor.": "", // EN: You don't have a subscription.
+    "Aboneli\u011finiz yok \u2014 t\u00fcm \u00f6zellikler \u015fu an \u00fccretsiz. NEXUS+ yak\u0131nda.": "", // EN: You don't have a subscription — every feature is free right now. NEXUS+ is coming soon.
+    "Acil Durum D\u00fc\u011fmesi": "", // EN: Emergency Button
+    "Acil Durum D\u00fc\u011fmesi (Bluetooth)": "Cnaipe Éigeandála (Bluetooth)", // EN: Emergency Button (Bluetooth)
+    "Acil Durum D\u00fc\u011fmesi (Zigbee)": "Cnaipe Éigeandála (Zigbee)", // EN: Emergency Button (Zigbee)
+    "Acil Durumlar": "Éigeandála", // EN: Emergencies
+    "Ad": "Ainm", // EN: Name
+    "Ad Soyad": "Ainm Iomlán", // EN: Full Name
     "Kullan\u0131c\u0131 ad\u0131": "Ainm \u00fas\u00e1ideora", // EN: Username
     "Adres biliyorsan tek tek yaz, bilmiyorsan modem a\u011f\u0131n\u0131n \u00f6n ekini b\u0131rak (192.168.1 gibi) \u2014 NEXUS 254 adresi birlikte yoklar.": "M\u00e1 t\u00e1 an seoladh ar eolas agat, cl\u00f3scr\u00edobh \u00e9; mura bhfuil, f\u00e1g pr\u00f3if\u00edl l\u00edonra do r\u00f3daire (cos\u00fail le 192.168.1) \u2014 seice\u00e1lann NEXUS na 254 seoladh go l\u00e9ir.", // EN: If you know the address, type it; if not, leave your router network prefix (like 192.168.1) — NEXUS checks all 254 addresses.
     "Adres veya semt ara": "Cuardaigh seoladh n\u00f3 comharsanacht", // EN: Search address or neighborhood
@@ -755,7 +755,7 @@ window.NEXUS_LANG = {
     "\u00d6l\u00e7\u00fcm verisi yok": "N\u00edl aon shonra\u00ed tomhais", // EN: No measurement data
     "Ekledi\u011fin cihazlar hen\u00fcz s\u0131cakl\u0131k, nem veya hava kalitesi verisi vermedi. Sens\u00f6r\u00fcn a\u00e7\u0131k ve a\u011fda oldu\u011fundan emin ol.": "N\u00edl do ghl\u00e9is\u00ed tar \u00e9is teocht, taise n\u00f3 c\u00e1il\u00edocht aer a thuairisci\u00fa f\u00f3s. D\u00e9an cinnte go bhfuil an braiteoir ar agus ar an l\u00edonra.", // EN: Your devices have not reported temperature, humidity or air quality yet. Make sure the sensor is on and on the network.
     "Son okunan \u00f6l\u00e7\u00fcmler": "L\u00e9amha is d\u00e9ana\u00ed", // EN: Latest readings
-    "Skor \u00fcretmiyoruz; yaln\u0131zca cihazlardan okunan ger\u00e7ek de\u011ferler g\u00f6sterilir.": "Na l\u00e9amha is d\u00e9ana\u00ed", // EN: We do not produce a score; only real values read from your devices are shown.
+    "Skor \u00fcretmiyoruz; yaln\u0131zca cihazlardan okunan ger\u00e7ek de\u011ferler g\u00f6sterilir.": "", // EN: We do not produce a score; only real values read from your devices are shown.
     "Haz\u0131rl\u0131\u011f\u0131 bitirdi\u011finde \u015fu cihazlara uygulan\u0131r.": "N\u00ed cruth\u00f3imid sc\u00f3r; taispe\u00e1ntar ach na luachanna f\u00edor a l\u00e9itear \u00f3 do ghl\u00e9is\u00ed.", // EN: When you finish, this is applied to the following devices.
     "Uyku haz\u0131rl\u0131\u011f\u0131 i\u00e7in uygun cihaz yok": "N\u00edl aon ghl\u00e9as oiri\u00fanach le haghaidh ullmh\u00fa codlata", // EN: No suitable device for sleep preparation
     "I\u015f\u0131k, perde, kilit veya iklim cihaz\u0131 ekledi\u011finde haz\u0131rl\u0131k burada listelenir.": "Nuair a chr\u00edochna\u00edonn t\u00fa, cuirtear seo i bhfeidhm ar na gl\u00e9is\u00ed seo a leanas.", // EN: Once you add a light, curtain, lock or climate device, the preparation is listed here.
@@ -765,11 +765,11 @@ window.NEXUS_LANG = {
     "Kamera cihaz\u0131 yok": "N\u00edl aon ghl\u00e9as ceamara ann", // EN: No camera device
     "Kamera ekledi\u011finde gizlilik modu her kamera i\u00e7in burada g\u00f6r\u00fcn\u00fcr.": "St\u00e1it agus l\u00e9amha deireanacha aitheanta de do ghl\u00e9is\u00ed aer\u00e1ide.", // EN: Once you add a camera, its privacy mode appears here.
     "Bu senaryoyu uygulayacak uygun cihaz yok": "N\u00edl aon ghl\u00e9as oiri\u00fanach chun an c\u00e1s seo a rith", // EN: No suitable device to run this scenario
-    "I\u015f\u0131k, perde, klima veya kilit gibi uyumlu bir cihaz ekledi\u011finde burada listelenir.": "Pr\u00edobh\u00e1ideacht Ceamara", // EN: Once you add a compatible device such as a light, curtain, air conditioner or lock, it is listed here.
+    "I\u015f\u0131k, perde, klima veya kilit gibi uyumlu bir cihaz ekledi\u011finde burada listelenir.": "", // EN: Once you add a compatible device such as a light, curtain, air conditioner or lock, it is listed here.
     "Uygun cihaz yok": "Bainistigh m\u00f3d pr\u00edobh\u00e1ideachta gach ceamara ar leithligh.", // EN: No suitable device
     "Hen\u00fcz a\u00e7\u0131lmad\u0131": "Gan chur ar si\u00fal go f\u00f3ill", // EN: Not turned on yet
     "Aktif Uyar\u0131lar": "N\u00edl aon ghl\u00e9as ceamara", // EN: Active Alerts
-    "Akvaryum": "Nuair a chuireann t\u00fa ceamara leis, d\u00e9anann a m\u00f3d pr\u00edobh\u00e1ideachta le feice\u00e1il anseo.", // EN: Aquarium
+    "Akvaryum": "", // EN: Aquarium
     "Akvaryum Is\u0131t\u0131c\u0131": "Teirmeall Aquariuma", // EN: Aquarium Heater
     "Akvaryum \u00c7oklu Prizi": "Stripe Cumhachta Aquariuma", // EN: Aquarium Power Strip
     "Ak\u00fcl\u00fc Tekerlekli Sandalye": "Cathaoir R\u00f3thar Leictreach", // EN: Electric Wheelchair
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Oscail JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Pl\u00faga, athsheolt\u00f3ir\u00ed agus boll\u00e1in le firmware foinse oscailte", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "T\u00e9ama \u00e9adrom castha air", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Aistr\u00edodh chuig an t\u00e9ama \u00e9adrom. [GN\u00cdOMH: CUMAS\u00da_MODH_\u00c9ADROM]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Aistríodh chuig an téama éadrom. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Ar si\u00fal \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Ar si\u00fal \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Ar si\u00fal \u00b7 Toirte %", // EN: On · Volume %
@@ -1289,7 +1289,7 @@ window.NEXUS_LANG = {
     "Egzersiz Tekerle\u011fi": "Roth Cleachta\u00ed", // EN: Exercise Wheel
     "Egzersiz ve Sa\u011fl\u0131k": "Acla\u00edocht agus Sl\u00e1inte", // EN: Fitness and Health
     "Ek ekle": "Cuir i dteannta", // EN: Add attachment
-    "Ekle": "Cuir", // EN: Add
+    "Ekle": "Cuir leis", // EN: Add
     "Ekle se\u00e7enekleri": "Roghanna ceangail", // EN: Attachment options
     "Eklendi. Ana sayfadan y\u00f6netebilirsin.": "Cuireadh leis. Is f\u00e9idir leat \u00e9 a bhainisti\u00fa \u00f3n Baile.", // EN: Added. You can manage it from Home.
     "Eklenen ayd\u0131nlatma cihazlar\u0131 i\u00e7in": "Do na gl\u00e9asanna soilsithe a cuireadh leis", // EN: For the added lighting devices
@@ -1369,7 +1369,7 @@ window.NEXUS_LANG = {
     "Evde yok": "Amach", // EN: Away
     "Evde yokken": "Nuair at\u00e1 amach", // EN: When away
     "Evdeki ayd\u0131nlatma cihazlar\u0131n\u0131 oda bazl\u0131 tek bir ak\u0131\u015f i\u00e7inde y\u00f6net. A\u00e7 kapa, parlakl\u0131k, renk s\u0131cakl\u0131\u011f\u0131 ve h\u0131zl\u0131 sahne k\u0131sayollar\u0131 ayn\u0131 uygulamada toplans\u0131n.": "Bainistigh na soilse i do seomra baile seomra ar bhealach amh\u00e1in. Ar/As, gile, teocht dath agus giorraithe aistear tapa in aon aip.", // EN: Manage the lights in your home room by room in one flow. On/off, brightness, color temperature and quick scene shortcuts in one app.
-    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "Tabhair orduithe r\u00e9idh, uathoibrithe tapa agus molta\u00ed app cliste bunaithe ar na gl\u00e9asanna at\u00e1 sa teach. Cruthaigh aip compord aer\u00e1ide a bhainist\u00edonn na ACanna agus na teirmeastaitis i do theach \u00f3n bpain\u00e9al amh\u00e1in. Cuir rial\u00fa teocht, m\u00f3danna tapa, m\u00f3d \u00e9iceola\u00edoch agus gn\u00edomhartha bunaithe ar an seomra san \u00e1ireamh. Cad \u00e9 st\u00e1das mo ghl\u00e9asanna? Amuigh \u00f3n dTeach Radharc Amuigh \u00f3n dTeach Cr\u00edochna\u00edonn s\u00e9 seice\u00e1lacha fuinnimh agus sl\u00e1nd\u00e1la nuair a fh\u00e1gann t\u00fa an teach. Amuigh \u00f3n dteach Ag F\u00e1g\u00e1il an T\u00ed Seic\u00e9al Am F\u00e1g\u00e1la T\u00ed Radharc F\u00e1g\u00e1la T\u00ed Achoimre F\u00e1g\u00e1la T\u00ed Cr\u00edochnaigh F\u00e1g\u00e1il an T\u00ed Cruthaigh aip seic\u00e1la f\u00e1g\u00e1la-t\u00ed a thaispe\u00e1nann na gl\u00e9asanna at\u00e1 f\u00f3s ar si\u00fal, st\u00e1das na gcoilte agus socruithe fuinnimh ar sc\u00e1ile\u00e1n amh\u00e1in. Cuir cnaip\u00ed do mh\u00fachadh tapa agus gn\u00edomh\u00fa sl\u00e1nd\u00e1la san \u00e1ireamh. Seice\u00e1il na gl\u00e9asanna at\u00e1 f\u00f3s ar si\u00fal, na coilte agus st\u00e1das fuinnimh i sruth amh\u00e1in nuair a bh\u00edonn t\u00fa ag f\u00e1g\u00e1il an t\u00ed.", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
+    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
     "Evdeki klima ve termostatlar\u0131 tek panelde y\u00f6neten bir iklim konfor uygulamas\u0131 olu\u015ftur. S\u0131cakl\u0131k ayar\u0131, h\u0131zl\u0131 mod se\u00e7enekleri, eko modu ve oda bazl\u0131 kontrol aksiyonlar\u0131 olsun.": "Cruthaigh aip chompord aer\u00e1ide a bhainist\u00edonn aeracha agus teirmeastait do th\u00ed \u00f3 phain\u00e9al amh\u00e1in. Cuir rial\u00fa teochta, modhanna tapa, m\u00f3d \u00e9iceola\u00edoch agus gn\u00edomhartha bunaithe ar sheomra\u00ed san \u00e1ireamh.", // EN: Create a climate comfort app that manages the ACs and thermostats in your home from one panel. Include temperature control, quick modes, eco mode and room-based actions.
     "Evimdeki cihazlar\u0131n durumu nedir?": "C\u00e9n st\u00e1das at\u00e1 ar mo ghl\u00e9asanna?", // EN: What is the status of my devices?
     "Evden Uzakta": "As an Teach", // EN: Away from Home
@@ -1385,18 +1385,18 @@ window.NEXUS_LANG = {
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ak\u0131\u015fta kontrol edin.": "Seice\u00e1il feist\u00ed at\u00e1 f\u00e1gtha ar si\u00fal, glasanna agus st\u00e1das fuinnimh in aon sreabhadh amh\u00e1in agus t\u00fa ag f\u00e1g\u00e1il an bhaile.", // EN: Check devices left on, locks and energy status in one flow when leaving home.
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ekranda g\u00f6ster.": "Taispe\u00e1in na gairis at\u00e1 f\u00f3s ar si\u00fal, st\u00e1das na gclocha agus an fuinnimh ar sc\u00e1ile\u00e1n amh\u00e1in agus t\u00fa ag f\u00e1g\u00e1il an t\u00ed.", // EN: Show devices left on, locks and energy status on one screen when leaving home.
     "Evden \u00e7\u0131kmadan \u00f6nce a\u00e7\u0131k kalan \u0131\u015f\u0131k, priz, klima ve g\u00fcvenlik ayarlar\u0131n\u0131 tek panelde g\u00f6r. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme ad\u0131mlar\u0131n\u0131 tek ak\u0131\u015fa topla.": "F\u00e9ach ar soilse, pluideanna, acmhainn\u00ed aer\u00e1la agus socruithe sl\u00e1nd\u00e1la at\u00e1 f\u00f3s ar si\u00fal sula bhf\u00e1gfaidh t\u00fa an teach, ar phain\u00e9al amh\u00e1in.", // EN: See lights, plugs, ACs and security settings left on before leaving home, on one panel. Gather quick shut-off and security activation steps into one flow.
-    "Evden \u00e7\u0131kmadan \u00f6nce son kontrolleri yapal\u0131m.": "Bailigh na c\u00e9imeanna tap\u00fala chun m\u00fachadh agus gn\u00edomhacht\u00fa sl\u00e1nd\u00e1la isteach i sreabhadh amh\u00e1in.", // EN: Let's do the final checks before you leave.
-    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otom...": "D\u00e9anaimis na seice\u00e1lacha deiridh sula n-im\u00edonn t\u00fa.", // EN: Turn off the lights automatically after leav...
-    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat": "M\u00fach na soilse go huathoibr\u00edoch tar \u00e9is imeacht\u2026", // EN: Turn off the lights automatically after leaving home
-    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat\u0131n ve eve d\u00f6nd\u00fckten sonra a\u00e7\u0131n.": "M\u00fach na soilse go huathoibr\u00edoch tar \u00e9is duit imeacht as an teach.", // EN: Turn off the lights automatically after you leave and turn them on when you return.
-    "Evde kimse yokken klimay\u0131 otomatik olarak kapat\u0131n, gereksiz t\u00fcketimi \u00f6nleyin.": "M\u00fach na soilse go huathoibr\u00edoch tar \u00e9is duit imeacht agus cas iad air nuair a fhilleann t\u00fa.", // EN: Turn off the air conditioner automatically when nobody is home and avoid needless consumption.
-    "Gece belirledi\u011fin saatte bekleme modundaki cihazlar\u0131n g\u00fcc\u00fcn\u00fc otomatik olarak kesin.": "M\u00fach an oiri\u00fant\u00f3ir aeir go huathoibr\u00edoch nuair nach bhfuil aon duine sa teach agus seachain tomhaltas gan gh\u00e1.", // EN: Automatically cut power to devices on standby at the time you choose at night.
-    "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda": "Gearr go huathoibr\u00edoch an chumhacht do na gairis ar stad ag an am a roghna\u00edonn t\u00fa san o\u00edche.", // EN: When leaving home
-    "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda prizi kapat": "Ag imeacht as an teach", // EN: Turn off the plug when leaving home
-    "Evden \u00e7\u0131k\u0131\u015f": "M\u00fach an plug nuair a fh\u00e1gann t\u00fa an teach", // EN: Leaving home
-    "Eve Geldim": "Ag f\u00e1g\u00e1il an t\u00ed", // EN: I'm Home
-    "Eve geldim": "T\u00e1im sa Bhaile", // EN: Welcome home
-    "Eve vard\u0131\u011f\u0131nda veya evden ayr\u0131ld\u0131\u011f\u0131nda": "F\u00e1ilte abhaile", // EN: When you arrive home or leave
+    "Evden \u00e7\u0131kmadan \u00f6nce son kontrolleri yapal\u0131m.": "Déanaimis na seiceálacha deiridh sula n-imíonn tú.", // EN: Let's do the final checks before you leave.
+    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otom...": "Múch na soilse go huathoibríoch tar éis imeacht…", // EN: Turn off the lights automatically after leav...
+    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat": "", // EN: Turn off the lights automatically after leaving home
+    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat\u0131n ve eve d\u00f6nd\u00fckten sonra a\u00e7\u0131n.": "Múch na soilse go huathoibríoch tar éis duit imeacht agus cas iad air nuair a fhilleann tú.", // EN: Turn off the lights automatically after you leave and turn them on when you return.
+    "Evde kimse yokken klimay\u0131 otomatik olarak kapat\u0131n, gereksiz t\u00fcketimi \u00f6nleyin.": "Múch an oiriúntóir aeir go huathoibríoch nuair nach bhfuil aon duine sa teach agus seachain tomhaltas gan ghá.", // EN: Turn off the air conditioner automatically when nobody is home and avoid needless consumption.
+    "Gece belirledi\u011fin saatte bekleme modundaki cihazlar\u0131n g\u00fcc\u00fcn\u00fc otomatik olarak kesin.": "Gearr go huathoibríoch an chumhacht do na gairis ar stad ag an am a roghnaíonn tú san oíche.", // EN: Automatically cut power to devices on standby at the time you choose at night.
+    "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda": "Ag imeacht as an teach", // EN: When leaving home
+    "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda prizi kapat": "Múch an plug nuair a fhágann tú an teach", // EN: Turn off the plug when leaving home
+    "Evden \u00e7\u0131k\u0131\u015f": "Ag fágáil an tí", // EN: Leaving home
+    "Eve Geldim": "Táim sa Bhaile", // EN: I'm Home
+    "Eve geldim": "Fáilte abhaile", // EN: Welcome home
+    "Eve vard\u0131\u011f\u0131nda veya evden ayr\u0131ld\u0131\u011f\u0131nda": "", // EN: When you arrive home or leave
     "Eve yakla\u015f\u0131rken \u0131\u015f\u0131klar\u0131 a\u00e7, klimay\u0131 \u00e7al\u0131\u015ft\u0131r ve garaj kap\u0131s\u0131n\u0131 arac\u0131n\u0131n ekran\u0131ndan kontrol et.": "Cas ar na soilse, tosaigh an AC agus rialaigh doras an ghar\u00e1iste \u00f3 sc\u00e1ile\u00e1n do charr agus t\u00fa ag druidim abhaile.", // EN: Turn on the lights, start the AC and control the garage door from your car's screen as you approach home.
     "Evet, Uygula": "T\u00e1, d\u00e9an iarratas", // EN: Yes, Apply
     "Evet, \u0130ptal Et": "T\u00e1, Cealaigh", // EN: Yes, Cancel
@@ -1449,7 +1449,7 @@ window.NEXUS_LANG = {
     "Fan h\u0131z\u0131": "Luas lucht lean\u00fana", // EN: Fan speed
     "Fan oto": "Lucht lean\u00fana uathoibr\u00edoch", // EN: Fan auto
     "Faturaland\u0131rma": "Bile\u00e1il", // EN: Billing
-    "Favoriler": "Favorites", // EN: Favorites
+    "Favoriler": "Ceanáin", // EN: Favorites
     "Favorileri daralt": "collapse favourites", // EN: Collapse favorites
     "Fener A\u00e7\u0131k": "Solas ceamara Ar", // EN: Flashlight On
     "Fener Kapal\u0131": "Solas ceamara As", // EN: Flashlight Off
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "F\u00f3gra\u00ed gluaiseachta as", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Braiteoir\u00ed gluaiseachta", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Ag Breathn\u00fa Go h\u00c1lainn", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Smaoineamh iontach! T\u00e1 sc\u00e9al cliste in-rithte bunaithe ar do shonra\u00ed cruthaithe agam agus curtha leis ar an liosta. F\u00e9ach th\u00edos! [GN\u00d3: CR\u00daTHAIGH_SC\u00c9IN]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Smaoineamh iontach! T\u00e1 radharc cliste nua cruthaithe agam bunaithe ar do shonra\u00ed agus t\u00e1 s\u00e9 curtha leis an t\u00e1b \"Tap le Rith\". F\u00e9ach th\u00edos! [GN\u00cdOMH: CRUTHAIGH_RADHARC]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Smaoineamh iontach! Tá scéal cliste in-rithte bunaithe ar do shonraí cruthaithe agam agus curtha leis ar an liosta. Féach thíos! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Smaoineamh iontach! Tá radharc cliste nua cruthaithe agam bunaithe ar do shonraí agus tá sé curtha leis an táb \"Tap le Rith\". Féach thíos! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Sc\u00e1la Cistine Cruinne", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Tuarasc\u00e1il Fabht", // EN: Bug Report
     "Hava": "Aer", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Tosaigh", // EN: Get Started
     "Hemen Ba\u015flat": "Tosaigh Anois", // EN: Start Now
     "Hemen devreye girsin": "Tosaigh l\u00e1ithreach", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Ag cas ar an t\u00e9ama dorcha anois, n\u00edos \u00e9asca do do sh\u00faile. [GN\u00cdOMH: CEADAIGH_MODH_DORCHA]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Ag cas ar an téama dorcha anois, níos éasca do do shúile. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "N\u00edl bia tugtha f\u00f3s", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "N\u00edl aon ghl\u00e9asanna f\u00f3s", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "N\u00edl aon ghl\u00e9asanna soilse curtha leis f\u00f3s. L\u00edonann an sc\u00e1ile\u00e1n seo beo de r\u00e9ir mar a chuir t\u00fa gl\u00e9asanna leis.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -2211,7 +2211,7 @@ window.NEXUS_LANG = {
     "QR kodunu \u00e7er\u00e7evenin i\u00e7ine hizalay\u0131n.": "D\u00e9an ail\u00edni\u00fa ar an gc\u00f3d QR laistigh den fhr\u00e1ma.", // EN: Align the QR code inside the frame.
     "QR okunamazsa, a\u015fa\u011f\u0131daki manuel ekleme se\u00e7ene\u011fiyle kodu elle girin.": "Mura f\u00e9idir an QR a l\u00e9amh, cuir isteach an c\u00f3d de l\u00e1imh leis an rogha l\u00e1imhe th\u00edos.", // EN: If the QR can't be read, enter the code manually with the manual option below.
     "QR tarama, kurulum kodu ve manuel katalog ile cihazlar\u0131n\u0131 ger\u00e7ek ak\u0131\u015f \u00fczerinden ekleyebilirsin.": "Is f\u00e9idir leat do ghl\u00e9is\u00ed a chur leis tr\u00ed scanadh uathoibr\u00edoch, c\u00f3d QR, c\u00f3d socraithe n\u00f3 an catal\u00f3g l\u00e1imhe.", // EN: You can add your devices by automatic scan, QR code, setup code or the manual catalog.
-    "Rahats\u0131z Etme": "N\u00e1 Clogad", // EN: Do Not Disturb
+    "Rahats\u0131z Etme": "Ná cuir isteach", // EN: Do Not Disturb
     "Rahats\u0131z Etme Program\u0131": "Sceideal N\u00e1 Clogad", // EN: Do Not Disturb Schedule
     "Rahats\u0131z Etme Takvimi": "Sceideal N\u00e1 Clogad", // EN: Do Not Disturb Schedule
     "Rahats\u0131z Etme aktif edilecek": "Beidh N\u00e1 Clogad ar si\u00fal", // EN: Do Not Disturb will be turned on
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Oibr\u00edonn ar gach gl\u00e9as NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Gach Gl\u00e9as Comhoiri\u00fanach", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Bainistigh do ghl\u00e9is go l\u00e9ir \u00f3 \u00e1it amh\u00e1in, le do ghl\u00f3r n\u00f3 le sraitheanna uathoibr\u00edocha.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Cruthaigh pain\u00e9al soilsi\u00fa cliste a riala\u00edonn an teach ioml\u00e1n seomra ar sheomra. \u00c1irigh rialuithe cumhdaigh/asch\u00fal, gile agus teocht dath do gach seomra. Cuir c\u00e9atad\u00e1n tapa r\u00e9idh le h\u00fas\u00e1id agus gn\u00edomhartha uile air/uile as.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Cruthaigh pain\u00e9al soilsi\u00fa cliste a riala\u00edonn an teach ioml\u00e1n seomra ar sheomra. \u00c1irigh rialuithe cumhdaigh/asch\u00fal, gile agus teocht dath do gach seomra. Cuir c\u00e9atad\u00e1n tapa r\u00e9idh le h\u00fas\u00e1id agus gn\u00edomhartha uile air/uile as.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "T\u00e1 gach cosaint phr\u00edobh\u00e1ideach as.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Gach ceamara", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Gach doras oscailte", // EN: All doors open
@@ -2645,7 +2645,7 @@ window.NEXUS_LANG = {
     "I\u015f\u0131klar\u0131, perdeleri ve klimay\u0131 g\u00fcne ba\u015flarken tek dokunu\u015fla haz\u0131rla.": "Ullmhaigh soilse, cuirt\u00edn\u00ed agus an AC don l\u00e1 le d\u00fanadh amh\u00e1in.", // EN: Get lights, curtains and the AC ready for the day with one tap.
     "Eve girerken \u0131\u015f\u0131klar\u0131, perdeleri ve iklimi birlikte a\u00e7.": "Cas soilse, cuirt\u00edn\u00ed agus aer\u00e1id le ch\u00e9ile nuair a thagann t\u00fa abhaile.", // EN: Turn on lights, curtains and climate together when you get home.
     "Uzun s\u00fcre evde yokken cihazlar\u0131n\u0131 g\u00fcvenli ve tasarruflu konuma al.": "Cuir do ghl\u00e9asanna i staid shl\u00e1n, sh\u00e1bh\u00e1il fuinnimh fad is at\u00e1 t\u00fa i bhfad ar shi\u00fal.", // EN: Put your devices into a safe, energy-saving state while you are away for long.
-    "I\u015f\u0131klar\u0131 k\u0131s, perdeleri kapat ve TV'yi a\u00e7.": "Lag na soilse, d\u00fain na cuirt\u00edn\u00ed agus cas ar an teilif\u00eds. Tosaigh do bh\u00e1c\u00e1la\u00ed r\u00f3bat n\u00f3 seol ar ais \u00e9 chuig a dhroch. D\u00fan an doras, d\u00fain na cuirt\u00edn\u00ed agus ullmhaigh an teach don o\u00edche. F\u00e9ach ar st\u00e1das agus socr\u00fa pr\u00edobh\u00e1ideachta do do cheamara\u00ed ar sc\u00e1ile\u00e1n amh\u00e1in. Cas m\u00f3d pr\u00edobh\u00e1ideachta do do cheamara\u00ed ar/amh\u00e1in \u00e1it amh\u00e1in fad is at\u00e1 t\u00fa sa bhaile. F\u00e9ach c\u00e9n uathoibri\u00fa a rith inniu. Roinn n\u00f3ta\u00ed agus tascanna leis an teaghlach. F\u00e9ach achoimre sl\u00e1inte do theach \u00f3 aer, taise agus teocht na braiteoir\u00ed. Seice\u00e1il an f\u00e9idir do ghl\u00e9is a bhaint amach thar do l\u00edonra \u00e1iti\u00fail. Ba mhaith liom uathoibri\u00fa nua a chruth\u00fa. Ba mhaith liom c\u00e1s nua 'tapa-le-rith' a chruth\u00fa. Gl\u00e9is nua. Conas is f\u00e9idir liom gl\u00e9is nua a chur leis? Molta\u00ed c\u00e1s nua. Focal faire nua. Caithfidh focal faire nua a bheith ar a laghad 4 charachtar. D\u00e9anath ar\u00eds an focal faire nua.", // EN: Dim the lights, close the curtains and turn on the TV.
+    "I\u015f\u0131klar\u0131 k\u0131s, perdeleri kapat ve TV'yi a\u00e7.": "", // EN: Dim the lights, close the curtains and turn on the TV.
     "Robot s\u00fcp\u00fcrgeni ba\u015flat ya da \u015farj istasyonuna g\u00f6nder.": "Tosaigh do ghlant\u00f3ir fol\u00fais r\u00f3bait n\u00f3 seol ar ais chuig a dhoca \u00e9.", // EN: Start your robot vacuum or send it back to its dock.
     "Kap\u0131y\u0131 kilitle, perdeleri kapat ve evi geceye haz\u0131rla.": "Cuir glas ar an doras, d\u00fan na cuirt\u00edn\u00ed agus r\u00e9itigh an teach don o\u00edche.", // EN: Lock the door, close the curtains and get the house ready for the night.
     "Ekledi\u011fin kameralar\u0131n durumunu ve gizlilik ayar\u0131n\u0131 tek ekranda g\u00f6r.": "F\u00e9ach st\u00e1das agus socr\u00fa pr\u00edobh\u00e1ideachta do cheamara\u00ed ar sc\u00e1ile\u00e1n amh\u00e1in.", // EN: See the status and privacy setting of your cameras on one screen.
@@ -3187,7 +3187,7 @@ window.NEXUS_LANG = {
     "Ayr\u0131l": "F\u00e1g", // EN: Leave
     "Davet e-postas\u0131ndaki kodu gir. Kod tek kullan\u0131ml\u0131kt\u0131r ve yaln\u0131zca davet edilen e-posta adresiyle \u00e7al\u0131\u015f\u0131r.": "Cuir isteach an c\u00f3d \u00f3n r\u00edomhphost cuireadh. T\u00e1 an c\u00f3d \u00fas\u00e1ide amh\u00e1in agus n\u00ed oibr\u00edonn s\u00e9 ach leis an seoladh r\u00edomhphoist a cuireadh cuireadh chuige.", // EN: Enter the code from the invitation email. The code is single-use and only works with the invited email address.
     "Oturum gerekli": "Riachtanach log\u00e1il isteach", // EN: Sign-in required
-    "\u00dcye davet etmek i\u00e7in \u00f6nce oturum a\u00e7; evin hesab\u0131na otomatik ba\u011flan\u0131r.": "S\u00edn isteach ar dt\u00fas chun baill a iarraidh; beidh t\u00fa ceangailte go huathoibr\u00edoch le cuntas do theach. N\u00edorbh fh\u00e9idir an r\u00edomhphost a sheoladh \u00f3n bhfreastala\u00ed. Crutha\u00edodh an cuireadh ach n\u00edorbh fh\u00e9idir an r\u00edomhphost uathoibr\u00edoch a sheoladh. An nd\u00e9anfaidh muid r\u00e9amhullmh\u00fach\u00e1n ar th\u00e9acs an chuidi\u00fa le do aip r\u00edomhphoist f\u00e9in? Oscail Aip R\u00edomhphoist. Leibh\u00e9al solais. Br\u00fa. Rabhadh gluaiseachta. Gan gluaiseacht. N\u00edorbh fh\u00e9idir ceangal leis an bhfeiste. D\u00e9an cinnte go bhfuil s\u00ed ar an l\u00edonra c\u00e9anna. N\u00edorbh fh\u00e9idir ceangal leis an bhfeiste. D\u00e9an cinnte go bhfuil s\u00ed ar an l\u00edonra c\u00e9anna agus go bhfuil an seoladh IP agus an eochair \u00e1iti\u00fail ceart. Casann s\u00e9 na soilse ar dhath te, oscla\u00edonn s\u00e9 na cuirt\u00edn\u00ed agus socra\u00edonn s\u00e9 an oiri\u00fant\u00f3ir aer go 22\u00b0. Casann s\u00e9 na soilse ar agus oscla\u00edonn s\u00e9 na cuirt\u00edn\u00ed, rithfidh an oiri\u00fant\u00f3ir aer ag 22\u00b0 agus seolfaidh s\u00e9 an fol\u00fasghlant\u00f3ir ar ais le mhuirear\u00fa. M\u00fachann s\u00e9 na soilse, an teilif\u00eds agus an t-oiri\u00fant\u00f3ir aer, d\u00fanann s\u00e9 na cuirt\u00edn\u00ed agus glas\u00e1lann s\u00e9 an doras.", // EN: Sign in first to invite members; you'll be connected to your home's account automatically.
+    "\u00dcye davet etmek i\u00e7in \u00f6nce oturum a\u00e7; evin hesab\u0131na otomatik ba\u011flan\u0131r.": "", // EN: Sign in first to invite members; you'll be connected to your home's account automatically.
     "E-posta sunucudan g\u00f6nderilemedi": "N\u00edorbh fh\u00e9idir an r\u00edomhphost a sheoladh \u00f3n bhfreastala\u00ed", // EN: The email couldn't be sent from the server
     "Davet olu\u015fturuldu ama otomatik e-posta g\u00f6nderilemedi. Kendi posta uygulamanla davet metnini haz\u0131rlayal\u0131m m\u0131?": "Crutha\u00edodh an cuireadh ach n\u00edorbh fh\u00e9idir an r\u00edomhphost uathoibr\u00edoch a sheoladh. An ullmh\u00f3imid t\u00e9acs an chuiridh le d'aip phoist f\u00e9in?", // EN: The invite was created but the automatic email couldn't be sent. Shall we prepare the invitation text with your own mail app?
     "Posta Uygulamas\u0131n\u0131 A\u00e7": "Oscail an Aip Phoist", // EN: Open Mail App
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Athshocr\u00fa laeth\u00fail", // EN: Daily reset
     "Monthly allowance used up; resets next month": "\u00das\u00e1idtear an raon m\u00edos\u00fail; athshocra\u00edtear an mh\u00ed seo chugainn", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "\u00das\u00e1idtear an raon laeth\u00fail; athshocra\u00edtear am\u00e1rach", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Bainistigh", // EN: Manage
+    "Hesap Oluştur": "Cruthaigh cuntas", // EN: Create Account
+    "Sahneler": "Radhairc", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

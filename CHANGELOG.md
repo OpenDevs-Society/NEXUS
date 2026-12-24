@@ -2,6 +2,11 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.74
+
+### 🐛 Fixed
+- desktop: leave updates and startup to Windows in the Store build
+
 ## v1.0.73
 
 ### 🐛 Fixed
@@ -9,6 +14,9 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 
 ### 📚 Docs
 - shots: refresh the store and README screenshots for v1.0.72
+
+### 🧩 Other
+- v1.0.73: close the gap on tall desktop home screens
 
 ## v1.0.72
 

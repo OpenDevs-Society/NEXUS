@@ -485,6 +485,9 @@ if (window.NexusSheetGestures) {
       totalShown += shown;
     });
     if (emptyMsg) emptyMsg.classList.toggle('hidden', totalShown > 0);
+    document.querySelectorAll('.nx-disc-row').forEach(function (row) {
+      if (row._nxUpdateDiscDots) row._nxUpdateDiscDots();
+    });
   }
   input.addEventListener('input', apply);
   if (clearBtn) {
@@ -494,6 +497,62 @@ if (window.NexusSheetGestures) {
       input.focus();
     });
   }
+})();
+
+// Telefonda Discover kartları gerçek bir carousel olarak çalışır: tam genişlik,
+// scroll-snap ve dokunulabilir sayfa göstergesi. Masaüstü/tablet gridlerine dokunmaz.
+(function () {
+  function visibleCards(row) {
+    return Array.prototype.filter.call(row.querySelectorAll(':scope > a'), function (card) {
+      return !card.classList.contains('hidden');
+    });
+  }
+  function init() {
+    document.querySelectorAll('.nx-disc-row').forEach(function (row) {
+      if (row._nxDiscDotsReady) return;
+      row._nxDiscDotsReady = true;
+      var dots = document.createElement('div');
+      dots.className = 'nx-disc-dots';
+      dots.setAttribute('aria-label', 'Kart sayfaları');
+      row.parentNode.insertBefore(dots, row.nextSibling);
+      function update() {
+        var cards = visibleCards(row);
+        var index = 0;
+        if (cards.length) {
+          var rowLeft = row.getBoundingClientRect().left;
+          var best = Infinity;
+          cards.forEach(function (card, i) {
+            var distance = Math.abs(card.getBoundingClientRect().left - rowLeft);
+            if (distance < best) { best = distance; index = i; }
+          });
+        }
+        if (row._nxDiscIndex === index && row._nxDiscCount === cards.length && dots.childElementCount === cards.length) return;
+        row._nxDiscIndex = index;
+        row._nxDiscCount = cards.length;
+        dots.innerHTML = '';
+        dots.style.display = cards.length < 2 ? 'none' : '';
+        cards.forEach(function (card, i) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = i === index ? 'is-active' : '';
+          button.setAttribute('aria-label', (i + 1) + '. kart');
+          button.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+          button.addEventListener('click', function () {
+            var left = row.scrollLeft + card.getBoundingClientRect().left - row.getBoundingClientRect().left;
+            if (typeof row.scrollTo === 'function') row.scrollTo({ left: left, behavior: 'smooth' });
+            else row.scrollLeft = left;
+          });
+          dots.appendChild(button);
+        });
+      }
+      row._nxUpdateDiscDots = update;
+      row.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 </body></html>

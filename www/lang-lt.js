@@ -19,7 +19,7 @@ window.NEXUS_LANG = {
     "Yeni e-posta adresi": "Naujas el. pa\u0161to adresas", // EN: New email address
     "Android": "Android", // EN: Android
     "Add a device first": "Pirmiausia prid\u0117kite \u012frengin\u012f", // EN: Add a device first
-    "AQI": "Oro kokyb\u0117s indeksas (AQI)", // EN: AQI
+    "AQI": "AQI", // EN: AQI
     "NEXUS+": "NEXUS+", // EN: NEXUS+
     "NEXUS logo": "NEXUS logotipas", // EN: NEXUS logo
     "NEXUS AI": "NEXUS AI", // EN: NEXUS AI
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "J\u016bs\u0173 paskyra ir duomenys buvo i\u0161trinti.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Norint pa\u0161alinti NEXUS duomenis \u0161iame \u012frenginyje, pakanka eiti \u012f Nustatymai \u2192 Atsijungti; debes\u0173 paskyra nereikalinga.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Serverio pus\u0117s paskyros i\u0161trynimas dar ne\u012fdiegtas. Kol kas galite atsijungti.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! \u012ejungiau Nevar\u017eyti; jokios prane\u0161imai j\u016bs\u0173 netrikdys. [VEIKSMAS: \u012eJUNGTI_ND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Įjungiau Nevaržyti; jokios pranešimai jūsų netrikdys. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"Scenarij\u0173 galima paleisti vienu palietimu i\u0161 'Tap to Run' kortel\u0117s pagrindiniame ekrane kol kas. Kai NEXUS bus App Store, gal\u0117site j\u012f prid\u0117ti prie Siri tiesiai i\u0161 \u0161io ekrano.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" ir visi jo nustatymai bus visam laikui i\u0161trinti. Ar tikrai?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% \u012fkrauta \u2022 \u0160iuk\u0161liad\u0117\u017e\u0117 tu\u0161\u010dia", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Atidaryti JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Jungikliai, rel\u0117s ir lemput\u0117s su atviro kodo programine \u012franga", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "\u0160viesus re\u017eimas \u012fjungtas", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Perjungta \u012f \u0161vies\u0173 re\u017eim\u0105. [VEIKSMA: \u012eJUNGTI_\u0160VIESOS_RE\u017dIM\u0104]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Perjungta į šviesų režimą. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "\u012ejungta \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "\u012ejungta \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "\u012ejungta \u00b7 Garso lygis %", // EN: On · Volume %
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Judesio prane\u0161imai i\u0161jungti", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Judesio jutikliai", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Puikiai atrodanti", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Puiki id\u0117ja! I\u0161 j\u016bs\u0173 pateikt\u0173 detali\u0173 suk\u016briau vykdom\u0105 i\u0161man\u0173j\u012f scenarij\u0173 ir prid\u0117jau j\u012f prie s\u0105ra\u0161o. Pa\u017evelkite \u017eemiau! [VEIKSMAS: SUKURTI_SCENARIJ\u0172]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Puiki id\u0117ja! I\u0161 j\u016bs\u0173 pateikt\u0173 detali\u0173 suk\u016briau nauj\u0105 i\u0161man\u0173 scenarij\u0173 ir prid\u0117jau j\u012f prie skirtuko \u201eBakstel\u0117kite, kad paleistum\u0117te\u201c. Per\u017ei\u016br\u0117kite \u017eemiau! [VEIKSMAS: SUKURTI_SCENARIJ\u0104]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Puiki idėja! Iš jūsų pateiktų detalių sukūriau vykdomą išmanųjį scenarijų ir pridėjau jį prie sąrašo. Pažvelkite žemiau! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Puiki idėja! Iš jūsų pateiktų detalių sukūriau naują išmanų scenarijų ir pridėjau jį prie skirtuko „Bakstelėkite, kad paleistumėte“. Peržiūrėkite žemiau! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Tikslumo virtuv\u0117s svarstykl\u0117s", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Klaid\u0173 prane\u0161imas", // EN: Bug Report
     "Hava": "Oro", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Prad\u0117ti", // EN: Get Started
     "Hemen Ba\u015flat": "Prad\u0117ti dabar", // EN: Start Now
     "Hemen devreye girsin": "Prad\u0117ti i\u0161 karto", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "\u012ejungiamas tamsus re\u017eimas, dabar akimis lengviau. [VEIKSMAS: \u012eJUNGTI_TAMS\u0172_RE\u017dIM\u0104]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Įjungiamas tamsus režimas, dabar akimis lengviau. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Dar ne\u0161eriama", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Dar n\u0117ra \u012frengini\u0173", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Dar neprid\u0117ta ap\u0161vietimo \u012frengini\u0173. \u0160is ekranas u\u017epildomas tiesiogiai, kai pridedate \u012frenginius.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Veikia visuose NEXUS \u012frenginiuose", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Visi suderinami \u012frenginiai", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Valdykite visus savo \u012frenginius i\u0161 vienos vietos, balsu arba naudojant automatines scenarijas.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Sukurkite i\u0161mani\u0105 ap\u0161vietimo panel\u0119, kuri valdo vis\u0105 nam\u0105 po kambarius. \u012etraukite \u012fjungimo/i\u0161jungimo, ry\u0161kumo ir spalvos temperat\u016bros valdiklius kiekviename kambaryje. Prid\u0117kite paruo\u0161tas greitas procent\u0173 reik\u0161mes bei \u012fjungimo/visi i\u0161jungimo veiksmus.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Sukurkite i\u0161mani\u0105 ap\u0161vietimo panel\u0119, kuri valdo vis\u0105 nam\u0105 po kambarius. \u012etraukite \u012fjungimo/i\u0161jungimo, ry\u0161kumo ir spalvos temperat\u016bros valdiklius kiekviename kambaryje. Prid\u0117kite paruo\u0161tas greitas procent\u0173 reik\u0161mes bei \u012fjungimo/visi i\u0161jungimo veiksmus.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Visos privatumo apsaugos yra i\u0161jungtos.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Visos kameros", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Visos durys atidarytos", // EN: All doors open
@@ -2868,22 +2868,22 @@ window.NEXUS_LANG = {
     "\u00dclkeni se\u00e7; senaryo ve programlar\u0131n bu \u00fclkenin saatine g\u00f6re \u00e7al\u0131\u015f\u0131r.": "Pasirinkite savo \u0161al\u012f; j\u016bs\u0173 scenarijai ir tvarkara\u0161\u010diai veikia pagal \u0161ios \u0161alies laik\u0105.", // EN: Choose your country; your scenarios and schedules run on that country's time.
     "\u00dcr\u00fcn katalo\u011fu": "Produkto katalogas", // EN: Product catalog
     "\u00dcsse d\u00f6n": "Gr\u012f\u017eti \u012f pagrind\u0105", // EN: Return to base
-    "\u00dcst gezinme": "\u012eveskite, k\u0105 norite atlikti auk\u0161\u010diau esan\u010diame lauke, arba pasirinkite scenarij\u0173 rankiniu b\u016bdu.", // EN: Top navigation
-    "\u00dcstteki alana ne yapmak istedi\u011fini yaz ya da manuel olarak bir senaryo se\u00e7.": "\u012eveskite automatizavim\u0105 auk\u0161\u010diau esan\u010diame lauke arba sukurkite j\u012f pasirinkdami triger\u012f.", // EN: Type what you want to do in the field above, or choose a scenario manually.
-    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "Narys", // EN: Type the automation in the field above, or create it by choosing a trigger.
-    "\u00dcye": "Kviesti nar\u012f", // EN: Member
+    "\u00dcst gezinme": "", // EN: Top navigation
+    "\u00dcstteki alana ne yapmak istedi\u011fini yaz ya da manuel olarak bir senaryo se\u00e7.": "Įveskite, ką norite atlikti aukščiau esančiame lauke, arba pasirinkite scenarijų rankiniu būdu.", // EN: Type what you want to do in the field above, or choose a scenario manually.
+    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "Įveskite automatizavimą aukščiau esančiame lauke arba sukurkite jį pasirinkdami trigerį.", // EN: Type the automation in the field above, or create it by choosing a trigger.
+    "\u00dcye": "", // EN: Member
     "\u00dcye Davet Et": "Kviesti nar\u012f", // EN: Invite Member
-    "\u00dcye davet et": "Redaguoti nar\u012f", // EN: Invite member
-    "\u00dcyeyi D\u00fczenle": "Pa\u0161alinti nar\u012f", // EN: Edit Member
-    "\u00dcyeyi \u00c7\u0131kar": "Trigubas jungiklis", // EN: Remove Member
-    "\u00dc\u00e7l\u00fc": "Trigubas i\u0161manusis jungiklis", // EN: Three-gang
-    "\u00dc\u00e7l\u00fc Ak\u0131ll\u0131 Anahtar": "Trigubas jutiklinis jungiklis", // EN: Three-gang Smart Switch
-    "\u00dc\u00e7l\u00fc Dokunmatik Anahtar": "Trigubas bevielis jungiklis", // EN: Three-gang Touch Switch
-    "\u00dc\u00e7l\u00fc Kablosuz Anahtar": "Trigubas jungiklis be neutro linijos", // EN: Three-gang Wireless Switch
-    "\u00dc\u00e7l\u00fc N\u00f6trs\u00fcz Anahtar": "Tre\u010di\u0173j\u0173 \u0161ali\u0173 \u012frenginiai ir paslaugos", // EN: Three-gang No-Neutral Switch
-    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "Tre\u010di\u0173j\u0173 \u0161ali\u0173 paslaugos", // EN: Third-Party Devices and Services
-    "\u00dc\u00e7\u00fcnc\u00fc Taraf Hizmetler": "veikia.", // EN: Third-Party Services
-    "\u00e7al\u0131\u015ft\u0131r\u0131ld\u0131.": "aplinka", // EN: run.
+    "\u00dcye davet et": "Kviesti narį", // EN: Invite member
+    "\u00dcyeyi D\u00fczenle": "Redaguoti narį", // EN: Edit Member
+    "\u00dcyeyi \u00c7\u0131kar": "Pašalinti narį", // EN: Remove Member
+    "\u00dc\u00e7l\u00fc": "Trigubas jungiklis", // EN: Three-gang
+    "\u00dc\u00e7l\u00fc Ak\u0131ll\u0131 Anahtar": "Trigubas išmanusis jungiklis", // EN: Three-gang Smart Switch
+    "\u00dc\u00e7l\u00fc Dokunmatik Anahtar": "Trigubas jutiklinis jungiklis", // EN: Three-gang Touch Switch
+    "\u00dc\u00e7l\u00fc Kablosuz Anahtar": "Trigubas bevielis jungiklis", // EN: Three-gang Wireless Switch
+    "\u00dc\u00e7l\u00fc N\u00f6trs\u00fcz Anahtar": "Trigubas jungiklis be neutro linijos", // EN: Three-gang No-Neutral Switch
+    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "Trečiųjų šalių įrenginiai ir paslaugos", // EN: Third-Party Devices and Services
+    "\u00dc\u00e7\u00fcnc\u00fc Taraf Hizmetler": "Trečiųjų šalių paslaugos", // EN: Third-Party Services
+    "\u00e7al\u0131\u015ft\u0131r\u0131ld\u0131.": "veikia.", // EN: run.
     "\u00e7evre": "neprisijung\u0119s", // EN: environment
     "\u00e7evrimd\u0131\u015f\u0131": "prisijung\u0119s", // EN: offline
     "\u00e7evrimi\u00e7i": "narys", // EN: online
@@ -3070,10 +3070,10 @@ window.NEXUS_LANG = {
     "se\u00e7ilmemi\u015f": "nesetintas", // EN: not set
     "Konum tetikleyicisi hen\u00fcz desteklenmiyor, bu y\u00fczden kaydedilemez. \u00c7al\u0131\u015fan t\u00fcrler: Zamanlay\u0131c\u0131, Hava Durumu, Cihaz Durumu, G\u00fcvenlik Modu ve Alarm Tetiklendi\u011finde (sens\u00f6r).": "Vietos paleidiklis dar nepalaikomas, tod\u0117l negali b\u016bti i\u0161saugotas. Veikiantys tipai: Laikmatis, Oras, \u012erenginio b\u016bkl\u0117, Saugumo re\u017eimas ir Kai suveikia aliarmas (jutiklis).", // EN: The location trigger is not supported yet, so it cannot be saved. Working types: Timer, Weather, Device State, Security Mode and When Alarm Triggers (sensor).
     "Uzak Eri\u015fim Adresi": "Nuotolin\u0117s prieigos adresas", // EN: Remote Access Address
-    "Evin d\u0131\u015f\u0131ndayken (VPN ya da port y\u00f6nlendirme) bir cihaza veya hub'a ba\u015fka bir adresten ula\u015f\u0131yorsan, yerel adres yan\u0131t vermedi\u011finde bu adres denenir. Yaln\u0131z bu cihazda saklan\u0131r.": "Nuotolinio pri\u0117jimo adresas", // EN: If you reach a device or hub from another address while away from home (VPN or port forwarding), that address is tried when the local address does not answer. It is stored only on this device.
+    "Evin d\u0131\u015f\u0131ndayken (VPN ya da port y\u00f6nlendirme) bir cihaza veya hub'a ba\u015fka bir adresten ula\u015f\u0131yorsan, yerel adres yan\u0131t vermedi\u011finde bu adres denenir. Yaln\u0131z bu cihazda saklan\u0131r.": "", // EN: If you reach a device or hub from another address while away from home (VPN or port forwarding), that address is tried when the local address does not answer. It is stored only on this device.
     "Eve gelince": "Pirmiausia prid\u0117kite \u012frengin\u012f; tada galite jam suteikti nuotolin\u012f adres\u0105.", // EN: When arriving home
     "Evden \u00e7\u0131k\u0131nca": "I\u0161\u0117jus i\u0161 nam\u0173", // EN: When leaving home
-    "Konum tetikleyicisi yaln\u0131zca mobil uygulamada \u00e7al\u0131\u015f\u0131r; bu cihazda kurulamaz.": "Atvykus namo", // EN: The location trigger only works in the mobile app; it cannot be set up on this device.
+    "Konum tetikleyicisi yaln\u0131zca mobil uygulamada \u00e7al\u0131\u015f\u0131r; bu cihazda kurulamaz.": "", // EN: The location trigger only works in the mobile app; it cannot be set up on this device.
     "Konum tetikleyicisi yaln\u0131zca mobil uygulamada \u00e7al\u0131\u015f\u0131r.": "Vietauls trigeris veikia tik mobiliojoje program\u0117l\u0117je.", // EN: The location trigger only works in the mobile app.
     "Ev konumu se\u00e7ilmedi. \u00d6nce": "N\u0117ra pasirinkta nam\u0173 vieta. Pirmiausia", // EN: No home location selected. First
     "Ev konumuna g\u00f6re \u00e7al\u0131\u015f\u0131r. Yaln\u0131zca uygulama a\u00e7\u0131kken denetlenir (arka planda konum izlenmez); yakla\u015f\u0131k dakikada bir okunur.": "Veikia pagal j\u016bs\u0173 nam\u0173 viet\u0105. Patikrinama tik tada, kai program\u0117l\u0117 atidaryta (vieta n\u0117ra stebima fone); tikrinama apie kart\u0105 per minut\u0119.", // EN: Works relative to your home location. It is only checked while the app is open (location is not tracked in the background); read about once a minute.
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Dienos nustatymas i\u0161 naujo", // EN: Daily reset
     "Monthly allowance used up; resets next month": "M\u0117nesio limitas i\u0161naudotas; kit\u0105 m\u0117nes\u012f nustatoma i\u0161 naujo", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Dienos limitas i\u0161naudotas; nustatoma i\u0161 naujo rytoj", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Tvarkyti", // EN: Manage
+    "Hesap Oluştur": "Sukurti paskyrą", // EN: Create Account
+    "Sahneler": "Scenos", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

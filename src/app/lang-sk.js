@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "V\u00e1\u0161 \u00fa\u010det a \u00fadaje boli odstr\u00e1nen\u00e9.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Ak chcete odstr\u00e1ni\u0165 \u00fadaje zariadenia NEXUS z tohto zariadenia, posta\u010d\u00ed Nastavenia \u2192 Odhl\u00e1si\u0165 sa;neexistuje \u017eiadny cloudov\u00fd \u00fa\u010det.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Odstr\u00e1nenie \u00fa\u010dtu na strane servera e\u0161te nie je nasaden\u00e9.Zatia\u013e sa m\u00f4\u017eete odhl\u00e1si\u0165.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "!Zapol som Neru\u0161i\u0165;\u017eiadne upozornenia v\u00e1s nebud\u00fa ob\u0165a\u017eova\u0165.[AKCIA: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "!Zapol som Nerušiť;žiadne upozornenia vás nebudú obťažovať. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"Scen\u00e1r mo\u017eno zatia\u013e spusti\u0165 jedn\u00fdm klepnut\u00edm z karty Tap to Run na domovskej obrazovke. Ke\u010f bude NEXUS v App Store, budete ho m\u00f4c\u0165 prida\u0165 do Siri priamo z tejto obrazovky.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\u201c a v\u0161etky jeho nastavenia bud\u00fa natrvalo odstr\u00e1nen\u00e9.si si ist\u00fd?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% nabit\u00e9 \u2022 Pr\u00e1zdny k\u00f4\u0161", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Otvorte JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Z\u00e1str\u010dky, rel\u00e9 a \u017eiarovky s firmv\u00e9rom s otvoren\u00fdm zdrojom", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Svetl\u00e1 t\u00e9ma je zapnut\u00e1", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Prepnut\u00e9 na svetl\u00fa t\u00e9mu.[AKCIA: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Prepnuté na svetlú tému. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Zapnut\u00e9 \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Zapnut\u00e9 \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Zapnut\u00e9 \u00b7 Hlasitos\u0165 %", // EN: On · Volume %
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Upozornenia na pohyb s\u00fa vypnut\u00e9", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Pohybov\u00e9 senzory", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Vyzer\u00e1 skvele", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Skvel\u00fd n\u00e1pad!Zostavil som spustite\u013en\u00fd inteligentn\u00fd scen\u00e1r z va\u0161ich \u00fadajov a pridal som ho do zoznamu.Pozrite sa ni\u017e\u0161ie![AKCIA: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Skvel\u00fd n\u00e1pad!Zostavil som nov\u00fd inteligentn\u00fd scen\u00e1r z va\u0161ich podrobnost\u00ed a pridal som ho na kartu \u201eTap to Run\u201c.Pozrite sa ni\u017e\u0161ie![AKCIA: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Skvelý nápad!Zostavil som spustiteľný inteligentný scenár z vašich údajov a pridal som ho do zoznamu.Pozrite sa nižšie! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Skvelý nápad!Zostavil som nový inteligentný scenár z vašich podrobností a pridal som ho na kartu „Tap to Run“.Pozrite sa nižšie! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Presn\u00e1 kuchynsk\u00e1 v\u00e1ha", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Hl\u00e1senie o chybe", // EN: Bug Report
     "Hava": "Vzduch", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Za\u010d\u00edname", // EN: Get Started
     "Hemen Ba\u015flat": "Za\u010dnite hne\u010f", // EN: Start Now
     "Hemen devreye girsin": "Za\u010dnite ihne\u010f", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Zapnutie temnej t\u00e9my je pre va\u0161e o\u010di jednoduch\u0161ie.[AKCIA: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Zapnutie temnej témy je pre vaše oči jednoduchšie. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "E\u0161te nenak\u0155men\u00e9", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Zatia\u013e \u017eiadne zariadenia", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Zatia\u013e neboli pridan\u00e9 \u017eiadne osvet\u013eovacie zariadenia.Pri prid\u00e1van\u00ed zariaden\u00ed sa t\u00e1to obrazovka na\u017eivo vypln\u00ed.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1655,7 +1655,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n olu\u015fturuldu. E-postan\u0131 onaylad\u0131ktan sonra giri\u015f yap.": "V\u00e1\u0161 \u00fa\u010det bol vytvoren\u00fd.Po potvrden\u00ed e-mailu sa prihl\u00e1ste.", // EN: Your account was created. Sign in after confirming your email.
     "Hesab\u0131n yok mu? Yeni Hesap Olu\u015ftur": "\u017diadny \u00fa\u010det?Vytvorte si nov\u00fd \u00fa\u010det", // EN: No account? Create a New Account
     "Hesab\u0131na ba\u011fl\u0131 ger\u00e7ek kay\u0131tlar": "Skuto\u010dn\u00e9 z\u00e1znamy prepojen\u00e9 s va\u0161\u00edm \u00fa\u010dtom", // EN: Real records linked to your account
-    "Hesap": "\u00fa\u010dtu", // EN: Account
+    "Hesap": "Účet", // EN: Account
     "Hesap olu\u015fturulamad\u0131.": "\u00da\u010det sa nepodarilo vytvori\u0165.", // EN: Couldn't create the account.
     "Hesap ve G\u00fcvenlik": "\u00da\u010det a bezpe\u010dnos\u0165", // EN: Account and Security
     "Hesap ve indirme sitesi": "\u00da\u010det a str\u00e1nka na s\u0165ahovanie", // EN: Account and downloads site
@@ -2132,7 +2132,7 @@ window.NEXUS_LANG = {
     "Otomasyon Ad\u0131mlar\u0131": "Kroky automatiz\u00e1cie", // EN: Automation Steps
     "Otomasyon Etkin": "Automatiz\u00e1cia povolen\u00e1", // EN: Automation Enabled
     "Otomasyon haz\u0131r de\u011fil": "Automatiz\u00e1cia nie je pripraven\u00e1", // EN: Automation not ready
-    "Otomasyonlar": "automatiz\u00e1cie", // EN: Automations
+    "Otomasyonlar": "Automatizácie", // EN: Automations
     "Otomasyonlar listesine eklendi": "Pridan\u00e9 do automatiz\u00e1cie", // EN: Added to Automations
     "Otomatik": "Automaticky", // EN: Automatic
     "Otomatik Alg\u0131lama": "Automatick\u00e1 detekcia", // EN: Automatic Detection
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Funguje na v\u0161etk\u00fdch zariadeniach NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "V\u0161etky kompatibiln\u00e9 zariadenia", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Spravujte v\u0161etky svoje zariadenia z jedn\u00e9ho miesta, hlasom alebo automatick\u00fdmi scen\u00e1rmi.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Vytvorte inteligentn\u00fd sveteln\u00fd panel, ktor\u00fd ovl\u00e1da cel\u00fa dom\u00e1cu miestnos\u0165 po miestnosti.Zah\u0155\u0148a ovl\u00e1danie zapnutia/vypnutia, jasu a teploty farieb pre ka\u017ed\u00fa miestnos\u0165.Pridajte r\u00fdchle percent\u00e1 pripraven\u00e9 na pou\u017eitie a v\u0161etky akcie zapnutia/vypnutia.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Vytvorte inteligentn\u00fd sveteln\u00fd panel, ktor\u00fd ovl\u00e1da cel\u00fa dom\u00e1cu miestnos\u0165 po miestnosti.Zah\u0155\u0148a ovl\u00e1danie zapnutia/vypnutia, jasu a teploty farieb pre ka\u017ed\u00fa miestnos\u0165.Pridajte r\u00fdchle percent\u00e1 pripraven\u00e9 na pou\u017eitie a v\u0161etky akcie zapnutia/vypnutia.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "V\u0161etky ochrany s\u00fakromia s\u00fa vypnut\u00e9.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "V\u0161etky kamery", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "V\u0161etky dvere s\u00fa otvoren\u00e9", // EN: All doors open
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Denn\u00fd reset", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Spotrebovan\u00fd mesa\u010dn\u00fd pr\u00edspevok;resetuje bud\u00faci mesiac", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Vy\u010derpan\u00fd denn\u00fd pr\u00edspevok;resetuje sa zajtra", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Spravovať", // EN: Manage
+    "Hesap Oluştur": "Vytvoriť účet", // EN: Create Account
+    "Sahneler": "Scény", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "\u010eal\u0161ia platba vo v\u00fd\u0161ke {0} bude \u00fa\u010dtovan\u00e1 {1}.", // EN: Next payment of {0} will be charged on {1}.

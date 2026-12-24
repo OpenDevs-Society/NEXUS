@@ -125,8 +125,8 @@
     // Ne kaldığı ve ne zaman yenileneceği açık yazılır ("Günlük sıfırlama 30/30" belirsizdi)
     var T = window.nexusT || function (tr) { return tr; };
     document.getElementById('points-label').textContent = P.isPlus()
-      ? T('Bu ay ' + left + '/' + LIMIT + ' yanıt kaldı', left + '/' + LIMIT + ' replies left this month')
-      : T('Bugün ' + left + '/' + LIMIT + ' yanıt kaldı', left + '/' + LIMIT + ' replies left today');
+      ? T('Bu ay {0}/{1} yanıt kaldı', '{0}/{1} replies left this month').split('{0}').join(left).split('{1}').join(LIMIT)
+      : T('Bugün {0}/{1} yanıt kaldı', '{0}/{1} replies left today').split('{0}').join(left).split('{1}').join(LIMIT);
     document.getElementById('points-bar').style.width = Math.round((left / LIMIT) * 100) + '%';
   })();
 

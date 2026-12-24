@@ -120,7 +120,7 @@ describe("hazır akıllı uygulama şablonları (data.js)", () => {
   it("panel isteğini sahte kayıtla karşılamaz; iki yönlü 'aç/kapat' tek adım olmaz", () => {
     const { a, saved } = setup(home, [MOVIE]);
     const r = a.reply(
-      "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için ac/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun.",
+      "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun.",
     );
     expect(saved).toHaveLength(0);
     expect(r.action).toBe("create");

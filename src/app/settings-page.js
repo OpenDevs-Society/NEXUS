@@ -495,20 +495,20 @@
       installBtn.disabled = false;
       installBtn.dataset.mode = s === 'available' ? 'download' : 'install';
       installBtn.textContent = s === 'available'
-        ? T('NEXUS ' + (state.availableVersion || '') + ' — Şimdi indir', 'Download NEXUS ' + (state.availableVersion || '') + ' now')
+        ? T('NEXUS {0} — Şimdi indir', 'Download NEXUS {0} now').split('{0}').join(state.availableVersion || '')
         : T('Yeniden Başlat ve Yükle', 'Restart and install');
       // Başlık (kısa sonuç) + açıklama (ne yapılmalı); renkler data-state ile CSS'ten gelir, class değiştirilmez
       var detailEl = document.getElementById('update-detail');
       var ver = state.availableVersion || '';
       var title = '', detail = '';
       if (s === 'available') {
-        title = T('Yeni sürüm bulundu: NEXUS ' + ver, 'New version found: NEXUS ' + ver);
+        title = T('Yeni sürüm bulundu: NEXUS {0}', 'New version found: NEXUS {0}').split('{0}').join(ver);
         detail = T('İndirmek için aşağıdaki düğmeyi kullan.', 'Use the button below to download it.');
       } else if (s === 'downloading') {
         title = T('Yeni sürüm indiriliyor…', 'Downloading new version…');
         detail = T('İndirme bitince yeniden başlatıp kurabilirsin.', 'When the download finishes you can restart to install.');
       } else if (s === 'ready') {
-        title = T('NEXUS ' + ver + ' hazır', 'NEXUS ' + ver + ' is ready');
+        title = T('NEXUS {0} hazır', 'NEXUS {0} is ready').split('{0}').join(ver);
         detail = T('Yeniden başlatınca kurulur.', 'It installs when you restart.');
       }
       // İşlem gerektirmeyen sonuçlar (kontrol, güncel, hata) düğmenin kendi yazısında görünür; kart yalnızca indirme/kurulum için açılır

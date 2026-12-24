@@ -87,7 +87,8 @@
 
     <main class="flex-1 relative mt-4">
       <div class="scan-shell absolute inset-0 overflow-hidden">
-        <video id="camera-preview" autoplay playsinline muted></video>
+        <!-- Saydam kapak: Android WebView görüntü gelene dek dev bir "oynat" simgesi çizer. -->
+        <video id="camera-preview" autoplay playsinline muted poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
       </div>
 
       <div class="relative z-10 h-full flex flex-col px-6">
@@ -327,6 +328,8 @@
 
     async function decodeWithBarcodeDetector(bitmap) {
       if (!('BarcodeDetector' in window)) return null;
+      // Telefon uygulamasında WebView'ın BarcodeDetector'ı (Play Hizmetleri sürümü uyuşmazsa) uygulamayı çökertir; jsQR okur.
+      if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) return null;
       const detector = new BarcodeDetector({ formats: ['qr_code'] });
       const codes = await detector.detect(bitmap);
       return codes[0]?.rawValue || null;

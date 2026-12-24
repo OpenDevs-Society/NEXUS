@@ -18,4 +18,16 @@ describe("Microsoft Store build", () => {
     expect(main).toContain("store: STORE_BUILD");
     expect(settings).toContain("if (ds && ds.store)");
   });
+
+  it("leaves the app identity to the package", () => {
+    expect(main).toContain('process.platform === "win32" && !STORE_BUILD) app.setAppUserModelId');
+    expect(main).toContain('process.platform !== "win32" || STORE_BUILD) return;');
+  });
+
+  // Mağaza kuralı 11.16: üretken yapay zekâ yanıtı geliştiriciye bildirilebilmeli.
+  it("lets people report an AI reply", () => {
+    const chat = readFileSync(join(root, "src", "app", "nexus-chat.html"), "utf8");
+    expect(chat).toContain("aiResponse.querySelector('.ai-bubble').appendChild(report);");
+    expect(chat).toContain("window.NEXUS_SUPPORT_EMAIL");
+  });
 });

@@ -275,7 +275,7 @@
   if (aEl) {
     var as = null; try { as = JSON.parse(g('nexusAiProtectStatus') || 'null'); } catch (e) {}
     var t = window.nexusT || function (x) { return x; };
-    if (as && as.enabled) { aEl.textContent = t('Aktif · ' + (as.threats || 0) + ' olay', 'Active · ' + (as.threats || 0) + ' events'); aEl.classList.remove('nx-fav-empty'); }
+    if (as && as.enabled) { aEl.textContent = t('Aktif · {0} olay', 'Active · {0} events').split('{0}').join(as.threats || 0); aEl.classList.remove('nx-fav-empty'); }
     else { aEl.textContent = t('Henüz açılmadı', 'Not turned on yet'); aEl.classList.add('nx-fav-empty'); }
   }
   // Hava durumu: son başarılı satır önbellekten ANINDA gösterilir; ağ cevabı gelince
@@ -295,7 +295,7 @@
 <div class="flex items-center justify-between mb-6" data-purpose="devices-section-title">
 <h2 class="text-2xl font-bold tracking-tight">Cihazlar</h2>
 <div class="flex items-center gap-3">
-  <a id="home-devices-add-link" href="nexus-pair.html" class="nx-tap text-sm font-semibold text-[#4C7DFF] flex items-center gap-1 active:scale-95 transition-transform" aria-label="Cihaz Ekle">
+  <a id="home-devices-add-link" href="nexus-pair.html" class="nx-linkbtn nx-tap text-sm active:scale-95 transition-transform" aria-label="Cihaz Ekle">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path></svg>
     Cihaz Ekle
   </a>
@@ -607,7 +607,7 @@
         var aiTr = window.nexusT || function (t) { return t; };
         if (aiStatus && aiStatus.enabled) {
           var aiThreats = aiStatus.threats || 0;
-          aiProtectEl.textContent = aiTr('Aktif · ' + aiThreats + ' olay', 'Active · ' + aiThreats + ' events');
+          aiProtectEl.textContent = aiTr('Aktif · {0} olay', 'Active · {0} events').split('{0}').join(aiThreats);
           aiProtectEl.classList.remove('nx-fav-empty');
         } else {
           aiProtectEl.classList.add('nx-fav-empty');

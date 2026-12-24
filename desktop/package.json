@@ -1,8 +1,8 @@
 {
   "name": "nexus-desktop",
   "productName": "NEXUS",
-  "version": "1.0.73",
-  "description": "NEXUS — akıllı ev asistanı (masaüstü)",
+  "version": "1.0.74",
+  "description": "NEXUS — smart home assistant for your desktop",
   "homepage": "https://nexus-smarthome.pages.dev",
   "main": "main.cjs",
   "author": {

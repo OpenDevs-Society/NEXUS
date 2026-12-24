@@ -19,7 +19,7 @@ window.NEXUS_LANG = {
     "Yeni e-posta adresi": "Uus e-posti aadress", // EN: New email address
     "Android": "Android", // EN: Android
     "Add a device first": "Lisa esmalt seade", // EN: Add a device first
-    "AQI": "\u00d5HUSAASTEINDIKATOR", // EN: AQI
+    "AQI": "AQI", // EN: AQI
     "NEXUS+": "NEXUS+", // EN: NEXUS+
     "NEXUS logo": "NEXUS logo", // EN: NEXUS logo
     "NEXUS AI": "NEXUS AI", // EN: NEXUS AI
@@ -480,27 +480,27 @@ window.NEXUS_LANG = {
     "Son hata": "Viimane viga", // EN: Last error
     "\u015eu an rahats\u0131z etmeyin a\u00e7\u0131k.": "\u00c4ra sega on praegu sisse l\u00fclitatud.", // EN: Do Not Disturb is on right now.
     "\u015eu an sessiz saatler i\u00e7inde.": "Vaiksed tunnid on praegu aktiivsed.", // EN: Quiet hours are active right now.
-    "\u00dcstteki anahtar kapal\u0131": "\u00dclal olev l\u00fcliti on v\u00e4lja l\u00fclitatud", // EN: The switch above is off
-    "hi\u00e7bir bildirim g\u00f6nderilmez.": "\u00fckski teade ei saadeta.", // EN: no notification is sent.
-    "G\u00f6nderiliyor\u2026": "Saatmine\u2026", // EN: Sending…
-    "\u0130letildi": "K\u00e4ttesaadud", // EN: Delivered
-    "Baz\u0131 kanallar hata verdi": "M\u00f5ned kanalid eba\u00f5nnestusid", // EN: Some channels failed
-    "A\u00e7\u0131k kanal yok": "\u00dckski kanal pole lubatud", // EN: No channel enabled
-    "Sessiz saatlerde d\u0131\u015fa d\u00f6n\u00fck kanallar durur; uyar\u0131lar uygulama i\u00e7inde birikmeye devam eder.": "Vaiksete tundide ajal peatatakse v\u00e4ljuvad kanalid; teated kogunevad endiselt rakenduses.\\nLuba kriitilistel teadetel vaikseid tunde vahele j\u00e4tta", // EN: During quiet hours outbound channels pause; alerts keep accumulating inside the app.
-    "Kritik uyar\u0131lar sessiz saatleri a\u015fs\u0131n": "Turvateated, h\u00e4daolukorrad ja alarmid j\u00f5uavad nendel tundidel endiselt kohale.", // EN: Let critical alerts bypass quiet hours
-    "G\u00fcvenlik, acil durum ve alarm olaylar\u0131 bu saatlerde de bildirilir.": "Heli ja Vibratsioon", // EN: Security, emergency and alarm events are still delivered during those hours.
-    "Ses ve Titre\u015fim": "Kriitilised teated helisevad alati. Vibratsioon kehtib ainult telefonides; Androidis saab heli ja vibratsiooni muuta ka s\u00fcsteemi teavitusseadetes.", // EN: Sound and Vibration
-    "Kritik uyar\u0131lar her zaman sesli gelir. Titre\u015fim yaln\u0131zca telefonda ge\u00e7erlidir; Android'de ses ve titre\u015fim ayr\u0131ca telefonun bildirim ayarlar\u0131ndan da de\u011fi\u015ftirilebilir.": "Alusta arvutiga", // EN: Critical alerts always sound. Vibration applies on phones only; on Android, sound and vibration can also be changed in the system notification settings.
-    "Bilgisayar a\u00e7\u0131l\u0131nca ba\u015flat": "K\u00e4ivita NEXUS taustal, kui arvuti k\u00e4ivitub.", // EN: Start with computer
-    "Bilgisayar a\u00e7\u0131ld\u0131\u011f\u0131nda NEXUS arka planda a\u00e7\u0131ls\u0131n.": "J\u00e4tka taustal t\u00f6\u00f6tamist, kui suletud", // EN: Launch NEXUS in the background when your computer starts.
-    "Kapat\u0131nca arka planda \u00e7al\u0131\u015ft\u0131r": "Automatiseerimised j\u00e4tkavad s\u00fcsteemi salves t\u00f6\u00f6tamist, kui aken on suletud.", // EN: Keep running in background when closed
-    "Pencere kapat\u0131lsa da otomasyonlar tepside \u00e7al\u0131\u015fmaya devam etsin.": "T\u00f5mba uuendamiseks", // EN: Automations keep running in system tray when the window is closed.
-    "Yenilemek i\u00e7in \u00e7ekin": "Andurid", // EN: Pull to refresh
-    "Sens\u00f6rler": "Andurid", // EN: Sensors
-    "Hareket, kap\u0131/pencere ve \u00e7evre sens\u00f6rleri": "Liikumis-, ukse/akna- ja keskkonnasensorid", // EN: Motion, door/window and environmental sensors
-    "\u0130klimlendirme ve Enerji": "Kliima ja energia", // EN: Climate and Energy
-    "Ak\u0131ll\u0131 priz, r\u00f6le ve anahtar \u00fcr\u00fcnleri": "Nutika pistiku, relee ja l\u00fcliti tooted", // EN: Smart plug, relay and switch products
-    "G\u00fcndo\u011fumu": "P\u00e4ikeset\u00f5us", // EN: Sunrise
+    "\u00dcstteki anahtar kapal\u0131": "", // EN: The switch above is off
+    "hi\u00e7bir bildirim g\u00f6nderilmez.": "", // EN: no notification is sent.
+    "G\u00f6nderiliyor\u2026": "", // EN: Sending…
+    "\u0130letildi": "", // EN: Delivered
+    "Baz\u0131 kanallar hata verdi": "", // EN: Some channels failed
+    "A\u00e7\u0131k kanal yok": "", // EN: No channel enabled
+    "Sessiz saatlerde d\u0131\u015fa d\u00f6n\u00fck kanallar durur; uyar\u0131lar uygulama i\u00e7inde birikmeye devam eder.": "", // EN: During quiet hours outbound channels pause; alerts keep accumulating inside the app.
+    "Kritik uyar\u0131lar sessiz saatleri a\u015fs\u0131n": "", // EN: Let critical alerts bypass quiet hours
+    "G\u00fcvenlik, acil durum ve alarm olaylar\u0131 bu saatlerde de bildirilir.": "", // EN: Security, emergency and alarm events are still delivered during those hours.
+    "Ses ve Titre\u015fim": "", // EN: Sound and Vibration
+    "Kritik uyar\u0131lar her zaman sesli gelir. Titre\u015fim yaln\u0131zca telefonda ge\u00e7erlidir; Android'de ses ve titre\u015fim ayr\u0131ca telefonun bildirim ayarlar\u0131ndan da de\u011fi\u015ftirilebilir.": "", // EN: Critical alerts always sound. Vibration applies on phones only; on Android, sound and vibration can also be changed in the system notification settings.
+    "Bilgisayar a\u00e7\u0131l\u0131nca ba\u015flat": "", // EN: Start with computer
+    "Bilgisayar a\u00e7\u0131ld\u0131\u011f\u0131nda NEXUS arka planda a\u00e7\u0131ls\u0131n.": "", // EN: Launch NEXUS in the background when your computer starts.
+    "Kapat\u0131nca arka planda \u00e7al\u0131\u015ft\u0131r": "", // EN: Keep running in background when closed
+    "Pencere kapat\u0131lsa da otomasyonlar tepside \u00e7al\u0131\u015fmaya devam etsin.": "", // EN: Automations keep running in system tray when the window is closed.
+    "Yenilemek i\u00e7in \u00e7ekin": "", // EN: Pull to refresh
+    "Sens\u00f6rler": "", // EN: Sensors
+    "Hareket, kap\u0131/pencere ve \u00e7evre sens\u00f6rleri": "", // EN: Motion, door/window and environmental sensors
+    "\u0130klimlendirme ve Enerji": "", // EN: Climate and Energy
+    "Ak\u0131ll\u0131 priz, r\u00f6le ve anahtar \u00fcr\u00fcnleri": "", // EN: Smart plug, relay and switch products
+    "G\u00fcndo\u011fumu": "", // EN: Sunrise
     "G\u00fcndo\u011fumu tetikleyicisi: ev konumu se\u00e7ilmedi.": "P\u00e4ikeset\u00f5usu p\u00e4\u00e4stik: kodu asukoht ei ole m\u00e4\u00e4ratud.", // EN: Sunrise trigger: no home location set.
     "A\u011f \u00fczerinden PC veya TV uyand\u0131rma (Home Assistant standard\u0131)": "PC v\u00f5i TV \u00e4ratamine v\u00f5rgu kaudu (Home Assistanti standard)", // EN: Wake PC or TV over network (Home Assistant standard)
     "Wake-on-LAN PC / TV": "Wake-on-LAN PC / TV", // EN: Wake-on-LAN PC / TV
@@ -524,25 +524,25 @@ window.NEXUS_LANG = {
     "R\u00fczg\u00e2r (km/sa)": "Tuul (km/h)", // EN: Wind (km/h)
     "Ya\u011f\u0131\u015f (mm)": "Sademed (mm)", // EN: Precipitation (mm)
     "\u00dcst\u00fcne \u00e7\u0131k\u0131nca": "\u00dcletab", // EN: Rises above
-    "Alt\u0131na inince": "Alandub alla", // EN: Falls below
-    "E\u015fik de\u011fer": "L\u00e4vendv\u00e4\u00e4rtus", // EN: Threshold value
-    "Ev konumu se\u00e7ilmedi, hava verisi okunamaz. \u00d6nce": "Kodu asukoht pole m\u00e4\u00e4ratud, seega ilma ei saa lugeda. Vali esmalt asukoht", // EN: No home location is set, so weather can't be read. First
-    "konum se\u00e7": "Vali esmalt oma kodu asukoht.", // EN: choose a location
-    "\u00d6nce ev konumunu se\u00e7.": "Sisesta l\u00e4vendv\u00e4\u00e4rtus.", // EN: Choose your home location first.
-    "Bir e\u015fik de\u011fer gir.": "Ilma k\u00e4ivitaja: kodu asukoht pole m\u00e4\u00e4ratud.", // EN: Enter a threshold value.
-    "Hava durumu tetikleyicisi: ev konumu se\u00e7ilmedi.": "K\u00e4ivitatav stsenaarium k\u00e4ivitamisel", // EN: Weather trigger: no home location set.
-    "Tetiklenince \u00c7al\u0131\u015facak Senaryo": "Ainult teavitused", // EN: Scenario to Run When Triggered
-    "Yaln\u0131zca bildirim": "Plaani j\u00e4rgi automaatsed toimingud toimivad, kui rakendus on avatud; t\u00f6\u00f6laual j\u00e4tkavad need toimimist, kui rakendus j\u00e4\u00e4b salve.", // EN: Notification only
-    "Zamanlamal\u0131 otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "Automaatika toimib, kui rakendus on avatud; t\u00f6\u00f6laual j\u00e4tkub ajakava, kui rakendus j\u00e4\u00e4b salve.\\nVeel k\u00e4ivitamata", // EN: Scheduled automations run while the app is open; on desktop they keep running while the app stays in the tray.
-    "Otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "(vahele j\u00e4etud)", // EN: Automations run while the app is open; on desktop, schedules continue while the app stays in the tray.
-    "Hen\u00fcz \u00e7al\u0131\u015fmad\u0131": "Pole veel k\u00e4ivitatud", // EN: Not run yet
-    "(ka\u00e7\u0131r\u0131ld\u0131)": "k\u00e4ivitatud; tegevust ei ole m\u00e4\u00e4ratud (vali stsenaarium stsenaariumi seadistustest).", // EN: (missed)
+    "Alt\u0131na inince": "", // EN: Falls below
+    "E\u015fik de\u011fer": "", // EN: Threshold value
+    "Ev konumu se\u00e7ilmedi, hava verisi okunamaz. \u00d6nce": "", // EN: No home location is set, so weather can't be read. First
+    "konum se\u00e7": "", // EN: choose a location
+    "\u00d6nce ev konumunu se\u00e7.": "", // EN: Choose your home location first.
+    "Bir e\u015fik de\u011fer gir.": "", // EN: Enter a threshold value.
+    "Hava durumu tetikleyicisi: ev konumu se\u00e7ilmedi.": "", // EN: Weather trigger: no home location set.
+    "Tetiklenince \u00c7al\u0131\u015facak Senaryo": "", // EN: Scenario to Run When Triggered
+    "Yaln\u0131zca bildirim": "", // EN: Notification only
+    "Zamanlamal\u0131 otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "", // EN: Scheduled automations run while the app is open; on desktop they keep running while the app stays in the tray.
+    "Otomasyonlar uygulama a\u00e7\u0131kken \u00e7al\u0131\u015f\u0131r; masa\u00fcst\u00fc uygulamas\u0131 tepsideyken de zamanlamalar devam eder.": "", // EN: Automations run while the app is open; on desktop, schedules continue while the app stays in the tray.
+    "Hen\u00fcz \u00e7al\u0131\u015fmad\u0131": "", // EN: Not run yet
+    "(ka\u00e7\u0131r\u0131ld\u0131)": "", // EN: (missed)
     "{0} cihaz g\u00fcncellendi.": "voolukatkestus {0} seadmele(-le).", // EN: {0} device(s) updated.
-    "tetiklendi; tan\u0131ml\u0131 eylem yok (Senaryo Ayarlar\u0131'ndan bir senaryo se\u00e7ebilirsin).": "\u00d6\u00f6strateegia k\u00e4ivitati; valitud energias seadmeid pole.", // EN: triggered; no action defined (pick a scenario from Scenario Settings).
+    "tetiklendi; tan\u0131ml\u0131 eylem yok (Senaryo Ayarlar\u0131'ndan bir senaryo se\u00e7ebilirsin).": "", // EN: triggered; no action defined (pick a scenario from Scenario Settings).
     "{0} cihaz\u0131n g\u00fcc\u00fc kesildi.": "{0} seadme toide katkestati.", // EN: power cut to {0} device(s).
-    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "P\u00e4ikeseloojanguk\u00e4ivitus: kodu asukoht pole m\u00e4\u00e4ratud.", // EN: Night strategy triggered; no selected energy devices.
-    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "K\u00e4ivitusaeg j\u00e4i vahele (rakendus oli suletud).", // EN: Energy strategy ran
-    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Kaamerad", // EN: Sunset trigger: no home location set.
+    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "", // EN: Night strategy triggered; no selected energy devices.
+    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "", // EN: Energy strategy ran
+    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "", // EN: Sunset trigger: no home location set.
     "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "K\u00e4ivitusaeg j\u00e4i vahele (rakendus oli suletud).", // EN: Trigger time missed (the app was closed).
     "Kameralar": "Kaamerad", // EN: Cameras
     "Kamera Cihazlar\u0131m": "Minu Kaamerad", // EN: My Cameras
@@ -611,7 +611,7 @@ window.NEXUS_LANG = {
     "Tapo: uygulamas\u0131ndan ayarlar \u2192 cihaz\u0131 kald\u0131r/s\u0131f\u0131rla; kamera ise SETUP d\u00fc\u011fmesi 5 sn.": "Tapo: rakenduse kaudu, Seaded \u2192 eemalda/l\u00e4htesta seade; kaamerad kasutavad seadistuse nuppu 5 sekundi jooksul.", // EN: Tapo: from its app, Settings → remove/reset the device; cameras use the SETUP button for 5 s.
     "Cihaz\u0131 s\u0131f\u0131rlamak i\u00e7in \u00fcreticinin uygulamas\u0131ndaki Fabrika S\u0131f\u0131rlama ad\u0131m\u0131n\u0131 kullan.": "Seadme l\u00e4htestamiseks kasuta tehase l\u00e4htestamise sammu tootja rakenduses.", // EN: To reset the device, use the Factory Reset step in the manufacturer's app.
     "En az 8 karakter; harf + rakam kullan.": "V\u00e4hemalt 8 m\u00e4rki; kasuta t\u00e4hti + numbreid.", // EN: At least 8 characters; use letters + digits.
-    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "V\u00e4ga n\u00f5rk \u2014 kasuta v\u00e4hemalt 8 m\u00e4rki. N\u00f5rk \u2014 lisa t\u00e4hti + numbreid. Keskmine \u2014 lisa suur t\u00e4ht v\u00f5i s\u00fcmbol. Hea. Tugev parool. Tulekul (TOTP rakenduse koodid) Kontrollimine Olemas pilvekontoga Logi esmalt sisse oma pilvekontoga. Ei saanud staatust laadida Autentimisrakenduse kood on sees Kaheastmeline kinnitamine vajab pilvekontot. Sisesta autentimiskood, et see v\u00e4lja l\u00fclitada. Skaneeri kood oma autentimisrakendusega, seej\u00e4rel sisesta 6 numbrit. Seadistuskood Kui sa ei saa skaneerida, sisesta see v\u00f5ti rakendusse: Kood peab olema 6 numbrit. Kood on vale v\u00f5i on aegunud. Kood on vale v\u00f5i on aegunud. Koodid ei \u00fchti, kui sinu telefoni kell ei ole automaatselt seadistatud; l\u00fclita see automaatseks ja proovi uuendatud koodi. Koodi ei saanud kinnitada. Tegevust ei saanud l\u00f5pule viia.", // EN: Very weak — use at least 8 characters.
+    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "", // EN: Very weak — use at least 8 characters.
     "Zay\u0131f \u2014 harf + rakam ekle.": "N\u00f5rk \u2014 lisa t\u00e4hti ja numbreid.", // EN: Weak — add letters + digits.
     "Orta \u2014 b\u00fcy\u00fck harf veya simge ekle.": "Keskmine \u2014 lisa suurt\u00e4ht v\u00f5i s\u00fcmbol.", // EN: Fair — add an uppercase letter or symbol.
     "\u0130yi.": "Hea.", // EN: Good.
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Teie konto ja andmed kustutati.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Selle seadme NEXUS andmete eemaldamiseks piisab Seaded \u2192 Logi v\u00e4lja; pilvekonto pole olemas.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Serveripoolne konto kustutamine pole veel kasutuses. Praegu saate lihtsalt v\u00e4lja logida.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! L\u00fclitasin \u201e\u00c4ra sega\u201d re\u017eiimi sisse; \u00fckski teade ei hakka teid t\u00fc\u00fctama. [TEGEVUS: L\u00dcLITA_DND_SISSE]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Lülitasin „Ära sega” režiimi sisse; ükski teade ei hakka teid tüütama. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"stseenaariumi\" saab praegu koduekraani Tap to Run kaardilt \u00fche puudutusega k\u00e4ivitada. Kui NEXUS on App Store'is, saate selle otse sellest ekraanist Siri juurde lisada.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "ja k\u00f5ik selle s\u00e4tted kustutatakse j\u00e4\u00e4davalt. Olete kindel?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% laetud \u2022 Pr\u00fcgikast t\u00fchi", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Ava JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Pistikud, releed ja pirnid avatud tarkvaraga", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Hele teema sisse l\u00fclitatud", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Vahetatud heleda teema peale. [TEGEVUS: LUBA_HELE_RE\u017dIIM]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Vahetatud heleda teema peale. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Sisse \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Sisse \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Sisse \u00b7 Helitugevus %", // EN: On · Volume %
@@ -1293,39 +1293,39 @@ window.NEXUS_LANG = {
     "Ekle se\u00e7enekleri": "Manuse valikud", // EN: Attachment options
     "Eklendi. Ana sayfadan y\u00f6netebilirsin.": "Lisas. Saate seda hallata Kodu kaudu.", // EN: Added. You can manage it from Home.
     "Eklenen ayd\u0131nlatma cihazlar\u0131 i\u00e7in": "Lisatud valgustusseadmete jaoks", // EN: For the added lighting devices
-    "Eklenen cihazlar\u0131na g\u00f6re anlaml\u0131 bir ak\u0131ll\u0131 uygulama deneyimi haz\u0131rla.": "Lisatud valgustusseadmete jaoks", // EN: Prepare a meaningful smart app experience based on the devices you've added.
-    "Eklenmi\u015f Cihazlar": "Valmistage seadmete p\u00f5hjal t\u00e4henduslik nutirakenduse kogemus, mille olete lisanud.", // EN: Added Devices
-    "Ekmek Yapma Makinesi": "Lisatud seadmed", // EN: Bread Maker
-    "Eko": "Leivamasin", // EN: Eco
-    "Eko Mod": "\u00d6ko", // EN: Eco Mode
-    "Ekran \u0131\u015f\u0131\u011f\u0131": "\u00d6ko re\u017eiim", // EN: Display light
-    "Ekranda bildirim ve kontrol": "Ekraani valgus", // EN: Notifications and control on screen
-    "Ekstra G\u00fcvenlik": "Teavitused ja juhtimine ekraanil", // EN: Extra Security
-    "Elektirikli Soba": "T\u00e4iendav turvalisus", // EN: Electric Heater
-    "Elektrik Saya\u00e7lar\u0131": "Elektriline radiaator", // EN: Electricity Meters
-    "Elektrik Ustas\u0131": "Elektrim\u00f5\u00f5turid", // EN: Electrician
-    "Elektrik gelince": "Elektrik", // EN: When power returns
-    "Elektrikli Ara\u00e7 \u015earj \u0130stasyonu": "Kui elekter taastub", // EN: EV Charging Station
-    "Elektrikli Ara\u00e7 \u015earj \u0130stasyonu (4G)": "EV laadimisjaam", // EN: EV Charging Station (4G)
-    "Elektrikli Battaniye": "EV laadimisjaam (4G)", // EN: Electric Blanket
-    "Elektrikli Bisiklet": "Elektriline tekk", // EN: Electric Bicycle
-    "Elektrikli Bisiklet (Bluetooth)": "Elektrilised jalgratas", // EN: Electric Bicycle (Bluetooth)
-    "Elektrikli Kaykay (Hoverboard)": "Elektrijalgratas (Bluetooth)", // EN: Hoverboard
-    "Elektrikli Ocak": "Hoverboard", // EN: Electric Hob
-    "Elektrikli Sinek \u00d6ld\u00fcr\u00fcc\u00fc": "Elektriline pliit", // EN: Electric Fly Swatter
-    "Elektrikli Soba": "Elektriline k\u00e4rbsep\u00fc\u00fcdja", // EN: Electric Heater
-    "Elektrikli Su Is\u0131t\u0131c\u0131s\u0131": "Elektriradiaator", // EN: Electric Kettle
-    "Elektrikli S\u00fcp\u00fcrge": "Elektriline veekeetja", // EN: Vacuum Cleaner
-    "Elektrikli \u015e\u00f6mine": "Tolmuimeja", // EN: Electric Fireplace
-    "Elektronik Ak\u0131ll\u0131 Tart\u0131": "Elektritakendus / kamin", // EN: Smart Scale
-    "Emi\u015f g\u00fcc\u00fc": "Nutikaal", // EN: Suction power
-    "Enerji": "\u00c4rge muretsege, aitame teil oma konto taastada. Palun valige meetod.", // EN: Energy
-    "Enerji Kontrol\u00fc": "Energia", // EN: Energy Control
-    "Enerji Raporlar\u0131": "Energiaj\u00e4lgimine", // EN: Energy Reports
-    "Enerji Tasarrufu": "Energiaraportid", // EN: Energy Saving
-    "Enerji stratejisi etkinle\u015ftirildi": "Energias\u00e4\u00e4st", // EN: Energy strategy turned on
-    "Enerji t\u00fcketen cihazlar i\u00e7in eko aksiyonunu \u00e7al\u0131\u015ft\u0131r.": "Energiapoliitika sisse l\u00fclitatud", // EN: Run the eco action for energy-consuming devices.
-    "Enerji ve prizler": "K\u00e4ivitage \u00f6kotoiming energiat tarbivatele seadmetele.", // EN: Energy and plugs
+    "Eklenen cihazlar\u0131na g\u00f6re anlaml\u0131 bir ak\u0131ll\u0131 uygulama deneyimi haz\u0131rla.": "", // EN: Prepare a meaningful smart app experience based on the devices you've added.
+    "Eklenmi\u015f Cihazlar": "Lisatud seadmed", // EN: Added Devices
+    "Ekmek Yapma Makinesi": "Leivamasin", // EN: Bread Maker
+    "Eko": "Öko", // EN: Eco
+    "Eko Mod": "Öko režiim", // EN: Eco Mode
+    "Ekran \u0131\u015f\u0131\u011f\u0131": "Ekraani valgus", // EN: Display light
+    "Ekranda bildirim ve kontrol": "Teavitused ja juhtimine ekraanil", // EN: Notifications and control on screen
+    "Ekstra G\u00fcvenlik": "Täiendav turvalisus", // EN: Extra Security
+    "Elektirikli Soba": "Elektriline radiaator", // EN: Electric Heater
+    "Elektrik Saya\u00e7lar\u0131": "Elektrimõõturid", // EN: Electricity Meters
+    "Elektrik Ustas\u0131": "Elektrik", // EN: Electrician
+    "Elektrik gelince": "Kui elekter taastub", // EN: When power returns
+    "Elektrikli Ara\u00e7 \u015earj \u0130stasyonu": "EV laadimisjaam", // EN: EV Charging Station
+    "Elektrikli Ara\u00e7 \u015earj \u0130stasyonu (4G)": "EV laadimisjaam (4G)", // EN: EV Charging Station (4G)
+    "Elektrikli Battaniye": "Elektriline tekk", // EN: Electric Blanket
+    "Elektrikli Bisiklet": "Elektrilised jalgratas", // EN: Electric Bicycle
+    "Elektrikli Bisiklet (Bluetooth)": "Elektrijalgratas (Bluetooth)", // EN: Electric Bicycle (Bluetooth)
+    "Elektrikli Kaykay (Hoverboard)": "Hoverboard", // EN: Hoverboard
+    "Elektrikli Ocak": "Elektriline pliit", // EN: Electric Hob
+    "Elektrikli Sinek \u00d6ld\u00fcr\u00fcc\u00fc": "Elektriline kärbsepüüdja", // EN: Electric Fly Swatter
+    "Elektrikli Soba": "Elektriradiaator", // EN: Electric Heater
+    "Elektrikli Su Is\u0131t\u0131c\u0131s\u0131": "Elektriline veekeetja", // EN: Electric Kettle
+    "Elektrikli S\u00fcp\u00fcrge": "Tolmuimeja", // EN: Vacuum Cleaner
+    "Elektrikli \u015e\u00f6mine": "Elektritakendus / kamin", // EN: Electric Fireplace
+    "Elektronik Ak\u0131ll\u0131 Tart\u0131": "Nutikaal", // EN: Smart Scale
+    "Emi\u015f g\u00fcc\u00fc": "", // EN: Suction power
+    "Enerji": "Energia", // EN: Energy
+    "Enerji Kontrol\u00fc": "Energiajälgimine", // EN: Energy Control
+    "Enerji Raporlar\u0131": "Energiaraportid", // EN: Energy Reports
+    "Enerji Tasarrufu": "Energiasääst", // EN: Energy Saving
+    "Enerji stratejisi etkinle\u015ftirildi": "Energiapoliitika sisse lülitatud", // EN: Energy strategy turned on
+    "Enerji t\u00fcketen cihazlar i\u00e7in eko aksiyonunu \u00e7al\u0131\u015ft\u0131r.": "Käivitage ökotoiming energiat tarbivatele seadmetele.", // EN: Run the eco action for energy-consuming devices.
+    "Enerji ve prizler": "", // EN: Energy and plugs
     "Enerji ve prizler paneli": "Energia ja pistikud", // EN: Energy and plugs panel
     "Entegre Mutfak": "Integreeritud k\u00f6\u00f6k", // EN: Integrated Kitchen
     "Eri\u015filebilirlik Modu": "Ligip\u00e4\u00e4setavuse re\u017eiim", // EN: Accessibility Mode
@@ -1383,7 +1383,7 @@ window.NEXUS_LANG = {
     "Evden \u00c7\u0131k\u0131\u015f\u0131 Tamamla": "L\u00f5peta kodust lahkumine", // EN: Finish Leaving Home
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilit durumunu ve enerji ayarlar\u0131n\u0131 tek ekranda g\u00f6steren bir \u00e7\u0131k\u0131\u015f kontrol\u00fc uygulamas\u0131 olu\u015ftur. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme butonlar\u0131 ekle.": "Loo kodust lahkumise kontrolli rakendus, mis n\u00e4itab \u00fchel ekraanil, millised seadmed on sisse l\u00fclitatud, luku staatus ja energiaseaded. Lisa kiirv\u00e4ljal\u00fclitus- ja turvalisuse aktiveerimise nupud.", // EN: Create a leaving-home check app that shows devices left on, lock status and energy settings on one screen. Add quick shut-off and security activation buttons.
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ak\u0131\u015fta kontrol edin.": "Kontrolli \u00fches vooges, millised seadmed on sisse l\u00fclitatud, lukud ja energiaseis kodust lahkudes.", // EN: Check devices left on, locks and energy status in one flow when leaving home.
-    "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ekranda g\u00f6ster.": "N\u00e4ita \u00fchel ekraanil kodust lahkudes \u00fclej\u00e4\u00e4nud seadmeid, lukkude ja energia seisundit. Vaata \u00fchel paneelil kodust lahkudes \u00fclej\u00e4\u00e4nud tuled, pistikupesad, konditsioneerid ja turvas\u00e4tted. Koonda kiire v\u00e4lja l\u00fclitamise ja turvalisuse aktiveerimise sammud \u00fchte voogu. Teeme l\u00f5plikud kontrollid enne, kui lahkud. L\u00fclita tuled automaatselt v\u00e4lja p\u00e4rast lahkumist kodust. L\u00fclita tuled automaatselt v\u00e4lja p\u00e4rast kodust lahkumist ja sisse, kui naased. L\u00fclita konditsioneer automaatselt v\u00e4lja, kui keegi ei ole kodus, ja v\u00e4ldi tarbetut energiatarbimist. L\u00fclita \u00f6\u00f6sel valitud ajal automaatselt v\u00e4lja ootel seadmed. Kodust lahkudes. L\u00fclita pistikupesa kodust lahkudes v\u00e4lja. Kodust lahkudes. Olen kodus. Tere tulemast koju. Kui sa j\u00f5uad koju v\u00f5i lahkud.", // EN: Show devices left on, locks and energy status on one screen when leaving home.
+    "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ekranda g\u00f6ster.": "", // EN: Show devices left on, locks and energy status on one screen when leaving home.
     "Evden \u00e7\u0131kmadan \u00f6nce a\u00e7\u0131k kalan \u0131\u015f\u0131k, priz, klima ve g\u00fcvenlik ayarlar\u0131n\u0131 tek panelde g\u00f6r. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme ad\u0131mlar\u0131n\u0131 tek ak\u0131\u015fa topla.": "N\u00e4e enne kodust lahkumist sisse j\u00e4\u00e4nud tulesid, pistikupesi, kliimaseadmeid ja turvaseadeid \u00fchel paneelil. Koonda kiire v\u00e4ljal\u00fclitamise ja turvalisuse aktiveerimise sammud \u00fcheks vooguks.", // EN: See lights, plugs, ACs and security settings left on before leaving home, on one panel. Gather quick shut-off and security activation steps into one flow.
     "Evden \u00e7\u0131kmadan \u00f6nce son kontrolleri yapal\u0131m.": "Teeme enne lahkumist viimased kontrollid.", // EN: Let's do the final checks before you leave.
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otom...": "L\u00fclita tuled p\u00e4rast lahkumist automaatselt v\u00e4lja...", // EN: Turn off the lights automatically after leav...
@@ -1467,25 +1467,25 @@ window.NEXUS_LANG = {
     "Foto\u011frafta okunabilir QR kodu bulunamad\u0131.": "Fotol ei leitud loetavat QR-koodi.\tTormine", // EN: No readable QR code was found in the photo.
     "F\u0131rt\u0131nal\u0131": "Ahju", // EN: Stormy
     "F\u0131r\u0131n": "Garaa\u017e", // EN: Oven
-    "Garaj": "Garaa\u017ei ukselukk", // EN: Garage
-    "Garaj Kap\u0131s\u0131 A\u00e7\u0131c\u0131": "Garaa\u017ei uks suletud", // EN: Garage Door Opener
-    "Garaj Kap\u0131s\u0131 Kapal\u0131": "Garaa\u017ei ukse kontroller", // EN: Garage Door Closed
-    "Garaj Kap\u0131s\u0131 Kumandas\u0131": "Garaa\u017ei ukse kontroller (BLE)", // EN: Garage Door Controller
-    "Garaj Kap\u0131s\u0131 Kumandas\u0131 (BLE)": "Garaa\u017ei ukse kontroller (Wi-Fi)", // EN: Garage Door Controller (BLE)
-    "Garaj Kap\u0131s\u0131 Kumandas\u0131 (Wi-Fi)": "Gaasiandur", // EN: Garage Door Controller (Wi-Fi)
-    "Gaz Dedekt\u00f6r\u00fc": "Gaasiandur (Bluetooth)", // EN: Gas Detector
-    "Gaz Dedekt\u00f6r\u00fc (Bluetooth)": "Gaasiandur (ZigBee)", // EN: Gas Detector (Bluetooth)
-    "Gaz Dedekt\u00f6r\u00fc (ZigBee)": "Gaasik\u00fcte", // EN: Gas Detector (ZigBee)
-    "Gazl\u0131 Soba": "\u00d6\u00f6", // EN: Gas Heater
-    "Gece": "\u00d6\u00f6sel stabiliseerimine", // EN: Night
-    "Gece Boyu Stabilizasyon": "\u00d6\u00f6valve", // EN: Overnight Stabilization
-    "Gece G\u00fcvenli\u011fi": "\u00d6\u00f6valve stseen", // EN: Night Security
-    "Gece G\u00fcvenli\u011fi Senaryosu": "\u00d6\u00f6 ettevalmistus", // EN: Night Security Scene
-    "Gece Haz\u0131rl\u0131\u011f\u0131": "\u00d6\u00f6re\u017eiim", // EN: Night Preparation
-    "Gece Modu": "\u00d6\u00f6re\u017eiimi ettevalmistus", // EN: Night Mode
-    "Gece Modu Haz\u0131rl\u0131\u011f\u0131": "\u00d6ise temperatuuri", // EN: Night Mode Preparation
-    "Gece S\u0131cakl\u0131\u011f\u0131": "L\u00f5ika \u00f6\u00f6sel ootere\u017eiimi tarbimine", // EN: Night Temperature
-    "Gece bekleme t\u00fcketimini kes": "Katkesta \u00f6ine ootere\u017eiimi tarbimine", // EN: Cut standby consumption at night
+    "Garaj": "", // EN: Garage
+    "Garaj Kap\u0131s\u0131 A\u00e7\u0131c\u0131": "Garaaži ukselukk", // EN: Garage Door Opener
+    "Garaj Kap\u0131s\u0131 Kapal\u0131": "Garaaži uks suletud", // EN: Garage Door Closed
+    "Garaj Kap\u0131s\u0131 Kumandas\u0131": "Garaaži ukse kontroller", // EN: Garage Door Controller
+    "Garaj Kap\u0131s\u0131 Kumandas\u0131 (BLE)": "Garaaži ukse kontroller (BLE)", // EN: Garage Door Controller (BLE)
+    "Garaj Kap\u0131s\u0131 Kumandas\u0131 (Wi-Fi)": "Garaaži ukse kontroller (Wi-Fi)", // EN: Garage Door Controller (Wi-Fi)
+    "Gaz Dedekt\u00f6r\u00fc": "", // EN: Gas Detector
+    "Gaz Dedekt\u00f6r\u00fc (Bluetooth)": "Gaasiandur (Bluetooth)", // EN: Gas Detector (Bluetooth)
+    "Gaz Dedekt\u00f6r\u00fc (ZigBee)": "Gaasiandur (ZigBee)", // EN: Gas Detector (ZigBee)
+    "Gazl\u0131 Soba": "Gaasiküte", // EN: Gas Heater
+    "Gece": "Öö", // EN: Night
+    "Gece Boyu Stabilizasyon": "Öösel stabiliseerimine", // EN: Overnight Stabilization
+    "Gece G\u00fcvenli\u011fi": "Öövalve", // EN: Night Security
+    "Gece G\u00fcvenli\u011fi Senaryosu": "Öövalve stseen", // EN: Night Security Scene
+    "Gece Haz\u0131rl\u0131\u011f\u0131": "Öö ettevalmistus", // EN: Night Preparation
+    "Gece Modu": "Öörežiim", // EN: Night Mode
+    "Gece Modu Haz\u0131rl\u0131\u011f\u0131": "Öörežiimi ettevalmistus", // EN: Night Mode Preparation
+    "Gece S\u0131cakl\u0131\u011f\u0131": "Öise temperatuuri", // EN: Night Temperature
+    "Gece bekleme t\u00fcketimini kes": "Lõika öösel ooterežiimi tarbimine", // EN: Cut standby consumption at night
     "Gece boyunca s\u0131cakl\u0131\u011f\u0131 yava\u015f\u00e7a ayarlar": "Seadistab temperatuuri \u00f6\u00f6 jooksul aeglaselt", // EN: Adjusts the temperature slowly through the night
     "Gece g\u00f6r\u00fc\u015f\u00fc": "\u00d6\u00f6n\u00e4gemine", // EN: Night vision
     "Gece g\u00fcvenli\u011fi": "\u00d6\u00f6 turvalisus", // EN: Night security
@@ -1535,22 +1535,22 @@ window.NEXUS_LANG = {
     "G\u00f6\u011f\u00fcs Pompas\u0131": "Rinnapump", // EN: Breast Pump
     "G\u00f6r\u00fcnt\u00fcle": "Vaade", // EN: View
     "G\u00fcn bat\u0131m\u0131": "P\u00e4ikeseloojang", // EN: Sunset
-    "G\u00fcn bat\u0131m\u0131na haz\u0131r \u0131\u015f\u0131k sahneleri ve sakin bir ev d\u00fczeni.": "P\u00e4ikeseloojanguks valmis valgustusstsenaariumid ja rahulik koduseadistus.\"L\u00fclita valgus automaatselt sisse p\u00e4ikeseloojangul", // EN: Sunset-ready light scenes and a calm home setting.
+    "G\u00fcn bat\u0131m\u0131na haz\u0131r \u0131\u015f\u0131k sahneleri ve sakin bir ev d\u00fczeni.": "Uuendamise tulemused saabuvad, kui väline teenus on ühendatud.", // EN: Sunset-ready light scenes and a calm home setting.
     "G\u00fcn bat\u0131m\u0131nda \u0131\u015f\u0131\u011f\u0131 otomatik a\u00e7": "P\u00e4evane tasuta prooviperiood", // EN: Turn on the light automatically at sunset
     "G\u00fcn \u00dccretsiz Dene": "Tere hommikust", // EN: Day Free Trial
     "G\u00fcnayd\u0131n": "Hommikutuul", // EN: Good morning
     "G\u00fcnayd\u0131n Ak\u0131\u015f\u0131": "Hommikurutiin", // EN: Morning Flow
     "G\u00fcnayd\u0131n Rutini": "Tere hommikust stseene", // EN: Good Morning Routine
     "G\u00fcnayd\u0131n Senaryosu": "Tere hommikust stseen", // EN: Good Morning Scene
-    "G\u00fcnayd\u0131n senaryosu": "Uuendamise tulemused saabuvad, kui v\u00e4line teenus on \u00fchendatud.", // EN: Good morning scene
-    "G\u00fcnd\u00fcz": "Valmistab valitud seadmed j\u00e4rjekorras ette p\u00e4eva alustamiseks.", // EN: Daytime
-    "G\u00fcne ba\u015flarken se\u00e7ili cihazlar\u0131 s\u0131rayla haz\u0131rlar.": "P\u00e4ikesepaneeliga terrassivalgus", // EN: Prepares selected devices in order as you start the day.
-    "G\u00fcne\u015f Enerjili Avlu I\u015f\u0131\u011f\u0131": "Igap\u00e4evane", // EN: Solar Patio Light
-    "G\u00fcnl\u00fck": "Igap\u00e4evased uuendused", // EN: Daily
-    "G\u00fcnl\u00fck Bilgilendirme": "Logisid pole", // EN: Daily Updates
-    "G\u00fcnl\u00fck Yok": "Igap\u00e4evane limiit kasutatud, l\u00e4htestatakse homme", // EN: No Logs
-    "G\u00fcnl\u00fck hakk\u0131n doldu, yar\u0131n s\u0131f\u0131rlan\u0131r": "Igap\u00e4evane l\u00e4htestus", // EN: Daily allowance used up, resets tomorrow
-    "G\u00fcnl\u00fck s\u0131f\u0131rlama": "Igap\u00e4evane l\u00e4htestus 30/30", // EN: Daily reset
+    "G\u00fcnayd\u0131n senaryosu": "Igapäevane lähtestus", // EN: Good morning scene
+    "G\u00fcnd\u00fcz": "", // EN: Daytime
+    "G\u00fcne ba\u015flarken se\u00e7ili cihazlar\u0131 s\u0131rayla haz\u0131rlar.": "", // EN: Prepares selected devices in order as you start the day.
+    "G\u00fcne\u015f Enerjili Avlu I\u015f\u0131\u011f\u0131": "", // EN: Solar Patio Light
+    "G\u00fcnl\u00fck": "", // EN: Daily
+    "G\u00fcnl\u00fck Bilgilendirme": "", // EN: Daily Updates
+    "G\u00fcnl\u00fck Yok": "", // EN: No Logs
+    "G\u00fcnl\u00fck hakk\u0131n doldu, yar\u0131n s\u0131f\u0131rlan\u0131r": "", // EN: Daily allowance used up, resets tomorrow
+    "G\u00fcnl\u00fck s\u0131f\u0131rlama": "", // EN: Daily reset
     "G\u00fcnl\u00fck s\u0131f\u0131rlama 30/30": "P\u00e4evane l\u00e4htestus 30/30", // EN: Daily reset 30/30
     "G\u00fcnl\u00fck s\u0131f\u0131rlama {0}/{1}": "P\u00e4evane l\u00e4htestus {0}/{1}", // EN: Daily reset {0}/{1}
     "G\u00fcnl\u00fckler": "Logid", // EN: Logs
@@ -1587,7 +1587,7 @@ window.NEXUS_LANG = {
     "Hareket sens\u00f6rleri": "Liikumisandurid", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Tore v\u00e4lja n\u00e4ha", // EN: Looking Great
     "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Suurep\u00e4rane idee! Olen sinu detailidest loonud k\u00e4ivitatava nutika stsenaariumi ja lisanud selle nimekirja. Vaata allpool! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Suurep\u00e4rane idee! Olen teie detailide p\u00f5hjal loonud uue nutika stsenaariumi ja lisanud selle vahekaardile \"Puuduta, et k\u00e4ivitada\". Vaadake allpool! [TEGEVUS: LOO_STSENAARIUM]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Suurepärane idee! Olen teie detailide põhjal loonud uue nutika stsenaariumi ja lisanud selle vahekaardile \"Puuduta, et käivitada\". Vaadake allpool! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "T\u00e4psus k\u00f6\u00f6gikaal", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Veaparanduse aruanne", // EN: Bug Report
     "Hava": "\u00d5hk", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Alustamiseks", // EN: Get Started
     "Hemen Ba\u015flat": "Alusta kohe", // EN: Start Now
     "Hemen devreye girsin": "Alusta kohe", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Tume re\u017eiimi sissel\u00fclitamine n\u00fc\u00fcd, kergem sinu silmadele. [TEGEVUS: LUBA_TUME_RE\u017dIIM]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Tume režiimi sisselülitamine nüüd, kergem sinu silmadele. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Veel s\u00f6\u00f6detud ei ole", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Seadmeid veel pole", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Valgusseadmeid pole veel lisatud. See ekraan t\u00e4itub reaalajas, kui lisad seadmeid.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1968,7 +1968,7 @@ window.NEXUS_LANG = {
     "Misafir WiFi": "K\u00fclalise Wi-Fi", // EN: Guest Wi-Fi
     "Misafir a\u011f\u0131 ayarlan\u0131nca burada g\u00f6r\u00fcn\u00fcr.": "See ilmub siia, kui k\u00fclaliste v\u00f5rk on seadistatud.", // EN: It will appear here once the guest network is set up.
     "Misafir geldi\u011fi anda giri\u015f, ayd\u0131nlatma ve ortak alan cihazlar\u0131n\u0131 haz\u0131rlayan bir misafir modu uygulamas\u0131 olu\u015ftur. Kar\u015f\u0131lama \u0131\u015f\u0131\u011f\u0131, sessiz bildirim ve misafir eri\u015fim ad\u0131mlar\u0131 olsun.": "Loo k\u00fclalise re\u017eiimi rakendus, mis valmistab sissep\u00e4\u00e4su, valgustuse ja \u00fchiskasutusala seadmed ette kohe, kui k\u00fclalised saabuvad. Lisage tervitusvalgus, vaiksed teavitused ja k\u00fclalise juurdep\u00e4\u00e4su sammud.", // EN: Create a guest mode app that prepares the entrance, lighting and shared-area devices as soon as guests arrive. Include a welcome light, quiet notifications and guest access steps.
-    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "Valgustuse, juurdep\u00e4\u00e4su ja \u00f5hkkonna seaded, mida kasutada kohe, kui k\u00fclalised saabuvad. Valmista sissep\u00e4\u00e4s, valgustus, \u00fchiskasutatavad alad ja meelelahutusseadmed ette \u00fchel paneelil enne k\u00fclaliste saabumist. Loo kodus l\u00f5\u00f5gastav, kuid turvaline tervitusvoog. K\u00fclalise re\u017eiim K\u00fclalise re\u017eiim ei ole seadistatud K\u00fclalistetuba temperatuur fikseeritud 22 kraadi Kokku vajutamisega valmis oma kodu enne k\u00fclaliste saabumist. Re\u017eiim Lilla K\u00fc\u00fcnla lamp K\u00f6\u00f6k K\u00f6\u00f6giseadmed K\u00f6\u00f6gi ventilatsioon vaja K\u00f6\u00f6gi kaamera K\u00f6\u00f6gi aken K\u00f6\u00f6gikombain Kontrolli k\u00f6\u00f6giseadmeid \u00dche vajutusega valmistab sobivad k\u00f6\u00f6giseadmed. K\u00f6\u00f6k, elutuba, koridor Suurep\u00e4rane Alusta muusikat Muusikateenus NIISKUS NEXUS - tehisintellekti kaitse NEXUS - nutirakendus NEXUS - kohesed teavitused NEXUS - assistent NEXUS - seaded NEXUS - valgustuse meister NEXUS - seade NEXUS - lisa seade", // EN: Light, access and ambience settings to use as soon as guests arrive.
+    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "", // EN: Light, access and ambience settings to use as soon as guests arrive.
     "Misafir gelmeden \u00f6nce giri\u015f, ayd\u0131nlatma, ortak alan ve e\u011flence cihazlar\u0131n\u0131 tek panelde haz\u0131rla. Ev i\u00e7inde rahat ama g\u00fcvenli bir kar\u015f\u0131lama ak\u0131\u015f\u0131 olu\u015ftur.": "Valmista enne k\u00fclaliste saabumist ette sissep\u00e4\u00e4s, valgustus, \u00fchisruumid ja meelelahutusseadmed \u00fchel paneelil. Loo kodus mugav, kuid turvaline vastuv\u00f5tuvoog.", // EN: Prepare the entrance, lighting, shared areas and entertainment devices on one panel before guests arrive. Create a relaxed but secure welcome flow at home.
     "Misafir modu": "K\u00fclalisre\u017eiim", // EN: Guest mode
     "Misafir modu ayarlanmad\u0131": "K\u00fclalisre\u017eiim pole seadistatud", // EN: Guest mode not set up
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "T\u00f6\u00f6tab k\u00f5igi NEXUS seadmetega", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "K\u00f5ik \u00fchilduvad seadmed", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Haldage k\u00f5iki oma seadmeid \u00fchest kohast, oma h\u00e4\u00e4lega v\u00f5i automaatsete stsenaariumide kaudu.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Looge nutikas valgustuse paneel, mis juhib kogu kodu tuba toas. Lisage iga ruumi jaoks sisse/v\u00e4lja, heledus ja v\u00e4rvustemperatuuri juhtelemendid. Lisage valmis kiirprotsendid ja k\u00f5ik sisse/ v\u00e4lja toimingud.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Looge nutikas valgustuse paneel, mis juhib kogu kodu tuba toas. Lisage iga ruumi jaoks sisse/v\u00e4lja, heledus ja v\u00e4rvustemperatuuri juhtelemendid. Lisage valmis kiirprotsendid ja k\u00f5ik sisse/ v\u00e4lja toimingud.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "K\u00f5ik privaatsuskaitsed on v\u00e4lja l\u00fclitatud.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "K\u00f5ik kaamerad", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "K\u00f5ik uksed avatud", // EN: All doors open
@@ -2868,22 +2868,22 @@ window.NEXUS_LANG = {
     "\u00dclkeni se\u00e7; senaryo ve programlar\u0131n bu \u00fclkenin saatine g\u00f6re \u00e7al\u0131\u015f\u0131r.": "Valige oma riik; teie stsenaariumid ja ajakavad jooksevad selle riigi aja j\u00e4rgi.", // EN: Choose your country; your scenarios and schedules run on that country's time.
     "\u00dcr\u00fcn katalo\u011fu": "Tootekataloog", // EN: Product catalog
     "\u00dcsse d\u00f6n": "Tagasi baasjaama", // EN: Return to base
-    "\u00dcst gezinme": "Type what you want to do in the field above, or choose a scenario manually.", // EN: Top navigation
-    "\u00dcstteki alana ne yapmak istedi\u011fini yaz ya da manuel olarak bir senaryo se\u00e7.": "Type the automation in the field above, or create it by choosing a trigger.", // EN: Type what you want to do in the field above, or choose a scenario manually.
-    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "Liige", // EN: Type the automation in the field above, or create it by choosing a trigger.
-    "\u00dcye": "Kutsu liige", // EN: Member
+    "\u00dcst gezinme": "", // EN: Top navigation
+    "\u00dcstteki alana ne yapmak istedi\u011fini yaz ya da manuel olarak bir senaryo se\u00e7.": "Type what you want to do in the field above, or choose a scenario manually.", // EN: Type what you want to do in the field above, or choose a scenario manually.
+    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "Type the automation in the field above, or create it by choosing a trigger.", // EN: Type the automation in the field above, or create it by choosing a trigger.
+    "\u00dcye": "", // EN: Member
     "\u00dcye Davet Et": "Kutsu liige", // EN: Invite Member
-    "\u00dcye davet et": "Muuda liiget", // EN: Invite member
-    "\u00dcyeyi D\u00fczenle": "Eemalda liige", // EN: Edit Member
-    "\u00dcyeyi \u00c7\u0131kar": "Kolmekohaline", // EN: Remove Member
-    "\u00dc\u00e7l\u00fc": "Kolmekohaline nutiklahv", // EN: Three-gang
-    "\u00dc\u00e7l\u00fc Ak\u0131ll\u0131 Anahtar": "Kolmekohaline puuteklahv", // EN: Three-gang Smart Switch
-    "\u00dc\u00e7l\u00fc Dokunmatik Anahtar": "Kolmekohaline juhtmevaba l\u00fcliti", // EN: Three-gang Touch Switch
-    "\u00dc\u00e7l\u00fc Kablosuz Anahtar": "Kolmekohaline ilma neutraalita l\u00fcliti", // EN: Three-gang Wireless Switch
-    "\u00dc\u00e7l\u00fc N\u00f6trs\u00fcz Anahtar": "Kolmanda osapoole seadmed ja teenused", // EN: Three-gang No-Neutral Switch
-    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "Kolmanda osapoole teenused", // EN: Third-Party Devices and Services
-    "\u00dc\u00e7\u00fcnc\u00fc Taraf Hizmetler": "t\u00f6\u00f6ta.", // EN: Third-Party Services
-    "\u00e7al\u0131\u015ft\u0131r\u0131ld\u0131.": "Keskkond", // EN: run.
+    "\u00dcye davet et": "Kutsu liige", // EN: Invite member
+    "\u00dcyeyi D\u00fczenle": "Muuda liiget", // EN: Edit Member
+    "\u00dcyeyi \u00c7\u0131kar": "Eemalda liige", // EN: Remove Member
+    "\u00dc\u00e7l\u00fc": "Kolmekohaline", // EN: Three-gang
+    "\u00dc\u00e7l\u00fc Ak\u0131ll\u0131 Anahtar": "Kolmekohaline nutiklahv", // EN: Three-gang Smart Switch
+    "\u00dc\u00e7l\u00fc Dokunmatik Anahtar": "Kolmekohaline puuteklahv", // EN: Three-gang Touch Switch
+    "\u00dc\u00e7l\u00fc Kablosuz Anahtar": "Kolmekohaline juhtmevaba lüliti", // EN: Three-gang Wireless Switch
+    "\u00dc\u00e7l\u00fc N\u00f6trs\u00fcz Anahtar": "Kolmekohaline ilma neutraalita lüliti", // EN: Three-gang No-Neutral Switch
+    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "Kolmanda osapoole seadmed ja teenused", // EN: Third-Party Devices and Services
+    "\u00dc\u00e7\u00fcnc\u00fc Taraf Hizmetler": "Kolmanda osapoole teenused", // EN: Third-Party Services
+    "\u00e7al\u0131\u015ft\u0131r\u0131ld\u0131.": "tööta.", // EN: run.
     "\u00e7evre": "V\u00f5rgu\u00fchenduseta", // EN: environment
     "\u00e7evrimd\u0131\u015f\u0131": "\u00dchendatud", // EN: offline
     "\u00e7evrimi\u00e7i": "liige", // EN: online
@@ -3370,9 +3370,12 @@ window.NEXUS_LANG = {
     "Remote address removed.": "Kaugserveri aadress eemaldatud.", // EN: Remote address removed.
     "Could not save.": "Ei \u00f5nnestunud salvestada.", // EN: Could not save.
     "Monthly reset": "Kuu l\u00e4htestamine", // EN: Monthly reset
-    "Daily reset": "P\u00e4evane l\u00e4htestamine", // EN: Daily reset
+    "Daily reset": "", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Kuu limiit kasutatud; l\u00e4htestub j\u00e4rgmisel kuul", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "P\u00e4evane limiit kasutatud; l\u00e4htestub homme", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Halda", // EN: Manage
+    "Hesap Oluştur": "Loo konto", // EN: Create Account
+    "Sahneler": "Stseenid", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

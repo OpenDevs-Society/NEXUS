@@ -2,6 +2,8 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Press back again to exit": "再按一次返回鍵即可離開", // EN: Press back again to exit
+    "Otomatik tetikleyici olarak kullan.": "用作自動觸發條件。", // EN: Use it as an automatic trigger.
     "Serinlet": "降溫", // EN: Cool down
     "Işık": "燈光", // EN: Light
     "Kilit": "門鎖", // EN: Lock
@@ -19,10 +21,10 @@ window.NEXUS_LANG = {
     "Yeni e-posta adresi": "\u65b0\u96fb\u5b50\u90f5\u4ef6\u5730\u5740", // EN: New email address
     "Android": "\u5b89\u5353", // EN: Android
     "Add a device first": "\u5148\u6dfb\u52a0\u8a2d\u5099", // EN: Add a device first
-    "AQI": "\u7a7a\u6c23\u54c1\u8cea\u6307\u6578", // EN: AQI
-    "NEXUS+": "\u806f\u7d50+", // EN: NEXUS+
-    "NEXUS logo": "\u806f\u901a\u6a19\u8a8c", // EN: NEXUS logo
-    "NEXUS AI": "\u806f\u7d50\u4eba\u5de5\u667a\u6167", // EN: NEXUS AI
+    "AQI": "AQI", // EN: AQI
+    "NEXUS+": "NEXUS+", // EN: NEXUS+
+    "NEXUS logo": "NEXUS標誌", // EN: NEXUS logo
+    "NEXUS AI": "NEXUS人工智慧", // EN: NEXUS AI
     "Plus": "\u52a0\u865f", // EN: Plus
     "Great to see you again!": "\u5f88\u9ad8\u8208\u518d\u6b21\u898b\u5230\u4f60\uff01", // EN: Great to see you again!
     "How can I help you?": "\u6211\u600e\u9ebc\u5e6b\u4f60\uff1f", // EN: How can I help you?
@@ -39,7 +41,7 @@ window.NEXUS_LANG = {
     "\u00a9 OpenStreetMap": "\u00a9 \u958b\u653e\u8857\u5716", // EN: © OpenStreetMap
     "Cinema Room": "\u6232\u9662\u5ba4", // EN: Cinema Room
     "Priz ve Anahtar": "\u63d2\u982d\u548c\u958b\u95dc", // EN: Plugs & Switches
-    "NEXUS AI Plus": "Nexus \u4eba\u5de5\u667a\u6167+", // EN: NEXUS AI Plus
+    "NEXUS AI Plus": "NEXUS 人工智慧+", // EN: NEXUS AI Plus
     "Plan": "\u8a08\u5283", // EN: Plan
     "$7.50/month": "$7.50/\u6708", // EN: $7.50/month
     "/month": "/\u6708", // EN: /month
@@ -55,7 +57,7 @@ window.NEXUS_LANG = {
     "G\u00f6r\u00fcn\u00fcm ve Genel": "\u5916\u89c0\u53ca\u4e00\u822c", // EN: Appearance & General
     "Tema, birimler ve dil.": "\u4e3b\u984c\u3001\u55ae\u4f4d\u548c\u8a9e\u8a00\u3002", // EN: Theme, units and language.
     "Cihaz Yaz\u0131l\u0131m G\u00fcncellemeleri": "\u8a2d\u5099\u97cc\u9ad4\u66f4\u65b0", // EN: Device Firmware Updates
-    "NEXUS": "\u806f\u901a", // EN: NEXUS
+    "NEXUS": "NEXUS", // EN: NEXUS
     "Siri": "\u897f\u91cc", // EN: Siri
     "İklim Konfor Paneli": "\u6c23\u5019\u8212\u9069\u9762\u677f", // EN: Climate Comfort Panel
     "Afghanistan": "\u963f\u5bcc\u6c57", // EN: Afghanistan
@@ -675,7 +677,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "\u60a8\u7684\u5e33\u6236\u548c\u8cc7\u6599\u5df2\u88ab\u522a\u9664\u3002", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "\u8981\u522a\u9664\u8a72\u88dd\u7f6e\u4e0a\u7684 NEXUS \u6578\u64da\uff0c\u8a2d\u5b9a \u2192 \u767b\u51fa\u5c31\u8db3\u5920\u4e86\uff1b\u6c92\u6709\u96f2\u7aef\u5e33\u6236\u3002", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "\u4f3a\u670d\u5668\u7aef\u5e33\u6236\u522a\u9664\u5c1a\u672a\u90e8\u7f72\u3002\u60a8\u73fe\u5728\u53ef\u4ee5\u9000\u51fa\u3002", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "\uff01\u6211\u6253\u958b\u4e86\u201c\u8acb\u52ff\u6253\u64fe\u201d\uff1b\u6c92\u6709\u4efb\u4f55\u901a\u77e5\u6703\u6253\u64fe\u60a8\u3002[\u64cd\u4f5c\uff1aENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "！我打開了“請勿打擾”；沒有任何通知會打擾您。 [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\u76ee\u524d\uff0c\u53ea\u9700\u5f9e\u4e3b\u756b\u9762\u4e0a\u7684\u300c\u9ede\u64ca\u904b\u884c\u300d\u5361\u4e2d\u8f15\u8f15\u4e00\u6309\u5373\u53ef\u904b\u884c\u8a72\u5834\u666f\u3002\u4e00\u65e6 NEXUS \u51fa\u73fe\u5728 App Store \u4e0a\uff0c\u60a8\u5c31\u53ef\u4ee5\u76f4\u63a5\u5f9e\u6b64\u756b\u9762\u5c07\u5176\u65b0\u589e\u81f3 Siri\u3002", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\u300d\u4e26\u4e14\u5176\u6240\u6709\u8a2d\u5b9a\u5c07\u6c38\u4e45\u522a\u9664\u3002\u4f60\u78ba\u5b9a\u55ce\uff1f", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% \u5145\u96fb \u2022 \u5783\u573e\u7bb1\u5df2\u7a7a", // EN: 100% charged • Bin empty
@@ -951,7 +953,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "\u958b\u653e JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "\u5e36\u6709\u958b\u6e90\u97cc\u9ad4\u7684\u63d2\u982d\u3001\u7e7c\u96fb\u5668\u548c\u71c8\u6ce1", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "\u6dfa\u8272\u4e3b\u984c\u5df2\u958b\u555f", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "\u5207\u63db\u5230\u6dfa\u8272\u4e3b\u984c\u3002[\u64cd\u4f5c\uff1a\u555f\u7528\u71c8\u5149\u6a21\u5f0f]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "切換到淺色主題。 [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "\u4e0a\u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "\u958b\u00b7%", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "\u958b\u00b7\u9ad4\u7a4d%", // EN: On · Volume %
@@ -1387,7 +1389,7 @@ window.NEXUS_LANG = {
     "Evden \u00e7\u0131kmadan \u00f6nce a\u00e7\u0131k kalan \u0131\u015f\u0131k, priz, klima ve g\u00fcvenlik ayarlar\u0131n\u0131 tek panelde g\u00f6r. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme ad\u0131mlar\u0131n\u0131 tek ak\u0131\u015fa topla.": "\u5728\u96e2\u958b\u5bb6\u4e4b\u524d\uff0c\u5728\u4e00\u500b\u9762\u677f\u4e0a\u67e5\u770b\u71c8\u5149\u3001\u63d2\u982d\u3001\u7a7a\u8abf\u548c\u5b89\u5168\u8a2d\u5b9a\u3002\u5c07\u5feb\u901f\u95dc\u9589\u548c\u5b89\u5168\u555f\u52d5\u6b65\u9a5f\u6536\u96c6\u5230\u4e00\u500b\u6d41\u7a0b\u4e2d\u3002", // EN: See lights, plugs, ACs and security settings left on before leaving home, on one panel. Gather quick shut-off and security activation steps into one flow.
     "Evden \u00e7\u0131kmadan \u00f6nce son kontrolleri yapal\u0131m.": "\u8b93\u6211\u5011\u5728\u60a8\u96e2\u958b\u4e4b\u524d\u9032\u884c\u6700\u5f8c\u7684\u6aa2\u67e5\u3002", // EN: Let's do the final checks before you leave.
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otom...": "\u96e2\u958b\u5f8c\u81ea\u52d5\u95dc\u71c8...", // EN: Turn off the lights automatically after leav...
-    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat": "\u96e2\u5bb6\u5f8c\u81ea\u52d5\u95dc\u71c8", // EN: Turn off the lights automatically after leaving home
+    "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat": "離家後自動關燈", // EN: Turn off the lights automatically after leaving home
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat\u0131n ve eve d\u00f6nd\u00fckten sonra a\u00e7\u0131n.": "\u96e2\u958b\u5f8c\u81ea\u52d5\u95dc\u71c8\uff0c\u8fd4\u56de\u6642\u81ea\u52d5\u958b\u555f\u71c8\u3002", // EN: Turn off the lights automatically after you leave and turn them on when you return.
     "Evde kimse yokken klimay\u0131 otomatik olarak kapat\u0131n, gereksiz t\u00fcketimi \u00f6nleyin.": "\u7121\u4eba\u5728\u5bb6\u6642\u6703\u81ea\u52d5\u95dc\u9589\u7a7a\u8abf\uff0c\u907f\u514d\u4e0d\u5fc5\u8981\u7684\u6d88\u8017\u3002", // EN: Turn off the air conditioner automatically when nobody is home and avoid needless consumption.
     "Gece belirledi\u011fin saatte bekleme modundaki cihazlar\u0131n g\u00fcc\u00fcn\u00fc otomatik olarak kesin.": "\u5728\u60a8\u9078\u64c7\u7684\u591c\u9593\u6642\u9593\u81ea\u52d5\u5207\u65b7\u5f85\u6a5f\u8a2d\u5099\u7684\u96fb\u6e90\u3002", // EN: Automatically cut power to devices on standby at the time you choose at night.
@@ -1586,8 +1588,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "\u52d5\u4f5c\u901a\u77e5\u95dc\u9589", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "\u904b\u52d5\u611f\u61c9\u5668", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "\u770b\u8d77\u4f86\u5f88\u68d2", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "\u597d\u4e3b\u610f\uff01\u6211\u5df2\u7d93\u6839\u64da\u60a8\u7684\u8a73\u7d30\u8cc7\u8a0a\u5efa\u7acb\u4e86\u4e00\u500b\u53ef\u904b\u884c\u7684\u667a\u6167\u5834\u666f\u4e26\u5c07\u5176\u6dfb\u52a0\u5230\u6e05\u55ae\u4e2d\u3002\u4e0b\u9762\u5c31\u4f86\u770b\u770b\u5427\uff01 [\u64cd\u4f5c\uff1a\u5275\u5efa\u5834\u666f]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "\u597d\u4e3b\u610f\uff01\u6211\u6839\u64da\u60a8\u7684\u8a73\u7d30\u8cc7\u8a0a\u5efa\u7acb\u4e86\u4e00\u500b\u65b0\u7684\u667a\u6167\u5834\u666f\uff0c\u4e26\u5c07\u5176\u6dfb\u52a0\u5230\u300c\u9ede\u64ca\u904b\u884c\u300d\u6a19\u7c64\u4e2d\u3002\u4e0b\u9762\u5c31\u4f86\u770b\u770b\u5427\uff01[\u64cd\u4f5c\uff1a\u5275\u5efa\u5834\u666f]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "好主意！我已經根據您的詳細資訊建立了一個可運行的智慧場景並將其添加到清單中。下面就來看看吧！ [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "好主意！我根據您的詳細資訊建立了一個新的智慧場景，並將其添加到「點擊運行」標籤中。下面就來看看吧！ [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "\u7cbe\u5bc6\u5eda\u623f\u79e4", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "\u932f\u8aa4\u5831\u544a", // EN: Bug Report
     "Hava": "\u7a7a\u6c23", // EN: Air
@@ -1621,7 +1623,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "\u958b\u59cb\u4f7f\u7528", // EN: Get Started
     "Hemen Ba\u015flat": "\u73fe\u5728\u958b\u59cb", // EN: Start Now
     "Hemen devreye girsin": "\u7acb\u5373\u958b\u59cb", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "\u73b0\u5728\u6253\u5f00\u6df1\u8272\u4e3b\u9898\uff0c\u773c\u775b\u66f4\u8212\u670d\u3002[\u64cd\u4f5c\uff1a\u542f\u7528_\u9ed1\u6697_\u6a21\u5f0f]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "现在打开深色主题，眼睛更舒服。 [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "\u9084\u6c92\u9935\u98fd", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "\u9084\u6c92\u6709\u8a2d\u5099", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "\u5c1a\u672a\u6dfb\u52a0\u7167\u660e\u8bbe\u5907\u3002\u7576\u60a8\u65b0\u589e\u88dd\u7f6e\u6642\uff0c\u6b64\u756b\u9762\u6703\u5373\u6642\u586b\u6eff\u3002", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1821,7 +1823,7 @@ window.NEXUS_LANG = {
     "Ki\u015fisel Asistan": "\u79c1\u4eba\u52a9\u7406", // EN: Personal Assistant
     "Ki\u015fisel Bak\u0131m": "\u500b\u4eba\u8b77\u7406", // EN: Personal Care
     "Ki\u015fisel Bilgiler": "\u500b\u4eba\u8cc7\u8a0a", // EN: Personal Information
-    "Klima": "\u4ea4\u6d41\u96fb", // EN: AC
+    "Klima": "空調", // EN: AC
     "Klima (Salon)": "\u7a7a\u8abf\uff08\u5ba2\u5ef3\uff09", // EN: AC (Living Room)
     "Klima Fan\u0131": "\u4ea4\u6d41\u98a8\u6247", // EN: AC Fan
     "Klima Otomatik Kapanma": "\u4ea4\u6d41\u96fb\u81ea\u52d5\u95dc\u9589", // EN: AC Auto Off
@@ -1947,7 +1949,7 @@ window.NEXUS_LANG = {
     "Medya ve ortam cihazlar\u0131yla kar\u015f\u0131lama sahnesi \u00e7al\u0131\u015ft\u0131r.": "\u4f7f\u7528\u5a92\u9ad4\u548c\u74b0\u5883\u8a2d\u5099\u904b\u884c\u6b61\u8fce\u5834\u666f\u3002", // EN: Run a welcome scene with media and ambient devices.
     "Menzil Artt\u0131r\u0131c\u0131": "\u7bc4\u570d\u64f4\u5c55\u5668", // EN: Range Extender
     "Men\u00fc": "\u9078\u55ae", // EN: Menu
-    "Mesaj Merkezi": "\u7559\u8a00\u4e2d\u5fc3", // EN: Message Center
+    "Mesaj Merkezi": "訊息中心", // EN: Message Center
     "Mesaj\u0131 g\u00f6nder": "\u767c\u9001\u8a0a\u606f", // EN: Send message
     "Mesaj\u0131n": "\u60a8\u7684\u7559\u8a00", // EN: Your message
     "Meteoroloji Saati": "\u5929\u6c23\u6642\u9418", // EN: Weather Clock
@@ -1993,8 +1995,8 @@ window.NEXUS_LANG = {
     "NEXUS - AI Koruma": "NEXUS - \u4eba\u5de5\u667a\u6167\u4fdd\u8b77", // EN: NEXUS - AI Protection
     "NEXUS - Ak\u0131ll\u0131 Uygulama": "NEXUS - \u667a\u6167\u578b\u61c9\u7528\u7a0b\u5f0f", // EN: NEXUS - Smart App
     "NEXUS - Anl\u0131k Bildirimler": "NEXUS - \u5373\u6642\u901a\u77e5", // EN: NEXUS - Instant Notifications
-    "NEXUS - Asistan": "Nexus - \u52a9\u7406", // EN: NEXUS - Assistant
-    "NEXUS - Ayarlar": "Nexus - \u8a2d\u5b9a", // EN: NEXUS - Settings
+    "NEXUS - Asistan": "NEXUS - 助理", // EN: NEXUS - Assistant
+    "NEXUS - Ayarlar": "NEXUS - 設定", // EN: NEXUS - Settings
     "NEXUS - Ayd\u0131nlatma Ustas\u0131": "NEXUS - \u71c8\u5149\u5927\u5e2b", // EN: NEXUS - Lighting Master
     "NEXUS - Cihaz": "NEXUS - \u8a2d\u5099", // EN: NEXUS - Device
     "NEXUS - Cihaz Ekleme Merkezi": "NEXUS - \u8a2d\u5099\u4e2d\u5fc3", // EN: NEXUS - Device Center
@@ -2006,25 +2008,25 @@ window.NEXUS_LANG = {
     "NEXUS - Evden Uzakta": "NEXUS - \u9060\u96e2\u5bb6\u9109", // EN: NEXUS - Away from Home
     "NEXUS - Evden \u00c7\u0131k\u0131\u015f": "NEXUS - \u96e2\u958b\u5bb6", // EN: NEXUS - Leaving Home
     "NEXUS - Evden \u00c7\u0131k\u0131\u015f \u00d6zeti": "NEXUS - \u96e2\u5bb6\u7e3d\u7d50", // EN: NEXUS - Leaving Home Summary
-    "NEXUS - Eve Geldim": "Nexus-\u6211\u56de\u4f86\u4e86", // EN: NEXUS - I'm Home
+    "NEXUS - Eve Geldim": "NEXUS-我回來了", // EN: NEXUS - I'm Home
     "NEXUS - Film Modu": "NEXUS - \u96fb\u5f71\u6a21\u5f0f", // EN: NEXUS - Movie Mode
     "NEXUS - Gece G\u00fcvenli\u011fi": "NEXUS - \u591c\u9593\u5b89\u5168", // EN: NEXUS - Night Security
     "NEXUS - Gece Haz\u0131rl\u0131\u011f\u0131": "NEXUS - \u591c\u9593\u6e96\u5099", // EN: NEXUS - Night Preparation
     "NEXUS - Gizlilik Modu": "NEXUS - \u96b1\u79c1\u6a21\u5f0f", // EN: NEXUS - Privacy Mode
-    "NEXUS - G\u00fcnayd\u0131n": "Nexus - \u65e9\u5b89", // EN: NEXUS - Good Morning
+    "NEXUS - G\u00fcnayd\u0131n": "NEXUS - 早安", // EN: NEXUS - Good Morning
     "NEXUS - Hava Kalitesi": "NEXUS - \u7a7a\u6c23\u8cea\u91cf", // EN: NEXUS - Air Quality
     "NEXUS - Hesap ve G\u00fcvenlik": "NEXUS - \u5e33\u6236\u548c\u5b89\u5168", // EN: NEXUS - Account and Security
-    "NEXUS - Kameralar": "Nexus - \u76f8\u6a5f", // EN: NEXUS - Cameras
+    "NEXUS - Kameralar": "NEXUS - 相機", // EN: NEXUS - Cameras
     "NEXUS - Kart Ekle": "NEXUS - \u65b0\u589e\u5361", // EN: NEXUS - Add Card
     "NEXUS - Kontrol Panelleri": "NEXUS - \u63a7\u5236\u9762\u677f", // EN: NEXUS - Control Panels
     "NEXUS - Misafir Modu": "NEXUS - \u8a2a\u5ba2\u6a21\u5f0f", // EN: NEXUS - Guest Mode
-    "NEXUS - Oda Konforu": "Nexus - \u623f\u9593\u8212\u9069\u5ea6", // EN: NEXUS - Room Comfort
+    "NEXUS - Oda Konforu": "NEXUS - 房間舒適度", // EN: NEXUS - Room Comfort
     "NEXUS - Oda Sahneleri": "NEXUS - \u623f\u9593\u5834\u666f", // EN: NEXUS - Room Scenes
-    "NEXUS - Tara": "Nexus - \u6383\u63cf", // EN: NEXUS - Scan
+    "NEXUS - Tara": "NEXUS - 掃描", // EN: NEXUS - Scan
     "NEXUS - Temizlik Rutini": "NEXUS - \u65e5\u5e38\u6e05\u6f54", // EN: NEXUS - Cleaning Routine
     "NEXUS - Uyku Modu": "NEXUS - \u7761\u7720\u6a21\u5f0f", // EN: NEXUS - Sleep Mode
     "NEXUS - \u015eifremi Unuttum": "\u5fd8\u8a18\u5bc6\u78bc", // EN: NEXUS - Forgot Password
-    "NEXUS AI Asistan": "Nexus \u4eba\u5de5\u667a\u6167\u52a9\u624b", // EN: NEXUS AI Assistant
+    "NEXUS AI Asistan": "NEXUS 人工智慧助手", // EN: NEXUS AI Assistant
     "NEXUS AI Destek Asistan\u0131": "NEXUS \u4eba\u5de5\u667a\u6167\u652f\u63f4\u52a9\u7406", // EN: NEXUS AI Support Assistant
     "NEXUS AI G\u00f6r\u00fcn\u00fcm Modu": "NEXUS AI\u5916\u89c0\u6a21\u5f0f", // EN: NEXUS AI Appearance Mode
     "NEXUS AI Masa\u00fcst\u00fc": "NEXUS \u4eba\u5de5\u667a\u6167\u684c\u9762", // EN: NEXUS AI Desktop
@@ -2032,7 +2034,7 @@ window.NEXUS_LANG = {
     "NEXUS AI ak\u0131ll\u0131 ev kontrol\u00fc": "NEXUS AI\u667a\u6167\u5bb6\u5ead\u63a7\u5236", // EN: NEXUS AI smart home control
     "NEXUS AI al\u0131\u015fkanl\u0131klar\u0131n\u0131z\u0131 \u00f6\u011frenir ve evinizi size \u00f6zel m\u00fckemmel bir ya\u015fam alan\u0131na d\u00f6n\u00fc\u015ft\u00fcr\u00fcr.": "NEXUS AI \u6703\u5b78\u7fd2\u60a8\u7684\u7fd2\u6163\uff0c\u4e26\u5c07\u60a8\u7684\u5bb6\u8b8a\u6210\u5c08\u70ba\u60a8\u6253\u9020\u7684\u751f\u6d3b\u7a7a\u9593\u3002", // EN: NEXUS AI learns your habits and turns your home into a living space made just for you.
     "NEXUS AI ile her \u015feyi olu\u015fturun": "\u4f7f\u7528 NEXUS AI \u5275\u9020\u4efb\u4f55\u6771\u897f", // EN: Create anything with NEXUS AI
-    "NEXUS AI ile sohbet et": "\u8207 Nexus AI \u804a\u5929", // EN: Chat with NEXUS AI
+    "NEXUS AI ile sohbet et": "與 NEXUS AI 聊天", // EN: Chat with NEXUS AI
     "NEXUS AI ile yapt\u0131\u011f\u0131n\u0131z her g\u00f6r\u00fc\u015fme puan kullan\u0131r. Puanlar her g\u00fcn yenilenir.": "\u8207 NEXUS AI \u7684\u6bcf\u6b21\u5c0d\u8a71\u90fd\u9700\u8981\u7a4d\u5206\u3002\u7a4d\u5206\u6bcf\u5929\u66f4\u65b0\u3002", // EN: Each conversation with NEXUS AI uses points. Points renew every day.
     "NEXUS AI puanlar\u0131 nedir?": "\u4ec0\u9ebc\u662f NEXUS AI \u7a4d\u5206\uff1f", // EN: What are NEXUS AI points?
     "NEXUS AI puanlar\u0131n her g\u00fcn yenilenir; \u015fu an t\u00fcm \u00f6zellikler \u00fccretsiz.": "\u60a8\u7684 NEXUS AI \u7a4d\u5206\u6bcf\u5929\u90fd\u6703\u66f4\u65b0\uff1b\u73fe\u5728\u6240\u6709\u529f\u80fd\u90fd\u662f\u514d\u8cbb\u7684\u3002", // EN: Your NEXUS AI points renew every day; every feature is free right now.
@@ -2040,7 +2042,7 @@ window.NEXUS_LANG = {
     "Sor \u00b7 kontrol et": "\u8a62\u554f\u00b7\u63a7\u5236", // EN: Ask · control
     "NEXUS AI, masa\u00fcst\u00fc uygulamas\u0131nda": "NEXUS AI\uff0c\u5728\u684c\u9762\u61c9\u7528\u7a0b\u5f0f\u4e2d", // EN: NEXUS AI, in the desktop app
     "NEXUS Ailesine Kat\u0131l\u0131n": "\u52a0\u5165 NEXUS \u5927\u5bb6\u5ead", // EN: Join the NEXUS Family
-    "NEXUS Haz\u0131r": "Nexus \u5c31\u7dd2", // EN: NEXUS Ready
+    "NEXUS Haz\u0131r": "NEXUS 就緒", // EN: NEXUS Ready
     "NEXUS HomeKit K\u00f6pr\u00fcs\u00fc": "NEXUS HomeKit \u6a4b\u63a5\u5668", // EN: NEXUS HomeKit Bridge
     "NEXUS Y\u00f6nlendiriliyor...": "\u6b63\u5728\u91cd\u65b0\u5c0e\u5411\u81f3 NEXUS...", // EN: Redirecting to NEXUS...
     "NEXUS i\u00e7inde \"Bir Eve Kat\u0131l\" alan\u0131na bu kodu girerek kat\u0131labilirsin.": "\u60a8\u53ef\u4ee5\u900f\u904e\u5728 NEXUS \u5167\u7684\u300c\u52a0\u5165\u5bb6\u5ead\u300d\u4e2d\u8f38\u5165\u6b64\u4ee3\u78bc\u4f86\u52a0\u5165\u3002", // EN: You can join by entering this code in "Join a Home" inside NEXUS.
@@ -2048,18 +2050,18 @@ window.NEXUS_LANG = {
     "NEXUS yerel \u00f6ncelikli \u00e7al\u0131\u015f\u0131r: cihaz verilerin bu cihazda kal\u0131r, cihaz komutlar\u0131 do\u011frudan yerel a\u011fdan gider ve \u00fc\u00e7\u00fcnc\u00fc taraflarla payla\u015f\u0131lmaz.": "NEXUS \u662f\u672c\u5730\u512a\u5148\u7684\uff1a\u60a8\u7684\u8a2d\u5099\u8cc7\u6599\u4fdd\u7559\u5728\u8a72\u8a2d\u5099\u4e0a\uff0c\u8a2d\u5099\u547d\u4ee4\u76f4\u63a5\u900f\u904e\u60a8\u7684\u672c\u5730\u7db2\u8def\u50b3\u8f38\uff0c\u4e26\u4e14\u4e0d\u6703\u8207\u7b2c\u4e09\u65b9\u5171\u4eab\u4efb\u4f55\u5167\u5bb9\u3002", // EN: NEXUS is local-first: your device data stays on this device, device commands go straight over your local network, and nothing is shared with third parties.
     "NEXUS \u00b7 Giri\u015f Yap": "\u806f\u7d61\u65b9\u5f0f \u00b7 \u767b\u5165", // EN: NEXUS · Sign In
     "NEXUS \u2014 AI Enerji Tasarrufu": "NEXUS \u2014 \u4eba\u5de5\u667a\u6167\u7bc0\u80fd", // EN: NEXUS — AI Energy Saving
-    "NEXUS \u2014 Ak\u0131ll\u0131": "Nexus \u2014 \u667a\u80fd", // EN: NEXUS — Smart
+    "NEXUS \u2014 Ak\u0131ll\u0131": "NEXUS — 智能", // EN: NEXUS — Smart
     "NEXUS \u2014 Ak\u0131ll\u0131 Senaryolar": "NEXUS \u2014 \u667a\u6167\u5834\u666f", // EN: NEXUS — Smart Scenes
     "NEXUS \u2014 Ana Ekran": "NEXUS \u2014 \u4e3b\u87a2\u5e55", // EN: NEXUS — Home Screen
     "NEXUS \u2014 Cihaz\u0131 Se\u00e7": "NEXUS \u2014 \u9078\u64c7\u8a2d\u5099", // EN: NEXUS — Select Device
     "NEXUS \u2014 G\u00fcnl\u00fckler": "NEXUS \u2014 \u65e5\u8a8c", // EN: NEXUS — Logs
     "NEXUS \u2014 HomeKit Bilgileri": "NEXUS \u2014 HomeKit \u8a0a\u606f", // EN: NEXUS — HomeKit Info
-    "NEXUS \u2014 Ke\u015ffet": "Nexus \u2014 \u767c\u73fe", // EN: NEXUS — Discover
+    "NEXUS \u2014 Ke\u015ffet": "NEXUS — 發現", // EN: NEXUS — Discover
     "NEXUS \u2014 Konum Se\u00e7": "NEXUS \u2014 \u9078\u64c7\u4f4d\u7f6e", // EN: NEXUS — Choose Location
     "NEXUS \u2014 Kullan\u0131c\u0131 Bilgileri": "NEXUS \u2014 \u4f7f\u7528\u8005\u8cc7\u8a0a", // EN: NEXUS — User Information
     "NEXUS \u2014 Mesaj Merkezi": "NEXUS \u2014 \u8a0a\u606f\u4e2d\u5fc3", // EN: NEXUS — Message Center
     "NEXUS \u2014 NEXUS AI Masa\u00fcst\u00fc": "NEXUS \u2014 NEXUS \u4eba\u5de5\u667a\u6167\u684c\u9762", // EN: NEXUS — NEXUS AI Desktop
-    "NEXUS \u2014 Profil": "Nexus \u2014 \u7c21\u4ecb", // EN: NEXUS — Profile
+    "NEXUS \u2014 Profil": "NEXUS — 簡介", // EN: NEXUS — Profile
     "NEXUS \u2014 Program Ekle": "NEXUS \u2014 \u65b0\u589e\u6642\u9593\u8868", // EN: NEXUS — Add Schedule
     "NEXUS \u2014 Rahats\u0131z Etme": "NEXUS\uff0d\u8acb\u52ff\u6253\u64fe", // EN: NEXUS — Do Not Disturb
     "NEXUS \u2014 SSS ve Geri Bildirim": "NEXUS \u2014 \u5e38\u898b\u554f\u984c\u8207\u56de\u994b", // EN: NEXUS — FAQ and Feedback
@@ -2070,12 +2072,12 @@ window.NEXUS_LANG = {
     "NEXUS \u2014 \u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "NEXUS \u2014 \u7b2c\u4e09\u65b9\u8a2d\u5099\u8207\u670d\u52d9", // EN: NEXUS — Third-Party Devices and Services
     "NEXUS'u di\u011fer platformlara ba\u011flayarak cihazlar\u0131n\u0131 her yerden kontrol et.": "\u5c06 NEXUS \u8fde\u63a5\u5230\u5176\u4ed6\u5e73\u53f0\uff0c\u4ee5\u4fbf\u4ece\u4efb\u4f55\u5730\u65b9\u63a7\u5236\u60a8\u7684\u8bbe\u5907\u3002", // EN: Connect NEXUS to other platforms to control your devices from anywhere.
     "Bu hizmet ba\u011flant\u0131lar\u0131 hen\u00fcz kullan\u0131labilir de\u011fil. \u00dc\u00e7\u00fcnc\u00fc taraf cihazlar i\u00e7in Entegrasyonlar'dan Home Assistant'\u0131 kullanabilirsin.": "\u9019\u4e9b\u670d\u52d9\u9023\u7dda\u5c1a\u4e0d\u53ef\u7528\u3002\u5bf9\u4e8e\u7b2c\u4e09\u65b9\u8bbe\u5907\uff0c\u60a8\u53ef\u4ee5\u4f7f\u7528\u96c6\u6210\u4e2d\u7684 Home Assistant\u3002", // EN: These service connections are not available yet. For third-party devices, you can use Home Assistant from Integrations.
-    "NEXUS+ Ayl\u0131k": "Nexus+ \u6bcf\u6708", // EN: NEXUS+ Monthly
-    "NEXUS+ Y\u0131ll\u0131k": "Nexus+ \u6bcf\u5e74", // EN: NEXUS+ Yearly
+    "NEXUS+ Ayl\u0131k": "NEXUS+ 每月", // EN: NEXUS+ Monthly
+    "NEXUS+ Y\u0131ll\u0131k": "NEXUS+ 每年", // EN: NEXUS+ Yearly
     "NEXUS+ aboneli\u011fi ba\u015flat\u0131ld\u0131": "NEXUS+ \u8a02\u95b1\u958b\u59cb", // EN: NEXUS+ subscription started
     "NEXUS+ aboneli\u011fi iptal edildi": "NEXUS+ \u8a02\u95b1\u5df2\u53d6\u6d88", // EN: NEXUS+ subscription cancelled
     "NEXUS+ hen\u00fcz sat\u0131\u015fta de\u011fil. Cihaz ekleme, kontrol panelleri, senaryolar ve NEXUS AI \u015fu an tamamen \u00fccretsiz; abonelik a\u00e7\u0131ld\u0131\u011f\u0131nda buradan haber verece\u011fiz.": "NEXUS+ \u5c1a\u672a\u767c\u552e\u3002\u6dfb\u52a0\u8bbe\u5907\u3001\u573a\u666f\u548c NEXUS AI \u73b0\u5728\u5b8c\u5168\u514d\u8d39\uff1b\u5f53\u8ba2\u9605\u5f00\u653e\u65f6\uff0c\u6211\u4eec\u4f1a\u5728\u8fd9\u91cc\u901a\u77e5\u60a8\u3002", // EN: NEXUS+ isn't on sale yet. Adding devices, scenarios and NEXUS AI are completely free right now; we'll let you know here when subscriptions open.
-    "NEXUS+ yak\u0131nda": "Nexus+ \u5373\u5c07\u63a8\u51fa", // EN: NEXUS+ coming soon
+    "NEXUS+ yak\u0131nda": "NEXUS+ 即將推出", // EN: NEXUS+ coming soon
     "NEXUS, \u00e7er\u00e7eve i\u00e7indeki kodu otomatik alg\u0131lar ve e\u015fle\u015fmeyi ba\u015flat\u0131r.": "NEXUS \u6703\u81ea\u52d5\u5075\u6e2c\u6846\u67b6\u5167\u7684\u7a0b\u5f0f\u78bc\u4e26\u958b\u59cb\u914d\u5c0d\u3002", // EN: NEXUS detects the code inside the frame automatically and starts pairing.
     "NEXUS_CARD_CATALOG tan\u0131ml\u0131 de\u011fil. data.js y\u00fcklendi mi?": "NEXUS_CARD_CATALOG \u672a\u5b9a\u7fa9\u3002data.js \u8f09\u5165\u4e86\u55ce\uff1f", // EN: NEXUS_CARD_CATALOG is not defined. Was data.js loaded?
     "Nas\u0131l Kurulur?": "\u5982\u4f55\u8a2d\u5b9a", // EN: How to Set Up
@@ -2189,7 +2191,7 @@ window.NEXUS_LANG = {
     "Perde ve Panjur": "\u7a97\u7c3e\u548c\u767e\u8449\u7a97", // EN: Curtains and Shutters
     "Paket g\u00f6nderilemedi": "\u767c\u9001\u8cc7\u6599\u5305\u5931\u6557", // EN: Failed to send packet
     "Uyand\u0131rmaya haz\u0131r": "\u6e96\u5099\u597d\u9192\u4f86", // EN: Ready to wake
-    "Profil": "\u516c\u53f8\u7c21\u4ecb", // EN: Profile
+    "Profil": "個人資料", // EN: Profile
     "Profil Foto\u011fraf\u0131": "\u500b\u4eba\u8cc7\u6599\u7167\u7247", // EN: Profile Photo
     "Profil foto\u011fraf\u0131": "\u500b\u4eba\u8cc7\u6599\u7167\u7247", // EN: Profile photo
     "Profil foto\u011fraf\u0131 yok": "\u6c92\u6709\u500b\u4eba\u8cc7\u6599\u7167\u7247", // EN: No profile photo
@@ -2200,23 +2202,23 @@ window.NEXUS_LANG = {
     "Program Ekle": "\u65b0\u589e\u6642\u9593\u8868", // EN: Add Schedule
     "Program ekle": "\u65b0\u589e\u65e5\u7a0b", // EN: Add schedule
     "Projekt\u00f6r": "\u6295\u5f71\u5100", // EN: Projector
-    "Pt": "\u83ab", // EN: Mo
-    "Pz": "\u8607", // EN: Su
+    "Pt": "一", // EN: Mo
+    "Pz": "日", // EN: Su
     "QR Kod": "QR \u5716\u78bc", // EN: QR Code
     "QR Kodu Haz\u0131r": "QR \u5716\u78bc\u5c31\u7dd2", // EN: QR Code Ready
-    "QR bulunamad\u0131ysa manuel ekleyin.": "\u5982\u679c\u6c92\u6709\u627e\u5230\u4e8c\u7dad\u78bc\uff0c\u8acb\u624b\u52d5\u65b0\u589e\u3002", // EN: If no QR was found, add it manually.
+    "QR bulunamad\u0131ysa manuel ekleyin.": "如果找不到 QR Code，請手動新增。", // EN: If no QR was found, add it manually.
     "QR ile Cihaz Kurulumu": "\u4f7f\u7528 QR \u9032\u884c\u8a2d\u5099\u8a2d\u7f6e", // EN: Device Setup with QR
-    "QR ile ekle": "\u900f\u904e\u4e8c\u7dad\u78bc\u6dfb\u52a0", // EN: Add with QR
-    "QR kodunu tarat\u0131n veya kurulum kodunu girin.": "\u6383\u63cf\u4e8c\u7dad\u78bc\u6216\u8f38\u5165\u8a2d\u5b9a\u78bc\u3002", // EN: Scan the QR code or enter the setup code.
-    "QR kodunu \u00e7er\u00e7evenin i\u00e7ine hizalay\u0131n.": "\u5c07\u4e8c\u7dad\u78bc\u5c0d\u9f4a\u6846\u67b6\u5167\u3002", // EN: Align the QR code inside the frame.
-    "QR okunamazsa, a\u015fa\u011f\u0131daki manuel ekleme se\u00e7ene\u011fiyle kodu elle girin.": "\u5982\u679c\u7121\u6cd5\u8b80\u53d6\u4e8c\u7dad\u78bc\uff0c\u8acb\u4f7f\u7528\u4e0b\u9762\u7684\u624b\u52d5\u9078\u9805\u624b\u52d5\u8f38\u5165\u4ee3\u78bc\u3002", // EN: If the QR can't be read, enter the code manually with the manual option below.
-    "QR tarama, kurulum kodu ve manuel katalog ile cihazlar\u0131n\u0131 ger\u00e7ek ak\u0131\u015f \u00fczerinden ekleyebilirsin.": "\u60a8\u53ef\u4ee5\u900f\u904e\u81ea\u52d5\u6383\u63cf\u3001\u4e8c\u7dad\u78bc\u3001\u8a2d\u5b9a\u4ee3\u78bc\u6216\u624b\u52d5\u76ee\u9304\u4f86\u65b0\u589e\u8a2d\u5099\u3002", // EN: You can add your devices by automatic scan, QR code, setup code or the manual catalog.
-    "Rahats\u0131z Etme": "\u8acb\u52ff\u6253\u64fe", // EN: Do Not Disturb
-    "Rahats\u0131z Etme Program\u0131": "\u8acb\u52ff\u6253\u64fe\u6642\u9593\u8868", // EN: Do Not Disturb Schedule
-    "Rahats\u0131z Etme Takvimi": "\u8acb\u52ff\u6253\u64fe\u6642\u9593\u8868", // EN: Do Not Disturb Schedule
-    "Rahats\u0131z Etme aktif edilecek": "\u8acb\u52ff\u6253\u64fe\u5c07\u958b\u555f", // EN: Do Not Disturb will be turned on
-    "Rahats\u0131z etme modu a\u00e7\u0131ld\u0131": "\u8acb\u52ff\u6253\u64fe\u5df2\u958b\u555f", // EN: Do not disturb turned on
-    "Rahats\u0131z etme modu kapat\u0131ld\u0131": "\u8acb\u52ff\u6253\u64fe\u5df2\u95dc\u9589", // EN: Do not disturb turned off
+    "QR ile ekle": "用 QR 新增", // EN: Add with QR
+    "QR kodunu tarat\u0131n veya kurulum kodunu girin.": "掃描 QR Code 或輸入設定碼。", // EN: Scan the QR code or enter the setup code.
+    "QR kodunu \u00e7er\u00e7evenin i\u00e7ine hizalay\u0131n.": "將 QR Code 對準框內。", // EN: Align the QR code inside the frame.
+    "QR okunamazsa, a\u015fa\u011f\u0131daki manuel ekleme se\u00e7ene\u011fiyle kodu elle girin.": "如果無法讀取 QR Code，請用下方手動方式輸入代碼。", // EN: If the QR can't be read, enter the code manually with the manual option below.
+    "QR tarama, kurulum kodu ve manuel katalog ile cihazlar\u0131n\u0131 ger\u00e7ek ak\u0131\u015f \u00fczerinden ekleyebilirsin.": "", // EN: You can add your devices by automatic scan, QR code, setup code or the manual catalog.
+    "Rahats\u0131z Etme": "勿擾", // EN: Do Not Disturb
+    "Rahats\u0131z Etme Program\u0131": "勿擾排程", // EN: Do Not Disturb Schedule
+    "Rahats\u0131z Etme Takvimi": "勿擾排程", // EN: Do Not Disturb Schedule
+    "Rahats\u0131z Etme aktif edilecek": "", // EN: Do Not Disturb will be turned on
+    "Rahats\u0131z etme modu a\u00e7\u0131ld\u0131": "勿擾已開啟", // EN: Do not disturb turned on
+    "Rahats\u0131z etme modu kapat\u0131ld\u0131": "勿擾已關閉", // EN: Do not disturb turned off
     "Renk": "\u984f\u8272", // EN: Color
     "Renk S\u0131cakl\u0131\u011f\u0131": "\u8272\u6eab", // EN: Color Temperature
     "Renk ekle": "\u6dfb\u52a0\u984f\u8272", // EN: Add color
@@ -2484,7 +2486,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "\u9069\u7528\u65bc\u6240\u6709 NEXUS \u8a2d\u5099", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "\u6240\u6709\u76f8\u5bb9\u8a2d\u5099", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "\u900f\u904e\u8a9e\u97f3\u6216\u81ea\u52d5\u5834\u666f\u5f9e\u4e00\u8655\u7ba1\u7406\u60a8\u7684\u6240\u6709\u88dd\u7f6e\u3002", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "\u5efa\u7acb\u4e00\u500b\u667a\u6167\u7167\u660e\u9762\u677f\uff0c\u53ef\u4ee5\u9010\u500b\u623f\u9593\u63a7\u5236\u6574\u500b\u5bb6\u5ead\u3002\u5305\u62ec\u6bcf\u500b\u623f\u9593\u7684\u958b/\u95dc\u3001\u4eae\u5ea6\u548c\u8272\u6eab\u63a7\u5236\u3002\u65b0\u589e\u5373\u7528\u578b\u5feb\u901f\u767e\u5206\u6bd4\u548c\u6240\u6709\u958b\u555f/\u6240\u6709\u95dc\u9589\u64cd\u4f5c\u3002", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "\u5efa\u7acb\u4e00\u500b\u667a\u6167\u7167\u660e\u9762\u677f\uff0c\u53ef\u4ee5\u9010\u500b\u623f\u9593\u63a7\u5236\u6574\u500b\u5bb6\u5ead\u3002\u5305\u62ec\u6bcf\u500b\u623f\u9593\u7684\u958b/\u95dc\u3001\u4eae\u5ea6\u548c\u8272\u6eab\u63a7\u5236\u3002\u65b0\u589e\u5373\u7528\u578b\u5feb\u901f\u767e\u5206\u6bd4\u548c\u6240\u6709\u958b\u555f/\u6240\u6709\u95dc\u9589\u64cd\u4f5c\u3002", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "\u6240\u6709\u96b1\u79c1\u4fdd\u8b77\u5747\u5df2\u95dc\u9589\u3002", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "\u6240\u6709\u76f8\u6a5f", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "\u6240\u6709\u9580\u90fd\u6253\u958b", // EN: All doors open
@@ -2731,7 +2733,7 @@ window.NEXUS_LANG = {
     "hue: k\u00f6pr\u00fc de\u011fil": "\u8272\u8abf\uff1a\u4e0d\u662f\u6a4b\u6a11", // EN: hue: not a bridge
     "hue: yetki yok": "\u8272\u8abf\uff1a\u672a\u7d93\u6388\u6b0a", // EN: hue: unauthorized
     "iPhone'daki m\u00fczi\u011fi HomePod'a ta\u015f\u0131": "\u5c07\u97f3\u6a02\u5f9e iPhone \u8f49\u79fb\u5230 HomePod", // EN: Move music from iPhone to HomePod
-    "i\u00e7in NEXUS daveti": "Nexus \u9080\u8acb", // EN: NEXUS invite for
+    "i\u00e7in NEXUS daveti": "NEXUS 邀請", // EN: NEXUS invite for
     "i\u00e7in yapay zeka ile olu\u015ftur:": "\u4f7f\u7528 AI \u5275\u5efa\uff1a", // EN: create with AI for:
     "kald\u0131": "\u5de6", // EN: left
     "kap\u0131": "\u9580", // EN: door
@@ -3105,7 +3107,7 @@ window.NEXUS_LANG = {
     "Yenilemek i\u00e7in b\u0131rak\u0131n": "\u91cb\u653e\u91cd\u65b0\u6574\u7406", // EN: Release to refresh
     "Yenileniyor\u2026": "\u6e05\u723d\u2026", // EN: Refreshing…
     "Yenilendi": "\u7165\u7136\u4e00\u65b0", // EN: Refreshed
-    "NEXUS Kullan\u0131c\u0131s\u0131": "\u806f\u7d50\u7528\u6236", // EN: NEXUS User
+    "NEXUS Kullan\u0131c\u0131s\u0131": "NEXUS用戶", // EN: NEXUS User
     "NEXUS ana sayfa": "\u806f\u7d61\u4e3b\u9801", // EN: NEXUS home
     "Ana men\u00fc": "\u4e3b\u9078\u55ae", // EN: Main menu
     "Temay\u0131 de\u011fi\u015ftir": "\u66f4\u6539\u4e3b\u984c", // EN: Change theme
@@ -3355,7 +3357,7 @@ window.NEXUS_LANG = {
     " - silent - no vibration": "- \u975c\u97f3 - \u7121\u632f\u52d5", // EN: - silent - no vibration
     " - silent": "- \u6c89\u9ed8", // EN: - silent
     " - no vibration": "- \u7121\u632f\u52d5", // EN: - no vibration
-    "NEXUS {0}{1}": "\u806f\u7d50{0}{1}", // EN: NEXUS {0}{1}
+    "NEXUS {0}{1}": "NEXUS{0}{1}", // EN: NEXUS {0}{1}
     "Smart home events and alerts": "\u667a\u6167\u5bb6\u5ead\u4e8b\u4ef6\u548c\u8b66\u5831", // EN: Smart home events and alerts
     "NEXUS Alert": "\u806f\u7e6b\u8b66\u5831", // EN: NEXUS Alert
     "Test notification": "\u6e2c\u8a66\u901a\u77e5", // EN: Test notification
@@ -3373,6 +3375,1152 @@ window.NEXUS_LANG = {
     "Daily reset": "\u6bcf\u65e5\u91cd\u7f6e", // EN: Daily reset
     "Monthly allowance used up; resets next month": "\u6bcf\u6708\u6d25\u8cbc\u7528\u5b8c\uff1b\u4e0b\u500b\u6708\u91cd\u7f6e", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "\u6bcf\u65e5\u6d25\u8cbc\u7528\u5b8c\uff1b\u660e\u5929\u91cd\u7f6e", // EN: Daily allowance used up; resets tomorrow
+    "Gizlilik modu açılır": "隱私模式已開啟", // EN: Privacy mode on
+    "Gizlilik modu kapanır": "隱私模式已關閉", // EN: Privacy mode off
+    "Temizliğe başlar": "開始清掃", // EN: Starts cleaning
+    "Temiz Hava": "潔淨空氣", // EN: Clean Air
+    "Cihaz bilgileri ve ayarlar": "裝置資訊與設定", // EN: Device info and settings
+    "Aile Sohbeti": "家庭聊天", // EN: Family Chat
+    "Gece kontrol rutini": "夜間檢查流程", // EN: Night check routine
+    "Home Assistant Hava Temizleyici": "Home Assistant 空氣清淨機", // EN: Home Assistant Air Purifier
+    "QR Kodunu Tara": "掃描 QR Code", // EN: Scan QR Code
+    "Zaman": "時間", // EN: Time
+    "Şarj istasyonuna döner": "返回充電座", // EN: Returns to the dock
+    "Eşleşmiş robot süpürgelerin temizliğe çıkar.": "已配對的掃地機器人開始清掃。", // EN: Your paired robot vacuums start cleaning.
+    "NEXUS AI Yanıt Hakkı": "NEXUS AI 回覆額度", // EN: NEXUS AI Reply Allowance
+    "NEXUS AI yanıt hakkı nedir?": "什麼是 NEXUS AI 回覆額度？", // EN: What is the NEXUS AI reply allowance?
+    "NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.": "每次與 NEXUS AI 對話消耗 1 次回覆。免費的每日回覆每天重置。", // EN: Each NEXUS AI conversation uses 1 reply. Free daily replies reset every day.
+    "Sahneler": "情境", // EN: Scenes
+    "Temizlik Sahnesi": "清掃情境", // EN: Cleaning Scene
+    "Hesap ve Cihaz": "帳戶與裝置", // EN: Account & Devices
+    "Yapay Zeka": "AI", // EN: AI
+    "Görünüm ve Ses": "外觀與聲音", // EN: Appearance & Sound
+    "Yedek ve Sistem": "備份與系統", // EN: Backup & System
+    "Kanallar": "管道", // EN: Channels
+    "Örnek Evi İncele (Demo)": "瀏覽範例住家（示範）", // EN: Explore Sample Home (Demo)
+    "Geçici Rahatsız Etme modunu aç": "開啟臨時勿擾", // EN: Open temporary Do Not Disturb
+    "Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.": "新增裝置後，更新檢查會顯示在這裡。", // EN: Update checks appear here once you add a device.
+    "Ev halkın için ortak plan": "全家共享方案", // EN: Shared plan for your household
+    "7 gün deneme": "7 天試用", // EN: 7-day trial
+    "NEXUS+'taki her şey ve ortak AI yanıt havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.": "包含 NEXUS+ 全部功能，並提供共享 AI 回覆額度。家庭成員、權限和家庭聊天本來就免費。", // EN: Everything in NEXUS+ plus a shared AI reply pool. Household members, permissions, and family chat are already free.
+    "Evini akıllı hale getir": "讓你的家更聰明", // EN: Make your home smart
+    "İlk cihazını ekle; ışık, priz ve klimanı tek yerden yönet.": "新增第一台裝置，在同一處控制燈光、插座和冷氣。", // EN: Add your first device; control lights, plugs and AC in one place.
+    "İlk cihazını ekle": "新增第一台裝置", // EN: Add your first device
+    "Home Assistant ile bağla": "連接 Home Assistant", // EN: Connect with Home Assistant
+    "Anlık tüketim": "即時用電", // EN: Live usage
+    "Günlük kWh": "每日度數", // EN: Daily kWh
+    "Haftalık trend": "每週趨勢", // EN: Weekly trend
+    "Henüz cihaz eklenmedi": "尚未新增裝置", // EN: No devices added yet
+    "Evde açık cihaz var": "家中有裝置開著", // EN: Devices are on at home
+    "Tüm cihazlar kapalı": "所有裝置已關閉", // EN: All devices are off
+    "Ev Panosu seni bekliyor": "家庭看板等著你", // EN: Your Home Board is waiting
+    "Aile ve ev halkıyla notlarını, alışveriş listelerini ve yapılacakları paylaş.": "與家人分享便條、購物清單和待辦事項。", // EN: Share notes, shopping lists and to-dos with your household.
+    "Notlar ev üyelerinin hepsinde anında görünür.": "便條會立即出現在每位成員那裡。", // EN: Notes appear instantly for every household member.
+    "Yapılacakları tamamlayınca herkes görür.": "待辦完成時大家都看得到。", // EN: Everyone sees when a to-do is done.
+    "Hesabınla her cihazdan aynı panoya ulaşırsın.": "登入帳戶後，任何裝置都能看到同一個看板。", // EN: With your account you reach the same board from any device.
+    "Aile Sohbeti seni bekliyor": "家庭聊天等著你", // EN: Your Family Chat is waiting
+    "Ev üyelerinle şifreli mesajlaş, haftalık özeti gör.": "與家人加密聊天並查看每週摘要。", // EN: Chat encrypted with your household and see the weekly summary.
+    "Mesajlar tüm ev üyelerine anında ulaşır.": "訊息會立即送達所有成員。", // EN: Messages reach all household members instantly.
+    "Hesabınla her cihazdan aynı sohbeti açarsın.": "登入帳戶後，任何裝置都能開啟同一個聊天。", // EN: With your account you open the same chat on any device.
+    "Hesabını güvenceye al": "保護你的帳戶", // EN: Secure your account
+    "Oturum açınca şunları yönetebilirsin:": "登入後你可以：", // EN: Once signed in you can:
+    "Şifreni ve e-postanı güncelle": "修改密碼和電子郵件", // EN: Update your password and email
+    "İki adımlı doğrulamayı aç": "開啟兩步驟驗證", // EN: Turn on two-factor authentication
+    "Açık oturumları ve güvenilir cihazları gör": "查看使用中的工作階段和受信任裝置", // EN: See active sessions and trusted devices
+    "Hoş geldin! 👋": "歡迎！👋", // EN: Welcome! 👋
+    "Hesap oluşturursan cihazların, sahnelerin ve ev ayarların güvende kalır ve her cihazında seninle olur.": "有了帳戶，裝置、情境和住家設定會安全保存，並跟著你跨裝置使用。", // EN: With an account your devices, scenes and home settings stay safe and follow you on every device.
+    "Ücretsiz": "免費", // EN: Free
+    "Home Assistant ile Bağlan": "使用 Home Assistant 連接", // EN: Connect with Home Assistant
+    "Kendi sunucundaki cihazları ücretsiz ekle ve yerel ağda kontrol et.": "免費新增你自己伺服器上的裝置，並在區域網路內控制。", // EN: Add devices from your own server for free and control them on your local network.
+    "Home Assistant adresi": "Home Assistant 位址", // EN: Home Assistant address
+    "Home Assistant erişim jetonu": "Home Assistant 存取權杖", // EN: Home Assistant access token
+    "Home Assistant'a Bağlan": "連接到 Home Assistant", // EN: Connect to Home Assistant
+    "Oturum aç": "登入", // EN: Sign in
+    "Hesap Oluştur": "建立帳戶", // EN: Create Account
+    "Kaydırma Çubukları": "捲軸", // EN: Scrollbars
+    "Sohbet mesajı": "聊天訊息", // EN: Chat message
+    "Sesli yanıt": "語音回覆", // EN: Spoken replies
+    "Oturumun süresi dolmuş. Yeniden giriş yapıp tekrar dene.": "工作階段已過期。請重新登入後再試。", // EN: Your session has expired. Sign in again and retry.
+    "Hesap silinemedi. Bağlantını kontrol edip tekrar dene.": "無法刪除帳戶。請檢查網路後再試。", // EN: The account could not be deleted. Check your connection and retry.
+    "Hesap silinemedi. Lütfen biraz sonra tekrar dene.": "無法刪除帳戶。請稍後再試。", // EN: The account could not be deleted. Please try again later.
+    "Önce oluşturduğun aile evini sil veya sahipliğini devret, sonra tekrar dene.": "請先刪除你建立的住家或轉讓擁有權，然後再試。", // EN: Delete the family home you created or transfer its ownership, then try again.
+    "Cihaz ve Bağlantı": "裝置與連線", // EN: Devices & Connection
+    "Uygulamalar": "應用程式", // EN: Apps
+    "Cihaz Kataloğu": "裝置目錄", // EN: Device Catalog
+    "NEXUS - Cihaz Kataloğu": "NEXUS - 裝置目錄", // EN: NEXUS - Device Catalog
+    "Asistan Ayarları": "助理設定", // EN: Assistant Settings
+    "NEXUS — Asistan Ayarları": "NEXUS — 助理設定", // EN: NEXUS — Assistant Settings
+    "Ayda 2.000 NEXUS AI yanıtı": "每月 2,000 次 NEXUS AI 回覆", // EN: 2,000 NEXUS AI replies a month
+    "Bugün henüz bir olay yok. Senaryo, otomasyon ve cihaz olayları gerçekleştikçe burada görünür.": "今天還沒有事件。情境、自動化和裝置事件會顯示在這裡。", // EN: No events yet today. Scene, automation and device events will appear here as they happen.
+    "Gerekli": "必填", // EN: Required
+    "Yıllık: dahil": "年繳：已包含", // EN: Annual: included
+    "Aylık: dahil": "月繳：已包含", // EN: Monthly: included
+    "3 gün": "3 天", // EN: 3 days
+    "Henüz çalıştırılmadı": "尚未執行", // EN: Not run yet
+    "Başlatma": "啟動", // EN: Start
+    "Bu sayfadan ya da NEXUS AI'dan": "透過此頁面或 NEXUS AI", // EN: From this page or NEXUS AI
+    "Son çalışma": "上次執行", // EN: Last run
+    "Ağı tara": "掃描網路", // EN: Scan network
+    "Otomatik bul": "自動尋找", // EN: Find automatically
+    "Kamerayla": "用相機", // EN: With camera
+    "Telefonla tara": "用手機掃描", // EN: Scan with phone
+    "Telefon numarası": "電話號碼", // EN: Phone number
+    "Elle gir": "手動輸入", // EN: Enter manually
+    "Kategoriler": "分類", // EN: Categories
+    "Işıklar": "燈光", // EN: Lights
+    "Işıkları kapat": "關燈", // EN: Turn off the lights
+    "Klimayı 21°C yap": "把冷氣調到 21°C", // EN: Set the AC to 21°C
+    "Perdeleri kapat": "拉上窗簾", // EN: Close the curtains
+    "Akşam 7'de salon ışıklarını aç": "晚上 7 點開客廳的燈", // EN: Turn on the living room lights at 7 pm
+    "Tamam, her akşam 19:00'da açacağım.": "好的，我會在每天 19:00 開啟。", // EN: Sure, I'll turn them on every evening at 19:00.
+    "Sürüm bilgisi yok": "無版本資訊", // EN: No version info
+    "Sürüm bilgisi yalnızca destekleyen cihazlardan okunur; diğerlerinde güncellemeyi cihazın kendi uygulaması yapar.": "僅從支援的裝置讀取版本資訊；其他裝置透過其專屬應用程式更新。", // EN: Version info is read only from devices that support it; for the others, updates are handled by the device's own app.
+    "Oturum açık değil: evler yalnızca bu cihazda.": "未登入：住家僅保存在此裝置。", // EN: Not signed in: homes are kept on this device only.
+    "İzin ver": "允許", // EN: Allow
+    "Kod gir": "輸入代碼", // EN: Enter code
+    "Albümden": "從相簿", // EN: From album
+    "Kodu kopyaladıysan yapıştırabilirsin; boşluk ve tireler yok sayılır.": "可以貼上複製的代碼；空格和連字號會被忽略。", // EN: You can paste a copied code; spaces and dashes are ignored.
+    "Henüz ölçüm yok": "尚無讀數", // EN: No readings yet
+    "Güç ölçen bir priz ya da sayaç eklediğinde anlık tüketim ve geçmiş burada görünür.": "新增具功率量測的插座或電表後，這裡會顯示即時用電與歷史。", // EN: Once you add a power-metering plug or meter, live consumption and history appear here.
+    "Özet": "摘要", // EN: Summary
+    "Seçili:": "已選：", // EN: Selected:
+    "Hedef": "目標", // EN: Target
+    "Işıklar açık": "燈已開", // EN: Lights on
+    "Işıklar kapalı": "燈已關", // EN: Lights off
+    "Bugün {0}/{1} yanıt kaldı": "今天剩餘 {0}/{1} 次回覆", // EN: {0}/{1} replies left today
+    "Bu ay {0}/{1} yanıt kaldı": "本月剩餘 {0}/{1} 次回覆", // EN: {0}/{1} replies left this month
+    "Canlı görüntü cihaz uygulamasında": "即時畫面請在裝置專屬應用程式中查看", // EN: Live view is in the device's own app
+    "Yönet": "管理", // EN: Manage
+    "Ne yapacak": "將執行的動作", // EN: What it will do
+    "Endişelenme, hesabını kurtarmana yardımcı olacağız. E-posta adresine bir sıfırlama bağlantısı gönderelim.": "別擔心，我們會幫你找回帳戶。重設連結會寄到你的電子郵件。", // EN: Don't worry, we'll help you recover your account. We'll send a reset link to your email address.
+    "Şifre tekrarı": "確認密碼", // EN: Confirm password
+    "Misafire geçici erişim verince misafir modu burada hazırlanır.": "授予訪客臨時存取權後，在此設定訪客模式。", // EN: Guest mode is set up here once you give a guest temporary access.
+    "Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.": "裝置、能源和方案事件會在發生時列在這裡。", // EN: Device, energy and plan events are listed here as they happen.
+    "Aç / Kapat": "開 / 關", // EN: Turn on / off
+    "Listeye ekle": "加入清單", // EN: Add to list
+    "Bu ağda desteklenen cihaz bulunamadı. Aynı Wi-Fi'da olduğunu kontrol et ya da QR / katalog ile ekle.": "此網路中找不到支援的裝置。請確認它連接同一 Wi-Fi，或透過 QR／目錄新增。", // EN: No supported device was found on this network. Check that it's on the same Wi-Fi, or add it via QR / catalog.
+    "Ev adı": "住家名稱", // EN: Home name
+    "Keşfet'te ara": "在「探索」中搜尋", // EN: Search Discover
+    "Bu aramayla eşleşen özellik bulunamadı.": "找不到符合的功能。", // EN: No matching features found.
+    "Klima ve ısıtma ayarlarını oda bazlı tek konfor panelinde yönet.": "在同一面板逐一房間管理冷氣和暖氣。", // EN: Manage air conditioning and heating room by room in one comfort panel.
+    "Hava temizleme cihazını, nem dengesini ve ortam kalitesini izle.": "監控空氣清淨機、濕度與空氣品質。", // EN: Monitor your air purifier, humidity balance, and ambient air quality.
+    "Gece bekleme tüketimini kesen otomatik tasarruf kurallarını yönet.": "管理可減少夜間待機耗電的自動節能規則。", // EN: Manage automatic saving rules that cut standby usage at night.
+    "Yerel Ağ İpuçları": "區域網路提示", // EN: Local Network Tips
+    "• Cihazların bu cihazla aynı Wi-Fi ağında olmalıdır.": "• 裝置必須與本裝置連接同一 Wi-Fi。", // EN: • Your devices must be on the same Wi-Fi network as this device.
+    "• Komutlar buluta gitmeden doğrudan yerel ağda çalışır.": "• 指令直接透過區域網路執行，不經雲端。", // EN: • Commands run directly on your local network without going through the cloud.
+    "• Ev dışından erişim için Uzak erişim adresi ekleyebilirsin.": "• 若要在外存取，可新增遠端存取位址。", // EN: • You can add a Remote access address for access outside your home.
+    "LED Şerit": "LED 燈帶", // EN: LED Strip
+    "Desteklenen Aydınlatma Sahneleri": "支援的燈光情境", // EN: Supported Lighting Scenes
+    "Cihaz Olayları": "裝置事件", // EN: Device Events
+    "Açma, kapatma ve durum kayıtları": "用電與狀態紀錄", // EN: Power and status records
+    "Kilit, sensör ve koruma uyarıları": "門鎖、感測器與防護提醒", // EN: Lock, sensor, and protection alerts
+    "Çalışan sahne ve plan geçmişi": "情境與排程執行紀錄", // EN: Scene and schedule run history
+    "Yerel Öncelikli Bağlantı": "本地優先連線", // EN: Local-First Connection
+    "Home Assistant ve yerel ağ cihazları ek bir bulut aracısına gerek kalmadan doğrudan ev ağından ücretsiz yönetilir.": "Home Assistant 和區域網路裝置直接在家中網路免費管理，不需額外雲端中介。", // EN: Home Assistant and local network devices are managed free directly on your home network without an extra cloud intermediary.
+    "Her oda için tek dokunuşla çalışan hazır ışık ve ortam sahnelerini aç.": "一鍵為每個房間開啟現成的燈光氛圍情境。", // EN: Open ready-made lighting and ambiance scenes for every room in one tap.
+    "Şüpheli hareket ve güvenlik durumları için akıllı koruma ayarlarını yönet.": "管理異常活動與安全提醒的防護設定。", // EN: Manage smart protection settings for unusual activity and security alerts.
+    "Hesap Güvenliği": "帳戶安全", // EN: Account Security
+    "İki adımlı doğrulama, aktif oturumlar ve erişim ayarlarını kontrol et.": "檢查兩步驟驗證、工作階段和存取設定。", // EN: Review two-factor authentication, active sessions, and access settings.
+    "Tüm sensör verilerini birleştirip evinin genel sağlık raporunu sunar.": "將所有感測器讀數彙整為住家健康摘要。", // EN: Combines all sensor readings into an overall health summary for your home.
+    "Ev Haritası": "住家地圖", // EN: Home Map
+    "Güvenlik Araçları": "安全工具", // EN: Security Tools
+    "Tarama Durumu": "掃描狀態", // EN: Scan Status
+    "Ortam Ölçümleri": "環境讀數", // EN: Ambient Readings
+    "Gece kilitleme akışı": "夜間上鎖流程", // EN: Night lock routine
+    "Canlı durum ve gizlilik": "即時狀態與隱私", // EN: Live status and privacy
+    "Tek dokunuşla kapat": "一鍵關閉", // EN: Turn off in one tap
+    "Tüm olay geçmişi": "完整事件紀錄", // EN: Full event history
+    "Sağlıklı Ev Rehberi": "健康居家指南", // EN: Healthy Home Guide
+    "İdeal Sıcaklık": "理想溫度", // EN: Ideal Temperature
+    "Oturma alanları için 20–24°C, uyku odaları için 18–20°C önerilir.": "建議客廳 20–24°C，臥室 18–20°C。", // EN: 20–24°C is recommended for living areas and 18–20°C for bedrooms.
+    "İdeal Nem": "理想濕度", // EN: Ideal Humidity
+    "Konforlu ve sağlıklı solunum için %40–%60 arası denge idealdir.": "40–60% 的濕度最舒適健康。", // EN: 40–60% humidity is ideal for comfortable and healthy breathing.
+    "50 AQI altı iyi seviyedir; değer yükseldiğinde ortamı havalandır.": "AQI 低於 50 為良好；讀數升高時請通風。", // EN: Below 50 AQI is good; ventilate the room when readings rise.
+    "Klima ve ısıtma ayarlarını yönet": "管理冷氣和暖氣", // EN: Manage air conditioning and heating
+    "Genel sensör raporunu görüntüle": "查看感測器總報告", // EN: View overall sensor report
+    "Yardım ve Kısayollar": "說明與捷徑", // EN: Help & Shortcuts
+    "NEXUS+ Avantajları": "NEXUS+ 權益", // EN: NEXUS+ Benefits
+    "Plan özelliklerini incele": "查看方案功能", // EN: Explore plan features
+    "Ödeme ve Abonelik Desteği": "帳單與訂閱說明", // EN: Billing & Subscription Help
+    "Sıkça sorulan sorular": "常見問題", // EN: Frequently asked questions
+    "Güvenli Güncelleme İpuçları": "安全更新提示", // EN: Safe Update Tips
+    "Cihazların bu cihazla aynı Wi-Fi ağında olmalı.": "裝置必須與本裝置連接同一 Wi-Fi。", // EN: Your devices must be on the same Wi-Fi network as this device.
+    "Güncelleme sırasında cihazın elektriğini kapatma.": "更新期間請勿斷電。", // EN: Do not turn off device power during an update.
+    "Ev Ağı durumunu kontrol et": "檢查家庭網路狀態", // EN: Check Home Network status
+    "Günlük raporlar, enerji ve AI önerileri sessize alınır.": "每日報告、能源和 AI 建議已靜音。", // EN: Daily reports, energy, and AI suggestions are muted.
+    "Tüm uyarılar uygulama içinde birikmeye devam eder.": "提醒仍會在應用程式內累積。", // EN: All alerts continue to accumulate inside the app.
+    "Süre bitince bildirimler otomatik olarak normale döner.": "時間到後通知自動恢復。", // EN: Notifications return to normal automatically when time is up.
+    "Anlık Bildirimler ayarlarına git →": "前往即時通知 →", // EN: Go to Instant Notifications →
+    "Uyumlu Kamera Ekleme": "新增相容攝影機", // EN: Adding Compatible Cameras
+    "Aynı Wi-Fi ağındaki desteklenen kameraları Cihaz Ekle bölümünden tanımlayabilirsin.": "可透過「新增裝置」加入同一 Wi-Fi 上支援的攝影機。", // EN: You can add supported cameras on the same Wi-Fi network from Add Device.
+    "Evdeyken kameralarını tek yerden kapatıp açabilirsin; canlı akış her zaman cihazın uygulamasında kalır.": "在同一處開關攝影機；即時畫面仍在攝影機專屬應用程式中。", // EN: Turn cameras on or off from one place when you're home; live streams stay in the camera's own app.
+    "Hesap Kısayolları": "帳戶捷徑", // EN: Account Shortcuts
+    "Uygulama Ayarları": "應用程式設定", // EN: App Settings
+    "Hızlı Rutinler": "快速日常", // EN: Quick Routines
+    "Sabah açılış akışı": "早晨流程", // EN: Morning start routine
+    "Tasarruf zamanlamaları": "節能排程", // EN: Saving schedules
+    "Zamanlamalar uygulama açıkken veya arka planda çalışırken otomatik olarak devreye girer.": "應用程式開啟或在背景執行時，排程會自動執行。", // EN: Schedules run automatically while the app is open or running in the background.
+    "Abonelik durumunu yönet": "管理訂閱", // EN: Manage your subscription
+    "NEXUS+ Planları": "NEXUS+ 方案", // EN: NEXUS+ Plans
+    "Özellikleri ve seçenekleri gör": "查看功能與選項", // EN: Explore features and options
+    "Program İpuçları": "排程提示", // EN: Schedule Tips
+    "Gece saatleri için hafta içi veya her gün tekrar seçeneğini kullanabilirsin.": "跨夜排程請使用平日或每日重複。", // EN: Use weekday or daily repeat for overnight schedules.
+    "Seçili saatlerde gelen bildirimler uygulama içinde saklanır.": "排程時段內的通知會保存在應用程式中。", // EN: Notifications arriving during scheduled hours stay saved inside the app.
+    "1. Cihazını ekle": "1. 新增裝置", // EN: 1. Add your device
+    "Aynı Wi-Fi ağındaki uyumlu cihazları tanımla.": "配對同一 Wi-Fi 上的相容裝置。", // EN: Pair compatible devices on the same Wi-Fi network.
+    "2. Tercihini belirle": "2. 設定偏好", // EN: 2. Set your preference
+    "Bu sayfa yalnızca gerçek cihaz verinle doldurulur.": "本頁只顯示你裝置的真實資料。", // EN: This page only fills with your real device data.
+    "3. Hızlıca yönet": "3. 輕鬆控制", // EN: 3. Control easily
+    "Hazır olduğunda tüm kontroller burada açılır.": "準備好後，所有控制項會顯示在這裡。", // EN: All controls appear here once ready.
+    "Hava kalitesi düştüğünde arıtıcıyı tek dokunuşla açıp kapatabilirsin.": "空氣品質下降時一鍵開關清淨機。", // EN: Turn your purifier on or off in one tap when air quality drops.
+    "Sıcaklık, nem ve hava kalitesi ölçümleri uyumlu sensör eklendiğinde burada listelenir.": "新增相容感測器後顯示溫度、濕度和空氣品質。", // EN: Temperature, humidity, and air quality readings appear here once a compatible sensor is added.
+    "Uyumlu arıtıcılarda gece sessiz ve tasarruf modu desteklenir.": "相容的清淨機支援安靜節能的夜間模式。", // EN: Compatible purifiers support quiet and energy-saving night mode.
+    "Hava ölçümü": "天氣指標", // EN: Weather metric
+    "Koşul ve eşik değer": "條件與門檻", // EN: Condition and threshold
+    "↑ Üstüne çıkınca": "↑ 高於", // EN: ↑ When above
+    "↓ Altına inince": "↓ 低於", // EN: ↓ When below
+    "Örn. 30": "例如 30", // EN: e.g. 30
+    "Örn. 25": "例如 25", // EN: e.g. 25
+    "Örn. 2": "例如 2", // EN: e.g. 2
+    "Konuma bağlı otomasyonlar için evinin konum alanını düzenle.": "設定住家區域以使用位置自動化。", // EN: Set up your home area for location-based automations.
+    "yerleşik bir HomeKit köprüsü Apple Ev'e gerçek aksesuar yayınlar. Web ve telefon sürümünde köprü yoktur.": "內建 HomeKit 橋接可將實際配件發布到 Apple 家庭。網頁版和手機版不含橋接。", // EN: a built-in HomeKit bridge publishes real accessories to Apple Home. The web and phone versions do not include a bridge.
+    "NEXUS, cihazlarına doğrudan kendi uygulamasından erişir; masaüstü sürümünde yerleşik bir HomeKit köprüsü Apple Ev'e gerçek aksesuar yayınlar. Web ve telefon sürümünde köprü yoktur.": "NEXUS 透過自身應用程式直接連接裝置；在電腦上，內建 HomeKit 橋接會將實際配件發布到 Apple 家庭。網頁版和手機版不含橋接。", // EN: NEXUS reaches your devices directly from its own app; on desktop, a built-in HomeKit bridge publishes real accessories to Apple Home. The web and phone versions do not include a bridge.
+    "Telefonun ve bilgisayarın aynı Wi-Fi ağında olmalı.": "手機和電腦必須連接同一 Wi-Fi。", // EN: Your phone and computer must be on the same Wi-Fi network.
+    "Açma/kapama ve ışık parlaklığı doğrudan cihaza iletilir.": "開關和亮度指令直接傳送到裝置。", // EN: On/off and light brightness controls are sent directly to the device.
+    "Bir kez kurulum koduyla eşleştirince kalıcı olarak çalışır.": "用設定碼配對後會持續自動運作。", // EN: Once paired with the setup code, it keeps working automatically.
+    "Home Assistant köprüsüne göz at": "查看 Home Assistant 橋接", // EN: View Home Assistant bridge
+    "Bu cihazın ve tarayıcının bildirim merkezi": "此裝置與瀏覽器的通知中心", // EN: Notification center for this device and browser
+    "Aile üyesinin uyarısı, uygulaması kapalıyken de ulaşır": "即使應用程式關閉，家庭提醒也會送達", // EN: Family alerts reach members even when the app is closed
+    "Kendi adresine otomatik bildirim — gelişmiş": "傳送到你自己位址的自動提醒 — 進階", // EN: Automatic alerts to your own address — advanced
+    "Yalnızca güvenli (HTTPS) adresler kabul edilir.": "僅接受安全位址（HTTPS）。", // EN: Only secure (HTTPS) addresses are accepted.
+    "Oda adı": "房間名稱", // EN: Room name
+    "Güneşli saatlerde perdeleri kapat": "日照時段關閉窗簾", // EN: Close blinds during sunny hours
+    "Öğlen güneşinde perdeleri kapatarak iç ortamın ısınmasını ve klima yükünü azaltın.": "中午關閉窗簾，降低室溫和冷氣負荷。", // EN: Close blinds in midday sun to reduce indoor heat and air conditioning load.
+    "Uyku saatinde sıcaklığı düşür": "就寢時降低溫度", // EN: Lower temperature at bedtime
+    "Gece saatlerinde ısıtma veya termostatı konforlu tasarruf seviyesine çekin.": "夜間將暖氣或溫控器調到舒適的節能檔。", // EN: Lower heating or thermostat to a comfortable saving level at night.
+    "Gece sessiz ve tasarruf moduna al": "夜間切換靜音節能模式", // EN: Switch to quiet eco mode at night
+    "Hava temizleyici ve fanları gece saatlerinde düşük güç ve sessiz çalışma moduna geçirin.": "夜間將清淨機和風扇調為低功耗靜音模式。", // EN: Switch air purifiers and fans to low-power quiet mode at night.
+    "Yüksek tüketimde uyarı ver ve gücü kes": "用電過高時提醒並斷電", // EN: Alert and cut power on high usage
+    "Güç ölçen prizlerde beklenmedik yüksek çekiş olduğunda bildirim gönderip tasarruf sağlayın.": "計量插座負載異常偏高時發送提醒並斷電。", // EN: Send an alert and cut power when metered plugs draw unexpectedly high load.
+    "Sürüm bilgisi her cihazın kendisinden okunur.": "版本資訊直接從每台裝置讀取。", // EN: Version info is read directly from each device.
+    "Misafir Modu Hazırlayıcı": "訪客模式設定", // EN: Guest Mode Setup
+    "Çevrimdışı cihaz ve alarm uyarıları": "裝置離線與警報提醒", // EN: Offline device and alarm alerts
+    "Kamera ekleyince durumunu ve gizlilik ayarını buradan izlersin. Anlık görüntü (snapshot) sunan kameralarda burada canlı görünüm açılır; RTSP akışı cihaz uygulamasında kalır.": "新增攝影機後可在此查看狀態和隱私設定。支援快照的攝影機會顯示慢速畫面；RTSP 串流仍在攝影機應用程式中。", // EN: Add a camera to see its status and privacy setting here. Cameras that offer snapshots get a slow live view here; RTSP streams stay in the camera's own app.
+    "Aileyi Başlat": "開始使用 Family", // EN: Start Family
+    "NEXUS yedeği": "NEXUS 備份", // EN: NEXUS backup
+    "Yedekten geri yüklensin mi?": "要從備份還原嗎？", // EN: Restore from backup?
+    "Aynı adlı ayarların ve otomasyonların üzerine yazılır. Listende olmayan cihazlar eklenir, var olanlara dokunulmaz.": "同名的設定和自動化會被覆寫。缺少的裝置會新增，現有裝置保持不變。", // EN: Settings and automations with the same name will be overwritten. Devices not in your list are added; existing ones are left untouched.
+    "Geri yükle": "還原", // EN: Restore
+    "Yazı boyutu": "字型大小", // EN: Font size
+    "Uygulamadaki yazıların boyutunu seç. Erişilebilirlik Modu açıksa onun ölçeği geçerli kalır.": "選擇應用程式文字大小。開啟無障礙模式時以其縮放為準。", // EN: Choose the size of text in the app. If Accessibility Mode is on, its scale takes precedence.
+    "Küçük": "小", // EN: Small
+    "Büyük": "大", // EN: Large
+    "Uygulama içi bildirim sesi": "應用程式內通知音效", // EN: In-app notification sound
+    "Uygulama açıkken çalan bildirim sesi. Telefonun bildirim sesi işletim sistemi ayarlarından değişir.": "應用程式開啟時播放的音效。手機通知音效請在系統設定中變更。", // EN: The notification sound played while the app is open. Your phone's notification sound is changed in OS settings.
+    "/yıl": "/年", // EN: /yr
+    "Home Assistant Köprüsü": "Home Assistant 橋接", // EN: Home Assistant Bridge
+    "Home Assistant köprüsü": "Home Assistant 橋接", // EN: Home Assistant bridge
+    "Hızlı Yardım": "快速說明", // EN: Quick Help
+    "Bağlantı ve yerel ağ ayarlarını kontrol et": "檢查連線和區域網路設定", // EN: Check connection and local network settings
+    "Cihaz ve ayar yedeğini yönet": "管理裝置與設定備份", // EN: Manage your device and settings backups
+    "Anonim hata paylaşımı ve günlükler": "匿名錯誤回報與紀錄", // EN: Anonymous error sharing and logs
+    "Cihaz, enerji ve güvenlik olaylarını zaman sırasıyla takip et.": "依時間順序查看裝置、能源和安全事件。", // EN: Track device, energy, and security events in chronological order.
+    "Ev üyeleriyle şifreli mesajlaş ve haftalık özeti gör.": "與家人收發加密訊息並查看每週摘要。", // EN: Exchange encrypted messages with household members and view the weekly summary.
+    "Uzak adres yalnız ev ağı üzerinden doğrudan bağlanan cihazlar (ör. Shelly, Hue) için kullanılabilir.": "遠端位址僅適用於直接連接家中網路的裝置（如 Shelly、Hue）。", // EN: Remote address is only available for devices connected directly over your home network (e.g. Shelly, Hue).
+    "NEXUS'taki cihazlarını Home Assistant uygulamasında da görmeni ve kontrol etmeni sağlar. Yalnızca bilgisayar uygulamasında çalışır.": "在 Home Assistant 中也能查看和控制 NEXUS 裝置。僅限桌面版。", // EN: Lets you see and control your NEXUS devices inside Home Assistant as well. Works only in the desktop app.
+    "Ev dışından cihazlarına erişim ve Home Assistant bağlantısı": "在外存取裝置並連接 Home Assistant", // EN: Access your devices from outside your home and connect Home Assistant
+    "Acil ve Güvenlik": "緊急與安全", // EN: Emergency & Security
+    "Sesli sohbet": "語音聊天", // EN: Voice chat
+    "Yeni sohbet": "新聊天", // EN: New chat
+    "Kritik uyarılar her zaman sesli gelir.": "緊急提醒一律會響鈴。", // EN: Critical alerts always play a sound.
+    "Bölümler": "區段", // EN: Sections
+    "Bildirimlerde ara": "搜尋通知", // EN: Search notifications
+    "Bu aramayla eşleşen bildirim ayarı yok.": "沒有符合的通知設定。", // EN: No notification settings match this search.
+    "Kart ara": "搜尋卡片", // EN: Search cards
+    "Bu aramayla eşleşen kart yok.": "沒有符合的卡片。", // EN: No cards match this search.
+    "Enerji ve Konfor": "能源與舒適", // EN: Energy & Comfort
+    "Rutinler": "日常", // EN: Routines
+    "Ev ve Aile": "家與家人", // EN: Home & Family
+    "Priz ekle": "新增插座", // EN: Add a plug
+    "Hızlı kısayollar": "快捷操作", // EN: Quick shortcuts
+    "Geçmiş": "歷史紀錄", // EN: History
+    "Sohbet geçmişi": "聊天紀錄", // EN: Chat history
+    "Otomatik Tarama Kullanılamıyor": "無法自動掃描", // EN: Automatic Scan Unavailable
+    "Tarayıcıda otomatik Wi-Fi taraması yapılamaz. Cihazı kurulum koduyla ya da Cihaz Ekle ekranından manuel IP girerek ekleyebilirsin.": "瀏覽器中無法掃描 Wi-Fi。請在「新增裝置」中用設定碼或 IP 手動新增。", // EN: Automatic Wi-Fi scanning isn't available in a browser. Add the device with a setup code or by entering its IP manually in Add Device.
+    "Lütfen bir ev adı gir.": "請輸入住家名稱。", // EN: Please enter a home name.
+    "Lütfen geçerli bir davet kodu gir.": "請輸入有效的邀請碼。", // EN: Please enter a valid invite code.
+    "Lütfen bir konum gir.": "請輸入位置。", // EN: Please enter a location.
+    "Tetikleyiciyle aynı güvenlik modu eylem olarak seçilemez.": "不能將與觸發條件相同的保全模式設為動作。", // EN: The same security mode as the trigger cannot be selected as an action.
+    "Tetikleyiciyle aynı mod (döngüyü önlemek için devre dışı).": "與觸發條件模式相同（已停用以防迴圈）。", // EN: Same mode as trigger (disabled to prevent a loop).
+    "Yıllıkta 7 gün, aylıkta 3 gün ücretsiz deneyin": "年繳免費試用 7 天，月繳 3 天", // EN: Try free for 7 days on annual, 3 days on monthly
+    "3 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.": "免費 3 天，之後僅 {0}/月。隨時取消。", // EN: 3 days free, then just {0} per month. Cancel anytime.
+    "7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.": "免費 7 天，之後僅 {0}/年。隨時取消。", // EN: 7 days free, then just {0} per year. Cancel anytime.
+    "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin sunucuda senkronize edilir; AI sohbeti kullanıldığında mesajın ve gerekli cihaz adları/durumları AI servisine iletilir. Anlık Bildirimler'de isteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan olay başlığı ve detayı yalnızca seçtiğin kanala gönderilir.": "裝置指令在區域網路內直接傳送到裝置。登入雲端後，帳戶和住家資料會同步到伺服器；使用 AI 聊天會將你的訊息及相關裝置名稱/狀態傳給 AI 服務。若在即時通知中啟用 ntfy、Telegram、電子郵件或 Webhook，提醒標題和詳情只傳到你選擇的管道。", // EN: Device commands go directly to your device on your local network. If signed in to the cloud, account and home data sync to the server; using AI chat sends your message and relevant device names/states to the AI service. If you enable optional ntfy, Telegram, email, or webhook channels in Instant Notifications, alert titles and details are sent only to the channels you choose.
+    "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin senkronize edilir; AI sohbetinde mesajın ve gerekli cihaz durumları AI servisine iletilir. İsteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan bildirim özeti yalnızca seçtiğin kanala gider.": "裝置指令經由區域網路傳送。登入雲端後資料會同步；AI 聊天會將訊息和相關裝置狀態傳給 AI 服務。選用的 ntfy、Telegram、電子郵件或 Webhook 管道僅在啟用後接收提醒摘要。", // EN: Device commands go directly over your local network. If signed in to the cloud, account and home data sync; AI chat sends your message and relevant device states to the AI service. Optional ntfy, Telegram, email, or webhook channels receive alert summaries only when enabled.
+    "Akıllı Ampul": "智慧燈泡", // EN: Smart Bulb
+    "Röle": "繼電器", // EN: Relay
+    "Akıllı Anahtar": "智慧開關", // EN: Smart Switch
+    "Su Baskını Sensörü": "漏水感測器", // EN: Water Leak Sensor
+    "Gaz ve CO Dedektörü": "瓦斯與一氧化碳偵測器", // EN: Gas & CO Detector
+    "Akıllı Kilit": "智慧門鎖", // EN: Smart Lock
+    "Anlık görüntü deneniyor…": "正在取得快照…", // EN: Trying live snapshot…
+    "Bulunamadı": "找不到", // EN: Not found
+    "Bu akıllı uygulama bulunamadı": "找不到此智慧應用", // EN: This smart app could not be found
+    "Bağlantı eksik veya geçersiz olabilir. Listeden tekrar seçebilirsin.": "連結可能不完整或無效。請從清單中重新選擇。", // EN: The link may be incomplete or invalid. You can pick it again from the list.
+    "Akıllı Uygulamalara Dön": "返回智慧應用", // EN: Back to Smart Apps
+    "Telefon ve web sürümü için kurulum adımları": "手機與網頁版設定步驟", // EN: Setup steps for phone and web
+    "HomeKit ve Apple Ev, Apple Inc. tescilli markalarıdır. Bu adımlar telefon/web sürümü içindir: cihaz kontrolü Home Assistant üzerinden iletilir. Masaüstü sürümünde NEXUS kendi yerleşik köprüsünü yayınlar.": "HomeKit 和 Apple Home 是 Apple Inc. 的註冊商標。以上步驟適用於手機/網頁版：裝置控制透過 Home Assistant。桌面版中 NEXUS 會發布自己的內建橋接。", // EN: HomeKit and Apple Home are registered trademarks of Apple Inc. These steps apply to the phone/web version: device control goes through Home Assistant. On desktop, NEXUS publishes its own built-in bridge.
+    "Desteklenen Bağlantı Yöntemleri": "支援的連線方式", // EN: Supported Connection Methods
+    "Aktif Ev": "目前住家", // EN: Active Home
+    "Kartları Düzenle": "編輯卡片", // EN: Edit Cards
+    "Home Assistant ve bağlı servisleri yönet": "管理 Home Assistant 及連結服務", // EN: Manage Home Assistant and linked services
+    "Senaryolarını iPhone'da sesle çalıştır": "在 iPhone 上用語音執行情境", // EN: Run your scenes with voice on iPhone
+    "Yerel ağdaki cihazların erişimini kontrol et": "檢查區域網路裝置是否可連線", // EN: Check reachability of local network devices
+    "Evin dışındayken yerel adres yanıt vermediğinde denenecek yedek adresi buradan tanımla. Değerler yalnız bu cihazda saklanır.": "設定備用位址，在外無法連到本地位址時嘗試。僅保存在此裝置。", // EN: Set a fallback address to try when the local address doesn't respond outside your home. Values are stored only on this device.
+    "Uygun cihaz bulunamadı": "找不到相容裝置", // EN: No compatible devices found
+    "Nasıl Çalışır?": "運作方式", // EN: How It Works
+    "Önce cihazını aynı Wi-Fi ağında ekle.": "先將裝置加入同一 Wi-Fi 網路。", // EN: First add your device on the same Wi-Fi network.
+    "İstersen VPN (ör. Tailscale/WireGuard) veya yönlendirme adresini yedek olarak kaydet.": "可選擇儲存 VPN（如 Tailscale/WireGuard）或轉送位址作為備用。", // EN: Optionally save a VPN (e.g. Tailscale/WireGuard) or forwarding address as a fallback.
+    "Yerel adres erişilemezse NEXUS otomatik olarak yedek adresi dener.": "本地位址無法連線時，NEXUS 會自動嘗試備用位址。", // EN: If the local address is unreachable, NEXUS automatically tries the fallback address.
+    "Güvenlik için açık internet port yönlendirmesi yerine özel VPN ağı önerilir.": "基於安全，建議使用私人 VPN，而非開放連接埠轉送。", // EN: For security, a private VPN is recommended over open internet port forwarding.
+    "İlgili Ayarlar": "相關設定", // EN: Related Settings
+    "Köprü kapalı.": "橋接已關閉。", // EN: Bridge off.
+    "Sistemde ekli hiçbir aydınlatma cihazı bulunamadı. Cihaz ekleyerek oda bazlı kontrolü başlatabilirsin.": "尚未新增照明裝置。新增裝置即可逐房控制。", // EN: No lighting devices are added yet. Add a device to start room-by-room control.
+    "Bu ekran eklediğin cihaz ve sensörlerden okunan verilere göre çalışır. İlgili ayarları Ayarlar bölümünden yönetebilirsin.": "本頁使用你已新增裝置和感測器的資料。相關選項可在設定中管理。", // EN: This screen works with data read from your added devices and sensors. You can manage related options in Settings.
+    "Tasmota LED Şerit": "Tasmota LED 燈帶", // EN: Tasmota LED Strip
+    "Tasmota Sensör": "Tasmota 感測器", // EN: Tasmota Sensor
+    "Kasa KL430 LED Şerit": "Kasa KL430 LED 燈帶", // EN: Kasa KL430 LED Strip
+    "Yeelight Tavan Lambası 450": "Yeelight 吸頂燈 450", // EN: Yeelight Ceiling Light 450
+    "Yeelight Tavan Lambası 480": "Yeelight 吸頂燈 480", // EN: Yeelight Ceiling Light 480
+    "Yeelight Tavan Lambası 650": "Yeelight 吸頂燈 650", // EN: Yeelight Ceiling Light 650
+    "Yeelight LED Şerit": "Yeelight LED 燈帶", // EN: Yeelight LED Strip
+    "Yeelight Masa Lambası Pro": "Yeelight 檯燈 Pro", // EN: Yeelight Desk Lamp Pro
+    "Açık kaynak JSON API": "開源 JSON API", // EN: Open-source JSON API
+    "WLED LED Şerit": "WLED LED 燈帶", // EN: WLED LED Strip
+    "WLED Kontrolcü": "WLED 控制器", // EN: WLED Controller
+    "ESPHome Röle": "ESPHome 繼電器", // EN: ESPHome Relay
+    "ESPHome LED Şerit": "ESPHome LED 燈帶", // EN: ESPHome LED Strip
+    "ESPHome Sıcaklık ve Nem Sensörü": "ESPHome 溫濕度感測器", // EN: ESPHome Temperature & Humidity Sensor
+    "ESPHome Hava Kalitesi Sensörü": "ESPHome 空氣品質感測器", // EN: ESPHome Air Quality Sensor
+    "ESPHome Hareket Sensörü": "ESPHome 動作感測器", // EN: ESPHome Motion Sensor
+    "ESPHome Kapı Sensörü": "ESPHome 門磁感測器", // EN: ESPHome Door Sensor
+    "Home Assistant sunucusu üzerinden binlerce marka (Tuya, Xiaomi, Sonoff, Zigbee, Matter…) — ücretsiz": "透過 Home Assistant 伺服器支援數千品牌（Tuya、Xiaomi、Sonoff、Zigbee、Matter…）— 免費", // EN: Thousands of brands (Tuya, Xiaomi, Sonoff, Zigbee, Matter…) through a Home Assistant server — free
+    "Home Assistant LED Şerit": "Home Assistant LED 燈帶", // EN: Home Assistant LED Strip
+    "Home Assistant Röle": "Home Assistant 繼電器", // EN: Home Assistant Relay
+    "Home Assistant Medya Oynatıcı": "Home Assistant 媒體播放器", // EN: Home Assistant Media Player
+    "Home Assistant Işık Sensörü": "Home Assistant 光照感測器", // EN: Home Assistant Light Sensor
+    "Home Assistant Enerji Sayacı": "Home Assistant 電表", // EN: Home Assistant Energy Meter
+    "eWeLink DIY modu (cihazda DIY açılmış olmalı)": "eWeLink DIY 模式（需在裝置上啟用）", // EN: eWeLink DIY mode (DIY must be enabled on the device)
+    "WiZ LED Şerit": "WiZ LED 燈帶", // EN: WiZ LED Strip
+    "WiZ Tavan Lambası": "WiZ 吸頂燈", // EN: WiZ Ceiling Light
+    "WiZ Masa Lambası": "WiZ 檯燈", // EN: WiZ Desk Lamp
+    "Yerel Open API (port 16021); güç düğmesiyle eşleştirme gerekir": "本地 Open API（連接埠 16021）；需按電源鍵配對", // EN: Local Open API (port 16021); pairing with the power button is required
+    "Nanoleaf Essentials Şerit": "Nanoleaf Essentials LED 燈帶", // EN: Nanoleaf Essentials Strip
+    "Govee H6160 LED Şerit": "Govee H6160 LED 燈帶", // EN: Govee H6160 LED Strip
+    "Govee H6163 LED Şerit": "Govee H6163 LED 燈帶", // EN: Govee H6163 LED Strip
+    "Govee H6182 LED Şerit": "Govee H6182 LED 燈帶", // EN: Govee H6182 LED Strip
+    "Govee H6199 LED Şerit": "Govee H6199 LED 燈帶", // EN: Govee H6199 LED Strip
+    "Google ile giriş şu anda kullanılamıyor. E-posta ve şifreyle kayıt olabilirsin.": "目前無法使用 Google 登入。可用電子郵件和密碼註冊。", // EN: Google sign-in is currently unavailable. You can register with email and password.
+    "Hesap Güvenliği Özellikleri": "帳戶安全功能", // EN: Account Security Features
+    "Kimlik uygulaması (TOTP) ile hesabına ekstra koruma katmanı ekle.": "用驗證器應用程式（TOTP）為帳戶多一層保護。", // EN: Add an extra layer of protection to your account with an authenticator app (TOTP).
+    "Güvenilir Cihazlar ve Oturumlar": "受信任裝置與工作階段", // EN: Trusted Devices and Sessions
+    "Açık oturumlarını takip et ve gerekirse diğer cihazlardan tek tıkla çık.": "查看使用中的工作階段，一鍵登出其他裝置。", // EN: Monitor active sessions and sign out from other devices in one tap.
+    "Kurtarma Seçenekleri": "復原方式", // EN: Recovery Options
+    "Kurtarma e-postası ve telefon numarası ekleyerek erişimini koru.": "新增備援電子郵件和電話號碼保護存取權。", // EN: Protect your access by adding a recovery email and phone number.
+    "Desteklenen Güncelleme Protokolleri": "支援的更新協定", // EN: Supported Update Protocols
+    "Shelly (Gen1 / Gen2):": "Shelly (Gen1 / Gen2)：", // EN: Shelly (Gen1 / Gen2):
+    "Sürüm bilgisi ve güncelleme durumu doğrudan yerel ağdan okunur.": "韌體版本和更新狀態直接透過區域網路讀取。", // EN: Firmware version and update status are read directly over your local network.
+    "Home Assistant:": "Home Assistant：", // EN: Home Assistant:
+    "Bağlı cihazların durumu ve erişilebilirliği Ev Ağı üzerinden izlenir.": "透過家庭網路監控已連接裝置的狀態。", // EN: Connected device status and reachability are monitored through Home Network.
+    "Katalog Cihazları:": "目錄裝置：", // EN: Catalog Devices:
+    "Sürüm yükseltmeleri üreticinin kendi uygulaması üzerinden yapılır.": "韌體升級透過原廠應用程式進行。", // EN: Firmware upgrades are performed through the manufacturer's own app.
+    "Henüz kayıtlı cihaz yok": "尚無已登記裝置", // EN: No registered devices yet
+    "Enerji tasarrufu stratejilerini uygulamak için akıllı priz, güç sayacı, aydınlatma veya klima ekle.": "新增智慧插座、電表、燈具或冷氣即可套用節能策略。", // EN: Add a smart plug, power meter, lighting, or AC to apply energy-saving strategies.
+    "Güç Sayacı": "電表", // EN: Power Meter
+    "Kurulum Kodu Rehberi": "設定碼指南", // EN: Setup Code Guide
+    "Kodu nerede bulursun?": "在哪裡找到代碼？", // EN: Where to find the code?
+    "Cihazın arkasındaki etikette, kutuda veya kullanım kılavuzunda 8 haneli kod yer alır.": "8 位代碼印在裝置背面標籤、包裝盒或說明書上。", // EN: The 8-digit code is printed on the label on the back of the device, box, or manual.
+    "Kopyala ve yapıştır": "複製並貼上", // EN: Copy and paste
+    "Tireli veya boşluklu biçimdeki 8 haneli kodu doğrudan kutuya yapıştırabilirsin.": "可將帶連字號或空格的 8 位代碼直接貼到欄位。", // EN: You can paste an 8-digit code with dashes or spaces directly into the field.
+    "Yerel ağ eşleştirmesi": "區域網路配對", // EN: Local network pairing
+    "Doğrulama sonrası NEXUS seni cihazın için uygun yerel ağ bağlantı adımına yönlendirir.": "驗證後 NEXUS 會引導你進行正確的區域網路配對步驟。", // EN: After verification, NEXUS guides you to the right local network pairing step.
+    "Diğer Ekleme Yöntemleri": "其他配對方式", // EN: Other Pairing Methods
+    "Home Assistant ve Yerel Ağ": "Home Assistant 與區域網路", // EN: Home Assistant & Local Network
+    "Saat Dilimi ve Profil Verileri": "時區與個人資料", // EN: Time Zone & Profile Data
+    "Seçtiğin saat dilimi ev zamanlamalarının ve senaryoların çalışma saatini belirler. Profil fotoğrafın ve görünen adın cihazında ve hesabında güvenle saklanır.": "所選時區決定排程和情境的執行時間。頭像和暱稱安全保存在裝置和帳戶中。", // EN: Your selected time zone sets when schedules and scenes run. Your profile photo and display name are safely stored on your device and account.
+    "Desteklenen Oda Sahneleri": "支援的房間情境", // EN: Supported Room Scenes
+    "Odaya uyumlu cihaz eklendiğinde tek dokunuşla çalışır.": "房間內新增相容裝置後即可一鍵執行。", // EN: Runs in one tap once compatible devices are added to a room.
+    "Kaldırılmış ya da başka bir hesapta olabilir. Ana sayfaya dönebilir veya yeni cihaz ekleyebilirsin.": "它可能已被移除或屬於其他帳戶。返回首頁或新增裝置。", // EN: It may have been removed or belong to another account. You can return home or add a new device.
+    "Home Assistant, yerel ağ veya katalogdan yeni cihaz bağla.": "透過 Home Assistant、區域網路或目錄連接新裝置。", // EN: Connect a new device via Home Assistant, local network, or catalog.
+    "Yerel ağındaki bağlı cihazların erişim durumunu kontrol et.": "檢查區域網路內裝置的連線情況。", // EN: Check reachability of connected devices on your local network.
+    "Son cihaz işlemlerini ve bağlantı kayıtlarını incele.": "查看最近的裝置操作和連線紀錄。", // EN: Review recent device actions and connection logs.
+    "Cihaz Uyarıları": "裝置提醒", // EN: Device Alerts
+    "Bağlantı ve güvenlik durumları": "連線與安全狀態", // EN: Connection and security status
+    "Enerji ve Planlar": "能源與排程", // EN: Energy & Schedules
+    "Tasarruf ve zamanlama özetleri": "節能與排程摘要", // EN: Saving and schedule summaries
+    "Sahne Olayları": "情境事件", // EN: Scene Events
+    "Çalıştırılan sahne kayıtları": "已執行情境紀錄", // EN: Executed scene logs
+    "Yeni Sohbet Başlat": "開始新聊天", // EN: Start New Chat
+    "Tüm anlık bildirimler kapalı. Ana anahtarı açmadıkça yangın, su baskını ve güvenlik dahil kritik uyarılar gönderilmez.": "所有即時通知已關閉。開啟總開關前，火災、漏水和保全等緊急提醒不會發送。", // EN: All instant notifications are off. Critical alerts including fire, flood, and security will not be sent until you turn on the master switch.
+    "Varsayılan kapalıdır; açarsan yalnızca anonim hata kayıtları gönderilir (cihaz adları ve IP asla paylaşılmaz).": "預設關閉；開啟後僅傳送匿名錯誤紀錄（絕不含裝置名稱和 IP）。", // EN: Off by default; if enabled, only anonymous error logs are sent (device names and IPs are never shared).
+    "Sections": "區段", // EN: Sections
+    "Inappropriate AI reply": "不當的 AI 回覆", // EN: Inappropriate AI reply
+    "Why is it inappropriate?": "哪裡不當？", // EN: Why is it inappropriate?
+    "Press Send in the email draft. If none opened: ": "請在郵件草稿中按傳送。如果沒有開啟：", // EN: Press Send in the email draft. If none opened: 
+    "Report reply": "檢舉回覆", // EN: Report reply
+    "Spoken replies": "語音回覆", // EN: Spoken replies
+    "Spoken replies on.": "語音回覆已開啟。", // EN: Spoken replies on.
+    "Quiet hours": "靜音時段", // EN: Quiet hours
+    "The device did not answer on your local network. Check that it is on the same Wi-Fi and powered on, then retry.": "裝置在區域網路中沒有回應。請確認已通電並連接同一 Wi-Fi 後再試。", // EN: The device did not answer on your local network. Check that it is on the same Wi-Fi and powered on, then retry.
+    "Retry": "重試", // EN: Retry
+    "Search service unreachable; your typed address will be used.": "搜尋服務無法連線；將使用你輸入的位址。", // EN: Search service unreachable; your typed address will be used.
+    "Sign in": "登入", // EN: Sign in
+    "Add devices via QR code, setup code, Home Assistant, or the manual catalog.": "透過 QR Code、設定碼、Home Assistant 或手動目錄新增裝置。", // EN: Add devices via QR code, setup code, Home Assistant, or the manual catalog.
+    "3 days free, then just {0} per month. Cancel anytime.": "免費 3 天，之後僅 {0}/月。隨時取消。", // EN: 3 days free, then just {0} per month. Cancel anytime.
+    "Your subscription stays active, but the last payment could not be renewed. Check your card — the payment provider keeps retrying.": "訂閱仍然有效，但上次續費失敗。請檢查信用卡——付款服務商會繼續嘗試。", // EN: Your subscription stays active, but the last payment could not be renewed. Check your card — the payment provider keeps retrying.
+    "Family is not on sale yet.": "Family 尚未發售。", // EN: Family is not on sale yet.
+    "Connect free with your server address and access token.": "用伺服器位址和存取權杖免費連接。", // EN: Connect free with your server address and access token.
+    "Commands:\n/status — device summary\n/on ‹device name› — turn on\n/off ‹device name› — turn off": "指令：\n/status — 裝置概況\n/on ‹裝置名› — 開啟\n/off ‹裝置名› — 關閉", // EN: Commands: /status — device summary /on ‹device name› — turn on /off ‹device name› — turn off
+    "Device control is not available on this screen; open the app's Home screen.": "此畫面無法控制裝置；請開啟應用程式首頁。", // EN: Device control is not available on this screen; open the app's Home screen.
+    "No paired devices. Add one in the app and you can manage it here too.": "沒有已配對裝置。在應用程式中新增後即可在此管理。", // EN: No paired devices. Add one in the app and you can manage it here too.
+    "Total {0} devices, {1} on.": "共 {0} 台裝置，{1} 台開啟。", // EN: Total {0} devices, {1} on.
+    "Device control is not available on this screen.": "此畫面無法控制裝置。", // EN: Device control is not available on this screen.
+    "No device named “{0}”.": "沒有名為「{0}」的裝置。", // EN: No device named “{0}”.
+    "Multiple matches: {0}. Use a longer name.": "符合多個：{0}。請使用更完整的名稱。", // EN: Multiple matches: {0}. Use a longer name.
+    "Locks are never operated from Telegram (security).": "基於安全，絕不透過 Telegram 操作門鎖。", // EN: Locks are never operated from Telegram (security).
+    "{0} cannot be switched.": "{0} 無法開關。", // EN: {0} cannot be switched.
+    "{0} turned {1}.": "{0}：{1}。", // EN: {0} turned {1}.
+    "Bridge off.": "橋接已關閉。", // EN: Bridge off.
+    "Bridge on. Your devices will be shared automatically when you reopen the app.": "橋接已開啟。重新開啟應用程式時將自動分享裝置。", // EN: Bridge on. Your devices will be shared automatically when you reopen the app.
+    "Setting saved. This feature currently works only in the desktop app.": "設定已儲存。此功能目前僅限桌面版。", // EN: Setting saved. This feature currently works only in the desktop app.
+    "Preview": "預覽", // EN: Preview
+    "This is a preview": "這是預覽", // EN: This is a preview
+    "Adding devices, billing and account actions do not run here. They run in the app.": "此處無法新增裝置、付款或操作帳戶。請在應用程式中進行。", // EN: Adding devices, billing and account actions do not run here. They run in the app.
+    "Door/window opened": "門/窗已打開", // EN: Door/window opened
+    "Alarm detected": "偵測到警報", // EN: Alarm detected
+    "Page": "頁面", // EN: Page
+    "Household": "家庭成員", // EN: Household
+    "Toggle theme": "切換主題", // EN: Toggle theme
+    "Action": "動作", // EN: Action
+    "Command palette": "指令面板", // EN: Command palette
+    "Search: page, device, action…": "搜尋：頁面、裝置、動作…", // EN: Search: page, device, action…
+    "Search commands": "搜尋指令", // EN: Search commands
+    "Results": "結果", // EN: Results
+    "No results": "沒有結果", // EN: No results
+    "Command palette: search pages, devices, actions": "指令面板：搜尋頁面、裝置和動作", // EN: Command palette: search pages, devices, actions
+    "Toggle the sidebar": "顯示或隱藏側邊欄", // EN: Toggle the sidebar
+    "This shortcut list": "此快速鍵清單", // EN: This shortcut list
+    "Close the open dialog": "關閉目前對話框", // EN: Close the open dialog
+    "Keyboard shortcuts": "鍵盤快速鍵", // EN: Keyboard shortcuts
+    "The scene behind this shortcut no longer exists. You can add it again from the Siri Shortcuts screen.": "此捷徑對應的情境已不存在。可在「Siri 捷徑」頁面重新新增。", // EN: The scene behind this shortcut no longer exists. You can add it again from the Siri Shortcuts screen.
+    "The scene could not be run right now.": "目前無法執行情境。", // EN: The scene could not be run right now.
+    "No room": "沒有房間", // EN: No room
+    "Climate on": "冷氣開啟", // EN: Climate on
+    "Climate off": "冷氣關閉", // EN: Climate off
+    "Living Room Ceiling Light": "客廳吸頂燈", // EN: Living Room Ceiling Light
+    "Living Room AC": "客廳冷氣", // EN: Living Room AC
+    "Coffee Maker Plug": "咖啡機插座", // EN: Coffee Maker Plug
+    "Front Door Lock": "前門門鎖", // EN: Front Door Lock
+    "Entryway": "玄關", // EN: Entryway
+    "Unlocked": "已解鎖", // EN: Unlocked
+    "Good Morning scene applied in preview: light 85%, AC 22°C, and coffee plug on.": "預覽中已套用「早安」情境：燈光 85%，冷氣 22°C，咖啡插座開啟。", // EN: Good Morning scene applied in preview: light 85%, AC 22°C, and coffee plug on.
+    "Movie Mode applied in preview: living room light dimmed to 20%, front door locked.": "預覽中已套用電影模式：客廳燈光 20%，前門已上鎖。", // EN: Movie Mode applied in preview: living room light dimmed to 20%, front door locked.
+    "Leave Home applied in preview: power dropped to 0 W and front door is locked.": "預覽中已套用離家：功率降至 0 W，前門已上鎖。", // EN: Leave Home applied in preview: power dropped to 0 W and front door is locked.
+    "Leave Home": "離家", // EN: Leave Home
+    "DEMO PREVIEW": "示範預覽", // EN: DEMO PREVIEW
+    "Sample Smart Home": "範例智慧住家", // EN: Sample Smart Home
+    "Try toggling sample devices and running scenes to explore NEXUS. Your real data and account are untouched.": "試著切換範例裝置、執行情境來認識 NEXUS。你的真實資料和帳戶不受影響。", // EN: Try toggling sample devices and running scenes to explore NEXUS. Your real data and account are untouched.
+    "Active Devices": "使用中裝置", // EN: Active Devices
+    "Live Power": "即時功率", // EN: Live Power
+    "Indoor": "室內", // EN: Indoor
+    "One-Tap Scenes": "一鍵情境", // EN: One-Tap Scenes
+    "Sample Devices (Tap to Toggle)": "範例裝置（點一下切換）", // EN: Sample Devices (Tap to Toggle)
+    "Add Your Real Device": "新增你的真實裝置", // EN: Add Your Real Device
+    "demo preview only": "僅示範預覽", // EN: demo preview only
+    "Your plan and payment details stay on this account.": "你的方案和付款資訊保留在此帳戶。", // EN: Your plan and payment details stay on this account.
+    "You can change or cancel your plan at any time.": "你可以隨時變更或取消方案。", // EN: You can change or cancel your plan at any time.
+    "If something goes wrong, write to us from Feedback.": "遇到問題請透過「意見回饋」聯絡我們。", // EN: If something goes wrong, write to us from Feedback.
+    "Account & security": "帳戶與安全", // EN: Account & security
+    "The home owner invites members and sets each one's permissions.": "屋主邀請成員並設定各自權限。", // EN: The home owner invites members and sets each one's permissions.
+    "You can also join another home with an invite code.": "你也可以用邀請碼加入其他住家。", // EN: You can also join another home with an invite code.
+    "Rooms keep devices and scenes organised.": "房間讓裝置和情境井然有序。", // EN: Rooms keep devices and scenes organised.
+    "Room scenes": "房間情境", // EN: Room scenes
+    "Actions and alerts from your devices are recorded here.": "裝置的動作和提醒記錄在此。", // EN: Actions and alerts from your devices are recorded here.
+    "Records are stored on this device only.": "紀錄僅保存在此裝置。", // EN: Records are stored on this device only.
+    "Review past scene and automation runs here anytime.": "可隨時在此查看情境和自動化的執行紀錄。", // EN: Review past scene and automation runs here anytime.
+    "Notifications and alerts are collected in one place.": "通知和提醒集中在一處。", // EN: Notifications and alerts are collected in one place.
+    "See the most important alerts first.": "最重要的提醒優先顯示。", // EN: See the most important alerts first.
+    "Logs": "紀錄", // EN: Logs
+    "Manage third-party services and device connections here.": "在此管理第三方服務和裝置連線。", // EN: Manage third-party services and device connections here.
+    "Connection credentials are kept on this device only.": "連線憑證僅保存在此裝置。", // EN: Connection credentials are kept on this device only.
+    "Connect your local Home Assistant entities for free.": "免費連接本地 Home Assistant 實體。", // EN: Connect your local Home Assistant entities for free.
+    "Your purchases and subscription actions are listed here.": "這裡列出你的購買和訂閱動作。", // EN: Your purchases and subscription actions are listed here.
+    "The list is empty until you have an order.": "有訂單之前清單是空的。", // EN: The list is empty until you have an order.
+    "Manage plan changes and billing from Plan & billing.": "在「方案與帳單」中管理方案變更和付款。", // EN: Manage plan changes and billing from Plan & billing.
+    "Plan & billing": "方案與帳單", // EN: Plan & billing
+    "Run your favourite scenes with a single tap.": "一鍵執行常用情境。", // EN: Run your favourite scenes with a single tap.
+    "Scenes use your registered devices.": "情境使用你已新增的裝置。", // EN: Scenes use your registered devices.
+    "You can also trigger them by voice or text in NEXUS AI.": "也可以在 NEXUS AI 中用語音或文字觸發。", // EN: You can also trigger them by voice or text in NEXUS AI.
+    "Your profile and preferences belong to this account.": "個人資料和偏好屬於此帳戶。", // EN: Your profile and preferences belong to this account.
+    "Create a free account to back up your settings and devices.": "建立免費帳戶備份設定和裝置。", // EN: Create a free account to back up your settings and devices.
+    "Share device control with family members in Home management.": "在「住家管理」中與家人分享控制。", // EN: Share device control with family members in Home management.
+    "Reach your most-used sections quickly from here.": "從這裡快速前往常用功能。", // EN: Reach your most-used sections quickly from here.
+    "Values appear only when an air-quality sensor is connected.": "連接空氣品質感測器後才顯示數值。", // EN: Values appear only when an air-quality sensor is connected.
+    "Use Add device to connect a sensor.": "用「新增裝置」連接感測器。", // EN: Use Add device to connect a sensor.
+    "Energy devices": "能源裝置", // EN: Energy devices
+    "Energy monitoring needs a smart plug or meter that reports power.": "能耗監測需要能回報功率的插座或電表。", // EN: Energy monitoring needs a smart plug or meter that reports power.
+    "New devices appear here once added.": "新裝置新增後會顯示在這裡。", // EN: New devices appear here once added.
+    "Use AI Energy Saving strategies to cut standby waste automatically.": "使用 AI 節能策略自動減少待機浪費。", // EN: Use AI Energy Saving strategies to cut standby waste automatically.
+    "Room scenes control all devices in a room together.": "房間情境可同時控制房內所有裝置。", // EN: Room scenes control all devices in a room together.
+    "Add rooms first in Home management.": "請先在「住家管理」中新增房間。", // EN: Add rooms first in Home management.
+    "Run room scenes in one tap or via NEXUS AI.": "一鍵或透過 NEXUS AI 執行房間情境。", // EN: Run room scenes in one tap or via NEXUS AI.
+    "The app offers shortcuts and scenes for your connected devices.": "應用程式為已連接裝置提供捷徑和情境。", // EN: The app offers shortcuts and scenes for your connected devices.
+    "Add a device first if you have none.": "如果還沒有裝置，請先新增一個。", // EN: Add a device first if you have none.
+    "All smart modes operate directly on your real local devices.": "所有智慧模式直接作用於你的真實本地裝置。", // EN: All smart modes operate directly on your real local devices.
+    "Add cameras to watch several feeds side by side.": "新增攝影機即可並排查看多路畫面。", // EN: Add cameras to watch several feeds side by side.
+    "Streams stay on your local network.": "影像串流保留在你的區域網路內。", // EN: Streams stay on your local network.
+    "Use Privacy Mode to pause supported cameras in one tap while home.": "在家時用隱私模式一鍵暫停支援的攝影機。", // EN: Use Privacy Mode to pause supported cameras in one tap while home.
+    "Open lights, plugs, and climate devices are listed together.": "開著的燈、插座和冷氣會一起列出。", // EN: Open lights, plugs, and climate devices are listed together.
+    "Check locks and sensors quickly before you step out.": "出門前快速檢查門鎖和感測器。", // EN: Check locks and sensors quickly before you step out.
+    "Turn off every open device at once with the Leave Home scene.": "用「離家」情境一次關閉所有裝置。", // EN: Turn off every open device at once with the Leave Home scene.
+    "Away mode": "外出模式", // EN: Away mode
+    "Start your robot vacuum or send it back to charge in one tap.": "一鍵啟動掃地機器人或讓它回充。", // EN: Start your robot vacuum or send it back to charge in one tap.
+    "Try running it together with your leave-home routine.": "可以和離家流程一起執行。", // EN: Try running it together with your leave-home routine.
+    "Cleaning history and alerts are logged automatically in Logs.": "清掃紀錄和提醒會自動寫入紀錄。", // EN: Cleaning history and alerts are logged automatically in Logs.
+    "Home schedule": "住家行程", // EN: Home schedule
+    "Leave home summary": "離家摘要", // EN: Leave home summary
+    "Give guests temporary access to shared-area devices only.": "僅授予訪客公共區域裝置的臨時權限。", // EN: Give guests temporary access to shared-area devices only.
+    "Prepare entry lighting and climate for welcoming guests.": "為迎接客人準備玄關燈光和室溫。", // EN: Prepare entry lighting and climate for welcoming guests.
+    "Reset privacy and guest permissions in one place once guests leave.": "訪客離開後在一處重設隱私與訪客權限。", // EN: Reset privacy and guest permissions in one place once guests leave.
+    "Dim lights softly, close blinds, and start quiet hours.": "調暗燈光、拉上窗簾並開啟靜音時段。", // EN: Dim lights softly, close blinds, and start quiet hours.
+    "Pair with Night Security to complete your bedtime routine.": "與「夜間保全」搭配完成睡前流程。", // EN: Pair with Night Security to complete your bedtime routine.
+    "Critical security alerts continue to arrive during quiet hours.": "靜音時段內仍會收到緊急安全提醒。", // EN: Critical security alerts continue to arrive during quiet hours.
+    "Reduce unnecessary energy use while you are away.": "外出時減少不必要的用電。", // EN: Reduce unnecessary energy use while you are away.
+    "Keep security alerts and cameras active.": "保持安全提醒和攝影機開啟。", // EN: Keep security alerts and cameras active.
+    "Restore your home instantly with Welcome Home when you return.": "回家後用「歡迎回家」立即恢復。", // EN: Restore your home instantly with Welcome Home when you return.
+    "AI Protect": "AI 防護", // EN: AI Protect
+    "Prepare lights, blinds, and climate together to start your day.": "同時準備燈光、窗簾和室溫，開始新的一天。", // EN: Prepare lights, blinds, and climate together to start your day.
+    "Schedule it for a set weekday time in Home Schedule.": "在「住家行程」中設為平日固定時間。", // EN: Schedule it for a set weekday time in Home Schedule.
+    "You can also trigger it with one phrase in NEXUS AI.": "也可以在 NEXUS AI 裡一句話觸發。", // EN: You can also trigger it with one phrase in NEXUS AI.
+    "Turn off open devices in one tap before leaving.": "出門前一鍵關閉仍開著的裝置。", // EN: Turn off open devices in one tap before leaving.
+    "Locks and sensors appear in Leave Home Summary.": "門鎖和感測器顯示在離家摘要中。", // EN: Locks and sensors appear in Leave Home Summary.
+    "Enable security alerts when stepping out with AI Protect.": "出門時用 AI 防護開啟安全提醒。", // EN: Enable security alerts when stepping out with AI Protect.
+    "Ready locks, outdoor lights, and cameras for the night.": "讓門鎖、戶外燈和攝影機做好夜間準備。", // EN: Ready locks, outdoor lights, and cameras for the night.
+    "Critical security alerts bypass quiet hours.": "緊急安全提醒不受靜音時段限制。", // EN: Critical security alerts bypass quiet hours.
+    "All overnight events stay recorded in Logs and Message Center.": "夜間事件都記錄在紀錄和訊息中心。", // EN: All overnight events stay recorded in Logs and Message Center.
+    "Switch to low lighting and quiet notifications overnight.": "夜間切換為柔和燈光和靜音通知。", // EN: Switch to low lighting and quiet notifications overnight.
+    "Wake the home back up with Good Morning.": "用「早安」喚醒全屋。", // EN: Wake the home back up with Good Morning.
+    "Customize quiet hours anytime in Instant Notifications.": "可隨時在「即時通知」中調整靜音時段。", // EN: Customize quiet hours anytime in Instant Notifications.
+    "Sleep prep": "睡前準備", // EN: Sleep prep
+    "Manage air conditioning and heating room by room.": "逐一房間管理冷氣和暖氣。", // EN: Manage air conditioning and heating room by room.
+    "Air quality and humidity appear once a sensor is connected.": "連接感測器後顯示空氣品質和濕度。", // EN: Air quality and humidity appear once a sensor is connected.
+    "Balance comfort and efficiency with AI Energy Saving.": "用 AI 節能兼顧舒適與效率。", // EN: Balance comfort and efficiency with AI Energy Saving.
+    "The home board is for notes and tasks you share with your household.": "家庭看板用於與家人分享便條和待辦。", // EN: The home board is for notes and tasks you share with your household.
+    "You can invite members from Home management.": "可在「住家管理」中邀請成員。", // EN: You can invite members from Home management.
+    "Completed tasks and notes sync across household members.": "完成的待辦和便條在成員間同步。", // EN: Completed tasks and notes sync across household members.
+    "NEXUS AI menu": "NEXUS AI 選單", // EN: NEXUS AI menu
+    "Account security settings only affect this account.": "帳戶安全設定只影響此帳戶。", // EN: Account security settings only affect this account.
+    "If you notice anything suspicious, change your password.": "發現可疑情況請修改密碼。", // EN: If you notice anything suspicious, change your password.
+    "Manage active sessions and email settings from here.": "在此管理工作階段和電子郵件設定。", // EN: Manage active sessions and email settings from here.
+    "Home health summary builds from real temperature, humidity, and air quality sensors.": "住家健康摘要來自真實的溫度、濕度和空氣品質感測器。", // EN: Home health summary builds from real temperature, humidity, and air quality sensors.
+    "No estimated or sample score is shown without sensors.": "沒有感測器時不顯示任何估算或範例分數。", // EN: No estimated or sample score is shown without sensors.
+    "The summary unlocks automatically once a compatible sensor is added.": "新增相容感測器後摘要自動啟用。", // EN: The summary unlocks automatically once a compatible sensor is added.
+    "Privacy mode turns off supported cameras in one tap while you are home.": "在家時隱私模式一鍵關閉支援的攝影機。", // EN: Privacy mode turns off supported cameras in one tap while you are home.
+    "Camera live feeds stay on your local network.": "攝影機畫面保留在區域網路內。", // EN: Camera live feeds stay on your local network.
+    "AI Protect can re-enable cameras automatically when you leave.": "離家時 AI 防護可自動重新開啟攝影機。", // EN: AI Protect can re-enable cameras automatically when you leave.
+    "Manage room brightness, color temperature, and accent colors for your lights in one place.": "在一處逐房管理燈光亮度、色溫和顏色。", // EN: Manage room brightness, color temperature, and accent colors for your lights in one place.
+    "Live controls unlock automatically once a compatible bulb, dimmer, or LED strip is added.": "新增相容的燈泡、調光器或燈帶後自動出現控制項。", // EN: Live controls unlock automatically once a compatible bulb, dimmer, or LED strip is added.
+    "Save evening, reading, or cinema lighting presets in Room Scenes.": "在房間情境中保存晚間、閱讀或觀影燈光。", // EN: Save evening, reading, or cinema lighting presets in Room Scenes.
+    "Siri Shortcuts let you run your scenes by voice.": "用 Siri 捷徑以語音執行情境。", // EN: Siri Shortcuts let you run your scenes by voice.
+    "Available on Apple devices only.": "僅適用於 Apple 裝置。", // EN: Available on Apple devices only.
+    "Helpful info": "實用資訊", // EN: Helpful info
+    "Rooms": "房間", // EN: Rooms
+    "Scenes": "情境", // EN: Scenes
+    "Good to know": "小知識", // EN: Good to know
+    "Related pages": "相關頁面", // EN: Related pages
+    "NEXUS AI is ready": "NEXUS AI 已就緒", // EN: NEXUS AI is ready
+    "Offline: AI replies are unavailable, device commands still work": "離線：無法使用 AI 回覆，裝置指令仍可用", // EN: Offline: AI replies are unavailable, device commands still work
+    "Update ready — install and restart": "更新已就緒——安裝並重新啟動", // EN: Update ready — install and restart
+    "No strategy fits your devices": "沒有適合你裝置的策略", // EN: No strategy fits your devices
+    "Add a device first to get strategies": "先新增裝置才能取得策略", // EN: Add a device first to get strategies
+    "Strategies appear here when you add a light, an air conditioner or a smart plug.": "新增燈、冷氣或智慧插座後這裡會推薦策略。", // EN: Strategies appear here when you add a light, an air conditioner or a smart plug.
+    "Strategies are picked from the devices you added; we do not show examples without devices.": "策略依你新增的裝置挑選；沒有裝置時不顯示範例。", // EN: Strategies are picked from the devices you added; we do not show examples without devices.
+    "power readings available": "有功率讀數", // EN: power readings available
+    "Family Chat Features": "家庭聊天功能", // EN: Family Chat Features
+    "Encrypted household chat": "加密家庭聊天", // EN: Encrypted household chat
+    "Messages can only be read by members of the same home.": "只有同一住家的成員能閱讀訊息。", // EN: Messages can only be read by members of the same home.
+    "Weekly activity summary": "每週活動摘要", // EN: Weekly activity summary
+    "View the last 7 days of home events right from chat.": "直接在聊天中查看近 7 天住家事件。", // EN: View the last 7 days of home events right from chat.
+    "Connected to Home Board": "已連接家庭看板", // EN: Connected to Home Board
+    "Switch to Home Board quickly for shared notes and tasks.": "快速切換到看板查看共享便條和待辦。", // EN: Switch to Home Board quickly for shared notes and tasks.
+    "Quick Links": "快速連結", // EN: Quick Links
+    "English": "英文", // EN: English
+    "You can run your home through me: I turn lights, plugs, the AC or a specific device on and off (\"turn off the living room lights\"), set brightness (\"set the lights to 40%\") and temperature (\"set the AC to 22 degrees\"), open and close curtains and lock the door. Say \"good morning\", \"movie mode\", \"good night\" or \"I'm leaving\" and I will run the scene, or write \"status\" to hear what is on. You can also just chat or ask me anything about NEXUS.": "你可以讓我幫你管家：開關燈、插座、冷氣或指定裝置，調亮度和溫度，開關窗簾、鎖門。說「早安」「電影模式」「晚安」或「我出門了」我就執行情境，或輸入「狀態」了解哪些開著。也可以隨便聊聊或問我關於 NEXUS 的任何問題。", // EN: You can run your home through me: I turn lights, plugs, the AC or a specific device on and off ("turn off the living room lights"), set brightness ("set the lights to 40%") and temperature ("set the AC to 22 degrees"), open and close curtains and lock the door. Say "good morning", "movie mode", "good night" or "I'm leaving" and I will run the scene, or write "status" to hear what is on. You can also just chat or ask me anything about NEXUS.
+    "It looks like you do not have any devices yet. Add one from your local network on the Add Device screen and we can control it from here right away.": "看起來你還沒有裝置。在「新增裝置」中從區域網路加入一台，我們馬上就能從這裡控制。", // EN: It looks like you do not have any devices yet. Add one from your local network on the Add Device screen and we can control it from here right away.
+    "The FAQ and Feedback screen has answers to common questions and a feedback form. Tell me what you are stuck on and I will help as far as I can; if I cannot solve it, send it to us through the form.": "「常見問題與意見回饋」頁面有解答和回饋表單。告訴我卡在哪裡，我會盡力幫忙；解決不了請透過表單寄給我們。", // EN: The FAQ and Feedback screen has answers to common questions and a feedback form. Tell me what you are stuck on and I will help as far as I can; if I cannot solve it, send it to us through the form.
+    "I am NEXUS AI, your home's assistant. I control your devices from lights to the AC, run your scenes and answer questions about NEXUS.": "我是 NEXUS AI，你家的助理。我控制從燈到冷氣的裝置、執行情境並回答 NEXUS 相關問題。", // EN: I am NEXUS AI, your home's assistant. I control your devices from lights to the AC, run your scenes and answer questions about NEXUS.
+    "Locked": "已上鎖", // EN: Locked
+    "sunset": "日落", // EN: sunset
+    "sunrise": "日出", // EN: sunrise
+    " on": " 已開", // EN:  on
+    " off": " 已關", // EN:  off
+    " locked": " 已上鎖", // EN:  locked
+    " open": " 已打開", // EN:  open
+    " closed": " 已關閉", // EN:  closed
+    " docks": " 回充中", // EN:  docks
+    " cleans": " 清掃中", // EN:  cleans
+    "To build a scene you first need a device; I will not save something that cannot run. Start from the Add Device screen.": "建立情境前需要先有裝置；我不會儲存無法執行的內容。請從「新增裝置」開始。", // EN: To build a scene you first need a device; I will not save something that cannot run. Start from the Add Device screen.
+    "The scene could not be saved right now. You can create it from the Smart screen.": "目前無法儲存情境。可在「智慧」頁面建立。", // EN: The scene could not be saved right now. You can create it from the Smart screen.
+    "I cannot set up sensor, device-state, location or weather triggers from chat; you pick those on the Smart Scenarios screen (Smart › Automations › New Automation). From chat I can set up timed automations, e.g. \"turn off the lights every night at 23:00\".": "聊天中無法設定感測器、裝置狀態、位置或天氣觸發；請在智慧 › 自動化 › 新增中選擇。聊天中可設定定時自動化，例如「每晚 23:00 關燈」。", // EN: I cannot set up sensor, device-state, location or weather triggers from chat; you pick those on the Smart Scenarios screen (Smart › Automations › New Automation). From chat I can set up timed automations, e.g. "turn off the lights every night at 23:00".
+    "I cannot build a separate panel or app screen, so I did not save anything; you manage your devices from the Home cards and the Smart screen. From chat I can set up a one-tap scene or a timed automation, e.g. \"movie mode\", \"set the living room lights to 40%\" or \"turn off the lights every night at 23:00\".": "我無法建立獨立的面板或頁面，所以沒有儲存任何內容；請在首頁卡片和「智慧」頁面管理裝置。聊天中可建立一鍵情境或定時自動化，例如「電影模式」「把客廳燈調到 40%」或「每晚 23:00 關燈」。", // EN: I cannot build a separate panel or app screen, so I did not save anything; you manage your devices from the Home cards and the Smart screen. From chat I can set up a one-tap scene or a timed automation, e.g. "movie mode", "set the living room lights to 40%" or "turn off the lights every night at 23:00".
+    "I could not turn this into a step your paired devices can run, so I did not save anything. Try e.g. \"movie mode\", \"turn off the living room lights\" or \"open the curtains every morning at 7\".": "無法將其轉成你的裝置可執行的步驟，所以沒有儲存。可試試「電影模式」「關掉客廳的燈」或「每天早上 7 點拉開窗簾」。", // EN: I could not turn this into a step your paired devices can run, so I did not save anything. Try e.g. "movie mode", "turn off the living room lights" or "open the curtains every morning at 7".
+    "When should it run? Add a time, e.g. \"every night at 23:00\", \"weekdays at 7 am\" or \"at sunset\".": "什麼時候執行？請加上時間，例如「每晚 23:00」「平日早上 7 點」或「日落時」。", // EN: When should it run? Add a time, e.g. "every night at 23:00", "weekdays at 7 am" or "at sunset".
+    "Her gün": "每天", // EN: Every day
+    "Device control": "裝置控制", // EN: Device control
+    "Create scenario": "建立情境", // EN: Create scenario
+    "Create automation": "建立自動化", // EN: Create automation
+    "Chat": "聊天", // EN: Chat
+    "Your chats appear here once you start talking to the assistant.": "開始與助理對話後，聊天紀錄會顯示在這裡。", // EN: Your chats appear here once you start talking to the assistant.
+    "currency": "貨幣", // EN: currency
+    "Set a monthly goal and see overruns. Checks use real meter readings.": "設定每月目標並查看超標，依據真實電表讀數。", // EN: Set a monthly goal and see overruns. Checks use real meter readings.
+    "Create a Monitoring Plan": "建立監測計畫", // EN: Create a Monitoring Plan
+    "Download readings as CSV": "下載 CSV 讀數", // EN: Download readings as CSV
+    "Yesterday was over: ": "昨天超標：", // EN: Yesterday was over: 
+    "Yesterday within goal: ": "昨天達標：", // EN: Yesterday within goal: 
+    "Goal": "目標", // EN: Goal
+    "devices watched": "台裝置監測中", // EN: devices watched
+    "no devices selected": "未選擇裝置", // EN: no devices selected
+    "attention": "注意", // EN: attention
+    "no tariff price, showing kWh": "無電價，顯示 kWh", // EN: no tariff price, showing kWh
+    "This month:": "本月：", // EN: This month:
+    "Send to Assistant": "傳送給助理", // EN: Send to Assistant
+    "CSV": "CSV", // EN: CSV
+    "The goal must be a number.": "目標必須是數字。", // EN: The goal must be a number.
+    "No tariff price set, so a currency goal cannot be compared with readings; you can still save it.": "未設定電價，金額目標無法與讀數比較；仍可儲存。", // EN: No tariff price set, so a currency goal cannot be compared with readings; you can still save it.
+    "No devices selected; the plan watches overall usage only.": "未選擇裝置；計畫只關注總用量。", // EN: No devices selected; the plan watches overall usage only.
+    "edit": "編輯", // EN: edit
+    "Monthly goal": "每月目標", // EN: Monthly goal
+    "Attention hours": "留意時段", // EN: Attention hours
+    "The plan is saved; progress is computed from real readings only. Your call: nothing changes until you save.": "計畫已儲存；進度僅依真實讀數計算。由你決定：儲存前不會改變任何內容。", // EN: The plan is saved; progress is computed from real readings only. Your call: nothing changes until you save.
+    "Plan saved.": "計畫已儲存。", // EN: Plan saved.
+    "No readings to export yet; readings appear as devices are measured.": "尚無可匯出的讀數；裝置開始計量後會顯示。", // EN: No readings to export yet; readings appear as devices are measured.
+    "Plan deleted.": "計畫已刪除。", // EN: Plan deleted.
+    "No devices selected yet.": "尚未選擇裝置。", // EN: No devices selected yet.
+    "Critical alerts always play sound.": "緊急提醒一律響鈴。", // EN: Critical alerts always play sound.
+    "While notifications are off, no sound plays including for critical alerts.": "通知關閉時不會響鈴，緊急提醒也一樣。", // EN: While notifications are off, no sound plays including for critical alerts.
+    "System notification permission is off, so the switch could not be turned on. Allow notifications in device/browser settings, then try again.": "系統通知權限已關閉，無法打開開關。請在裝置或瀏覽器設定中允許通知後再試。", // EN: System notification permission is off, so the switch could not be turned on. Allow notifications in device/browser settings, then try again.
+    "Notifications are shown as off because system notification permission is off. Turn permission on, then switch this back on.": "因系統通知權限關閉，通知顯示為關閉。請開啟權限後重新打開。", // EN: Notifications are shown as off because system notification permission is off. Turn permission on, then switch this back on.
+    "Notification settings are not available on this device.": "此裝置無法使用通知設定。", // EN: Notification settings are not available on this device.
+    "Notifications are off.": "通知已關閉。", // EN: Notifications are off.
+    "Notifications are off. No alerts are sent, including fire, flood, and security warnings. Use \"Allow Notifications\" at the top to turn them on.": "通知已關閉。不會發送任何提醒，包括火災、漏水和保全。請點頂部「允許通知」開啟。", // EN: Notifications are off. No alerts are sent, including fire, flood, and security warnings. Use "Allow Notifications" at the top to turn them on.
+    "Notifications on · Active channels: ": "通知已開啟 · 使用中管道：", // EN: Notifications on · Active channels: 
+    "Notifications on · Alerts appear inside the app only.": "通知已開啟 · 僅在應用程式內顯示。", // EN: Notifications on · Alerts appear inside the app only.
+    "Do Not Disturb is active.": "勿擾模式已開啟。", // EN: Do Not Disturb is active.
+    "Quiet hours are active.": "靜音時段進行中。", // EN: Quiet hours are active.
+    "Last delivery error: ": "上次傳送錯誤：", // EN: Last delivery error: 
+    "Permission for system notifications was not granted. The browser will not ask again; allow it from the lock icon in the address bar (or your OS notification settings).": "未取得通知權限。瀏覽器不會再次詢問；請在網址列鎖頭圖示（或系統設定）中允許。", // EN: Permission for system notifications was not granted. The browser will not ask again; allow it from the lock icon in the address bar (or your OS notification settings).
+    "This environment cannot show system notifications; alerts keep accumulating inside the app.": "此環境無法顯示系統通知；提醒會在應用程式內累積。", // EN: This environment cannot show system notifications; alerts keep accumulating inside the app.
+    "Gold": "金色", // EN: Gold
+    "Air conditioner": "冷氣", // EN: Air conditioner
+    "Device Connections": "裝置連線", // EN: Device Connections
+    "Lights on a Hue bridge": "Hue 橋接器上的燈", // EN: Lights on a Hue bridge
+    "AI Connectors": "AI 連接器", // EN: AI Connectors
+    "Chat inside the app": "應用程式內聊天", // EN: Chat inside the app
+    "Copy failed": "複製失敗", // EN: Copy failed
+    "events": "個事件", // EN: events
+    "card": "張卡片", // EN: card
+    "cards": "張卡片", // EN: cards
+    "connection": "個連線", // EN: connection
+    "connections": "個連線", // EN: connections
+    "chat": "個聊天", // EN: chat
+    "chats": "個聊天", // EN: chats
+    "Geri al": "復原", // EN: Undo
+    "Restored.": "已恢復。", // EN: Restored.
+    "Undo available for 6 seconds.": "6 秒內可復原。", // EN: Undo available for 6 seconds.
+    "was removed.": "已移除。", // EN: was removed.
+    "removed.": "已移除。", // EN: removed.
+    "New York (Eastern)": "紐約（東部）", // EN: New York (Eastern)
+    "Chicago (Central)": "芝加哥（中部）", // EN: Chicago (Central)
+    "Denver (Mountain)": "丹佛（山區）", // EN: Denver (Mountain)
+    "Phoenix (Arizona)": "鳳凰城（亞利桑那）", // EN: Phoenix (Arizona)
+    "Los Angeles (Pacific)": "洛杉磯（太平洋）", // EN: Los Angeles (Pacific)
+    "Anchorage (Alaska)": "安克拉治（阿拉斯加）", // EN: Anchorage (Alaska)
+    "Honolulu (Hawaii)": "檀香山（夏威夷）", // EN: Honolulu (Hawaii)
+    "Voice Chat": "語音聊天", // EN: Voice Chat
+    "Interrupt / listen": "打斷 / 聆聽", // EN: Interrupt / listen
+    "End": "結束", // EN: End
+    "End voice chat": "結束語音聊天", // EN: End voice chat
+    "Listening…": "正在聆聽…", // EN: Listening…
+    "I didn't catch that, please try again.": "沒聽清楚，請再說一次。", // EN: I didn't catch that, please try again.
+    "Thinking…": "思考中…", // EN: Thinking…
+    "Speaking…": "正在說…", // EN: Speaking…
+    "Sends automatically when you finish speaking.": "說完後自動傳送。", // EN: Sends automatically when you finish speaking.
+    "Microphone permission denied. Allow it in your device settings.": "麥克風權限被拒。請在裝置設定中允許。", // EN: Microphone permission denied. Allow it in your device settings.
+    "Voice chat is not supported on this device.": "此裝置不支援語音聊天。", // EN: Voice chat is not supported on this device.
+    "I'll reply automatically when you finish speaking.": "你說完後我會自動回覆。", // EN: I'll reply automatically when you finish speaking.
+    "Could not start microphone recording.": "無法開始錄音。", // EN: Could not start microphone recording.
+    "Processing…": "處理中…", // EN: Processing…
+    "Couldn't catch that, try again?": "沒聽清楚，再來一次？", // EN: Couldn't catch that, try again?
+    "No microphone was found on this device.": "此裝置上找不到麥克風。", // EN: No microphone was found on this device.
+    "Could not open the microphone.": "無法開啟麥克風。", // EN: Could not open the microphone.
+    "Mute 1 hour": "靜音 1 小時", // EN: Mute 1 hour
+    "Notifications are off. You can turn them on in Settings → Instant Notifications.": "通知已關閉。可在設定 → 即時通知中開啟。", // EN: Notifications are off. You can turn them on in Settings → Instant Notifications.
+    "Notifications turned on.": "通知已開啟。", // EN: Notifications turned on.
+    "This device cannot show system notifications; alerts will appear inside the app.": "此裝置無法顯示系統通知；提醒將在應用程式內顯示。", // EN: This device cannot show system notifications; alerts will appear inside the app.
+    "Notification permission was not granted, so notifications are off. Allow it in device settings, then turn it on in Settings.": "未授予通知權限，通知已關閉。請在裝置設定中允許後到「設定」中開啟。", // EN: Notification permission was not granted, so notifications are off. Allow it in device settings, then turn it on in Settings.
+    "Turn on notifications?": "開啟通知？", // EN: Turn on notifications?
+    "Continue": "繼續", // EN: Continue
+    "Not now": "暫不", // EN: Not now
+    "Instant notifications": "即時通知", // EN: Instant notifications
+    "Automations, energy and AI suggestions": "自動化、能源和 AI 建議", // EN: Automations, energy and AI suggestions
+    "Critical alerts": "緊急提醒", // EN: Critical alerts
+    "Security, emergencies and alarms; also during quiet hours": "安全、緊急情況和警報；靜音時段內也會提醒", // EN: Security, emergencies and alarms; also during quiet hours
+    "Use the button below to download it.": "請用下方按鈕下載。", // EN: Use the button below to download it.
+    "Downloading new version…": "正在下載新版本…", // EN: Downloading new version…
+    "When the download finishes you can restart to install.": "下載完成後重新啟動即可安裝。", // EN: When the download finishes you can restart to install.
+    "Version check unavailable here": "此處無法檢查版本", // EN: Version check unavailable here
+    "Restarting…": "正在重新啟動…", // EN: Restarting…
+    "Updates come from the Microsoft Store": "更新由 Microsoft Store 提供", // EN: Updates come from the Microsoft Store
+    "App is up to date": "應用程式已是最新版本", // EN: App is up to date
+    "bulut oturumu yok": "沒有雲端工作階段", // EN: No cloud session
+    "doğrulama ayarı yok": "尚未設定驗證", // EN: Verification is not set up
+    "kod doğrulanamadı": "無法驗證代碼", // EN: The code could not be verified
+    "ödeme oturumu açılamadı": "無法開啟付款工作階段", // EN: Could not open the payment session
+    "Önce hesabınla giriş yap.": "請先登入您的帳戶。", // EN: Sign in to your account first.
+    "Bu dosya bir NEXUS yedeği değil ya da sürümü desteklenmiyor.": "此檔案不是 NEXUS 備份，或其版本不受支援。", // EN: This file is not a NEXUS backup, or its version is not supported.
+    "Yeni Senaryo": "新增情境", // EN: New Scene
+    "Güvenliği Aktif Et": "啟用安防", // EN: Enable security
+    "{0} kayıtlı olay": "已記錄 {0} 個事件", // EN: {0} event(s) recorded
+    "Koruma Aktif": "防護已開啟", // EN: Protection active
+    "Ev planı": "住家計畫", // EN: Home plan
+    "Tüm planlar duraklatıldı": "所有計畫已暫停", // EN: All plans paused
+    "GİZLİLİK": "隱私", // EN: PRIVACY
+    "Kameralar Kapalı": "攝影機已關閉", // EN: Cameras Off
+    "Koruma Kapalı": "防護已關閉", // EN: Protection Off
+    "Mikrofonlar kapalı": "麥克風已關閉", // EN: Microphones off
+    "Mikrofonlar açık": "麥克風已開啟", // EN: Microphones on
+    "Kamera bağlı değil.": "攝影機未連接。", // EN: Camera not connected.
+    "ÇEVRİMDIŞI": "離線", // EN: OFFLINE
+    "Şu an devrede": "目前啟用中", // EN: Active right now
+    "Çalıştırmak için dokun": "點一下執行", // EN: Tap to run
+    "Ölçüm verisi yok.": "沒有量測資料。", // EN: No measurement data.
+    "İYİ": "良好", // EN: GOOD
+    "Oda sahnesi çalıştırınca burada görünür.": "執行房間情境後會顯示在這裡。", // EN: Run a room scene and it appears here.
+    "MİSAFİR": "訪客", // EN: GUEST
+    "Ağ Paylaşımda": "網路已分享", // EN: Network shared
+    "Misafir ağı": "訪客網路", // EN: Guest network
+    "Erişim Yok": "無存取權", // EN: No access
+    "VERİLER": "資料", // EN: DATA
+    "CİHAZLAR": "裝置", // EN: DEVICES
+    "Kayıtlı": "已登錄", // EN: Registered
+    "GÜVENLİK": "安防", // EN: SECURITY
+    "{0} kilit/sensör": "{0} 個門鎖/感測器", // EN: {0} lock(s)/sensor(s)
+    "TEMİZLİK": "清潔", // EN: CLEANING
+    "Süpürge bağlı değil.": "未連接掃地機。", // EN: No vacuum connected.
+    "{0} robot bağlı": "已連接 {0} 台機器人", // EN: {0} robot(s) connected
+    "ÇIKIŞ": "離家", // EN: LEAVING
+    "Çıkış rutini ayarlanmadı.": "未設定離家例行程序。", // EN: No leaving routine set.
+    "Hazırlık başlayacak": "即將開始準備", // EN: Preparation will start
+    "Plan yok": "沒有計畫", // EN: No plan
+    "Sensör verisi yok.": "沒有感測器資料。", // EN: No sensor data.
+    "SENSÖR ÖLÇÜMÜ": "感測器讀數", // EN: SENSOR READING
+    "TERMOSTAT BAĞLI": "溫控器已連接", // EN: THERMOSTAT CONNECTED
+    "SAĞLIK": "健康", // EN: HEALTH
+    "Eksik Veri": "資料缺漏", // EN: Missing data
+    "Dokun, çalışsın": "點一下執行", // EN: Tap to run
+    "Eylem seçilmedi": "未選擇動作", // EN: No action selected
+    "Alarm!": "警報！", // EN: Alarm!
+    "Uyandırma paketi gönderilemedi. Bu bilgisayarın ağ bağlantısını kontrol et.": "無法傳送喚醒封包。請檢查這台電腦的網路連線。", // EN: Could not send the wake packet. Check this computer's network connection.
+    "Okuma modu": "閱讀模式", // EN: Reading mode
+    "Enerji tasarrufu": "節能", // EN: Energy saving
+    "({0} cihaza yerel ağdan komut gitti)": "（{0} 台裝置透過區域網路收到指令）", // EN: ({0} device(s) received the command over the local network)
+    "Konum tabanlı": "依位置", // EN: Location-based
+    "Zamanlama tabanlı": "依排程", // EN: Schedule-based
+    "Mesajlar yükleniyor…": "正在載入訊息…", // EN: Loading messages…
+    "Henüz mesaj yok. İlk mesajı sen yaz.": "還沒有訊息。傳送第一則吧。", // EN: No messages yet. Write the first one.
+    "Mesajlar yüklenemedi.": "無法載入訊息。", // EN: Messages could not be loaded.
+    "eve katıldı": "加入了住家", // EN: joined the home
+    "evden ayrıldı": "離開了住家", // EN: left the home
+    "evden çıkarıldı": "已被移出住家", // EN: was removed from the home
+    "Etkinlikler yükleniyor…": "正在載入動態…", // EN: Loading activity…
+    "· {0} çevrimiçi": "· {0} 人在線上", // EN: · {0} online
+    "Aile sohbeti kullanılamıyor": "家庭聊天無法使用", // EN: Family chat is unavailable
+    "Bu sürümde bulut modülü yok.": "此版本沒有雲端模組。", // EN: This version has no cloud module.
+    "Bulut bağlantısı kapalı": "雲端連線已關閉", // EN: Cloud connection is off
+    "Aile sohbeti mesajları sunucuda saklar; bu sürümde bulut kapalı olduğu için kullanılamıyor.": "家庭聊天的訊息儲存在伺服器上；此版本雲端已關閉，因此無法使用。", // EN: Family chat stores messages on the server; it is unavailable because the cloud is off in this version.
+    "Sunucuya ulaşılamadı": "無法連線到伺服器", // EN: Could not reach the server
+    "Aile verisi alınamadı; çevrimdışı olabilirsin. İnternet bağlantını kontrol edip tekrar dene.": "無法載入家庭資料，您可能處於離線狀態。請檢查網路後再試。", // EN: Family data could not be loaded; you may be offline. Check your internet connection and try again.
+    "Aile sohbeti için bir ev oluştur ya da sana gönderilen davetle bir eve katıl.": "建立住家以使用家庭聊天，或透過收到的邀請加入。", // EN: Create a home for family chat, or join one with an invitation sent to you.
+    "Bu evde henüz başka üye yok. Üye davet ettiğinde onlarla yazışabilirsin.": "此住家還沒有其他成員。邀請他人後即可聊天。", // EN: There is no other member in this home yet. You can message them once you invite someone.
+    "Sunucuya tam ulaşılamadı; üye listesi eski olabilir.": "未能完整連線到伺服器，成員清單可能不是最新的。", // EN: Could not fully reach the server; the member list may be out of date.
+    "Bu işlem için iznin yok.": "您沒有此操作的權限。", // EN: You don't have permission for this.
+    "Çok hızlı mesaj gönderiyorsun; birkaç saniye bekle.": "您傳送訊息太快了，請稍候幾秒。", // EN: You are sending messages too fast; wait a few seconds.
+    "Boş mesaj gönderilemez.": "無法傳送空白訊息。", // EN: You can't send an empty message.
+    "Bu davet kodu geçersiz, süresi dolmuş ya da iptal edilmiş.": "此邀請碼無效、已過期或已取消。", // EN: This invite code is invalid, expired or cancelled.
+    "Bu davet başka bir e-posta adresine gönderilmiş. O adresle oturum açmalısın.": "邀請寄到了另一個電子郵件。請用該信箱登入。", // EN: This invitation was sent to a different email address. Sign in with that address.
+    "E-posta adresin doğrulanmamış; önce doğrula.": "您的電子郵件尚未驗證，請先驗證。", // EN: Your email address is not verified; verify it first.
+    "Çok fazla hatalı deneme. 15 dakika sonra tekrar dene.": "錯誤嘗試次數過多。請 15 分鐘後再試。", // EN: Too many wrong attempts. Try again in 15 minutes.
+    "Evin tek sahibi çıkarılamaz ya da düşürülemez. Önce başka bir sahip ata ya da evi sil.": "無法移除或降級住家唯一的擁有者。請先指定另一位擁有者或刪除住家。", // EN: The only owner of a home cannot be removed or demoted. Assign another owner first, or delete the home.
+    "Bu kişi zaten evin üyesi.": "此人已是住家成員。", // EN: This person is already a member of the home.
+    "Geçerli bir e-posta adresi gir.": "請輸入有效的電子郵件。", // EN: Enter a valid email address.
+    "Bekleyen davet sayısı sınırda (20). Birkaçını iptal et.": "待處理邀請已達上限（20）。請取消部分邀請。", // EN: Pending invitations are at the limit (20). Cancel some of them.
+    "Ev adı boş olamaz.": "住家名稱不可空白。", // EN: The home name cannot be empty.
+    "Kayıt bulunamadı (başka biri silmiş olabilir).": "找不到紀錄（可能已被他人刪除）。", // EN: Record not found (someone else may have deleted it).
+    "Geçersiz rol.": "無效的角色。", // EN: Invalid role.
+    "Bu evde uyarı paylaşımı kapalı.": "此住家已關閉警報分享。", // EN: Alert sharing is off in this home.
+    "Sahipliği kendine devredemezsin.": "無法將擁有權轉給自己。", // EN: You can't transfer ownership to yourself.
+    "Geçersiz etkinlik türü.": "無效的動態類型。", // EN: Invalid activity type.
+    "Önce oturum aç.": "請先登入。", // EN: Sign in first.
+    "Bulut bağlantısı kapalı.": "雲端連線已關閉。", // EN: Cloud connection is off.
+    "Oturumun süresi dolmuş olabilir; yeniden oturum aç.": "工作階段可能已過期，請重新登入。", // EN: Your session may have expired; sign in again.
+    "Aile sunucu tarafı henüz kurulmamış (migrasyon uygulanmamış).": "家庭功能的伺服器端尚未設定（未套用遷移）。", // EN: The family server side is not set up yet (migration not applied).
+    "Sunucu isteği reddetti ({0}).": "伺服器拒絕了要求（{0}）。", // EN: The server rejected the request ({0}).
+    "Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.": "無法連線到伺服器。請檢查網路連線。", // EN: Could not reach the server. Check your internet connection.
+    "Mesaj en fazla {0} karakter olabilir.": "訊息最多 {0} 個字元。", // EN: A message can be at most {0} characters.
+    "Yeni mesaj": "新訊息", // EN: New message
+    "Aile üyesinin cihazından paylaşılan uyarı": "來自家庭成員裝置的分享警報", // EN: Alert shared from a family member's device
+    "Okunmamış aile mesajı": "未讀家庭訊息", // EN: Unread family message
+    "Sunucu bildirimi yalnızca Android uygulamasında var.": "伺服器通知僅在 Android 應用程式提供。", // EN: Server notifications are only available in the Android app.
+    "iOS'ta sunucu bildirimi henüz yok (Apple geliştirici hesabı gerektirir).": "iOS 尚無伺服器通知（需要 Apple 開發者帳戶）。", // EN: Server notifications are not available on iOS yet (requires an Apple developer account).
+    "Bulut bağlantısı kapalı; sunucu bildirimi kullanılamıyor.": "雲端連線已關閉，無法使用伺服器通知。", // EN: Cloud connection is off; server notifications are unavailable.
+    "Sunucu bildirimi için oturum açmalısın.": "請登入以接收伺服器通知。", // EN: Sign in to get server notifications.
+    "Sunucu bildirimi bu sürümde yapılandırılmadı.": "此版本未設定伺服器通知。", // EN: Server notifications are not configured in this version.
+    "Bildirim izni verilmedi. Android ayarlarından izin verebilirsin.": "未授予通知權限。您可以在 Android 設定中允許。", // EN: Notification permission was not granted. You can allow it in Android settings.
+    "Kapalı. Açarsan uygulama kapalıyken de aile mesajı ve paylaşılan uyarılar gelir.": "已關閉。開啟後即使應用程式關閉也能收到家庭訊息和分享警報。", // EN: Off. Turn it on to receive family messages and shared alerts even while the app is closed.
+    "Açık: bu cihaz kapalıyken de aile bildirimi alır.": "已開啟：即使應用程式關閉，本裝置仍會收到家庭通知。", // EN: On: this device receives family notifications even while it is off screen.
+    "Bulut bağlantısı bu sürümde kapalı. Evler yalnızca bu cihazda tutulur; üye daveti ve aile sohbeti kullanılamaz.": "此版本雲端連線已關閉。住家僅儲存在本裝置；無法邀請成員及使用家庭聊天。", // EN: The cloud connection is off in this version. Homes are kept only on this device; member invitations and family chat are unavailable.
+    "Sunucuya ulaşılamıyor (çevrimdışı olabilirsin). Son bilinen veriler gösteriliyor; değişiklikler şu an yapılamaz.": "無法連線到伺服器（可能離線）。顯示最近資料，暫時無法修改。", // EN: Can't reach the server (you may be offline). Showing the last known data; changes can't be made right now.
+    "Katıl": "加入", // EN: Join
+    "Bir ev üyesi": "一位住家成員", // EN: A home member
+    "Eve katıldın.": "您已加入住家。", // EN: You joined the home.
+    "Yalnızca bu cihazda": "僅在本裝置", // EN: Only on this device
+    "Bunun için iznin yok. Ev sahibi izin verebilir.": "您沒有此權限。住家擁有者可以授予。", // EN: You don't have permission for this. The home owner can grant it.
+    "Davet kodu tek kullanımlıktır, 7 gün geçerlidir ve yalnızca davet edilen e-posta adresiyle çalışır; kod e-postayla iletilir.": "邀請碼僅能使用一次，效期 7 天，且僅適用受邀信箱；以電子郵件寄送。", // EN: An invite code is single-use, valid for 7 days and works only with the invited email address; the code is sent by email.
+    "Davetler yükleniyor…": "正在載入邀請…", // EN: Loading invitations…
+    "{0} gün geçerli": "效期 {0} 天", // EN: valid for {0} day(s)
+    "Bu ev yalnızca bu cihazda.": "此住家僅儲存在本裝置。", // EN: This home is only on this device.
+    "Ev hesabına bağlanıyor — bir kez bağlanan evde aile sohbeti, davet ve izinler doğrudan açık olur.": "正在連結住家帳戶——連結後即可使用家庭聊天、邀請與權限。", // EN: Linking to the home account — once a home is linked, family chat, invitations and permissions are available right away.
+    "Üye davet etmek ve aile sohbeti için önce oturum aç; ev hesabına otomatik bağlanır.": "請先登入以邀請成員並使用家庭聊天；住家會自動連結帳戶。", // EN: Sign in first to invite members and use family chat; it links to the home account automatically.
+    "Kritik uyarıları üyelere bildir": "通知成員緊急警報", // EN: Notify members of critical alerts
+    "Üye davet etme iznin yok.": "您沒有邀請成員的權限。", // EN: You don't have permission to invite members.
+    "Son Etkinlikler": "最近動態", // EN: Recent activity
+    "Henüz etkinlik yok.": "尚無動態。", // EN: No activity yet.
+    "Kritik uyarılar üyelere bildirilecek.": "緊急警報會傳送給成員。", // EN: Critical alerts will be sent to members.
+    "Uyarı paylaşımı kapatıldı.": "已關閉警報分享。", // EN: Alert sharing turned off.
+    "Bulut kapalı: bir eve katılmak için bulut gerekir.": "雲端已關閉：加入住家需要雲端。", // EN: Cloud is off: joining a home requires the cloud.
+    "Bir eve katılmak için önce oturum aç.": "請先登入再加入住家。", // EN: Sign in first to join a home.
+    "Evine bir isim ver. Ev hesabına bağlı oluşur; üyeler her cihazda aynı listeyi görür.": "為住家命名。它會建立在住家帳戶上，成員在所有裝置看到相同清單。", // EN: Name your home. It is created on the home account; members see the same list on every device.
+    "Evine bir isim ver. Oturum açık olmadığı için yalnızca bu cihazda tutulur.": "為住家命名。由於未登入，僅儲存在本裝置。", // EN: Name your home. Because you are not signed in, it is kept only on this device.
+    "Konum izni verilmedi.": "未授予位置權限。", // EN: Location permission was not granted.
+    "Rol ve izinleri yalnızca ev sahibi değiştirebilir.": "只有住家擁有者可以變更角色與權限。", // EN: Only the home owner can change roles and permissions.
+    "Üye bilgilerini düzenle.": "編輯成員資料。", // EN: Edit member details.
+    "Davet edilecek kişinin e-postasına tek kullanımlık bir kod gönderilir.": "一次性代碼會寄到受邀者的電子郵件。", // EN: A single-use code is sent to the email of the person you invite.
+    "Ev hesabına bağlanamadı; bağlantıyı kontrol edip yeniden dene.": "無法連結住家帳戶，請檢查網路後再試。", // EN: Could not link to the home account; check the connection and try again.
+    "Davet hazırlanıyor…": "正在準備邀請…", // EN: Preparing the invitation…
+    "Bu e-postanın hesabı var; uygulamayı açınca Aile ekranında davet kartı görecek.": "此信箱已有帳戶；對方開啟應用程式後會在「家庭」畫面看到邀請卡。", // EN: This email already has an account; when they open the app, they will see the invitation card on the Family screen.
+    "Ad ve e-posta gerekli.": "姓名與電子郵件為必填。", // EN: Name and email are required.
+    "Tüm odalardaki cihazları görür.": "可看到所有房間的裝置。", // EN: Sees the devices in all rooms.
+    "Yalnızca seçili odalardaki cihazları görür.": "僅能看到所選房間的裝置。", // EN: Sees only the devices in selected rooms.
+    "Bu ev": "此住家", // EN: This home
+    "ve tüm ayarları kalıcı olarak silinecek.": "及其所有設定將永久刪除。", // EN: and all of its settings will be permanently deleted.
+    "tüm üyeler için silinir; üyeler, davetler ve aile sohbeti mesajları sunucudan kalıcı olarak kaldırılır.": "將為所有成員刪除；成員、邀請與聊天訊息會從伺服器永久移除。", // EN: is deleted for all members; members, invitations and family chat messages are permanently removed from the server.
+    "Çoklu Röle": "多路繼電器", // EN: Multi relay
+    "geçersiz adres": "位址無效", // EN: invalid address
+    "Hue köprüsü eşleştirmesi eksik — cihazı silip yeniden eşleştir.": "Hue 橋接器配對不完整——請刪除裝置後重新配對。", // EN: Hue bridge pairing is incomplete — delete the device and pair it again.
+    "Hue ışık kimliği eksik — cihazı silip yeniden eşleştir.": "缺少 Hue 燈 ID——請刪除裝置後重新配對。", // EN: Hue light ID is missing — delete the device and pair it again.
+    "Jeton geçersiz ya da süresi dolmuş.": "權杖無效或已過期。", // EN: The token is invalid or expired.
+    "Güç": "功率", // EN: Power
+    "Gün ışığı": "日光", // EN: Daylight
+    "Gece lambası": "夜燈", // EN: Night light
+    "Nabız": "脈衝", // EN: Pulse
+    "Şömine": "壁爐", // EN: Fireplace
+    "Uyanış": "喚醒", // EN: Wake up
+    "Soğuk beyaz": "冷白光", // EN: Cool white
+    "TV zamanı": "追劇時間", // EN: TV time
+    "Bitki yetiştirme": "植物生長", // EN: Plant growth
+    "İlkbahar": "春天", // EN: Spring
+    "Derin dalış": "深海", // EN: Deep dive
+    "Cangıl": "叢林", // EN: Jungle
+    "Kulüp": "夜店", // EN: Club
+    "Cadılar Bayramı": "萬聖節", // EN: Halloween
+    "Mum ışığı": "燭光", // EN: Candlelight
+    "Altın beyaz": "金白光", // EN: Golden white
+    "Güvenli şifreleme bu ortamda kullanılamıyor.": "此環境無法使用安全加密。", // EN: Secure encryption is not available in this environment.
+    "Tuya yanıtı geçersiz.": "Tuya 回應無效。", // EN: Invalid Tuya response.
+    "Tuya yanıtı eksik ya da bozuk.": "Tuya 回應不完整或已損毀。", // EN: The Tuya response is incomplete or corrupted.
+    "Tuya yanıtının doğrulama değeri tutmuyor (yerel anahtar ya da sürüm yanlış olabilir).": "Tuya 回應檢查碼不符（本機金鑰或版本可能有誤）。", // EN: The Tuya response checksum does not match (the local key or version may be wrong).
+    "Tuya oturum anahtarı yanıtı geçersiz.": "Tuya 工作階段金鑰回應無效。", // EN: Invalid Tuya session key response.
+    "Tuya yerel anahtarı yanlış görünüyor (oturum doğrulanamadı).": "Tuya 本機金鑰似乎有誤（無法驗證工作階段）。", // EN: The Tuya local key looks wrong (the session could not be verified).
+    "Tuya yerel kontrolü yalnızca masaüstü uygulamasında çalışır.": "Tuya 本機控制僅在桌面應用程式可用。", // EN: Tuya local control works only in the desktop app.
+    "Tuya yerel anahtarı 16 karakter olmalı.": "Tuya 本機金鑰必須為 16 個字元。", // EN: The Tuya local key must be 16 characters.
+    "Tuya yanıtı çözülemedi — yerel anahtar yanlış olabilir.": "無法解密 Tuya 回應——本機金鑰可能有誤。", // EN: Could not decode the Tuya response — the local key may be wrong.
+    "Tuya cihazı yanıt vermedi ya da bağlantıyı kesti — yerel anahtar ya da protokol sürümü yanlış olabilir.": "Tuya 裝置沒有回應或中斷連線——本機金鑰或協定版本可能有誤。", // EN: The Tuya device did not respond or closed the connection — the local key or protocol version may be wrong.
+    "Bu Tuya cihazının yerel anahtarı bu cihazda kayıtlı değil. Cihazı yeniden ekle.": "本裝置未儲存此 Tuya 裝置的本機金鑰。請重新新增。", // EN: This Tuya device's local key is not saved on this device. Add the device again.
+    "Tuya (Yerel)": "Tuya（本機）", // EN: Tuya (Local)
+    "Cihaz yanıt verdi ama desteklenen bir Tuya veri noktası bulunamadı (ampul/priz/perde/klima).": "裝置有回應，但找不到支援的 Tuya 資料點（燈泡/插座/窗簾/冷氣）。", // EN: The device responded, but no supported Tuya data point was found (bulb/plug/curtain/AC).
+    "Tuya cihazı durum bilgisi vermedi.": "Tuya 裝置未回傳狀態。", // EN: The Tuya device returned no status.
+    "Tapo yerel kontrolü yalnızca masaüstü uygulamasında çalışır.": "Tapo 本機控制僅在桌面應用程式可用。", // EN: Tapo local control works only in the desktop app.
+    "Tapo KLAP el sıkışması yanıtlanmadı (http {0}).": "Tapo KLAP 交握沒有回應（http {0}）。", // EN: The Tapo KLAP handshake got no answer (http {0}).
+    "Tapo hesabı e-postası ya da şifresi cihaz tarafından kabul edilmedi.": "裝置不接受 Tapo 帳戶的電子郵件或密碼。", // EN: The device did not accept the Tapo account email or password.
+    "Tapo KLAP el sıkışması tamamlanamadı (http {0}).": "無法完成 Tapo KLAP 交握（http {0}）。", // EN: The Tapo KLAP handshake could not be completed (http {0}).
+    "Tapo isteği reddedildi (http {0}).": "Tapo 要求遭拒（http {0}）。", // EN: The Tapo request was rejected (http {0}).
+    "Tapo yanıtı boş.": "Tapo 回應為空。", // EN: The Tapo response is empty.
+    "Tapo el sıkışması çözülemedi.": "無法解密 Tapo 交握。", // EN: Could not decode the Tapo handshake.
+    "Tapo yanıtı çözülemedi.": "無法解密 Tapo 回應。", // EN: Could not decode the Tapo response.
+    "Tapo el sıkışması yanıtlanmadı.": "Tapo 交握沒有回應。", // EN: The Tapo handshake got no answer.
+    "Tapo el sıkışma anahtarı geçersiz.": "Tapo 交握金鑰無效。", // EN: Invalid Tapo handshake key.
+    "Bu Tapo cihazının hesap bilgisi bu cihazda kayıtlı değil. Cihazı yeniden ekle.": "本裝置未儲存此 Tapo 裝置的帳戶資料。請重新新增。", // EN: This Tapo device's account details are not saved on this device. Add the device again.
+    "TP-Link hesabının e-postasını ve şifresini yaz.": "請輸入 TP-Link 帳戶的電子郵件與密碼。", // EN: Enter your TP-Link account email and password.
+    "Geçersiz MAC adresi (12 onaltılık karakter gerekli)": "MAC 位址無效（需 12 個十六進位字元）", // EN: Invalid MAC address (12 hexadecimal characters required)
+    "Uyandırma paketi gönderilemedi.": "無法傳送喚醒封包。", // EN: Could not send the wake packet.
+    "Wake-on-LAN bu ortamda desteklenmiyor (UDP köprüsü gerekli).": "此環境不支援 Wake-on-LAN（需要 UDP 橋接）。", // EN: Wake-on-LAN is not supported in this environment (a UDP bridge is required).
+    "Ağ Cihazı (WoL)": "網路裝置（WoL）", // EN: Network device (WoL)
+    "Nanoleaf eşleştirmesi gerekli: güç düğmesini 5–7 sn basılı tut, ışık yanıp sönünce eşleştir.": "需要配對 Nanoleaf：按住電源鍵 5–7 秒，燈光閃爍時配對。", // EN: Nanoleaf pairing required: hold the power button for 5–7 s and pair when the light starts flashing.
+    "Nanoleaf token'ı geçersiz — cihazı yeniden eşleştir.": "Nanoleaf 權杖無效——請重新配對裝置。", // EN: The Nanoleaf token is invalid — pair the device again.
+    "Güç düğmesini 5–7 sn basılı tut, sonra tekrar dene.": "按住電源鍵 5–7 秒後再試。", // EN: Hold the power button for 5–7 s, then try again.
+    "MQTT modülü yüklenemedi": "無法載入 MQTT 模組", // EN: The MQTT module could not be loaded
+    "MQTT yalnızca NEXUS masaüstü uygulamasında çalışır.": "MQTT 僅在 NEXUS 桌面應用程式可用。", // EN: MQTT works only in the NEXUS desktop app.
+    "Broker yanıt vermedi. Broker adresini ve portunu, aynı Wi-Fi ağında olduğunu kontrol edip tekrar dene.": "代理伺服器沒有回應。請檢查位址與連接埠，確認在同一 Wi-Fi 後再試。", // EN: The broker did not respond. Check the broker address and port, make sure you are on the same Wi-Fi network and try again.
+    "Broker bağlantıyı reddetti.": "代理伺服器拒絕連線。", // EN: The broker rejected the connection.
+    "Broker'a bağlanıldı ama Zigbee2MQTT cihaz listesi gelmedi. Temel konuyu (ör. zigbee2mqtt) kontrol et.": "已連上代理伺服器，但未收到 Zigbee2MQTT 裝置清單。請檢查基礎主題（如 zigbee2mqtt）。", // EN: Connected to the broker, but no Zigbee2MQTT device list arrived. Check the base topic (e.g. zigbee2mqtt).
+    "Broker bu MQTT sürümünü (3.1.1) kabul etmiyor.": "代理伺服器不接受此 MQTT 版本（3.1.1）。", // EN: The broker does not accept this MQTT version (3.1.1).
+    "Broker istemci kimliğini reddetti.": "代理伺服器拒絕用戶端 ID。", // EN: The broker rejected the client ID.
+    "MQTT servisi şu an kullanılamıyor.": "MQTT 服務目前無法使用。", // EN: The MQTT service is unavailable right now.
+    "Kullanıcı adı ya da parola hatalı.": "使用者名稱或密碼錯誤。", // EN: Wrong username or password.
+    "Broker bu istemciye izin vermedi (yetkisiz).": "代理伺服器未授權此用戶端。", // EN: The broker did not allow this client (not authorized).
+    "Zigbee2MQTT cihaz adı geçersiz.": "Zigbee2MQTT 裝置名稱無效。", // EN: Invalid Zigbee2MQTT device name.
+    "Tasmota konusu geçersiz.": "Tasmota 主題無效。", // EN: Invalid Tasmota topic.
+    "Google oturum bilgisi alınamadı. Lütfen yeniden dene.": "無法取得 Google 工作階段，請再試一次。", // EN: Could not get the Google session. Please try again.
+    "Google oturumu doğrulanamadı. Lütfen yeniden dene.": "無法驗證 Google 工作階段，請再試一次。", // EN: Could not verify the Google session. Please try again.
+    "Bu işlem için önce hesabınla giriş yapmalısın.": "請先登入帳戶再執行此操作。", // EN: Sign in to your account first for this action.
+    "Doğrulama faktörü bulunamadı.": "找不到驗證方式。", // EN: Verification factor not found.
+    "Önce bulut hesabınla giriş yap": "請先登入雲端帳戶", // EN: Sign in to your cloud account first
+    "Yeni şifre en az {0} karakter olmalı.": "新密碼至少需要 {0} 個字元。", // EN: The new password must be at least {0} characters.
+    "E-posta değiştirme bulut hesabıyla çalışır. Önce giriş yap.": "變更電子郵件需要雲端帳戶。請先登入。", // EN: Changing the email works with a cloud account. Sign in first.
+    "Bu e-posta sağlayıcısıyla kayıt yapılamıyor.": "無法使用此郵件服務商註冊。", // EN: You can't sign up with this email provider.
+    "E-posta değiştirilemedi.": "無法變更電子郵件。", // EN: Could not change the email.
+    "Kayıtlı cihaz": "已登錄裝置", // EN: Registered device
+    "Liste": "清單", // EN: List
+    "Tamamla": "完成", // EN: Complete
+    "Önce notunu yaz.": "請先寫下便條內容。", // EN: Write your note first.
+    "Önce eklenecek maddeyi yaz.": "請先寫下要新增的項目。", // EN: Write the item to add first.
+    "Pano için önce bir ev gerekli.": "使用留言板需要先有住家。", // EN: The board needs a home first.
+    "Henüz eşleşmiş akıllı cihazı bulunmuyor": "尚無已配對的智慧裝置", // EN: No paired smart device yet
+    "Cihaz ekleyince kart olarak anasayfaya koyabilirsin.": "新增裝置後，可將它做成卡片放在首頁。", // EN: Add a device and you can place it on the home screen as a card.
+    "Akıllı cihaz": "智慧裝置", // EN: Smart device
+    "Henüz eklenmiş bir senaryo bulunmuyor": "尚無情境", // EN: No scenes added yet
+    "Asistan modu": "助理模式", // EN: Assistant mode
+    "Seç…": "選擇…", // EN: Select…
+    "Sahne": "情境", // EN: Scene
+    "Sahnedeki tüm ışıklar değişir": "情境中的所有燈都會改變", // EN: All lights in the scene change
+    "Panjur eğimi": "百葉角度", // EN: Blind tilt
+    "Önceki": "上一個", // EN: Previous
+    "Gövde sağa sola hareket eder": "機身左右轉動", // EN: The body pans left and right
+    "Otomasyon ekle": "新增自動化", // EN: Add automation
+    "Uyandır": "喚醒", // EN: Wake up
+    "Bu cihaz yerel ağ üzerinden bağlı değil; komutlar cihaza gönderilmez, bu yüzden kontrol seçenekleri gösterilmiyor.": "此裝置未透過區域網路連接，不會傳送指令，因此沒有控制項。", // EN: This device is not connected over the local network; commands are not sent to it, so no controls are shown.
+    "Uyandırma paketi gönderildi. Cihazda Wake-on-LAN açıksa birkaç saniye içinde uyanır; uyandığı buradan doğrulanamaz.": "喚醒封包已傳送。若已開啟 Wake-on-LAN，裝置幾秒內喚醒；此處無法確認。", // EN: Wake packet sent. If Wake-on-LAN is on, the device wakes within a few seconds; this cannot be confirmed from here.
+    "Kart sayfaları": "卡片頁", // EN: Card pages
+    "Uygulama açıkken her gece 23:00'te seçili enerji cihazlarının gücünü otomatik keser.": "應用程式開啟時，每晚 23:00 自動切斷所選耗能裝置的電源。", // EN: While the app is open, it cuts power to the selected energy devices automatically every night at 23:00.
+    "Konum tabanlı otomatik çalışma henüz desteklenmiyor; ayarın kaydedilir.": "尚不支援依位置自動執行；您的設定會儲存。", // EN: Automatic location-based running is not supported yet; your setting is saved.
+    "Etkinleştirmek için önce uyumlu bir cihaz ekle. Ev konumu, cihazlarının doğru eşleşmesi ve konum tabanlı otomasyon için gerekli.": "啟用前請先新增相容裝置。配對與位置自動化需要住家位置。", // EN: To turn this on, first add a compatible device. A home location is needed for correct device pairing and location-based automation.
+    "Etkinleştirmek için önce Ayarlar bölümünden Ev Konumu seç. Ev konumu, cihazlarının doğru eşleşmesi ve konum tabanlı otomasyon için gerekli.": "啟用前請先在設定中選擇住家位置。配對與位置自動化需要它。", // EN: To turn this on, first choose a Home Location in Settings. A home location is needed for correct device pairing and location-based automation.
+    "Etkinleştirmek için önce uyumlu bir cihaz ekle ve Ayarlar bölümünden Ev Konumu seç. Ev konumu, cihazlarının doğru eşleşmesi ve konum tabanlı otomasyon için gerekli.": "啟用前請先新增相容裝置並在設定中選擇住家位置。配對與位置自動化需要它。", // EN: To turn this on, first add a compatible device and choose a Home Location in Settings. A home location is needed for correct device pairing and location-based automation.
+    "Bağlantının süresi dolmuş. Yeni bir sıfırlama bağlantısı iste.": "連結已過期。請重新申請重設連結。", // EN: The link has expired. Request a new reset link.
+    "Şifre kaydedilemedi.": "無法儲存密碼。", // EN: Could not save the password.
+    "Bağlantının süresi dolmuş ya da geçersiz. Yeni bir sıfırlama bağlantısı iste.": "連結已過期或無效。請重新申請重設連結。", // EN: The link has expired or is invalid. Request a new reset link.
+    "zaman aşımı": "逾時", // EN: timed out
+    "Hepsini kontrol et": "全部檢查", // EN: Check all
+    "Çevrimdışısın — harita yüklenemiyor. Yazdığın adres yine de kaydedilebilir.": "您目前離線——無法載入地圖。輸入的地址仍可儲存。", // EN: You're offline — the map can't load. You can still save the address you type.
+    "Harita karolarına ulaşılamıyor. Adres girerek veya haritayı sürükleyerek konum seçebilirsin.": "無法載入地圖。請輸入地址或拖曳地圖選擇位置。", // EN: Can't reach map tiles. Enter an address or drag the map to pick a location.
+    "isim çözülemedi": "無法解析名稱", // EN: name could not be resolved
+    "geo hatası": "定位錯誤", // EN: geolocation error
+    "Üyeleri ve izinlerini Aile ekranından yönetebilirsin.": "可在「家庭」畫面管理成員與權限。", // EN: You can manage members and permissions on the Family screen.
+    "Üyeleri Aile ekranından yönetebilirsin.": "可在「家庭」畫面管理成員。", // EN: You can manage members on the Family screen.
+    "İndirme %{0} tamamlandı.": "已下載 {0}%。", // EN: {0}% downloaded.
+    "Canlı anlık görüntü": "即時快照", // EN: Live snapshot
+    "Görüntü alınamadı — kamera anlık görüntü vermiyor olabilir": "沒有畫面——攝影機可能不提供快照", // EN: No image — the camera may not provide snapshots
+    "Abonelik için bulut hesabı gerekir. Bu sürümde bulut kapalı.": "訂閱需要雲端帳戶。此版本雲端已關閉。", // EN: A subscription needs a cloud account. The cloud is off in this version.
+    "Abonelik için önce e-posta hesabınla giriş yapmalısın.": "訂閱前請先用電子郵件帳戶登入。", // EN: Sign in with your email account first to subscribe.
+    "NEXUS Family (Yıllık)": "NEXUS Family（年繳）", // EN: NEXUS Family (Yearly)
+    "Ödeme bağlantısı bulunamadı.": "找不到付款連結。", // EN: Payment link not found.
+    "Ödemeyi tamamlayınca bu sayfaya dön; aboneliğin otomatik görünür.": "付款後回到此頁面，訂閱會自動顯示。", // EN: Come back to this page after paying; your subscription appears automatically.
+    "Şifre en az {0} karakter olmalıdır.": "密碼至少需要 {0} 個字元。", // EN: The password must be at least {0} characters.
+    "Son çalıştırılan": "上次執行", // EN: Last run
+    "Odası belirli uyumlu cihaz yok": "沒有已指定房間的相容裝置", // EN: No compatible device with a room set
+    "açıldığında": "開啟時", // EN: when turned on
+    "kapandığında": "關閉時", // EN: when turned off
+    "durumu değişince": "狀態改變時", // EN: when its state changes
+    "3. Kestirmeye ad ver": "3. 為捷徑命名", // EN: 3. Name the shortcut
+    "{0} Aktif": "{0} 個啟用中", // EN: {0} active
+    "Eşleşmiş cihazlarına uyan hazır bir senaryo yok. Senaryolar ışık, perde, klima, kilit ya da robot süpürge gibi cihazlarla çalışır.": "沒有適合您配對裝置的現成情境。情境適用於燈、窗簾、冷氣、門鎖與掃地機器人等。", // EN: There is no ready-made scene that matches your paired devices. Scenes work with devices such as lights, curtains, AC, locks or robot vacuums.
+    "Senaryo çalıştırılamadı.": "無法執行情境。", // EN: Could not run the scene.
+    "{0} cihaz ayarlandı": "已設定 {0} 台裝置", // EN: {0} device(s) set
+    "Ulaşılamadı": "無法連線", // EN: Unreachable
+    "{0} ulaşılamadı": "{0} 台無法連線", // EN: {0} unreachable
+    "telegram bot anahtarı veya sohbet id eksik": "缺少 Telegram 機器人權杖或聊天 ID", // EN: Telegram bot token or chat ID is missing
+    "e-posta kanalı için bulut oturumu gerekli": "電子郵件管道需要雲端工作階段", // EN: the email channel needs a cloud session
+    "e-posta gönderilemedi": "電子郵件傳送失敗", // EN: the email could not be sent
+    "sunucu bildirimi yapılandırılmamış": "未設定伺服器通知", // EN: server notifications are not configured
+    "sunucu bildirimi gönderilemedi": "伺服器通知傳送失敗", // EN: the server notification could not be sent
+    "sistem bildirim izni kapalı": "系統通知權限已關閉", // EN: system notification permission is off
+    "aç/kapat": "開/關", // EN: on/off
+    "parlaklık": "亮度", // EN: brightness
+    "ışık tonu": "色溫", // EN: light tone
+    "sahne": "情境", // EN: scene
+    "bu sürümde kontrol edilemiyor": "此版本無法控制", // EN: cannot be controlled in this version
+    "yerel ağda kontrol edilir": "透過區域網路控制", // EN: controlled on the local network
+    "Ana Sayfa": "首頁", // EN: Home
+    "Ana sayfadan yönetebilirsin": "可在首頁控制", // EN: You can manage it from the home screen
+    "Köprüyü bağla": "連接橋接器", // EN: Link the bridge
+    "Bu ortamda yerel bağlantı hazır değil.": "此環境尚不支援本機連線。", // EN: This environment is not ready for a local connection.
+    "Home Assistant'ta kontrol edilebilir cihaz bulunamadı.": "Home Assistant 中找不到可控制的裝置。", // EN: No controllable device was found in Home Assistant.
+    "TP-Link hesabı e-postası": "TP-Link 帳戶電子郵件", // EN: TP-Link account email
+    "TP-Link hesabı şifresi": "TP-Link 帳戶密碼", // EN: TP-Link account password
+    "Tapo cihazı bulundu": "找到 Tapo 裝置", // EN: Tapo device found
+    "Yerel kontrol için Tapo uygulamasında kullandığın TP-Link hesabının e-postasını ve şifresini gir. Bilgiler yalnızca bu cihazda saklanır, buluta gönderilmez.": "本機控制需輸入您在 Tapo 應用程式使用的 TP-Link 帳戶電子郵件與密碼。資料僅儲存在本裝置，不會上傳雲端。", // EN: For local control, enter the email and password of the TP-Link account you use in the Tapo app. The details are stored only on this device and are not sent to the cloud.
+    "Bağlan ve ekle": "連接並新增", // EN: Connect and add
+    "Cihaza bağlanılıyor…": "正在連接裝置…", // EN: Connecting to the device…
+    "Bu cihaz zaten ekli (hesap bilgisi güncellendi).": "此裝置已新增（帳戶資料已更新）。", // EN: This device is already added (account details updated).
+    "Tapo cihazı bağlandı.": "Tapo 裝置已連接。", // EN: Tapo device connected.
+    "adresindeki Tuya cihazının kimliği ve sürümü otomatik okundu. Eklemek için yalnızca yerel anahtarı (Tuya IoT hesabından) gir. Anahtar yalnızca bu cihazda saklanır.": "已自動讀取該位址 Tuya 裝置的 ID 與版本。新增時只需輸入本機金鑰（來自 Tuya IoT 帳戶）。金鑰僅儲存在本裝置。", // EN: The ID and version of the Tuya device at this address were read automatically. To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device.
+    "adresinde Tuya cihazlarının kullandığı kapı açık. Eklemek için cihazın kimliğini ve yerel anahtarını Tuya IoT hesabından al. Anahtar yalnızca bu cihazda saklanır. Desteklenen sürümler: 3.3 ve 3.4.": "該位址開放了 Tuya 裝置使用的連接埠。請從 Tuya IoT 帳戶取得裝置 ID 與本機金鑰。金鑰僅儲存在本裝置。支援版本：3.3 與 3.4。", // EN: The port used by Tuya devices is open at this address. To add it, get the device ID and local key from your Tuya IoT account. The key is stored only on this device. Supported versions: 3.3 and 3.4.
+    "Cihaz kimliği (Device ID)": "裝置 ID", // EN: Device ID
+    "Yerel anahtar (Local Key, 16 karakter)": "本機金鑰（16 個字元）", // EN: Local key (16 characters)
+    "Protokol sürümü 3.3": "協定版本 3.3", // EN: Protocol version 3.3
+    "Protokol sürümü 3.4": "協定版本 3.4", // EN: Protocol version 3.4
+    "Tuya cihazı olabilir": "可能是 Tuya 裝置", // EN: Possibly a Tuya device
+    "Cihaz kimliğini ve yerel anahtarı yaz.": "請輸入裝置 ID 與本機金鑰。", // EN: Enter the device ID and local key.
+    "Bu cihaz zaten ekli (yerel anahtar güncellendi).": "此裝置已新增（本機金鑰已更新）。", // EN: This device is already added (local key updated).
+    "Tuya cihazı bağlandı.": "Tuya 裝置已連接。", // EN: Tuya device connected.
+    "Sunucu adresi geçersiz. Taramayı yeniden başlat.": "伺服器位址無效。請重新掃描。", // EN: Invalid server address. Start the scan again.
+    "({0} cihaz henüz desteklenmiyor.)": "（{0} 台裝置尚未支援。）", // EN: ({0} device(s) are not supported yet.)
+    "Bulut Bağlantısı": "雲端連線", // EN: Cloud connection
+    "Yerel ağ protokolleri (Home Assistant, MQTT, Tuya Local, Tapo) Free planda ücretsizdir. Bulut entegrasyonları için anahtar girmeden tek tıkla NEXUS+’a geçebilirsin.": "本機協定（Home Assistant、MQTT、Tuya Local、Tapo）在 Free 方案免費。雲端整合可一鍵升級 NEXUS+，不需輸入任何金鑰。", // EN: Local network protocols (Home Assistant, MQTT, Tuya Local, Tapo) are free on the Free plan. For cloud integrations you can switch to NEXUS+ in one tap, without entering any keys.
+    "Whop ile NEXUS+’a geç": "透過 Whop 升級 NEXUS+", // EN: Switch to NEXUS+ with Whop
+    "· yalnızca yerel anahtar gerekir": "· 只需本機金鑰", // EN: · only the local key is needed
+    "· bilgi girilince doğrulanır": "· 填寫資料後驗證", // EN: · verified once you enter the details
+    "Şifreli cihazlar aranıyor…": "正在尋找加密裝置…", // EN: Looking for encrypted devices…
+    "{0} şifreli cihaz adayı bulundu. Bağla'ya dokunup bilgisini gir.": "找到 {0} 個加密裝置。點「連接」並填寫資料。", // EN: {0} encrypted device candidate(s) found. Tap Connect and enter the details.
+    "bu cihaz sunucu bildirimini desteklemiyor": "此裝置不支援伺服器通知", // EN: this device does not support server notifications
+    "açılır": "開啟", // EN: turns on
+    "kapatılır": "關閉", // EN: turns off
+    "parlaklık %{0}": "亮度 {0}%", // EN: brightness {0}%
+    "ton ayarlanır": "設定色溫", // EN: tone is set
+    "renk ayarlanır": "設定顏色", // EN: colour is set
+    "kilit açılır": "解鎖", // EN: unlocks
+    "şarja döner": "返回充電座", // EN: returns to the dock
+    "temizliğe başlar": "開始清掃", // EN: starts cleaning
+    "ayarlanır": "進行設定", // EN: is set
+    "ve {0} cihaz daha": "以及另外 {0} 台裝置", // EN: and {0} more device(s)
+    "Yeni senaryo": "新增情境", // EN: New scene
+    "Yedekleme bu sürümde yüklenemedi.": "此版本無法載入備份功能。", // EN: Backup could not be loaded in this version.
+    "Yedek almak için önce hesabınla giriş yap.": "請先登入再備份。", // EN: Sign in to your account first to make a backup.
+    "Yedek hazırlandı: {0} ayar kaydı, {1} cihaz. Açılan paylaşım penceresinden bir yere kaydet.": "備份完成：{0} 筆設定、{1} 台裝置。請在分享視窗中儲存。", // EN: Backup ready: {0} setting record(s), {1} device(s). Save it somewhere from the share window.
+    "Yedek hazırlandı: {0} ayar kaydı, {1} cihaz. Dosyayı güvenli bir yerde sakla.": "備份完成：{0} 筆設定、{1} 台裝置。請妥善保管檔案。", // EN: Backup ready: {0} setting record(s), {1} device(s). Keep the file in a safe place.
+    "Dosya çok büyük; bu bir NEXUS yedeği olamaz.": "檔案過大，不可能是 NEXUS 備份。", // EN: The file is too large; it can't be a NEXUS backup.
+    "Dosya okunamadı.": "無法讀取檔案。", // EN: Could not read the file.
+    "Bu dosya geçerli bir yedek değil.": "此檔案不是有效的備份。", // EN: This file is not a valid backup.
+    "Geri yüklendi: {0} ayar kaydı, {1} yeni cihaz. Tapo/Tuya gibi şifre ya da anahtar isteyen cihazlar için bilgiyi yeniden girmen gerekir. Sayfalar yenileniyor…": "已還原 {0} 筆設定、{1} 台新裝置。Tapo/Tuya 等需要密碼或金鑰的裝置需重新輸入。正在重新載入頁面…", // EN: Restored: {0} setting record(s), {1} new device(s). For devices that need a password or key, such as Tapo/Tuya, you need to enter it again. Reloading pages…
+    "Çan": "門鈴", // EN: Bell
+    "hareket sensörü": "動作感測器", // EN: motion sensor
+    "kapı/pencere sensörü": "門窗感測器", // EN: door/window sensor
+    "duman, su ya da gaz sensörü": "煙霧、漏水或瓦斯感測器", // EN: smoke, water or gas sensor
+    "Saat seç": "選擇時間", // EN: Choose a time
+    "Konum seç": "選擇位置", // EN: Choose a location
+    "Zamanlamalar uygulama açıkken (masaüstünde tepsideyken de) çalışır.": "排程在應用程式開啟時執行（桌面版在系統匣也會執行）。", // EN: Schedules run while the app is open (on desktop also while it is in the tray).
+    "bir cihaz ekle": "新增裝置", // EN: add a device
+    "Cihazın açık/kapalı durumu uygulama açıkken yaklaşık 30 sn'de bir okunur; değişince çalışır.": "應用程式開啟時約每 30 秒讀取一次開關狀態，改變時執行。", // EN: The device's on/off state is read about every 30 s while the app is open; it runs when the state changes.
+    "Açıldığında": "開啟時", // EN: When it turns on
+    "Kapandığında": "關閉時", // EN: When it turns off
+    "Durumu değişince": "狀態改變時", // EN: When its state changes
+    "sensör": "感測器", // EN: sensor
+    "bir sensör ekle": "新增感測器", // EN: add a sensor
+    "Sensör kapalıdan açığa geçince çalışır (uygulama açıkken, yaklaşık 30 sn'de bir okunur).": "感測器由關閉變為開啟時執行（應用程式開啟時約每 30 秒讀取一次）。", // EN: Runs when the sensor goes from closed to open (read about every 30 s while the app is open).
+    "Ev konumunun gerçek hava verisi yaklaşık 10 dk'da bir okunur; koşul sağlanır hale gelince senaryo bir kez çalışır.": "約每 10 分鐘讀取住家位置的實際天氣；條件成立時情境執行一次。", // EN: Real weather data for the home location is read about every 10 min; the scene runs once when the condition becomes true.
+    "açılsın": "開啟", // EN: turns on
+    "kapansın": "關閉", // EN: turns off
+    "Çalışınca ne olur": "執行時會發生什麼", // EN: What happens when it runs
+    "Bu tetikleyici için eşleşmiş cihaz yok.": "此觸發條件沒有已配對裝置。", // EN: No device is paired for this trigger.
+    "İzlenecek cihazı seç.": "選擇要監看的裝置。", // EN: Choose the device to watch.
+    "Bu tetikleyici için eşleşmiş sensör yok.": "此觸發條件沒有已配對感測器。", // EN: No sensor is paired for this trigger.
+    "Tetikleyen sensörü seç.": "選擇觸發感測器。", // EN: Choose the triggering sensor.
+    "açılınca": "開啟時", // EN: when turned on
+    "kapanınca": "關閉時", // EN: when turned off
+    "değişince": "改變時", // EN: when it changes
+    "Yağış": "降水", // EN: Precipitation
+    "üstüne çıkınca": "高於時", // EN: when it goes above
+    "altına inince": "低於時", // EN: when it drops below
+    "Tek dokunuşla eşleşmiş cihazlarında çalışacak bir senaryo seç.": "選擇一個情境，一鍵在配對裝置上執行。", // EN: Pick a scene to run on your paired devices with one tap.
+    "Adı": "名稱", // EN: Name
+    "Uyumlu cihaz yok": "沒有相容裝置", // EN: No compatible device
+    "{0} Cihaz Etkilenecek": "將影響 {0} 台裝置", // EN: {0} device(s) will be affected
+    "Shelly 2.5 Perde Motoru": "Shelly 2.5 窗簾馬達", // EN: Shelly 2.5 Curtain Motor
+    "Shelly Plus 2PM Perde": "Shelly Plus 2PM 窗簾", // EN: Shelly Plus 2PM Curtain
+    "Tasmota Perde": "Tasmota 窗簾", // EN: Tasmota Curtain
+    "ESPHome Perde": "ESPHome 窗簾", // EN: ESPHome Curtain
+    "hava sensörü": "空氣感測器", // EN: air sensor
+    "Home Assistant Klima": "Home Assistant 溫控", // EN: Home Assistant Climate
+    "Home Assistant Kamera": "Home Assistant 攝影機", // EN: Home Assistant Camera
+    "Sonoff (DIY modu)": "Sonoff（DIY 模式）", // EN: Sonoff (DIY mode)
+    "Eko Modu": "節能模式", // EN: Eco mode
+    "Konfor Profilleri": "舒適方案", // EN: Comfort profiles
+    "Kamera Durumu": "攝影機狀態", // EN: Camera status
+    "Ses Seviyesi": "音量", // EN: Volume
+    "Enerji Tasarruf Merkezi": "節能中心", // EN: Energy saving center
+    "Eko Profilleri": "節能方案", // EN: Eco profiles
+    "Sessiz Bildirim": "靜音通知", // EN: Silent notification
+    "Kilit Durumu": "門鎖狀態", // EN: Lock status
+    "Sabahları evini yumuşak bir geçişle uyandır. Işıklar kademeli açılır, iklim konfor seviyesine gelir ve günün özeti tek ekranda seni karşılar.": "早上溫和地喚醒你的家。燈光逐漸亮起，室溫達到舒適程度，一個畫面就能看到當天摘要。", // EN: Wake your home gently in the morning. Lights come on gradually, the climate reaches a comfortable level and a summary of the day greets you on one screen.
+    "Kademeli Işık": "漸亮燈光", // EN: Gradual light
+    "Sabah İklimi": "晨間氣候", // EN: Morning climate
+    "Gün Özeti": "當日摘要", // EN: Day summary
+    "Tek Dokunuş": "輕點一下", // EN: One tap
+    "Sabah uyanma rutinini yöneten bir günaydın akışı oluştur. Kademeli açılan ışıklar, iklim ayarı, gün özeti ve müzik başlatma adımları olsun.": "建立管理起床流程的早安情境：燈光逐漸變亮、氣候調節、當日摘要和播放音樂。", // EN: Create a good morning flow that runs the wake-up routine. Include gradually brightening lights, climate settings, a day summary and starting music.
+    "Eve vardığında ev seni hazırlasın: giriş ve salon ışıkları, ideal sıcaklık ve istediğin müzik tek senaryoda buluşur.": "到家時讓房子為你準備好：玄關和客廳燈光、理想溫度和你想聽的音樂合為一個情境。", // EN: Let your home get ready when you arrive: entrance and living room lights, the ideal temperature and the music you want come together in one scenario.
+    "Giriş Işığı": "玄關燈", // EN: Entrance light
+    "Salon Hazırlığı": "客廳準備", // EN: Living room prep
+    "İklim Karşılama": "氣候迎賓", // EN: Climate welcome
+    "Müzik": "音樂", // EN: Music
+    "Konum Tetikleyici": "位置觸發", // EN: Location trigger
+    "Eve geldiğinde çalışacak bir karşılama senaryosu uygulaması oluştur. Giriş ışıkları, salon hazırlığı, iklim ve müzik adımları olsun.": "建立到家時執行的歡迎應用程式，包含玄關燈光、客廳準備、氣候和音樂步驟。", // EN: Create a welcome scenario app that runs when you get home. Include steps for entrance lights, living room prep, climate and music.
+    "Evden uzun süre uzak kalırken enerji kesilsin, ışıklar evde biri varmış gibi davransın ve kritik sensörler anında haber versin.": "長時間外出時節省用電，讓燈光看起來像家裡有人，並即時收到重要感測器的提醒。", // EN: While you are away for a long time, cut energy use, make the lights behave as if someone is home and get instant alerts from critical sensors.
+    "Taklit Işık": "模擬有人燈光", // EN: Simulated presence lights
+    "Sensör Nöbeti": "感測器守護", // EN: Sensor watch
+    "Anlık Uyarı": "即時提醒", // EN: Instant alert
+    "Dönüş Hazırlığı": "返家準備", // EN: Return prep
+    "Tatil modunda evi koruyan bir uygulama oluştur. Enerji tasarrufu, evde biri varmış izlenimi veren ışık planı, sensör nöbeti ve anlık uyarı adımları olsun.": "建立在度假模式下守護住家的應用程式：節能、營造有人在家的燈光計畫、感測器守護和即時提醒。", // EN: Create an app that protects the home in vacation mode. Include energy saving, a lighting plan that makes it look occupied, sensor watch and instant alerts.
+    "Temizlik cihazlarını gün ve oda bazlı planla. Süpürme saatleri, bölgeler ve temizlik sonrası özet tek akışta yürüsün.": "依日期和房間安排清潔裝置。吸塵時間、區域和清潔後摘要在同一流程完成。", // EN: Plan cleaning devices by day and room. Keep vacuuming times, zones and the after-cleaning summary in one flow.
+    "Oda Planı": "房間計畫", // EN: Room plan
+    "Zamanlı Temizlik": "定時清潔", // EN: Scheduled cleaning
+    "Bölge Seçimi": "區域選擇", // EN: Zone selection
+    "Hızlı Başlat": "快速開始", // EN: Quick start
+    "Robot süpürge ve temizlik cihazlarını yöneten bir temizlik rutini uygulaması oluştur. Oda bazlı plan, zamanlı temizlik, bölge seçimi ve hızlı başlat aksiyonları olsun.": "建立管理掃地機器人和清潔裝置的清潔應用程式：依房間的計畫、定時清潔、區域選擇和快速開始。", // EN: Create a cleaning routine app that manages robot vacuums and cleaning devices. Include a room-based plan, scheduled cleaning, zone selection and quick start actions.
+    "Bahçeni saat ve toprak nemine göre sula. Bölge bazlı programlar, yağış erteleme ve sulama özeti tek panelde toplansın.": "依時間和土壤濕度澆灌花園。分區排程、雨天順延和澆水摘要集中在一個面板。", // EN: Water your garden according to time and soil moisture. Keep zone schedules, rain delay and the watering summary in one panel.
+    "Bölge Sulama": "分區澆水", // EN: Zone watering
+    "Nem Sensörü": "濕度感測器", // EN: Moisture sensor
+    "Yağış Erteleme": "雨天順延", // EN: Rain delay
+    "Sulama Özeti": "澆水摘要", // EN: Watering summary
+    "Bahçe sulamasını yöneten bir uygulama oluştur. Bölge bazlı sulama, toprak nemi kontrolü, yağışta erteleme ve zamanlama adımları olsun.": "建立管理花園澆水的應用程式：分區澆水、土壤濕度檢查、雨天順延和排程。", // EN: Create an app that manages garden watering. Include zone watering, soil moisture checks, rain delay and scheduling.
+    "Hava kalitesi düştüğünde temizleyici ve havalandırmayı devreye al. Ölçümler, eşikler ve alınan aksiyonlar tek ekranda izlensin.": "空氣品質下降時啟動清淨機和通風。讀數、門檻和已執行動作一個畫面查看。", // EN: Start the purifier and ventilation when air quality drops. Follow readings, thresholds and actions taken on one screen.
+    "Canlı Ölçüm": "即時讀數", // EN: Live readings
+    "Eşik Uyarısı": "門檻提醒", // EN: Threshold alert
+    "Otomatik Temizlik": "自動清淨", // EN: Automatic cleaning
+    "Havalandırma": "通風", // EN: Ventilation
+    "Günlük Özet": "每日摘要", // EN: Daily summary
+    "Hava kalitesini izleyen bir uygulama oluştur. Sensör ölçümleri, eşik uyarıları, temizleyici ve havalandırma otomasyonu ve günlük özet adımları olsun.": "建立監測空氣品質的應用程式：感測器讀數、門檻提醒、清淨機與通風自動化和每日摘要。", // EN: Create an app that monitors air quality. Include sensor readings, threshold alerts, purifier and ventilation automation and a daily summary.
+    "Çalışmaya başlarken bildirimler kısılır, ışık odaklanmaya uygun seviyeye gelir ve mola sonları hatırlatılır.": "開始工作時通知會減弱，燈光調到有助專注的亮度，並在休息結束時提醒你。", // EN: When you start working, notifications are quieted, the light moves to a level that helps you focus and you are reminded at the end of breaks.
+    "Odak Işığı": "專注燈光", // EN: Focus light
+    "Mola Hatırlatıcı": "休息提醒", // EN: Break reminder
+    "Sahne Geçişi": "情境切換", // EN: Scene transition
+    "Oturum Özeti": "時段摘要", // EN: Session summary
+    "Çalışma odak modu oluşturan bir uygulama yap. Rahatsız etme, odak ışığı, mola hatırlatıcı ve oturum özeti adımları olsun.": "做一個工作專注模式應用程式：勿擾、專注燈光、休息提醒和時段摘要。", // EN: Make an app that sets up a work focus mode. Include do not disturb, focus light, break reminder and session summary steps.
+    "Akşamüstü ışıkları tek dokunuşla sakin bir tona çevir; salon, mutfak ve koridor için hazır akşam sahneleri sun.": "一鍵把傍晚燈光調成柔和色調，並提供客廳、廚房和走廊的現成晚間情境。", // EN: Turn the evening lights to a calm tone with one tap, with ready evening scenes for the living room, kitchen and hallway.
+    "Sahne Tonları": "情境色調", // EN: Scene tones
+    "Oda Geçişleri": "房間過渡", // EN: Room transitions
+    "Karartma": "調暗", // EN: Dimming
+    "Hızlı Sahne": "快速情境", // EN: Quick scene
+    "Akşam ortamını kuran bir ışık sahnesi uygulaması oluştur. Oda bazlı sakin tonlar, karartma ve zamanlama aksiyonları olsun.": "建立營造傍晚氛圍的燈光情境應用程式：依房間的柔和色調、調暗和定時動作。", // EN: Create a light scene app that sets the evening mood. Include calm room-based tones, dimming and scheduling actions.
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "\u4e0b\u6b21\u4ed8\u6b3e {0} \u5c07\u65bc {1} \u6536\u53d6\u3002", // EN: Next payment of {0} will be charged on {1}.
@@ -3392,50 +4540,122 @@ window.NEXUS_LANG = {
     "Konum tabanl\u0131 \u00b7 Ayd\u0131nlatma{0}": "\u57fa\u65bc\u4f4d\u7f6e\u7684\u00b7\u7167\u660e{0}", // EN: Location-based · Lighting{0}
     "Konum tabanl\u0131 \u00b7 Klima{0}": "\u57fa\u65bc\u4f4d\u7f6e\u00b7\u6c23\u5019{0}", // EN: Location-based · Climate{0}
     "Zamanlama tabanl\u0131 \u00b7 Ak\u0131ll\u0131 Priz{0}": "\u57fa\u65bc\u6642\u9593\u8868\u00b7\u667a\u6167\u63d2\u982d{0}", // EN: Schedule-based · Smart Plug{0}
+    "Seçili: {0}": "已選：{0}", // EN: Selected: {0}
+    "Ev konumu seçilmedi. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "未選擇住家位置。請先{0}，之後即可設定此觸發條件。", // EN: No home location selected. First {0}; then you can set up this trigger.
+    "Gün doğumu ve batımı ev konumuna göre hesaplanır; ev konumu seçilmedi. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "日出日落依住家位置計算，目前尚未選擇。請先{0}，之後即可設定此觸發條件。", // EN: Sunrise and sunset are calculated from the home location; no home location is selected. First {0}; then you can set up this trigger.
+    "Gün doğumu/batımı için ev konumu gerekir. {0}": "日出/日落需要住家位置。{0}", // EN: Sunrise/sunset needs a home location. {0}
+    "Yerel ağa eşli, açılıp kapanabilen cihaz yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "區域網路中沒有可開關的配對裝置。請先{0}，之後即可設定此觸發條件。", // EN: There is no device paired on the local network that can be turned on and off. First {0}; then you can set up this trigger.
+    "Yerel ağa eşli hareket sensörü yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "區域網路中沒有動作感測器。請先{0}，之後即可設定此觸發條件。", // EN: There is no motion sensor paired on the local network. First {0}; then you can set up this trigger.
+    "Yerel ağa eşli kapı/pencere sensörü yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "區域網路中沒有門窗感測器。請先{0}，之後即可設定此觸發條件。", // EN: There is no door/window sensor paired on the local network. First {0}; then you can set up this trigger.
+    "Yerel ağa eşli duman, su ya da gaz sensörü yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "區域網路中沒有煙霧、漏水或瓦斯感測器。請先{0}，之後即可設定此觸發條件。", // EN: There is no smoke, water or gas sensor paired on the local network. First {0}; then you can set up this trigger.
+    "Ev konumu seçilmedi, hava verisi okunamaz. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "未選擇住家位置，無法讀取天氣。請先{0}，之後即可設定此觸發條件。", // EN: No home location is selected, so weather data can't be read. First {0}; then you can set up this trigger.
+    "Eşleşmiş cihazlarına uyan hazır senaryo yok. {0}": "沒有適合您配對裝置的現成情境。{0}", // EN: There is no ready-made scene that matches your paired devices. {0}
   },
   patterns: {
-    "^(.+) ve (\\d+) b\u00f6l\u00fcm daha eklendi$": "", // EN: $1 and $2 more parts added
-    "^(\\S+) adresindeki cihaz\u0131n MAC adresi \\(([0-9a-f:]+)\\) otomatik okundu\\. Bilgisayar ya da TV ise uykudayken uyand\u0131rmak i\u00e7in ekleyebilirsin\\. Cihaz\u0131n ayarlar\u0131nda Wake-on-LAN a\u00e7\u0131k olmal\u0131\\.$": "", // EN: The MAC address ($2) of the device at $1 was read automatically. If it is a computer or TV, you can add it to wake it from sleep. Wake-on-LAN must be enabled in the device settings.
-    "^(.+) eklendi\\. Ana sayfadaki d\u00fc\u011fme uyand\u0131rma paketi g\u00f6nderir\\.$": "", // EN: $1 added. The button on the home page sends a wake-up packet.
-    "^(\\S+) adresindeki Tuya cihaz\u0131n\u0131n kimli\u011fi ve s\u00fcr\u00fcm\u00fc otomatik okundu\\. Eklemek i\u00e7in yaln\u0131zca yerel anahtar\u0131 \\(Tuya IoT hesab\u0131ndan\\) gir\\. Anahtar yaln\u0131zca bu cihazda saklan\u0131r\\.$": "", // EN: The Tuya device at $1 was identified automatically (ID and version). To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device.
-    "^(\\S+) \u00b7 yaln\u0131zca yerel anahtar gerekir$": "", // EN: $1 · only the local key is needed
-    "^Giri\u015f yap\u0131lamad\u0131: (.+)$": "", // EN: Sign-in failed: $1
-    "^Davet e-postas\u0131 g\u00f6nderildi: (.+)$": "", // EN: Invitation email sent: $1
-    "^\u0130ptal edildi \u2014 (.+) tarihine kadar ge\u00e7erli$": "", // EN: Cancelled — valid until $1
-    "^(.+) kontrol ekran\u0131$": "", // EN: {t:1} control screen
-    "^(.+) a\u00e7\\/kapat$": "", // EN: Turn {t:1} on/off
-    "^NEXUS - (.+)$": "", // EN: NEXUS - {t:1}
-    "^NEXUS \u2014 (.+)$": "", // EN: NEXUS — {t:1}
-    "^(.+) se\u00e7ildi\\.$": "", // EN: {t:1} selected.
-    "^(.+) uyguland\u0131\\.$": "", // EN: {t:1} applied.
-    "^(.+) \u00e7al\u0131\u015ft\u0131r\u0131ld\u0131\\.$": "", // EN: {t:1} ran.
-    "^(.+) paneli$": "", // EN: {t:1} panel
-    "^(.+): 1 cihaz ayarland\u0131 \\(1 cihaza yerel a\u011fdan komut gitti\\)\\.$": "", // EN: {t:1}: 1 device adjusted (1 got a command over the local network).
-    "^(.+): (\\d+) cihaz ayarland\u0131 \\((\\d+) cihaza yerel a\u011fdan komut gitti\\)\\.$": "", // EN: {t:1}: $2 devices adjusted ($3 got a command over the local network).
-    "^(.+): 1 cihaz ayarland\u0131\\.$": "", // EN: {t:1}: 1 device adjusted.
-    "^(.+): (\\d+) cihaz ayarland\u0131\\.$": "", // EN: {t:1}: $2 devices adjusted.
-    "^Hedef (.+)$": "", // EN: Target $1
-    "^Son besleme:? (.+)$": "", // EN: Last fed $1
-    "^Bug\u00fcn (\\d.+)$": "", // EN: Today $1
-    "^D\u00fcn (\\d.+)$": "", // EN: Yesterday $1
-    "^Sabah (\\d.+)$": "", // EN: Morning $1
-    "^Ak\u015fam (\\d.+)$": "", // EN: Evening $1
-    "^Gece (\\d.+)$": "", // EN: Night $1
-    "^(.+) taran\u0131yor\u2026$": "", // EN: Scanning $1…
-    "^(\\d+) ayd\u0131nlatma cihaz\u0131 i\u00e7in (.+) oda g\u00f6r\u00fcn\u00fcm\u00fc haz\u0131r\\.$": "", // EN: Room view for {t:2} ready for $1 lighting devices.
-    "^Tekrar ho\u015f geldin, (.+)!$": "", // EN: Welcome back, $1!
-    "^(.+) \u00b7 (\\d{1,2}[:.]\\d{2}( [AP]M)?)$": "", // EN: {t:1} · $2
-    "^(.+) set to (.+)\\.$": "", // EN: $1 set to $2.
-    "^(.+) sulama$": "", // EN: {t:1} watering
-    "^\"(.+)\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin\\. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin\\.$": "", // EN: You can run the "$1" scenario with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
-    "^(.+) tarihinden beri aktif$": "", // EN: Active since $1
-    "^Sonraki Yenileme: (.+)$": "", // EN: Next Renewal: $1
-    "^(\\d+) G\u00fcn \u00dccretsiz Dene$": "", // EN: Try Free for $1 Days
-    "^(.+) \\+(\\d+)$": "", // EN: {t:1} +$2
-    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncelleme var: (.+)$": "", // EN: Version $1 · update available: $2
-    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncel$": "", // EN: Version $1 · up to date
-    "^S\u00fcr\u00fcm (\\S+)$": "", // EN: Version $1
-    "^(.+) bulundu$": "", // EN: {t:1} found
-    "^(.+) aran\u0131yor\u2026$": "", // EN: Searching for $1…
+    "^(.+) ve (\\d+) b\u00f6l\u00fcm daha eklendi$": "已新增 $1 及另外 $2 項", // EN: $1 and $2 more parts added
+    "^(\\S+) adresindeki cihaz\u0131n MAC adresi \\(([0-9a-f:]+)\\) otomatik okundu\\. Bilgisayar ya da TV ise uykudayken uyand\u0131rmak i\u00e7in ekleyebilirsin\\. Cihaz\u0131n ayarlar\u0131nda Wake-on-LAN a\u00e7\u0131k olmal\u0131\\.$": "已自動讀取 $1 裝置的 MAC 位址（$2）。如果是電腦或電視，可新增以遠端喚醒。需在裝置設定中啟用 Wake-on-LAN。", // EN: The MAC address ($2) of the device at $1 was read automatically. If it is a computer or TV, you can add it to wake it from sleep. Wake-on-LAN must be enabled in the device settings.
+    "^(.+) eklendi\\. Ana sayfadaki d\u00fc\u011fme uyand\u0131rma paketi g\u00f6nderir\\.$": "已新增 $1。首頁按鈕會傳送喚醒封包。", // EN: $1 added. The button on the home page sends a wake-up packet.
+    "^(\\S+) adresindeki Tuya cihaz\u0131n\u0131n kimli\u011fi ve s\u00fcr\u00fcm\u00fc otomatik okundu\\. Eklemek i\u00e7in yaln\u0131zca yerel anahtar\u0131 \\(Tuya IoT hesab\u0131ndan\\) gir\\. Anahtar yaln\u0131zca bu cihazda saklan\u0131r\\.$": "已辨識 $1 的 Tuya 裝置（ID 和版本）。新增時只需輸入本地金鑰（來自 Tuya IoT 帳戶）。金鑰僅保存在此裝置。", // EN: The Tuya device at $1 was identified automatically (ID and version). To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device.
+    "^(\\S+) \u00b7 yaln\u0131zca yerel anahtar gerekir$": "$1 · 只差本地金鑰", // EN: $1 · only the local key is needed
+    "^Giri\u015f yap\u0131lamad\u0131: (.+)$": "登入失敗：$1", // EN: Sign-in failed: $1
+    "^Davet e-postas\u0131 g\u00f6nderildi: (.+)$": "邀請郵件已寄出：$1", // EN: Invitation email sent: $1
+    "^\u0130ptal edildi \u2014 (.+) tarihine kadar ge\u00e7erli$": "已取消 — 有效至 $1", // EN: Cancelled — valid until $1
+    "^(.+) kontrol ekran\u0131$": "{t:1}控制頁面", // EN: {t:1} control screen
+    "^(.+) a\u00e7\\/kapat$": "開關{t:1}", // EN: Turn {t:1} on/off
+    "^NEXUS - (.+)$": "NEXUS - {t:1}", // EN: NEXUS - {t:1}
+    "^NEXUS \u2014 (.+)$": "NEXUS — {t:1}", // EN: NEXUS — {t:1}
+    "^(.+) se\u00e7ildi\\.$": "已選擇{t:1}。", // EN: {t:1} selected.
+    "^(.+) uyguland\u0131\\.$": "已套用{t:1}。", // EN: {t:1} applied.
+    "^(.+) \u00e7al\u0131\u015ft\u0131r\u0131ld\u0131\\.$": "已執行{t:1}。", // EN: {t:1} ran.
+    "^(.+) paneli$": "{t:1}面板", // EN: {t:1} panel
+    "^(.+): 1 cihaz ayarland\u0131 \\(1 cihaza yerel a\u011fdan komut gitti\\)\\.$": "{t:1}：已調整 1 台裝置（1 台透過區域網路收到指令）。", // EN: {t:1}: 1 device adjusted (1 got a command over the local network).
+    "^(.+): (\\d+) cihaz ayarland\u0131 \\((\\d+) cihaza yerel a\u011fdan komut gitti\\)\\.$": "{t:1}：已調整 $2 台裝置（$3 台透過區域網路收到指令）。", // EN: {t:1}: $2 devices adjusted ($3 got a command over the local network).
+    "^(.+): 1 cihaz ayarland\u0131\\.$": "{t:1}：已調整 1 台裝置。", // EN: {t:1}: 1 device adjusted.
+    "^(.+): (\\d+) cihaz ayarland\u0131\\.$": "{t:1}：已調整 $2 台裝置。", // EN: {t:1}: $2 devices adjusted.
+    "^Hedef (.+)$": "目標 $1", // EN: Target $1
+    "^Son besleme:? (.+)$": "上次餵食 $1", // EN: Last fed $1
+    "^Bug\u00fcn (\\d.+)$": "今天 $1", // EN: Today $1
+    "^D\u00fcn (\\d.+)$": "昨天 $1", // EN: Yesterday $1
+    "^Sabah (\\d.+)$": "早上 $1", // EN: Morning $1
+    "^Ak\u015fam (\\d.+)$": "晚上 $1", // EN: Evening $1
+    "^Gece (\\d.+)$": "夜間 $1", // EN: Night $1
+    "^(.+) taran\u0131yor\u2026$": "正在掃描 $1…", // EN: Scanning $1…
+    "^(\\d+) ayd\u0131nlatma cihaz\u0131 i\u00e7in (.+) oda g\u00f6r\u00fcn\u00fcm\u00fc haz\u0131r\\.$": "{t:2}的房間檢視已就緒，共 $1 個照明裝置。", // EN: Room view for {t:2} ready for $1 lighting devices.
+    "^Tekrar ho\u015f geldin, (.+)!$": "歡迎回來，$1！", // EN: Welcome back, $1!
+    "^(.+) \u00b7 (\\d{1,2}[:.]\\d{2}( [AP]M)?)$": "{t:1} · $2", // EN: {t:1} · $2
+    "^(.+) set to (.+)\\.$": "$1 已設為 $2。", // EN: $1 set to $2.
+    "^(.+) sulama$": "{t:1}澆水", // EN: {t:1} watering
+    "^\"(.+)\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin\\. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin\\.$": "目前可透過首頁的「點一下執行」卡片一鍵執行情境「$1」。NEXUS 上架 App Store 後，即可在此直接加入 Siri。", // EN: You can run the "$1" scenario with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
+    "^(.+) tarihinden beri aktif$": "自 $1 起生效", // EN: Active since $1
+    "^Sonraki Yenileme: (.+)$": "下次續訂：$1", // EN: Next Renewal: $1
+    "^(\\d+) G\u00fcn \u00dccretsiz Dene$": "免費試用 $1 天", // EN: Try Free for $1 Days
+    "^(.+) \\+(\\d+)$": "{t:1} +$2", // EN: {t:1} +$2
+    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncelleme var: (.+)$": "版本 $1 · 有可用更新：$2", // EN: Version $1 · update available: $2
+    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncel$": "版本 $1 · 已是最新", // EN: Version $1 · up to date
+    "^S\u00fcr\u00fcm (\\S+)$": "版本 $1", // EN: Version $1
+    "^(.+) bulundu$": "已找到{t:1}", // EN: {t:1} found
+    "^(.+) aran\u0131yor\u2026$": "正在搜尋 $1…", // EN: Searching for $1…
+    "^1 saat$": "1 小時", // EN: 1 hour
+    "^(\\d+) saat$": "$1 小時", // EN: $1 hours
+    "^(.+?) Otomatik tetikleyici olarak kullan\\.$": "$1 用作自動觸發條件。", // EN: $1 Use it as an automatic trigger.
+    "^SIRADAKİ \\((.+?)\\)$": "下一個（$1）", // EN: NEXT ($1)
+    "^(.+): (\\d+) cihaz ayarlandı (\\(.+\\))\\.$": "{t:1}：已設定 $2 台裝置{t:3}。", // EN: {t:1}: $2 device(s) set {t:3}.
+    "^(.+?): tanımlı eylem yok\\.$": "{t:1}：未定義動作。", // EN: {t:1}: no action defined.
+    "^(.+?): güvenlik modu (.+?) yapıldı\\.$": "{t:1}：安防模式已設為{t:2}。", // EN: {t:1}: security mode set to {t:2}.
+    "^(.+?): adımlardaki cihazlar artık eşleşmiş değil\\.$": "{t:1}：步驟中的裝置已不再配對。", // EN: {t:1}: the devices in its steps are no longer paired.
+    "^(.+?) Gönderme şu an kapalı\\.$": "{t:1} 目前無法傳送。", // EN: {t:1} Sending is unavailable right now.
+    "^(.+?) · son 7 gün$": "$1 · 最近 7 天", // EN: $1 · last 7 days
+    "^Aile verisi sunucudan alınamadı: (.+?)$": "無法從伺服器載入家庭資料：$1", // EN: Family data could not be loaded from the server: $1
+    "^(.+?) ev hesabına bağlandı — aile özellikleri açık\\.$": "$1 已連結住家帳戶——家庭功能已開啟。", // EN: $1 linked to the home account — family features are on.
+    "^(\\d+) oda · (\\d+) üye · (.+)$": "$1 個房間 · $2 位成員 · {t:3}", // EN: $1 room(s) · $2 member(s) · {t:3}
+    "^(.+?) evin sahibi olur; sen üye olursun ve evi silme, izin verme yetkini kaybedersin\\. Emin misin\\?$": "$1 將成為住家擁有者；您變為成員，並失去刪除住家和授權的權利。確定嗎？", // EN: $1 becomes the owner of the home; you become a member and lose the right to delete the home and grant permissions. Are you sure?
+    "^\"(.+?)\" evinden ayrılırsan üye listesinden çıkarılırsın ve sohbeti göremezsin\\.$": "如果離開「$1」，您會從成員清單移除且看不到聊天。", // EN: If you leave "$1", you are removed from the member list and can no longer see the chat.
+    "^(.+?) için NEXUS daveti$": "$1 的 NEXUS 邀請", // EN: NEXUS invitation for $1
+    "^Merhaba (.*), (.+) evine katılman için davet kodun: (.+) NEXUS içinde \"Bir Eve Katıl\" alanına bu kodu gir \\(7 gün geçerli, yalnızca bu e-postayla çalışır\\)\\.$": "$1 您好，加入 $2 的邀請碼：$3 請在 NEXUS 的「加入住家」輸入（效期 7 天，僅限此信箱）。", // EN: Hello $1, here is your invite code to join $2: $3 Enter this code in NEXUS under "Join a Home" (valid for 7 days, works only with this email).
+    "^Yalnızca yerel ağ adreslerine komut gönderilir \\((.+?) yerel değil\\)\\.$": "指令只傳送到區域網路位址（$1 不是本機位址）。", // EN: Commands are sent only to local network addresses ($1 is not local).
+    "^(.+?): desteklenmeyen işlev (.+?)$": "$1：不支援的功能 $2", // EN: $1: unsupported function $2
+    "^Tuya protokol sürümü (.+?) desteklenmiyor \\(yalnızca 3\\.3 ve 3\\.4\\)\\.$": "不支援 Tuya 協定版本 $1（僅 3.3 與 3.4）。", // EN: Tuya protocol version $1 is not supported (only 3.3 and 3.4).
+    "^Tuya cihazı komutu reddetti \\(kod (.+?)\\)\\.$": "Tuya 裝置拒絕指令（代碼 $1）。", // EN: The Tuya device rejected the command (code $1).
+    "^Tapo cihazı hata döndü \\(kod (.+?)\\)\\.$": "Tapo 裝置回傳錯誤（代碼 $1）。", // EN: The Tapo device returned an error (code $1).
+    "^Bu Tapo cihaz türü \\((.+?)\\) henüz desteklenmiyor\\.$": "尚不支援此 Tapo 裝置類型（$1）。", // EN: This Tapo device type ($1) is not supported yet.
+    "^Broker bu konuya abone olmaya izin vermedi: (.+?)$": "代理伺服器不允許訂閱此主題：$1", // EN: The broker did not allow subscribing to this topic: $1
+    "^Son güncelleme (.+?)$": "最後更新 $1", // EN: Last updated $1
+    "^Doğrulama bağlantısı (.+?) adresine gönderildi ✓$": "驗證連結已寄到 $1 ✓", // EN: A verification link was sent to $1 ✓
+    "^yapay zeka ile olustur: (.+?)$": "用 AI 建立：$1", // EN: create with AI: $1
+    "^Aile(Yıllık|Aylık)$": "Family {t:1}", // EN: Family {t:1}
+    "^· (.+?) tamamladı$": "· 由 $1 完成", // EN: · completed by $1
+    "^Liste( · .+)$": "清單$1", // EN: List$1
+    "^(.+?) Pano şu an kapalı\\.$": "{t:1} 留言板目前無法使用。", // EN: {t:1} The board is unavailable right now.
+    "^(.+?) · güncelleme var: (.+?)$": "$1 · 有更新：$2", // EN: $1 · update available: $2
+    "^(.+?) · güncel$": "$1 · 已是最新", // EN: $1 · up to date
+    "^Cihaz (\\d+)$": "裝置 $1", // EN: Device $1
+    "^Kesintiden sonra (.+?) durumu$": "停電後的{t:1}狀態", // EN: {t:1} state after a power cut
+    "^([\\d:]+) - ([\\d:]+) Planlı$": "$1 - $2 已排程", // EN: $1 - $2 scheduled
+    "^Eklenen aydınlatma cihazları için (.+) oda görünümünde, %(\\d+) parlaklık ve (.+) vurgu rengi kullanan bir akıllı uygulama oluştur\\.$": "為{t:1}房間檢視中的燈建立智慧應用程式，亮度 $2%，強調色 $3。", // EN: Create a smart app for the added lighting devices in the {t:1} room view, using $2% brightness and the accent colour $3.
+    "^Bugün (.+?)$": "今天 $1", // EN: Today $1
+    "^Yeni sürüm bulundu: NEXUS (.+?)$": "發現新版本：NEXUS $1", // EN: New version found: NEXUS $1
+    "^Güncelleme hazır: NEXUS (.+?)$": "更新已就緒：NEXUS $1", // EN: Update ready: NEXUS $1
+    "^Kurulu sürüm: NEXUS (.+?)$": "已安裝版本：NEXUS $1", // EN: Installed version: NEXUS $1
+    "^Aile(Yıllık|Aylık)$": "Family {t:1}", // EN: Family {t:1}
+    "^Doğrulama bağlantısını (.+?) adresine gönderdik\\. Bağlantıya tıkladıktan sonra giriş yapabilirsin\\.$": "驗證連結已寄到 $1。點擊連結後即可登入。", // EN: We sent a verification link to $1. You can sign in after clicking the link.
+    "^Yerel ağ adresi bulundu: (.+?)\\. Cihaz tanınıyor…$": "找到區域網路位址：$1。正在辨識裝置…", // EN: Local network address found: $1. Identifying the device…
+    "^(.+) (açıldığında|kapandığında|durumu değişince) çalışır$": "{t:2}執行：$1", // EN: Runs {t:2}: $1
+    "^(.+?) açıldığında \\/ algıladığında çalışır$": "當 $1 開啟或偵測到狀況時執行", // EN: Runs when $1 turns on or detects something
+    "^Bu akıllı uygulamayı oluştur: (.+?)\\. (.+?)$": "建立這個智慧應用程式：{t:1}。{t:2}", // EN: Create this smart app: {t:1}. {t:2}
+    "^(\\d+) cihaz · (.+)$": "$1 台裝置 · $2", // EN: $1 device(s) · $2
+    "^(.+) cihazına ulaşılamadı; cihazın açık ve aynı Wi-Fi'da olduğundan emin ol\\.$": "無法連線到 $1；請確認裝置已開啟且在同一 Wi-Fi。", // EN: Could not reach $1; make sure the device is on and on the same Wi-Fi.
+    "^(.+?) için yapay zeka ile oluştur: (.+?)$": "用 AI 為{t:1}建立：$2", // EN: Create with AI for {t:1}: $2
+    "^yerel ağda: (.+?)$": "區域網路：$1", // EN: on the local network: $1
+    "^(.+?) eklendi\\. Ana sayfadan yönetebilirsin\\.$": "已新增 $1。可在首頁控制。", // EN: $1 added. You can manage it from the home screen.
+    "^(.+):(\\d+) adresinde MQTT kapısı açık\\. Sunucuda kullanıcı adı ve parola varsa gir; yoksa boş bırak\\. Bilgiler yalnızca bu cihazda saklanır\\. Şimdilik lamba ve prizlerde aç\\/kapat ve parlaklık desteklenir\\.$": "$1:$2 的 MQTT 連接埠已開放。若伺服器設有帳號密碼請填寫，否則留空。資料僅儲存在本裝置。目前支援燈與插座的開關和亮度。", // EN: The MQTT port is open at $1:$2. If the server has a username and password, enter them; otherwise leave them empty. The details are stored only on this device. For now, on/off and brightness are supported for lamps and plugs.
+    "^(\\d+) cihaz bulundu\\. Eklemek istediklerini seç\\. (\\(.+\\))$": "找到 $1 台裝置。請選擇要新增的裝置。{t:2}", // EN: $1 device(s) found. Choose the ones to add. {t:2}
+    "^(.+?) bulut bağlantısı NEXUS\\+ ile açılır$": "$1 雲端連線由 NEXUS+ 解鎖", // EN: The $1 cloud connection is unlocked with NEXUS+
+    "^(.+?) algılayınca$": "當 $1 偵測到狀況時", // EN: when $1 detects something
+    "^Isı (.+?)$": "溫度 $1", // EN: Temperature $1
+    "^(\\d+) yerel ağ cihazı kontrol edildi · (\\d+) çevrimiçi(, .+)?\\.$": "已檢查 $1 台本機裝置 · $2 台在線{t:3}。", // EN: $1 local network device(s) checked · $2 online{t:3}.
+    "^Yeni sürüm var: v(.+?) — indirmek için dokun$": "有新版本：v$1 — 點一下下載", // EN: New version available: v$1 — tap to download
+    "^Kamera (\\d+)$": "攝影機 $1", // EN: Camera $1
+    "^Liste · (\\d+) açık$": "清單 · $1 項未完成", // EN: List · $1 open
+    "^(.+) \\(Alt\\+(\\d)\\)$": "{t:1}（Alt+$2）", // EN: {t:1} (Alt+$2)
   },
 };

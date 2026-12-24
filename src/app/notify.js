@@ -326,8 +326,8 @@
 
   function tgHelpText() {
     return window.nexusT
-      ? nexusT("Komutlar:\n/durum — cihaz özeti\n/ac <cihaz adı> — aç\n/kapat <cihaz adı> — kapat", "Commands:\n/status — device summary\n/on <device name> — turn on\n/off <device name> — turn off")
-      : "Komutlar:\n/durum — cihaz özeti\n/ac <cihaz adı> — aç\n/kapat <cihaz adı> — kapat";
+      ? nexusT("Komutlar:\n/durum — cihaz özeti\n/ac ‹cihaz adı› — aç\n/kapat ‹cihaz adı› — kapat", "Commands:\n/status — device summary\n/on ‹device name› — turn on\n/off ‹device name› — turn off")
+      : "Komutlar:\n/durum — cihaz özeti\n/ac ‹cihaz adı› — aç\n/kapat ‹cihaz adı› — kapat";
   }
 
   function tgDevices() {

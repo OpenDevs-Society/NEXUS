@@ -23,19 +23,34 @@ function read(file, name) {
 const tokens = (s) =>
   [...String(s).matchAll(/\{[^}\s]+\}|\$\d|<\/?[a-z][^>]*>/gi)].map((m) => m[0]).sort().join("|");
 
-// Kodun İÇİNDEN üretilen metinler (bildirim, diyalog…): nexusT("Türkçe", "English") çiftlerinin İngilizce tarafı.
+// Kodun İÇİNDEN üretilen metinler (bildirim, diyalog, sağ panel…): nexusT("Türkçe", "English") çiftlerinin
+// İngilizce tarafı. Sayfalardaki kısa takma adlar (T, t, tr…) ve ["Türkçe", "English"] dizileri de sayılır.
 // Çalışma zamanında nexusT bunu sözlükten çevirir; bu yüzden dil dosyasında anahtar olarak yer alır.
-function codeStrings() {
-  const re = /nexusT\(\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*,\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*\)/g;
+// Aynı anlamdaki Türkçe anahtarı zaten olan metinler (i18n.js onu kullanır) tekrar istenmez.
+function codeStrings(known) {
+  const STR = String.raw`("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')`;
+  const TR_LETTER = /[çğıöşüÇĞİÖŞÜ]/;
+  const forms = [
+    { re: new RegExp(String.raw`nexusT\(\s*${STR}\s*,\s*${STR}\s*\)`, "g") },
+    { re: new RegExp(String.raw`(?<![\w.])(?:T|t|tt|_t|aiTr|_tzT|tr)\(\s*${STR}\s*,\s*${STR}\s*\)`, "g"), reuse: true },
+    { re: new RegExp(String.raw`\[\s*${STR}\s*,\s*${STR}\s*\]`, "g"), turkishOnly: true, reuse: true },
+    { re: new RegExp(String.raw`\btr\s*:\s*${STR}\s*,\s*en\s*:\s*${STR}`, "g"), turkishOnly: true, reuse: true },
+  ];
   const out = {};
   for (const f of fs.readdirSync(APP).filter((n) => /\.(js|html)$/.test(n) && !n.startsWith("lang-"))) {
     const s = fs.readFileSync(path.join(APP, f), "utf8");
-    for (const m of s.matchAll(re)) {
-      try {
-        const en = Function(`return ${m[2]}`)();
-        if (typeof en === "string" && /[A-Za-z]{2}/.test(en)) out[en] = en;
-      } catch {
-        /* dinamik ifade: sabit metin değil */
+    for (const { re, turkishOnly, reuse } of forms) {
+      for (const m of s.matchAll(re)) {
+        try {
+          const tr = Function(`return ${m[1]}`)();
+          const en = Function(`return ${m[2]}`)();
+          if (turkishOnly && !(TR_LETTER.test(tr) && !TR_LETTER.test(en))) continue;
+          if (!/[A-Za-z]{2}/.test(en) || /^(text|bg|border)-/.test(en)) continue;
+          if (reuse && typeof known[tr] === "string" && known[tr].toLowerCase() === en.toLowerCase()) continue;
+          out[en] = en;
+        } catch {
+          /* dinamik ifade: sabit metin değil */
+        }
       }
     }
   }
@@ -48,7 +63,7 @@ export function sources() {
   const patterns = {};
   for (const [src, tpl] of en.patterns || []) patterns[new RegExp(src).source] = tpl;
   const text = { ...(en.text || {}) };
-  for (const [k, v] of Object.entries(codeStrings())) if (!(k in text)) text[k] = v;
+  for (const [k, v] of Object.entries(codeStrings(en.text || {}))) if (!(k in text)) text[k] = v;
   return { text, html: en.html || {}, slots: en.slots || {}, patterns };
 }
 

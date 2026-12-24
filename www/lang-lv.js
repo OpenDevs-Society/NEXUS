@@ -540,10 +540,10 @@ window.NEXUS_LANG = {
     "{0} cihaz g\u00fcncellendi.": "Atjaunin\u0101to ier\u012b\u010du skaits: {0}.", // EN: {0} device(s) updated.
     "tetiklendi; tan\u0131ml\u0131 eylem yok (Senaryo Ayarlar\u0131'ndan bir senaryo se\u00e7ebilirsin).": "iedarbin\u0101ts; darb\u012bba nav defin\u0113ta (scen\u0101riju vari izv\u0113l\u0113ties scen\u0101riju iestat\u012bjumos).", // EN: triggered; no action defined (pick a scenario from Scenario Settings).
     "{0} cihaz\u0131n g\u00fcc\u00fc kesildi.": "Atsl\u0113gta str\u0101va {0} ier\u012bc\u0113m.", // EN: power cut to {0} device(s).
-    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "Ener\u0123ijas strat\u0113\u0123ija izpild\u012bta", // EN: Night strategy triggered; no selected energy devices.
-    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Saulrieta aktiviz\u0113t\u0101js: m\u0101jas atra\u0161an\u0101s vieta nav iestat\u012bta.", // EN: Energy strategy ran
-    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Aktiviz\u0101cijas laiks palaists gar\u0101m (lietotne bija sl\u0113gta).", // EN: Sunset trigger: no home location set.
-    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Kameras", // EN: Trigger time missed (the app was closed).
+    "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "", // EN: Night strategy triggered; no selected energy devices.
+    "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "Enerģijas stratēģija izpildīta", // EN: Energy strategy ran
+    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Saulrieta aktivizētājs: mājas atrašanās vieta nav iestatīta.", // EN: Sunset trigger: no home location set.
+    "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "Aktivizācijas laiks palaists garām (lietotne bija slēgta).", // EN: Trigger time missed (the app was closed).
     "Kameralar": "Kameras", // EN: Cameras
     "Kamera Cihazlar\u0131m": "Manas kameras", // EN: My Cameras
     "Kamera ekleyince durumunu ve gizlilik ayar\u0131n\u0131 buradan izlersin. Video ak\u0131\u015f\u0131 (RTSP) deste\u011fi yak\u0131nda.": "Pievienojiet kameru, lai \u0161eit uzraudz\u012btu t\u0101s statusu un priv\u0101tuma iestat\u012bjumus. Video straum\u0113\u0161anas (RTSP) atbalsts dr\u012bzum\u0101 b\u016bs pieejams.", // EN: Add a camera to monitor its status and privacy setting here. Video streaming (RTSP) support is coming soon.
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "J\u016bsu konts un dati tiek dz\u0113sti.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Lai no \u0161\u012bs ier\u012bces no\u0146emtu NEXUS datus, pietiek ar Iestat\u012bjumi \u2192 Iziet; m\u0101ko\u0146a konts nav.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Servera puses konta dz\u0113\u0161ana v\u0113l nav ieviesta. J\u016bs tagad varat iziet.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Es iesl\u0113dzu Netrauc\u0113t; nek\u0101das pazi\u0146ojumus j\u016bs netrauc\u0113s. [DARB\u012aBA: IESL\u0112GT_NETRAUC\u0112T]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Es ieslēdzu Netraucēt; nekādas paziņojumus jūs netraucēs. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"Scen\u0101riju\" \u0161obr\u012bd var palaist ar vienu piesk\u0101rienu no Tap to Run kartes s\u0101kuma ekr\u0101n\u0101. Kad NEXUS b\u016bs App Store, j\u016bs to var\u0113sit pievienot Siri tie\u0161i no \u0161\u012b ekr\u0101na.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "Un visi t\u0101 iestat\u012bjumi tiks neatgriezeniski dz\u0113sti. Vai esat p\u0101rliecin\u0101ts?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% uzl\u0101d\u0113ts \u2022 Atkritne tuk\u0161a", // EN: 100% charged • Bin empty
@@ -755,7 +755,7 @@ window.NEXUS_LANG = {
     "\u00d6l\u00e7\u00fcm verisi yok": "Nav m\u0113r\u012bjumu datu", // EN: No measurement data
     "Ekledi\u011fin cihazlar hen\u00fcz s\u0131cakl\u0131k, nem veya hava kalitesi verisi vermedi. Sens\u00f6r\u00fcn a\u00e7\u0131k ve a\u011fda oldu\u011fundan emin ol.": "J\u016bsu ier\u012bces v\u0113l nav zi\u0146oju\u0161as par temperat\u016bru, mitrumu vai gaisa kvalit\u0101ti. P\u0101rliecinieties, ka sensors ir iesl\u0113gts un pievienots t\u012bklam.", // EN: Your devices have not reported temperature, humidity or air quality yet. Make sure the sensor is on and on the network.
     "Son okunan \u00f6l\u00e7\u00fcmler": "Jaun\u0101kie r\u0101d\u012bjumi", // EN: Latest readings
-    "Skor \u00fcretmiyoruz; yaln\u0131zca cihazlardan okunan ger\u00e7ek de\u011ferler g\u00f6sterilir.": "Jaun\u0101kie r\u0101d\u012bjumi", // EN: We do not produce a score; only real values read from your devices are shown.
+    "Skor \u00fcretmiyoruz; yaln\u0131zca cihazlardan okunan ger\u00e7ek de\u011ferler g\u00f6sterilir.": "", // EN: We do not produce a score; only real values read from your devices are shown.
     "Haz\u0131rl\u0131\u011f\u0131 bitirdi\u011finde \u015fu cihazlara uygulan\u0131r.": "M\u0113s neizveidojam v\u0113rt\u0113jumu; tiek par\u0101d\u012btas tikai j\u016bsu ier\u012bc\u0113s nolas\u012bt\u0101s faktisk\u0101s v\u0113rt\u012bbas.", // EN: When you finish, this is applied to the following devices.
     "Uyku haz\u0131rl\u0131\u011f\u0131 i\u00e7in uygun cihaz yok": "Nav piem\u0113rotas ier\u012bces gatavo\u0161anai miegam", // EN: No suitable device for sleep preparation
     "I\u015f\u0131k, perde, kilit veya iklim cihaz\u0131 ekledi\u011finde haz\u0131rl\u0131k burada listelenir.": "Kad pabeigsiet, tas tiek piem\u0113rots \u0161\u0101d\u0101m ier\u012bc\u0113m.", // EN: Once you add a light, curtain, lock or climate device, the preparation is listed here.
@@ -765,11 +765,11 @@ window.NEXUS_LANG = {
     "Kamera cihaz\u0131 yok": "Nav kameras ier\u012bces", // EN: No camera device
     "Kamera ekledi\u011finde gizlilik modu her kamera i\u00e7in burada g\u00f6r\u00fcn\u00fcr.": "J\u016bsu klimata ier\u012b\u010du p\u0113d\u0113jais zin\u0101mais st\u0101voklis un nolas\u012bjumi.", // EN: Once you add a camera, its privacy mode appears here.
     "Bu senaryoyu uygulayacak uygun cihaz yok": "Nav piem\u0113rotas ier\u012bces \u0161\u012b scen\u0101rija izpildei", // EN: No suitable device to run this scenario
-    "I\u015f\u0131k, perde, klima veya kilit gibi uyumlu bir cihaz ekledi\u011finde burada listelenir.": "Kameras priv\u0101tums", // EN: Once you add a compatible device such as a light, curtain, air conditioner or lock, it is listed here.
+    "I\u015f\u0131k, perde, klima veya kilit gibi uyumlu bir cihaz ekledi\u011finde burada listelenir.": "", // EN: Once you add a compatible device such as a light, curtain, air conditioner or lock, it is listed here.
     "Uygun cihaz yok": "P\u0101rvaldiet katras kameras priv\u0101tuma re\u017e\u012bmu atsevi\u0161\u0137i.", // EN: No suitable device
     "Hen\u00fcz a\u00e7\u0131lmad\u0131": "V\u0113l nav iesl\u0113gts", // EN: Not turned on yet
     "Aktif Uyar\u0131lar": "Nav kameras ier\u012bces", // EN: Active Alerts
-    "Akvaryum": "Kad pievienosiet kameru, t\u0101s priv\u0101tuma re\u017e\u012bms par\u0101d\u012bsies \u0161eit.", // EN: Aquarium
+    "Akvaryum": "", // EN: Aquarium
     "Akvaryum Is\u0131t\u0131c\u0131": "Akv\u0101rija sild\u012bt\u0101js", // EN: Aquarium Heater
     "Akvaryum \u00c7oklu Prizi": "Akv\u0101rija str\u0101vas sloksne", // EN: Aquarium Power Strip
     "Ak\u00fcl\u00fc Tekerlekli Sandalye": "Elektrisks rati\u0146kr\u0113sls", // EN: Electric Wheelchair
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Atv\u0113rt JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Kontakti, releji un spuldzes ar atv\u0113rt\u0101 koda programmaparat\u016bru", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Gai\u0161ais re\u017e\u012bms iesl\u0113gts", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "P\u0101rsl\u0113gts uz gai\u0161o re\u017e\u012bmu. [DAR\u012aBA: IEVIETOT_GAISMA_RE\u017d\u012aMU]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Pārslēgts uz gaišo režīmu. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Iesl\u0113gts \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Iesl\u0113gts \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Iesl\u0113gts \u00b7 Ska\u013cuma %", // EN: On · Volume %
@@ -1390,7 +1390,7 @@ window.NEXUS_LANG = {
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat": "Autom\u0101tiski izsl\u0113dz gaismas p\u0113c do\u0161an\u0101s prom un iesl\u0113dz t\u0101s, kad atgriezies.", // EN: Turn off the lights automatically after leaving home
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat\u0131n ve eve d\u00f6nd\u00fckten sonra a\u00e7\u0131n.": "Autom\u0101tiski izsl\u0113dz kondicionieri, kad m\u0101j\u0101s neviens nav, lai izvair\u012btos no liekas pat\u0113ri\u0146a.", // EN: Turn off the lights automatically after you leave and turn them on when you return.
     "Evde kimse yokken klimay\u0131 otomatik olarak kapat\u0131n, gereksiz t\u00fcketimi \u00f6nleyin.": "Autom\u0101tiski p\u0101rtrauc str\u0101vas padevi ier\u012bc\u0113m gaidst\u0101ves re\u017e\u012bm\u0101 izv\u0113l\u0113taj\u0101 laik\u0101 nakt\u012b.", // EN: Turn off the air conditioner automatically when nobody is home and avoid needless consumption.
-    "Gece belirledi\u011fin saatte bekleme modundaki cihazlar\u0131n g\u00fcc\u00fcn\u00fc otomatik olarak kesin.": "Do\u0161an\u0101s prom no m\u0101j\u0101m", // EN: Automatically cut power to devices on standby at the time you choose at night.
+    "Gece belirledi\u011fin saatte bekleme modundaki cihazlar\u0131n g\u00fcc\u00fcn\u00fc otomatik olarak kesin.": "", // EN: Automatically cut power to devices on standby at the time you choose at night.
     "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda": "Izsl\u0113dz kontaktligzdu, atst\u0101jot m\u0101jas", // EN: When leaving home
     "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda prizi kapat": "Do\u0161an\u0101s prom no m\u0101j\u0101m", // EN: Turn off the plug when leaving home
     "Evden \u00e7\u0131k\u0131\u015f": "Es esmu m\u0101j\u0101s", // EN: Leaving home
@@ -1414,7 +1414,7 @@ window.NEXUS_LANG = {
     "Hen\u00fcz okunmad\u0131": "V\u0113l nav las\u012bts", // EN: Not read yet
     "senaryo \u00e7al\u0131\u015ft\u0131rd\u0131": "izpild\u012bja si\u017eetu", // EN: ran a scene
     "uyar\u0131 payla\u015ft\u0131": "kop\u012bgota br\u012bdin\u0101juma zi\u0146a", // EN: shared an alert
-    "Bu hafta kayda de\u011fer bir etkinlik yok. Senaryo \u00e7al\u0131\u015ft\u0131rmalar\u0131 ve uyar\u0131lar burada toplan\u0131r.": "\u0160oned\u0113\u013c nav iev\u0113r\u012bbas cien\u012bgas aktivit\u0101tes. \u0160eit tiek iev\u0101kti si\u017eetu izpild\u012bjumi un br\u012bdin\u0101jumi.\\nIepriek\u0161 pirkumu saraksts, darbi vai \u0101tr\u0101s piez\u012bmes \u2014 pievienojiet pirmo vienumu, lai to kop\u012bgotu ar savu \u0123imeni.", // EN: No notable activity this week. Scene runs and alerts gather here.
+    "Bu hafta kayda de\u011fer bir etkinlik yok. Senaryo \u00e7al\u0131\u015ft\u0131rmalar\u0131 ve uyar\u0131lar burada toplan\u0131r.": "", // EN: No notable activity this week. Scene runs and alerts gather here.
     "Al\u0131\u015fveri\u015f listesi, ev i\u015fleri ya da k\u0131sa notlar \u2014 ailenle payla\u015ft\u0131\u011f\u0131n ilk maddeyi ekle.": "D\u0113lis pieder j\u016bsu m\u0101jas locek\u013ciem. Izveidojiet m\u0101ju caur M\u0101jas p\u0101rvald\u012bbu vai pievienojieties p\u0113c iel\u016bguma.", // EN: Shopping list, chores or quick notes — add the first item to share with your family.
     "Ev Panosu evin \u00fcyeleri aras\u0131ndad\u0131r. Ev Y\u00f6netimi'nden ev olu\u015ftur ya da davetle kat\u0131l.": "\u0160is vienums tiek no\u0146emts no d\u0113\u013ca visiem locek\u013ciem.", // EN: The board belongs to your home's members. Create a home from Home Management or join by invite.
     "Bu madde panodan t\u00fcm \u00fcyeler i\u00e7in kald\u0131r\u0131l\u0131r.": "D\u0113lis \u0161obr\u012bd nav pieejams.", // EN: This item is removed from the board for all members.
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Kust\u012bbas pazi\u0146ojumi izsl\u0113gti", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Kust\u012bbas sensori", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Izskat\u0101s lieliski", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Lieliska ideja! Esmu izveidojis palaidamu viedo scen\u0101riju no j\u016bsu deta\u013c\u0101m un pievienojis to sarakstam. Apskatiet zem\u0101k! [R\u012aC\u012aBA: IZVEIDOT_SCEN\u0100RIJU]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Lieliska ideja! Es esmu izveidojis jaunu gudru scen\u0101riju no j\u016bsu deta\u013c\u0101m un pievienojis to cilnei \"Pieskarties, lai palaistu\". Paskaties zem\u0101k! [DARB\u012aBA: IZVEIDOT_SCEN\u0100RIJU]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Lieliska ideja! Esmu izveidojis palaidamu viedo scenāriju no jūsu detaļām un pievienojis to sarakstam. Apskatiet zemāk! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Lieliska ideja! Es esmu izveidojis jaunu gudru scenāriju no jūsu detaļām un pievienojis to cilnei \"Pieskarties, lai palaistu\". Paskaties zemāk! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Prec\u012bza virtuves svari", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "K\u013c\u016bdu zi\u0146ojums", // EN: Bug Report
     "Hava": "Gaiss", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "S\u0101kt darbu", // EN: Get Started
     "Hemen Ba\u015flat": "S\u0101kt t\u016bl\u012bt", // EN: Start Now
     "Hemen devreye girsin": "S\u0101kt nekav\u0113joties", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Tum\u0161\u0101s t\u0113mas iesl\u0113g\u0161ana tagad, viegl\u0101k ac\u012bm. [DARB\u012aBA: IESL\u0112GT TUM\u0160O RE\u017d\u012aMU]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Tumšās tēmas ieslēgšana tagad, vieglāk acīm. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "V\u0113l nav barots", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "V\u0113l nav ier\u012b\u010du", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "V\u0113l nav pievienotas apgaismojuma ier\u012bces. \u0160is ekr\u0101ns tiek aizpild\u012bts re\u0101llaik\u0101, pievienojot ier\u012bces.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1962,42 +1962,42 @@ window.NEXUS_LANG = {
     "Misafir": "Viesis", // EN: Guest
     "Misafir Deneyimi": "Viesu pieredze", // EN: Guest Experience
     "Misafir Eri\u015fimi": "Viesu piek\u013cuve", // EN: Guest Access
-    "Misafir Modu": "Viesu re\u017e\u012bms", // EN: Guest Mode
-    "Misafir Modunu Ba\u015flat": "S\u0101kt viesu re\u017e\u012bmu", // EN: Start Guest Mode
+    "Misafir Modu": "", // EN: Guest Mode
+    "Misafir Modunu Ba\u015flat": "", // EN: Start Guest Mode
     "Misafir Odas\u0131 22\u00b0C": "Viesu istaba 22\u00b0C", // EN: Guest Room 22°C
-    "Misafir WiFi": "Viesu Wi-Fi", // EN: Guest Wi-Fi
-    "Misafir a\u011f\u0131 ayarlan\u0131nca burada g\u00f6r\u00fcn\u00fcr.": "Tas par\u0101d\u012bsies \u0161eit, kad tiks izveidots viesu t\u012bkls.", // EN: It will appear here once the guest network is set up.
-    "Misafir geldi\u011fi anda giri\u015f, ayd\u0131nlatma ve ortak alan cihazlar\u0131n\u0131 haz\u0131rlayan bir misafir modu uygulamas\u0131 olu\u015ftur. Kar\u015f\u0131lama \u0131\u015f\u0131\u011f\u0131, sessiz bildirim ve misafir eri\u015fim ad\u0131mlar\u0131 olsun.": "Izveidojiet viesu re\u017e\u012bma lietotni, kas sagatavo ieeju, apgaismojumu un koplieto\u0161anas zonas ier\u012bces tikl\u012bdz viesi ierodas. Iek\u013caujiet sagaid\u012b\u0161anas gaismu, klusas pazi\u0146ojumus un viesu piek\u013cuves so\u013cus.", // EN: Create a guest mode app that prepares the entrance, lighting and shared-area devices as soon as guests arrive. Include a welcome light, quiet notifications and guest access steps.
-    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "Gaismas, piek\u013cuves un noska\u0146as iestat\u012bjumi, ko izmantot t\u016bl\u012bt, kad ierodas viesi. Sagatavojiet ieeju, apgaismojumu, koplieto\u0161anas zonas un izklaides ier\u012bces vien\u0101 pane\u013ca pirms viesu iera\u0161an\u0101s. Izveidojiet m\u0101j\u0101s relaks\u0113tu, bet dro\u0161u sagaid\u012b\u0161anas pl\u016bsmu.", // EN: Light, access and ambience settings to use as soon as guests arrive.
-    "Misafir gelmeden \u00f6nce giri\u015f, ayd\u0131nlatma, ortak alan ve e\u011flence cihazlar\u0131n\u0131 tek panelde haz\u0131rla. Ev i\u00e7inde rahat ama g\u00fcvenli bir kar\u015f\u0131lama ak\u0131\u015f\u0131 olu\u015ftur.": "Viesu re\u017e\u012bms", // EN: Prepare the entrance, lighting, shared areas and entertainment devices on one panel before guests arrive. Create a relaxed but secure welcome flow at home.
-    "Misafir modu": "Viesu re\u017e\u012bms nav iestat\u012bts", // EN: Guest mode
-    "Misafir modu ayarlanmad\u0131": "Viesu istabas temperat\u016bra fiks\u0113ta uz 22 gr\u0101diem", // EN: Guest mode not set up
-    "Misafir odas\u0131 s\u0131cakl\u0131\u011f\u0131 22 dereceye sabitlendi": "Sagatavojiet savu m\u0101ju ar vienu piesk\u0101rienu pirms viesu iera\u0161an\u0101s.", // EN: Guest room temperature fixed at 22 degrees
-    "Misafirleriniz gelmeden \u00f6nce evinizi tek dokunu\u015fla haz\u0131r hale getirin.": "Re\u017e\u012bms", // EN: Get your home ready with one tap before your guests arrive.
-    "Mod": "Violets", // EN: Mode
-    "Mor": "Sve\u010du lampa", // EN: Purple
-    "Mum Lamba": "Virtuve", // EN: Candle Lamp
-    "Mutfak": "Virtuves ier\u012bces", // EN: Kitchen
-    "Mutfak Aletleri": "Nepiecie\u0161ama virtuves ventil\u0101cija", // EN: Kitchen Appliances
-    "Mutfak Havaland\u0131rmas\u0131 Gerekli": "Virtuves kamera", // EN: Kitchen Ventilation Needed
+    "Misafir WiFi": "", // EN: Guest Wi-Fi
+    "Misafir a\u011f\u0131 ayarlan\u0131nca burada g\u00f6r\u00fcn\u00fcr.": "", // EN: It will appear here once the guest network is set up.
+    "Misafir geldi\u011fi anda giri\u015f, ayd\u0131nlatma ve ortak alan cihazlar\u0131n\u0131 haz\u0131rlayan bir misafir modu uygulamas\u0131 olu\u015ftur. Kar\u015f\u0131lama \u0131\u015f\u0131\u011f\u0131, sessiz bildirim ve misafir eri\u015fim ad\u0131mlar\u0131 olsun.": "", // EN: Create a guest mode app that prepares the entrance, lighting and shared-area devices as soon as guests arrive. Include a welcome light, quiet notifications and guest access steps.
+    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "", // EN: Light, access and ambience settings to use as soon as guests arrive.
+    "Misafir gelmeden \u00f6nce giri\u015f, ayd\u0131nlatma, ortak alan ve e\u011flence cihazlar\u0131n\u0131 tek panelde haz\u0131rla. Ev i\u00e7inde rahat ama g\u00fcvenli bir kar\u015f\u0131lama ak\u0131\u015f\u0131 olu\u015ftur.": "", // EN: Prepare the entrance, lighting, shared areas and entertainment devices on one panel before guests arrive. Create a relaxed but secure welcome flow at home.
+    "Misafir modu": "", // EN: Guest mode
+    "Misafir modu ayarlanmad\u0131": "", // EN: Guest mode not set up
+    "Misafir odas\u0131 s\u0131cakl\u0131\u011f\u0131 22 dereceye sabitlendi": "", // EN: Guest room temperature fixed at 22 degrees
+    "Misafirleriniz gelmeden \u00f6nce evinizi tek dokunu\u015fla haz\u0131r hale getirin.": "", // EN: Get your home ready with one tap before your guests arrive.
+    "Mod": "", // EN: Mode
+    "Mor": "", // EN: Purple
+    "Mum Lamba": "", // EN: Candle Lamp
+    "Mutfak": "", // EN: Kitchen
+    "Mutfak Aletleri": "", // EN: Kitchen Appliances
+    "Mutfak Havaland\u0131rmas\u0131 Gerekli": "", // EN: Kitchen Ventilation Needed
     "Mutfak Kamera": "Virtuves logs", // EN: Kitchen Camera
     "Mutfak Penceresi": "P\u0101rtikas procesors", // EN: Kitchen Window
-    "Mutfak Robotu": "P\u0101rbaudiet virtuves ier\u012bces", // EN: Food Processor
-    "Mutfak aletlerini kontrol et": "Sagatavo piem\u0113rotas virtuves ier\u012bces ar vienu piesk\u0101rienu.", // EN: Check kitchen appliances
-    "Mutfak rutini i\u00e7in uygun cihazlar\u0131 tek dokunu\u015fla haz\u0131rlar.": "Virtuve, Dz\u012bvojam\u0101 istaba, Priek\u0161telpa", // EN: Prepares suitable kitchen devices with one tap.
-    "Mutfak, Salon, Hol": "Lieliski", // EN: Kitchen, Living Room, Hall
-    "M\u00fckemmel": "S\u0101kt m\u016bziku", // EN: Excellent
-    "M\u00fczik Ba\u015flat": "M\u016bzikas pakalpojums", // EN: Start Music
-    "M\u00fczik Servisi": "MITRUMS", // EN: Music Service
-    "NEM": "NEXUS - AI aizsardz\u012bba", // EN: HUMIDITY
-    "NEXUS - AI Koruma": "NEXUS - Vied\u0101 lietotne", // EN: NEXUS - AI Protection
-    "NEXUS - Ak\u0131ll\u0131 Uygulama": "NEXUS - \u0100tr\u0101s pazi\u0146ojumi", // EN: NEXUS - Smart App
-    "NEXUS - Anl\u0131k Bildirimler": "NEXUS - Pal\u012bgs", // EN: NEXUS - Instant Notifications
-    "NEXUS - Asistan": "NEXUS - Iestat\u012bjumi", // EN: NEXUS - Assistant
-    "NEXUS - Ayarlar": "NEXUS - Apgaismojuma vad\u012bt\u0101js", // EN: NEXUS - Settings
-    "NEXUS - Ayd\u0131nlatma Ustas\u0131": "NEXUS - Ier\u012bce", // EN: NEXUS - Lighting Master
-    "NEXUS - Cihaz": "NEXUS - Pievienot ier\u012bci", // EN: NEXUS - Device
-    "NEXUS - Cihaz Ekleme Merkezi": "NEXUS - Ier\u012b\u010du centrs", // EN: NEXUS - Device Center
+    "Mutfak Robotu": "", // EN: Food Processor
+    "Mutfak aletlerini kontrol et": "Pārbaudiet virtuves ierīces", // EN: Check kitchen appliances
+    "Mutfak rutini i\u00e7in uygun cihazlar\u0131 tek dokunu\u015fla haz\u0131rlar.": "Sagatavo piemērotas virtuves ierīces ar vienu pieskārienu.", // EN: Prepares suitable kitchen devices with one tap.
+    "Mutfak, Salon, Hol": "Virtuve, Dzīvojamā istaba, Priekštelpa", // EN: Kitchen, Living Room, Hall
+    "M\u00fckemmel": "Lieliski", // EN: Excellent
+    "M\u00fczik Ba\u015flat": "Sākt mūziku", // EN: Start Music
+    "M\u00fczik Servisi": "Mūzikas pakalpojums", // EN: Music Service
+    "NEM": "MITRUMS", // EN: HUMIDITY
+    "NEXUS - AI Koruma": "NEXUS - AI aizsardzība", // EN: NEXUS - AI Protection
+    "NEXUS - Ak\u0131ll\u0131 Uygulama": "NEXUS - Viedā lietotne", // EN: NEXUS - Smart App
+    "NEXUS - Anl\u0131k Bildirimler": "NEXUS - Ātrās paziņojumi", // EN: NEXUS - Instant Notifications
+    "NEXUS - Asistan": "NEXUS - Palīgs", // EN: NEXUS - Assistant
+    "NEXUS - Ayarlar": "NEXUS - Iestatījumi", // EN: NEXUS - Settings
+    "NEXUS - Ayd\u0131nlatma Ustas\u0131": "NEXUS - Apgaismojuma vadītājs", // EN: NEXUS - Lighting Master
+    "NEXUS - Cihaz": "NEXUS - Ierīce", // EN: NEXUS - Device
+    "NEXUS - Cihaz Ekleme Merkezi": "NEXUS - Pievienot ierīci", // EN: NEXUS - Device Center
     "NEXUS - Cihaz G\u00fcncellemesi": "NEXUS - Ier\u012b\u010du atjaunin\u0101jumi", // EN: NEXUS - Device Updates
     "NEXUS - Cihaz Kurulumu": "NEXUS - Ier\u012b\u010du iestat\u012b\u0161ana", // EN: NEXUS - Device Setup
     "NEXUS - Ev Plan\u0131": "NEXUS - M\u0101jas pl\u0101ns", // EN: NEXUS - Home Plan
@@ -2036,24 +2036,24 @@ window.NEXUS_LANG = {
     "NEXUS AI ile yapt\u0131\u011f\u0131n\u0131z her g\u00f6r\u00fc\u015fme puan kullan\u0131r. Puanlar her g\u00fcn yenilenir.": "Katrs dialogs ar NEXUS AI izmanto punktus. Punkti tiek atjaunoti katru dienu.", // EN: Each conversation with NEXUS AI uses points. Points renew every day.
     "NEXUS AI puanlar\u0131 nedir?": "Kas ir NEXUS AI punkti?", // EN: What are NEXUS AI points?
     "NEXUS AI puanlar\u0131n her g\u00fcn yenilenir; \u015fu an t\u00fcm \u00f6zellikler \u00fccretsiz.": "J\u016bsu NEXUS AI punkti tiek atjaunoti katru dienu; \u0161obr\u012bd visas funkcijas ir bezmaksas.\\nUzdodiet jaut\u0101jumu NEXUS AI", // EN: Your NEXUS AI points renew every day; every feature is free right now.
-    "NEXUS AI'a sor": "Uzdot \u00b7 kontrol\u0113t", // EN: Ask NEXUS AI
-    "Sor \u00b7 kontrol et": "NEXUS AI galddatora lietotn\u0113", // EN: Ask · control
-    "NEXUS AI, masa\u00fcst\u00fc uygulamas\u0131nda": "Pievienojieties NEXUS \u0123imenei", // EN: NEXUS AI, in the desktop app
-    "NEXUS Ailesine Kat\u0131l\u0131n": "NEXUS gatavs", // EN: Join the NEXUS Family
-    "NEXUS Haz\u0131r": "NEXUS HomeKit savienojums", // EN: NEXUS Ready
-    "NEXUS HomeKit K\u00f6pr\u00fcs\u00fc": "Tiek veikta p\u0101radres\u0101cija uz NEXUS...", // EN: NEXUS HomeKit Bridge
-    "NEXUS Y\u00f6nlendiriliyor...": "J\u016bs varat pievienoties, ievadot \u0161o kodu sada\u013c\u0101 \"Pievienoties m\u0101jai\" NEXUS.", // EN: Redirecting to NEXUS...
-    "NEXUS i\u00e7inde \"Bir Eve Kat\u0131l\" alan\u0131na bu kodu girerek kat\u0131labilirsin.": "Vadiet savus NEXUS scen\u0101rijus ar balsi caur Siri da\u017eu sekun\u017eu laik\u0101.", // EN: You can join by entering this code in "Join a Home" inside NEXUS.
-    "NEXUS senaryolar\u0131n\u0131z\u0131 Siri komutlar\u0131yla saniyeler i\u00e7inde sesle \u00e7al\u0131\u015ft\u0131r\u0131n.": "NEXUS prioritat\u012bvi darbojas lok\u0101li: j\u016bsu ier\u012bces dati paliek \u0161aj\u0101 ier\u012bc\u0113, ier\u012bces komandas tiek s\u016bt\u012btas tie\u0161i pa j\u016bsu viet\u0113jo t\u012bklu, un nekas netiek kop\u012bgots ar tre\u0161aj\u0101m person\u0101m.", // EN: Run your NEXUS scenarios by voice with Siri in seconds.
-    "NEXUS yerel \u00f6ncelikli \u00e7al\u0131\u015f\u0131r: cihaz verilerin bu cihazda kal\u0131r, cihaz komutlar\u0131 do\u011frudan yerel a\u011fdan gider ve \u00fc\u00e7\u00fcnc\u00fc taraflarla payla\u015f\u0131lmaz.": "NEXUS \u00b7 Piesl\u0113gties", // EN: NEXUS is local-first: your device data stays on this device, device commands go straight over your local network, and nothing is shared with third parties.
-    "NEXUS \u00b7 Giri\u015f Yap": "NEXUS \u2014 AI ener\u0123ijas taup\u012bba", // EN: NEXUS · Sign In
-    "NEXUS \u2014 AI Enerji Tasarrufu": "NEXUS \u2014 Viedais", // EN: NEXUS — AI Energy Saving
-    "NEXUS \u2014 Ak\u0131ll\u0131": "NEXUS \u2014 Viedie skati", // EN: NEXUS — Smart
-    "NEXUS \u2014 Ak\u0131ll\u0131 Senaryolar": "NEXUS \u2014 S\u0101kuma ekr\u0101ns", // EN: NEXUS — Smart Scenes
-    "NEXUS \u2014 Ana Ekran": "NEXUS \u2014 Izv\u0113l\u0113ties ier\u012bci", // EN: NEXUS — Home Screen
-    "NEXUS \u2014 Cihaz\u0131 Se\u00e7": "NEXUS \u2014 \u017durn\u0101li", // EN: NEXUS — Select Device
-    "NEXUS \u2014 G\u00fcnl\u00fckler": "NEXUS \u2014 HomeKit inform\u0101cija", // EN: NEXUS — Logs
-    "NEXUS \u2014 HomeKit Bilgileri": "NEXUS \u2014 Atkl\u0101t", // EN: NEXUS — HomeKit Info
+    "NEXUS AI'a sor": "", // EN: Ask NEXUS AI
+    "Sor \u00b7 kontrol et": "", // EN: Ask · control
+    "NEXUS AI, masa\u00fcst\u00fc uygulamas\u0131nda": "NEXUS AI galddatora lietotnē", // EN: NEXUS AI, in the desktop app
+    "NEXUS Ailesine Kat\u0131l\u0131n": "Pievienojieties NEXUS ģimenei", // EN: Join the NEXUS Family
+    "NEXUS Haz\u0131r": "NEXUS gatavs", // EN: NEXUS Ready
+    "NEXUS HomeKit K\u00f6pr\u00fcs\u00fc": "NEXUS HomeKit savienojums", // EN: NEXUS HomeKit Bridge
+    "NEXUS Y\u00f6nlendiriliyor...": "Tiek veikta pāradresācija uz NEXUS...", // EN: Redirecting to NEXUS...
+    "NEXUS i\u00e7inde \"Bir Eve Kat\u0131l\" alan\u0131na bu kodu girerek kat\u0131labilirsin.": "Jūs varat pievienoties, ievadot šo kodu sadaļā \"Pievienoties mājai\" NEXUS.", // EN: You can join by entering this code in "Join a Home" inside NEXUS.
+    "NEXUS senaryolar\u0131n\u0131z\u0131 Siri komutlar\u0131yla saniyeler i\u00e7inde sesle \u00e7al\u0131\u015ft\u0131r\u0131n.": "Vadiet savus NEXUS scenārijus ar balsi caur Siri dažu sekunžu laikā.", // EN: Run your NEXUS scenarios by voice with Siri in seconds.
+    "NEXUS yerel \u00f6ncelikli \u00e7al\u0131\u015f\u0131r: cihaz verilerin bu cihazda kal\u0131r, cihaz komutlar\u0131 do\u011frudan yerel a\u011fdan gider ve \u00fc\u00e7\u00fcnc\u00fc taraflarla payla\u015f\u0131lmaz.": "", // EN: NEXUS is local-first: your device data stays on this device, device commands go straight over your local network, and nothing is shared with third parties.
+    "NEXUS \u00b7 Giri\u015f Yap": "", // EN: NEXUS · Sign In
+    "NEXUS \u2014 AI Enerji Tasarrufu": "NEXUS — AI enerģijas taupība", // EN: NEXUS — AI Energy Saving
+    "NEXUS \u2014 Ak\u0131ll\u0131": "NEXUS — Viedais", // EN: NEXUS — Smart
+    "NEXUS \u2014 Ak\u0131ll\u0131 Senaryolar": "NEXUS — Viedie skati", // EN: NEXUS — Smart Scenes
+    "NEXUS \u2014 Ana Ekran": "NEXUS — Sākuma ekrāns", // EN: NEXUS — Home Screen
+    "NEXUS \u2014 Cihaz\u0131 Se\u00e7": "NEXUS — Izvēlēties ierīci", // EN: NEXUS — Select Device
+    "NEXUS \u2014 G\u00fcnl\u00fckler": "NEXUS — Žurnāli", // EN: NEXUS — Logs
+    "NEXUS \u2014 HomeKit Bilgileri": "NEXUS — HomeKit informācija", // EN: NEXUS — HomeKit Info
     "NEXUS \u2014 Ke\u015ffet": "NEXUS \u2014 Atkl\u0101t", // EN: NEXUS — Discover
     "NEXUS \u2014 Konum Se\u00e7": "NEXUS \u2014 Izv\u0113l\u0113ties atra\u0161an\u0101s vietu", // EN: NEXUS — Choose Location
     "NEXUS \u2014 Kullan\u0131c\u0131 Bilgileri": "NEXUS \u2014 Lietot\u0101ja inform\u0101cija", // EN: NEXUS — User Information
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Darbojas ar vis\u0101m NEXUS ier\u012bc\u0113m", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Visas sader\u012bg\u0101s ier\u012bces", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "P\u0101rvaldiet visas savas ier\u012bces no viena vietas, izmantojot balsi vai autom\u0101tiskos scen\u0101rijus.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Izveidojiet viedo apgaismojuma paneli, kas kontrol\u0113 visu m\u0101ju pa istab\u0101m. Iek\u013caujiet iesl\u0113g\u0161anas/izsl\u0113g\u0161anas, spilgtuma un kr\u0101sas temperat\u016bras vad\u012bbas iesp\u0113jas katrai istabai. Pievienojiet gatavas lieto\u0161anai \u0101tr\u0101s procentu\u0101l\u0101s v\u0113rt\u012bbas un iesl\u0113gt/izsl\u0113gt visas darb\u012bbas.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Izveidojiet viedo apgaismojuma paneli, kas kontrol\u0113 visu m\u0101ju pa istab\u0101m. Iek\u013caujiet iesl\u0113g\u0161anas/izsl\u0113g\u0161anas, spilgtuma un kr\u0101sas temperat\u016bras vad\u012bbas iesp\u0113jas katrai istabai. Pievienojiet gatavas lieto\u0161anai \u0101tr\u0101s procentu\u0101l\u0101s v\u0113rt\u012bbas un iesl\u0113gt/izsl\u0113gt visas darb\u012bbas.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Visas priv\u0101tuma aizsardz\u012bbas ir izsl\u0113gtas.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Visas kameras", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Visas durvis atv\u0113rtas", // EN: All doors open
@@ -2504,7 +2504,7 @@ window.NEXUS_LANG = {
     "T\u0131kla ve \u00e7al\u0131\u015ft\u0131r": "Pieskarieties, lai palaistu", // EN: Tap to run
     "T\u0131kla ve \u00c7al\u0131\u015ft\u0131r listesine eklendi": "Pievienots \u201ePieskarieties, lai palaistu\u201d", // EN: Added to Tap to Run
     "U Tipi Kilit": "U-Aizsl\u0113gs", // EN: U-Lock
-    "UYGULA": "PIEVIENOT", // EN: APPLY
+    "UYGULA": "LIETOT", // EN: APPLY
     "Ula\u015f\u0131lam\u0131yor": "Neiesp\u0113jami sasniegt", // EN: Unreachable
     "Ula\u015f\u0131m ve takip": "Mobilit\u0101te un izseko\u0161ana", // EN: Mobility and tracking
     "Uyand\u0131rma Anahtar\u0131": "Modin\u0101\u0161anas sl\u0113dzis", // EN: Wake-up Switch
@@ -2587,28 +2587,28 @@ window.NEXUS_LANG = {
     "Yeelight Masa Lambas\u0131": "Lietains", // EN: Yeelight Desk Lamp
     "Yeelight Tavan Lambas\u0131": "Yeelight galda lampa", // EN: Yeelight Ceiling Light
     "Yeelight \u015eerit": "Yeelight griestu lampa", // EN: Yeelight Strip
-    "Yemek Pi\u015firme Makinesi": "Yeelight sloksne", // EN: Cooking Machine
+    "Yemek Pi\u015firme Makinesi": "", // EN: Cooking Machine
     "Yeni Bir Tetikleyici Se\u00e7": "\u0112diena gatavo\u0161anas ier\u012bce", // EN: Choose a New Trigger
     "Yeni Ev Olu\u015ftur": "Izv\u0113lieties jaunu aktiviz\u0113t\u0101ju", // EN: Create New Home
-    "Yeni Otomasyon": "Izveidot jaunu m\u0101ju", // EN: New Automation
-    "Ne zaman \u00e7al\u0131\u015fs\u0131n?": "Jauna automatiz\u0101cija", // EN: When should it run?
-    "Ne yaps\u0131n?": "Kad tas j\u0101izpilda?", // EN: What should it do?
-    "Ne yapaca\u011f\u0131n\u0131 se\u00e7.": "Ko tas j\u0101veic?", // EN: Choose what it should do.
-    "\u00d6nce bir senaryo se\u00e7.": "Izv\u0113lieties, ko tam dar\u012bt.", // EN: Choose a scene first.
-    "Kaydetmek i\u00e7in \u00f6nce ev konumunu se\u00e7.": "Vispirms izv\u0113lieties ainu.", // EN: Choose your home location first to save.
-    "Cihaz Se\u00e7": "Vispirms izv\u0113lieties m\u0101jas atra\u0161an\u0101s vietu, lai saglab\u0101tu.", // EN: Choose Devices
-    "Bu ekran\u0131 iPhone'daki NEXUS uygulamas\u0131nda a\u00e7; senaryolar\u0131n a\u015fa\u011f\u0131da listelenir ve her biri i\u00e7in Siri kestirmesi kurabilirsin.": "Izv\u0113lieties ier\u012bces", // EN: Open this screen in the NEXUS app on your iPhone; your scenes are listed below and you can set up a Siri shortcut for each one.
-    "1. Senaryo ba\u011flant\u0131s\u0131n\u0131 kopyala": "Atveriet \u0161o ekr\u0101nu NEXUS lietotn\u0113 sav\u0101 iPhone; j\u016bsu ainas ir uzskait\u012btas zem\u0101k, un j\u016bs varat iestat\u012bt Siri \u012bsce\u013cu katrai.", // EN: 1. Copy the scene link
-    "Bu ba\u011flant\u0131 NEXUS'u a\u00e7ar ve senaryoyu hemen \u00e7al\u0131\u015ft\u0131r\u0131r.": "1. Kop\u0113t ainas saiti", // EN: This link opens NEXUS and runs the scene right away.
-    "2. Kestirmeler'de yeni kestirme olu\u015ftur": "\u0160\u012b saite atver NEXUS un t\u016bl\u012bt izpilda ainu.", // EN: 2. Create a new shortcut in Shortcuts
-    "\"Eylem Ekle\" \u203a \"URL'leri A\u00e7\" eylemini se\u00e7 ve kopyalad\u0131\u011f\u0131n ba\u011flant\u0131y\u0131 yap\u0131\u015ft\u0131r.": "2. Izveidot jaunu \u012bsce\u013cu lietotn\u0113 Shortcuts", // EN: Choose "Add Action" › "Open URLs" and paste the link you copied.
-    "Kestirmeler uygulamas\u0131n\u0131 a\u00e7": "Izv\u0113lieties \u201cPievienot darb\u012bbu\u201d \u203a \u201cAtv\u0113rt URL\u201d un iel\u012bm\u0113jiet saiti, ko kop\u0113j\u0101t.", // EN: Open the Shortcuts app
-    "Cihazlar\u0131na uyan haz\u0131r otomasyonlardan birini tek dokunu\u015fla ekle.": "Pievienojiet gatavu automatiz\u0101ciju, kas atbilst j\u016bsu ier\u012bc\u0113m ar vienu piesk\u0101rienu.", // EN: Add a ready-made automation that fits your devices with one tap.
-    "Belirli bir saatte; her g\u00fcn, hafta i\u00e7i ya da hafta sonu": "Noteikt\u0101 laik\u0101; katru dienu, darba dien\u0101s vai ned\u0113\u013cas nogal\u0113s", // EN: At a set time; every day, on weekdays or at weekends
-    "G\u00fcn Do\u011fumu / Bat\u0131m\u0131": "Saull\u0113kts / Saulriets", // EN: Sunrise / Sunset
-    "Ev konumuna g\u00f6re g\u00fcne\u015f do\u011farken ya da batarken": "Saull\u0113kt\u0101 vai saulriet\u0101 j\u016bsu m\u0101jas atra\u0161an\u0101s viet\u0101", // EN: At sunrise or sunset for your home location
-    "Cihaz ve Sens\u00f6r": "Ier\u012bces un sensori", // EN: Devices & Sensors
-    "Hareket Alg\u0131land\u0131\u011f\u0131nda": "Kad tiek konstat\u0113ta kust\u012bba", // EN: When Motion Is Detected
+    "Yeni Otomasyon": "", // EN: New Automation
+    "Ne zaman \u00e7al\u0131\u015fs\u0131n?": "", // EN: When should it run?
+    "Ne yaps\u0131n?": "", // EN: What should it do?
+    "Ne yapaca\u011f\u0131n\u0131 se\u00e7.": "", // EN: Choose what it should do.
+    "\u00d6nce bir senaryo se\u00e7.": "", // EN: Choose a scene first.
+    "Kaydetmek i\u00e7in \u00f6nce ev konumunu se\u00e7.": "", // EN: Choose your home location first to save.
+    "Cihaz Se\u00e7": "", // EN: Choose Devices
+    "Bu ekran\u0131 iPhone'daki NEXUS uygulamas\u0131nda a\u00e7; senaryolar\u0131n a\u015fa\u011f\u0131da listelenir ve her biri i\u00e7in Siri kestirmesi kurabilirsin.": "", // EN: Open this screen in the NEXUS app on your iPhone; your scenes are listed below and you can set up a Siri shortcut for each one.
+    "1. Senaryo ba\u011flant\u0131s\u0131n\u0131 kopyala": "", // EN: 1. Copy the scene link
+    "Bu ba\u011flant\u0131 NEXUS'u a\u00e7ar ve senaryoyu hemen \u00e7al\u0131\u015ft\u0131r\u0131r.": "", // EN: This link opens NEXUS and runs the scene right away.
+    "2. Kestirmeler'de yeni kestirme olu\u015ftur": "", // EN: 2. Create a new shortcut in Shortcuts
+    "\"Eylem Ekle\" \u203a \"URL'leri A\u00e7\" eylemini se\u00e7 ve kopyalad\u0131\u011f\u0131n ba\u011flant\u0131y\u0131 yap\u0131\u015ft\u0131r.": "", // EN: Choose "Add Action" › "Open URLs" and paste the link you copied.
+    "Kestirmeler uygulamas\u0131n\u0131 a\u00e7": "", // EN: Open the Shortcuts app
+    "Cihazlar\u0131na uyan haz\u0131r otomasyonlardan birini tek dokunu\u015fla ekle.": "", // EN: Add a ready-made automation that fits your devices with one tap.
+    "Belirli bir saatte; her g\u00fcn, hafta i\u00e7i ya da hafta sonu": "", // EN: At a set time; every day, on weekdays or at weekends
+    "G\u00fcn Do\u011fumu / Bat\u0131m\u0131": "", // EN: Sunrise / Sunset
+    "Ev konumuna g\u00f6re g\u00fcne\u015f do\u011farken ya da batarken": "", // EN: At sunrise or sunset for your home location
+    "Cihaz ve Sens\u00f6r": "", // EN: Devices & Sensors
+    "Hareket Alg\u0131land\u0131\u011f\u0131nda": "", // EN: When Motion Is Detected
     "Hareket sens\u00f6r\u00fc bir hareket alg\u0131lad\u0131\u011f\u0131nda": "Kad kust\u012bbas sensors konstat\u0113 kust\u012bbu", // EN: When a motion sensor detects movement
     "Kap\u0131 veya Pencere A\u00e7\u0131ld\u0131\u011f\u0131nda": "Kad durvis vai logs tiek atv\u0113rts", // EN: When a Door or Window Opens
     "Kap\u0131/pencere sens\u00f6r\u00fc a\u00e7\u0131ld\u0131\u011f\u0131nda": "Kad durvju/logu sensors tiek atv\u0113rts", // EN: When a door/window sensor opens
@@ -2982,9 +2982,9 @@ window.NEXUS_LANG = {
     "yukar\u0131daki hesap e-postas\u0131n\u0131": "iepriek\u0161 nor\u0101d\u012btais konta e-pasts", // EN: the account email above
     "\u0130ptal ve \u00f6deme y\u00f6ntemi de\u011fi\u015fikli\u011fi g\u00fcvenli \u00f6deme sayfam\u0131z Whop \u00fczerinden yap\u0131l\u0131r. \u0130ptal edersen mevcut d\u00f6nemin sonuna kadar kullanmaya devam edersin ve bir sonraki \u00f6deme al\u0131nmaz.": "Maks\u0101juma metodes atcel\u0161ana un mai\u0146a notiek m\u016bsu dro\u0161aj\u0101 nor\u0113\u0137inu lap\u0101, Whop. Ja atcelsit, j\u016bs var\u0113siet izmantot NEXUS+ l\u012bdz pa\u0161reiz\u0113j\u0101 perioda beig\u0101m, un n\u0101kam\u0101 maks\u0101juma netiks veikts.", // EN: Cancelling and changing your payment method happen on our secure checkout page, Whop. If you cancel, you keep using NEXUS+ until the end of the current period and the next payment is never taken.
     "Aboneli\u011fin yok. NEXUS+ i\u00e7in Plus sayfas\u0131ndan \u00fccretsiz deneyebilirsin.": "Tev nav abonementa. Izm\u0113\u0123ini NEXUS+ bez maksas Plus lap\u0101.", // EN: You don't have a subscription. Try NEXUS+ free from the Plus page.
-    "QR, kurulum kodu veya manuel katalog ile ekledi\u011fin cihazlar burada g\u00f6r\u00fcn\u00fcr.": "Jums nav abonementa. Izm\u0113\u0123iniet NEXUS+ bez maksas no Plus lapas.", // EN: Devices you add by QR, setup code or the manual catalog show up here.
+    "QR, kurulum kodu veya manuel katalog ile ekledi\u011fin cihazlar burada g\u00f6r\u00fcn\u00fcr.": "", // EN: Devices you add by QR, setup code or the manual catalog show up here.
     "Robot s\u00fcp\u00fcrge kontrol paneli \u00b7 ba\u015flat, durdur, eve d\u00f6n": "Robotu putek\u013cs\u016bc\u0113ja vad\u012bbas panelis \u00b7 s\u0101kt, aptur\u0113t, atgriezties m\u0101j\u0101s", // EN: Robot vacuum control panel · start, stop, return home
-    "Kilit kontrol paneli \u00b7 kilitle, a\u00e7": "Ier\u012bces, ko pievienojat ar QR, iestat\u012b\u0161anas kodu vai manu\u0101lo katalogu, par\u0101d\u0101s \u0161eit.", // EN: Lock control panel · lock, unlock
+    "Kilit kontrol paneli \u00b7 kilitle, a\u00e7": "", // EN: Lock control panel · lock, unlock
     "Alarm kontrol paneli \u00b7 kur, kapat, sirene": "Signaliz\u0101cijas vad\u012bbas panelis \u00b7 iesl\u0113gt, izsl\u0113gt, sir\u0113na", // EN: Alarm control panel · arm, disarm, siren
     "Perde ve panjur kontrol paneli \u00b7 a\u00e7, kapat, konum": "Robotu putek\u013cs\u016bc\u0113ja vad\u012bbas panelis \u00b7 start, stop, doties m\u0101j\u0101s", // EN: Curtain and blind control panel · open, close, position
     "Renkli ayd\u0131nlatma kontrol paneli \u00b7 renk, parlakl\u0131k": "Sl\u0113dzenes vad\u012bbas panelis \u00b7 atsl\u0113gt, atsl\u0113gt", // EN: Color lighting control panel · color, brightness
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Dienas atiestat\u012b\u0161ana", // EN: Daily reset
     "Monthly allowance used up; resets next month": "M\u0113ne\u0161a limits izlietots; tiks atiestat\u012bts n\u0101kamaj\u0101 m\u0113nes\u012b", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Dienas limits izlietots; tiks atiestat\u012bts r\u012bt", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Pārvaldīt", // EN: Manage
+    "Hesap Oluştur": "Izveidot kontu", // EN: Create Account
+    "Sahneler": "Ainas", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

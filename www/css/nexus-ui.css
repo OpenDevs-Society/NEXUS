@@ -719,7 +719,7 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
                olduğu için 20→32px yükseklik GLİF KONUMUNU DEĞİŞTİRMEZ; satırın
                yüksekliğini zaten 32px'lik logo belirliyordu. (Kanıt: denetim
                öncesi/sonrası ekran karşılaştırması + L kovası.) */
-.nx-tap:not(.absolute), .nx-tap-t:not(.absolute) { position: relative; }
+.nx-tap:not(.absolute):not(.fixed):not(.sticky), .nx-tap-t:not(.absolute):not(.fixed):not(.sticky) { position: relative; }
 .nx-tap-f { min-height: 32px; }
 .nx-tap::after {
   content: "";
@@ -743,7 +743,7 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
 /* Konfor dokunma hedefi (denetim 32px rahat sınırı): aynı teknik ::before ile —
    ::after'ı dolu öğelerde kullanılamaz (ör. .picker-tab.active::after alt çizgiyi
    çizer). Görsel ve düzen değişmez; şeffaf kutu isabet alanını 32px'e doldurur. */
-.nx-tap-b { position: relative; }
+.nx-tap-b:not(.absolute):not(.fixed):not(.sticky) { position: relative; }
 .nx-tap-b::before {
   content: "";
   position: absolute;
@@ -1286,7 +1286,7 @@ html.nx-desk.nx-desk-auth:is([data-nx-page="login"], [data-nx-page="register"], 
 
 /* 26) Masaüstü yapışkan CTA'lar: ~1100 px'lik dev düğme yerine sağa hizalı, 240–340 px düğme
        (İptal + birincil varsa İptal solda, birincil sağda). */
-html.nx-desk footer.shrink-0[class*="pb-[34px]"] { padding-bottom: 20px !important; display: flex !important; flex-direction: column; align-items: flex-end !important; }
+html.nx-desk footer.shrink-0[class*="pb-[34px]"]:not(.hidden) { padding-bottom: 20px !important; display: flex !important; flex-direction: column; align-items: flex-end !important; }
 html.nx-desk footer.shrink-0[class*="pb-[34px]"] > div.flex { align-self: stretch; }
 html.nx-desk footer.shrink-0[class*="pb-[34px]"] > :is(button, a).w-full {
   width: auto !important; min-width: 240px; max-width: 340px; margin-left: auto !important; margin-right: 0 !important; padding-left: 28px; padding-right: 28px;
@@ -1429,6 +1429,22 @@ html.nx-desk .nx-disc-row { display: grid; grid-template-columns: repeat(auto-fi
 html.nx-desk .nx-disc-row > a { max-width: none; }
 html.nx-tab .nx-disc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
 html.nx-tab .nx-disc-row > a { flex: none; max-width: none; width: auto; }
+/* Telefon Discover: kesik ikinci kart yerine tam genişlikte carousel + sayfa göstergesi. */
+.nx-disc-dots { display: none; }
+html.nx-mobile .nx-disc-row { margin: 0; padding: 2px 0 10px; }
+html.nx-mobile .nx-disc-row > a { flex: 0 0 100%; max-width: none; }
+html.nx-mobile .nx-disc-dots { display: flex; align-items: center; justify-content: center; gap: 0; min-height: 32px; margin: -6px 0 10px; }
+html.nx-mobile .nx-disc-dots button {
+  position: relative; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9999px;
+  background: transparent; cursor: pointer;
+}
+html.nx-mobile .nx-disc-dots button::before {
+  content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 9999px;
+  background: #c4b5fd; transition: width .18s ease, background-color .18s ease;
+}
+html.nx-mobile .nx-disc-dots button.is-active::before { width: 20px; background: var(--nx-accent,#4C7DFF); }
+html.dark.nx-mobile .nx-disc-dots button::before { background: #64748b; }
+html.dark.nx-mobile .nx-disc-dots button.is-active::before { background: var(--nx-accent,#4C7DFF); }
 .nx-disc-tile { --t: #3366F0; width: 44px !important; height: 44px !important; border-radius: 14px !important; margin-right: 14px !important; color: var(--t) !important; background-color: #EEF2FF !important; background-color: color-mix(in srgb, var(--t) 13%, #fff) !important; }
 html.dark .nx-disc-tile { background-color: color-mix(in srgb, var(--t) 24%, #0F172A) !important; color: color-mix(in srgb, var(--t) 60%, #fff) !important; }
 .nx-disc-tile > svg, .nx-disc-tile > i, .nx-disc-tile > svg.lucide { width: 24px !important; height: 24px !important; color: inherit !important; }
@@ -1947,6 +1963,27 @@ html.dark .nx-mob-jump button, html.dark .nx-mob-jump a {
 html.dark .nx-mob-jump button.is-active, html.dark .nx-mob-jump a.is-active {
   background: var(--nx-accent-text, #2452D9); color: #ffffff !important; border-color: transparent;
 }
+/* Mobil uzun listelerde mevcut kategori filtreleri ek bir menü yaratmadan
+   sayfa başlığının altında yapışkan kalsın; bölüm atlama hedefi de örtülmesin. */
+@media (max-width: 767px) {
+  html.nx-mobile #settings-jump,
+  html.nx-mobile #notif-jump {
+    position: sticky; top: var(--nx-header-h, 108px); z-index: 35;
+    margin: 0 -20px; padding: 8px 20px; box-sizing: border-box;
+    background: color-mix(in srgb, var(--nx-page, #ECE9FD) 90%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  html.nx-mobile #discover-jump {
+    position: sticky; top: 0; z-index: 35;
+    margin: 0 -20px; padding: 8px 20px; box-sizing: border-box;
+    background: color-mix(in srgb, var(--nx-page, #ECE9FD) 90%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  #account-settings-card, #ai-settings, #sound-motion-settings, #notifications-settings,
+  #appearance-settings, #backup-settings, #remote-hosts-settings-link, #error-log-settings,
+  [id^="notif-sec-"] { scroll-margin-top: calc(var(--nx-header-h, 108px) + 64px) !important; }
+  [id^="disc-"] { scroll-margin-top: 64px !important; }
+}
 #account-settings-card, #ai-settings, #sound-motion-settings, #notifications-settings,
 #appearance-settings, #backup-settings, #remote-hosts-settings-link, #error-log-settings,
 [id^="notif-sec-"], [id^="disc-"] { scroll-margin-top: 14px; }
@@ -1968,3 +2005,111 @@ html.dark .nx-mob-jump button.is-active, html.dark .nx-mob-jump a.is-active {
     min-height: 36px;
   }
 }
+
+/* Yalnız renkli yazıdan oluşan eylemler düz metin gibi görünüyordu: hepsi çerçeveli düğme. */
+.nx-linkbtn, .nx-today__all, .nx-empty__link, .nx-notice__link, #see-all-scenes, [data-purpose="feedback-link"] {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; width: fit-content; max-width: 100%;
+  min-height: 34px; padding: 6px 14px !important; border-radius: 999px !important;
+  border: 1px solid rgba(76, 125, 255, .38) !important; background: #fff !important;
+  color: #2452d9 !important; font-weight: 700; text-decoration: none !important;
+}
+.nx-linkbtn:hover, .nx-today__all:hover, .nx-empty__link:hover, .nx-notice__link:hover, #see-all-scenes:hover, [data-purpose="feedback-link"]:hover { background: #eef2ff !important; }
+.nx-linkbtn--quiet { border-color: rgba(100, 116, 139, .38) !important; color: #334155 !important; }
+.nx-linkbtn--center, [data-purpose="feedback-link"] { display: flex !important; margin-left: auto !important; margin-right: auto !important; }
+.nx-secondarybtn, .nx-guest-actions a.is-ghost { background: #fff !important; border: 1px solid rgba(100, 116, 139, .38) !important; }
+.nx-dangerbtn { min-height: 46px; padding: 10px 16px; border-radius: 16px; border: 1px solid rgba(220, 38, 38, .35); background: rgba(254, 242, 242, .7); }
+html.dark :is(.nx-linkbtn, .nx-today__all, .nx-empty__link, .nx-notice__link, #see-all-scenes, [data-purpose="feedback-link"]) { background: rgba(30, 41, 59, .92) !important; border-color: rgba(148, 163, 184, .4) !important; color: #a9c1ff !important; }
+html.dark :is(.nx-secondarybtn, .nx-guest-actions a.is-ghost) { background: #1e293b !important; border-color: rgba(148, 163, 184, .4) !important; }
+html.dark .nx-dangerbtn { background: rgba(127, 29, 29, .25); border-color: rgba(248, 113, 113, .4); }
+
+.nx-linkbtn svg, .nx-secondarybtn svg { width: 16px; height: 16px; flex: none; }
+.nx-empty__secondary { border: 1px solid rgba(100, 116, 139, .38) !important; background: #fff !important; }
+html.dark .nx-empty__secondary { background: #1e293b !important; border-color: rgba(148, 163, 184, .4) !important; }
+/* Ana sayfadaki "ilk cihazını ekle" kartı dar sütunda yan yana düzene girince yazı kelime kelime alt alta diziliyordu. */
+html.nx-desk main .nx-empty:has(> .nx-empty__actions):not(#x) { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+html.nx-desk main .nx-empty:has(> .nx-empty__actions):not(#x) > .nx-empty__text { max-width: 420px !important; }
+html.nx-desk[data-nx-page="multi-video"] main > div:first-child { margin-bottom: 10px !important; }
+.nx-empty > .nx-empty__actions { margin-top: 10px; }
+
+/* Vurgu rengi dairesi: 7 seçenek her genişlikte tek sırada (sonuncusu alt satıra düşüp şerit oluyordu). */
+#accent-swatches { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-items: center; gap: 4px; }
+#accent-swatches > * { max-width: 100%; width: 40px !important; min-width: 0 !important; height: 40px !important; padding: 0 !important; }
+.nx-linkbtn--center.mt-auto { margin-top: auto !important; }
+.nx-linkbtn--center.mt-1, .nx-linkbtn--center.mt-2 { margin-top: 10px !important; }
+/* The page itself scrolls on phones; a scrolling <main> pushed the section chips over the first card. */
+@media (max-width: 767px) {
+  html.nx-mobile main:has(> #settings-jump),
+  html.nx-mobile main:has(> #notif-jump) { overflow: visible; }
+}
+
+/* Uzun çeviriler (Almanca, Rusça, Yunanca, Tamil…): yazı kutudan taşmaz, ince bir sütuna da sıkışmaz. */
+html body :is(h1, h2, h3, h4, p, b, small, strong, label, span, a, button) { overflow-wrap: break-word; }
+html:not([lang="tr"]):not([lang="en"]) body :is(h1, h2, h3, h4) { overflow-wrap: anywhere; hyphens: auto; }
+.nx-aside-link > span,
+.nx-light-preview-card > div,
+.picker-row span,
+html[data-nx-page="room-scenes"] .rounded-2xl.flex > span.text-sm,
+html[data-nx-page="smart"] main p { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+#tabs > button { min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.nx-empty__cta, .nx-empty__actions .nx-empty__cta { white-space: normal; text-align: center; }
+/* Yazı + düğme satırları: yer kalmazsa düğme alta iner, yazı tek harflik sütuna dönmez. */
+footer > div.flex.items-center.justify-between { flex-wrap: wrap; gap: 10px; }
+footer > div.flex.items-center.justify-between > div:first-child { flex: 1 1 120px; min-width: 0; }
+footer > div.flex.items-center.justify-between > button { flex: 1 0 auto; max-width: 100%; white-space: normal; }
+html[data-nx-page="air-quality"] div.flex:has(> #air-purifier-add),
+html[data-nx-page="energy-strategy"] div.flex:has(> div > #device-name),
+html[data-nx-page="plus"] div.flex.items-start.justify-between { flex-wrap: wrap; }
+html[data-nx-page="air-quality"] div.flex:has(> #air-purifier-add) > div:first-child,
+html[data-nx-page="energy-strategy"] div.flex:has(> div > #device-name) > div.min-w-0,
+html[data-nx-page="plus"] div.flex.items-start.justify-between > div:first-child { flex: 1 1 180px; }
+html[data-nx-page="plus"] [data-plan] { min-width: 0; }
+html[data-nx-page="plus"] [data-plan] :is(h3, p) { overflow-wrap: anywhere; hyphens: auto; }
+html[data-nx-page="plus"] [data-plan] h3 { font-size: clamp(15px, 4.6vw, 20px); }
+#map-title { font-size: clamp(14px, 4.4vw, 18px) !important; overflow-wrap: anywhere; hyphens: auto; }
+html:not([lang="tr"]):not([lang="en"]) #favorites-grid > a > p[id] { white-space: normal; line-height: 1.25rem; }
+html:not([lang="tr"]):not([lang="en"]) .nx-side-ai-txt :is(b, small) { white-space: normal; line-height: 1.25; }
+[data-purpose="nexus-points-card"] h2 { overflow-wrap: anywhere; hyphens: auto; }
+#tab-smart > [data-purpose="empty-state-card"] { grid-template-columns: 48px minmax(0, 1fr) fit-content(42%) !important; }
+#tab-smart > [data-purpose="empty-state-card"] button { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  html:not([lang="tr"]):not([lang="en"]) #tabs > button { font-size: 12.5px; padding-inline: 4px; }
+  html:not([lang="tr"]):not([lang="en"]) #tabs > button > svg { display: none; }
+}
+
+/* Uzun çevirilerin dar telefonda sığmadığı yerler (Malayalam, Tamil, Yunanca, Almanca). */
+.nx-notice--row { flex-wrap: wrap; }
+.nx-notice--row > span { flex: 1 1 170px; }
+.nx-scene-grid > * { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+html[data-nx-page="user-info"] .settings-row { flex-wrap: wrap; }
+html[data-nx-page="user-info"] .settings-row > div.flex { margin-inline-start: auto; max-width: 100%; }
+footer button { min-width: 0; max-width: 100%; }
+html:not([lang="tr"]):not([lang="en"]) footer button { white-space: normal; }
+html[data-nx-page="menu"]:not([lang="tr"]):not([lang="en"]) main div.flex.flex-wrap > div.min-w-0.flex-1 { flex: 1 1 170px; }
+@media (max-width: 420px) {
+  html:not([lang="tr"]):not([lang="en"]) header[data-purpose="header-nav"],
+  html:not([lang="tr"]):not([lang="en"]) header[data-purpose="map-header"] > div:first-child { flex-wrap: wrap; }
+  html:not([lang="tr"]):not([lang="en"]) header[data-purpose="header-nav"] > h1,
+  html:not([lang="tr"]):not([lang="en"]) #map-title { order: 3; flex: 1 0 100%; text-align: center; }
+}
+@media (max-width: 380px) {
+  html:not(.nx-desk):not([lang="tr"]):not([lang="en"]) nav[data-purpose="bottom-nav"] { height: calc(3.25rem + env(safe-area-inset-bottom)) !important; }
+  html:not(.nx-desk):not([lang="tr"]):not([lang="en"]) nav[data-purpose="bottom-nav"] a { flex: 1 1 0 !important; flex-direction: column !important; gap: 2px !important; min-width: 0; height: 48px !important; padding: 0 2px; }
+  html:not(.nx-desk):not([lang="tr"]):not([lang="en"]) nav[data-purpose="bottom-nav"] a span { font-size: 10.5px !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  html[data-nx-page="room-scenes"]:not([lang="tr"]):not([lang="en"]) .grid.grid-cols-2 > .rounded-2xl.flex { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+@media (max-height: 760px) {
+  /* Konum izni kartı ile harita uyarısı birlikte açıkken üst bölüm uzar; iğne etiketi altlarında kalmasın. */
+  html[data-nx-page="map"] body:has(#loc-perm-card:not(.hidden)):has(#offline-note:not(.hidden)) #pin-label { visibility: hidden; }
+}
+/* Abonelik kartları: dar telefonda fiyat karttan taşmasın. */
+#pa-price, #pm-price { font-size: clamp(18px, 5.6vw, 24px); white-space: nowrap; }
+/* Bileşen ve düzen kuralları .hidden'ı ezmesin: gizli öğe görünmez. */
+:is(.nx-linkbtn, .nx-today__all, .nx-empty__link, .nx-notice__link, #see-all-scenes, [data-purpose="feedback-link"]).hidden, .hidden.flex, .hidden.inline-flex { display: none !important; }
+/* Android uygulaması: durum çubuğu payını env() verir (WebView çubuğun altındaysa 0). Web'deki 48px'lik taban burada boş şerit oluyordu. */
+html.nx-plat-android:not(.nx-desk) header.pt-12,
+html.nx-plat-android:not(.nx-desk) header.pt-14 { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem); min-height: calc(var(--nx-header-h, 108px) - 2.25rem + env(safe-area-inset-top, 0px)); }
+html.nx-plat-android:not(.nx-desk) main.pt-12,
+html.nx-plat-android:not(.nx-desk) div.px-5.pt-12 { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem); }
+html.nx-plat-android:not(.nx-desk) .nx-full-head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }

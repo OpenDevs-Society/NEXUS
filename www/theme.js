@@ -126,7 +126,7 @@
   // JavaScript içinden üretilen metinler (bildirim, diyalog…): topluluk dilinde İngilizce karşılık sözlükten çevrilir.
   window.nexusT = function (tr, en) {
     if (lang !== 'en') return tr;
-    if (uiLang !== 'en' && typeof window.nexusTr === 'function') { var t = window.nexusTr(en); return t == null ? en : t; }
+    if (uiLang !== 'en' && typeof window.nexusTrPair === 'function') return window.nexusTrPair(tr, en);
     return en;
   };
   window.nexusTr = function (s) { return s; }; // İngilizcede i18n.js bunu çeviriciyle değiştirir
@@ -369,6 +369,7 @@ window.addEventListener('error', function(e) {
         }
       } else {
         window._nexusLastBack = now;
+        if (typeof window.nexusToast === 'function') window.nexusToast(window.nexusT('Çıkmak için tekrar geri tuşuna bas', 'Press back again to exit'), { duration: 2000 });
       }
     }
 
@@ -981,7 +982,7 @@ window.addEventListener('error', function(e) {
 })();
 
 
-// Masaüstü düzeni (≥1024px): ortak stil + sol menü. Telefon görünümünü etkilemez.
+// Masaüstü/tablet kabuğu (≥768px): ortak stil + kompakt sol menü. Telefon görünümünü etkilemez.
 // Stil ve betik head ayrıştırılırken (document.write) eklenir: çözülmeleri boyamayı
 // engeller. Geç yüklenen dinamik eklemede masaüstü düzeni ilk boyamadan sonra
 // uygulanıp içeriği bir kez daha kaydırıyordu; sayfalar arası geçişler sabit kalsın.
@@ -1012,7 +1013,7 @@ window.addEventListener('error', function(e) {
     }
   } catch (e) {}
   if (document.getElementById('nexus-desktop-css')) return;
-  var mqDesk = !!(window.matchMedia && window.matchMedia('(min-width: 1024px)').matches);
+  var mqDesk = !!(window.matchMedia && window.matchMedia('(min-width: 768px)').matches);
   var mqTab = !!(window.matchMedia && window.matchMedia('(min-width: 640px)').matches);
   var deskOn = plat === 'desktop' || (plat !== 'mobile' && mqDesk);
   var tabOn = !deskOn && (plat === 'tablet' || (plat !== 'mobile' && mqTab));
@@ -1188,6 +1189,19 @@ window.nexusCopy = function (text) {
   }
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () {
+      // Telefon uygulamasında dosyalar pakettedir; önbellek yalnızca güncellemeden sonra eski sürümü gösterir.
+      if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) {
+        navigator.serviceWorker.getRegistrations().then(function (list) {
+          list.forEach(function (r) {
+            var w = r.active || r.waiting || r.installing;
+            if (w && /\/sw\.js$/.test(w.scriptURL)) r.unregister();
+          });
+        }).catch(function () {});
+        if (window.caches) caches.keys().then(function (keys) {
+          keys.forEach(function (k) { if (/^nexus-shell-/.test(k)) caches.delete(k); });
+        }).catch(function () {});
+        return;
+      }
       navigator.serviceWorker.register('sw.js').catch(function () { /* kurulum başarısızsa uygulama normal çalışır */ });
     });
   }
@@ -1483,6 +1497,9 @@ window.nexusCopy = function (text) {
     function schedulePaint() { if (!raf) raf = requestAnimationFrame(paint); }
     function set(hide, inner) {
       if (hide && h.contains(document.activeElement) && document.activeElement !== document.body) hide = false;
+      // Bilgisayarda başlık hep görünür: yapışkan başlık katlanamadığı için altından kayan araç
+      // çubuğu başlığın üstüne biniyordu (cihaz kataloğu), yer de dar değil.
+      if (document.documentElement.classList.contains('nx-desk')) hide = false;
       if (hide === hidden) return;
       hidden = hide;
       lockUntil = Date.now() + 260;

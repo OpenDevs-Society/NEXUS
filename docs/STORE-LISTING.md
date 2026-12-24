@@ -123,12 +123,13 @@ esphome
 ### What's new (max 1,500 characters)
 
 ```
-• Wide windows: the home, device and leaving-home screens no longer leave large gaps
-• Sample devices that could show in the English interface are removed
-• The home screen now reads the real state of your devices and its power buttons send commands to them
-• Home Assistant: climate, cover, fan and vacuum controls now match what each device supports
-• Home Assistant token and Hue key are stored in the encrypted store
-• Missing translations added for lights, locks, media and room scenes
+• Large screens: pages use the space better, and headings and boxes side by side now line up
+• Clearer, centred buttons and tidier spacing on phone, tablet and computer
+• NEXUS AI answers now have a button to report a reply
+• Movie mode also finds speakers and TVs with English names
+• Translations: misplaced and garbled labels fixed, many more screens translated
+• Buttons that had nothing to act on are now hidden
+• Store version: updates and start with Windows are handled by Windows
 ```
 
 ---
@@ -207,10 +208,11 @@ esphome
 ### Yenilikler (en fazla 1.500 karakter)
 
 ```
-• Geniş pencerede ana ekran, cihaz ve evden çıkış sayfalarındaki büyük boşluklar giderildi
-• İngilizce arayüzde görünebilen örnek cihazlar kaldırıldı
-• Ana ekran artık cihazlarınızın gerçek durumunu okuyor ve güç düğmeleri komutu cihaza gönderiyor
-• Home Assistant: klima, perde, vantilatör ve süpürge kontrolleri cihazın desteklediklerine göre gösteriliyor
-• Home Assistant anahtarı ve Hue anahtarı şifreli depoda saklanıyor
-• Işık, kilit, medya ve oda sahnesi metinlerindeki eksik çeviriler eklendi
+• Büyük ekranlarda sayfalar alanı daha iyi kullanıyor, yan yana başlık ve kutular aynı hizada
+• Telefon, tablet ve bilgisayarda daha belirgin, ortalı düğmeler ve düzenli aralıklar
+• NEXUS AI yanıtlarını bildirme düğmesi eklendi
+• Film modu İngilizce adlı hoparlör ve televizyonları da buluyor
+• Çeviriler: kaymış ve bozuk yazılar düzeltildi, çok daha fazla ekran çevrildi
+• Yapacak bir şeyi olmayan düğmeler artık gizli
+• Mağaza sürümünde güncellemeleri ve açılışta başlatmayı Windows yönetiyor
 ```

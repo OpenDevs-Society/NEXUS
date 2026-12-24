@@ -622,7 +622,7 @@ window.NEXUS_LANG = {
     "\u00d6nce bulut hesab\u0131nla giri\u015f yap.": "Masuk dengan akun cloud Anda terlebih dahulu.", // EN: Sign in with your cloud account first.
     "Durum al\u0131namad\u0131": "Tidak dapat memuat status", // EN: Couldn't load the status
     "Kimlik uygulamas\u0131 kodu a\u00e7\u0131k": "Kode Authenticator ada di", // EN: Authenticator code is on
-    "\u0130ki ad\u0131ml\u0131 do\u011frulama bulut hesab\u0131yla a\u00e7\u0131l\u0131r.": "Verifikasi dua langkah memerlukan akun cloud. Masukkan kode autentikator untuk mematikannya. Pindai kode dengan aplikasi autentikator Anda, lalu masukkan 6 digitnya. Kode pengaturan Jika Anda tidak dapat memindainya, ketik kunci ini ke dalam aplikasi: Kode harus terdiri dari 6 digit. Kode salah atau telah kedaluwarsa. Kode salah atau telah kedaluwarsa. Kode tidak cocok jika jam ponsel Anda tidak disetel secara otomatis; ubah ke otomatis dan coba kode yang diperbarui sekali lagi. Kode tidak dapat diverifikasi. Tindakan tidak dapat diselesaikan. Verifikasi dua langkah aktif. Verifikasi dua langkah mati. Masukkan kode 6 digit dari aplikasi autentikator Anda. Buka aplikasi autentikator seperti Google Authenticator atau Microsoft Authenticator.", // EN: Two-step verification needs a cloud account.
+    "\u0130ki ad\u0131ml\u0131 do\u011frulama bulut hesab\u0131yla a\u00e7\u0131l\u0131r.": "", // EN: Two-step verification needs a cloud account.
     "Kapatmak i\u00e7in kimlik uygulamas\u0131ndaki kodu gir.": "Masukkan kode autentikator untuk menonaktifkannya.", // EN: Enter the authenticator code to turn it off.
     "Kodu kimlik uygulamas\u0131na okut, sonra uygulamadaki 6 haneyi gir.": "Pindai kode dengan aplikasi autentikator, lalu masukkan 6 digitnya.", // EN: Scan the code with your authenticator app, then enter the 6 digits.
     "Kurulum kodu": "Kode penyiapan", // EN: Setup code
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Akun dan data Anda telah dihapus.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Untuk menghapus data NEXUS di perangkat ini, Pengaturan \u2192 Keluar sudah cukup; tidak ada akun cloud.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Penghapusan akun di sisi server belum diterapkan. Anda bisa keluar untuk sekarang.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Saya telah mengaktifkan Jangan Ganggu; tidak ada notifikasi yang akan mengganggu Anda. [TINDAKAN: AKTIFKAN_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Saya telah mengaktifkan Jangan Ganggu; tidak ada notifikasi yang akan mengganggu Anda. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"skenario\" dapat dijalankan dengan satu ketukan dari kartu Tap to Run di layar beranda untuk saat ini. Setelah NEXUS tersedia di App Store, Anda akan bisa menambahkannya ke Siri langsung dari layar ini.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" dan semua pengaturannya akan dihapus secara permanen. Apakah Anda yakin?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% terisi \u2022 Tong sampah kosong", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Buka JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Colokan, relay, dan bohlam dengan firmware sumber terbuka", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Tema terang diaktifkan", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Beralih ke tema terang. [TINDAKAN: AKTIFKAN_MODE_TERANG]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Beralih ke tema terang. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Hidup \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Hidup \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Hidup \u00b7 Volume %", // EN: On · Volume %
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Notifikasi gerakan mati", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Sensor gerak", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Terlihat Hebat", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Ide bagus! Saya telah membuat skenario pintar yang dapat dijalankan dari detail Anda dan menambahkannya ke daftar. Lihat di bawah! [TINDAKAN: BUAT_SKENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Ide bagus! Saya telah membuat skenario pintar baru dari detail Anda dan menambahkannya ke tab \"Ketuk untuk Menjalankan\". Lihat di bawah! [TINDAKAN: BUAT_SKENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Ide bagus! Saya telah membuat skenario pintar yang dapat dijalankan dari detail Anda dan menambahkannya ke daftar. Lihat di bawah! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Ide bagus! Saya telah membuat skenario pintar baru dari detail Anda dan menambahkannya ke tab \"Ketuk untuk Menjalankan\". Lihat di bawah! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Timbangan Dapur Presisi", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Laporan Bug", // EN: Bug Report
     "Hava": "Udara", // EN: Air
@@ -1743,7 +1743,7 @@ window.NEXUS_LANG = {
     "Kamera yok": "Tidak ada kamera", // EN: No cameras
     "Kamera, alarm, zil ve sens\u00f6r gruplar\u0131": "Kamera, alarm, bel pintu, dan sensor", // EN: Cameras, alarms, doorbells and sensors
     "Kamera, kilit ve sens\u00f6r durumlar\u0131n\u0131 tek yerden takip et.": "Lacak status kamera, kunci, dan sensor dari satu tempat.", // EN: Track camera, lock and sensor status from one place.
-    "Kamera, kilit ve sens\u00f6rleri ayn\u0131 ekranda g\u00f6r. Evdeyim ve d\u0131\u015far\u0131day\u0131m modlar\u0131, kritik durum \u00f6zetleri ve h\u0131zl\u0131 g\u00fcvenlik aksiyonlar\u0131 tek yerde toplans\u0131n.": "Lihat kamera, kunci, dan sensor di layar yang sama. Mode di rumah dan di luar rumah, ringkasan status penting, dan tindakan keamanan cepat di satu tempat. Buat pusat keamanan rumah yang menampilkan kamera, kunci, dan sensor di satu layar. Tambahkan mode di rumah dan di luar rumah, tombol kontrol cepat, dan ringkasan status penting. Kamera dan mikrofon mati. Bel Pintu Video Kunci dengan Kamera Video muncul setelah aliran kamera terhubung ke NEXUS. Mematikan kamera sementara Mati Saat mati, pemicu tidak dijalankan Matikan Perintah Mati Dikirim Kunci Pintu Kunci Pintu (Gateway) Kunci Pintu (NB-IoT) Terkunci setelah pintu ditutup Kunci pintu Pintu dan Akses Sensor Pintu dan Jendela Sensor Pintu dan Jendela (Bluetooth)", // EN: See cameras, locks and sensors on the same screen. At-home and away modes, critical status summaries and quick security actions in one place.
+    "Kamera, kilit ve sens\u00f6rleri ayn\u0131 ekranda g\u00f6r. Evdeyim ve d\u0131\u015far\u0131day\u0131m modlar\u0131, kritik durum \u00f6zetleri ve h\u0131zl\u0131 g\u00fcvenlik aksiyonlar\u0131 tek yerde toplans\u0131n.": "", // EN: See cameras, locks and sensors on the same screen. At-home and away modes, critical status summaries and quick security actions in one place.
     "Kamera, kilit ve sens\u00f6rleri tek ekranda g\u00f6steren bir ev g\u00fcvenlik merkezi olu\u015ftur. Evdeyim ve d\u0131\u015far\u0131day\u0131m modlar\u0131, h\u0131zl\u0131 kontrol butonlar\u0131 ve kritik durum \u00f6zetleri ekle.": "Buat pusat keamanan rumah yang menampilkan kamera, kunci, dan sensor dalam satu layar. Tambahkan mode di rumah dan pergi, tombol kontrol cepat, serta ringkasan status penting.", // EN: Create a home security center that shows cameras, locks and sensors on one screen. Add at-home and away modes, quick control buttons and critical status summaries.
     "Kameralar ve mikrofonlar kapal\u0131.": "Kamera dan mikrofon nonaktif.", // EN: Cameras and microphones are off.
     "Kameral\u0131 Kap\u0131 Zili": "Bel Pintu Video", // EN: Video Doorbell
@@ -2177,7 +2177,7 @@ window.NEXUS_LANG = {
     "Bu adreste bir cihaz var ama NEXUS protokol\u00fc konu\u015fmuyor.": "Ada perangkat di alamat ini, tetapi tidak menggunakan protokol NEXUS.", // EN: There is a device at this address, but it does not speak a NEXUS protocol.
     "Bu cihaz zaten ekli.": "Perangkat ini sudah ditambahkan.", // EN: This device is already added.
     "E\u015fle\u015ftir ve ekle": "Pasangkan dan tambahkan", // EN: Pair and add
-    "E\u015fle\u015ftirme kodu ge\u00e7ersiz. 11 haneli kodu ya da MT: ile ba\u015flayan QR i\u00e7eri\u011fini gir.": "Kode pasangan tidak valid. Masukkan kode 11 digit atau konten QR yang dimulai dengan MT:", // EN: The pairing code is not valid. Enter the 11-digit code or the QR content that starts with MT:.
+    "E\u015fle\u015ftirme kodu ge\u00e7ersiz. 11 haneli kodu ya da MT: ile ba\u015flayan QR i\u00e7eri\u011fini gir.": "", // EN: The pairing code is not valid. Enter the 11-digit code or the QR content that starts with MT:.
     "Bu kodu NEXUS masa\u00fcst\u00fc uygulamas\u0131nda gir. Cihaz Wi-Fi ile ba\u011fl\u0131ysa yerel a\u011fdan IP adresiyle de ekleyebilirsin.": "Masukkan kode ini di aplikasi desktop NEXUS. Jika perangkat menggunakan Wi-Fi, Anda juga dapat menambahkannya dari jaringan lokal menggunakan alamat IP-nya.", // EN: Enter this code in the NEXUS desktop app. If the device is on Wi-Fi, you can also add it from your local network by its IP address.
     "Cihaz ayn\u0131 a\u011fda aran\u0131yor ve e\u015fle\u015ftiriliyor. Bu bir dakikay\u0131 bulabilir; cihaz\u0131n a\u00e7\u0131k ve e\u015fle\u015ftirme modunda olmas\u0131 gerekir.": "Perangkat sedang dicari di jaringan yang sama dan dipasangkan. Ini dapat memakan waktu hingga satu menit; perangkat harus dalam keadaan menyala dan dalam mode pemasangan.", // EN: The device is being searched for on the same network and paired. This can take up to a minute; the device must be on and in pairing mode.
     "Cihaz bulunamad\u0131 ya da e\u015fle\u015ftirilemedi. Ayn\u0131 a\u011fda, a\u00e7\u0131k ve e\u015fle\u015ftirme modunda oldu\u011fundan emin ol.": "Perangkat tidak ditemukan atau tidak dapat dipasangkan. Pastikan perangkat berada di jaringan yang sama, dalam keadaan menyala, dan dalam mode pemasangan.", // EN: The device was not found or could not be paired. Make sure it is on the same network, powered on and in pairing mode.
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Bekerja di semua perangkat NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Semua Perangkat yang Kompatibel", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Kelola semua perangkat Anda dari satu tempat, dengan suara Anda atau dengan skenario otomatis.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Buat panel pencahayaan pintar yang mengontrol seluruh rumah per ruangan. Sertakan kontrol nyala/mati, kecerahan, dan suhu warna untuk setiap ruangan. Tambahkan persentase cepat siap pakai dan tindakan semua nyala/semua mati.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Buat panel pencahayaan pintar yang mengontrol seluruh rumah per ruangan. Sertakan kontrol nyala/mati, kecerahan, dan suhu warna untuk setiap ruangan. Tambahkan persentase cepat siap pakai dan tindakan semua nyala/semua mati.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Semua perlindungan privasi dimatikan.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Semua kamera", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Semua pintu terbuka", // EN: All doors open
@@ -2841,7 +2841,7 @@ window.NEXUS_LANG = {
     "\u00c7oklu Video \u00d6nizlemesi": "Pratinjau Multi-Video", // EN: Multi-Video Preview
     "\u00c7\u00f6p \u00d6\u011f\u00fct\u00fcc\u00fc": "Pembuangan Limbah Makanan", // EN: Food Waste Disposer
     "\u00c7\u0131k\u0131\u015f Haz\u0131rl\u0131\u011f\u0131": "Persiapan Keluar", // EN: Leaving Preparation
-    "\u00c7\u0131k\u0131\u015f Yap": "keluar", // EN: Sign Out
+    "\u00c7\u0131k\u0131\u015f Yap": "Keluar", // EN: Sign Out
     "\u00c7\u0131k\u0131\u015f kontrol\u00fc i\u00e7in cihaz ekle.": "Tambahkan perangkat untuk pemeriksaan pergi-rumah.", // EN: Add devices for the leaving-home check.
     "\u00c7\u0131k\u0131\u015f \u00f6zeti haz\u0131r de\u011fil": "Meninggalkan ringkasan belum siap", // EN: Leaving summary not ready
     "\u00d6NER\u0130LEN AKS\u0130YONLAR": "TINDAKAN YANG DIREKOMENDASIKAN", // EN: RECOMMENDED ACTIONS
@@ -3080,15 +3080,15 @@ window.NEXUS_LANG = {
     "Konum izni verildi.": "Izin lokasi telah diberikan.", // EN: Location permission granted.
     "Konum servisi bu cihazda kullan\u0131lam\u0131yor.": "Layanan lokasi tidak tersedia di perangkat ini.", // EN: Location service is not available on this device.
     "Konum izni verilmedi, tetikleyici \u00e7al\u0131\u015fmaz.": "Izin lokasi tidak diberikan; pemicu tidak akan berjalan.\\nIzinkan lokasi", // EN: Location permission not granted; the trigger will not run.
-    "Konum izni ver": "Jalankan saat mode berubah menjadi:", // EN: Allow location
-    "\u015eu moda ge\u00e7ince \u00e7al\u0131\u015fs\u0131n:": "jam", // EN: Run when the mode changes to:
-    "saat": "menit", // EN: hour
-    "dakika": "Terverifikasi", // EN: minute
-    "Do\u011fruland\u0131": "Belum terverifikasi", // EN: Verified
-    "Hen\u00fcz do\u011frulanmad\u0131": "Jenis koneksi ini belum diuji dengan perangkat nyata.", // EN: Not yet verified
-    "Bu ba\u011flant\u0131 t\u00fcr\u00fc hen\u00fcz ger\u00e7ek bir cihazla denenmedi.": "Suara Notifikasi Dalam Aplikasi", // EN: This connection type has not been tested with a real device yet.
-    "Uygulama \u0130\u00e7i Bildirim Sesi": "Lembut", // EN: In-App Notification Sound
-    "Yumu\u015fak": "Cadangkan & Pulihkan", // EN: Soft
+    "Konum izni ver": "", // EN: Allow location
+    "\u015eu moda ge\u00e7ince \u00e7al\u0131\u015fs\u0131n:": "Jalankan saat mode berubah menjadi:", // EN: Run when the mode changes to:
+    "saat": "jam", // EN: hour
+    "dakika": "menit", // EN: minute
+    "Do\u011fruland\u0131": "Terverifikasi", // EN: Verified
+    "Hen\u00fcz do\u011frulanmad\u0131": "Belum terverifikasi", // EN: Not yet verified
+    "Bu ba\u011flant\u0131 t\u00fcr\u00fc hen\u00fcz ger\u00e7ek bir cihazla denenmedi.": "Jenis koneksi ini belum diuji dengan perangkat nyata.", // EN: This connection type has not been tested with a real device yet.
+    "Uygulama \u0130\u00e7i Bildirim Sesi": "Suara Notifikasi Dalam Aplikasi", // EN: In-App Notification Sound
+    "Yumu\u015fak": "Lembut", // EN: Soft
     "Yedekle ve Geri Y\u00fckle": "Cadangkan & Pulihkan", // EN: Backup & Restore
     "Cihaz listesi, otomasyonlar, senaryolar ve ayarlar bir dosyaya kaydedilir. Cihaz parolalar\u0131, yerel anahtarlar, Telegram anahtar\u0131 ve oturum bilgisi yede\u011fe girmez.": "Daftar perangkat, otomatisasi, adegan, dan pengaturan Anda disimpan ke dalam berkas. Kata sandi perangkat, kunci lokal, token Telegram, dan sesi Anda tidak termasuk dalam cadangan.", // EN: Your device list, automations, scenes and settings are saved to a file. Device passwords, local keys, the Telegram token and your session are not included in the backup.
     "Yede\u011fi d\u0131\u015fa aktar": "Ekspor cadangan", // EN: Export backup
@@ -3200,7 +3200,7 @@ window.NEXUS_LANG = {
     "I\u015f\u0131klar\u0131 s\u0131cak tonda a\u00e7ar, perdeleri a\u00e7ar, klimay\u0131 22\u00b0 yapar.": "Menyalakan lampu dengan nada hangat, membuka tirai dan mengatur AC ke 22\u00b0.", // EN: Turns the lights on in a warm tone, opens the curtains and sets the AC to 22°.
     "I\u015f\u0131klar\u0131 ve perdeleri a\u00e7ar, klimay\u0131 22\u00b0 \u00e7al\u0131\u015ft\u0131r\u0131r, s\u00fcp\u00fcrgeyi \u015farja g\u00f6nderir.": "Menyalakan lampu dan membuka tirai, menjalankan AC pada 22\u00b0 dan mengirim vacuum kembali untuk diisi daya.", // EN: Turns on the lights and opens the curtains, runs the AC at 22° and sends the vacuum back to charge.
     "I\u015f\u0131k, TV ve klimay\u0131 kapat\u0131r, perdeleri kapat\u0131r, kap\u0131y\u0131 kilitler.": "Mematikan lampu, TV, dan AC, menutup tirai dan mengunci pintu.", // EN: Turns off the lights, TV and AC, closes the curtains and locks the door.
-    "I\u015f\u0131klar\u0131 ve TV'yi kapat\u0131r, perdeleri kapat\u0131r, kap\u0131y\u0131 kilitler.": "Mematikan lampu dan TV, menutup tirai dan mengunci pintu. Mengatur lampu ke nada hangat pada 15%, menutup tirai dan menyalakan TV. Mengunci pintu dan menutup tirai. Menyalakan lampu dengan kecerahan 70%. Memulai robot vakum. Hari kerja pukul 10:00. Mengatur AC dan termostat ke pengaturan kenyamanan dan menjalankan pembersih udara. Mengirim notifikasi. Skenario ini tidak memengaruhi perangkat Anda saat ini. Untuk mengaktifkannya, tambahkan perangkat yang sesuai (mis. lampu, tirai, atau vakum). Buat rumah baru, atau bergabung dengan rumah menggunakan kode undangan yang dikirimkan kepada Anda. Anda belum masuk. Rumah disimpan hanya di perangkat ini. Masuk untuk mengundang anggota, bergabung dengan rumah, dan menggunakan obrolan keluarga.", // EN: Turns off the lights and TV, closes the curtains and locks the door.
+    "I\u015f\u0131klar\u0131 ve TV'yi kapat\u0131r, perdeleri kapat\u0131r, kap\u0131y\u0131 kilitler.": "", // EN: Turns off the lights and TV, closes the curtains and locks the door.
     "I\u015f\u0131klar\u0131 %15 s\u0131cak tona getirir, perdeleri kapat\u0131r, TV'yi a\u00e7ar.": "Mengatur lampu ke warna hangat 15%, menutup tirai, dan menyalakan TV.", // EN: Sets the lights to a warm tone at 15%, closes the curtains and turns on the TV.
     "Kap\u0131y\u0131 kilitler, perdeleri kapat\u0131r.": "Mengunci pintu dan menutup tirai.", // EN: Locks the door and closes the curtains.
     "I\u015f\u0131klar\u0131 %70 parlakl\u0131kta a\u00e7ar.": "Menyalakan lampu dengan kecerahan 70%.", // EN: Turns the lights on at 70% brightness.
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Reset harian", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Kuota bulanan habis; akan direset bulan depan", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Kuota harian habis; akan direset besok", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Kelola", // EN: Manage
+    "Hesap Oluştur": "Buat akun", // EN: Create Account
+    "Sahneler": "Skenario", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

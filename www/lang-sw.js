@@ -599,7 +599,7 @@ window.NEXUS_LANG = {
     "Fabrika s\u0131f\u0131rlama": "Weka tena kiwandani", // EN: Factory reset
     "Shelly: cihaz \u00fczerindeki d\u00fc\u011fmeyi ~10 sn bas\u0131l\u0131 tut (LED h\u0131zl\u0131 yan\u0131p s\u00f6ner).": "Shelly: shikilia kitufe kwenye kifaa kwa ~10 s (LED inang'aa haraka).", // EN: Shelly: hold the button on the device for ~10 s (LED blinks fast).
     "Tasmota: ayarlar \u2192 Reset \u2192 Reset device. Veya d\u00fc\u011fmeyi 40 sn bas\u0131l\u0131 tut.": "Tasmota: Mipangilio \u2192 Weka upya \u2192 Weka kifaa upya, au shikilia kitufe kwa 40 s.", // EN: Tasmota: Settings → Reset → Reset device, or hold the button for 40 s.
-    "WLED: ayarlar \u2192 Security & Updates \u2192 Factory reset.": "WLED: Mipangilio \u2192 Usalama & Sasisho \u2192 Weka upya kiwanda. ESPHome: kupitia kitufe cha kifaa au kitendo cha 'factory_reset' katika usanidi wake. Hue: zima-angaza balbu mara 4 kwa hali ya kiwanda; upya wa daraja unafanywa katika programu ya Hue. Kasa: toa/unganisha kifaa kwa sekunde 5; utahitajika kuunganisha tena. Yeelight: geuza swichi ya ukuta zima-on mara 5 (hali ya upya). WiZ: geuza swichi ya ukuta zima-on haraka mara 5. LIFX: shikilia kitufe (LED inazunguka nyeupe), kisha toa. Govee LAN: kwa kitufe cha kifaa au kutoka kwenye programu ya Govee. Sonoff DIY: shikilia kitufe kwa sekunde 5+. Tapo: kutoka kwenye programu yake, Mipangilio \u2192 ondoa/weke upya kifaa; kamera zinatumia kitufe cha SETUP kwa sekunde 5. Ili kuweka kifaa upya, tumia hatua ya Weka Upya Kiwanda katika programu ya mtengenezaji. Angalau wahusika 8; tumia herufi + nambari.", // EN: WLED: Settings → Security & Updates → Factory reset.
+    "WLED: ayarlar \u2192 Security & Updates \u2192 Factory reset.": "", // EN: WLED: Settings → Security & Updates → Factory reset.
     "ESPHome: cihaz donan\u0131m\u0131na g\u00f6re d\u00fc\u011fmeyle veya config'ten 'factory_reset' eylemi.": "ESPHome: kwa kitufe cha kifaa au kitendo cha 'factory_reset' kwenye usanidi wake.", // EN: ESPHome: via the device button or the 'factory_reset' action in its config.
     "Hue: ampul\u00fc kapat-a\u00e7 s\u0131ras\u0131yla (4 kez) fabrika moduna al\u0131r; k\u00f6pr\u00fc s\u0131f\u0131rlamalar\u0131 Hue uygulamas\u0131ndan.": "Hue: zima na uwashe balbu mara 4 ili kuingia hali ya kiwanda; urejeshaji wa bridge hufanywa kwenye programu ya Hue.", // EN: Hue: power-cycle the bulb 4 times for factory mode; bridge resets are done in the Hue app.
     "Kasa: cihaz\u0131 5 sn prize tak-\u00e7\u0131kar; tekrar e\u015fle\u015ftirme gerekir.": "Kasa: chomoa/chomeka kifaa kwa sekunde 5; utahitaji kukioanisha tena.", // EN: Kasa: unplug/replug the device for 5 s; you'll need to pair it again.
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Akaunti yako na data zimefutwa.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Ili kuondoa data za NEXUS kwenye kifaa hiki, Mipangilio \u2192 Toka tu yanatosha; hakuna akaunti ya wingu.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Utekelezaji wa kufuta akaunti upande wa seva bado haujatumika. Unaweza kutoka kwa sasa.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Nimezima Usumbufu Haufanyi Kazi; hakuna arifa zitakazokuudhi. [KITENDO: WASA_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Nimezima Usumbufu Haufanyi Kazi; hakuna arifa zitakazokuudhi. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "Hali ya sasa inaweza kuendeshwa kwa kugusa mara moja kutoka kadi ya Tap to Run kwenye skrini kuu kwa sasa. Mara NEXUS itakapopatikana kwenye App Store, utaweza kuiongeza kwenye Siri moja kwa moja kutoka kwenye skrini hii.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "na mipangilio yake yote itaondolewa kikamilifu. Una uhakika?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "Imechajiwa 100% \u2022 Taa imeondolewa", // EN: 100% charged • Bin empty
@@ -721,13 +721,13 @@ window.NEXUS_LANG = {
     "Aboneli\u011fi Y\u00f6net": "Simbua Usajili", // EN: Manage Subscription
     "Aboneli\u011fi \u0130ptal Et": "Futa Usajili", // EN: Cancel Subscription
     "Aboneli\u011fin hemen sona erer ve bir sonraki \u00f6deme al\u0131nmaz.": "Usajili wako unakoma mara moja na hakuna malipo zaidi yanayochukuliwa.\\nHuna usajili.", // EN: Your subscription ends immediately and no further payment is taken.
-    "Aboneli\u011finiz bulunmuyor.": "Huna usajili \u2014 kila kipengele ni bure kwa sasa. NEXUS+ inakuja hivi karibuni.\\nKitufe cha Dharura", // EN: You don't have a subscription.
-    "Aboneli\u011finiz yok \u2014 t\u00fcm \u00f6zellikler \u015fu an \u00fccretsiz. NEXUS+ yak\u0131nda.": "Kitufe cha Dharura (Bluetooth)", // EN: You don't have a subscription — every feature is free right now. NEXUS+ is coming soon.
-    "Acil Durum D\u00fc\u011fmesi": "Kitufe cha Dharura (Zigbee)", // EN: Emergency Button
-    "Acil Durum D\u00fc\u011fmesi (Bluetooth)": "Mihadarati", // EN: Emergency Button (Bluetooth)
-    "Acil Durum D\u00fc\u011fmesi (Zigbee)": "Jina", // EN: Emergency Button (Zigbee)
-    "Acil Durumlar": "Jina Kamili", // EN: Emergencies
-    "Ad": "Jina la Mtumiaji", // EN: Name
+    "Aboneli\u011finiz bulunmuyor.": "", // EN: You don't have a subscription.
+    "Aboneli\u011finiz yok \u2014 t\u00fcm \u00f6zellikler \u015fu an \u00fccretsiz. NEXUS+ yak\u0131nda.": "", // EN: You don't have a subscription — every feature is free right now. NEXUS+ is coming soon.
+    "Acil Durum D\u00fc\u011fmesi": "", // EN: Emergency Button
+    "Acil Durum D\u00fc\u011fmesi (Bluetooth)": "", // EN: Emergency Button (Bluetooth)
+    "Acil Durum D\u00fc\u011fmesi (Zigbee)": "Kitufe cha Dharura (Zigbee)", // EN: Emergency Button (Zigbee)
+    "Acil Durumlar": "Mihadarati", // EN: Emergencies
+    "Ad": "Jina", // EN: Name
     "Ad Soyad": "Jina Kamili", // EN: Full Name
     "Kullan\u0131c\u0131 ad\u0131": "Jina la mtumiaji", // EN: Username
     "Adres biliyorsan tek tek yaz, bilmiyorsan modem a\u011f\u0131n\u0131n \u00f6n ekini b\u0131rak (192.168.1 gibi) \u2014 NEXUS 254 adresi birlikte yoklar.": "Kama unajua anwani, andika; kama sivyo, acha kiambatanisho cha mtandao wa router yako (kama 192.168.1) \u2014 NEXUS inakagua anwani zote 254.", // EN: If you know the address, type it; if not, leave your router network prefix (like 192.168.1) — NEXUS checks all 254 addresses.
@@ -773,7 +773,7 @@ window.NEXUS_LANG = {
     "Akvaryum Is\u0131t\u0131c\u0131": "Kipasha Chumvi cha Aquarium", // EN: Aquarium Heater
     "Akvaryum \u00c7oklu Prizi": "Kengele ya Nguvu ya Aquarium", // EN: Aquarium Power Strip
     "Ak\u00fcl\u00fc Tekerlekli Sandalye": "Kiti cha Magari cha Umeme", // EN: Electric Wheelchair
-    "Ak\u0131ll\u0131": "Bora", // EN: Smart
+    "Ak\u0131ll\u0131": "Mahiri", // EN: Smart
     "Ak\u0131ll\u0131 Anahtar (1 \u00c7\u0131k\u0131\u015fl\u0131)": "Swichi Bora (Gang 1)", // EN: Smart Switch (1 Gang)
     "Ak\u0131ll\u0131 Anahtar (2 \u00c7\u0131k\u0131\u015fl\u0131)": "Swichi Bora (Gang 2)", // EN: Smart Switch (2 Gang)
     "Ak\u0131ll\u0131 Anahtar (3 \u00c7\u0131k\u0131\u015fl\u0131)": "Swichi Bora (Gang 3)", // EN: Smart Switch (3 Gang)
@@ -922,7 +922,7 @@ window.NEXUS_LANG = {
     "Ayakkab\u0131 Sterilizat\u00f6r Dolab\u0131": "Kabati la Kisafishio Viatu", // EN: Shoe Sterilizer Cabinet
     "Ayakl\u0131 Klima": "AC Inayoshikilia Sakafu", // EN: Floor-Standing AC
     "Ayarlanmad\u0131": "Haijawekwa", // EN: Not set
-    "Ayarlar": "Mazingatio", // EN: Settings
+    "Ayarlar": "Mipangilio", // EN: Settings
     "Ayarlar b\u00f6l\u00fcm\u00fcnden Ev Konumu se\u00e7": "Chagua Eneo la Nyumbani kwenye Mipangilio", // EN: Choose a Home Location in Settings
     "Ayarlar\u0131 Kaydet": "Hifadhi Mipangilio", // EN: Save Settings
     "Ayd\u0131nlatma": "Taa", // EN: Lighting
@@ -946,12 +946,12 @@ window.NEXUS_LANG = {
     "Ayn\u0131 i\u015flevi g\u00f6ren cihazlar tek panelde": "Vifaa vyenye kazi ile ile vinashiriki paneli moja", // EN: Devices with the same function share one panel
     "A\u00e7": "Fungua", // EN: Open
     "A\u00e7mak i\u00e7in dokun": "Gusa kufungua", // EN: Tap to open
-    "A\u00e7\u0131k": "Washa", // EN: On
+    "A\u00e7\u0131k": "Imewashwa", // EN: On
     "A\u00e7\u0131k Cihaz \u00d6zeti": "Muhtasari wa Vifaa Vinavyoendesha", // EN: Active Device Summary
     "A\u00e7\u0131k JSON API": "Fungua JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Vituo vya umeme, relays na balbu zenye firmware iliyo wazi", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Mandhari ya mwanga imewashwa", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Imebadilishwa kuwa mandhari ya mwanga. [KITENDO: WEKA_MANDHARI_YA_MWANGA]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Imebadilishwa kuwa mandhari ya mwanga. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Washa \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Washa \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Washa \u00b7 Sauti %", // EN: On · Volume %
@@ -1075,7 +1075,7 @@ window.NEXUS_LANG = {
     "Br\u00fcksel": "Brussels", // EN: Brussels
     "Bu 8 haneli kod Apple HomeKit e\u015fle\u015ftirmesi i\u00e7indir ve yaln\u0131zca Apple Ev uygulamas\u0131yla kullan\u0131l\u0131r. Cihaz Shelly, WLED, Tasmota gibi yerel API destekliyorsa yerel a\u011fdan ekleyebilirsin.": "Msimbo huu wa tarakimu 8 ni kwa jozi ya Apple HomeKit na unaweza tu kufanya kazi na app ya Apple Home. Ikiwa kifaa kinaunga mkono API ya ndani kama Shelly, WLED au Tasmota, unaweza kuiongeza kutoka kwenye mtandao wako wa ndani.", // EN: This 8-digit code is for Apple HomeKit pairing and only works with the Apple Home app. If the device supports a local API such as Shelly, WLED or Tasmota, you can add it from your local network.
     "Bu Cihaz": "Kifaa Hiki", // EN: This Device
-    "Bu QR kodu bir Wi-Fi a\u011f\u0131na aittir, cihaz de\u011fildir. Cihaz\u0131 ayn\u0131 a\u011fa ba\u011flad\u0131ktan sonra yerel a\u011fdan ekleyebilirsin.": "Hii nambari ya QR inamilikiwa na mtandao wa Wi-Fi, si kifaa. Baada ya kuunganisha kifaa kwenye mtandao huo huo, unaweza kuiongeza kutoka kwenye mtandao wako wa ndani. Hakuna kifaa kinachojulikana cha NEXUS kilichopatikana kwenye anwani hii. Hakikisha kifaa kiko wazi na kipo kwenye mtandao huo huo. Unda programu hii smart: Kuandaa vipengele vilivyopendekezwa kwa mtiririko huu. Imek\u4fdd\u5b58 mwezi huu Hakuna kifaa kinachounga mkono kilichopatikana kwenye mtandao huu. Hakuna kifaa kinachounga mkono kilichopatikana kwenye mtandao huu. Hakikisha kifaa kiko wazi na kimeunganishwa kwenye Wi-Fi hiyo hiyo; vinginevyo tumia katalogi iliyo hapa chini au nambari ya QR / ya usanidi. Ulinzi wa ndani kwa kifaa hiki Kifaa hiki hakishiriki taarifa za toleo Kifaa hiki au muunganisho hakikuungi mkono tochi. Kifaa hiki hakikuungi mkono eneo la kiotomatiki. Nambari hii ya mwaliko haikupatikana.", // EN: This QR code belongs to a Wi-Fi network, not a device. After connecting the device to the same network, you can add it from your local network.
+    "Bu QR kodu bir Wi-Fi a\u011f\u0131na aittir, cihaz de\u011fildir. Cihaz\u0131 ayn\u0131 a\u011fa ba\u011flad\u0131ktan sonra yerel a\u011fdan ekleyebilirsin.": "", // EN: This QR code belongs to a Wi-Fi network, not a device. After connecting the device to the same network, you can add it from your local network.
     "Bu adreste bilinen bir NEXUS cihaz\u0131 bulunamad\u0131. Cihaz\u0131n ayn\u0131 a\u011fda ve a\u00e7\u0131k oldu\u011fundan emin ol.": "Hakuna kifaa cha NEXUS kinachojulikana kilichopatikana kwenye anwani hii. Hakikisha kifaa kimewashwa na kiko kwenye mtandao ule ule.", // EN: No known NEXUS device was found at this address. Make sure the device is on and on the same network.
     "Bu ak\u0131ll\u0131 uygulamay\u0131 olu\u015ftur:": "Unda programu hii mahiri:", // EN: Create this smart app:
     "Bu ak\u0131\u015f i\u00e7in \u00f6nerilen \u00f6zellikler haz\u0131rlan\u0131yor.": "Inaandaa vipengele vinavyopendekezwa kwa mtiririko huu.", // EN: Preparing suggested features for this flow.
@@ -1087,7 +1087,7 @@ window.NEXUS_LANG = {
     "Bu cihaz veya ba\u011flant\u0131 fener deste\u011fi sunmuyor.": "Kifaa hiki au muunganisho hautumii tochi.", // EN: This device or connection doesn't support the flashlight.
     "Bu cihazda otomatik konum deste\u011fi yok.": "Kifaa hiki hakitumii eneo la kiotomatiki.", // EN: This device doesn't support automatic location.
     "Bu davet kodu bulunamad\u0131.": "Msimbo huu wa mwaliko haukupatikana.", // EN: This invite code wasn't found.
-    "Bu ekran, ekledi\u011fin ayd\u0131nlatma cihazlar\u0131n\u0131 odalara g\u00f6re toplar; sahne kaydetti\u011finde \u0131\u015f\u0131klar\u0131n parlakl\u0131\u011f\u0131 ve tonu birlikte ayarlan\u0131r.": "Kioo hiki kinapanga vifaa vya mwanga ulivyoongeza kulingana na chumba; unapo hifadhi hali, mwangaza na tona vinawekwa pamoja. Vifaa unavyoongeza katika nyumba hii vinaorodheshwa hapa. Vifaa unavyoongeza katika nyumba hii vinaorodheshwa hapa na kuunganishwa na kadi zako upendazo. Je, una uhakika unataka kufuta nyumba hii na mipangilio yake yote kudumu? Nambari hii si kodi ya kifaa inayounga mkono. Ikiwa unajua anwani ya IP ya kifaa, unaweza kuiongeza kutoka kwenye mtandao wako wa ndani. Hizi ni chapa zinazodhibitiwa kupitia mtandao wako wa ndani. Programu ndogo hii inatolewa na mtoaji rasmi. Mazingira haya hayaungi mkono upatikanaji wa kamera. Kuchunguza mtandao hakupatikani hapa. Hakuna usimbaji wa usalama katika mazingira haya. Wakati hali hii inaendeshwa, vifaa vinavyohusiana vinatengenezwa moja kwa moja.", // EN: This screen groups the lighting devices you've added by room; when you save a scene, brightness and tone are set together.
+    "Bu ekran, ekledi\u011fin ayd\u0131nlatma cihazlar\u0131n\u0131 odalara g\u00f6re toplar; sahne kaydetti\u011finde \u0131\u015f\u0131klar\u0131n parlakl\u0131\u011f\u0131 ve tonu birlikte ayarlan\u0131r.": "", // EN: This screen groups the lighting devices you've added by room; when you save a scene, brightness and tone are set together.
     "Bu eve ekledi\u011fin cihazlar burada listelenir.": "Vifaa unavyoongeza kwenye nyumba hii huorodheshwa hapa.", // EN: Devices you add to this home are listed here.
     "Bu eve ekledi\u011fin cihazlar burada listelenir ve favori kartlar\u0131na ba\u011flan\u0131r.": "Vifaa unavyoongeza kwenye nyumba hii huorodheshwa hapa na kuunganishwa na kadi zako unazopenda.", // EN: Devices you add to this home are listed here and linked to your favorite cards.
     "Bu evi ve t\u00fcm ayarlar\u0131n\u0131 kal\u0131c\u0131 olarak silmek istedi\u011fine emin misin?": "Una uhakika unataka kufuta nyumba hii na mipangilio yake yote kabisa?", // EN: Are you sure you want to permanently delete this home and all its settings?
@@ -1284,14 +1284,14 @@ window.NEXUS_LANG = {
     "E-posta veya \u015fifre hatal\u0131.": "Barua pepe au nenosiri si sahihi.", // EN: Email or password is incorrect.
     "ESPHome Hava Sens\u00f6r\u00fc": "Kipimo cha Hewa cha ESPHome", // EN: ESPHome Air Sensor
     "ESPHome R\u00f6le Paneli": "Paneli ya Relay ya ESPHome", // EN: ESPHome Relay Panel
-    "ESPHome bile\u015fen kimli\u011fi (YAML'daki id, \u00f6r. relay)": "Kitambulisho cha kipengele cha ESPHome (kitambulisho katika YAML, mfano relay)\\nAndika kitambulisho cha kipengele cha ESPHome (kitambulisho katika faili ya YAML ya kifaa).", // EN: ESPHome component ID (the id in YAML, e.g. relay)
-    "ESPHome bile\u015fen kimli\u011fini yaz (cihaz\u0131n YAML dosyas\u0131ndaki id).": "Gurudumu la Mazoezi", // EN: Type the ESPHome component ID (the id in the device's YAML file).
+    "ESPHome bile\u015fen kimli\u011fi (YAML'daki id, \u00f6r. relay)": "", // EN: ESPHome component ID (the id in YAML, e.g. relay)
+    "ESPHome bile\u015fen kimli\u011fini yaz (cihaz\u0131n YAML dosyas\u0131ndaki id).": "", // EN: Type the ESPHome component ID (the id in the device's YAML file).
     "Egzersiz Tekerle\u011fi": "Afya na Usawa", // EN: Exercise Wheel
     "Egzersiz ve Sa\u011fl\u0131k": "Ongeza kiambatisho", // EN: Fitness and Health
     "Ek ekle": "Ongeza", // EN: Add attachment
-    "Ekle": "Chaguo za kiambatisho", // EN: Add
+    "Ekle": "Ongeza", // EN: Add
     "Ekle se\u00e7enekleri": "Chaguo za kuambatisha", // EN: Attachment options
-    "Eklendi. Ana sayfadan y\u00f6netebilirsin.": "Imeongezwa. Unaweza kuisimamia kutoka Nyumbani. Kwa vifaa vya taa vilivyoongezwa Tafadhali andaa uzoefu wa programu mahiri unaofaa kulingana na vifaa ulivyoongeza. Vifaa Vilivyoongezwa Kifaa cha Kuoka Mkate Eco Hali ya Eco Taa ya Onyesho Arifa na udhibiti kwenye skrini Usalama Zaidi Kwa jiko la umeme Vipimo vya Umeme Fundi Umeme Wakati nguvu itakaporudi Kituo cha Kuchaji EV Kituo cha Kuchaji EV (4G) Blanketi la Umeme Baiskeli ya Umeme Baiskeli ya Umeme (Bluetooth) Hoverboard Jiko la Umeme Rubani wa Ndege wa Umeme Kiyoyozi cha Umeme Ketli ya Umeme Kipiga Vakumu Kamineti ya Umeme Mizani Mahiri Nguvu ya Kivuta Usijali, tutakusaidia kupata akaunti yako tena. Tafadhali chagua njia. Nguvu Udhibiti wa Nguvu Ripoti za Nguvu Kuokoa Nguvu Mkakati wa Nguvu umewashwa Endesha kitendo cha eco kwa vifaa vinavyotumia nishati. Nishati na vijiti Bodi ya Nishati na vijiti", // EN: Added. You can manage it from Home.
+    "Eklendi. Ana sayfadan y\u00f6netebilirsin.": "", // EN: Added. You can manage it from Home.
     "Eklenen ayd\u0131nlatma cihazlar\u0131 i\u00e7in": "Kwa vifaa vya taa vilivyoongezwa", // EN: For the added lighting devices
     "Eklenen cihazlar\u0131na g\u00f6re anlaml\u0131 bir ak\u0131ll\u0131 uygulama deneyimi haz\u0131rla.": "Andaa uzoefu wa programu mahiri wenye maana kulingana na vifaa ulivyoongeza.", // EN: Prepare a meaningful smart app experience based on the devices you've added.
     "Eklenmi\u015f Cihazlar": "Vifaa Vilivyoongezwa", // EN: Added Devices
@@ -1390,7 +1390,7 @@ window.NEXUS_LANG = {
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat": "Zima taa kiotomatiki baada ya kuondoka nyumbani na uwaweke tena mwingi unaporudi.", // EN: Turn off the lights automatically after leaving home
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otomatik olarak kapat\u0131n ve eve d\u00f6nd\u00fckten sonra a\u00e7\u0131n.": "Zima kiyoyozi kiotomatiki wakati hakuna mtu nyumbani na epuka matumizi yasiyo ya lazima.", // EN: Turn off the lights automatically after you leave and turn them on when you return.
     "Evde kimse yokken klimay\u0131 otomatik olarak kapat\u0131n, gereksiz t\u00fcketimi \u00f6nleyin.": "Kata umeme kwa vifaa vilivyo kwenye hali ya kusubiri kwa wakati unaochagua usiku.", // EN: Turn off the air conditioner automatically when nobody is home and avoid needless consumption.
-    "Gece belirledi\u011fin saatte bekleme modundaki cihazlar\u0131n g\u00fcc\u00fcn\u00fc otomatik olarak kesin.": "Wakati wa kuondoka nyumbani", // EN: Automatically cut power to devices on standby at the time you choose at night.
+    "Gece belirledi\u011fin saatte bekleme modundaki cihazlar\u0131n g\u00fcc\u00fcn\u00fc otomatik olarak kesin.": "", // EN: Automatically cut power to devices on standby at the time you choose at night.
     "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda": "Zima soketi unapoondoka nyumbani", // EN: When leaving home
     "Evden \u00e7\u0131k\u0131ld\u0131\u011f\u0131nda prizi kapat": "Kuondoka nyumbani", // EN: Turn off the plug when leaving home
     "Evden \u00e7\u0131k\u0131\u015f": "Niko Nyumbani", // EN: Leaving home
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Taarifa za mwendo zimezimwa", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Vichunguzi vya mwendo", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Inaonekana Nzuri", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Wazo zuri! Nimeunda hali ya smart inayoweza kutekelezwa kutoka kwa maelezo yako na kuiongeza kwenye orodha. Angalia hapa chini! [KITENDO: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Wazo zuri! Nimejenga hali mpya ya smart kutoka kwa maelezo yako na kuiongeza kwenye kipengele cha \"Gusa Ili Kuanza\". Angalia hapa chini! [KITENDO: KUUNGA_SENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Wazo zuri! Nimeunda hali ya smart inayoweza kutekelezwa kutoka kwa maelezo yako na kuiongeza kwenye orodha. Angalia hapa chini! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Wazo zuri! Nimejenga hali mpya ya smart kutoka kwa maelezo yako na kuiongeza kwenye kipengele cha \"Gusa Ili Kuanza\". Angalia hapa chini! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Kipimo Sahihi cha Jikoni", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Ripoti ya Hitilafu", // EN: Bug Report
     "Hava": "Hewa", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Anza", // EN: Get Started
     "Hemen Ba\u015flat": "Anza Sasa", // EN: Start Now
     "Hemen devreye girsin": "Anza mara moja", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Kuwasha mandhari ya giza sasa, rahisi kwa macho yako. [KITENDO: WASHI_MANDHARI_GIZA]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Kuwasha mandhari ya giza sasa, rahisi kwa macho yako. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Bado hajalishwa", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Hakuna vifaa bado", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Hakuna vifaa vya mwangaza vilivyoongezwa bado. Skrini hii inajaza moja kwa moja unapoongeza vifaa.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1744,7 +1744,7 @@ window.NEXUS_LANG = {
     "Kamera, alarm, zil ve sens\u00f6r gruplar\u0131": "Kamera, onyo, kengele na viashiria", // EN: Cameras, alarms, doorbells and sensors
     "Kamera, kilit ve sens\u00f6r durumlar\u0131n\u0131 tek yerden takip et.": "Fuatilia hali ya kamera, kufunga na sensa kutoka mahali pamoja.", // EN: Track camera, lock and sensor status from one place.
     "Kamera, kilit ve sens\u00f6rleri ayn\u0131 ekranda g\u00f6r. Evdeyim ve d\u0131\u015far\u0131day\u0131m modlar\u0131, kritik durum \u00f6zetleri ve h\u0131zl\u0131 g\u00fcvenlik aksiyonlar\u0131 tek yerde toplans\u0131n.": "Angalia kamera, mifungo na sensa kwenye skrini moja. Njia za nyumbani na nje, muhtasari wa hali muhimu na hatua za haraka za usalama mahali pamoja.", // EN: See cameras, locks and sensors on the same screen. At-home and away modes, critical status summaries and quick security actions in one place.
-    "Kamera, kilit ve sens\u00f6rleri tek ekranda g\u00f6steren bir ev g\u00fcvenlik merkezi olu\u015ftur. Evdeyim ve d\u0131\u015far\u0131day\u0131m modlar\u0131, h\u0131zl\u0131 kontrol butonlar\u0131 ve kritik durum \u00f6zetleri ekle.": "Tengeneza kituo cha usalama wa nyumbani kinachoonyesha kamera, milango iliyo na vitufe vya kufunga na sensa kwenye skrini moja. Ongeza modi za nyumbani na nje, vitufe vya kudhibiti haraka na muhtasari wa hali muhimu. Kamera na vifaa vya kurekodi sauti vimezimwa. Kengele ya Video Kwa Mlango. Milango yenye Kamera. Video inaonekana mara kamera ikijumuishwa kwenye NEXUS. Zima kamera kwa muda. Zima. Wakati imezimwa, trigger haifanyi kazi. Zima. Amri ya kuzima imetumwa. Kufunga Mlango. Kufunga Mlango (Gateway). Kufunga Mlango (NB-IoT). Kufuata milango baada ya kufungwa. Kufunga mlango. Milango na Ufikiaji. Kengele ya mlango na dirisha. Kengele ya mlango na dirisha (Bluetooth). Kengele ya mlango na dirisha (ZigBee). Kengele za milango na madirisha. Mlango, dirisha, kiashirio cha mwendo. Milango Imefungwa. Milango imefungwa, Joto 20\u00b0C, Taa zimezimwa. Tafuta. Mandhari. Mfumo. Mandhari ya mwanga. Mandhari ya giza", // EN: Create a home security center that shows cameras, locks and sensors on one screen. Add at-home and away modes, quick control buttons and critical status summaries.
+    "Kamera, kilit ve sens\u00f6rleri tek ekranda g\u00f6steren bir ev g\u00fcvenlik merkezi olu\u015ftur. Evdeyim ve d\u0131\u015far\u0131day\u0131m modlar\u0131, h\u0131zl\u0131 kontrol butonlar\u0131 ve kritik durum \u00f6zetleri ekle.": "", // EN: Create a home security center that shows cameras, locks and sensors on one screen. Add at-home and away modes, quick control buttons and critical status summaries.
     "Kameralar ve mikrofonlar kapal\u0131.": "Kamera na maikrofoni zimezimwa.", // EN: Cameras and microphones are off.
     "Kameral\u0131 Kap\u0131 Zili": "Kengele ya Mlango yenye Kamera", // EN: Video Doorbell
     "Kameral\u0131 Kilitler": "Makufuli yenye Kamera", // EN: Locks with Camera
@@ -1863,7 +1863,7 @@ window.NEXUS_LANG = {
     "Konum al\u0131n\u0131yor...": "Inapata mahali...", // EN: Getting location...
     "Konum al\u0131n\u0131yor\u2026": "Inapata mahali\u2026", // EN: Getting location…
     "Konum aramas\u0131 zaman a\u015f\u0131m\u0131na u\u011frad\u0131, tekrar dene.": "Utafutaji wa mahali umeisha muda, jaribu tena.", // EN: Location search timed out, try again.
-    "Konum belirlenemedi. Cihaz\u0131n konum (GPS) servisi kapal\u0131 olabilir.": "Haikuwezekani kubaini eneo. Huduma ya eneo (GPS) ya kifaa chako inaweza kuwa imezimwa. Ruhusa ya eneo haikupatiwa. Unaweza kuiruhusu kwenye mipangilio ya programu. Eneo limechaguliwa Hakuna eneo lililochaguliwa Kiwango cha eneo \u00b7 Taa Kiwango cha eneo \u00b7 AC Tambua Eneo Kiotomatiki Pata eneo langu Kupata eneo lako... Nakili Haikuwezekani kunakili \u2014 chagua anwani kwa mkono Haikuwezekani kunakili \u2014 chagua nambari kwa mkono Imenakiliwa Sehemu ya kati ya ukumbi Kumbukumbu ya Ulinzi Ulinzi Haujasetishwa Hali itaonekana hapa mara ulinzi unapoanza. Gusa kadi kuona hali ya ulinzi. Mlango wa mazoezi Hali Tahadhari za Dharura Tahadhari za usalama wa dharura hazina athari wakati wa masaa tulivu. Yerusalemu Ondoa Sikia Otoscope (pamoja na Kamera) Mtumiaji Jina la mtumiaji Hariri Jina la mtumiaji Taarifa za Mtumiaji Masharti ya Matumizi Hifadhi Taarifa za Kupona Njia za Kupona Taarifa za kupona zimehifadhiwa \u2713", // EN: Couldn't determine the location. Your device's location (GPS) service may be off.
+    "Konum belirlenemedi. Cihaz\u0131n konum (GPS) servisi kapal\u0131 olabilir.": "", // EN: Couldn't determine the location. Your device's location (GPS) service may be off.
     "Konum izni verilmedi. Uygulama ayarlar\u0131ndan izin verebilirsin.": "Ruhusa ya eneo haikutolewa. Unaweza kuiruhusu kwenye mipangilio ya programu.", // EN: Location permission wasn't granted. You can allow it in the app settings.
     "Konum se\u00e7ildi": "Eneo limechaguliwa", // EN: Location selected
     "Konum se\u00e7ilmedi": "Hakuna eneo lililochaguliwa", // EN: No location selected
@@ -2076,7 +2076,7 @@ window.NEXUS_LANG = {
     "NEXUS+ aboneli\u011fi iptal edildi": "Usajili wa NEXUS+ umefutwa", // EN: NEXUS+ subscription cancelled
     "NEXUS+ hen\u00fcz sat\u0131\u015fta de\u011fil. Cihaz ekleme, kontrol panelleri, senaryolar ve NEXUS AI \u015fu an tamamen \u00fccretsiz; abonelik a\u00e7\u0131ld\u0131\u011f\u0131nda buradan haber verece\u011fiz.": "NEXUS+ bado haijawekwa kwa mauzo. Kuongeza vifaa, hali na NEXUS AI ni bure kabisa sasa; tutakuarifu hapa unapofungua usajili.", // EN: NEXUS+ isn't on sale yet. Adding devices, scenarios and NEXUS AI are completely free right now; we'll let you know here when subscriptions open.
     "NEXUS+ yak\u0131nda": "NEXUS+ inakuja hivi karibuni", // EN: NEXUS+ coming soon
-    "NEXUS, \u00e7er\u00e7eve i\u00e7indeki kodu otomatik alg\u0131lar ve e\u015fle\u015fmeyi ba\u015flat\u0131r.": "NEXUS inagundua msimbo ndani ya fremu moja kwa moja na inaanza jozi. NEXUS_CARD_CATALOG haija waziwa. Je, data.js imeloaded? Jinsi ya Kuweka Je, naweza kusaidia vipi? Unyevu Kichujio cha Hewa Unyevu Unda Utaratibu wa Unyevu Kiongeza Hewa Safisha Mwanga Mweupe Nexus AI: Karibu Nexus AI: Jisajili Kawaida Kipima cha Hakuna-Neutral (Gang 1) Kipima cha Hakuna-Neutral (Gang 2) Kipima cha Hakuna-Neutral (Gang 3) Kipima cha Hakuna-Neutral (Gang 4) MODE YA MOJAWAPO Chumba Ondoa chumba Uendeshaji wa nyuma Kubadilisha Kila Chumba Kuona Kulingana na Chumba Udhibiti Kila Chumba Taa za Chumba Urahisi wa Chumba Upatikanaji wa Chumba Mandhari ya Chumba Uchaguzi wa Chumba Usimamizi wa Chumba Urahisi wa chumba Katika hapa itajitokeza mara tu mandhari ya chumba itakapochaguliwa Hakuna mandhari ya chumba iliyochaguliwa Hakuna chumba kilichochaguliwa Joto la chumba Endesha ikiwa joto la chumba linaongezeka zaidi ya 25\u00b0C Usimamizi wa chumba Onyesha katika Chumba Lenga Oximeter", // EN: NEXUS detects the code inside the frame automatically and starts pairing.
+    "NEXUS, \u00e7er\u00e7eve i\u00e7indeki kodu otomatik alg\u0131lar ve e\u015fle\u015fmeyi ba\u015flat\u0131r.": "", // EN: NEXUS detects the code inside the frame automatically and starts pairing.
     "NEXUS_CARD_CATALOG tan\u0131ml\u0131 de\u011fil. data.js y\u00fcklendi mi?": "NEXUS_CARD_CATALOG haijafafanuliwa. Je, data.js ilipakiwa?", // EN: NEXUS_CARD_CATALOG is not defined. Was data.js loaded?
     "Nas\u0131l Kurulur?": "Jinsi ya Kusanidi", // EN: How to Set Up
     "Nas\u0131l yard\u0131mc\u0131 olabilirim?": "Nikusaidieje?", // EN: How can I help?
@@ -2180,7 +2180,7 @@ window.NEXUS_LANG = {
     "E\u015fle\u015ftirme kodu ge\u00e7ersiz. 11 haneli kodu ya da MT: ile ba\u015flayan QR i\u00e7eri\u011fini gir.": "Nambari ya kuunganisha si sahihi. Weka nambari ya tarakimu 11 au maudhui ya QR yanayoanza na MT:.", // EN: The pairing code is not valid. Enter the 11-digit code or the QR content that starts with MT:.
     "Bu kodu NEXUS masa\u00fcst\u00fc uygulamas\u0131nda gir. Cihaz Wi-Fi ile ba\u011fl\u0131ysa yerel a\u011fdan IP adresiyle de ekleyebilirsin.": "Weka nambari hii kwenye programu ya NEXUS ya desktop. Ikiwa kifaa kiko kwenye Wi-Fi, pia unaweza kuongeza kutoka kwenye mtandao wako wa ndani kwa anwani yake ya IP.", // EN: Enter this code in the NEXUS desktop app. If the device is on Wi-Fi, you can also add it from your local network by its IP address.
     "Cihaz ayn\u0131 a\u011fda aran\u0131yor ve e\u015fle\u015ftiriliyor. Bu bir dakikay\u0131 bulabilir; cihaz\u0131n a\u00e7\u0131k ve e\u015fle\u015ftirme modunda olmas\u0131 gerekir.": "Kifaa kinatafutwa kwenye mtandao uleule na kinaundwa jozi. Hii inaweza kuchukua hadi dakika moja; kifaa lazima kiwe kimewashwa na kiko kwenye hali ya jozi.", // EN: The device is being searched for on the same network and paired. This can take up to a minute; the device must be on and in pairing mode.
-    "Cihaz bulunamad\u0131 ya da e\u015fle\u015ftirilemedi. Ayn\u0131 a\u011fda, a\u00e7\u0131k ve e\u015fle\u015ftirme modunda oldu\u011fundan emin ol.": "Kifaa hakikupatikana au hakiwezi kuunganishwa. Hakikisha kiko kwenye mtandao huo huo, kimewashwa na kiko katika hali ya kuunganishwa. Kifaa hakikupatikana. Hakikisha kiko kwenye mtandao huo huo, kimewashwa na kiko katika hali ya kuunganishwa. Kizuizi cha moto cha kompyuta yako kinaweza kuwa kinazuia majibu kutoka kwa vifaa vilivyo kwenye mtandao wa ndani. Kifaa hakiwezi kuunganishwa. Angalia nambari ya kuunganisha na kwamba kifaa kiko katika hali ya kuunganishwa. Kifaa kimeunganishwa lakini hakina kazi yoyote ambayo NEXUS inaweza kudhibiti. Kifaa hakijajibu. Hakikisha kimewashwa na kiko kwenye mtandao huo huo. Swichi na Relays Mapazia na Vifunga Imafa Haikusambazwa kifurushi Tayari kuamka Profaili Picha ya Profaili Picha ya profaili Hakuna picha ya profaili Chagua Picha Mpya Rudisha Picha ya Google Ondoa Picha Tazama profaili Ongeza Ratiba Ongeza ratiba Porojekta Mo Su Nambari ya QR Nambari ya QR Tayari", // EN: The device was not found or could not be paired. Make sure it is on the same network, powered on and in pairing mode.
+    "Cihaz bulunamad\u0131 ya da e\u015fle\u015ftirilemedi. Ayn\u0131 a\u011fda, a\u00e7\u0131k ve e\u015fle\u015ftirme modunda oldu\u011fundan emin ol.": "", // EN: The device was not found or could not be paired. Make sure it is on the same network, powered on and in pairing mode.
     "Cihaz bulunamad\u0131. Ayn\u0131 a\u011fda, a\u00e7\u0131k ve e\u015fle\u015ftirme modunda oldu\u011fundan emin ol. Bilgisayar\u0131n g\u00fcvenlik duvar\u0131 yerel a\u011fdaki cihazlar\u0131n yan\u0131t\u0131n\u0131 engelliyor olabilir.": "Kifaa hakikupatikana. Hakikisha kiko kwenye mtandao ule ule, kimewashwa na kiko katika hali ya kuoanisha. Ngome ya moto ya kompyuta yako inaweza kuwa inazuia majibu kutoka kwa vifaa vilivyo kwenye mtandao wa ndani.", // EN: The device was not found. Make sure it is on the same network, powered on and in pairing mode. Your computer's firewall may be blocking replies from devices on the local network.
     "Cihaz e\u015fle\u015ftirilemedi. E\u015fle\u015ftirme kodunu ve cihaz\u0131n e\u015fle\u015ftirme modunda oldu\u011funu kontrol et.": "Kifaa hakikuweza kuoanishwa. Angalia msimbo wa kuoanisha na kwamba kifaa kiko katika hali ya kuoanisha.", // EN: The device could not be paired. Check the pairing code and that the device is in pairing mode.
     "Cihaz e\u015fle\u015fti ama NEXUS'un kontrol edebilece\u011fi bir i\u015flevi yok.": "Kifaa kimeoanishwa lakini hakina kazi ambayo NEXUS inaweza kudhibiti.", // EN: The device paired but has no function NEXUS can control.
@@ -2211,7 +2211,7 @@ window.NEXUS_LANG = {
     "QR kodunu \u00e7er\u00e7evenin i\u00e7ine hizalay\u0131n.": "Linganya msimbo wa QR ndani ya fremu.", // EN: Align the QR code inside the frame.
     "QR okunamazsa, a\u015fa\u011f\u0131daki manuel ekleme se\u00e7ene\u011fiyle kodu elle girin.": "Kama QR haiwezi kusomwa, ingiza msimbo kwa mkono ukiwa na chaguo la mkono hapa chini.", // EN: If the QR can't be read, enter the code manually with the manual option below.
     "QR tarama, kurulum kodu ve manuel katalog ile cihazlar\u0131n\u0131 ger\u00e7ek ak\u0131\u015f \u00fczerinden ekleyebilirsin.": "Unaweza kuongeza vifaa vyako kwa skani ya moja kwa moja, msimbo wa QR, msimbo wa mpangilio au kabrasha la mkono.", // EN: You can add your devices by automatic scan, QR code, setup code or the manual catalog.
-    "Rahats\u0131z Etme": "Usiokosea", // EN: Do Not Disturb
+    "Rahats\u0131z Etme": "Usinisumbue", // EN: Do Not Disturb
     "Rahats\u0131z Etme Program\u0131": "Ratiba ya Usiokosea", // EN: Do Not Disturb Schedule
     "Rahats\u0131z Etme Takvimi": "Ratiba ya Usiokosea", // EN: Do Not Disturb Schedule
     "Rahats\u0131z Etme aktif edilecek": "Usiokosea utawashwa", // EN: Do Not Disturb will be turned on
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Inafanya kazi kwenye vifaa vyote vya NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Vifaa Vyote Vinavyolingana", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Dhibiti vifaa vyako vyote kutoka sehemu moja, kwa sauti yako au kwa matukio ya moja kwa moja.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Unda paneli ya taa smart inayodhibiti kila chumba cha nyumba nzima. Jumuisha udhibiti wa kuwasha/kuzima, mwangaza na joto la rangi kwa kila chumba. Ongeza asilimia za haraka tayari kwa matumizi na vitendo vya kuwasha/kuzima vyote.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Unda paneli ya taa smart inayodhibiti kila chumba cha nyumba nzima. Jumuisha udhibiti wa kuwasha/kuzima, mwangaza na joto la rangi kwa kila chumba. Ongeza asilimia za haraka tayari kwa matumizi na vitendo vya kuwasha/kuzima vyote.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Ulinzi wote wa faragha umezimwa.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Kamera zote", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Milango yote wazi", // EN: All doors open
@@ -3247,7 +3247,7 @@ window.NEXUS_LANG = {
     "\u26a0 The command did not reach {0} \u2014 make sure it is on and connected to the same Wi-Fi network.": "\u26a0 Amri haikufikia {0} \u2014 hakikisha kiko kizimwa na kimeunganishwa kwenye mtandao wa Wi-Fi uleule.", // EN: ⚠ The command did not reach {0} — make sure it is on and connected to the same Wi-Fi network.
     "You have {0} devices at home.": "Una vifaa {0} nyumbani.", // EN: You have {0} devices at home.
     "You have {0} device at home.": "Una kifaa {0} nyumbani.", // EN: You have {0} device at home.
-    "Right now these are on: {0}.": "Hivi sasa hivi hivi ndivyo vilivyoawashwa: {0}.", // EN: Right now these are on: {0}.
+    "Right now these are on: {0}.": "Hivi sasa hivi ndivyo vilivyoawashwa: {0}.", // EN: Right now these are on: {0}.
     " and a few more": "na vichache zaidi", // EN: and a few more
     "Nothing is on right now, the house is quiet.": "Hakuna kitu kilichowashwa sasa, nyumba ni tulivu.", // EN: Nothing is on right now, the house is quiet.
     "These need your attention: {0}.": "Hizi zinahitaji kutiliwa maanani kwako: {0}.", // EN: These need your attention: {0}.
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Rudisha kila siku", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Kiasi cha mwezi kimetumika; kitarudishwa mwezi ujao", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Kiasi cha siku kimetumika; kitarudishwa kesho", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Dhibiti", // EN: Manage
+    "Hesap Oluştur": "Fungua akaunti", // EN: Create Account
+    "Sahneler": "Matukio", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

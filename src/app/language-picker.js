@@ -3,6 +3,8 @@
 // Türkçe, English + COMMUNITY_LANGS. Metinler Türkçe yazılır, i18n.js çevirir.
 (function () {
   var wrap = null;
+  // Tam çevrilmiş ve gözden geçirilmiş diller; kalanlar listede "Beta" olarak işaretlenir.
+  var REVIEWED = ['tr', 'en', 'de', 'es', 'fr', 'it', 'pt-BR', 'nl', 'pl', 'ru', 'uk', 'ar', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];
 
   function languages() {
     var out = [
@@ -47,7 +49,9 @@
     b.setAttribute('lang', l.code);
     var left = document.createElement('span');
     left.textContent = l.name;
-    if (l.en && l.en !== l.name) { var sm = document.createElement('small'); sm.textContent = l.en; left.appendChild(sm); }
+    // Elle gözden geçirilen diller dışındakiler makine çevirisidir; kullanıcı bunu seçmeden görür.
+    var sub = [l.en && l.en !== l.name ? l.en : '', REVIEWED.indexOf(l.code) === -1 ? 'Beta' : ''].filter(Boolean).join(' · ');
+    if (sub) { var sm = document.createElement('small'); sm.textContent = sub; left.appendChild(sm); }
     b.appendChild(left);
     if (l.code === current) {
       b.setAttribute('aria-current', 'true');

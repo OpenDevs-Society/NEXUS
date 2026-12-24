@@ -396,11 +396,31 @@
     messages.appendChild(userMsg);
   }
 
+  /* Uygunsuz yanıt bildirimi (Microsoft Store 11.16): geliştiriciye e-posta taslağı açar.
+     Gönderimi kullanıcı yapar; bu yüzden "bildirildi" denmez. */
+  function reportAiReply(button, reply) {
+    var to = window.NEXUS_SUPPORT_EMAIL || '';
+    if (!to) return;
+    var subject = 'NEXUS — ' + nexusT('Uygunsuz yapay zekâ yanıtı', 'Inappropriate AI reply');
+    var body = nexusT('Neden uygunsuz?', 'Why is it inappropriate?') + '\n\n\n— — —\n' + String(reply).slice(0, 1200);
+    window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    button.textContent = nexusT('E-posta taslağında Gönder\'e basın. Açılmadıysa: ', 'Press Send in the email draft. If none opened: ') + to;
+    button.disabled = true;
+  }
+
   function appendAiBubble(reply, widgetHtml) {
     const messages = document.getElementById('chat-messages');
     const aiResponse = document.createElement('div');
     aiResponse.className = 'flex justify-start mb-4 w-full';
     aiResponse.innerHTML = '<div class="flex items-end gap-2.5 max-w-[92%]"><div class="w-7 h-7 shrink-0 mb-1 shadow-sm rounded-xl overflow-hidden"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxlogo)"/><rect x="0" y="0" width="32" height="32" rx="9" fill="url(#nxsheen)"/><path d="M10.5 22.5V10.5L21.5 22.5V10.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ai-bubble px-5 py-3.5 rounded-3xl rounded-bl-sm text-[15px] font-medium tracking-tight">' + escapeHtml(reply) + (widgetHtml || '') + '</div></div>';
+    var report = document.createElement('button');
+    report.type = 'button';
+    report.setAttribute('data-report', '1');
+    report.setAttribute('data-no-i18n', '');
+    report.className = 'block mt-2 text-left text-[11px] font-semibold text-slate-400 hover:text-rose-500';
+    report.textContent = nexusT('Yanıtı bildir', 'Report reply');
+    report.addEventListener('click', function () { reportAiReply(report, reply); });
+    aiResponse.querySelector('.ai-bubble').appendChild(report);
     messages.appendChild(aiResponse);
     return aiResponse;
   }
@@ -450,7 +470,7 @@
       line.setAttribute('data-no-i18n', '');
       line.className = 'nx-lan-note';
       line.textContent = note;
-      bubble.appendChild(line);
+      bubble.insertBefore(line, bubble.querySelector('[data-report]'));
       // Komut cihaza ulaşamadı: kısa boğuk uyarı sesi
       if (window.nexusFeedback) window.nexusFeedback.play('error');
       scrollToBottom();

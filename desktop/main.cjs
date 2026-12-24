@@ -63,13 +63,17 @@ const START_URL = `${SCHEME}://app/${launchPage || "index.html"}`;
 app.setName("NEXUS");
 // Geliştirme çalıştırması (`npm start`, çıplak electron.exe) ayrı kimlik kullanır: aynı kimliği paylaşan
 // bir "Electron.lnk" kısayolu oluşursa Windows kurulu NEXUS'u görev çubuğunda/bildirimlerde "Electron" gösterir.
-if (process.platform === "win32") app.setAppUserModelId(app.isPackaged ? "app.nexus.desktop" : "app.nexus.desktop.dev");
+// Microsoft Store paketi: güncellemeyi Store yapar (pakette app-update.yml yoktur), paketli uygulamanın
+// yazdığı "Run" kaydı Windows açılışında çalışmaz ve uygulama kimliğini (AppUserModelID) paket verir.
+// Kimliği elle değiştirmek bildirimleri paketten koparır.
+const STORE_BUILD = !!process.windowsStore;
+if (process.platform === "win32" && !STORE_BUILD) app.setAppUserModelId(app.isPackaged ? "app.nexus.desktop" : "app.nexus.desktop.dev");
 
 // Windows bildirimleri uygulama adını/simgesini AppUserModelID kaydından okur. Kısayol bu kimliği
 // taşımıyorsa (taşınmış/elle oluşturulmuş kısayol, portable çalıştırma) Windows varsayılan simge gösterir.
 // Kaydı HKCU'ya yazarız; yönetici yetkisi gerekmez, yazılamazsa bildirimler yine çalışır.
 function registerWindowsToastIdentity() {
-  if (process.platform !== "win32") return;
+  if (process.platform !== "win32" || STORE_BUILD) return;
   try {
     const png = path.join(app.getPath("userData"), "toast-icon.png");
     const src = nativeImage.createFromPath(path.join(__dirname, "resources", "icon.png"));
@@ -324,9 +328,6 @@ function restartApp() {
 
 // Bilgisayarla başlarken pencere açılmaz: uygulama doğrudan tepsiye iner (--hidden).
 const LOGIN_ARGS = ["--hidden"];
-// Microsoft Store paketi: güncellemeyi Store yapar (pakette app-update.yml yoktur) ve paketli uygulamanın
-// yazdığı "Run" kaydı Windows açılışında çalışmaz. İkisi de sunulmaz.
-const STORE_BUILD = !!process.windowsStore;
 function setOpenAtLogin(on) {
   try {
     app.setLoginItemSettings({ openAtLogin: !!on, openAsHidden: true, args: LOGIN_ARGS });

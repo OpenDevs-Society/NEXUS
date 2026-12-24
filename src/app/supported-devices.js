@@ -509,7 +509,7 @@
       img: "energy-circuit-breaker.png",
     },
     {
-      test: /televizyon|hoparlör|amplifier|earphone|kulaklık|fotoğraf çerçeve|ekran|kitap okuyucu|yazıcı|12x48|5x36/,
+      test: /televizyon|television|\btv\b|hoparlör|speaker|soundbar|amplifier|earphone|kulaklık|fotoğraf çerçeve|ekran|kitap okuyucu|yazıcı|12x48|5x36/,
       caps: ["switch", "media"],
       img: "generic-smart-tv.png",
     },
@@ -704,7 +704,8 @@
           brand: "",
           protocol: "unknown",
           caps: CAP_HINTS[k].caps.slice(),
-          img: CAP_HINTS[k].img,
+          // Hoparlör de medya cihazıdır ama resmi televizyon olmasın.
+          img: /hoparlör|speaker|soundbar/.test(label) ? "generic-smart-speaker.png" : CAP_HINTS[k].img,
         };
       }
     }

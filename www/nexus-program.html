@@ -102,9 +102,9 @@
 <body class="flex flex-col min-h-screen text-slate-900">
 <!-- BEGIN: Header (İptal / Kaydet) -->
 <header class="flex justify-between items-center px-5 pt-14 pb-4" data-purpose="header-nav">
-<a class="nx-tap inline-flex items-center min-h-[40px] px-1 text-slate-700 dark:text-slate-200 text-[17px] font-medium" href="javascript:void(0)" onclick="cancelSchedule()">İptal</a>
+<a class="nx-linkbtn nx-linkbtn--quiet nx-tap" href="javascript:void(0)" onclick="cancelSchedule()">İptal</a>
 <h1 class="text-lg font-bold tracking-tight">Program Ekle</h1>
-<button class="nx-tap inline-flex items-center min-h-[40px] px-1 text-nexus-purple font-bold text-[17px]" onclick="saveSchedule()">Kaydet</button>
+<button class="nx-linkbtn nx-tap" onclick="saveSchedule()">Kaydet</button>
 </header>
 <!-- END: Header -->
 <!-- BEGIN: Page Title (non-AI feature: plain NEXUS branding) -->
@@ -292,7 +292,7 @@
 
       if (!devices.length) {
         container.innerHTML = '<div class="py-4 text-center text-sm text-slate-400 font-medium">Henüz eşleştirilmiş cihaz yok.</div>' +
-          '<a href="nexus-pair.html" class="block text-center text-sm font-bold text-nexus-purple pb-2">Cihaz ekle</a>';
+          '<a href="nexus-pair.html" class="nx-linkbtn nx-linkbtn--center text-sm mb-2">Cihaz ekle</a>';
         return;
       }
 

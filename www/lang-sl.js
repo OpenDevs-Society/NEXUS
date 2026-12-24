@@ -542,7 +542,7 @@ window.NEXUS_LANG = {
     "{0} cihaz\u0131n g\u00fcc\u00fc kesildi.": "napajanje prekinjeno za {0} naprav.", // EN: power cut to {0} device(s).
     "Gece stratejisi tetiklendi; se\u00e7ili enerji cihaz\u0131 yok.": "Spro\u017eilec ob son\u010dnem zahodu: doma\u010da lokacija ni nastavljena.", // EN: Night strategy triggered; no selected energy devices.
     "Enerji stratejisi \u00e7al\u0131\u015ft\u0131": "\u010cas spro\u017eitve zamujen (aplikacija je bila zaprta).", // EN: Energy strategy ran
-    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "Kamera", // EN: Sunset trigger: no home location set.
+    "G\u00fcn bat\u0131m\u0131 tetikleyicisi: ev konumu se\u00e7ilmedi.": "", // EN: Sunset trigger: no home location set.
     "Tetikleme saati ka\u00e7\u0131r\u0131ld\u0131 (uygulama kapal\u0131yd\u0131).": "\u010cas spro\u017eitve je bil zamujen (aplikacija je bila zaprta).", // EN: Trigger time missed (the app was closed).
     "Kameralar": "Kamere", // EN: Cameras
     "Kamera Cihazlar\u0131m": "Moje kamere", // EN: My Cameras
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Va\u0161 ra\u010dun in podatki so bili izbrisani.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Za odstranitev podatkov NEXUS na tej napravi je dovolj, da odprete Nastavitve \u2192 Odjava; oblak ra\u010duna ni prisoten.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Brisanje ra\u010duna na stre\u017eni\u0161ki strani \u0161e ni razpolo\u017eljivo. Za zdaj se lahko odjavite.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Vklopil sem Ne moti; nobene obvestila vas ne bodo motila. [AKCIJA: VKLJU\u010cI_NM]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Vklopil sem Ne moti; nobene obvestila vas ne bodo motila. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"Scenarij\" lahko za zdaj za\u017eenete z enim dotikom na kartici 'Tap to Run' na doma\u010dem zaslonu. Ko bo NEXUS na App Store, ga boste lahko dodali Siri neposredno s tega zaslona.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" in vse njegove nastavitve bodo trajno izbrisane. Ste prepri\u010dani?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% napolnjeno \u2022 Ko\u0161 je prazen", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Odpri JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Vti\u010dniki, releji in \u017earnice z odprtokodno programsko opremo", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Svetla tema je vklopljena", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Preklopljeno na svetlo temo. [AKCIJA: VKLJU\u010cI_SVETLI_RE\u017dIM]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Preklopljeno na svetlo temo. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Vklopljeno \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Vklopljeno \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Vklopljeno \u00b7 Glasnost %", // EN: On · Volume %
@@ -1369,7 +1369,7 @@ window.NEXUS_LANG = {
     "Evde yok": "Odsoten", // EN: Away
     "Evde yokken": "Ko ste odsotni", // EN: When away
     "Evdeki ayd\u0131nlatma cihazlar\u0131n\u0131 oda bazl\u0131 tek bir ak\u0131\u015f i\u00e7inde y\u00f6net. A\u00e7 kapa, parlakl\u0131k, renk s\u0131cakl\u0131\u011f\u0131 ve h\u0131zl\u0131 sahne k\u0131sayollar\u0131 ayn\u0131 uygulamada toplans\u0131n.": "Upravljajte svetila v svojem domu soba po soba v enem poteku. Vklop/izklop, svetlost, barvna temperatura in bli\u017enjice do scen v eni aplikaciji.", // EN: Manage the lights in your home room by room in one flow. On/off, brightness, color temperature and quick scene shortcuts in one app.
-    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "Dajte pripravljene ukaze, hitre avtomatizacije in pametne predloge aplikacij glede na naprave doma. Ustvarite aplikacijo za udobje klime, ki upravlja klimatske naprave in termostate v va\u0161em domu iz ene plo\u0161\u010de. Vklju\u010dite nadzor temperature, hitre na\u010dine, ekolo\u0161ki na\u010din in dejanja glede na sobo. Kak\u0161en je status mojih naprav? Od doma Dalje od doma Scena dalj od doma Povzame preverjanje energije in varnosti, ko zapustite dom. Dalje od doma Odhod od doma Odhod od doma preverjanje Scena odhoda od doma Povzetek odhoda od doma Dokon\u010daj odhod od doma Ustvarite aplikacijo za odhod od doma, ki prika\u017ee vklopljene naprave, status klju\u010davnic in nastavitve energije na enem zaslonu. Dodajte gumbe za hitro izklop in aktivacijo varnosti. Preverite naprave, ki so \u0161e vklopljene, klju\u010davnice in status energije v enem poteku pri odhodu od doma.", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
+    "Evdeki cihazlara g\u00f6re haz\u0131r komutlar, h\u0131zl\u0131 otomasyonlar ve ak\u0131ll\u0131 uygulama \u00f6nerileri ver.": "", // EN: Give ready commands, quick automations and smart app suggestions based on the devices at home.
     "Evdeki klima ve termostatlar\u0131 tek panelde y\u00f6neten bir iklim konfor uygulamas\u0131 olu\u015ftur. S\u0131cakl\u0131k ayar\u0131, h\u0131zl\u0131 mod se\u00e7enekleri, eko modu ve oda bazl\u0131 kontrol aksiyonlar\u0131 olsun.": "Ustvari aplikacijo za klimatsko udobje, ki z ene plo\u0161\u010de upravlja klimatske naprave in termostate v domu. Vklju\u010duje nastavitev temperature, hitre na\u010dine, eko na\u010din in dejanja po sobah.", // EN: Create a climate comfort app that manages the ACs and thermostats in your home from one panel. Include temperature control, quick modes, eco mode and room-based actions.
     "Evimdeki cihazlar\u0131n durumu nedir?": "Kak\u0161no je stanje mojih naprav?", // EN: What is the status of my devices?
     "Evden Uzakta": "Stran od doma", // EN: Away from Home
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Obvestila o gibanju izklopljena", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Senzorji gibanja", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Odli\u010dno izgleda", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Odli\u010dna ideja! Iz tvoje podrobnosti sem ustvaril izvedljiv pameten scenarij in ga dodal na seznam. Oglej si spodaj! [AKCIJA: USTVARI_SCENARIJ]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Odli\u010dna ideja! Na podlagi va\u0161ih podatkov sem ustvaril nov pameten scenarij in ga dodal na zavihek \"Tap to Run\". Oglejte si spodaj! [AKCIJA: USTVARI_SCENARIJ]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Odlična ideja! Iz tvoje podrobnosti sem ustvaril izvedljiv pameten scenarij in ga dodal na seznam. Oglej si spodaj! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Odlična ideja! Na podlagi vaših podatkov sem ustvaril nov pameten scenarij in ga dodal na zavihek \"Tap to Run\". Oglejte si spodaj! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Precision kuhinjska tehtnica", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Prijava napake", // EN: Bug Report
     "Hava": "Zrak", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Za\u010dni", // EN: Get Started
     "Hemen Ba\u015flat": "Za\u010dni zdaj", // EN: Start Now
     "Hemen devreye girsin": "Za\u010dni takoj", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Sedaj vklapljam temni na\u010din, la\u017eje za va\u0161e o\u010di. [AKCIJA: VKLJU\u010cI_TEMNI_NA\u010cIN]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Sedaj vklapljam temni način, lažje za vaše oči. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "\u0160e ni bilo nahranjeno", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "\u0160e ni naprav", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "\u0160e ni dodanih svetlobnih naprav. Ta zaslon se v \u017eivo izpolnjuje, ko dodajate naprave.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1968,7 +1968,7 @@ window.NEXUS_LANG = {
     "Misafir WiFi": "Gost Wi-Fi", // EN: Guest Wi-Fi
     "Misafir a\u011f\u0131 ayarlan\u0131nca burada g\u00f6r\u00fcn\u00fcr.": "Pojavil se bo tukaj, ko bo gostovna mre\u017ea vzpostavljena.", // EN: It will appear here once the guest network is set up.
     "Misafir geldi\u011fi anda giri\u015f, ayd\u0131nlatma ve ortak alan cihazlar\u0131n\u0131 haz\u0131rlayan bir misafir modu uygulamas\u0131 olu\u015ftur. Kar\u015f\u0131lama \u0131\u015f\u0131\u011f\u0131, sessiz bildirim ve misafir eri\u015fim ad\u0131mlar\u0131 olsun.": "Ustvarite aplikacijo za na\u010din za goste, ki pripravi vhod, razsvetljavo in naprave v skupnih prostorih, takoj ko gosti prispejo. Vklju\u010dite pozdravno lu\u010d, tiha obvestila in korake za dostop gostov.", // EN: Create a guest mode app that prepares the entrance, lighting and shared-area devices as soon as guests arrive. Include a welcome light, quiet notifications and guest access steps.
-    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "Nastavitve svetlobe, dostopa in vzdu\u0161ja za uporabo takoj, ko gostje prispejo. Pripravite vhod, razsvetljavo, skupne prostore in zabavne naprave na eni plo\u0161\u010di pred prihodom gostov. Ustvarite spro\u0161\u010den, a varen tok dobrodo\u0161lice doma. Na\u010din za goste Na\u010din za goste ni nastavljen Temperatura v sobi za goste nastavljena na 22 stopinj Pripravite svoj dom z enim dotikom pred prihodom gostov. Na\u010din Vijoli\u010dna Sve\u010da Kuhinja Kuhinjski aparati Potrebna kuhinjska ventilacija Kamera v kuhinji Kuhinjsko okno Kuhinjski procesor Preverite kuhinjske aparate Pripravi primerne kuhinjske naprave z enim dotikom. Kuhinja, dnevna soba, hodnik Odli\u010dno Za\u010detek glasbe Glasbena storitev VLAGA NEXUS - AI Za\u0161\u010dita NEXUS - Pametna aplikacija NEXUS - Takoj\u0161nja obvestila NEXUS - Pomo\u010dnik NEXUS - Nastavitve NEXUS - Glavni nadzor razsvetljave NEXUS - Naprava NEXUS - Dodaj napravo", // EN: Light, access and ambience settings to use as soon as guests arrive.
+    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "", // EN: Light, access and ambience settings to use as soon as guests arrive.
     "Misafir gelmeden \u00f6nce giri\u015f, ayd\u0131nlatma, ortak alan ve e\u011flence cihazlar\u0131n\u0131 tek panelde haz\u0131rla. Ev i\u00e7inde rahat ama g\u00fcvenli bir kar\u015f\u0131lama ak\u0131\u015f\u0131 olu\u015ftur.": "Pred prihodom gostov na eni plo\u0161\u010di pripravi vhod, razsvetljavo, skupne prostore in zabavne naprave. Ustvari spro\u0161\u010den, a varen potek sprejema doma.", // EN: Prepare the entrance, lighting, shared areas and entertainment devices on one panel before guests arrive. Create a relaxed but secure welcome flow at home.
     "Misafir modu": "Gostujo\u010di na\u010din", // EN: Guest mode
     "Misafir modu ayarlanmad\u0131": "Gostujo\u010di na\u010din ni nastavljen", // EN: Guest mode not set up
@@ -2443,20 +2443,20 @@ window.NEXUS_LANG = {
     "Temizlik Rutini": "Rutina \u010di\u0161\u010denja", // EN: Cleaning Routine
     "Temizlik ba\u015flad\u0131\u011f\u0131nda NEXUS AI, yerdeki engelleri alg\u0131layacak ve ses seviyesini odadaki doluluk durumuna g\u00f6re otomatik ayarlayacakt\u0131r.": "Ko se \u010di\u0161\u010denje za\u010dne, NEXUS AI zazna ovire na tleh in samodejno prilagodi glasnost glede na zasedenost sobe.", // EN: When cleaning starts, NEXUS AI detects obstacles on the floor and adjusts the volume automatically based on room occupancy.
     "Temizlik cihazlar\u0131n\u0131 uygun s\u0131ra ve modla ba\u015flat\u0131r.": "Za\u010dne \u010distilne naprave v pravem vrstnem redu in na\u010dinu.\\nVzpostavi delovanje \u010distilnih naprav in podporne nastavitve doma.", // EN: Starts cleaning devices in the right order and mode.
-    "Temizlik cihazlar\u0131n\u0131 ve destekleyici ev ayarlar\u0131n\u0131 \u00e7al\u0131\u015ft\u0131r.": "Ni \u010distilne naprave", // EN: Run cleaning devices and supporting home settings.
-    "Temizlik cihaz\u0131 yok": "Na\u010din \u010di\u0161\u010denja", // EN: No cleaning device
-    "Temizlik modu": "\u010cistilni izdelki", // EN: Cleaning mode
-    "Temizlik \u00dcr\u00fcnleri": "\u010ci\u0161\u010denje", // EN: Cleaning Products
-    "Temizliyor": "Za\u010dni \u010di\u0161\u010denje", // EN: Cleaning
+    "Temizlik cihazlar\u0131n\u0131 ve destekleyici ev ayarlar\u0131n\u0131 \u00e7al\u0131\u015ft\u0131r.": "", // EN: Run cleaning devices and supporting home settings.
+    "Temizlik cihaz\u0131 yok": "Ni čistilne naprave", // EN: No cleaning device
+    "Temizlik modu": "Način čiščenja", // EN: Cleaning mode
+    "Temizlik \u00dcr\u00fcnleri": "Čistilni izdelki", // EN: Cleaning Products
+    "Temizliyor": "Čiščenje", // EN: Cleaning
     "Temizli\u011fi Ba\u015flat": "Za\u010dni \u010di\u0161\u010denje", // EN: Start Cleaning
-    "Temizli\u011fi ba\u015flat": "Tenis lopar", // EN: Start cleaning
-    "Tenis Raketi": "Termalni alarm", // EN: Tennis Racket
+    "Temizli\u011fi ba\u015flat": "Začni čiščenje", // EN: Start cleaning
+    "Tenis Raketi": "Tenis lopar", // EN: Tennis Racket
     "Termal Alarm": "Termalni alarm", // EN: Thermal Alarm
-    "Termal alarm": "Termostat", // EN: Thermal alarm
-    "Termostat": "Pojavi se, ko je povezan termostat ali senzor zraka.", // EN: Thermostat
-    "Termostat veya hava sens\u00f6r\u00fc ba\u011flan\u0131nca g\u00f6r\u00fcn\u00fcr.": "Informacije o temperaturi se bodo prikazale tukaj, ko bo povezan termostat ali senzor zraka.", // EN: Appears once a thermostat or air sensor is connected.
-    "Termostat ya da hava sens\u00f6r\u00fc ba\u011flan\u0131nca s\u0131cakl\u0131k bilgisi burada g\u00f6r\u00fcnecek.": "Termostatski ventil radiatorja (TRV)", // EN: Temperature info will appear here once a thermostat or air sensor is connected.
-    "Termostatik Radyat\u00f6r Vanas\u0131 (TRV)": "Termostatski radiatorski ventil (TRV)", // EN: Thermostatic Radiator Valve (TRV)
+    "Termal alarm": "Termalni alarm", // EN: Thermal alarm
+    "Termostat": "Termostat", // EN: Thermostat
+    "Termostat veya hava sens\u00f6r\u00fc ba\u011flan\u0131nca g\u00f6r\u00fcn\u00fcr.": "Pojavi se, ko je povezan termostat ali senzor zraka.", // EN: Appears once a thermostat or air sensor is connected.
+    "Termostat ya da hava sens\u00f6r\u00fc ba\u011flan\u0131nca s\u0131cakl\u0131k bilgisi burada g\u00f6r\u00fcnecek.": "Informacije o temperaturi se bodo prikazale tukaj, ko bo povezan termostat ali senzor zraka.", // EN: Temperature info will appear here once a thermostat or air sensor is connected.
+    "Termostatik Radyat\u00f6r Vanas\u0131 (TRV)": "Termostatski ventil radiatorja (TRV)", // EN: Thermostatic Radiator Valve (TRV)
     "Termostatik Radyat\u00f6r Vanas\u0131 (TRV) (Gateway)": "Termostatski ventil radiatorja (TRV) (Gateway)", // EN: Thermostatic Radiator Valve (TRV) (Gateway)
     "Tetikleyici": "Spro\u017eilec", // EN: Trigger
     "Te\u015fekk\u00fcrler!": "Hvala!", // EN: Thanks!
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Deluje na vseh NEXUS napravah", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Vse zdru\u017eljive naprave", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Upravljajte vse svoje naprave na enem mestu, z glasom ali z avtomatskimi scenariji.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Ustvarite pametno osvetlitveno plo\u0161\u010do, ki nadzoruje celoten dom po sobah. Vklju\u010dite vklop/izklop, svetlost in kontrolnike barvne temperature za vsako sobo. Dodajte vnaprej pripravljene hitre odstotke in vse akcije vklopa/izklopa.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Ustvarite pametno osvetlitveno plo\u0161\u010do, ki nadzoruje celoten dom po sobah. Vklju\u010dite vklop/izklop, svetlost in kontrolnike barvne temperature za vsako sobo. Dodajte vnaprej pripravljene hitre odstotke in vse akcije vklopa/izklopa.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Vse za\u0161\u010dite zasebnosti so izklopljene.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Vse kamere", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Vsa vrata odprta", // EN: All doors open
@@ -2870,7 +2870,7 @@ window.NEXUS_LANG = {
     "\u00dcsse d\u00f6n": "Vrni se na osnovno", // EN: Return to base
     "\u00dcst gezinme": "V zgornje polje vpi\u0161ite, kar \u017eelite storiti, ali pa scenarij izberite ro\u010dno.", // EN: Top navigation
     "\u00dcstteki alana ne yapmak istedi\u011fini yaz ya da manuel olarak bir senaryo se\u00e7.": "V zgornje polje vpi\u0161ite avtomatizacijo ali jo ustvarite z izbiro spro\u017eilca.", // EN: Type what you want to do in the field above, or choose a scenario manually.
-    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "\u010clan", // EN: Type the automation in the field above, or create it by choosing a trigger.
+    "\u00dcstteki alana otomasyonu yaz veya tetikleyici se\u00e7erek olu\u015ftur.": "", // EN: Type the automation in the field above, or create it by choosing a trigger.
     "\u00dcye": "Povabi \u010dlana", // EN: Member
     "\u00dcye Davet Et": "Uredi \u010dlana", // EN: Invite Member
     "\u00dcye davet et": "Odstrani \u010dlana", // EN: Invite member
@@ -2881,7 +2881,7 @@ window.NEXUS_LANG = {
     "\u00dc\u00e7l\u00fc Dokunmatik Anahtar": "Trojni stikalo brez nevtralnega vodnika", // EN: Three-gang Touch Switch
     "\u00dc\u00e7l\u00fc Kablosuz Anahtar": "Naprave in storitve tretjih oseb", // EN: Three-gang Wireless Switch
     "\u00dc\u00e7l\u00fc N\u00f6trs\u00fcz Anahtar": "Storitev tretjih oseb", // EN: Three-gang No-Neutral Switch
-    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "Za\u017eeni.", // EN: Third-Party Devices and Services
+    "\u00dc\u00e7\u00fcnc\u00fc Taraf Cihaz ve Hizmetler": "", // EN: Third-Party Devices and Services
     "\u00dc\u00e7\u00fcnc\u00fc Taraf Hizmetler": "Okolje", // EN: Third-Party Services
     "\u00e7al\u0131\u015ft\u0131r\u0131ld\u0131.": "Brez povezave", // EN: run.
     "\u00e7evre": "Na spletu", // EN: environment
@@ -3187,7 +3187,7 @@ window.NEXUS_LANG = {
     "Ayr\u0131l": "Zapusti", // EN: Leave
     "Davet e-postas\u0131ndaki kodu gir. Kod tek kullan\u0131ml\u0131kt\u0131r ve yaln\u0131zca davet edilen e-posta adresiyle \u00e7al\u0131\u015f\u0131r.": "Vnesite kodo iz e-po\u0161te z vabilom. Koda je za enkratno uporabo in velja le za e-po\u0161tni naslov, ki je bil vabljen.", // EN: Enter the code from the invitation email. The code is single-use and only works with the invited email address.
     "Oturum gerekli": "Za prijavo je obvezno", // EN: Sign-in required
-    "\u00dcye davet etmek i\u00e7in \u00f6nce oturum a\u00e7; evin hesab\u0131na otomatik ba\u011flan\u0131r.": "Najprej se prijavite, da povabite \u010dlane; samodejno boste povezani z ra\u010dunom svojega doma. E-po\u0161te ni bilo mogo\u010de poslati s stre\u017enika Povabilo je bilo ustvarjeno, vendar samodejna e-po\u0161ta ni bila poslana. Ali naj pripravimo besedilo povabila z va\u0161o lastno e-po\u0161tno aplikacijo? Odpri e-po\u0161tno aplikacijo Raven svetlobe Tlak Gibanje zaznano Ni gibanja Ni bilo mogo\u010de vzpostaviti povezave z napravo. Prepri\u010dajte se, da je na istem omre\u017eju. Ni bilo mogo\u010de vzpostaviti povezave z napravo. Prepri\u010dajte se, da je na istem omre\u017eju in da sta IP naslov ter lokalni klju\u010d pravilna. Vklopi lu\u010di v toplem tonu, odpre zavese in nastavi klimatsko napravo na 22\u00b0. Vklopi lu\u010di in odpre zavese, upravlja klimo na 22\u00b0 in po\u0161lje sesalec nazaj na polnjenje. Izklopi lu\u010di, televizor in klimo, zapre zavese in zaklene vrata.", // EN: Sign in first to invite members; you'll be connected to your home's account automatically.
+    "\u00dcye davet etmek i\u00e7in \u00f6nce oturum a\u00e7; evin hesab\u0131na otomatik ba\u011flan\u0131r.": "", // EN: Sign in first to invite members; you'll be connected to your home's account automatically.
     "E-posta sunucudan g\u00f6nderilemedi": "E-po\u0161te ni bilo mogo\u010de poslati s stre\u017enika", // EN: The email couldn't be sent from the server
     "Davet olu\u015fturuldu ama otomatik e-posta g\u00f6nderilemedi. Kendi posta uygulamanla davet metnini haz\u0131rlayal\u0131m m\u0131?": "Povabilo je bilo ustvarjeno, vendar samodejne e-po\u0161te ni bilo mogo\u010de poslati. Naj besedilo povabila pripravimo v tvoji aplikaciji za po\u0161to?", // EN: The invite was created but the automatic email couldn't be sent. Shall we prepare the invitation text with your own mail app?
     "Posta Uygulamas\u0131n\u0131 A\u00e7": "Odpri aplikacijo za po\u0161to", // EN: Open Mail App
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Dnevna ponastavitev", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Mese\u010dna kvota je porabljena; ponastavi se naslednji mesec", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Dnevna kvota je porabljena; ponastavi se jutri", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Upravljaj", // EN: Manage
+    "Hesap Oluştur": "Ustvari račun", // EN: Create Account
+    "Sahneler": "Prizori", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

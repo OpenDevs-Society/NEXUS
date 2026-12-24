@@ -213,23 +213,23 @@
   // seçim kutusu. Yerel input DOM'da kalır (değer, "input"/"change" olayları ve sayfa kodu aynen çalışır).
   var timeDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function tr(s) { return typeof window.nexusT === 'function' ? window.nexusT(s) : s; }
+  function tr(s, en) { return typeof window.nexusT === 'function' ? window.nexusT(s, en) : s; }
   function enhanceTime(inp) {
     if (inp.__nxTime || inp.type !== 'time' || inp.hasAttribute('data-native')) return;
     inp.__nxTime = true;
     var wrap = document.createElement('span');
     wrap.className = 'nx-time';
     wrap.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%';
-    function make(n, label) {
+    function make(n, part) {
       var s = document.createElement('select');
       s.className = inp.className;
       s.style.width = 'auto';
       s.style.flex = '1 1 0';
-      s.setAttribute('aria-label', (inp.getAttribute('aria-label') ? inp.getAttribute('aria-label') + ' – ' : '') + tr(label));
+      s.setAttribute('aria-label', (inp.getAttribute('aria-label') ? inp.getAttribute('aria-label') + ' – ' : '') + part);
       for (var i = 0; i < n; i++) { var o = document.createElement('option'); o.value = pad2(i); o.textContent = pad2(i); s.appendChild(o); }
       return s;
     }
-    var hh = make(24, 'saat'), mm = make(60, 'dakika');
+    var hh = make(24, tr('saat', 'hour')), mm = make(60, tr('dakika', 'minute'));
     var sep = document.createElement('span');
     sep.textContent = ':';
     sep.setAttribute('aria-hidden', 'true');

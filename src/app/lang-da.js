@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Din konto og data blev slettet.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "For at fjerne NEXUS-data p\u00e5 denne enhed er Indstillinger \u2192 Log ud nok;der er ingen cloud-konto.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Sletningen af \u200b\u200bkontoen p\u00e5 serversiden er ikke implementeret endnu.Du kan logge ud nu.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "!Jeg har sl\u00e5et Forstyr ikke til;ingen meddelelser vil genere dig.[HANDLING: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "!Jeg har slået Forstyr ikke til;ingen meddelelser vil genere dig. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\" scenariet kan k\u00f8res med et enkelt tryk fra Tap to Run-kortet p\u00e5 startsk\u00e6rmen indtil videre. N\u00e5r NEXUS er p\u00e5 App Store, vil du v\u00e6re i stand til at tilf\u00f8je det til Siri direkte fra denne sk\u00e6rm.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" og alle dens indstillinger vil blive slettet permanent.Er du sikker?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100 % opladet \u2022 Beholder tom", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "\u00c5bn JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Stik, rel\u00e6er og p\u00e6rer med open source firmware", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Lystema sl\u00e5et til", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Skiftede til lystemaet.[HANDLING: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Skiftede til lystemaet. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "P\u00e5 \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "On \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Til \u00b7 Lydstyrke %", // EN: On · Volume %
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Bev\u00e6gelsesmeddelelser er sl\u00e5et fra", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Bev\u00e6gelsessensorer", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Ser godt ud", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "God id\u00e9!Jeg har bygget et l\u00f8bbart smart scenarie ud fra dine detaljer og tilf\u00f8jet det til listen.Tag et kig nedenfor![HANDLING: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "God id\u00e9!Jeg har bygget et nyt smart scenarie ud fra dine detaljer og tilf\u00f8jet det til fanen \"Tap for at k\u00f8re\".Tag et kig nedenfor![HANDLING: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "God idé!Jeg har bygget et løbbart smart scenarie ud fra dine detaljer og tilføjet det til listen.Tag et kig nedenfor! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "God idé!Jeg har bygget et nyt smart scenarie ud fra dine detaljer og tilføjet det til fanen \"Tap for at køre\".Tag et kig nedenfor! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Pr\u00e6cisionsk\u00f8kkenv\u00e6gt", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Fejlrapport", // EN: Bug Report
     "Hava": "Luft", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Kom i gang", // EN: Get Started
     "Hemen Ba\u015flat": "Start nu", // EN: Start Now
     "Hemen devreye girsin": "Start med det samme", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "T\u00e6nder det m\u00f8rke tema nu, nemmere for dine \u00f8jne.[HANDLING: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Tænder det mørke tema nu, nemmere for dine øjne. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Ikke fodret endnu", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Ingen enheder endnu", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Ingen belysningsenheder tilf\u00f8jet endnu.Denne sk\u00e6rm udfyldes live, n\u00e5r du tilf\u00f8jer enheder.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -2211,7 +2211,7 @@ window.NEXUS_LANG = {
     "QR kodunu \u00e7er\u00e7evenin i\u00e7ine hizalay\u0131n.": "Juster QR-koden inde i rammen.", // EN: Align the QR code inside the frame.
     "QR okunamazsa, a\u015fa\u011f\u0131daki manuel ekleme se\u00e7ene\u011fiyle kodu elle girin.": "Hvis QR'en ikke kan l\u00e6ses, skal du indtaste koden manuelt med den manuelle mulighed nedenfor.", // EN: If the QR can't be read, enter the code manually with the manual option below.
     "QR tarama, kurulum kodu ve manuel katalog ile cihazlar\u0131n\u0131 ger\u00e7ek ak\u0131\u015f \u00fczerinden ekleyebilirsin.": "Du kan tilf\u00f8je dine enheder ved automatisk scanning, QR-kode, ops\u00e6tningskode eller det manuelle katalog.", // EN: You can add your devices by automatic scan, QR code, setup code or the manual catalog.
-    "Rahats\u0131z Etme": "Do Not Disturb", // EN: Do Not Disturb
+    "Rahats\u0131z Etme": "Forstyr ikke", // EN: Do Not Disturb
     "Rahats\u0131z Etme Program\u0131": "Forstyr ikke tidsplan", // EN: Do Not Disturb Schedule
     "Rahats\u0131z Etme Takvimi": "Do Not Disturb Schedule", // EN: Do Not Disturb Schedule
     "Rahats\u0131z Etme aktif edilecek": "Forstyr ikke vil v\u00e6re sl\u00e5et til", // EN: Do Not Disturb will be turned on
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Virker p\u00e5 alle NEXUS-enheder", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Alle kompatible enheder", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Administrer alle dine enheder fra \u00e9t sted, med din stemme eller med automatiske scenarier.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Skab et smart lyspanel, der styrer hele hjemmet rum for rum.Inkluder t\u00e6nd/sluk, lysstyrke og farvetemperaturkontrol for hvert rum.Tilf\u00f8j hurtige procenter, der er klar til brug, og alle t\u00e6nd/sluk-handlinger.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Skab et smart lyspanel, der styrer hele hjemmet rum for rum.Inkluder t\u00e6nd/sluk, lysstyrke og farvetemperaturkontrol for hvert rum.Tilf\u00f8j hurtige procenter, der er klar til brug, og alle t\u00e6nd/sluk-handlinger.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Al privatlivsbeskyttelse er sl\u00e5et fra.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Alle kameraer", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Alle d\u00f8re \u00e5bnes", // EN: All doors open
@@ -2504,7 +2504,7 @@ window.NEXUS_LANG = {
     "T\u0131kla ve \u00e7al\u0131\u015ft\u0131r": "Tryk for at k\u00f8re", // EN: Tap to run
     "T\u0131kla ve \u00c7al\u0131\u015ft\u0131r listesine eklendi": "Tilf\u00f8jet til Tap for at k\u00f8re", // EN: Added to Tap to Run
     "U Tipi Kilit": "U-l\u00e5s", // EN: U-Lock
-    "UYGULA": "ANS\u00d8G", // EN: APPLY
+    "UYGULA": "ANVEND", // EN: APPLY
     "Ula\u015f\u0131lam\u0131yor": "Uopn\u00e5elig", // EN: Unreachable
     "Ula\u015f\u0131m ve takip": "Mobilitet og sporing", // EN: Mobility and tracking
     "Uyand\u0131rma Anahtar\u0131": "Wake-up Switch", // EN: Wake-up Switch
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Daglig nulstilling", // EN: Daily reset
     "Monthly allowance used up; resets next month": "M\u00e5nedlig godtg\u00f8relse opbrugt;nulstilles n\u00e6ste m\u00e5ned", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Dagpenge opbrugt;nulstilles i morgen", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Administrer", // EN: Manage
+    "Hesap Oluştur": "Opret konto", // EN: Create Account
+    "Sahneler": "Scener", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "N\u00e6ste betaling p\u00e5 {0} debiteres den {1}.", // EN: Next payment of {0} will be charged on {1}.

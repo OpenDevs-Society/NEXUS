@@ -19,7 +19,7 @@ window.NEXUS_LANG = {
     "Yeni e-posta adresi": "Novo enderezo de correo electr\u00f3nico", // EN: New email address
     "Android": "Android", // EN: Android
     "Add a device first": "Engadir un dispositivo primeiro", // EN: Add a device first
-    "AQI": "ICA", // EN: AQI
+    "AQI": "AQI", // EN: AQI
     "NEXUS+": "NEXUS+", // EN: NEXUS+
     "NEXUS logo": "Logotipo de NEXUS", // EN: NEXUS logo
     "NEXUS AI": "NEXUS AI", // EN: NEXUS AI
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "A t\u00faa conta e datos foron eliminados.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Para eliminar os datos de NEXUS neste dispositivo, con Configuraci\u00f3n \u2192 Pechar sesi\u00f3n \u00e9 suficiente; non hai conta na nube.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "A eliminaci\u00f3n da conta do lado do servidor a\u00ednda non est\u00e1 implementada. Podes pechar sesi\u00f3n por agora.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Activei Non Molestar; ningunha notificaci\u00f3n te molestar\u00e1. [ACCI\u00d3N: ACTIVAR_ND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Activei Non Molestar; ningunha notificación te molestará. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\" p\u00f3dese executar cun s\u00f3 toque desde a tarxeta Tap to Run na pantalla de inicio por agora. Unha vez que NEXUS estea na App Store, poder\u00e1s engadilo directamente a Siri desde esta pantalla.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" e todos os seus axustes ser\u00e1n eliminados permanentemente. \u00bfEst\u00e1s seguro?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% cargado \u2022 Colector baleiro", // EN: 100% charged • Bin empty
@@ -859,18 +859,18 @@ window.NEXUS_LANG = {
     "Ak\u0131ll\u0131 prizler ve enerji t\u00fcketen cihazlar\u0131 tek merkezde topla. Hemen uygulanabilen tasarruf profilleri ve zamanl\u0131 eko aksiyonlar\u0131 olu\u015ftur.": "Xunta enchufes intelixentes e dispositivos consumidores de enerx\u00eda nun s\u00f3 lugar. Crea perf\u00eds de aforro instant\u00e1neos e acci\u00f3ns ecol\u00f3xicas programadas.", // EN: Bring smart plugs and energy-consuming devices together in one place. Create instant saving profiles and scheduled eco actions.
     "Ak\u0131ll\u0131 prizleri ve enerji t\u00fcketen cihazlar\u0131 y\u00f6neten bir enerji tasarruf paneli olu\u015ftur. H\u0131zl\u0131 kapatma, eko profiller, zamanlanm\u0131\u015f tasarruf ve t\u00fcketim \u00f6zetleri ekle.": "Crea un panel de aforro de enerx\u00eda que xestione enchufes intelixentes e dispositivos consumidores de enerx\u00eda. Engade apagado r\u00e1pido, perf\u00eds ecol\u00f3xicos, aforro programado e resumos de uso.\\nDespertador intelixente", // EN: Create an energy saving panel that manages smart plugs and energy-consuming devices. Add quick shut-off, eco profiles, scheduled saving and usage summaries.
     "Ak\u0131ll\u0131 \u00c7alar Saat": "Dobre enchufe intelixente", // EN: Smart Alarm Clock
-    "Ak\u0131ll\u0131 \u00c7iftli Priz": "Dobre enchufe intelixente (BLE+Wi-Fi)", // EN: Smart Double Plug
-    "Ak\u0131ll\u0131 \u00c7iftli Priz (BLE+Wi-Fi)": "Papeleira intelixente", // EN: Smart Double Plug (BLE+Wi-Fi)
-    "Ak\u0131ll\u0131 \u00c7\u00f6p Tenekesi": "Suxesti\u00f3ns intelixentes", // EN: Smart Trash Can
-    "Ak\u0131ll\u0131 \u00d6neriler": "Corda de saltar intelixente", // EN: Smart Suggestions
-    "Ak\u0131ll\u0131 \u0130p Atlama": "Noite 19:00", // EN: Smart Jump Rope
-    "Ak\u015fam 19:00": "Iluminaci\u00f3n nocturna (", // EN: Evening 19:00
-    "Ak\u015fam Ayd\u0131nlatmas\u0131 (": "Cando soa a alarma", // EN: Evening Lighting (
-    "Alarm Tetiklendi\u011finde": "Notificaci\u00f3n de alarma", // EN: When the Alarm Triggers
-    "Alarm bildirimi": "Cando cambia o estado do sistema de alarma", // EN: Alarm notification
-    "Alarm sistemi durumu de\u011fi\u015fti\u011finde": "Activar o sistema de alarma", // EN: When the alarm system status changes
-    "Alarm sistemini kur": "Fallou a exploraci\u00f3n do \u00e1lbum.", // EN: Arm the alarm system
-    "Alb\u00fcm taramas\u0131 ba\u015far\u0131s\u0131z.": "Explorar desde o \u00e1lbum", // EN: Album scan failed.
+    "Ak\u0131ll\u0131 \u00c7iftli Priz": "", // EN: Smart Double Plug
+    "Ak\u0131ll\u0131 \u00c7iftli Priz (BLE+Wi-Fi)": "Dobre enchufe intelixente (BLE+Wi-Fi)", // EN: Smart Double Plug (BLE+Wi-Fi)
+    "Ak\u0131ll\u0131 \u00c7\u00f6p Tenekesi": "Papeleira intelixente", // EN: Smart Trash Can
+    "Ak\u0131ll\u0131 \u00d6neriler": "Suxestións intelixentes", // EN: Smart Suggestions
+    "Ak\u0131ll\u0131 \u0130p Atlama": "Corda de saltar intelixente", // EN: Smart Jump Rope
+    "Ak\u015fam 19:00": "Noite 19:00", // EN: Evening 19:00
+    "Ak\u015fam Ayd\u0131nlatmas\u0131 (": "", // EN: Evening Lighting (
+    "Alarm Tetiklendi\u011finde": "Cando soa a alarma", // EN: When the Alarm Triggers
+    "Alarm bildirimi": "Notificación de alarma", // EN: Alarm notification
+    "Alarm sistemi durumu de\u011fi\u015fti\u011finde": "Cando cambia o estado do sistema de alarma", // EN: When the alarm system status changes
+    "Alarm sistemini kur": "Activar o sistema de alarma", // EN: Arm the alarm system
+    "Alb\u00fcm taramas\u0131 ba\u015far\u0131s\u0131z.": "Fallou a exploración do álbum.", // EN: Album scan failed.
     "Alt a\u011f \u00f6n eki": "Prefixo de subrede", // EN: Subnet prefix
     "Alt a\u011f \u00f6neki ge\u00e7ersiz. \u00d6rnek: 192.168.1": "Prefixo de subrede inv\u00e1lido. Exemplo: 192.168.1", // EN: Invalid subnet prefix. Example: 192.168.1
     "Alttan Is\u0131tmal\u0131 Masa": "Mesa calefactada", // EN: Heated Table
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Abrir API JSON", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Enchufes, rel\u00e9s e bombillas con firmware de c\u00f3digo aberto", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Tema claro activado", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Cambiouse ao tema claro. [ACCI\u00d3N: ACTIVAR_MODO_CLARO]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Cambiouse ao tema claro. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Encendido \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Encendido \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Encendido \u00b7 Volumen %", // EN: On · Volume %
@@ -1383,7 +1383,7 @@ window.NEXUS_LANG = {
     "Evden \u00c7\u0131k\u0131\u015f\u0131 Tamamla": "Rematar de Sair de Casa", // EN: Finish Leaving Home
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilit durumunu ve enerji ayarlar\u0131n\u0131 tek ekranda g\u00f6steren bir \u00e7\u0131k\u0131\u015f kontrol\u00fc uygulamas\u0131 olu\u015ftur. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme butonlar\u0131 ekle.": "Crea unha aplicaci\u00f3n de comprobaci\u00f3n ao sa\u00edr de casa que mostre os dispositivos deixados acesos, o estado das pechaduras e a configuraci\u00f3n de enerx\u00eda nunha soa pantalla. Engade bot\u00f3ns de apagado r\u00e1pido e activaci\u00f3n de seguridade.", // EN: Create a leaving-home check app that shows devices left on, lock status and energy settings on one screen. Add quick shut-off and security activation buttons.
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ak\u0131\u015fta kontrol edin.": "Comproba os dispositivos acesos, pechaduras e estado da enerx\u00eda nun \u00fanico fluxo ao sa\u00edr de casa.", // EN: Check devices left on, locks and energy status in one flow when leaving home.
-    "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ekranda g\u00f6ster.": "Mostra os dispositivos acendidos, cerraduras e estado enerx\u00e9tico nunha soa pantalla ao sa\u00edr de casa. Vexa luces, enchufes, aire acondicionado e configuraci\u00f3ns de seguridade acesas antes de sa\u00edr de casa, nun panel. Reune pasos r\u00e1pidos de apagado e activaci\u00f3n de seguridade nun fluxo. Fai a revisi\u00f3n final antes de sa\u00edr. Apaga as luces automaticamente despois de sa\u00edr de casa. Apaga as luces automaticamente despois de sa\u00edr de casa. Apaga as luces automaticamente despois de sa\u00edr e ac\u00e9ndelas cando regreses. Apaga o aire acondicionado automaticamente cando non hai ningu\u00e9n en casa e evita o consumo innecesario. Corta automaticamente a enerx\u00eda dos dispositivos en espera \u00e1 hora que escollas pola noite. Ao sa\u00edr de casa. Apaga o enchufe ao sa\u00edr de casa. Sa\u00edr de casa. Estou en casa. Benvido a casa. Cando chegues a casa ou saias.", // EN: Show devices left on, locks and energy status on one screen when leaving home.
+    "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ekranda g\u00f6ster.": "", // EN: Show devices left on, locks and energy status on one screen when leaving home.
     "Evden \u00e7\u0131kmadan \u00f6nce a\u00e7\u0131k kalan \u0131\u015f\u0131k, priz, klima ve g\u00fcvenlik ayarlar\u0131n\u0131 tek panelde g\u00f6r. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme ad\u0131mlar\u0131n\u0131 tek ak\u0131\u015fa topla.": "Mira nun s\u00f3 panel as luces, os enchufes, os aires acondicionados e os axustes de seguranza que quedan acesos antes de sa\u00edr de casa. Re\u00fane os pasos de apagado r\u00e1pido e activaci\u00f3n da seguranza nun s\u00f3 fluxo.", // EN: See lights, plugs, ACs and security settings left on before leaving home, on one panel. Gather quick shut-off and security activation steps into one flow.
     "Evden \u00e7\u0131kmadan \u00f6nce son kontrolleri yapal\u0131m.": "Fagamos as \u00faltimas comprobaci\u00f3ns antes de que saias.", // EN: Let's do the final checks before you leave.
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otom...": "Apaga as luces automaticamente despois de sa...", // EN: Turn off the lights automatically after leav...
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Notificaci\u00f3ns de movemento desactivadas", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Sensores de movemento", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Lucindo xenial", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "\u00a1Gran idea! Creei un escenario intelixente executable cos teus detalles e engadino \u00e1 lista. D\u00e1 un vistazo a continuaci\u00f3n! [ACCI\u00d3N: CREAR_ESCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "\u00a1Gran idea! Constru\u00edn un novo escenario intelixente a partir dos teus detalles e engadino \u00e1 pestana \"Tocar para Executar\". Bota un ollo abaixo! [ACCI\u00d3N: CREAR_ESCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "¡Gran idea! Creei un escenario intelixente executable cos teus detalles e engadino á lista. Dá un vistazo a continuación! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "¡Gran idea! Construín un novo escenario intelixente a partir dos teus detalles e engadino á pestana \"Tocar para Executar\". Bota un ollo abaixo! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Balanza de coci\u00f1a de precisi\u00f3n", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Informe de erros", // EN: Bug Report
     "Hava": "Aire", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Comezar", // EN: Get Started
     "Hemen Ba\u015flat": "Comezar agora", // EN: Start Now
     "Hemen devreye girsin": "Comezar de inmediato", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Activando o tema escuro agora, m\u00e1is f\u00e1cil para os teus ollos. [ACCI\u00d3N: ACTIVAR_MODO_ESCURAS]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Activando o tema escuro agora, máis fácil para os teus ollos. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Non alimentado a\u00ednda", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Sen dispositivos a\u00ednda", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Non se engadiu ning\u00fan dispositivo de iluminaci\u00f3n. Esta pantalla se actualiza en tempo real a medida que engades dispositivos.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1968,7 +1968,7 @@ window.NEXUS_LANG = {
     "Misafir WiFi": "Wi-Fi para convidados", // EN: Guest Wi-Fi
     "Misafir a\u011f\u0131 ayarlan\u0131nca burada g\u00f6r\u00fcn\u00fcr.": "Aparecer\u00e1 aqu\u00ed unha vez configurada a rede de convidados.", // EN: It will appear here once the guest network is set up.
     "Misafir geldi\u011fi anda giri\u015f, ayd\u0131nlatma ve ortak alan cihazlar\u0131n\u0131 haz\u0131rlayan bir misafir modu uygulamas\u0131 olu\u015ftur. Kar\u015f\u0131lama \u0131\u015f\u0131\u011f\u0131, sessiz bildirim ve misafir eri\u015fim ad\u0131mlar\u0131 olsun.": "Crear unha aplicaci\u00f3n en modo de convidado que prepare a entrada, a iluminaci\u00f3n e os dispositivos das \u00e1reas compartidas en canto cheguen os convidados. Incl\u00fae unha luz de benvida, notificaci\u00f3ns silenciosas e pasos de acceso para convidados.", // EN: Create a guest mode app that prepares the entrance, lighting and shared-area devices as soon as guests arrive. Include a welcome light, quiet notifications and guest access steps.
-    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "Configuraci\u00f3n de luz, acceso e ambiente para usar tan pronto como cheguen os invitados. Prepara a entrada, a iluminaci\u00f3n, as \u00e1reas compartidas e os dispositivos de entretemento desde un s\u00f3 panel antes de que cheguen os invitados. Crea un fluxo de benvida relaxado pero seguro na casa. Modo invitado Modo invitado non configurado Temperatura da habitaci\u00f3n de invitados fixada en 22 graos Prepara a t\u00faa casa cun s\u00f3 toque antes de que cheguen os invitados. Modo Roxo L\u00e1mpara de vela Coci\u00f1a Eletrodom\u00e9sticos da coci\u00f1a Neces\u00edtase ventilaci\u00f3n na coci\u00f1a C\u00e1mara da coci\u00f1a Vent\u00e1 da coci\u00f1a Procesador de alimentos Comprobar os electrodom\u00e9sticos da coci\u00f1a Prepara os dispositivos de coci\u00f1a axeitados cun s\u00f3 toque. Coci\u00f1a, Sala de estar, Recibidor Excelente Iniciar m\u00fasica Servizo de m\u00fasica HUMIDADE NEXUS - Protecci\u00f3n AI NEXUS - App intelixente NEXUS - Notificaci\u00f3ns instant\u00e1neas NEXUS - Asistente NEXUS - Configuraci\u00f3n NEXUS - Mestre de iluminaci\u00f3n NEXUS - Dispositivo NEXUS - Engadir dispositivo", // EN: Light, access and ambience settings to use as soon as guests arrive.
+    "Misafir geldi\u011fi anda kullan\u0131lacak \u0131\u015f\u0131k, eri\u015fim ve ortam ayarlar\u0131.": "", // EN: Light, access and ambience settings to use as soon as guests arrive.
     "Misafir gelmeden \u00f6nce giri\u015f, ayd\u0131nlatma, ortak alan ve e\u011flence cihazlar\u0131n\u0131 tek panelde haz\u0131rla. Ev i\u00e7inde rahat ama g\u00fcvenli bir kar\u015f\u0131lama ak\u0131\u015f\u0131 olu\u015ftur.": "Prepara a entrada, a iluminaci\u00f3n, as zonas com\u00fans e os dispositivos de entretemento nun s\u00f3 panel antes de que cheguen os convidados. Crea un fluxo de benvida relaxado pero seguro na casa.", // EN: Prepare the entrance, lighting, shared areas and entertainment devices on one panel before guests arrive. Create a relaxed but secure welcome flow at home.
     "Misafir modu": "Modo convidados", // EN: Guest mode
     "Misafir modu ayarlanmad\u0131": "Modo convidados sen configurar", // EN: Guest mode not set up
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Funciona en todos os dispositivos NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Todos os dispositivos compatibles", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Xestiona todos os teus dispositivos desde un s\u00f3 lugar, coa t\u00faa voz ou con escenarios autom\u00e1ticos.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Crea un panel de iluminaci\u00f3n intelixente que controle toda a casa habitaci\u00f3n por habitaci\u00f3n. Incl\u00fae controis de acendido/apagado, brillo e temperatura de cor para cada habitaci\u00f3n. Engade porcentaxes r\u00e1pidas listas para usar e acci\u00f3ns de todo acendido/todo apagado.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Crea un panel de iluminaci\u00f3n intelixente que controle toda a casa habitaci\u00f3n por habitaci\u00f3n. Incl\u00fae controis de acendido/apagado, brillo e temperatura de cor para cada habitaci\u00f3n. Engade porcentaxes r\u00e1pidas listas para usar e acci\u00f3ns de todo acendido/todo apagado.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Todas as protecci\u00f3ns de privacidade est\u00e1n desactivadas.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Todas as c\u00e1maras", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Todas as portas abertas", // EN: All doors open
@@ -2604,27 +2604,27 @@ window.NEXUS_LANG = {
     "\"Eylem Ekle\" \u203a \"URL'leri A\u00e7\" eylemini se\u00e7 ve kopyalad\u0131\u011f\u0131n ba\u011flant\u0131y\u0131 yap\u0131\u015ft\u0131r.": "Escoller \u201cEngadir acci\u00f3n\u201d \u203a \u201cAbrir URLs\u201d e pegar o enlace que copiaste.", // EN: Choose "Add Action" › "Open URLs" and paste the link you copied.
     "Kestirmeler uygulamas\u0131n\u0131 a\u00e7": "Abrir a aplicaci\u00f3n Atallos", // EN: Open the Shortcuts app
     "Cihazlar\u0131na uyan haz\u0131r otomasyonlardan birini tek dokunu\u015fla ekle.": "Engade unha automatizaci\u00f3n predefinida que se axeite aos teus dispositivos cun s\u00f3 toque.", // EN: Add a ready-made automation that fits your devices with one tap.
-    "Belirli bir saatte; her g\u00fcn, hafta i\u00e7i ya da hafta sonu": "A unha hora determinada; todos os d\u00edas, os d\u00edas laborables ou os fins de semana", // EN: At a set time; every day, on weekdays or at weekends
-    "G\u00fcn Do\u011fumu / Bat\u0131m\u0131": "Nun horario establecido; todos os d\u00edas, en d\u00edas laborais ou nos fins de semana", // EN: Sunrise / Sunset
-    "Ev konumuna g\u00f6re g\u00fcne\u015f do\u011farken ya da batarken": "Amencer / Anoitecer", // EN: At sunrise or sunset for your home location
-    "Cihaz ve Sens\u00f6r": "Ao amencer ou anoitecer na localizaci\u00f3n do teu fogar", // EN: Devices & Sensors
-    "Hareket Alg\u0131land\u0131\u011f\u0131nda": "Dispositivos e Sensores", // EN: When Motion Is Detected
-    "Hareket sens\u00f6r\u00fc bir hareket alg\u0131lad\u0131\u011f\u0131nda": "Cando se detecta movemento", // EN: When a motion sensor detects movement
-    "Kap\u0131 veya Pencere A\u00e7\u0131ld\u0131\u011f\u0131nda": "Cando un sensor de movemento detecta movemento", // EN: When a Door or Window Opens
-    "Kap\u0131/pencere sens\u00f6r\u00fc a\u00e7\u0131ld\u0131\u011f\u0131nda": "Cando se abre unha porta ou fiestra", // EN: When a door/window sensor opens
-    "Duman, su bask\u0131n\u0131 ya da gaz sens\u00f6r\u00fc uyard\u0131\u011f\u0131nda": "Cando un sensor de porta/fiestra se abre", // EN: When a smoke, flood or gas sensor raises an alarm
-    "Cihaz ve sens\u00f6r tetikleyicileri, uygun bir cihaz ekleyince burada g\u00f6r\u00fcn\u00fcr.": "Cando un sensor de fume, inundaci\u00f3n ou gas emite unha alarma", // EN: Device and sensor triggers appear here once you add a suitable device.
-    "Ev ve \u00c7evre": "Os disparadores de dispositivos e sensores aparecen aqu\u00ed unha vez que engades un dispositivo axeitado.", // EN: Home & Surroundings
-    "S\u0131cakl\u0131k, r\u00fczg\u00e2r ya da ya\u011f\u0131\u015f bir e\u015fi\u011fi ge\u00e7ti\u011finde": "Fogares e contornos", // EN: When temperature, wind or rain passes a threshold
-    "T\u00fcm \u0131\u015f\u0131klar\u0131 a\u00e7": "Cando a temperatura, vento ou choiva supera un l\u00edmite", // EN: Turn on all lights
-    "Ak\u015fam yeme\u011fi": "Acender todas as luces", // EN: Dinner
-    "Perdeleri a\u00e7": "Cea", // EN: Open the curtains
-    "Kap\u0131lar\u0131 kilitle": "Abrir as cortinas", // EN: Lock the doors
-    "B\u00fct\u00fcn \u0131\u015f\u0131klar\u0131 tam parlakl\u0131kta a\u00e7ar.": "Pechar as portas", // EN: Turns on every light at full brightness.
-    "B\u00fct\u00fcn \u0131\u015f\u0131klar\u0131 kapat\u0131r.": "Acende todas as luces ao m\u00e1ximo brillo.", // EN: Turns off every light.
-    "I\u015f\u0131klar\u0131 tam parlakl\u0131kta, g\u00fcn \u0131\u015f\u0131\u011f\u0131 tonunda a\u00e7ar.": "Apaga todas as luces.", // EN: Turns lights on at full brightness in a daylight tone.
-    "I\u015f\u0131klar\u0131 %85 n\u00f6tr tona getirir, TV'yi kapat\u0131r.": "Acende as luces ao m\u00e1ximo brillo cun ton di\u00farno.", // EN: Sets lights to 85% in a neutral tone and turns off the TV.
-    "I\u015f\u0131klar\u0131 %40 s\u0131cak tona getirir.": "Ajusta as luces ao 85% cun ton neutro e apaga a TV.", // EN: Sets lights to 40% in a warm tone.
+    "Belirli bir saatte; her g\u00fcn, hafta i\u00e7i ya da hafta sonu": "Nun horario establecido; todos os días, en días laborais ou nos fins de semana", // EN: At a set time; every day, on weekdays or at weekends
+    "G\u00fcn Do\u011fumu / Bat\u0131m\u0131": "Amencer / Anoitecer", // EN: Sunrise / Sunset
+    "Ev konumuna g\u00f6re g\u00fcne\u015f do\u011farken ya da batarken": "Ao amencer ou anoitecer na localización do teu fogar", // EN: At sunrise or sunset for your home location
+    "Cihaz ve Sens\u00f6r": "Dispositivos e Sensores", // EN: Devices & Sensors
+    "Hareket Alg\u0131land\u0131\u011f\u0131nda": "Cando se detecta movemento", // EN: When Motion Is Detected
+    "Hareket sens\u00f6r\u00fc bir hareket alg\u0131lad\u0131\u011f\u0131nda": "Cando un sensor de movemento detecta movemento", // EN: When a motion sensor detects movement
+    "Kap\u0131 veya Pencere A\u00e7\u0131ld\u0131\u011f\u0131nda": "Cando se abre unha porta ou fiestra", // EN: When a Door or Window Opens
+    "Kap\u0131/pencere sens\u00f6r\u00fc a\u00e7\u0131ld\u0131\u011f\u0131nda": "Cando un sensor de porta/fiestra se abre", // EN: When a door/window sensor opens
+    "Duman, su bask\u0131n\u0131 ya da gaz sens\u00f6r\u00fc uyard\u0131\u011f\u0131nda": "Cando un sensor de fume, inundación ou gas emite unha alarma", // EN: When a smoke, flood or gas sensor raises an alarm
+    "Cihaz ve sens\u00f6r tetikleyicileri, uygun bir cihaz ekleyince burada g\u00f6r\u00fcn\u00fcr.": "Os disparadores de dispositivos e sensores aparecen aquí unha vez que engades un dispositivo axeitado.", // EN: Device and sensor triggers appear here once you add a suitable device.
+    "Ev ve \u00c7evre": "Fogares e contornos", // EN: Home & Surroundings
+    "S\u0131cakl\u0131k, r\u00fczg\u00e2r ya da ya\u011f\u0131\u015f bir e\u015fi\u011fi ge\u00e7ti\u011finde": "Cando a temperatura, vento ou choiva supera un límite", // EN: When temperature, wind or rain passes a threshold
+    "T\u00fcm \u0131\u015f\u0131klar\u0131 a\u00e7": "Acender todas as luces", // EN: Turn on all lights
+    "Ak\u015fam yeme\u011fi": "Cea", // EN: Dinner
+    "Perdeleri a\u00e7": "Abrir as cortinas", // EN: Open the curtains
+    "Kap\u0131lar\u0131 kilitle": "Pechar as portas", // EN: Lock the doors
+    "B\u00fct\u00fcn \u0131\u015f\u0131klar\u0131 tam parlakl\u0131kta a\u00e7ar.": "Acende todas as luces ao máximo brillo.", // EN: Turns on every light at full brightness.
+    "B\u00fct\u00fcn \u0131\u015f\u0131klar\u0131 kapat\u0131r.": "Apaga todas as luces.", // EN: Turns off every light.
+    "I\u015f\u0131klar\u0131 tam parlakl\u0131kta, g\u00fcn \u0131\u015f\u0131\u011f\u0131 tonunda a\u00e7ar.": "", // EN: Turns lights on at full brightness in a daylight tone.
+    "I\u015f\u0131klar\u0131 %85 n\u00f6tr tona getirir, TV'yi kapat\u0131r.": "", // EN: Sets lights to 85% in a neutral tone and turns off the TV.
+    "I\u015f\u0131klar\u0131 %40 s\u0131cak tona getirir.": "", // EN: Sets lights to 40% in a warm tone.
     "Her ak\u015fam 19:30": "Todas as noites 19:30", // EN: Every evening 19:30
     "Klimay\u0131 a\u00e7\u0131p 20\u00b0'ye, termostat\u0131 20\u00b0'ye ayarlar.": "Acende o aire acondicionado a 20\u00b0 e axusta o termostato a 20\u00b0.", // EN: Turns the AC on at 20° and sets the thermostat to 20°.
     "Termostat\u0131 24\u00b0 konfor ayar\u0131na getirir.": "Axusta o termostato a un axuste de confort de 24\u00b0.", // EN: Sets the thermostat to a 24° comfort setting.
@@ -3064,7 +3064,7 @@ window.NEXUS_LANG = {
     "G\u00fcvenlik modu D\u0131\u015far\u0131da olunca": "Cando o modo de seguridade est\u00e1 en F\u00f3ra", // EN: When security mode is Away
     "G\u00fcvenlik modu Gece olunca": "Cando o modo de seguridade est\u00e1 en Noite", // EN: When security mode is Night
     "G\u00fcvenlik modu (Evde/D\u0131\u015far\u0131da/Gece) de\u011fi\u015fti\u011finde": "Cando o modo de seguridade (Na casa/F\u00f3ra/Noite) cambia", // EN: When the security mode (At home/Away/Night) changes
-    "Yaln\u0131zca NEXUS modunu de\u011fi\u015ftirir; cihazlara dokunmaz.": "S\u00f3 cambia o modo NEXUS; non toca os dispositivos. Funciona cando cambia o modo (mentres a aplicaci\u00f3n est\u00e1 aberta). O modo \u00e9 un interruptor dentro de NEXUS; non est\u00e1 conectado a un panel de alarma real e non bloquea os dispositivos por si mesmo. Modo actual: non establecido A activaci\u00f3n por localizaci\u00f3n a\u00ednda non se admite, polo que non se pode gardar. Tipos compatibles: Temporizador, Clima, Estado do Dispositivo, Modo de Seguridade e Cando se activa a alarma (sensor). Enderezo de Acceso Remoto Se accedes a un dispositivo ou concentrador desde outro enderezo estando f\u00f3ra de casa (VPN ou reenv\u00edo de porto), ese enderezo intentarase cando o enderezo local non responda. S\u00f3 se almacena neste dispositivo. Primeiro engade un dispositivo; despois podes darlle un enderezo remoto. Ao chegar a casa Ao sa\u00edr de casa A activaci\u00f3n por localizaci\u00f3n s\u00f3 funciona na aplicaci\u00f3n m\u00f3bil; non se pode configurar neste dispositivo.", // EN: Only changes the NEXUS mode; it does not touch devices.
+    "Yaln\u0131zca NEXUS modunu de\u011fi\u015ftirir; cihazlara dokunmaz.": "", // EN: Only changes the NEXUS mode; it does not touch devices.
     "Mod de\u011fi\u015fince \u00e7al\u0131\u015f\u0131r (uygulama a\u00e7\u0131kken). Bu mod NEXUS i\u00e7inde bir anahtard\u0131r; ger\u00e7ek bir alarm paneline ba\u011flanmaz ve cihazlar\u0131 kendili\u011finden kilitlemez.": "Exec\u00fatase cando cambia o modo (mentres a aplicaci\u00f3n est\u00e1 aberta). O modo \u00e9 un interruptor dentro de NEXUS; non est\u00e1 conectado a un panel de alarma real e non bloquea dispositivos por si mesmo.", // EN: Runs when the mode changes (while the app is open). The mode is a switch inside NEXUS; it is not connected to a real alarm panel and does not lock devices by itself.
     "\u015eimdiki mod:": "Modo actual:", // EN: Current mode:
     "se\u00e7ilmemi\u015f": "sen definir", // EN: not set
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Reinicio diario", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Cantidade mensual usada; rein\u00edciase o pr\u00f3ximo mes", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Cantidade diaria usada; rein\u00edciase ma\u00f1\u00e1", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Xestionar", // EN: Manage
+    "Hesap Oluştur": "Crear conta", // EN: Create Account
+    "Sahneler": "Escenas", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

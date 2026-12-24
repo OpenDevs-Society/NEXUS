@@ -2,6 +2,8 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Press back again to exit": "Натисніть «Назад» ще раз, щоб вийти", // EN: Press back again to exit
+    "Otomatik tetikleyici olarak kullan.": "Використовуйте як автоматичний тригер.", // EN: Use it as an automatic trigger.
     "Serinlet": "Охолодити", // EN: Cool down
     "Işık": "Світло", // EN: Light
     "Kilit": "Замок", // EN: Lock
@@ -675,7 +677,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "\u0412\u0430\u0448 \u043e\u0431\u043b\u0456\u043a\u043e\u0432\u0438\u0439 \u0437\u0430\u043f\u0438\u0441 \u0456 \u0434\u0430\u043d\u0456 \u0432\u0438\u0434\u0430\u043b\u0435\u043d\u043e.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "\u0429\u043e\u0431 \u0432\u0438\u0434\u0430\u043b\u0438\u0442\u0438 \u0434\u0430\u043d\u0456 NEXUS \u043d\u0430 \u0446\u044c\u043e\u043c\u0443 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457, \u0434\u043e\u0441\u0442\u0430\u0442\u043d\u044c\u043e \u0432\u0438\u0431\u0440\u0430\u0442\u0438 \u041d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u2192 \u0412\u0438\u0439\u0442\u0438;\u0445\u043c\u0430\u0440\u043d\u043e\u0433\u043e \u043e\u0431\u043b\u0456\u043a\u043e\u0432\u043e\u0433\u043e \u0437\u0430\u043f\u0438\u0441\u0443 \u043d\u0435\u043c\u0430\u0454.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "\u0412\u0438\u0434\u0430\u043b\u0435\u043d\u043d\u044f \u043e\u0431\u043b\u0456\u043a\u043e\u0432\u043e\u0433\u043e \u0437\u0430\u043f\u0438\u0441\u0443 \u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0456 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0449\u0435 \u043d\u0435 \u0440\u043e\u0437\u0433\u043e\u0440\u043d\u0443\u0442\u043e.\u0412\u0438 \u043c\u043e\u0436\u0435\u0442\u0435 \u043f\u043e\u043a\u0438 \u0449\u043e \u0432\u0438\u0439\u0442\u0438.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "!\u042f \u0432\u0432\u0456\u043c\u043a\u043d\u0443\u0432 \u0440\u0435\u0436\u0438\u043c \u00ab\u041d\u0435 \u0442\u0443\u0440\u0431\u0443\u0432\u0430\u0442\u0438\u00bb;\u0436\u043e\u0434\u043d\u0456 \u0441\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u043d\u044f \u0432\u0430\u0441 \u043d\u0435 \u0442\u0443\u0440\u0431\u0443\u0432\u0430\u0442\u0438\u043c\u0443\u0442\u044c.[\u0414\u0406\u042f: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "!Я ввімкнув режим «Не турбувати»;жодні сповіщення вас не турбуватимуть. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\" \u0421\u0446\u0435\u043d\u0430\u0440\u0456\u0439 \u043f\u043e\u043a\u0438 \u0449\u043e \u043c\u043e\u0436\u043d\u0430 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0438 \u043e\u0434\u043d\u0438\u043c \u0434\u043e\u0442\u0438\u043a\u043e\u043c \u0456\u0437 \u043a\u0430\u0440\u0442\u043a\u0438 \"\u0422\u043e\u0440\u043a\u043d\u0456\u0442\u044c\u0441\u044f, \u0449\u043e\u0431 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0438\" \u043d\u0430 \u0433\u043e\u043b\u043e\u0432\u043d\u043e\u043c\u0443 \u0435\u043a\u0440\u0430\u043d\u0456. \u0429\u043e\u0439\u043d\u043e NEXUS \u0437\u2019\u044f\u0432\u0438\u0442\u044c\u0441\u044f \u0432 App Store, \u0432\u0438 \u0437\u043c\u043e\u0436\u0435\u0442\u0435 \u0434\u043e\u0434\u0430\u0442\u0438 \u0439\u043e\u0433\u043e \u0434\u043e Siri \u043f\u0440\u044f\u043c\u043e \u0437 \u0446\u044c\u043e\u0433\u043e \u0435\u043a\u0440\u0430\u043d\u0430.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\", \u0456 \u0432\u0441\u0456 \u0439\u043e\u0433\u043e \u043d\u0430\u043b\u0430\u0448\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0431\u0443\u0434\u0435 \u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u043e \u0432\u0438\u0434\u0430\u043b\u0435\u043d\u043e.\u0412\u0438 \u0432\u043f\u0435\u0432\u043d\u0435\u043d\u0456?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "\u0417\u0430\u0440\u044f\u0434\u0436\u0435\u043d\u043e \u043d\u0430 100% \u2022 \u041a\u043e\u0448\u0438\u043a \u043f\u043e\u0440\u043e\u0436\u043d\u0456\u0439", // EN: 100% charged • Bin empty
@@ -951,7 +953,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "\u0412\u0438\u043b\u043a\u0438, \u0440\u0435\u043b\u0435 \u0442\u0430 \u043b\u0430\u043c\u043f\u043e\u0447\u043a\u0438 \u0437 \u043f\u0440\u043e\u0448\u0438\u0432\u043a\u043e\u044e \u0437 \u0432\u0456\u0434\u043a\u0440\u0438\u0442\u0438\u043c \u043a\u043e\u0434\u043e\u043c", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "\u0421\u0432\u0456\u0442\u043b\u0443 \u0442\u0435\u043c\u0443 \u0432\u0432\u0456\u043c\u043a\u043d\u0435\u043d\u043e", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "\u041f\u0435\u0440\u0435\u0439\u0448\u043e\u0432 \u043d\u0430 \u0441\u0432\u0456\u0442\u043b\u0443 \u0442\u0435\u043c\u0443.[\u0414\u0406\u042f: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Перейшов на світлу тему. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "\u0423\u0432\u0456\u043c\u043a\u043d\u0435\u043d\u043e \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "\u0423\u0432\u0456\u043c\u043a\u043d\u0435\u043d\u043e \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "\u0423\u0432\u0456\u043c\u043a\u043d\u0435\u043d\u043e \u00b7 \u0413\u0443\u0447\u043d\u0456\u0441\u0442\u044c %", // EN: On · Volume %
@@ -1289,7 +1291,7 @@ window.NEXUS_LANG = {
     "Egzersiz Tekerle\u011fi": "\u0422\u0440\u0435\u043d\u0430\u0436\u0435\u0440\u043d\u0435 \u043a\u043e\u043b\u0435\u0441\u043e", // EN: Exercise Wheel
     "Egzersiz ve Sa\u011fl\u0131k": "\u0424\u0456\u0442\u043d\u0435\u0441 \u0456 \u0437\u0434\u043e\u0440\u043e\u0432'\u044f", // EN: Fitness and Health
     "Ek ekle": "\u0414\u043e\u0434\u0430\u0439\u0442\u0435 \u0432\u043a\u043b\u0430\u0434\u0435\u043d\u043d\u044f", // EN: Add attachment
-    "Ekle": "\u0434\u043e\u0434\u0430\u0442\u0438", // EN: Add
+    "Ekle": "Додати", // EN: Add
     "Ekle se\u00e7enekleri": "\u0412\u0430\u0440\u0456\u0430\u043d\u0442\u0438 \u043a\u0440\u0456\u043f\u043b\u0435\u043d\u043d\u044f", // EN: Attachment options
     "Eklendi. Ana sayfadan y\u00f6netebilirsin.": "\u0414\u043e\u0434\u0430\u043d\u043e.\u0412\u0438 \u043c\u043e\u0436\u0435\u0442\u0435 \u043a\u0435\u0440\u0443\u0432\u0430\u0442\u0438 \u043d\u0435\u044e \u0437 \u0434\u043e\u043c\u0443.", // EN: Added. You can manage it from Home.
     "Eklenen ayd\u0131nlatma cihazlar\u0131 i\u00e7in": "\u0414\u043b\u044f \u043f\u0440\u0438\u0441\u0442\u0430\u0432\u043d\u0438\u0445 \u043e\u0441\u0432\u0456\u0442\u043b\u044e\u0432\u0430\u043b\u044c\u043d\u0438\u0445 \u043f\u0440\u0438\u043b\u0430\u0434\u0456\u0432", // EN: For the added lighting devices
@@ -1333,7 +1335,7 @@ window.NEXUS_LANG = {
     "Eri\u015fim jetonunu yap\u0131\u015ft\u0131r.": "Paste the access token.", // EN: Paste the access token.
     "Etkilenecek Cihazlar": "\u0423\u0440\u0430\u0436\u0435\u043d\u0456 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457", // EN: Devices Affected
     "Etkinle\u015ftirmek i\u00e7in \u00f6nce": "\u0429\u043e\u0431 \u0443\u0432\u0456\u043c\u043a\u043d\u0443\u0442\u0438 \u0439\u043e\u0433\u043e, \u0441\u043f\u043e\u0447\u0430\u0442\u043a\u0443", // EN: To turn it on, first
-    "Ev": "\u0434\u043e\u0434\u043e\u043c\u0443", // EN: Home
+    "Ev": "Головна", // EN: Home
     "Ev Aletleri": "Home Appliances", // EN: Home Appliances
     "Ev Ayar\u0131": "Home Setting", // EN: Home Setting
     "Ev Davet Kodu": "Home Invite Code", // EN: Home Invite Code
@@ -1586,8 +1588,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "\u0421\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u043d\u044f \u043f\u0440\u043e \u0440\u0443\u0445 \u0432\u0438\u043c\u043a\u043d\u0435\u043d\u043e", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "\u0414\u0430\u0442\u0447\u0438\u043a\u0438 \u0440\u0443\u0445\u0443", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "\u0412\u0438\u0433\u043b\u044f\u0434\u0430\u0454 \u0447\u0443\u0434\u043e\u0432\u043e", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "\u0427\u0443\u0434\u043e\u0432\u0430 \u0456\u0434\u0435\u044f!\u042f \u0441\u0442\u0432\u043e\u0440\u0438\u0432 \u043f\u0440\u0438\u0434\u0430\u0442\u043d\u0438\u0439 \u0434\u043b\u044f \u0432\u0438\u043a\u043e\u043d\u0430\u043d\u043d\u044f \u0440\u043e\u0437\u0443\u043c\u043d\u0438\u0439 \u0441\u0446\u0435\u043d\u0430\u0440\u0456\u0439 \u0456\u0437 \u0432\u0430\u0448\u0438\u0445 \u0434\u0430\u043d\u0438\u0445 \u0456 \u0434\u043e\u0434\u0430\u0432 \u0439\u043e\u0433\u043e \u0434\u043e \u0441\u043f\u0438\u0441\u043a\u0443.\u041f\u043e\u0434\u0438\u0432\u0456\u0442\u044c\u0441\u044f \u043d\u0438\u0436\u0447\u0435![\u0414\u0406\u042f: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "\u0427\u0443\u0434\u043e\u0432\u0430 \u0456\u0434\u0435\u044f!\u042f \u0441\u0442\u0432\u043e\u0440\u0438\u0432 \u043d\u043e\u0432\u0438\u0439 \u0440\u043e\u0437\u0443\u043c\u043d\u0438\u0439 \u0441\u0446\u0435\u043d\u0430\u0440\u0456\u0439 \u0456\u0437 \u0432\u0430\u0448\u0438\u0445 \u0434\u0430\u043d\u0438\u0445 \u0456 \u0434\u043e\u0434\u0430\u0432 \u0439\u043e\u0433\u043e \u043d\u0430 \u0432\u043a\u043b\u0430\u0434\u043a\u0443 \u00ab\u0422\u043e\u0440\u043a\u043d\u0456\u0442\u044c\u0441\u044f, \u0449\u043e\u0431 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0438\u00bb.\u041f\u043e\u0434\u0438\u0432\u0456\u0442\u044c\u0441\u044f \u043d\u0438\u0436\u0447\u0435![\u0414\u0406\u042f: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Чудова ідея!Я створив придатний для виконання розумний сценарій із ваших даних і додав його до списку.Подивіться нижче! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Чудова ідея!Я створив новий розумний сценарій із ваших даних і додав його на вкладку «Торкніться, щоб запустити».Подивіться нижче! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "\u041f\u0440\u0435\u0446\u0438\u0437\u0456\u0439\u043d\u0456 \u043a\u0443\u0445\u043e\u043d\u043d\u0456 \u0432\u0430\u0433\u0438", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "\u0417\u0432\u0456\u0442 \u043f\u0440\u043e \u043f\u043e\u043c\u0438\u043b\u043a\u0443", // EN: Bug Report
     "Hava": "\u043f\u043e\u0432\u0456\u0442\u0440\u044f", // EN: Air
@@ -1621,7 +1623,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "\u041f\u043e\u0447\u043d\u0456\u0442\u044c \u0440\u043e\u0431\u043e\u0442\u0443", // EN: Get Started
     "Hemen Ba\u015flat": "\u041f\u043e\u0447\u043d\u0456\u0442\u044c \u0437\u0430\u0440\u0430\u0437", // EN: Start Now
     "Hemen devreye girsin": "\u041f\u043e\u0447\u043d\u0456\u0442\u044c \u043d\u0435\u0433\u0430\u0439\u043d\u043e", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "\u0423\u0432\u0456\u043c\u043a\u043d\u0456\u0442\u044c \u0442\u0435\u043c\u043d\u0443 \u0442\u0435\u043c\u0443 \u0437\u0430\u0440\u0430\u0437, \u0449\u043e\u0431 \u0432\u0430\u0448\u0438\u043c \u043e\u0447\u0430\u043c \u0431\u0443\u043b\u043e \u043b\u0435\u0433\u0448\u0435.[\u0414\u0406\u042f: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Увімкніть темну тему зараз, щоб вашим очам було легше. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "\u0429\u0435 \u043d\u0435 \u0433\u043e\u0434\u0443\u0432\u0430\u043b\u0438", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "\u041f\u0440\u0438\u0441\u0442\u0440\u043e\u0457\u0432 \u0449\u0435 \u043d\u0435\u043c\u0430\u0454", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "\u041e\u0441\u0432\u0456\u0442\u043b\u044e\u0432\u0430\u043b\u044c\u043d\u0438\u0445 \u043f\u0440\u0438\u043b\u0430\u0434\u0456\u0432 \u0449\u0435 \u043d\u0435 \u0434\u043e\u0434\u0430\u043d\u043e.\u0426\u0435\u0439 \u0435\u043a\u0440\u0430\u043d \u0437\u0430\u043f\u043e\u0432\u043d\u044e\u0454\u0442\u044c\u0441\u044f \u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u0447\u0430\u0441\u0456, \u043a\u043e\u043b\u0438 \u0432\u0438 \u0434\u043e\u0434\u0430\u0454\u0442\u0435 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1788,7 +1790,7 @@ window.NEXUS_LANG = {
     "Kat\u0131 Meyve Presi ve Blender": "\u0421\u043e\u043a\u043e\u0432\u0438\u0436\u0438\u043c\u0430\u043b\u043a\u0430 \u0456 \u0431\u043b\u0435\u043d\u0434\u0435\u0440", // EN: Juicer and Blender
     "Kaydedildi \u2713": "\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043d\u043e \u2713", // EN: Saved ✓
     "Kaydediliyor\u2026": "\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043d\u043d\u044f\u2026", // EN: Saving…
-    "Kaydet": "\u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438", // EN: Save
+    "Kaydet": "Зберегти", // EN: Save
     "Kaynak": "\u0414\u0436\u0435\u0440\u0435\u043b\u043e", // EN: Source
     "Kay\u0131t Ol": "\u0417\u0430\u0440\u0435\u0454\u0441\u0442\u0440\u0443\u0432\u0430\u0442\u0438\u0441\u044f", // EN: Sign Up
     "Kay\u0131t ba\u015far\u0131s\u0131z": "\u041d\u0435 \u0432\u0434\u0430\u043b\u043e\u0441\u044f \u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438", // EN: Save failed
@@ -2484,7 +2486,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "\u041f\u0440\u0430\u0446\u044e\u0454 \u043d\u0430 \u0432\u0441\u0456\u0445 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044f\u0445 NEXUS", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "\u0423\u0441\u0456 \u0441\u0443\u043c\u0456\u0441\u043d\u0456 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "\u041a\u0435\u0440\u0443\u0439\u0442\u0435 \u0432\u0441\u0456\u043c\u0430 \u0441\u0432\u043e\u0457\u043c\u0438 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044f\u043c\u0438 \u0437 \u043e\u0434\u043d\u043e\u0433\u043e \u043c\u0456\u0441\u0446\u044f \u0437\u0430 \u0434\u043e\u043f\u043e\u043c\u043e\u0433\u043e\u044e \u0433\u043e\u043b\u043e\u0441\u0443 \u0430\u0431\u043e \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0438\u0445 \u0441\u0446\u0435\u043d\u0430\u0440\u0456\u0457\u0432.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "\u0421\u0442\u0432\u043e\u0440\u0456\u0442\u044c \u0456\u043d\u0442\u0435\u043b\u0435\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0443 \u043f\u0430\u043d\u0435\u043b\u044c \u043e\u0441\u0432\u0456\u0442\u043b\u0435\u043d\u043d\u044f, \u044f\u043a\u0430 \u043a\u0435\u0440\u0443\u0432\u0430\u0442\u0438\u043c\u0435 \u043a\u0456\u043c\u043d\u0430\u0442\u043e\u044e \u0437\u0430 \u043a\u0456\u043c\u043d\u0430\u0442\u043e\u044e.\u0423\u0432\u0456\u043c\u043a\u043d\u0456\u0442\u044c/\u0432\u0438\u043c\u043a\u043d\u0456\u0442\u044c, \u044f\u0441\u043a\u0440\u0430\u0432\u0456\u0441\u0442\u044c \u0456 \u043a\u043e\u043b\u0456\u0440\u043d\u0443 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0443 \u0434\u043b\u044f \u043a\u043e\u0436\u043d\u043e\u0457 \u043a\u0456\u043c\u043d\u0430\u0442\u0438.\u0414\u043e\u0434\u0430\u0439\u0442\u0435 \u0433\u043e\u0442\u043e\u0432\u0456 \u0434\u043e \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u044f \u0448\u0432\u0438\u0434\u043a\u0456 \u0432\u0456\u0434\u0441\u043e\u0442\u043a\u0438 \u0442\u0430 \u0432\u0441\u0456 \u0434\u0456\u0457 \u0443\u0432\u0456\u043c\u043a\u043d\u0435\u043d\u043d\u044f/\u0432\u0438\u043c\u043a\u043d\u0435\u043d\u043d\u044f.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "\u0421\u0442\u0432\u043e\u0440\u0456\u0442\u044c \u0456\u043d\u0442\u0435\u043b\u0435\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u0443 \u043f\u0430\u043d\u0435\u043b\u044c \u043e\u0441\u0432\u0456\u0442\u043b\u0435\u043d\u043d\u044f, \u044f\u043a\u0430 \u043a\u0435\u0440\u0443\u0432\u0430\u0442\u0438\u043c\u0435 \u043a\u0456\u043c\u043d\u0430\u0442\u043e\u044e \u0437\u0430 \u043a\u0456\u043c\u043d\u0430\u0442\u043e\u044e.\u0423\u0432\u0456\u043c\u043a\u043d\u0456\u0442\u044c/\u0432\u0438\u043c\u043a\u043d\u0456\u0442\u044c, \u044f\u0441\u043a\u0440\u0430\u0432\u0456\u0441\u0442\u044c \u0456 \u043a\u043e\u043b\u0456\u0440\u043d\u0443 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0443 \u0434\u043b\u044f \u043a\u043e\u0436\u043d\u043e\u0457 \u043a\u0456\u043c\u043d\u0430\u0442\u0438.\u0414\u043e\u0434\u0430\u0439\u0442\u0435 \u0433\u043e\u0442\u043e\u0432\u0456 \u0434\u043e \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u044f \u0448\u0432\u0438\u0434\u043a\u0456 \u0432\u0456\u0434\u0441\u043e\u0442\u043a\u0438 \u0442\u0430 \u0432\u0441\u0456 \u0434\u0456\u0457 \u0443\u0432\u0456\u043c\u043a\u043d\u0435\u043d\u043d\u044f/\u0432\u0438\u043c\u043a\u043d\u0435\u043d\u043d\u044f.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "\u0423\u0441\u0456 \u0437\u0430\u0441\u043e\u0431\u0438 \u0437\u0430\u0445\u0438\u0441\u0442\u0443 \u043a\u043e\u043d\u0444\u0456\u0434\u0435\u043d\u0446\u0456\u0439\u043d\u043e\u0441\u0442\u0456 \u0432\u0438\u043c\u043a\u043d\u0435\u043d\u043e.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "\u0412\u0441\u0456 \u043a\u0430\u043c\u0435\u0440\u0438", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "\u0412\u0441\u0456 \u0434\u0432\u0435\u0440\u0456 \u0432\u0456\u0434\u0447\u0438\u043d\u0435\u043d\u0456", // EN: All doors open
@@ -3225,7 +3227,7 @@ window.NEXUS_LANG = {
     "Home Assistant Duman Dedekt\u00f6r\u00fc": "\u0414\u043e\u043c\u0430\u0448\u043d\u0456\u0439 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a, \u0434\u0435\u0442\u0435\u043a\u0442\u043e\u0440 \u0434\u0438\u043c\u0443", // EN: Home Assistant Smoke Detector
     "Home Assistant Gaz ve CO Dedekt\u00f6r\u00fc": "\u0414\u043e\u043c\u0430\u0448\u043d\u0456\u0439 \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a, \u0434\u0435\u0442\u0435\u043a\u0442\u043e\u0440 \u0433\u0430\u0437\u0443 \u0442\u0430 CO", // EN: Home Assistant Gas & CO Detector
     "Home Assistant Hava Kalitesi Sens\u00f6r\u00fc": "\u0414\u0430\u0442\u0447\u0438\u043a \u044f\u043a\u043e\u0441\u0442\u0456 \u043f\u043e\u0432\u0456\u0442\u0440\u044f \u0434\u043e\u043c\u0430\u0448\u043d\u044c\u043e\u0433\u043e \u043f\u043e\u043c\u0456\u0447\u043d\u0438\u043a\u0430", // EN: Home Assistant Air Quality Sensor
-    "Yerel LAN (3.3 / 3.4, \u015fifreli TCP) \u2014 \u00fccretsiz Tuya IoT hesab\u0131ndan al\u0131nan cihaz kimli\u011fi + yerel anahtarla, masa\u00fcst\u00fc uygulamas\u0131nda; priz, anahtar ve ampuller": "\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u0430 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u0430 \u043c\u0435\u0440\u0435\u0436\u0430 (3.3 / 3.4, \u0437\u0430\u0448\u0438\u0444\u0440\u043e\u0432\u0430\u043d\u0438\u0439 TCP) \u2014 \u0437 \u0456\u0434\u0435\u043d\u0442\u0438\u0444\u0456\u043a\u0430\u0442\u043e\u0440\u043e\u043c \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u044e + \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u0438\u043c \u043a\u043b\u044e\u0447\u0435\u043c \u0437 \u0431\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u043e\u0433\u043e \u043e\u0431\u043b\u0456\u043a\u043e\u0432\u043e\u0433\u043e \u0437\u0430\u043f\u0438\u0441\u0443 Tuya IoT \u0443 \u0434\u043e\u0434\u0430\u0442\u043a\u0443 \u0434\u043b\u044f \u043d\u0430\u0441\u0442\u0456\u043b\u044c\u043d\u043e\u0433\u043e \u041f\u041a;\u0432\u0438\u043b\u043a\u0438, \u0432\u0438\u043c\u0438\u043a\u0430\u0447\u0456 \u0442\u0430 \u043b\u0430\u043c\u043f\u043e\u0447\u043a\u0438", // EN: Local LAN (3.3 / 3.4, encrypted TCP) — with the device ID + local key from a free Tuya IoT account, in the desktop app; plugs, switches and bulbs
+    "Yerel LAN (3.3 / 3.4, \u015fifreli TCP) \u2014 \u00fccretsiz Tuya IoT hesab\u0131ndan al\u0131nan cihaz kimli\u011fi + yerel anahtarla, masa\u00fcst\u00fc uygulamas\u0131nda; priz, anahtar ve ampuller": "Локальна мережа (3.3 / 3.4, зашифрований TCP) — з ідентифікатором пристрою + локальним ключем з безкоштовного облікового запису Tuya IoT у додатку для настільного ПК;вилки, вимикачі та лампочки", // EN: Local LAN (3.3 / 3.4, encrypted TCP) — with the device ID + local key from a free Tuya IoT account, in the desktop app; plugs, switches and bulbs
     "Tuya Ak\u0131ll\u0131 Anahtar / R\u00f6le": "\u0420\u043e\u0437\u0443\u043c\u043d\u0438\u0439 \u043f\u0435\u0440\u0435\u043c\u0438\u043a\u0430\u0447 / \u0440\u0435\u043b\u0435 Tuya", // EN: Tuya Smart Switch / Relay
     "eWeLink DIY modu (cihazda DIY a\u00e7\u0131lm\u0131\u015f olmal\u0131) \u2014 \u00e7ok kanall\u0131 modellerde her kanal ayr\u0131 cihaz": "\u0420\u0435\u0436\u0438\u043c eWeLink DIY (\u043d\u0430 \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0457 \u043c\u0430\u0454 \u0431\u0443\u0442\u0438 \u0432\u0432\u0456\u043c\u043a\u043d\u0435\u043d\u043e DIY) \u2014 \u043d\u0430 \u0431\u0430\u0433\u0430\u0442\u043e\u043a\u0430\u043d\u0430\u043b\u044c\u043d\u0438\u0445 \u043c\u043e\u0434\u0435\u043b\u044f\u0445 \u043a\u043e\u0436\u0435\u043d \u043a\u0430\u043d\u0430\u043b \u0454 \u043e\u043a\u0440\u0435\u043c\u0438\u043c \u043f\u0440\u0438\u0441\u0442\u0440\u043e\u0454\u043c", // EN: eWeLink DIY mode (DIY must be enabled on the device) — on multi-channel models each channel is a separate device
     "Sonoff BASICR3 R\u00f6le": "\u0420\u0435\u043b\u0435 Sonoff BASICR3", // EN: Sonoff BASICR3 Relay
@@ -3373,6 +3375,1152 @@ window.NEXUS_LANG = {
     "Daily reset": "\u0429\u043e\u0434\u0435\u043d\u043d\u0435 \u0441\u043a\u0438\u0434\u0430\u043d\u043d\u044f", // EN: Daily reset
     "Monthly allowance used up; resets next month": "\u0412\u0438\u0442\u0440\u0430\u0447\u0435\u043d\u043e \u043c\u0456\u0441\u044f\u0447\u043d\u0443 \u0434\u043e\u043f\u043e\u043c\u043e\u0433\u0443;\u0441\u043a\u0438\u0434\u0430\u0454\u0442\u044c\u0441\u044f \u043d\u0430\u0441\u0442\u0443\u043f\u043d\u043e\u0433\u043e \u043c\u0456\u0441\u044f\u0446\u044f", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "\u0412\u0438\u0442\u0440\u0430\u0447\u0435\u043d\u043e \u0434\u043e\u0431\u043e\u0432\u0456;\u0441\u043a\u0438\u0434\u0430\u0454 \u0437\u0430\u0432\u0442\u0440\u0430", // EN: Daily allowance used up; resets tomorrow
+    "Gizlilik modu açılır": "Режим приватності увімкнено", // EN: Privacy mode on
+    "Gizlilik modu kapanır": "Режим приватності вимкнено", // EN: Privacy mode off
+    "Temizliğe başlar": "Починає прибирання", // EN: Starts cleaning
+    "Temiz Hava": "Чисте повітря", // EN: Clean Air
+    "Cihaz bilgileri ve ayarlar": "Відомості та налаштування пристрою", // EN: Device info and settings
+    "Aile Sohbeti": "Сімейний чат", // EN: Family Chat
+    "Gece kontrol rutini": "Нічна перевірка", // EN: Night check routine
+    "Home Assistant Hava Temizleyici": "Очищувач повітря Home Assistant", // EN: Home Assistant Air Purifier
+    "QR Kodunu Tara": "Сканувати QR-код", // EN: Scan QR Code
+    "Zaman": "Час", // EN: Time
+    "Şarj istasyonuna döner": "Повертається на базу", // EN: Returns to the dock
+    "Eşleşmiş robot süpürgelerin temizliğe çıkar.": "Підключені роботи-пилососи починають прибирання.", // EN: Your paired robot vacuums start cleaning.
+    "NEXUS AI Yanıt Hakkı": "Ліміт відповідей NEXUS AI", // EN: NEXUS AI Reply Allowance
+    "NEXUS AI yanıt hakkı nedir?": "Що таке ліміт відповідей NEXUS AI?", // EN: What is the NEXUS AI reply allowance?
+    "NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.": "Кожна розмова з NEXUS AI витрачає 1 відповідь. Безкоштовні денні відповіді оновлюються щодня.", // EN: Each NEXUS AI conversation uses 1 reply. Free daily replies reset every day.
+    "Sahneler": "Сцени", // EN: Scenes
+    "Temizlik Sahnesi": "Сцена прибирання", // EN: Cleaning Scene
+    "Hesap ve Cihaz": "Обліковий запис і пристрої", // EN: Account & Devices
+    "Yapay Zeka": "ШІ", // EN: AI
+    "Görünüm ve Ses": "Вигляд і звук", // EN: Appearance & Sound
+    "Yedek ve Sistem": "Резервні копії та система", // EN: Backup & System
+    "Kanallar": "Канали", // EN: Channels
+    "Örnek Evi İncele (Demo)": "Переглянути приклад дому (демо)", // EN: Explore Sample Home (Demo)
+    "Geçici Rahatsız Etme modunu aç": "Відкрити тимчасовий режим «Не турбувати»", // EN: Open temporary Do Not Disturb
+    "Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.": "Перевірки оновлень з’являться тут після додавання пристрою.", // EN: Update checks appear here once you add a device.
+    "Ev halkın için ortak plan": "Спільний план для вашої родини", // EN: Shared plan for your household
+    "7 gün deneme": "Пробний період 7 днів", // EN: 7-day trial
+    "NEXUS+'taki her şey ve ortak AI yanıt havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.": "Усе з NEXUS+ і спільний запас відповідей ШІ. Учасники, дозволи та сімейний чат уже безкоштовні.", // EN: Everything in NEXUS+ plus a shared AI reply pool. Household members, permissions, and family chat are already free.
+    "Evini akıllı hale getir": "Зробіть дім розумним", // EN: Make your home smart
+    "İlk cihazını ekle; ışık, priz ve klimanı tek yerden yönet.": "Додайте перший пристрій і керуйте світлом, розетками та кондиціонером в одному місці.", // EN: Add your first device; control lights, plugs and AC in one place.
+    "İlk cihazını ekle": "Додайте перший пристрій", // EN: Add your first device
+    "Home Assistant ile bağla": "Підключити Home Assistant", // EN: Connect with Home Assistant
+    "Anlık tüketim": "Споживання зараз", // EN: Live usage
+    "Günlük kWh": "кВт·год на день", // EN: Daily kWh
+    "Haftalık trend": "Тенденція за тиждень", // EN: Weekly trend
+    "Henüz cihaz eklenmedi": "Пристроїв ще немає", // EN: No devices added yet
+    "Evde açık cihaz var": "Удома є увімкнені пристрої", // EN: Devices are on at home
+    "Tüm cihazlar kapalı": "Усі пристрої вимкнені", // EN: All devices are off
+    "Ev Panosu seni bekliyor": "Домашня дошка чекає на вас", // EN: Your Home Board is waiting
+    "Aile ve ev halkıyla notlarını, alışveriş listelerini ve yapılacakları paylaş.": "Діліться нотатками, списками покупок і справами з родиною.", // EN: Share notes, shopping lists and to-dos with your household.
+    "Notlar ev üyelerinin hepsinde anında görünür.": "Нотатки одразу з’являються в усіх учасників.", // EN: Notes appear instantly for every household member.
+    "Yapılacakları tamamlayınca herkes görür.": "Усі бачать, коли справу виконано.", // EN: Everyone sees when a to-do is done.
+    "Hesabınla her cihazdan aynı panoya ulaşırsın.": "З обліковим записом та сама дошка доступна на будь-якому пристрої.", // EN: With your account you reach the same board from any device.
+    "Aile Sohbeti seni bekliyor": "Сімейний чат чекає на вас", // EN: Your Family Chat is waiting
+    "Ev üyelerinle şifreli mesajlaş, haftalık özeti gör.": "Спілкуйтеся з родиною в зашифрованому чаті та переглядайте підсумки тижня.", // EN: Chat encrypted with your household and see the weekly summary.
+    "Mesajlar tüm ev üyelerine anında ulaşır.": "Повідомлення одразу доходять до всіх учасників.", // EN: Messages reach all household members instantly.
+    "Hesabınla her cihazdan aynı sohbeti açarsın.": "З обліковим записом той самий чат відкривається на будь-якому пристрої.", // EN: With your account you open the same chat on any device.
+    "Hesabını güvenceye al": "Захистіть обліковий запис", // EN: Secure your account
+    "Oturum açınca şunları yönetebilirsin:": "Після входу ви зможете:", // EN: Once signed in you can:
+    "Şifreni ve e-postanı güncelle": "Змінювати пароль і ел. пошту", // EN: Update your password and email
+    "İki adımlı doğrulamayı aç": "Увімкнути двофакторну перевірку", // EN: Turn on two-factor authentication
+    "Açık oturumları ve güvenilir cihazları gör": "Бачити активні сеанси та довірені пристрої", // EN: See active sessions and trusted devices
+    "Hoş geldin! 👋": "Ласкаво просимо! 👋", // EN: Welcome! 👋
+    "Hesap oluşturursan cihazların, sahnelerin ve ev ayarların güvende kalır ve her cihazında seninle olur.": "З обліковим записом пристрої, сцени та налаштування дому зберігаються й доступні всюди.", // EN: With an account your devices, scenes and home settings stay safe and follow you on every device.
+    "Ücretsiz": "Безкоштовно", // EN: Free
+    "Home Assistant ile Bağlan": "Під’єднатися через Home Assistant", // EN: Connect with Home Assistant
+    "Kendi sunucundaki cihazları ücretsiz ekle ve yerel ağda kontrol et.": "Безкоштовно додавайте пристрої зі свого сервера й керуйте ними в локальній мережі.", // EN: Add devices from your own server for free and control them on your local network.
+    "Home Assistant adresi": "Адреса Home Assistant", // EN: Home Assistant address
+    "Home Assistant erişim jetonu": "Токен доступу Home Assistant", // EN: Home Assistant access token
+    "Home Assistant'a Bağlan": "Під’єднатися до Home Assistant", // EN: Connect to Home Assistant
+    "Oturum aç": "Увійти", // EN: Sign in
+    "Hesap Oluştur": "Створити обліковий запис", // EN: Create Account
+    "Kaydırma Çubukları": "Смуги прокручування", // EN: Scrollbars
+    "Sohbet mesajı": "Повідомлення", // EN: Chat message
+    "Sesli yanıt": "Голосові відповіді", // EN: Spoken replies
+    "Oturumun süresi dolmuş. Yeniden giriş yapıp tekrar dene.": "Сеанс закінчився. Увійдіть знову й повторіть.", // EN: Your session has expired. Sign in again and retry.
+    "Hesap silinemedi. Bağlantını kontrol edip tekrar dene.": "Не вдалося видалити обліковий запис. Перевірте з’єднання та повторіть.", // EN: The account could not be deleted. Check your connection and retry.
+    "Hesap silinemedi. Lütfen biraz sonra tekrar dene.": "Не вдалося видалити обліковий запис. Спробуйте пізніше.", // EN: The account could not be deleted. Please try again later.
+    "Önce oluşturduğun aile evini sil veya sahipliğini devret, sonra tekrar dene.": "Видаліть створений вами дім або передайте права на нього та повторіть.", // EN: Delete the family home you created or transfer its ownership, then try again.
+    "Cihaz ve Bağlantı": "Пристрої та підключення", // EN: Devices & Connection
+    "Uygulamalar": "Застосунки", // EN: Apps
+    "Cihaz Kataloğu": "Каталог пристроїв", // EN: Device Catalog
+    "NEXUS - Cihaz Kataloğu": "NEXUS - Каталог пристроїв", // EN: NEXUS - Device Catalog
+    "Asistan Ayarları": "Налаштування помічника", // EN: Assistant Settings
+    "NEXUS — Asistan Ayarları": "NEXUS — Налаштування помічника", // EN: NEXUS — Assistant Settings
+    "Ayda 2.000 NEXUS AI yanıtı": "2 000 відповідей NEXUS AI на місяць", // EN: 2,000 NEXUS AI replies a month
+    "Bugün henüz bir olay yok. Senaryo, otomasyon ve cihaz olayları gerçekleştikçe burada görünür.": "Сьогодні ще немає подій. Тут з’являться події сцен, автоматизацій і пристроїв.", // EN: No events yet today. Scene, automation and device events will appear here as they happen.
+    "Gerekli": "Обов’язково", // EN: Required
+    "Yıllık: dahil": "Річний: включено", // EN: Annual: included
+    "Aylık: dahil": "Місячний: включено", // EN: Monthly: included
+    "3 gün": "3 дні", // EN: 3 days
+    "Henüz çalıştırılmadı": "Ще не запускалася", // EN: Not run yet
+    "Başlatma": "Запустити", // EN: Start
+    "Bu sayfadan ya da NEXUS AI'dan": "З цієї сторінки або NEXUS AI", // EN: From this page or NEXUS AI
+    "Son çalışma": "Останній запуск", // EN: Last run
+    "Ağı tara": "Сканувати мережу", // EN: Scan network
+    "Otomatik bul": "Знайти автоматично", // EN: Find automatically
+    "Kamerayla": "Камерою", // EN: With camera
+    "Telefonla tara": "Сканувати телефоном", // EN: Scan with phone
+    "Telefon numarası": "Номер телефону", // EN: Phone number
+    "Elle gir": "Ввести вручну", // EN: Enter manually
+    "Kategoriler": "Категорії", // EN: Categories
+    "Işıklar": "Світло", // EN: Lights
+    "Işıkları kapat": "Вимкни світло", // EN: Turn off the lights
+    "Klimayı 21°C yap": "Постав кондиціонер на 21 °C", // EN: Set the AC to 21°C
+    "Perdeleri kapat": "Закрий штори", // EN: Close the curtains
+    "Akşam 7'de salon ışıklarını aç": "Вмикай світло у вітальні о 19:00", // EN: Turn on the living room lights at 7 pm
+    "Tamam, her akşam 19:00'da açacağım.": "Гаразд, вмикатиму щовечора о 19:00.", // EN: Sure, I'll turn them on every evening at 19:00.
+    "Sürüm bilgisi yok": "Немає відомостей про версію", // EN: No version info
+    "Sürüm bilgisi yalnızca destekleyen cihazlardan okunur; diğerlerinde güncellemeyi cihazın kendi uygulaması yapar.": "Версія зчитується лише з пристроїв, що це підтримують; інші оновлюються через свій застосунок.", // EN: Version info is read only from devices that support it; for the others, updates are handled by the device's own app.
+    "Oturum açık değil: evler yalnızca bu cihazda.": "Вхід не виконано: дoми зберігаються лише на цьому пристрої.", // EN: Not signed in: homes are kept on this device only.
+    "İzin ver": "Дозволити", // EN: Allow
+    "Kod gir": "Ввести код", // EN: Enter code
+    "Albümden": "З альбому", // EN: From album
+    "Kodu kopyaladıysan yapıştırabilirsin; boşluk ve tireler yok sayılır.": "Можна вставити скопійований код; пробіли й дефіси не враховуються.", // EN: You can paste a copied code; spaces and dashes are ignored.
+    "Henüz ölçüm yok": "Показників ще немає", // EN: No readings yet
+    "Güç ölçen bir priz ya da sayaç eklediğinde anlık tüketim ve geçmiş burada görünür.": "Додайте розетку чи лічильник із вимірюванням — тут з’являться споживання та історія.", // EN: Once you add a power-metering plug or meter, live consumption and history appear here.
+    "Özet": "Підсумок", // EN: Summary
+    "Seçili:": "Вибрано:", // EN: Selected:
+    "Hedef": "Ціль", // EN: Target
+    "Işıklar açık": "Світло увімкнене", // EN: Lights on
+    "Işıklar kapalı": "Світло вимкнене", // EN: Lights off
+    "Bugün {0}/{1} yanıt kaldı": "Залишилося відповідей сьогодні: {0}/{1}", // EN: {0}/{1} replies left today
+    "Bu ay {0}/{1} yanıt kaldı": "Залишилося відповідей цього місяця: {0}/{1}", // EN: {0}/{1} replies left this month
+    "Canlı görüntü cihaz uygulamasında": "Пряма трансляція — у застосунку пристрою", // EN: Live view is in the device's own app
+    "Yönet": "Керування", // EN: Manage
+    "Ne yapacak": "Що станеться", // EN: What it will do
+    "Endişelenme, hesabını kurtarmana yardımcı olacağız. E-posta adresine bir sıfırlama bağlantısı gönderelim.": "Не хвилюйтеся, ми допоможемо відновити доступ. Надішлемо посилання для скидання на вашу пошту.", // EN: Don't worry, we'll help you recover your account. We'll send a reset link to your email address.
+    "Şifre tekrarı": "Підтвердьте пароль", // EN: Confirm password
+    "Misafire geçici erişim verince misafir modu burada hazırlanır.": "Гостьовий режим налаштовується тут, коли ви даєте гостю тимчасовий доступ.", // EN: Guest mode is set up here once you give a guest temporary access.
+    "Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.": "Тут з’являються події пристроїв, енергії та розкладів.", // EN: Device, energy and plan events are listed here as they happen.
+    "Aç / Kapat": "Увімкнути / вимкнути", // EN: Turn on / off
+    "Listeye ekle": "Додати до списку", // EN: Add to list
+    "Bu ağda desteklenen cihaz bulunamadı. Aynı Wi-Fi'da olduğunu kontrol et ya da QR / katalog ile ekle.": "У цій мережі немає підтримуваних пристроїв. Перевірте, що він у тій самій Wi-Fi, або додайте за QR / з каталогу.", // EN: No supported device was found on this network. Check that it's on the same Wi-Fi, or add it via QR / catalog.
+    "Ev adı": "Назва дому", // EN: Home name
+    "Keşfet'te ara": "Пошук у розділі «Огляд»", // EN: Search Discover
+    "Bu aramayla eşleşen özellik bulunamadı.": "Відповідних функцій немає.", // EN: No matching features found.
+    "Klima ve ısıtma ayarlarını oda bazlı tek konfor panelinde yönet.": "Керуйте кондиціонером і опаленням по кімнатах на одній панелі.", // EN: Manage air conditioning and heating room by room in one comfort panel.
+    "Hava temizleme cihazını, nem dengesini ve ortam kalitesini izle.": "Стежте за очищувачем, вологістю та якістю повітря.", // EN: Monitor your air purifier, humidity balance, and ambient air quality.
+    "Gece bekleme tüketimini kesen otomatik tasarruf kurallarını yönet.": "Налаштуйте правила економії, що знижують споживання вночі.", // EN: Manage automatic saving rules that cut standby usage at night.
+    "Yerel Ağ İpuçları": "Поради щодо локальної мережі", // EN: Local Network Tips
+    "• Cihazların bu cihazla aynı Wi-Fi ağında olmalıdır.": "• Пристрої мають бути в тій самій Wi-Fi, що й цей пристрій.", // EN: • Your devices must be on the same Wi-Fi network as this device.
+    "• Komutlar buluta gitmeden doğrudan yerel ağda çalışır.": "• Команди йдуть напряму локальною мережею, без хмари.", // EN: • Commands run directly on your local network without going through the cloud.
+    "• Ev dışından erişim için Uzak erişim adresi ekleyebilirsin.": "• Для доступу поза домом можна додати віддалену адресу.", // EN: • You can add a Remote access address for access outside your home.
+    "LED Şerit": "Світлодіодна стрічка", // EN: LED Strip
+    "Desteklenen Aydınlatma Sahneleri": "Підтримувані світлові сцени", // EN: Supported Lighting Scenes
+    "Cihaz Olayları": "Події пристроїв", // EN: Device Events
+    "Açma, kapatma ve durum kayıtları": "Записи про енергію та стан", // EN: Power and status records
+    "Kilit, sensör ve koruma uyarıları": "Сповіщення замків, датчиків і захисту", // EN: Lock, sensor, and protection alerts
+    "Çalışan sahne ve plan geçmişi": "Історія сцен і розкладів", // EN: Scene and schedule run history
+    "Yerel Öncelikli Bağlantı": "Спочатку локальне підключення", // EN: Local-First Connection
+    "Home Assistant ve yerel ağ cihazları ek bir bulut aracısına gerek kalmadan doğrudan ev ağından ücretsiz yönetilir.": "Home Assistant і локальні пристрої керуються безкоштовно в домашній мережі, без хмарного посередника.", // EN: Home Assistant and local network devices are managed free directly on your home network without an extra cloud intermediary.
+    "Her oda için tek dokunuşla çalışan hazır ışık ve ortam sahnelerini aç.": "Відкривайте готові світлові сцени для кожної кімнати одним дотиком.", // EN: Open ready-made lighting and ambiance scenes for every room in one tap.
+    "Şüpheli hareket ve güvenlik durumları için akıllı koruma ayarlarını yönet.": "Налаштуйте захист від незвичної активності та сповіщення безпеки.", // EN: Manage smart protection settings for unusual activity and security alerts.
+    "Hesap Güvenliği": "Безпека облікового запису", // EN: Account Security
+    "İki adımlı doğrulama, aktif oturumlar ve erişim ayarlarını kontrol et.": "Перевірте двофакторний захист, активні сеанси та доступ.", // EN: Review two-factor authentication, active sessions, and access settings.
+    "Tüm sensör verilerini birleştirip evinin genel sağlık raporunu sunar.": "Поєднує показники всіх датчиків у загальну оцінку дому.", // EN: Combines all sensor readings into an overall health summary for your home.
+    "Ev Haritası": "Мапа дому", // EN: Home Map
+    "Güvenlik Araçları": "Засоби безпеки", // EN: Security Tools
+    "Tarama Durumu": "Стан перевірки", // EN: Scan Status
+    "Ortam Ölçümleri": "Показники середовища", // EN: Ambient Readings
+    "Gece kilitleme akışı": "Нічне замикання", // EN: Night lock routine
+    "Canlı durum ve gizlilik": "Стан і приватність", // EN: Live status and privacy
+    "Tek dokunuşla kapat": "Вимкнути одним дотиком", // EN: Turn off in one tap
+    "Tüm olay geçmişi": "Уся історія подій", // EN: Full event history
+    "Sağlıklı Ev Rehberi": "Поради для здорового дому", // EN: Healthy Home Guide
+    "İdeal Sıcaklık": "Ідеальна температура", // EN: Ideal Temperature
+    "Oturma alanları için 20–24°C, uyku odaları için 18–20°C önerilir.": "Для житлових кімнат радимо 20–24 °C, для спалень — 18–20 °C.", // EN: 20–24°C is recommended for living areas and 18–20°C for bedrooms.
+    "İdeal Nem": "Ідеальна вологість", // EN: Ideal Humidity
+    "Konforlu ve sağlıklı solunum için %40–%60 arası denge idealdir.": "Вологість 40–60 % ідеальна для комфортного й здорового дихання.", // EN: 40–60% humidity is ideal for comfortable and healthy breathing.
+    "50 AQI altı iyi seviyedir; değer yükseldiğinde ortamı havalandır.": "AQI нижче 50 — добре; провітрюйте, коли показники зростають.", // EN: Below 50 AQI is good; ventilate the room when readings rise.
+    "Klima ve ısıtma ayarlarını yönet": "Керування кліматом і опаленням", // EN: Manage air conditioning and heating
+    "Genel sensör raporunu görüntüle": "Загальний звіт датчиків", // EN: View overall sensor report
+    "Yardım ve Kısayollar": "Довідка та ярлики", // EN: Help & Shortcuts
+    "NEXUS+ Avantajları": "Переваги NEXUS+", // EN: NEXUS+ Benefits
+    "Plan özelliklerini incele": "Можливості планів", // EN: Explore plan features
+    "Ödeme ve Abonelik Desteği": "Допомога з оплатою та підпискою", // EN: Billing & Subscription Help
+    "Sıkça sorulan sorular": "Поширені запитання", // EN: Frequently asked questions
+    "Güvenli Güncelleme İpuçları": "Поради щодо оновлення", // EN: Safe Update Tips
+    "Cihazların bu cihazla aynı Wi-Fi ağında olmalı.": "Пристрої мають бути в тій самій Wi-Fi, що й цей пристрій.", // EN: Your devices must be on the same Wi-Fi network as this device.
+    "Güncelleme sırasında cihazın elektriğini kapatma.": "Не вимикайте живлення під час оновлення.", // EN: Do not turn off device power during an update.
+    "Ev Ağı durumunu kontrol et": "Перевірити домашню мережу", // EN: Check Home Network status
+    "Günlük raporlar, enerji ve AI önerileri sessize alınır.": "Щоденні звіти та поради про енергію й ШІ вимкнено.", // EN: Daily reports, energy, and AI suggestions are muted.
+    "Tüm uyarılar uygulama içinde birikmeye devam eder.": "Сповіщення й далі накопичуються в застосунку.", // EN: All alerts continue to accumulate inside the app.
+    "Süre bitince bildirimler otomatik olarak normale döner.": "Після завершення часу сповіщення увімкнуться самі.", // EN: Notifications return to normal automatically when time is up.
+    "Anlık Bildirimler ayarlarına git →": "До миттєвих сповіщень →", // EN: Go to Instant Notifications →
+    "Uyumlu Kamera Ekleme": "Додавання сумісних камер", // EN: Adding Compatible Cameras
+    "Aynı Wi-Fi ağındaki desteklenen kameraları Cihaz Ekle bölümünden tanımlayabilirsin.": "Додайте підтримувані камери з тієї ж мережі через «Додати пристрій».", // EN: You can add supported cameras on the same Wi-Fi network from Add Device.
+    "Evdeyken kameralarını tek yerden kapatıp açabilirsin; canlı akış her zaman cihazın uygulamasında kalır.": "Вмикайте й вимикайте камери в одному місці; трансляція лишається в застосунку камери.", // EN: Turn cameras on or off from one place when you're home; live streams stay in the camera's own app.
+    "Hesap Kısayolları": "Ярлики облікового запису", // EN: Account Shortcuts
+    "Uygulama Ayarları": "Налаштування застосунку", // EN: App Settings
+    "Hızlı Rutinler": "Швидкі сценарії", // EN: Quick Routines
+    "Sabah açılış akışı": "Ранковий сценарій", // EN: Morning start routine
+    "Tasarruf zamanlamaları": "Розклади економії", // EN: Saving schedules
+    "Zamanlamalar uygulama açıkken veya arka planda çalışırken otomatik olarak devreye girer.": "Розклади працюють, поки застосунок відкритий або у фоні.", // EN: Schedules run automatically while the app is open or running in the background.
+    "Abonelik durumunu yönet": "Керувати підпискою", // EN: Manage your subscription
+    "NEXUS+ Planları": "Плани NEXUS+", // EN: NEXUS+ Plans
+    "Özellikleri ve seçenekleri gör": "Можливості та варіанти", // EN: Explore features and options
+    "Program İpuçları": "Поради щодо розкладів", // EN: Schedule Tips
+    "Gece saatleri için hafta içi veya her gün tekrar seçeneğini kullanabilirsin.": "Для нічних розкладів використовуйте повтор у будні або щодня.", // EN: Use weekday or daily repeat for overnight schedules.
+    "Seçili saatlerde gelen bildirimler uygulama içinde saklanır.": "Сповіщення в ці години зберігаються в застосунку.", // EN: Notifications arriving during scheduled hours stay saved inside the app.
+    "1. Cihazını ekle": "1. Додайте пристрій", // EN: 1. Add your device
+    "Aynı Wi-Fi ağındaki uyumlu cihazları tanımla.": "Підключіть сумісні пристрої в тій самій Wi-Fi.", // EN: Pair compatible devices on the same Wi-Fi network.
+    "2. Tercihini belirle": "2. Задайте вподобання", // EN: 2. Set your preference
+    "Bu sayfa yalnızca gerçek cihaz verinle doldurulur.": "Сторінка заповнюється лише реальними даними ваших пристроїв.", // EN: This page only fills with your real device data.
+    "3. Hızlıca yönet": "3. Керуйте легко", // EN: 3. Control easily
+    "Hazır olduğunda tüm kontroller burada açılır.": "Усі елементи керування з’являться тут, коли все буде готово.", // EN: All controls appear here once ready.
+    "Hava kalitesi düştüğünde arıtıcıyı tek dokunuşla açıp kapatabilirsin.": "Вмикайте очищувач одним дотиком, коли повітря гіршає.", // EN: Turn your purifier on or off in one tap when air quality drops.
+    "Sıcaklık, nem ve hava kalitesi ölçümleri uyumlu sensör eklendiğinde burada listelenir.": "Температура, вологість і якість повітря з’являться після додавання датчика.", // EN: Temperature, humidity, and air quality readings appear here once a compatible sensor is added.
+    "Uyumlu arıtıcılarda gece sessiz ve tasarruf modu desteklenir.": "Сумісні очищувачі мають тихий економний нічний режим.", // EN: Compatible purifiers support quiet and energy-saving night mode.
+    "Hava ölçümü": "Показник погоди", // EN: Weather metric
+    "Koşul ve eşik değer": "Умова та поріг", // EN: Condition and threshold
+    "↑ Üstüne çıkınca": "↑ Коли вище", // EN: ↑ When above
+    "↓ Altına inince": "↓ Коли нижче", // EN: ↓ When below
+    "Örn. 30": "напр. 30", // EN: e.g. 30
+    "Örn. 25": "напр. 25", // EN: e.g. 25
+    "Örn. 2": "напр. 2", // EN: e.g. 2
+    "Konuma bağlı otomasyonlar için evinin konum alanını düzenle.": "Задайте зону дому для автоматизацій за місцем.", // EN: Set up your home area for location-based automations.
+    "yerleşik bir HomeKit köprüsü Apple Ev'e gerçek aksesuar yayınlar. Web ve telefon sürümünde köprü yoktur.": "вбудований міст HomeKit публікує справжні аксесуари в Apple Home. У вебверсії та на телефоні мосту немає.", // EN: a built-in HomeKit bridge publishes real accessories to Apple Home. The web and phone versions do not include a bridge.
+    "NEXUS, cihazlarına doğrudan kendi uygulamasından erişir; masaüstü sürümünde yerleşik bir HomeKit köprüsü Apple Ev'e gerçek aksesuar yayınlar. Web ve telefon sürümünde köprü yoktur.": "NEXUS керує пристроями зі свого застосунку; на комп’ютері вбудований міст HomeKit публікує аксесуари в Apple Home. У вебверсії та на телефоні мосту немає.", // EN: NEXUS reaches your devices directly from its own app; on desktop, a built-in HomeKit bridge publishes real accessories to Apple Home. The web and phone versions do not include a bridge.
+    "Telefonun ve bilgisayarın aynı Wi-Fi ağında olmalı.": "Телефон і комп’ютер мають бути в одній Wi-Fi.", // EN: Your phone and computer must be on the same Wi-Fi network.
+    "Açma/kapama ve ışık parlaklığı doğrudan cihaza iletilir.": "Увімкнення та яскравість надсилаються напряму на пристрій.", // EN: On/off and light brightness controls are sent directly to the device.
+    "Bir kez kurulum koduyla eşleştirince kalıcı olarak çalışır.": "Після підключення за кодом усе працює саме.", // EN: Once paired with the setup code, it keeps working automatically.
+    "Home Assistant köprüsüne göz at": "Відкрити міст Home Assistant", // EN: View Home Assistant bridge
+    "Bu cihazın ve tarayıcının bildirim merkezi": "Центр сповіщень цього пристрою та браузера", // EN: Notification center for this device and browser
+    "Aile üyesinin uyarısı, uygulaması kapalıyken de ulaşır": "Сімейні сповіщення надходять навіть із закритим застосунком", // EN: Family alerts reach members even when the app is closed
+    "Kendi adresine otomatik bildirim — gelişmiş": "Автоматичні сповіщення на вашу адресу — для досвідчених", // EN: Automatic alerts to your own address — advanced
+    "Yalnızca güvenli (HTTPS) adresler kabul edilir.": "Приймаються лише захищені адреси (HTTPS).", // EN: Only secure (HTTPS) addresses are accepted.
+    "Oda adı": "Назва кімнати", // EN: Room name
+    "Güneşli saatlerde perdeleri kapat": "Закривати жалюзі в сонячні години", // EN: Close blinds during sunny hours
+    "Öğlen güneşinde perdeleri kapatarak iç ortamın ısınmasını ve klima yükünü azaltın.": "Закривайте жалюзі опівдні, щоб зменшити спеку й навантаження на кондиціонер.", // EN: Close blinds in midday sun to reduce indoor heat and air conditioning load.
+    "Uyku saatinde sıcaklığı düşür": "Знижувати температуру перед сном", // EN: Lower temperature at bedtime
+    "Gece saatlerinde ısıtma veya termostatı konforlu tasarruf seviyesine çekin.": "Уночі переводьте опалення чи термостат у комфортний економний режим.", // EN: Lower heating or thermostat to a comfortable saving level at night.
+    "Gece sessiz ve tasarruf moduna al": "Тихий еко-режим уночі", // EN: Switch to quiet eco mode at night
+    "Hava temizleyici ve fanları gece saatlerinde düşük güç ve sessiz çalışma moduna geçirin.": "Уночі переводьте очищувачі й вентилятори в тихий економний режим.", // EN: Switch air purifiers and fans to low-power quiet mode at night.
+    "Yüksek tüketimde uyarı ver ve gücü kes": "Сповіщати та вимикати при великому споживанні", // EN: Alert and cut power on high usage
+    "Güç ölçen prizlerde beklenmedik yüksek çekiş olduğunda bildirim gönderip tasarruf sağlayın.": "Надсилає сповіщення й вимикає живлення, якщо розетка фіксує незвичне навантаження.", // EN: Send an alert and cut power when metered plugs draw unexpectedly high load.
+    "Sürüm bilgisi her cihazın kendisinden okunur.": "Версія зчитується напряму з кожного пристрою.", // EN: Version info is read directly from each device.
+    "Misafir Modu Hazırlayıcı": "Налаштування гостьового режиму", // EN: Guest Mode Setup
+    "Çevrimdışı cihaz ve alarm uyarıları": "Сповіщення про пристрої офлайн і тривоги", // EN: Offline device and alarm alerts
+    "Kamera ekleyince durumunu ve gizlilik ayarını buradan izlersin. Anlık görüntü (snapshot) sunan kameralarda burada canlı görünüm açılır; RTSP akışı cihaz uygulamasında kalır.": "Додайте камеру, щоб бачити тут її стан і приватність. Камери зі знімками показують повільний перегляд; RTSP-потоки лишаються в застосунку камери.", // EN: Add a camera to see its status and privacy setting here. Cameras that offer snapshots get a slow live view here; RTSP streams stay in the camera's own app.
+    "Aileyi Başlat": "Почати Family", // EN: Start Family
+    "NEXUS yedeği": "Резервна копія NEXUS", // EN: NEXUS backup
+    "Yedekten geri yüklensin mi?": "Відновити з копії?", // EN: Restore from backup?
+    "Aynı adlı ayarların ve otomasyonların üzerine yazılır. Listende olmayan cihazlar eklenir, var olanlara dokunulmaz.": "Налаштування й автоматизації з тими самими назвами буде перезаписано. Відсутні пристрої додадуться, наявні не зміняться.", // EN: Settings and automations with the same name will be overwritten. Devices not in your list are added; existing ones are left untouched.
+    "Geri yükle": "Відновити", // EN: Restore
+    "Yazı boyutu": "Розмір шрифту", // EN: Font size
+    "Uygulamadaki yazıların boyutunu seç. Erişilebilirlik Modu açıksa onun ölçeği geçerli kalır.": "Виберіть розмір тексту. Коли увімкнено режим доступності, діє його масштаб.", // EN: Choose the size of text in the app. If Accessibility Mode is on, its scale takes precedence.
+    "Küçük": "Малий", // EN: Small
+    "Büyük": "Великий", // EN: Large
+    "Uygulama içi bildirim sesi": "Звук сповіщень у застосунку", // EN: In-app notification sound
+    "Uygulama açıkken çalan bildirim sesi. Telefonun bildirim sesi işletim sistemi ayarlarından değişir.": "Звук при відкритому застосунку. Звук телефону змінюється в налаштуваннях системи.", // EN: The notification sound played while the app is open. Your phone's notification sound is changed in OS settings.
+    "/yıl": "/рік", // EN: /yr
+    "Home Assistant Köprüsü": "Міст Home Assistant", // EN: Home Assistant Bridge
+    "Home Assistant köprüsü": "Міст Home Assistant", // EN: Home Assistant bridge
+    "Hızlı Yardım": "Швидка довідка", // EN: Quick Help
+    "Bağlantı ve yerel ağ ayarlarını kontrol et": "Перевірити з’єднання та локальну мережу", // EN: Check connection and local network settings
+    "Cihaz ve ayar yedeğini yönet": "Резервні копії пристроїв і налаштувань", // EN: Manage your device and settings backups
+    "Anonim hata paylaşımı ve günlükler": "Анонімні звіти про помилки та журнали", // EN: Anonymous error sharing and logs
+    "Cihaz, enerji ve güvenlik olaylarını zaman sırasıyla takip et.": "Стежте за подіями пристроїв, енергії та безпеки по порядку.", // EN: Track device, energy, and security events in chronological order.
+    "Ev üyeleriyle şifreli mesajlaş ve haftalık özeti gör.": "Обмінюйтеся зашифрованими повідомленнями з родиною та переглядайте підсумки тижня.", // EN: Exchange encrypted messages with household members and view the weekly summary.
+    "Uzak adres yalnız ev ağı üzerinden doğrudan bağlanan cihazlar (ör. Shelly, Hue) için kullanılabilir.": "Віддалена адреса доступна лише для пристроїв у домашній мережі (напр. Shelly, Hue).", // EN: Remote address is only available for devices connected directly over your home network (e.g. Shelly, Hue).
+    "NEXUS'taki cihazlarını Home Assistant uygulamasında da görmeni ve kontrol etmeni sağlar. Yalnızca bilgisayar uygulamasında çalışır.": "Дає бачити й керувати пристроями NEXUS також у Home Assistant. Лише у версії для комп’ютера.", // EN: Lets you see and control your NEXUS devices inside Home Assistant as well. Works only in the desktop app.
+    "Ev dışından cihazlarına erişim ve Home Assistant bağlantısı": "Доступ до пристроїв поза домом і підключення Home Assistant", // EN: Access your devices from outside your home and connect Home Assistant
+    "Acil ve Güvenlik": "Екстрене та безпека", // EN: Emergency & Security
+    "Sesli sohbet": "Голосовий чат", // EN: Voice chat
+    "Yeni sohbet": "Новий чат", // EN: New chat
+    "Kritik uyarılar her zaman sesli gelir.": "Критичні сповіщення завжди зі звуком.", // EN: Critical alerts always play a sound.
+    "Bölümler": "Розділи", // EN: Sections
+    "Bildirimlerde ara": "Пошук сповіщень", // EN: Search notifications
+    "Bu aramayla eşleşen bildirim ayarı yok.": "За запитом немає налаштувань сповіщень.", // EN: No notification settings match this search.
+    "Kart ara": "Пошук карток", // EN: Search cards
+    "Bu aramayla eşleşen kart yok.": "За запитом немає карток.", // EN: No cards match this search.
+    "Enerji ve Konfor": "Енергія та комфорт", // EN: Energy & Comfort
+    "Rutinler": "Сценарії", // EN: Routines
+    "Ev ve Aile": "Дім і родина", // EN: Home & Family
+    "Priz ekle": "Додати розетку", // EN: Add a plug
+    "Hızlı kısayollar": "Швидкі дії", // EN: Quick shortcuts
+    "Geçmiş": "Історія", // EN: History
+    "Sohbet geçmişi": "Історія чатів", // EN: Chat history
+    "Otomatik Tarama Kullanılamıyor": "Автопошук недоступний", // EN: Automatic Scan Unavailable
+    "Tarayıcıda otomatik Wi-Fi taraması yapılamaz. Cihazı kurulum koduyla ya da Cihaz Ekle ekranından manuel IP girerek ekleyebilirsin.": "У браузері не можна сканувати Wi-Fi. Додайте пристрій за кодом або IP через «Додати пристрій».", // EN: Automatic Wi-Fi scanning isn't available in a browser. Add the device with a setup code or by entering its IP manually in Add Device.
+    "Lütfen bir ev adı gir.": "Введіть назву дому.", // EN: Please enter a home name.
+    "Lütfen geçerli bir davet kodu gir.": "Введіть дійсний код запрошення.", // EN: Please enter a valid invite code.
+    "Lütfen bir konum gir.": "Введіть місце.", // EN: Please enter a location.
+    "Tetikleyiciyle aynı güvenlik modu eylem olarak seçilemez.": "Режим безпеки тригера не можна вибрати дією.", // EN: The same security mode as the trigger cannot be selected as an action.
+    "Tetikleyiciyle aynı mod (döngüyü önlemek için devre dışı).": "Той самий режим, що й тригер (вимкнено, щоб не було циклу).", // EN: Same mode as trigger (disabled to prevent a loop).
+    "Yıllıkta 7 gün, aylıkta 3 gün ücretsiz deneyin": "7 днів безкоштовно в річному плані та 3 дні в місячному", // EN: Try free for 7 days on annual, 3 days on monthly
+    "3 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.": "3 дні безкоштовно, потім лише {0} на місяць. Скасування будь-коли.", // EN: 3 days free, then just {0} per month. Cancel anytime.
+    "7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.": "7 днів безкоштовно, потім лише {0} на рік. Скасування будь-коли.", // EN: 7 days free, then just {0} per year. Cancel anytime.
+    "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin sunucuda senkronize edilir; AI sohbeti kullanıldığında mesajın ve gerekli cihaz adları/durumları AI servisine iletilir. Anlık Bildirimler'de isteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan olay başlığı ve detayı yalnızca seçtiğin kanala gönderilir.": "Команди йдуть напряму на пристрій локальною мережею. Після входу в хмару дані облікового запису та дому синхронізуються із сервером; ШІ-чат надсилає повідомлення й потрібні назви та стани пристроїв до сервісу ШІ. Якщо увімкнути ntfy, Telegram, пошту чи вебхук, заголовки й деталі сповіщень надходять лише у вибрані канали.", // EN: Device commands go directly to your device on your local network. If signed in to the cloud, account and home data sync to the server; using AI chat sends your message and relevant device names/states to the AI service. If you enable optional ntfy, Telegram, email, or webhook channels in Instant Notifications, alert titles and details are sent only to the channels you choose.
+    "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin senkronize edilir; AI sohbetinde mesajın ve gerekli cihaz durumları AI servisine iletilir. İsteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan bildirim özeti yalnızca seçtiğin kanala gider.": "Команди йдуть локальною мережею. Після входу в хмару дані синхронізуються; ШІ-чат надсилає повідомлення та стани пристроїв до сервісу ШІ. Канали ntfy, Telegram, пошта й вебхук отримують зведення лише якщо увімкнені.", // EN: Device commands go directly over your local network. If signed in to the cloud, account and home data sync; AI chat sends your message and relevant device states to the AI service. Optional ntfy, Telegram, email, or webhook channels receive alert summaries only when enabled.
+    "Akıllı Ampul": "Розумна лампа", // EN: Smart Bulb
+    "Röle": "Реле", // EN: Relay
+    "Akıllı Anahtar": "Розумний вимикач", // EN: Smart Switch
+    "Su Baskını Sensörü": "Датчик протікання", // EN: Water Leak Sensor
+    "Gaz ve CO Dedektörü": "Датчик газу та CO", // EN: Gas & CO Detector
+    "Akıllı Kilit": "Розумний замок", // EN: Smart Lock
+    "Anlık görüntü deneniyor…": "Отримуємо знімок…", // EN: Trying live snapshot…
+    "Bulunamadı": "Не знайдено", // EN: Not found
+    "Bu akıllı uygulama bulunamadı": "Цей розумний застосунок не знайдено", // EN: This smart app could not be found
+    "Bağlantı eksik veya geçersiz olabilir. Listeden tekrar seçebilirsin.": "Посилання неповне або хибне. Виберіть його знову зі списку.", // EN: The link may be incomplete or invalid. You can pick it again from the list.
+    "Akıllı Uygulamalara Dön": "Назад до розумних застосунків", // EN: Back to Smart Apps
+    "Telefon ve web sürümü için kurulum adımları": "Налаштування для телефону та вебу", // EN: Setup steps for phone and web
+    "HomeKit ve Apple Ev, Apple Inc. tescilli markalarıdır. Bu adımlar telefon/web sürümü içindir: cihaz kontrolü Home Assistant üzerinden iletilir. Masaüstü sürümünde NEXUS kendi yerleşik köprüsünü yayınlar.": "HomeKit і Apple Home — зареєстровані торгові марки Apple Inc. Ці кроки — для телефонної та вебверсії: керування йде через Home Assistant. На комп’ютері NEXUS публікує власний міст.", // EN: HomeKit and Apple Home are registered trademarks of Apple Inc. These steps apply to the phone/web version: device control goes through Home Assistant. On desktop, NEXUS publishes its own built-in bridge.
+    "Desteklenen Bağlantı Yöntemleri": "Підтримувані способи підключення", // EN: Supported Connection Methods
+    "Aktif Ev": "Активний дім", // EN: Active Home
+    "Kartları Düzenle": "Змінити картки", // EN: Edit Cards
+    "Home Assistant ve bağlı servisleri yönet": "Home Assistant і пов’язані сервіси", // EN: Manage Home Assistant and linked services
+    "Senaryolarını iPhone'da sesle çalıştır": "Запускайте сцени голосом на iPhone", // EN: Run your scenes with voice on iPhone
+    "Yerel ağdaki cihazların erişimini kontrol et": "Перевірити доступність пристроїв у мережі", // EN: Check reachability of local network devices
+    "Evin dışındayken yerel adres yanıt vermediğinde denenecek yedek adresi buradan tanımla. Değerler yalnız bu cihazda saklanır.": "Вкажіть запасну адресу на випадок, коли локальна не відповідає поза домом. Зберігається лише на цьому пристрої.", // EN: Set a fallback address to try when the local address doesn't respond outside your home. Values are stored only on this device.
+    "Uygun cihaz bulunamadı": "Сумісних пристроїв не знайдено", // EN: No compatible devices found
+    "Nasıl Çalışır?": "Як це працює", // EN: How It Works
+    "Önce cihazını aynı Wi-Fi ağında ekle.": "Спершу додайте пристрій у тій самій Wi-Fi.", // EN: First add your device on the same Wi-Fi network.
+    "İstersen VPN (ör. Tailscale/WireGuard) veya yönlendirme adresini yedek olarak kaydet.": "За бажанням збережіть запасну адресу VPN (напр. Tailscale/WireGuard) або переадресації.", // EN: Optionally save a VPN (e.g. Tailscale/WireGuard) or forwarding address as a fallback.
+    "Yerel adres erişilemezse NEXUS otomatik olarak yedek adresi dener.": "Якщо локальна адреса недоступна, NEXUS сам пробує запасну.", // EN: If the local address is unreachable, NEXUS automatically tries the fallback address.
+    "Güvenlik için açık internet port yönlendirmesi yerine özel VPN ağı önerilir.": "Для безпеки краще приватний VPN, ніж відкриті порти.", // EN: For security, a private VPN is recommended over open internet port forwarding.
+    "İlgili Ayarlar": "Пов’язані налаштування", // EN: Related Settings
+    "Köprü kapalı.": "Міст вимкнено.", // EN: Bridge off.
+    "Sistemde ekli hiçbir aydınlatma cihazı bulunamadı. Cihaz ekleyerek oda bazlı kontrolü başlatabilirsin.": "Світла ще немає. Додайте пристрій, щоб керувати по кімнатах.", // EN: No lighting devices are added yet. Add a device to start room-by-room control.
+    "Bu ekran eklediğin cihaz ve sensörlerden okunan verilere göre çalışır. İlgili ayarları Ayarlar bölümünden yönetebilirsin.": "Екран використовує дані ваших пристроїв і датчиків. Параметри — в «Налаштуваннях».", // EN: This screen works with data read from your added devices and sensors. You can manage related options in Settings.
+    "Tasmota LED Şerit": "Світлодіодна стрічка Tasmota", // EN: Tasmota LED Strip
+    "Tasmota Sensör": "Датчик Tasmota", // EN: Tasmota Sensor
+    "Kasa KL430 LED Şerit": "Світлодіодна стрічка Kasa KL430", // EN: Kasa KL430 LED Strip
+    "Yeelight Tavan Lambası 450": "Стельовий світильник Yeelight 450", // EN: Yeelight Ceiling Light 450
+    "Yeelight Tavan Lambası 480": "Стельовий світильник Yeelight 480", // EN: Yeelight Ceiling Light 480
+    "Yeelight Tavan Lambası 650": "Стельовий світильник Yeelight 650", // EN: Yeelight Ceiling Light 650
+    "Yeelight LED Şerit": "Світлодіодна стрічка Yeelight", // EN: Yeelight LED Strip
+    "Yeelight Masa Lambası Pro": "Настільна лампа Yeelight Pro", // EN: Yeelight Desk Lamp Pro
+    "Açık kaynak JSON API": "Відкритий JSON API", // EN: Open-source JSON API
+    "WLED LED Şerit": "Світлодіодна стрічка WLED", // EN: WLED LED Strip
+    "WLED Kontrolcü": "Контролер WLED", // EN: WLED Controller
+    "ESPHome Röle": "Реле ESPHome", // EN: ESPHome Relay
+    "ESPHome LED Şerit": "Світлодіодна стрічка ESPHome", // EN: ESPHome LED Strip
+    "ESPHome Sıcaklık ve Nem Sensörü": "Датчик температури та вологості ESPHome", // EN: ESPHome Temperature & Humidity Sensor
+    "ESPHome Hava Kalitesi Sensörü": "Датчик якості повітря ESPHome", // EN: ESPHome Air Quality Sensor
+    "ESPHome Hareket Sensörü": "Датчик руху ESPHome", // EN: ESPHome Motion Sensor
+    "ESPHome Kapı Sensörü": "Датчик дверей ESPHome", // EN: ESPHome Door Sensor
+    "Home Assistant sunucusu üzerinden binlerce marka (Tuya, Xiaomi, Sonoff, Zigbee, Matter…) — ücretsiz": "Тисячі брендів (Tuya, Xiaomi, Sonoff, Zigbee, Matter…) через сервер Home Assistant — безкоштовно", // EN: Thousands of brands (Tuya, Xiaomi, Sonoff, Zigbee, Matter…) through a Home Assistant server — free
+    "Home Assistant LED Şerit": "Світлодіодна стрічка Home Assistant", // EN: Home Assistant LED Strip
+    "Home Assistant Röle": "Реле Home Assistant", // EN: Home Assistant Relay
+    "Home Assistant Medya Oynatıcı": "Медіаплеєр Home Assistant", // EN: Home Assistant Media Player
+    "Home Assistant Işık Sensörü": "Датчик освітленості Home Assistant", // EN: Home Assistant Light Sensor
+    "Home Assistant Enerji Sayacı": "Лічильник енергії Home Assistant", // EN: Home Assistant Energy Meter
+    "eWeLink DIY modu (cihazda DIY açılmış olmalı)": "Режим eWeLink DIY (потрібно увімкнути на пристрої)", // EN: eWeLink DIY mode (DIY must be enabled on the device)
+    "WiZ LED Şerit": "Світлодіодна стрічка WiZ", // EN: WiZ LED Strip
+    "WiZ Tavan Lambası": "Стельовий світильник WiZ", // EN: WiZ Ceiling Light
+    "WiZ Masa Lambası": "Настільна лампа WiZ", // EN: WiZ Desk Lamp
+    "Yerel Open API (port 16021); güç düğmesiyle eşleştirme gerekir": "Локальний Open API (порт 16021); потрібне сполучення кнопкою живлення", // EN: Local Open API (port 16021); pairing with the power button is required
+    "Nanoleaf Essentials Şerit": "Світлодіодна стрічка Nanoleaf Essentials", // EN: Nanoleaf Essentials Strip
+    "Govee H6160 LED Şerit": "Світлодіодна стрічка Govee H6160", // EN: Govee H6160 LED Strip
+    "Govee H6163 LED Şerit": "Світлодіодна стрічка Govee H6163", // EN: Govee H6163 LED Strip
+    "Govee H6182 LED Şerit": "Світлодіодна стрічка Govee H6182", // EN: Govee H6182 LED Strip
+    "Govee H6199 LED Şerit": "Світлодіодна стрічка Govee H6199", // EN: Govee H6199 LED Strip
+    "Google ile giriş şu anda kullanılamıyor. E-posta ve şifreyle kayıt olabilirsin.": "Вхід через Google зараз недоступний. Зареєструйтеся поштою та паролем.", // EN: Google sign-in is currently unavailable. You can register with email and password.
+    "Hesap Güvenliği Özellikleri": "Функції захисту облікового запису", // EN: Account Security Features
+    "Kimlik uygulaması (TOTP) ile hesabına ekstra koruma katmanı ekle.": "Додайте захист застосунком-автентифікатором (TOTP).", // EN: Add an extra layer of protection to your account with an authenticator app (TOTP).
+    "Güvenilir Cihazlar ve Oturumlar": "Довірені пристрої та сеанси", // EN: Trusted Devices and Sessions
+    "Açık oturumlarını takip et ve gerekirse diğer cihazlardan tek tıkla çık.": "Стежте за сеансами та виходьте на інших пристроях одним дотиком.", // EN: Monitor active sessions and sign out from other devices in one tap.
+    "Kurtarma Seçenekleri": "Способи відновлення", // EN: Recovery Options
+    "Kurtarma e-postası ve telefon numarası ekleyerek erişimini koru.": "Захистіть доступ резервною поштою та телефоном.", // EN: Protect your access by adding a recovery email and phone number.
+    "Desteklenen Güncelleme Protokolleri": "Підтримувані протоколи оновлення", // EN: Supported Update Protocols
+    "Shelly (Gen1 / Gen2):": "Shelly (Gen1 / Gen2):", // EN: Shelly (Gen1 / Gen2):
+    "Sürüm bilgisi ve güncelleme durumu doğrudan yerel ağdan okunur.": "Версія прошивки та стан зчитуються напряму локальною мережею.", // EN: Firmware version and update status are read directly over your local network.
+    "Home Assistant:": "Home Assistant:", // EN: Home Assistant:
+    "Bağlı cihazların durumu ve erişilebilirliği Ev Ağı üzerinden izlenir.": "Стан підключених пристроїв відстежується через домашню мережу.", // EN: Connected device status and reachability are monitored through Home Network.
+    "Katalog Cihazları:": "Пристрої з каталогу:", // EN: Catalog Devices:
+    "Sürüm yükseltmeleri üreticinin kendi uygulaması üzerinden yapılır.": "Прошивка оновлюється в застосунку виробника.", // EN: Firmware upgrades are performed through the manufacturer's own app.
+    "Henüz kayıtlı cihaz yok": "Зареєстрованих пристроїв немає", // EN: No registered devices yet
+    "Enerji tasarrufu stratejilerini uygulamak için akıllı priz, güç sayacı, aydınlatma veya klima ekle.": "Додайте розумну розетку, лічильник, світло чи кондиціонер для стратегій економії.", // EN: Add a smart plug, power meter, lighting, or AC to apply energy-saving strategies.
+    "Güç Sayacı": "Лічильник енергії", // EN: Power Meter
+    "Kurulum Kodu Rehberi": "Про код налаштування", // EN: Setup Code Guide
+    "Kodu nerede bulursun?": "Де знайти код?", // EN: Where to find the code?
+    "Cihazın arkasındaki etikette, kutuda veya kullanım kılavuzunda 8 haneli kod yer alır.": "8-значний код надруковано на наклейці ззаду пристрою, на коробці чи в інструкції.", // EN: The 8-digit code is printed on the label on the back of the device, box, or manual.
+    "Kopyala ve yapıştır": "Скопіювати та вставити", // EN: Copy and paste
+    "Tireli veya boşluklu biçimdeki 8 haneli kodu doğrudan kutuya yapıştırabilirsin.": "8-значний код можна вставити з дефісами чи пробілами.", // EN: You can paste an 8-digit code with dashes or spaces directly into the field.
+    "Yerel ağ eşleştirmesi": "Сполучення локальною мережею", // EN: Local network pairing
+    "Doğrulama sonrası NEXUS seni cihazın için uygun yerel ağ bağlantı adımına yönlendirir.": "Після перевірки NEXUS проведе до потрібного кроку сполучення.", // EN: After verification, NEXUS guides you to the right local network pairing step.
+    "Diğer Ekleme Yöntemleri": "Інші способи", // EN: Other Pairing Methods
+    "Home Assistant ve Yerel Ağ": "Home Assistant і локальна мережа", // EN: Home Assistant & Local Network
+    "Saat Dilimi ve Profil Verileri": "Часовий пояс і профіль", // EN: Time Zone & Profile Data
+    "Seçtiğin saat dilimi ev zamanlamalarının ve senaryoların çalışma saatini belirler. Profil fotoğrafın ve görünen adın cihazında ve hesabında güvenle saklanır.": "Часовий пояс визначає, коли запускаються розклади й сцени. Фото та ім’я надійно зберігаються на пристрої та в обліковому записі.", // EN: Your selected time zone sets when schedules and scenes run. Your profile photo and display name are safely stored on your device and account.
+    "Desteklenen Oda Sahneleri": "Підтримувані сцени кімнат", // EN: Supported Room Scenes
+    "Odaya uyumlu cihaz eklendiğinde tek dokunuşla çalışır.": "Запускається одним дотиком, коли в кімнаті є сумісні пристрої.", // EN: Runs in one tap once compatible devices are added to a room.
+    "Kaldırılmış ya da başka bir hesapta olabilir. Ana sayfaya dönebilir veya yeni cihaz ekleyebilirsin.": "Можливо, його видалено або він з іншого облікового запису. Поверніться на головну чи додайте пристрій.", // EN: It may have been removed or belong to another account. You can return home or add a new device.
+    "Home Assistant, yerel ağ veya katalogdan yeni cihaz bağla.": "Підключіть пристрій через Home Assistant, локальну мережу або каталог.", // EN: Connect a new device via Home Assistant, local network, or catalog.
+    "Yerel ağındaki bağlı cihazların erişim durumunu kontrol et.": "Перевірте доступність пристроїв у локальній мережі.", // EN: Check reachability of connected devices on your local network.
+    "Son cihaz işlemlerini ve bağlantı kayıtlarını incele.": "Останні дії та журнали підключення.", // EN: Review recent device actions and connection logs.
+    "Cihaz Uyarıları": "Сповіщення пристроїв", // EN: Device Alerts
+    "Bağlantı ve güvenlik durumları": "Підключення та безпека", // EN: Connection and security status
+    "Enerji ve Planlar": "Енергія та розклади", // EN: Energy & Schedules
+    "Tasarruf ve zamanlama özetleri": "Зведення економії та розкладів", // EN: Saving and schedule summaries
+    "Sahne Olayları": "Події сцен", // EN: Scene Events
+    "Çalıştırılan sahne kayıtları": "Журнал виконаних сцен", // EN: Executed scene logs
+    "Yeni Sohbet Başlat": "Почати новий чат", // EN: Start New Chat
+    "Tüm anlık bildirimler kapalı. Ana anahtarı açmadıkça yangın, su baskını ve güvenlik dahil kritik uyarılar gönderilmez.": "Усі миттєві сповіщення вимкнені. Критичні (пожежа, протікання, безпека) не надсилатимуться, доки не увімкнено головний перемикач.", // EN: All instant notifications are off. Critical alerts including fire, flood, and security will not be sent until you turn on the master switch.
+    "Varsayılan kapalıdır; açarsan yalnızca anonim hata kayıtları gönderilir (cihaz adları ve IP asla paylaşılmaz).": "Типово вимкнено; якщо увімкнути, надсилаються лише анонімні журнали помилок (без назв пристроїв та IP).", // EN: Off by default; if enabled, only anonymous error logs are sent (device names and IPs are never shared).
+    "Sections": "Розділи", // EN: Sections
+    "Inappropriate AI reply": "Неприйнятна відповідь ШІ", // EN: Inappropriate AI reply
+    "Why is it inappropriate?": "Чому вона неприйнятна?", // EN: Why is it inappropriate?
+    "Press Send in the email draft. If none opened: ": "Натисніть «Надіслати» в чернетці листа. Якщо вона не відкрилася:", // EN: Press Send in the email draft. If none opened: 
+    "Report reply": "Поскаржитися на відповідь", // EN: Report reply
+    "Spoken replies": "Голосові відповіді", // EN: Spoken replies
+    "Spoken replies on.": "Голосові відповіді увімкнено.", // EN: Spoken replies on.
+    "Quiet hours": "Тихі години", // EN: Quiet hours
+    "The device did not answer on your local network. Check that it is on the same Wi-Fi and powered on, then retry.": "Пристрій не відповів у локальній мережі. Перевірте, що він увімкнений і в тій самій Wi-Fi, та повторіть.", // EN: The device did not answer on your local network. Check that it is on the same Wi-Fi and powered on, then retry.
+    "Retry": "Повторити", // EN: Retry
+    "Search service unreachable; your typed address will be used.": "Служба пошуку недоступна; буде використано введену адресу.", // EN: Search service unreachable; your typed address will be used.
+    "Sign in": "Увійти", // EN: Sign in
+    "Add devices via QR code, setup code, Home Assistant, or the manual catalog.": "Додавайте пристрої за QR-кодом, кодом налаштування, через Home Assistant або з каталогу.", // EN: Add devices via QR code, setup code, Home Assistant, or the manual catalog.
+    "3 days free, then just {0} per month. Cancel anytime.": "3 дні безкоштовно, потім лише {0} на місяць. Скасування будь-коли.", // EN: 3 days free, then just {0} per month. Cancel anytime.
+    "Your subscription stays active, but the last payment could not be renewed. Check your card — the payment provider keeps retrying.": "Підписка активна, але останній платіж не пройшов. Перевірте картку — платіжна система повторить спробу.", // EN: Your subscription stays active, but the last payment could not be renewed. Check your card — the payment provider keeps retrying.
+    "Family is not on sale yet.": "Family ще не продається.", // EN: Family is not on sale yet.
+    "Connect free with your server address and access token.": "Під’єднайтеся безкоштовно за адресою сервера й токеном.", // EN: Connect free with your server address and access token.
+    "Commands:\n/status — device summary\n/on ‹device name› — turn on\n/off ‹device name› — turn off": "Команди:\n/status — стан пристроїв\n/on ‹назва› — увімкнути\n/off ‹назва› — вимкнути", // EN: Commands: /status — device summary /on ‹device name› — turn on /off ‹device name› — turn off
+    "Device control is not available on this screen; open the app's Home screen.": "Керування недоступне на цьому екрані; відкрийте головну в застосунку.", // EN: Device control is not available on this screen; open the app's Home screen.
+    "No paired devices. Add one in the app and you can manage it here too.": "Немає підключених пристроїв. Додайте в застосунку — і керуйте тут.", // EN: No paired devices. Add one in the app and you can manage it here too.
+    "Total {0} devices, {1} on.": "Усього пристроїв: {0}, увімкнено: {1}.", // EN: Total {0} devices, {1} on.
+    "Device control is not available on this screen.": "Керування пристроями недоступне на цьому екрані.", // EN: Device control is not available on this screen.
+    "No device named “{0}”.": "Немає пристрою з назвою «{0}».", // EN: No device named “{0}”.
+    "Multiple matches: {0}. Use a longer name.": "Кілька збігів: {0}. Уточніть назву.", // EN: Multiple matches: {0}. Use a longer name.
+    "Locks are never operated from Telegram (security).": "Замки ніколи не керуються з Telegram (безпека).", // EN: Locks are never operated from Telegram (security).
+    "{0} cannot be switched.": "{0} не можна перемкнути.", // EN: {0} cannot be switched.
+    "{0} turned {1}.": "{0}: {1}.", // EN: {0} turned {1}.
+    "Bridge off.": "Міст вимкнено.", // EN: Bridge off.
+    "Bridge on. Your devices will be shared automatically when you reopen the app.": "Міст увімкнено. Пристрої буде передано при наступному відкритті.", // EN: Bridge on. Your devices will be shared automatically when you reopen the app.
+    "Setting saved. This feature currently works only in the desktop app.": "Налаштування збережено. Поки працює лише у версії для комп’ютера.", // EN: Setting saved. This feature currently works only in the desktop app.
+    "Preview": "Попередній перегляд", // EN: Preview
+    "This is a preview": "Це попередній перегляд", // EN: This is a preview
+    "Adding devices, billing and account actions do not run here. They run in the app.": "Тут не можна додавати пристрої, платити чи керувати обліковим записом. Це робиться в застосунку.", // EN: Adding devices, billing and account actions do not run here. They run in the app.
+    "Door/window opened": "Відчинено двері/вікно", // EN: Door/window opened
+    "Alarm detected": "Спрацювала тривога", // EN: Alarm detected
+    "Page": "Сторінка", // EN: Page
+    "Household": "Родина", // EN: Household
+    "Toggle theme": "Змінити тему", // EN: Toggle theme
+    "Action": "Дія", // EN: Action
+    "Command palette": "Палітра команд", // EN: Command palette
+    "Search: page, device, action…": "Пошук: сторінка, пристрій, дія…", // EN: Search: page, device, action…
+    "Search commands": "Пошук команд", // EN: Search commands
+    "Results": "Результати", // EN: Results
+    "No results": "Нічого не знайдено", // EN: No results
+    "Command palette: search pages, devices, actions": "Палітра команд: пошук сторінок, пристроїв і дій", // EN: Command palette: search pages, devices, actions
+    "Toggle the sidebar": "Показати або сховати бічну панель", // EN: Toggle the sidebar
+    "This shortcut list": "Цей список клавіш", // EN: This shortcut list
+    "Close the open dialog": "Закрити відкрите вікно", // EN: Close the open dialog
+    "Keyboard shortcuts": "Клавіатурні скорочення", // EN: Keyboard shortcuts
+    "The scene behind this shortcut no longer exists. You can add it again from the Siri Shortcuts screen.": "Сцени з цієї швидкої команди вже немає. Додайте її знову на екрані «Команди Siri».", // EN: The scene behind this shortcut no longer exists. You can add it again from the Siri Shortcuts screen.
+    "The scene could not be run right now.": "Зараз не вдалося запустити сцену.", // EN: The scene could not be run right now.
+    "No room": "Без кімнати", // EN: No room
+    "Climate on": "Клімат увімкнено", // EN: Climate on
+    "Climate off": "Клімат вимкнено", // EN: Climate off
+    "Living Room Ceiling Light": "Стельовий світильник у вітальні", // EN: Living Room Ceiling Light
+    "Living Room AC": "Кондиціонер у вітальні", // EN: Living Room AC
+    "Coffee Maker Plug": "Розетка кавоварки", // EN: Coffee Maker Plug
+    "Front Door Lock": "Замок вхідних дверей", // EN: Front Door Lock
+    "Entryway": "Передпокій", // EN: Entryway
+    "Unlocked": "Відімкнено", // EN: Unlocked
+    "Good Morning scene applied in preview: light 85%, AC 22°C, and coffee plug on.": "Сцену «Доброго ранку» застосовано в перегляді: світло 85 %, клімат 22 °C, розетка кавоварки увімкнена.", // EN: Good Morning scene applied in preview: light 85%, AC 22°C, and coffee plug on.
+    "Movie Mode applied in preview: living room light dimmed to 20%, front door locked.": "Режим «Кіно» застосовано в перегляді: світло у вітальні 20 %, двері замкнені.", // EN: Movie Mode applied in preview: living room light dimmed to 20%, front door locked.
+    "Leave Home applied in preview: power dropped to 0 W and front door is locked.": "«Вихід з дому» застосовано в перегляді: споживання 0 Вт, двері замкнені.", // EN: Leave Home applied in preview: power dropped to 0 W and front door is locked.
+    "Leave Home": "Вихід з дому", // EN: Leave Home
+    "DEMO PREVIEW": "ДЕМОПЕРЕГЛЯД", // EN: DEMO PREVIEW
+    "Sample Smart Home": "Приклад розумного дому", // EN: Sample Smart Home
+    "Try toggling sample devices and running scenes to explore NEXUS. Your real data and account are untouched.": "Перемикайте приклади пристроїв і запускайте сцени, щоб познайомитися з NEXUS. Ваші дані й обліковий запис не змінюються.", // EN: Try toggling sample devices and running scenes to explore NEXUS. Your real data and account are untouched.
+    "Active Devices": "Активні пристрої", // EN: Active Devices
+    "Live Power": "Споживання зараз", // EN: Live Power
+    "Indoor": "У приміщенні", // EN: Indoor
+    "One-Tap Scenes": "Сцени одним дотиком", // EN: One-Tap Scenes
+    "Sample Devices (Tap to Toggle)": "Приклади пристроїв (торкніться, щоб перемкнути)", // EN: Sample Devices (Tap to Toggle)
+    "Add Your Real Device": "Додайте свій справжній пристрій", // EN: Add Your Real Device
+    "demo preview only": "лише демоперегляд", // EN: demo preview only
+    "Your plan and payment details stay on this account.": "Ваш план і платіжні дані лишаються в цьому обліковому записі.", // EN: Your plan and payment details stay on this account.
+    "You can change or cancel your plan at any time.": "План можна змінити чи скасувати будь-коли.", // EN: You can change or cancel your plan at any time.
+    "If something goes wrong, write to us from Feedback.": "Якщо щось не так, напишіть нам через «Відгуки».", // EN: If something goes wrong, write to us from Feedback.
+    "Account & security": "Обліковий запис і безпека", // EN: Account & security
+    "The home owner invites members and sets each one's permissions.": "Власник дому запрошує учасників і задає їхні права.", // EN: The home owner invites members and sets each one's permissions.
+    "You can also join another home with an invite code.": "Можна також приєднатися до іншого дому за кодом запрошення.", // EN: You can also join another home with an invite code.
+    "Rooms keep devices and scenes organised.": "Кімнати впорядковують пристрої та сцени.", // EN: Rooms keep devices and scenes organised.
+    "Room scenes": "Сцени кімнат", // EN: Room scenes
+    "Actions and alerts from your devices are recorded here.": "Тут записуються дії та сповіщення пристроїв.", // EN: Actions and alerts from your devices are recorded here.
+    "Records are stored on this device only.": "Записи зберігаються лише на цьому пристрої.", // EN: Records are stored on this device only.
+    "Review past scene and automation runs here anytime.": "Тут можна переглянути минулі сцени й автоматизації.", // EN: Review past scene and automation runs here anytime.
+    "Notifications and alerts are collected in one place.": "Сповіщення зібрані в одному місці.", // EN: Notifications and alerts are collected in one place.
+    "See the most important alerts first.": "Спершу найважливіші сповіщення.", // EN: See the most important alerts first.
+    "Logs": "Журнали", // EN: Logs
+    "Manage third-party services and device connections here.": "Керуйте тут сторонніми сервісами та підключеннями.", // EN: Manage third-party services and device connections here.
+    "Connection credentials are kept on this device only.": "Дані входу зберігаються лише на цьому пристрої.", // EN: Connection credentials are kept on this device only.
+    "Connect your local Home Assistant entities for free.": "Безкоштовно підключіть локальні об’єкти Home Assistant.", // EN: Connect your local Home Assistant entities for free.
+    "Your purchases and subscription actions are listed here.": "Тут перелічені покупки та дії з підпискою.", // EN: Your purchases and subscription actions are listed here.
+    "The list is empty until you have an order.": "Список порожній, доки немає замовлення.", // EN: The list is empty until you have an order.
+    "Manage plan changes and billing from Plan & billing.": "План і оплата — у розділі «План і оплата».", // EN: Manage plan changes and billing from Plan & billing.
+    "Plan & billing": "План і оплата", // EN: Plan & billing
+    "Run your favourite scenes with a single tap.": "Запускайте улюблені сцени одним дотиком.", // EN: Run your favourite scenes with a single tap.
+    "Scenes use your registered devices.": "Сцени використовують додані пристрої.", // EN: Scenes use your registered devices.
+    "You can also trigger them by voice or text in NEXUS AI.": "Їх можна запускати голосом чи текстом у NEXUS AI.", // EN: You can also trigger them by voice or text in NEXUS AI.
+    "Your profile and preferences belong to this account.": "Профіль і налаштування належать цьому обліковому запису.", // EN: Your profile and preferences belong to this account.
+    "Create a free account to back up your settings and devices.": "Створіть безкоштовний обліковий запис, щоб зберегти налаштування й пристрої.", // EN: Create a free account to back up your settings and devices.
+    "Share device control with family members in Home management.": "Діліться керуванням із родиною в «Керуванні домом».", // EN: Share device control with family members in Home management.
+    "Reach your most-used sections quickly from here.": "Звідси швидко відкриваються найпотрібніші розділи.", // EN: Reach your most-used sections quickly from here.
+    "Values appear only when an air-quality sensor is connected.": "Значення з’являються лише з датчиком якості повітря.", // EN: Values appear only when an air-quality sensor is connected.
+    "Use Add device to connect a sensor.": "Підключіть датчик через «Додати пристрій».", // EN: Use Add device to connect a sensor.
+    "Energy devices": "Енергопристрої", // EN: Energy devices
+    "Energy monitoring needs a smart plug or meter that reports power.": "Для обліку енергії потрібна розетка чи лічильник, що передає потужність.", // EN: Energy monitoring needs a smart plug or meter that reports power.
+    "New devices appear here once added.": "Нові пристрої з’являються тут після додавання.", // EN: New devices appear here once added.
+    "Use AI Energy Saving strategies to cut standby waste automatically.": "Використовуйте стратегії ШІ-економії, щоб зменшити споживання в режимі очікування.", // EN: Use AI Energy Saving strategies to cut standby waste automatically.
+    "Room scenes control all devices in a room together.": "Сцени кімнати керують усіма її пристроями разом.", // EN: Room scenes control all devices in a room together.
+    "Add rooms first in Home management.": "Спершу додайте кімнати в «Керуванні домом».", // EN: Add rooms first in Home management.
+    "Run room scenes in one tap or via NEXUS AI.": "Запускайте сцени кімнат дотиком або через NEXUS AI.", // EN: Run room scenes in one tap or via NEXUS AI.
+    "The app offers shortcuts and scenes for your connected devices.": "Застосунок пропонує ярлики та сцени для підключених пристроїв.", // EN: The app offers shortcuts and scenes for your connected devices.
+    "Add a device first if you have none.": "Якщо пристроїв немає, спершу додайте один.", // EN: Add a device first if you have none.
+    "All smart modes operate directly on your real local devices.": "Усі розумні режими працюють із вашими справжніми локальними пристроями.", // EN: All smart modes operate directly on your real local devices.
+    "Add cameras to watch several feeds side by side.": "Додайте камери, щоб бачити кілька зображень поряд.", // EN: Add cameras to watch several feeds side by side.
+    "Streams stay on your local network.": "Відео лишається у вашій локальній мережі.", // EN: Streams stay on your local network.
+    "Use Privacy Mode to pause supported cameras in one tap while home.": "Режим приватності призупиняє сумісні камери одним дотиком.", // EN: Use Privacy Mode to pause supported cameras in one tap while home.
+    "Open lights, plugs, and climate devices are listed together.": "Увімкнені лампи, розетки та клімат показані разом.", // EN: Open lights, plugs, and climate devices are listed together.
+    "Check locks and sensors quickly before you step out.": "Перевірте замки й датчики перед виходом.", // EN: Check locks and sensors quickly before you step out.
+    "Turn off every open device at once with the Leave Home scene.": "Вимкніть усе разом сценою «Вихід з дому».", // EN: Turn off every open device at once with the Leave Home scene.
+    "Away mode": "Режим «Мене немає»", // EN: Away mode
+    "Start your robot vacuum or send it back to charge in one tap.": "Запустіть робот-пилосос або поверніть його на зарядку одним дотиком.", // EN: Start your robot vacuum or send it back to charge in one tap.
+    "Try running it together with your leave-home routine.": "Додайте його до сценарію виходу з дому.", // EN: Try running it together with your leave-home routine.
+    "Cleaning history and alerts are logged automatically in Logs.": "Історія прибирання та сповіщення автоматично потрапляють у Журнали.", // EN: Cleaning history and alerts are logged automatically in Logs.
+    "Home schedule": "Розклад дому", // EN: Home schedule
+    "Leave home summary": "Підсумок під час виходу", // EN: Leave home summary
+    "Give guests temporary access to shared-area devices only.": "Дайте гостям тимчасовий доступ лише до спільних зон.", // EN: Give guests temporary access to shared-area devices only.
+    "Prepare entry lighting and climate for welcoming guests.": "Підготуйте світло в передпокої та клімат до приходу гостей.", // EN: Prepare entry lighting and climate for welcoming guests.
+    "Reset privacy and guest permissions in one place once guests leave.": "Після відходу гостей скиньте приватність і права в одному місці.", // EN: Reset privacy and guest permissions in one place once guests leave.
+    "Dim lights softly, close blinds, and start quiet hours.": "Приглушіть світло, закрийте штори та увімкніть тихі години.", // EN: Dim lights softly, close blinds, and start quiet hours.
+    "Pair with Night Security to complete your bedtime routine.": "Поєднайте з «Нічною охороною» перед сном.", // EN: Pair with Night Security to complete your bedtime routine.
+    "Critical security alerts continue to arrive during quiet hours.": "Критичні сповіщення приходять і в тихі години.", // EN: Critical security alerts continue to arrive during quiet hours.
+    "Reduce unnecessary energy use while you are away.": "Зменште зайве споживання, поки вас немає.", // EN: Reduce unnecessary energy use while you are away.
+    "Keep security alerts and cameras active.": "Залиште сповіщення та камери увімкненими.", // EN: Keep security alerts and cameras active.
+    "Restore your home instantly with Welcome Home when you return.": "Повернувшись, відновіть дім сценою «З поверненням».", // EN: Restore your home instantly with Welcome Home when you return.
+    "AI Protect": "ШІ-захист", // EN: AI Protect
+    "Prepare lights, blinds, and climate together to start your day.": "Підготуйте світло, штори та клімат на початок дня.", // EN: Prepare lights, blinds, and climate together to start your day.
+    "Schedule it for a set weekday time in Home Schedule.": "Заплануйте на час у будні в «Розкладі дому».", // EN: Schedule it for a set weekday time in Home Schedule.
+    "You can also trigger it with one phrase in NEXUS AI.": "Це можна запустити однією фразою в NEXUS AI.", // EN: You can also trigger it with one phrase in NEXUS AI.
+    "Turn off open devices in one tap before leaving.": "Перед виходом вимкніть те, що лишилося, одним дотиком.", // EN: Turn off open devices in one tap before leaving.
+    "Locks and sensors appear in Leave Home Summary.": "Замки й датчики видно в «Підсумку під час виходу».", // EN: Locks and sensors appear in Leave Home Summary.
+    "Enable security alerts when stepping out with AI Protect.": "Виходячи, увімкніть сповіщення з ШІ-захистом.", // EN: Enable security alerts when stepping out with AI Protect.
+    "Ready locks, outdoor lights, and cameras for the night.": "Підготуйте замки, вуличне світло й камери до ночі.", // EN: Ready locks, outdoor lights, and cameras for the night.
+    "Critical security alerts bypass quiet hours.": "Критичні сповіщення обходять тихі години.", // EN: Critical security alerts bypass quiet hours.
+    "All overnight events stay recorded in Logs and Message Center.": "Нічні події зберігаються в Журналах і Центрі повідомлень.", // EN: All overnight events stay recorded in Logs and Message Center.
+    "Switch to low lighting and quiet notifications overnight.": "На ніч перейдіть на приглушене світло й тихі сповіщення.", // EN: Switch to low lighting and quiet notifications overnight.
+    "Wake the home back up with Good Morning.": "Розбудіть дім сценою «Доброго ранку».", // EN: Wake the home back up with Good Morning.
+    "Customize quiet hours anytime in Instant Notifications.": "Тихі години можна змінити в «Миттєвих сповіщеннях».", // EN: Customize quiet hours anytime in Instant Notifications.
+    "Sleep prep": "Підготовка до сну", // EN: Sleep prep
+    "Manage air conditioning and heating room by room.": "Керуйте кондиціонером і опаленням по кімнатах.", // EN: Manage air conditioning and heating room by room.
+    "Air quality and humidity appear once a sensor is connected.": "Якість повітря та вологість з’являться з датчиком.", // EN: Air quality and humidity appear once a sensor is connected.
+    "Balance comfort and efficiency with AI Energy Saving.": "Поєднуйте комфорт і економію зі ШІ-енергозбереженням.", // EN: Balance comfort and efficiency with AI Energy Saving.
+    "The home board is for notes and tasks you share with your household.": "Дошка — для нотаток і справ, якими ви ділитеся вдома.", // EN: The home board is for notes and tasks you share with your household.
+    "You can invite members from Home management.": "Запросити учасників можна в «Керуванні домом».", // EN: You can invite members from Home management.
+    "Completed tasks and notes sync across household members.": "Виконані справи й нотатки синхронізуються між учасниками.", // EN: Completed tasks and notes sync across household members.
+    "NEXUS AI menu": "Меню NEXUS AI", // EN: NEXUS AI menu
+    "Account security settings only affect this account.": "Налаштування безпеки стосуються лише цього облікового запису.", // EN: Account security settings only affect this account.
+    "If you notice anything suspicious, change your password.": "Помітили щось підозріле — змініть пароль.", // EN: If you notice anything suspicious, change your password.
+    "Manage active sessions and email settings from here.": "Керуйте тут активними сеансами та поштою.", // EN: Manage active sessions and email settings from here.
+    "Home health summary builds from real temperature, humidity, and air quality sensors.": "Оцінка стану дому будується за справжніми датчиками температури, вологості та повітря.", // EN: Home health summary builds from real temperature, humidity, and air quality sensors.
+    "No estimated or sample score is shown without sensors.": "Без датчиків не показуються ні орієнтовні, ні прикладні значення.", // EN: No estimated or sample score is shown without sensors.
+    "The summary unlocks automatically once a compatible sensor is added.": "Оцінка увімкнеться після додавання сумісного датчика.", // EN: The summary unlocks automatically once a compatible sensor is added.
+    "Privacy mode turns off supported cameras in one tap while you are home.": "Режим приватності вимикає сумісні камери одним дотиком, коли ви вдома.", // EN: Privacy mode turns off supported cameras in one tap while you are home.
+    "Camera live feeds stay on your local network.": "Зображення з камер лишається в локальній мережі.", // EN: Camera live feeds stay on your local network.
+    "AI Protect can re-enable cameras automatically when you leave.": "ШІ-захист може знову увімкнути камери, коли ви підете.", // EN: AI Protect can re-enable cameras automatically when you leave.
+    "Manage room brightness, color temperature, and accent colors for your lights in one place.": "Яскравість, колірну температуру й відтінки світла по кімнатах — в одному місці.", // EN: Manage room brightness, color temperature, and accent colors for your lights in one place.
+    "Live controls unlock automatically once a compatible bulb, dimmer, or LED strip is added.": "Керування з’явиться після додавання сумісної лампи, димера чи стрічки.", // EN: Live controls unlock automatically once a compatible bulb, dimmer, or LED strip is added.
+    "Save evening, reading, or cinema lighting presets in Room Scenes.": "Зберігайте вечірнє, читальне чи кіноосвітлення в «Сценах кімнат».", // EN: Save evening, reading, or cinema lighting presets in Room Scenes.
+    "Siri Shortcuts let you run your scenes by voice.": "Команди Siri запускають сцени голосом.", // EN: Siri Shortcuts let you run your scenes by voice.
+    "Available on Apple devices only.": "Лише на пристроях Apple.", // EN: Available on Apple devices only.
+    "Helpful info": "Корисна інформація", // EN: Helpful info
+    "Rooms": "Кімнати", // EN: Rooms
+    "Scenes": "Сцени", // EN: Scenes
+    "Good to know": "Корисно знати", // EN: Good to know
+    "Related pages": "Пов’язані сторінки", // EN: Related pages
+    "NEXUS AI is ready": "NEXUS AI готовий", // EN: NEXUS AI is ready
+    "Offline: AI replies are unavailable, device commands still work": "Немає мережі: відповіді ШІ недоступні, команди пристроям працюють", // EN: Offline: AI replies are unavailable, device commands still work
+    "Update ready — install and restart": "Оновлення готове — встановити й перезапустити", // EN: Update ready — install and restart
+    "No strategy fits your devices": "Немає стратегій для ваших пристроїв", // EN: No strategy fits your devices
+    "Add a device first to get strategies": "Додайте пристрій, щоб побачити стратегії", // EN: Add a device first to get strategies
+    "Strategies appear here when you add a light, an air conditioner or a smart plug.": "Стратегії з’являться після додавання світла, кондиціонера чи розумної розетки.", // EN: Strategies appear here when you add a light, an air conditioner or a smart plug.
+    "Strategies are picked from the devices you added; we do not show examples without devices.": "Стратегії залежать від ваших пристроїв; без них приклади не показуються.", // EN: Strategies are picked from the devices you added; we do not show examples without devices.
+    "power readings available": "є показники потужності", // EN: power readings available
+    "Family Chat Features": "Можливості сімейного чату", // EN: Family Chat Features
+    "Encrypted household chat": "Зашифрований домашній чат", // EN: Encrypted household chat
+    "Messages can only be read by members of the same home.": "Повідомлення читають лише учасники того самого дому.", // EN: Messages can only be read by members of the same home.
+    "Weekly activity summary": "Тижневий підсумок активності", // EN: Weekly activity summary
+    "View the last 7 days of home events right from chat.": "Переглядайте в чаті події дому за 7 днів.", // EN: View the last 7 days of home events right from chat.
+    "Connected to Home Board": "Пов’язано з домашньою дошкою", // EN: Connected to Home Board
+    "Switch to Home Board quickly for shared notes and tasks.": "Переходьте до дошки зі спільними нотатками й справами.", // EN: Switch to Home Board quickly for shared notes and tasks.
+    "Quick Links": "Швидкі посилання", // EN: Quick Links
+    "English": "Англійська", // EN: English
+    "You can run your home through me: I turn lights, plugs, the AC or a specific device on and off (\"turn off the living room lights\"), set brightness (\"set the lights to 40%\") and temperature (\"set the AC to 22 degrees\"), open and close curtains and lock the door. Say \"good morning\", \"movie mode\", \"good night\" or \"I'm leaving\" and I will run the scene, or write \"status\" to hear what is on. You can also just chat or ask me anything about NEXUS.": "Керуйте домом через мене: я вмикаю й вимикаю світло, розетки, кондиціонер чи потрібний пристрій, задаю яскравість і температуру, відкриваю й закриваю штори та замикаю двері. Скажіть «доброго ранку», «режим кіно», «добраніч» або «я йду», і я запущу сцену, чи напишіть «статус», щоб дізнатися, що увімкнено. Можна просто поговорити чи запитати про NEXUS.", // EN: You can run your home through me: I turn lights, plugs, the AC or a specific device on and off ("turn off the living room lights"), set brightness ("set the lights to 40%") and temperature ("set the AC to 22 degrees"), open and close curtains and lock the door. Say "good morning", "movie mode", "good night" or "I'm leaving" and I will run the scene, or write "status" to hear what is on. You can also just chat or ask me anything about NEXUS.
+    "It looks like you do not have any devices yet. Add one from your local network on the Add Device screen and we can control it from here right away.": "Схоже, у вас ще немає пристроїв. Додайте один із локальної мережі в «Додати пристрій», і ми керуватимемо ним звідси.", // EN: It looks like you do not have any devices yet. Add one from your local network on the Add Device screen and we can control it from here right away.
+    "The FAQ and Feedback screen has answers to common questions and a feedback form. Tell me what you are stuck on and I will help as far as I can; if I cannot solve it, send it to us through the form.": "У розділі «Питання та відгуки» є відповіді та форма. Напишіть, де виникли труднощі, допоможу чим зможу; якщо не вийде, надішліть нам через форму.", // EN: The FAQ and Feedback screen has answers to common questions and a feedback form. Tell me what you are stuck on and I will help as far as I can; if I cannot solve it, send it to us through the form.
+    "I am NEXUS AI, your home's assistant. I control your devices from lights to the AC, run your scenes and answer questions about NEXUS.": "Я NEXUS AI, помічник вашого дому. Керую пристроями від світла до кондиціонера, запускаю сцени й відповідаю на запитання про NEXUS.", // EN: I am NEXUS AI, your home's assistant. I control your devices from lights to the AC, run your scenes and answer questions about NEXUS.
+    "Locked": "Замкнено", // EN: Locked
+    "sunset": "захід сонця", // EN: sunset
+    "sunrise": "схід сонця", // EN: sunrise
+    " on": " увімкнено", // EN:  on
+    " off": " вимкнено", // EN:  off
+    " locked": " замкнено", // EN:  locked
+    " open": " відчинено", // EN:  open
+    " closed": " зачинено", // EN:  closed
+    " docks": " повертається на базу", // EN:  docks
+    " cleans": " прибирає", // EN:  cleans
+    "To build a scene you first need a device; I will not save something that cannot run. Start from the Add Device screen.": "Для сцени спершу потрібен пристрій; я не зберігаю те, що не зможе працювати. Почніть із «Додати пристрій».", // EN: To build a scene you first need a device; I will not save something that cannot run. Start from the Add Device screen.
+    "The scene could not be saved right now. You can create it from the Smart screen.": "Зараз не вдалося зберегти сцену. Її можна створити на екрані «Смарт».", // EN: The scene could not be saved right now. You can create it from the Smart screen.
+    "I cannot set up sensor, device-state, location or weather triggers from chat; you pick those on the Smart Scenarios screen (Smart › Automations › New Automation). From chat I can set up timed automations, e.g. \"turn off the lights every night at 23:00\".": "З чату не можна налаштувати тригери за датчиком, станом, місцем чи погодою; виберіть їх у «Смарт › Автоматизації › Нова». З чату я налаштовую автоматизації за часом, наприклад «вимикай світло щовечора о 23:00».", // EN: I cannot set up sensor, device-state, location or weather triggers from chat; you pick those on the Smart Scenarios screen (Smart › Automations › New Automation). From chat I can set up timed automations, e.g. "turn off the lights every night at 23:00".
+    "I cannot build a separate panel or app screen, so I did not save anything; you manage your devices from the Home cards and the Smart screen. From chat I can set up a one-tap scene or a timed automation, e.g. \"movie mode\", \"set the living room lights to 40%\" or \"turn off the lights every night at 23:00\".": "Окрему панель чи екран я створити не можу, тож нічого не зберіг; керуйте пристроями з карток на головній і в «Смарт». З чату можна створити сцену чи автоматизацію за часом, наприклад «режим кіно» або «вимикай світло о 23:00».", // EN: I cannot build a separate panel or app screen, so I did not save anything; you manage your devices from the Home cards and the Smart screen. From chat I can set up a one-tap scene or a timed automation, e.g. "movie mode", "set the living room lights to 40%" or "turn off the lights every night at 23:00".
+    "I could not turn this into a step your paired devices can run, so I did not save anything. Try e.g. \"movie mode\", \"turn off the living room lights\" or \"open the curtains every morning at 7\".": "Не вдалося перетворити це на крок, який можуть виконати ваші пристрої, тож нічого не збережено. Спробуйте «режим кіно», «вимкни світло у вітальні» або «відкривай штори щоранку о 7».", // EN: I could not turn this into a step your paired devices can run, so I did not save anything. Try e.g. "movie mode", "turn off the living room lights" or "open the curtains every morning at 7".
+    "When should it run? Add a time, e.g. \"every night at 23:00\", \"weekdays at 7 am\" or \"at sunset\".": "Коли запускати? Вкажіть час, наприклад «щовечора о 23:00», «у будні о 7» або «на заході сонця».", // EN: When should it run? Add a time, e.g. "every night at 23:00", "weekdays at 7 am" or "at sunset".
+    "Her gün": "Щодня", // EN: Every day
+    "Device control": "Керування пристроями", // EN: Device control
+    "Create scenario": "Створити сцену", // EN: Create scenario
+    "Create automation": "Створити автоматизацію", // EN: Create automation
+    "Chat": "Чат", // EN: Chat
+    "Your chats appear here once you start talking to the assistant.": "Ваші чати з’являться тут, коли ви почнете спілкуватися з помічником.", // EN: Your chats appear here once you start talking to the assistant.
+    "currency": "валюта", // EN: currency
+    "Set a monthly goal and see overruns. Checks use real meter readings.": "Задайте ціль на місяць і стежте за перевищеннями за справжніми показниками.", // EN: Set a monthly goal and see overruns. Checks use real meter readings.
+    "Create a Monitoring Plan": "Створити план спостереження", // EN: Create a Monitoring Plan
+    "Download readings as CSV": "Завантажити показники в CSV", // EN: Download readings as CSV
+    "Yesterday was over: ": "Учора перевищено:", // EN: Yesterday was over: 
+    "Yesterday within goal: ": "Учора в межах цілі:", // EN: Yesterday within goal: 
+    "Goal": "Ціль", // EN: Goal
+    "devices watched": "пристроїв під наглядом", // EN: devices watched
+    "no devices selected": "пристрої не вибрано", // EN: no devices selected
+    "attention": "увага", // EN: attention
+    "no tariff price, showing kWh": "немає ціни тарифу, показано кВт·год", // EN: no tariff price, showing kWh
+    "This month:": "Цього місяця:", // EN: This month:
+    "Send to Assistant": "Надіслати помічнику", // EN: Send to Assistant
+    "CSV": "CSV", // EN: CSV
+    "The goal must be a number.": "Ціль має бути числом.", // EN: The goal must be a number.
+    "No tariff price set, so a currency goal cannot be compared with readings; you can still save it.": "Ціну тарифу не задано, тому ціль у грошах не порівняти; зберегти все одно можна.", // EN: No tariff price set, so a currency goal cannot be compared with readings; you can still save it.
+    "No devices selected; the plan watches overall usage only.": "Пристрої не вибрано; план стежить лише за загальним споживанням.", // EN: No devices selected; the plan watches overall usage only.
+    "edit": "змінити", // EN: edit
+    "Monthly goal": "Ціль на місяць", // EN: Monthly goal
+    "Attention hours": "Години уваги", // EN: Attention hours
+    "The plan is saved; progress is computed from real readings only. Your call: nothing changes until you save.": "План збережено; прогрес рахується лише за справжніми показниками. Вирішуєте ви: без збереження нічого не змінюється.", // EN: The plan is saved; progress is computed from real readings only. Your call: nothing changes until you save.
+    "Plan saved.": "План збережено.", // EN: Plan saved.
+    "No readings to export yet; readings appear as devices are measured.": "Поки нічого експортувати; показники з’являться після вимірювань.", // EN: No readings to export yet; readings appear as devices are measured.
+    "Plan deleted.": "План видалено.", // EN: Plan deleted.
+    "No devices selected yet.": "Пристрої ще не вибрано.", // EN: No devices selected yet.
+    "Critical alerts always play sound.": "Критичні сповіщення завжди зі звуком.", // EN: Critical alerts always play sound.
+    "While notifications are off, no sound plays including for critical alerts.": "Поки сповіщення вимкнені, звуку немає навіть для критичних.", // EN: While notifications are off, no sound plays including for critical alerts.
+    "System notification permission is off, so the switch could not be turned on. Allow notifications in device/browser settings, then try again.": "Системний дозвіл на сповіщення вимкнено, тож перемикач не увімкнувся. Дозвольте сповіщення в налаштуваннях пристрою чи браузера та повторіть.", // EN: System notification permission is off, so the switch could not be turned on. Allow notifications in device/browser settings, then try again.
+    "Notifications are shown as off because system notification permission is off. Turn permission on, then switch this back on.": "Сповіщення показані вимкненими через відсутність системного дозволу. Надайте його та увімкніть знову.", // EN: Notifications are shown as off because system notification permission is off. Turn permission on, then switch this back on.
+    "Notification settings are not available on this device.": "Налаштування сповіщень недоступні на цьому пристрої.", // EN: Notification settings are not available on this device.
+    "Notifications are off.": "Сповіщення вимкнені.", // EN: Notifications are off.
+    "Notifications are off. No alerts are sent, including fire, flood, and security warnings. Use \"Allow Notifications\" at the top to turn them on.": "Сповіщення вимкнені. Жодні сповіщення не надсилаються, зокрема про пожежу, протікання та охорону. Увімкніть їх угорі кнопкою «Дозволити сповіщення».", // EN: Notifications are off. No alerts are sent, including fire, flood, and security warnings. Use "Allow Notifications" at the top to turn them on.
+    "Notifications on · Active channels: ": "Сповіщення увімкнені · Активні канали:", // EN: Notifications on · Active channels: 
+    "Notifications on · Alerts appear inside the app only.": "Сповіщення увімкнені · Лише в застосунку.", // EN: Notifications on · Alerts appear inside the app only.
+    "Do Not Disturb is active.": "Режим «Не турбувати» активний.", // EN: Do Not Disturb is active.
+    "Quiet hours are active.": "Діють тихі години.", // EN: Quiet hours are active.
+    "Last delivery error: ": "Остання помилка надсилання:", // EN: Last delivery error: 
+    "Permission for system notifications was not granted. The browser will not ask again; allow it from the lock icon in the address bar (or your OS notification settings).": "Дозвіл не надано. Браузер не запитає знову; дозвольте через значок замка в адресному рядку (або в налаштуваннях системи).", // EN: Permission for system notifications was not granted. The browser will not ask again; allow it from the lock icon in the address bar (or your OS notification settings).
+    "This environment cannot show system notifications; alerts keep accumulating inside the app.": "Тут не можна показувати системні сповіщення; вони накопичуються в застосунку.", // EN: This environment cannot show system notifications; alerts keep accumulating inside the app.
+    "Gold": "Золотий", // EN: Gold
+    "Air conditioner": "Кондиціонер", // EN: Air conditioner
+    "Device Connections": "Підключення пристроїв", // EN: Device Connections
+    "Lights on a Hue bridge": "Лампи на мосту Hue", // EN: Lights on a Hue bridge
+    "AI Connectors": "Підключення ШІ", // EN: AI Connectors
+    "Chat inside the app": "Чат у застосунку", // EN: Chat inside the app
+    "Copy failed": "Не вдалося скопіювати", // EN: Copy failed
+    "events": "події", // EN: events
+    "card": "картка", // EN: card
+    "cards": "картки", // EN: cards
+    "connection": "підключення", // EN: connection
+    "connections": "підключення", // EN: connections
+    "chat": "чат", // EN: chat
+    "chats": "чати", // EN: chats
+    "Geri al": "Скасувати", // EN: Undo
+    "Restored.": "Відновлено.", // EN: Restored.
+    "Undo available for 6 seconds.": "Скасувати можна протягом 6 секунд.", // EN: Undo available for 6 seconds.
+    "was removed.": "видалено.", // EN: was removed.
+    "removed.": "видалено.", // EN: removed.
+    "New York (Eastern)": "Нью-Йорк (східний)", // EN: New York (Eastern)
+    "Chicago (Central)": "Чикаго (центральний)", // EN: Chicago (Central)
+    "Denver (Mountain)": "Денвер (гірський)", // EN: Denver (Mountain)
+    "Phoenix (Arizona)": "Фінікс (Аризона)", // EN: Phoenix (Arizona)
+    "Los Angeles (Pacific)": "Лос-Анджелес (тихоокеанський)", // EN: Los Angeles (Pacific)
+    "Anchorage (Alaska)": "Анкоридж (Аляска)", // EN: Anchorage (Alaska)
+    "Honolulu (Hawaii)": "Гонолулу (Гаваї)", // EN: Honolulu (Hawaii)
+    "Voice Chat": "Голосовий чат", // EN: Voice Chat
+    "Interrupt / listen": "Перервати / слухати", // EN: Interrupt / listen
+    "End": "Завершити", // EN: End
+    "End voice chat": "Завершити голосовий чат", // EN: End voice chat
+    "Listening…": "Слухаю…", // EN: Listening…
+    "I didn't catch that, please try again.": "Не розчув, повторіть.", // EN: I didn't catch that, please try again.
+    "Thinking…": "Думаю…", // EN: Thinking…
+    "Speaking…": "Говорю…", // EN: Speaking…
+    "Sends automatically when you finish speaking.": "Надішлеться саме, коли ви закінчите говорити.", // EN: Sends automatically when you finish speaking.
+    "Microphone permission denied. Allow it in your device settings.": "Немає доступу до мікрофона. Дозвольте його в налаштуваннях пристрою.", // EN: Microphone permission denied. Allow it in your device settings.
+    "Voice chat is not supported on this device.": "Голосовий чат на цьому пристрої не підтримується.", // EN: Voice chat is not supported on this device.
+    "I'll reply automatically when you finish speaking.": "Відповім, коли ви закінчите.", // EN: I'll reply automatically when you finish speaking.
+    "Could not start microphone recording.": "Не вдалося почати запис.", // EN: Could not start microphone recording.
+    "Processing…": "Обробка…", // EN: Processing…
+    "Couldn't catch that, try again?": "Не розчув, ще раз?", // EN: Couldn't catch that, try again?
+    "No microphone was found on this device.": "Мікрофон на цьому пристрої не знайдено.", // EN: No microphone was found on this device.
+    "Could not open the microphone.": "Не вдалося відкрити мікрофон.", // EN: Could not open the microphone.
+    "Mute 1 hour": "Без звуку 1 год", // EN: Mute 1 hour
+    "Notifications are off. You can turn them on in Settings → Instant Notifications.": "Сповіщення вимкнені. Увімкніть у «Налаштування → Миттєві сповіщення».", // EN: Notifications are off. You can turn them on in Settings → Instant Notifications.
+    "Notifications turned on.": "Сповіщення увімкнено.", // EN: Notifications turned on.
+    "This device cannot show system notifications; alerts will appear inside the app.": "Цей пристрій не показує системні сповіщення; вони з’являться в застосунку.", // EN: This device cannot show system notifications; alerts will appear inside the app.
+    "Notification permission was not granted, so notifications are off. Allow it in device settings, then turn it on in Settings.": "Дозвіл не надано, сповіщення вимкнені. Дозвольте на пристрої та увімкніть у налаштуваннях.", // EN: Notification permission was not granted, so notifications are off. Allow it in device settings, then turn it on in Settings.
+    "Turn on notifications?": "Увімкнути сповіщення?", // EN: Turn on notifications?
+    "Continue": "Продовжити", // EN: Continue
+    "Not now": "Не зараз", // EN: Not now
+    "Instant notifications": "Миттєві сповіщення", // EN: Instant notifications
+    "Automations, energy and AI suggestions": "Поради щодо автоматизації, енергії та ШІ", // EN: Automations, energy and AI suggestions
+    "Critical alerts": "Критичні сповіщення", // EN: Critical alerts
+    "Security, emergencies and alarms; also during quiet hours": "Безпека, надзвичайні ситуації та тривоги; навіть у тихі години", // EN: Security, emergencies and alarms; also during quiet hours
+    "Use the button below to download it.": "Завантажте її кнопкою нижче.", // EN: Use the button below to download it.
+    "Downloading new version…": "Завантаження нової версії…", // EN: Downloading new version…
+    "When the download finishes you can restart to install.": "Після завантаження перезапустіть для встановлення.", // EN: When the download finishes you can restart to install.
+    "Version check unavailable here": "Перевірка версії тут недоступна", // EN: Version check unavailable here
+    "Restarting…": "Перезапуск…", // EN: Restarting…
+    "Updates come from the Microsoft Store": "Оновлення надходять із Microsoft Store", // EN: Updates come from the Microsoft Store
+    "App is up to date": "Застосунок оновлено", // EN: App is up to date
+    "bulut oturumu yok": "Немає хмарного сеансу", // EN: No cloud session
+    "doğrulama ayarı yok": "Перевірку не налаштовано", // EN: Verification is not set up
+    "kod doğrulanamadı": "Не вдалося перевірити код", // EN: The code could not be verified
+    "ödeme oturumu açılamadı": "Не вдалося відкрити сеанс оплати", // EN: Could not open the payment session
+    "Önce hesabınla giriş yap.": "Спочатку увійдіть у свій обліковий запис.", // EN: Sign in to your account first.
+    "Bu dosya bir NEXUS yedeği değil ya da sürümü desteklenmiyor.": "Це не резервна копія NEXUS, або її версія не підтримується.", // EN: This file is not a NEXUS backup, or its version is not supported.
+    "Yeni Senaryo": "Новий сценарій", // EN: New Scene
+    "Güvenliği Aktif Et": "Увімкнути захист", // EN: Enable security
+    "{0} kayıtlı olay": "Записано подій: {0}", // EN: {0} event(s) recorded
+    "Koruma Aktif": "Захист активний", // EN: Protection active
+    "Ev planı": "План дому", // EN: Home plan
+    "Tüm planlar duraklatıldı": "Усі плани призупинено", // EN: All plans paused
+    "GİZLİLİK": "КОНФІДЕНЦІЙНІСТЬ", // EN: PRIVACY
+    "Kameralar Kapalı": "Камери вимкнено", // EN: Cameras Off
+    "Koruma Kapalı": "Захист вимкнено", // EN: Protection Off
+    "Mikrofonlar kapalı": "Мікрофони вимкнено", // EN: Microphones off
+    "Mikrofonlar açık": "Мікрофони увімкнено", // EN: Microphones on
+    "Kamera bağlı değil.": "Камеру не підключено.", // EN: Camera not connected.
+    "ÇEVRİMDIŞI": "НЕ В МЕРЕЖІ", // EN: OFFLINE
+    "Şu an devrede": "Зараз активно", // EN: Active right now
+    "Çalıştırmak için dokun": "Торкніться, щоб запустити", // EN: Tap to run
+    "Ölçüm verisi yok.": "Немає даних вимірювань.", // EN: No measurement data.
+    "İYİ": "ДОБРЕ", // EN: GOOD
+    "Oda sahnesi çalıştırınca burada görünür.": "Запустіть сценарій кімнати, і він з’явиться тут.", // EN: Run a room scene and it appears here.
+    "MİSAFİR": "ГІСТЬ", // EN: GUEST
+    "Ağ Paylaşımda": "Мережа спільна", // EN: Network shared
+    "Misafir ağı": "Гостьова мережа", // EN: Guest network
+    "Erişim Yok": "Немає доступу", // EN: No access
+    "VERİLER": "ДАНІ", // EN: DATA
+    "CİHAZLAR": "ПРИСТРОЇ", // EN: DEVICES
+    "Kayıtlı": "Зареєстровано", // EN: Registered
+    "GÜVENLİK": "БЕЗПЕКА", // EN: SECURITY
+    "{0} kilit/sensör": "Замки/датчики: {0}", // EN: {0} lock(s)/sensor(s)
+    "TEMİZLİK": "ПРИБИРАННЯ", // EN: CLEANING
+    "Süpürge bağlı değil.": "Пилосос не підключено.", // EN: No vacuum connected.
+    "{0} robot bağlı": "Підключено роботів: {0}", // EN: {0} robot(s) connected
+    "ÇIKIŞ": "ВИХІД", // EN: LEAVING
+    "Çıkış rutini ayarlanmadı.": "Сценарій виходу не налаштовано.", // EN: No leaving routine set.
+    "Hazırlık başlayacak": "Підготовка почнеться", // EN: Preparation will start
+    "Plan yok": "Немає плану", // EN: No plan
+    "Sensör verisi yok.": "Немає даних датчиків.", // EN: No sensor data.
+    "SENSÖR ÖLÇÜMÜ": "ПОКАЗНИКИ ДАТЧИКА", // EN: SENSOR READING
+    "TERMOSTAT BAĞLI": "ТЕРМОСТАТ ПІДКЛЮЧЕНО", // EN: THERMOSTAT CONNECTED
+    "SAĞLIK": "ЗДОРОВ’Я", // EN: HEALTH
+    "Eksik Veri": "Бракує даних", // EN: Missing data
+    "Dokun, çalışsın": "Торкніться, щоб запустити", // EN: Tap to run
+    "Eylem seçilmedi": "Дію не вибрано", // EN: No action selected
+    "Alarm!": "Тривога!", // EN: Alarm!
+    "Uyandırma paketi gönderilemedi. Bu bilgisayarın ağ bağlantısını kontrol et.": "Не вдалося надіслати пакет пробудження. Перевірте мережу цього комп’ютера.", // EN: Could not send the wake packet. Check this computer's network connection.
+    "Okuma modu": "Режим читання", // EN: Reading mode
+    "Enerji tasarrufu": "Енергозбереження", // EN: Energy saving
+    "({0} cihaza yerel ağdan komut gitti)": "(Команду локальною мережею отримали пристрої: {0})", // EN: ({0} device(s) received the command over the local network)
+    "Konum tabanlı": "За місцем", // EN: Location-based
+    "Zamanlama tabanlı": "За розкладом", // EN: Schedule-based
+    "Mesajlar yükleniyor…": "Завантаження повідомлень…", // EN: Loading messages…
+    "Henüz mesaj yok. İlk mesajı sen yaz.": "Повідомлень ще немає. Напишіть перше.", // EN: No messages yet. Write the first one.
+    "Mesajlar yüklenemedi.": "Не вдалося завантажити повідомлення.", // EN: Messages could not be loaded.
+    "eve katıldı": "приєднався до дому", // EN: joined the home
+    "evden ayrıldı": "залишив дім", // EN: left the home
+    "evden çıkarıldı": "вилучено з дому", // EN: was removed from the home
+    "Etkinlikler yükleniyor…": "Завантаження подій…", // EN: Loading activity…
+    "· {0} çevrimiçi": "· у мережі: {0}", // EN: · {0} online
+    "Aile sohbeti kullanılamıyor": "Сімейний чат недоступний", // EN: Family chat is unavailable
+    "Bu sürümde bulut modülü yok.": "У цій версії немає хмарного модуля.", // EN: This version has no cloud module.
+    "Bulut bağlantısı kapalı": "Підключення до хмари вимкнено", // EN: Cloud connection is off
+    "Aile sohbeti mesajları sunucuda saklar; bu sürümde bulut kapalı olduğu için kullanılamıyor.": "Сімейний чат зберігає повідомлення на сервері; він недоступний, бо хмару в цій версії вимкнено.", // EN: Family chat stores messages on the server; it is unavailable because the cloud is off in this version.
+    "Sunucuya ulaşılamadı": "Не вдалося зв’язатися із сервером", // EN: Could not reach the server
+    "Aile verisi alınamadı; çevrimdışı olabilirsin. İnternet bağlantını kontrol edip tekrar dene.": "Не вдалося завантажити сімейні дані; можливо, немає мережі. Перевірте інтернет і повторіть.", // EN: Family data could not be loaded; you may be offline. Check your internet connection and try again.
+    "Aile sohbeti için bir ev oluştur ya da sana gönderilen davetle bir eve katıl.": "Створіть дім для сімейного чату або приєднайтеся за запрошенням.", // EN: Create a home for family chat, or join one with an invitation sent to you.
+    "Bu evde henüz başka üye yok. Üye davet ettiğinde onlarla yazışabilirsin.": "У цьому домі ще немає інших учасників. Писати можна після запрошення.", // EN: There is no other member in this home yet. You can message them once you invite someone.
+    "Sunucuya tam ulaşılamadı; üye listesi eski olabilir.": "Сервер відповів не повністю; список учасників може бути застарілим.", // EN: Could not fully reach the server; the member list may be out of date.
+    "Bu işlem için iznin yok.": "У вас немає на це дозволу.", // EN: You don't have permission for this.
+    "Çok hızlı mesaj gönderiyorsun; birkaç saniye bekle.": "Ви надсилаєте повідомлення занадто швидко; зачекайте кілька секунд.", // EN: You are sending messages too fast; wait a few seconds.
+    "Boş mesaj gönderilemez.": "Не можна надіслати порожнє повідомлення.", // EN: You can't send an empty message.
+    "Bu davet kodu geçersiz, süresi dolmuş ya da iptal edilmiş.": "Код запрошення недійсний, прострочений або скасований.", // EN: This invite code is invalid, expired or cancelled.
+    "Bu davet başka bir e-posta adresine gönderilmiş. O adresle oturum açmalısın.": "Запрошення надіслано на іншу адресу. Увійдіть із нею.", // EN: This invitation was sent to a different email address. Sign in with that address.
+    "E-posta adresin doğrulanmamış; önce doğrula.": "Ваш e-mail не підтверджено; спочатку підтвердьте його.", // EN: Your email address is not verified; verify it first.
+    "Çok fazla hatalı deneme. 15 dakika sonra tekrar dene.": "Забагато невдалих спроб. Спробуйте за 15 хвилин.", // EN: Too many wrong attempts. Try again in 15 minutes.
+    "Evin tek sahibi çıkarılamaz ya da düşürülemez. Önce başka bir sahip ata ya da evi sil.": "Єдиного власника дому не можна вилучити чи понизити. Спочатку призначте іншого власника або видаліть дім.", // EN: The only owner of a home cannot be removed or demoted. Assign another owner first, or delete the home.
+    "Bu kişi zaten evin üyesi.": "Ця людина вже учасник дому.", // EN: This person is already a member of the home.
+    "Geçerli bir e-posta adresi gir.": "Введіть дійсний e-mail.", // EN: Enter a valid email address.
+    "Bekleyen davet sayısı sınırda (20). Birkaçını iptal et.": "Досягнуто ліміту запрошень в очікуванні (20). Скасуйте кілька.", // EN: Pending invitations are at the limit (20). Cancel some of them.
+    "Ev adı boş olamaz.": "Назва дому не може бути порожньою.", // EN: The home name cannot be empty.
+    "Kayıt bulunamadı (başka biri silmiş olabilir).": "Запис не знайдено (можливо, його видалив хтось інший).", // EN: Record not found (someone else may have deleted it).
+    "Geçersiz rol.": "Недійсна роль.", // EN: Invalid role.
+    "Bu evde uyarı paylaşımı kapalı.": "Передавання сповіщень у цьому домі вимкнено.", // EN: Alert sharing is off in this home.
+    "Sahipliği kendine devredemezsin.": "Не можна передати право власності самому собі.", // EN: You can't transfer ownership to yourself.
+    "Geçersiz etkinlik türü.": "Недійсний тип події.", // EN: Invalid activity type.
+    "Önce oturum aç.": "Спочатку увійдіть.", // EN: Sign in first.
+    "Bulut bağlantısı kapalı.": "Підключення до хмари вимкнено.", // EN: Cloud connection is off.
+    "Oturumun süresi dolmuş olabilir; yeniden oturum aç.": "Можливо, сеанс завершився; увійдіть знову.", // EN: Your session may have expired; sign in again.
+    "Aile sunucu tarafı henüz kurulmamış (migrasyon uygulanmamış).": "Серверну частину для сім’ї ще не налаштовано (міграцію не застосовано).", // EN: The family server side is not set up yet (migration not applied).
+    "Sunucu isteği reddetti ({0}).": "Сервер відхилив запит ({0}).", // EN: The server rejected the request ({0}).
+    "Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.": "Не вдалося зв’язатися із сервером. Перевірте інтернет.", // EN: Could not reach the server. Check your internet connection.
+    "Mesaj en fazla {0} karakter olabilir.": "Повідомлення може містити щонайбільше {0} символів.", // EN: A message can be at most {0} characters.
+    "Yeni mesaj": "Нове повідомлення", // EN: New message
+    "Aile üyesinin cihazından paylaşılan uyarı": "Сповіщення з пристрою члена сім’ї", // EN: Alert shared from a family member's device
+    "Okunmamış aile mesajı": "Непрочитане сімейне повідомлення", // EN: Unread family message
+    "Sunucu bildirimi yalnızca Android uygulamasında var.": "Серверні сповіщення є лише в застосунку Android.", // EN: Server notifications are only available in the Android app.
+    "iOS'ta sunucu bildirimi henüz yok (Apple geliştirici hesabı gerektirir).": "Серверних сповіщень на iOS ще немає (потрібен обліковий запис розробника Apple).", // EN: Server notifications are not available on iOS yet (requires an Apple developer account).
+    "Bulut bağlantısı kapalı; sunucu bildirimi kullanılamıyor.": "Хмару вимкнено; серверні сповіщення недоступні.", // EN: Cloud connection is off; server notifications are unavailable.
+    "Sunucu bildirimi için oturum açmalısın.": "Увійдіть, щоб отримувати серверні сповіщення.", // EN: Sign in to get server notifications.
+    "Sunucu bildirimi bu sürümde yapılandırılmadı.": "Серверні сповіщення не налаштовано в цій версії.", // EN: Server notifications are not configured in this version.
+    "Bildirim izni verilmedi. Android ayarlarından izin verebilirsin.": "Дозвіл на сповіщення не надано. Увімкніть його в налаштуваннях Android.", // EN: Notification permission was not granted. You can allow it in Android settings.
+    "Kapalı. Açarsan uygulama kapalıyken de aile mesajı ve paylaşılan uyarılar gelir.": "Вимкнено. Увімкніть, щоб отримувати сімейні повідомлення навіть із закритим застосунком.", // EN: Off. Turn it on to receive family messages and shared alerts even while the app is closed.
+    "Açık: bu cihaz kapalıyken de aile bildirimi alır.": "Увімкнено: пристрій отримує сімейні сповіщення навіть із закритим застосунком.", // EN: On: this device receives family notifications even while it is off screen.
+    "Bulut bağlantısı bu sürümde kapalı. Evler yalnızca bu cihazda tutulur; üye daveti ve aile sohbeti kullanılamaz.": "Хмару в цій версії вимкнено. Доми зберігаються лише на цьому пристрої; запрошення та чат недоступні.", // EN: The cloud connection is off in this version. Homes are kept only on this device; member invitations and family chat are unavailable.
+    "Sunucuya ulaşılamıyor (çevrimdışı olabilirsin). Son bilinen veriler gösteriliyor; değişiklikler şu an yapılamaz.": "Немає зв’язку із сервером (можливо, ви не в мережі). Показано останні дані; зміни зараз неможливі.", // EN: Can't reach the server (you may be offline). Showing the last known data; changes can't be made right now.
+    "Katıl": "Приєднатися", // EN: Join
+    "Bir ev üyesi": "Учасник дому", // EN: A home member
+    "Eve katıldın.": "Ви приєдналися до дому.", // EN: You joined the home.
+    "Yalnızca bu cihazda": "Лише на цьому пристрої", // EN: Only on this device
+    "Bunun için iznin yok. Ev sahibi izin verebilir.": "У вас немає дозволу. Його може надати власник дому.", // EN: You don't have permission for this. The home owner can grant it.
+    "Davet kodu tek kullanımlıktır, 7 gün geçerlidir ve yalnızca davet edilen e-posta adresiyle çalışır; kod e-postayla iletilir.": "Код запрошення одноразовий, діє 7 днів і лише із запрошеною адресою; його надсилають на e-mail.", // EN: An invite code is single-use, valid for 7 days and works only with the invited email address; the code is sent by email.
+    "Davetler yükleniyor…": "Завантаження запрошень…", // EN: Loading invitations…
+    "{0} gün geçerli": "діє днів: {0}", // EN: valid for {0} day(s)
+    "Bu ev yalnızca bu cihazda.": "Цей дім є лише на цьому пристрої.", // EN: This home is only on this device.
+    "Ev hesabına bağlanıyor — bir kez bağlanan evde aile sohbeti, davet ve izinler doğrudan açık olur.": "Прив’язка до облікового запису дому — після цього чат, запрошення й дозволи доступні одразу.", // EN: Linking to the home account — once a home is linked, family chat, invitations and permissions are available right away.
+    "Üye davet etmek ve aile sohbeti için önce oturum aç; ev hesabına otomatik bağlanır.": "Спочатку увійдіть, щоб запрошувати й користуватися чатом; дім прив’яжеться автоматично.", // EN: Sign in first to invite members and use family chat; it links to the home account automatically.
+    "Kritik uyarıları üyelere bildir": "Сповіщати учасників про критичні тривоги", // EN: Notify members of critical alerts
+    "Üye davet etme iznin yok.": "Ви не маєте права запрошувати учасників.", // EN: You don't have permission to invite members.
+    "Son Etkinlikler": "Останні події", // EN: Recent activity
+    "Henüz etkinlik yok.": "Подій ще немає.", // EN: No activity yet.
+    "Kritik uyarılar üyelere bildirilecek.": "Критичні сповіщення надсилатимуться учасникам.", // EN: Critical alerts will be sent to members.
+    "Uyarı paylaşımı kapatıldı.": "Передавання сповіщень вимкнено.", // EN: Alert sharing turned off.
+    "Bulut kapalı: bir eve katılmak için bulut gerekir.": "Хмару вимкнено: щоб приєднатися, потрібна хмара.", // EN: Cloud is off: joining a home requires the cloud.
+    "Bir eve katılmak için önce oturum aç.": "Спочатку увійдіть, щоб приєднатися до дому.", // EN: Sign in first to join a home.
+    "Evine bir isim ver. Ev hesabına bağlı oluşur; üyeler her cihazda aynı listeyi görür.": "Назвіть дім. Він створюється в обліковому записі дому; учасники бачать той самий список усюди.", // EN: Name your home. It is created on the home account; members see the same list on every device.
+    "Evine bir isim ver. Oturum açık olmadığı için yalnızca bu cihazda tutulur.": "Назвіть дім. Ви не увійшли, тож він зберігатиметься лише на цьому пристрої.", // EN: Name your home. Because you are not signed in, it is kept only on this device.
+    "Konum izni verilmedi.": "Доступ до місцезнаходження не надано.", // EN: Location permission was not granted.
+    "Rol ve izinleri yalnızca ev sahibi değiştirebilir.": "Ролі й дозволи може змінювати лише власник.", // EN: Only the home owner can change roles and permissions.
+    "Üye bilgilerini düzenle.": "Змінити дані учасника.", // EN: Edit member details.
+    "Davet edilecek kişinin e-postasına tek kullanımlık bir kod gönderilir.": "На e-mail запрошеної людини надсилається одноразовий код.", // EN: A single-use code is sent to the email of the person you invite.
+    "Ev hesabına bağlanamadı; bağlantıyı kontrol edip yeniden dene.": "Не вдалося прив’язати до облікового запису дому; перевірте зв’язок і повторіть.", // EN: Could not link to the home account; check the connection and try again.
+    "Davet hazırlanıyor…": "Готуємо запрошення…", // EN: Preparing the invitation…
+    "Bu e-postanın hesabı var; uygulamayı açınca Aile ekranında davet kartı görecek.": "Цей e-mail уже має обліковий запис; у застосунку запрошення з’явиться на екрані «Сім’я».", // EN: This email already has an account; when they open the app, they will see the invitation card on the Family screen.
+    "Ad ve e-posta gerekli.": "Ім’я та e-mail обов’язкові.", // EN: Name and email are required.
+    "Tüm odalardaki cihazları görür.": "Бачить пристрої в усіх кімнатах.", // EN: Sees the devices in all rooms.
+    "Yalnızca seçili odalardaki cihazları görür.": "Бачить пристрої лише у вибраних кімнатах.", // EN: Sees only the devices in selected rooms.
+    "Bu ev": "Цей дім", // EN: This home
+    "ve tüm ayarları kalıcı olarak silinecek.": "і всі його налаштування буде видалено назавжди.", // EN: and all of its settings will be permanently deleted.
+    "tüm üyeler için silinir; üyeler, davetler ve aile sohbeti mesajları sunucudan kalıcı olarak kaldırılır.": "буде видалено для всіх; учасників, запрошення та повідомлення назавжди прибрано із сервера.", // EN: is deleted for all members; members, invitations and family chat messages are permanently removed from the server.
+    "Çoklu Röle": "Багатоканальне реле", // EN: Multi relay
+    "geçersiz adres": "недійсна адреса", // EN: invalid address
+    "Hue köprüsü eşleştirmesi eksik — cihazı silip yeniden eşleştir.": "Сполучення моста Hue не завершено — видаліть пристрій і додайте знову.", // EN: Hue bridge pairing is incomplete — delete the device and pair it again.
+    "Hue ışık kimliği eksik — cihazı silip yeniden eşleştir.": "Немає ID лампи Hue — видаліть пристрій і додайте знову.", // EN: Hue light ID is missing — delete the device and pair it again.
+    "Jeton geçersiz ya da süresi dolmuş.": "Токен недійсний або прострочений.", // EN: The token is invalid or expired.
+    "Güç": "Потужність", // EN: Power
+    "Gün ışığı": "Денне світло", // EN: Daylight
+    "Gece lambası": "Нічник", // EN: Night light
+    "Nabız": "Пульс", // EN: Pulse
+    "Şömine": "Камін", // EN: Fireplace
+    "Uyanış": "Пробудження", // EN: Wake up
+    "Soğuk beyaz": "Холодний білий", // EN: Cool white
+    "TV zamanı": "Час ТБ", // EN: TV time
+    "Bitki yetiştirme": "Ріст рослин", // EN: Plant growth
+    "İlkbahar": "Весна", // EN: Spring
+    "Derin dalış": "Глибоке занурення", // EN: Deep dive
+    "Cangıl": "Джунглі", // EN: Jungle
+    "Kulüp": "Клуб", // EN: Club
+    "Cadılar Bayramı": "Гелловін", // EN: Halloween
+    "Mum ışığı": "Свічка", // EN: Candlelight
+    "Altın beyaz": "Золотисто-білий", // EN: Golden white
+    "Güvenli şifreleme bu ortamda kullanılamıyor.": "Безпечне шифрування тут недоступне.", // EN: Secure encryption is not available in this environment.
+    "Tuya yanıtı geçersiz.": "Недійсна відповідь Tuya.", // EN: Invalid Tuya response.
+    "Tuya yanıtı eksik ya da bozuk.": "Відповідь Tuya неповна або пошкоджена.", // EN: The Tuya response is incomplete or corrupted.
+    "Tuya yanıtının doğrulama değeri tutmuyor (yerel anahtar ya da sürüm yanlış olabilir).": "Контрольна сума Tuya не збігається (можливо, хибний локальний ключ або версія).", // EN: The Tuya response checksum does not match (the local key or version may be wrong).
+    "Tuya oturum anahtarı yanıtı geçersiz.": "Недійсна відповідь ключа сеансу Tuya.", // EN: Invalid Tuya session key response.
+    "Tuya yerel anahtarı yanlış görünüyor (oturum doğrulanamadı).": "Локальний ключ Tuya, схоже, хибний (сеанс не перевірено).", // EN: The Tuya local key looks wrong (the session could not be verified).
+    "Tuya yerel kontrolü yalnızca masaüstü uygulamasında çalışır.": "Локальне керування Tuya працює лише в настільному застосунку.", // EN: Tuya local control works only in the desktop app.
+    "Tuya yerel anahtarı 16 karakter olmalı.": "Локальний ключ Tuya має містити 16 символів.", // EN: The Tuya local key must be 16 characters.
+    "Tuya yanıtı çözülemedi — yerel anahtar yanlış olabilir.": "Не вдалося розшифрувати відповідь Tuya — можливо, хибний локальний ключ.", // EN: Could not decode the Tuya response — the local key may be wrong.
+    "Tuya cihazı yanıt vermedi ya da bağlantıyı kesti — yerel anahtar ya da protokol sürümü yanlış olabilir.": "Пристрій Tuya не відповів або розірвав зв’язок — можливо, хибний ключ чи версія протоколу.", // EN: The Tuya device did not respond or closed the connection — the local key or protocol version may be wrong.
+    "Bu Tuya cihazının yerel anahtarı bu cihazda kayıtlı değil. Cihazı yeniden ekle.": "Локальний ключ цього пристрою Tuya тут не збережено. Додайте його знову.", // EN: This Tuya device's local key is not saved on this device. Add the device again.
+    "Tuya (Yerel)": "Tuya (локально)", // EN: Tuya (Local)
+    "Cihaz yanıt verdi ama desteklenen bir Tuya veri noktası bulunamadı (ampul/priz/perde/klima).": "Пристрій відповів, але підтримуваних точок даних Tuya не знайдено (лампа/розетка/штора/кондиціонер).", // EN: The device responded, but no supported Tuya data point was found (bulb/plug/curtain/AC).
+    "Tuya cihazı durum bilgisi vermedi.": "Пристрій Tuya не повідомив стан.", // EN: The Tuya device returned no status.
+    "Tapo yerel kontrolü yalnızca masaüstü uygulamasında çalışır.": "Локальне керування Tapo працює лише в настільному застосунку.", // EN: Tapo local control works only in the desktop app.
+    "Tapo KLAP el sıkışması yanıtlanmadı (http {0}).": "Немає відповіді на рукостискання Tapo KLAP (http {0}).", // EN: The Tapo KLAP handshake got no answer (http {0}).
+    "Tapo hesabı e-postası ya da şifresi cihaz tarafından kabul edilmedi.": "Пристрій не прийняв e-mail або пароль облікового запису Tapo.", // EN: The device did not accept the Tapo account email or password.
+    "Tapo KLAP el sıkışması tamamlanamadı (http {0}).": "Не вдалося завершити рукостискання Tapo KLAP (http {0}).", // EN: The Tapo KLAP handshake could not be completed (http {0}).
+    "Tapo isteği reddedildi (http {0}).": "Запит Tapo відхилено (http {0}).", // EN: The Tapo request was rejected (http {0}).
+    "Tapo yanıtı boş.": "Порожня відповідь Tapo.", // EN: The Tapo response is empty.
+    "Tapo el sıkışması çözülemedi.": "Не вдалося розшифрувати рукостискання Tapo.", // EN: Could not decode the Tapo handshake.
+    "Tapo yanıtı çözülemedi.": "Не вдалося розшифрувати відповідь Tapo.", // EN: Could not decode the Tapo response.
+    "Tapo el sıkışması yanıtlanmadı.": "Немає відповіді на рукостискання Tapo.", // EN: The Tapo handshake got no answer.
+    "Tapo el sıkışma anahtarı geçersiz.": "Недійсний ключ рукостискання Tapo.", // EN: Invalid Tapo handshake key.
+    "Bu Tapo cihazının hesap bilgisi bu cihazda kayıtlı değil. Cihazı yeniden ekle.": "Дані облікового запису цього пристрою Tapo тут не збережено. Додайте його знову.", // EN: This Tapo device's account details are not saved on this device. Add the device again.
+    "TP-Link hesabının e-postasını ve şifresini yaz.": "Введіть e-mail і пароль облікового запису TP-Link.", // EN: Enter your TP-Link account email and password.
+    "Geçersiz MAC adresi (12 onaltılık karakter gerekli)": "Недійсна MAC-адреса (потрібно 12 шістнадцяткових символів)", // EN: Invalid MAC address (12 hexadecimal characters required)
+    "Uyandırma paketi gönderilemedi.": "Не вдалося надіслати пакет пробудження.", // EN: Could not send the wake packet.
+    "Wake-on-LAN bu ortamda desteklenmiyor (UDP köprüsü gerekli).": "Wake-on-LAN тут не підтримується (потрібен UDP-міст).", // EN: Wake-on-LAN is not supported in this environment (a UDP bridge is required).
+    "Ağ Cihazı (WoL)": "Мережевий пристрій (WoL)", // EN: Network device (WoL)
+    "Nanoleaf eşleştirmesi gerekli: güç düğmesini 5–7 sn basılı tut, ışık yanıp sönünce eşleştir.": "Потрібне сполучення Nanoleaf: утримуйте кнопку живлення 5–7 с і додайте, коли світло заблимає.", // EN: Nanoleaf pairing required: hold the power button for 5–7 s and pair when the light starts flashing.
+    "Nanoleaf token'ı geçersiz — cihazı yeniden eşleştir.": "Токен Nanoleaf недійсний — сполучіть пристрій знову.", // EN: The Nanoleaf token is invalid — pair the device again.
+    "Güç düğmesini 5–7 sn basılı tut, sonra tekrar dene.": "Утримуйте кнопку живлення 5–7 с і спробуйте ще раз.", // EN: Hold the power button for 5–7 s, then try again.
+    "MQTT modülü yüklenemedi": "Не вдалося завантажити модуль MQTT", // EN: The MQTT module could not be loaded
+    "MQTT yalnızca NEXUS masaüstü uygulamasında çalışır.": "MQTT працює лише в настільному застосунку NEXUS.", // EN: MQTT works only in the NEXUS desktop app.
+    "Broker yanıt vermedi. Broker adresini ve portunu, aynı Wi-Fi ağında olduğunu kontrol edip tekrar dene.": "Брокер не відповів. Перевірте адресу й порт, переконайтеся, що ви в тій самій Wi-Fi, і повторіть.", // EN: The broker did not respond. Check the broker address and port, make sure you are on the same Wi-Fi network and try again.
+    "Broker bağlantıyı reddetti.": "Брокер відхилив підключення.", // EN: The broker rejected the connection.
+    "Broker'a bağlanıldı ama Zigbee2MQTT cihaz listesi gelmedi. Temel konuyu (ör. zigbee2mqtt) kontrol et.": "Підключено до брокера, але список пристроїв Zigbee2MQTT не надійшов. Перевірте базовий топік (напр. zigbee2mqtt).", // EN: Connected to the broker, but no Zigbee2MQTT device list arrived. Check the base topic (e.g. zigbee2mqtt).
+    "Broker bu MQTT sürümünü (3.1.1) kabul etmiyor.": "Брокер не приймає цю версію MQTT (3.1.1).", // EN: The broker does not accept this MQTT version (3.1.1).
+    "Broker istemci kimliğini reddetti.": "Брокер відхилив ідентифікатор клієнта.", // EN: The broker rejected the client ID.
+    "MQTT servisi şu an kullanılamıyor.": "Служба MQTT зараз недоступна.", // EN: The MQTT service is unavailable right now.
+    "Kullanıcı adı ya da parola hatalı.": "Неправильне ім’я користувача або пароль.", // EN: Wrong username or password.
+    "Broker bu istemciye izin vermedi (yetkisiz).": "Брокер не дозволив цей клієнт.", // EN: The broker did not allow this client (not authorized).
+    "Zigbee2MQTT cihaz adı geçersiz.": "Недійсна назва пристрою Zigbee2MQTT.", // EN: Invalid Zigbee2MQTT device name.
+    "Tasmota konusu geçersiz.": "Недійсний топік Tasmota.", // EN: Invalid Tasmota topic.
+    "Google oturum bilgisi alınamadı. Lütfen yeniden dene.": "Не вдалося отримати сеанс Google. Спробуйте ще раз.", // EN: Could not get the Google session. Please try again.
+    "Google oturumu doğrulanamadı. Lütfen yeniden dene.": "Не вдалося перевірити сеанс Google. Спробуйте ще раз.", // EN: Could not verify the Google session. Please try again.
+    "Bu işlem için önce hesabınla giriş yapmalısın.": "Для цього спочатку увійдіть в обліковий запис.", // EN: Sign in to your account first for this action.
+    "Doğrulama faktörü bulunamadı.": "Фактор перевірки не знайдено.", // EN: Verification factor not found.
+    "Önce bulut hesabınla giriş yap": "Спочатку увійдіть у хмарний обліковий запис", // EN: Sign in to your cloud account first
+    "Yeni şifre en az {0} karakter olmalı.": "Новий пароль має містити щонайменше {0} символів.", // EN: The new password must be at least {0} characters.
+    "E-posta değiştirme bulut hesabıyla çalışır. Önce giriş yap.": "Щоб змінити e-mail, потрібен хмарний обліковий запис. Спочатку увійдіть.", // EN: Changing the email works with a cloud account. Sign in first.
+    "Bu e-posta sağlayıcısıyla kayıt yapılamıyor.": "Реєстрація з цією поштовою службою неможлива.", // EN: You can't sign up with this email provider.
+    "E-posta değiştirilemedi.": "Не вдалося змінити e-mail.", // EN: Could not change the email.
+    "Kayıtlı cihaz": "Зареєстрований пристрій", // EN: Registered device
+    "Liste": "Список", // EN: List
+    "Tamamla": "Виконати", // EN: Complete
+    "Önce notunu yaz.": "Спочатку напишіть нотатку.", // EN: Write your note first.
+    "Önce eklenecek maddeyi yaz.": "Спочатку напишіть, що додати.", // EN: Write the item to add first.
+    "Pano için önce bir ev gerekli.": "Для дошки спочатку потрібен дім.", // EN: The board needs a home first.
+    "Henüz eşleşmiş akıllı cihazı bulunmuyor": "Ще немає сполучених пристроїв", // EN: No paired smart device yet
+    "Cihaz ekleyince kart olarak anasayfaya koyabilirsin.": "Додайте пристрій, щоб винести його карткою на головний екран.", // EN: Add a device and you can place it on the home screen as a card.
+    "Akıllı cihaz": "Розумний пристрій", // EN: Smart device
+    "Henüz eklenmiş bir senaryo bulunmuyor": "Сценаріїв ще немає", // EN: No scenes added yet
+    "Asistan modu": "Режим асистента", // EN: Assistant mode
+    "Seç…": "Вибрати…", // EN: Select…
+    "Sahne": "Сценарій", // EN: Scene
+    "Sahnedeki tüm ışıklar değişir": "Змінюються всі лампи сценарію", // EN: All lights in the scene change
+    "Panjur eğimi": "Нахил жалюзі", // EN: Blind tilt
+    "Önceki": "Назад", // EN: Previous
+    "Gövde sağa sola hareket eder": "Корпус повертається ліворуч і праворуч", // EN: The body pans left and right
+    "Otomasyon ekle": "Додати автоматизацію", // EN: Add automation
+    "Uyandır": "Розбудити", // EN: Wake up
+    "Bu cihaz yerel ağ üzerinden bağlı değil; komutlar cihaza gönderilmez, bu yüzden kontrol seçenekleri gösterilmiyor.": "Пристрій не підключено локальною мережею; команди не надсилаються, тому керування немає.", // EN: This device is not connected over the local network; commands are not sent to it, so no controls are shown.
+    "Uyandırma paketi gönderildi. Cihazda Wake-on-LAN açıksa birkaç saniye içinde uyanır; uyandığı buradan doğrulanamaz.": "Пакет пробудження надіслано. Якщо Wake-on-LAN увімкнено, пристрій прокинеться за кілька секунд; звідси це не перевірити.", // EN: Wake packet sent. If Wake-on-LAN is on, the device wakes within a few seconds; this cannot be confirmed from here.
+    "Kart sayfaları": "Сторінки карток", // EN: Card pages
+    "Uygulama açıkken her gece 23:00'te seçili enerji cihazlarının gücünü otomatik keser.": "Поки застосунок відкрито, щоночі о 23:00 вимикає вибрані енергопристрої.", // EN: While the app is open, it cuts power to the selected energy devices automatically every night at 23:00.
+    "Konum tabanlı otomatik çalışma henüz desteklenmiyor; ayarın kaydedilir.": "Запуск за місцем ще не підтримується; налаштування зберігається.", // EN: Automatic location-based running is not supported yet; your setting is saved.
+    "Etkinleştirmek için önce uyumlu bir cihaz ekle. Ev konumu, cihazlarının doğru eşleşmesi ve konum tabanlı otomasyon için gerekli.": "Щоб увімкнути, спочатку додайте сумісний пристрій. Місце дому потрібне для сполучення й автоматизацій.", // EN: To turn this on, first add a compatible device. A home location is needed for correct device pairing and location-based automation.
+    "Etkinleştirmek için önce Ayarlar bölümünden Ev Konumu seç. Ev konumu, cihazlarının doğru eşleşmesi ve konum tabanlı otomasyon için gerekli.": "Щоб увімкнути, спочатку виберіть місце дому в налаштуваннях. Воно потрібне для сполучення й автоматизацій.", // EN: To turn this on, first choose a Home Location in Settings. A home location is needed for correct device pairing and location-based automation.
+    "Etkinleştirmek için önce uyumlu bir cihaz ekle ve Ayarlar bölümünden Ev Konumu seç. Ev konumu, cihazlarının doğru eşleşmesi ve konum tabanlı otomasyon için gerekli.": "Щоб увімкнути, додайте сумісний пристрій і виберіть місце дому в налаштуваннях. Воно потрібне для сполучення й автоматизацій.", // EN: To turn this on, first add a compatible device and choose a Home Location in Settings. A home location is needed for correct device pairing and location-based automation.
+    "Bağlantının süresi dolmuş. Yeni bir sıfırlama bağlantısı iste.": "Посилання застаріло. Запросіть нове для скидання.", // EN: The link has expired. Request a new reset link.
+    "Şifre kaydedilemedi.": "Не вдалося зберегти пароль.", // EN: Could not save the password.
+    "Bağlantının süresi dolmuş ya da geçersiz. Yeni bir sıfırlama bağlantısı iste.": "Посилання застаріло або недійсне. Запросіть нове.", // EN: The link has expired or is invalid. Request a new reset link.
+    "zaman aşımı": "час очікування минув", // EN: timed out
+    "Hepsini kontrol et": "Перевірити все", // EN: Check all
+    "Çevrimdışısın — harita yüklenemiyor. Yazdığın adres yine de kaydedilebilir.": "Немає мережі — карта не завантажиться. Введену адресу все одно можна зберегти.", // EN: You're offline — the map can't load. You can still save the address you type.
+    "Harita karolarına ulaşılamıyor. Adres girerek veya haritayı sürükleyerek konum seçebilirsin.": "Не вдалося завантажити карту. Введіть адресу або перетягніть карту, щоб вибрати місце.", // EN: Can't reach map tiles. Enter an address or drag the map to pick a location.
+    "isim çözülemedi": "не вдалося визначити назву", // EN: name could not be resolved
+    "geo hatası": "помилка геолокації", // EN: geolocation error
+    "Üyeleri ve izinlerini Aile ekranından yönetebilirsin.": "Учасників і дозволи можна змінювати на екрані «Сім’я».", // EN: You can manage members and permissions on the Family screen.
+    "Üyeleri Aile ekranından yönetebilirsin.": "Учасників можна змінювати на екрані «Сім’я».", // EN: You can manage members on the Family screen.
+    "İndirme %{0} tamamlandı.": "Завантажено {0}%.", // EN: {0}% downloaded.
+    "Canlı anlık görüntü": "Знімок наживо", // EN: Live snapshot
+    "Görüntü alınamadı — kamera anlık görüntü vermiyor olabilir": "Немає зображення — камера, можливо, не віддає знімки", // EN: No image — the camera may not provide snapshots
+    "Abonelik için bulut hesabı gerekir. Bu sürümde bulut kapalı.": "Для підписки потрібен хмарний обліковий запис. У цій версії хмару вимкнено.", // EN: A subscription needs a cloud account. The cloud is off in this version.
+    "Abonelik için önce e-posta hesabınla giriş yapmalısın.": "Щоб підписатися, спочатку увійдіть за e-mail.", // EN: Sign in with your email account first to subscribe.
+    "NEXUS Family (Yıllık)": "NEXUS Family (на рік)", // EN: NEXUS Family (Yearly)
+    "Ödeme bağlantısı bulunamadı.": "Посилання на оплату не знайдено.", // EN: Payment link not found.
+    "Ödemeyi tamamlayınca bu sayfaya dön; aboneliğin otomatik görünür.": "Після оплати поверніться сюди; підписка з’явиться автоматично.", // EN: Come back to this page after paying; your subscription appears automatically.
+    "Şifre en az {0} karakter olmalıdır.": "Пароль має містити щонайменше {0} символів.", // EN: The password must be at least {0} characters.
+    "Son çalıştırılan": "Останній запуск", // EN: Last run
+    "Odası belirli uyumlu cihaz yok": "Немає сумісних пристроїв із кімнатою", // EN: No compatible device with a room set
+    "açıldığında": "при увімкненні", // EN: when turned on
+    "kapandığında": "при вимкненні", // EN: when turned off
+    "durumu değişince": "при зміні стану", // EN: when its state changes
+    "3. Kestirmeye ad ver": "3. Назвіть швидку команду", // EN: 3. Name the shortcut
+    "{0} Aktif": "Активних: {0}", // EN: {0} active
+    "Eşleşmiş cihazlarına uyan hazır bir senaryo yok. Senaryolar ışık, perde, klima, kilit ya da robot süpürge gibi cihazlarla çalışır.": "Немає готових сценаріїв для ваших пристроїв. Сценарії працюють зі світлом, шторами, кондиціонерами, замками та роботами-пилососами.", // EN: There is no ready-made scene that matches your paired devices. Scenes work with devices such as lights, curtains, AC, locks or robot vacuums.
+    "Senaryo çalıştırılamadı.": "Не вдалося запустити сценарій.", // EN: Could not run the scene.
+    "{0} cihaz ayarlandı": "Налаштовано пристроїв: {0}", // EN: {0} device(s) set
+    "Ulaşılamadı": "Недоступно", // EN: Unreachable
+    "{0} ulaşılamadı": "Недоступно: {0}", // EN: {0} unreachable
+    "telegram bot anahtarı veya sohbet id eksik": "немає токена бота Telegram або ID чату", // EN: Telegram bot token or chat ID is missing
+    "e-posta kanalı için bulut oturumu gerekli": "для каналу e-mail потрібен хмарний сеанс", // EN: the email channel needs a cloud session
+    "e-posta gönderilemedi": "не вдалося надіслати лист", // EN: the email could not be sent
+    "sunucu bildirimi yapılandırılmamış": "серверні сповіщення не налаштовано", // EN: server notifications are not configured
+    "sunucu bildirimi gönderilemedi": "не вдалося надіслати серверне сповіщення", // EN: the server notification could not be sent
+    "sistem bildirim izni kapalı": "системні сповіщення вимкнено", // EN: system notification permission is off
+    "aç/kapat": "увімк./вимк.", // EN: on/off
+    "parlaklık": "яскравість", // EN: brightness
+    "ışık tonu": "відтінок світла", // EN: light tone
+    "sahne": "сценарій", // EN: scene
+    "bu sürümde kontrol edilemiyor": "у цій версії керувати не можна", // EN: cannot be controlled in this version
+    "yerel ağda kontrol edilir": "керується локальною мережею", // EN: controlled on the local network
+    "Ana Sayfa": "Головна", // EN: Home
+    "Ana sayfadan yönetebilirsin": "Керувати можна з головного екрана", // EN: You can manage it from the home screen
+    "Köprüyü bağla": "Підключити міст", // EN: Link the bridge
+    "Bu ortamda yerel bağlantı hazır değil.": "Це середовище не готове до локального підключення.", // EN: This environment is not ready for a local connection.
+    "Home Assistant'ta kontrol edilebilir cihaz bulunamadı.": "У Home Assistant не знайдено керованих пристроїв.", // EN: No controllable device was found in Home Assistant.
+    "TP-Link hesabı e-postası": "E-mail облікового запису TP-Link", // EN: TP-Link account email
+    "TP-Link hesabı şifresi": "Пароль облікового запису TP-Link", // EN: TP-Link account password
+    "Tapo cihazı bulundu": "Знайдено пристрій Tapo", // EN: Tapo device found
+    "Yerel kontrol için Tapo uygulamasında kullandığın TP-Link hesabının e-postasını ve şifresini gir. Bilgiler yalnızca bu cihazda saklanır, buluta gönderilmez.": "Для локального керування введіть e-mail і пароль облікового запису TP-Link із застосунку Tapo. Вони лишаються тільки на цьому пристрої й не йдуть у хмару.", // EN: For local control, enter the email and password of the TP-Link account you use in the Tapo app. The details are stored only on this device and are not sent to the cloud.
+    "Bağlan ve ekle": "Підключити й додати", // EN: Connect and add
+    "Cihaza bağlanılıyor…": "Підключення до пристрою…", // EN: Connecting to the device…
+    "Bu cihaz zaten ekli (hesap bilgisi güncellendi).": "Пристрій уже додано (дані оновлено).", // EN: This device is already added (account details updated).
+    "Tapo cihazı bağlandı.": "Пристрій Tapo підключено.", // EN: Tapo device connected.
+    "adresindeki Tuya cihazının kimliği ve sürümü otomatik okundu. Eklemek için yalnızca yerel anahtarı (Tuya IoT hesabından) gir. Anahtar yalnızca bu cihazda saklanır.": "ID і версію пристрою Tuya за цією адресою прочитано автоматично. Щоб додати, введіть лише локальний ключ (обліковий запис Tuya IoT). Він зберігається тільки на цьому пристрої.", // EN: The ID and version of the Tuya device at this address were read automatically. To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device.
+    "adresinde Tuya cihazlarının kullandığı kapı açık. Eklemek için cihazın kimliğini ve yerel anahtarını Tuya IoT hesabından al. Anahtar yalnızca bu cihazda saklanır. Desteklenen sürümler: 3.3 ve 3.4.": "За цією адресою відкрито порт пристроїв Tuya. Візьміть ID і локальний ключ в обліковому записі Tuya IoT. Ключ зберігається тільки на цьому пристрої. Підтримуються версії 3.3 і 3.4.", // EN: The port used by Tuya devices is open at this address. To add it, get the device ID and local key from your Tuya IoT account. The key is stored only on this device. Supported versions: 3.3 and 3.4.
+    "Cihaz kimliği (Device ID)": "ID пристрою", // EN: Device ID
+    "Yerel anahtar (Local Key, 16 karakter)": "Локальний ключ (16 символів)", // EN: Local key (16 characters)
+    "Protokol sürümü 3.3": "Версія протоколу 3.3", // EN: Protocol version 3.3
+    "Protokol sürümü 3.4": "Версія протоколу 3.4", // EN: Protocol version 3.4
+    "Tuya cihazı olabilir": "Можливо, пристрій Tuya", // EN: Possibly a Tuya device
+    "Cihaz kimliğini ve yerel anahtarı yaz.": "Введіть ID пристрою та локальний ключ.", // EN: Enter the device ID and local key.
+    "Bu cihaz zaten ekli (yerel anahtar güncellendi).": "Пристрій уже додано (ключ оновлено).", // EN: This device is already added (local key updated).
+    "Tuya cihazı bağlandı.": "Пристрій Tuya підключено.", // EN: Tuya device connected.
+    "Sunucu adresi geçersiz. Taramayı yeniden başlat.": "Недійсна адреса сервера. Запустіть пошук знову.", // EN: Invalid server address. Start the scan again.
+    "({0} cihaz henüz desteklenmiyor.)": "(Поки не підтримуються пристрої: {0}.)", // EN: ({0} device(s) are not supported yet.)
+    "Bulut Bağlantısı": "Хмарне підключення", // EN: Cloud connection
+    "Yerel ağ protokolleri (Home Assistant, MQTT, Tuya Local, Tapo) Free planda ücretsizdir. Bulut entegrasyonları için anahtar girmeden tek tıkla NEXUS+’a geçebilirsin.": "Локальні протоколи (Home Assistant, MQTT, Tuya Local, Tapo) безкоштовні в тарифі Free. Для хмарних інтеграцій перейдіть на NEXUS+ одним дотиком, без введення ключів.", // EN: Local network protocols (Home Assistant, MQTT, Tuya Local, Tapo) are free on the Free plan. For cloud integrations you can switch to NEXUS+ in one tap, without entering any keys.
+    "Whop ile NEXUS+’a geç": "Перейти на NEXUS+ через Whop", // EN: Switch to NEXUS+ with Whop
+    "· yalnızca yerel anahtar gerekir": "· потрібен лише локальний ключ", // EN: · only the local key is needed
+    "· bilgi girilince doğrulanır": "· перевірка після введення даних", // EN: · verified once you enter the details
+    "Şifreli cihazlar aranıyor…": "Пошук зашифрованих пристроїв…", // EN: Looking for encrypted devices…
+    "{0} şifreli cihaz adayı bulundu. Bağla'ya dokunup bilgisini gir.": "Знайдено зашифрованих пристроїв: {0}. Торкніться «Підключити» і введіть дані.", // EN: {0} encrypted device candidate(s) found. Tap Connect and enter the details.
+    "bu cihaz sunucu bildirimini desteklemiyor": "цей пристрій не підтримує серверні сповіщення", // EN: this device does not support server notifications
+    "açılır": "вмикається", // EN: turns on
+    "kapatılır": "вимикається", // EN: turns off
+    "parlaklık %{0}": "яскравість {0}%", // EN: brightness {0}%
+    "ton ayarlanır": "задається відтінок", // EN: tone is set
+    "renk ayarlanır": "задається колір", // EN: colour is set
+    "kilit açılır": "відмикається", // EN: unlocks
+    "şarja döner": "повертається на базу", // EN: returns to the dock
+    "temizliğe başlar": "починає прибирання", // EN: starts cleaning
+    "ayarlanır": "налаштовується", // EN: is set
+    "ve {0} cihaz daha": "і ще пристроїв: {0}", // EN: and {0} more device(s)
+    "Yeni senaryo": "Новий сценарій", // EN: New scene
+    "Yedekleme bu sürümde yüklenemedi.": "Не вдалося завантажити резервну копію в цій версії.", // EN: Backup could not be loaded in this version.
+    "Yedek almak için önce hesabınla giriş yap.": "Спочатку увійдіть, щоб зробити копію.", // EN: Sign in to your account first to make a backup.
+    "Yedek hazırlandı: {0} ayar kaydı, {1} cihaz. Açılan paylaşım penceresinden bir yere kaydet.": "Копія готова: налаштувань {0}, пристроїв {1}. Збережіть через вікно «Поділитися».", // EN: Backup ready: {0} setting record(s), {1} device(s). Save it somewhere from the share window.
+    "Yedek hazırlandı: {0} ayar kaydı, {1} cihaz. Dosyayı güvenli bir yerde sakla.": "Копія готова: налаштувань {0}, пристроїв {1}. Зберігайте файл у надійному місці.", // EN: Backup ready: {0} setting record(s), {1} device(s). Keep the file in a safe place.
+    "Dosya çok büyük; bu bir NEXUS yedeği olamaz.": "Файл завеликий; це не може бути копія NEXUS.", // EN: The file is too large; it can't be a NEXUS backup.
+    "Dosya okunamadı.": "Не вдалося прочитати файл.", // EN: Could not read the file.
+    "Bu dosya geçerli bir yedek değil.": "Цей файл не є дійсною копією.", // EN: This file is not a valid backup.
+    "Geri yüklendi: {0} ayar kaydı, {1} yeni cihaz. Tapo/Tuya gibi şifre ya da anahtar isteyen cihazlar için bilgiyi yeniden girmen gerekir. Sayfalar yenileniyor…": "Відновлено: налаштувань {0}, нових пристроїв {1}. Для пристроїв із паролем чи ключем (Tapo/Tuya) введіть їх знову. Оновлюємо сторінки…", // EN: Restored: {0} setting record(s), {1} new device(s). For devices that need a password or key, such as Tapo/Tuya, you need to enter it again. Reloading pages…
+    "Çan": "Дзвінок", // EN: Bell
+    "hareket sensörü": "датчик руху", // EN: motion sensor
+    "kapı/pencere sensörü": "датчик дверей/вікна", // EN: door/window sensor
+    "duman, su ya da gaz sensörü": "датчик диму, води або газу", // EN: smoke, water or gas sensor
+    "Saat seç": "Вибрати час", // EN: Choose a time
+    "Konum seç": "Вибрати місце", // EN: Choose a location
+    "Zamanlamalar uygulama açıkken (masaüstünde tepsideyken de) çalışır.": "Розклади працюють, поки застосунок відкрито (на комп’ютері — і в треї).", // EN: Schedules run while the app is open (on desktop also while it is in the tray).
+    "bir cihaz ekle": "додайте пристрій", // EN: add a device
+    "Cihazın açık/kapalı durumu uygulama açıkken yaklaşık 30 sn'de bir okunur; değişince çalışır.": "Стан увімк./вимк. читається приблизно кожні 30 с, поки застосунок відкрито; запуск при зміні.", // EN: The device's on/off state is read about every 30 s while the app is open; it runs when the state changes.
+    "Açıldığında": "При увімкненні", // EN: When it turns on
+    "Kapandığında": "При вимкненні", // EN: When it turns off
+    "Durumu değişince": "При зміні стану", // EN: When its state changes
+    "sensör": "датчик", // EN: sensor
+    "bir sensör ekle": "додайте датчик", // EN: add a sensor
+    "Sensör kapalıdan açığa geçince çalışır (uygulama açıkken, yaklaşık 30 sn'de bir okunur).": "Запускається, коли датчик переходить із «зачинено» в «відчинено» (опитування приблизно кожні 30 с).", // EN: Runs when the sensor goes from closed to open (read about every 30 s while the app is open).
+    "Ev konumunun gerçek hava verisi yaklaşık 10 dk'da bir okunur; koşul sağlanır hale gelince senaryo bir kez çalışır.": "Реальна погода для дому читається приблизно кожні 10 хв; сценарій запускається один раз, коли умова виконується.", // EN: Real weather data for the home location is read about every 10 min; the scene runs once when the condition becomes true.
+    "açılsın": "увімкнеться", // EN: turns on
+    "kapansın": "вимкнеться", // EN: turns off
+    "Çalışınca ne olur": "Що станеться під час запуску", // EN: What happens when it runs
+    "Bu tetikleyici için eşleşmiş cihaz yok.": "Для цього тригера немає сполучених пристроїв.", // EN: No device is paired for this trigger.
+    "İzlenecek cihazı seç.": "Виберіть пристрій для стеження.", // EN: Choose the device to watch.
+    "Bu tetikleyici için eşleşmiş sensör yok.": "Для цього тригера немає сполучених датчиків.", // EN: No sensor is paired for this trigger.
+    "Tetikleyen sensörü seç.": "Виберіть датчик-тригер.", // EN: Choose the triggering sensor.
+    "açılınca": "при увімкненні", // EN: when turned on
+    "kapanınca": "при вимкненні", // EN: when turned off
+    "değişince": "при зміні", // EN: when it changes
+    "Yağış": "Опади", // EN: Precipitation
+    "üstüne çıkınca": "коли підніметься вище", // EN: when it goes above
+    "altına inince": "коли опуститься нижче", // EN: when it drops below
+    "Tek dokunuşla eşleşmiş cihazlarında çalışacak bir senaryo seç.": "Виберіть сценарій, що запускається одним дотиком на ваших пристроях.", // EN: Pick a scene to run on your paired devices with one tap.
+    "Adı": "Назва", // EN: Name
+    "Uyumlu cihaz yok": "Немає сумісних пристроїв", // EN: No compatible device
+    "{0} Cihaz Etkilenecek": "Буде задіяно пристроїв: {0}", // EN: {0} device(s) will be affected
+    "Shelly 2.5 Perde Motoru": "Мотор штор Shelly 2.5", // EN: Shelly 2.5 Curtain Motor
+    "Shelly Plus 2PM Perde": "Штори Shelly Plus 2PM", // EN: Shelly Plus 2PM Curtain
+    "Tasmota Perde": "Штори Tasmota", // EN: Tasmota Curtain
+    "ESPHome Perde": "Штори ESPHome", // EN: ESPHome Curtain
+    "hava sensörü": "датчик повітря", // EN: air sensor
+    "Home Assistant Klima": "Клімат Home Assistant", // EN: Home Assistant Climate
+    "Home Assistant Kamera": "Камера Home Assistant", // EN: Home Assistant Camera
+    "Sonoff (DIY modu)": "Sonoff (режим DIY)", // EN: Sonoff (DIY mode)
+    "Eko Modu": "Еко-режим", // EN: Eco mode
+    "Konfor Profilleri": "Профілі комфорту", // EN: Comfort profiles
+    "Kamera Durumu": "Стан камери", // EN: Camera status
+    "Ses Seviyesi": "Гучність", // EN: Volume
+    "Enerji Tasarruf Merkezi": "Центр економії енергії", // EN: Energy saving center
+    "Eko Profilleri": "Еко-профілі", // EN: Eco profiles
+    "Sessiz Bildirim": "Беззвучне сповіщення", // EN: Silent notification
+    "Kilit Durumu": "Стан замка", // EN: Lock status
+    "Sabahları evini yumuşak bir geçişle uyandır. Işıklar kademeli açılır, iklim konfor seviyesine gelir ve günün özeti tek ekranda seni karşılar.": "М'яко будіть дім зранку. Світло вмикається поступово, клімат стає комфортним, а підсумок дня зустрічає вас на одному екрані.", // EN: Wake your home gently in the morning. Lights come on gradually, the climate reaches a comfortable level and a summary of the day greets you on one screen.
+    "Kademeli Işık": "Плавне світло", // EN: Gradual light
+    "Sabah İklimi": "Ранковий клімат", // EN: Morning climate
+    "Gün Özeti": "Підсумок дня", // EN: Day summary
+    "Tek Dokunuş": "Один дотик", // EN: One tap
+    "Sabah uyanma rutinini yöneten bir günaydın akışı oluştur. Kademeli açılan ışıklar, iklim ayarı, gün özeti ve müzik başlatma adımları olsun.": "Створіть ранковий сценарій пробудження: поступове світло, налаштування клімату, підсумок дня та запуск музики.", // EN: Create a good morning flow that runs the wake-up routine. Include gradually brightening lights, climate settings, a day summary and starting music.
+    "Eve vardığında ev seni hazırlasın: giriş ve salon ışıkları, ideal sıcaklık ve istediğin müzik tek senaryoda buluşur.": "Нехай дім готується до вашого приходу: світло в передпокої та вітальні, ідеальна температура і ваша музика в одному сценарії.", // EN: Let your home get ready when you arrive: entrance and living room lights, the ideal temperature and the music you want come together in one scenario.
+    "Giriş Işığı": "Світло в передпокої", // EN: Entrance light
+    "Salon Hazırlığı": "Підготовка вітальні", // EN: Living room prep
+    "İklim Karşılama": "Клімат до приходу", // EN: Climate welcome
+    "Müzik": "Музика", // EN: Music
+    "Konum Tetikleyici": "Тригер за місцем", // EN: Location trigger
+    "Eve geldiğinde çalışacak bir karşılama senaryosu uygulaması oluştur. Giriş ışıkları, salon hazırlığı, iklim ve müzik adımları olsun.": "Створіть вітальний застосунок, що запускається, коли ви приходите додому: світло в передпокої, вітальня, клімат і музика.", // EN: Create a welcome scenario app that runs when you get home. Include steps for entrance lights, living room prep, climate and music.
+    "Evden uzun süre uzak kalırken enerji kesilsin, ışıklar evde biri varmış gibi davransın ve kritik sensörler anında haber versin.": "Коли ви надовго їдете, заощаджуйте енергію, нехай світло створює враження присутності, а важливі датчики одразу повідомляють.", // EN: While you are away for a long time, cut energy use, make the lights behave as if someone is home and get instant alerts from critical sensors.
+    "Taklit Işık": "Імітація присутності", // EN: Simulated presence lights
+    "Sensör Nöbeti": "Варта датчиків", // EN: Sensor watch
+    "Anlık Uyarı": "Миттєве сповіщення", // EN: Instant alert
+    "Dönüş Hazırlığı": "Підготовка до повернення", // EN: Return prep
+    "Tatil modunda evi koruyan bir uygulama oluştur. Enerji tasarrufu, evde biri varmış izlenimi veren ışık planı, sensör nöbeti ve anlık uyarı adımları olsun.": "Створіть застосунок, що захищає дім у режимі відпустки: економія енергії, план світла для імітації присутності, контроль датчиків і миттєві сповіщення.", // EN: Create an app that protects the home in vacation mode. Include energy saving, a lighting plan that makes it look occupied, sensor watch and instant alerts.
+    "Temizlik cihazlarını gün ve oda bazlı planla. Süpürme saatleri, bölgeler ve temizlik sonrası özet tek akışta yürüsün.": "Плануйте прибиральні пристрої за днями та кімнатами. Час прибирання, зони й підсумок в одному сценарії.", // EN: Plan cleaning devices by day and room. Keep vacuuming times, zones and the after-cleaning summary in one flow.
+    "Oda Planı": "План кімнат", // EN: Room plan
+    "Zamanlı Temizlik": "Прибирання за розкладом", // EN: Scheduled cleaning
+    "Bölge Seçimi": "Вибір зон", // EN: Zone selection
+    "Hızlı Başlat": "Швидкий запуск", // EN: Quick start
+    "Robot süpürge ve temizlik cihazlarını yöneten bir temizlik rutini uygulaması oluştur. Oda bazlı plan, zamanlı temizlik, bölge seçimi ve hızlı başlat aksiyonları olsun.": "Створіть застосунок прибирання для роботів-пилососів та інших пристроїв: план за кімнатами, прибирання за розкладом, вибір зон і швидкий запуск.", // EN: Create a cleaning routine app that manages robot vacuums and cleaning devices. Include a room-based plan, scheduled cleaning, zone selection and quick start actions.
+    "Bahçeni saat ve toprak nemine göre sula. Bölge bazlı programlar, yağış erteleme ve sulama özeti tek panelde toplansın.": "Поливайте сад з урахуванням часу та вологості ґрунту. Програми зон, відкладення через дощ і підсумок на одній панелі.", // EN: Water your garden according to time and soil moisture. Keep zone schedules, rain delay and the watering summary in one panel.
+    "Bölge Sulama": "Полив за зонами", // EN: Zone watering
+    "Nem Sensörü": "Датчик вологості", // EN: Moisture sensor
+    "Yağış Erteleme": "Відкладення через дощ", // EN: Rain delay
+    "Sulama Özeti": "Підсумок поливу", // EN: Watering summary
+    "Bahçe sulamasını yöneten bir uygulama oluştur. Bölge bazlı sulama, toprak nemi kontrolü, yağışta erteleme ve zamanlama adımları olsun.": "Створіть застосунок для поливу саду: полив за зонами, контроль вологості ґрунту, відкладення через дощ і розклад.", // EN: Create an app that manages garden watering. Include zone watering, soil moisture checks, rain delay and scheduling.
+    "Hava kalitesi düştüğünde temizleyici ve havalandırmayı devreye al. Ölçümler, eşikler ve alınan aksiyonlar tek ekranda izlensin.": "Вмикайте очищувач і вентиляцію, коли якість повітря падає. Показники, пороги й дії на одному екрані.", // EN: Start the purifier and ventilation when air quality drops. Follow readings, thresholds and actions taken on one screen.
+    "Canlı Ölçüm": "Показники наживо", // EN: Live readings
+    "Eşik Uyarısı": "Сповіщення про поріг", // EN: Threshold alert
+    "Otomatik Temizlik": "Автоматичне очищення", // EN: Automatic cleaning
+    "Havalandırma": "Вентиляція", // EN: Ventilation
+    "Günlük Özet": "Підсумок за день", // EN: Daily summary
+    "Hava kalitesini izleyen bir uygulama oluştur. Sensör ölçümleri, eşik uyarıları, temizleyici ve havalandırma otomasyonu ve günlük özet adımları olsun.": "Створіть застосунок для контролю якості повітря: показники датчиків, сповіщення про пороги, автоматизація очищувача й вентиляції та підсумок за день.", // EN: Create an app that monitors air quality. Include sensor readings, threshold alerts, purifier and ventilation automation and a daily summary.
+    "Çalışmaya başlarken bildirimler kısılır, ışık odaklanmaya uygun seviyeye gelir ve mola sonları hatırlatılır.": "Коли ви починаєте працювати, сповіщення стишуються, світло допомагає зосередитися, а про кінець перерв нагадується.", // EN: When you start working, notifications are quieted, the light moves to a level that helps you focus and you are reminded at the end of breaks.
+    "Odak Işığı": "Світло для зосередження", // EN: Focus light
+    "Mola Hatırlatıcı": "Нагадування про перерву", // EN: Break reminder
+    "Sahne Geçişi": "Зміна сцени", // EN: Scene transition
+    "Oturum Özeti": "Підсумок сеансу", // EN: Session summary
+    "Çalışma odak modu oluşturan bir uygulama yap. Rahatsız etme, odak ışığı, mola hatırlatıcı ve oturum özeti adımları olsun.": "Зробіть застосунок із режимом зосередження для роботи: «Не турбувати», світло для зосередження, нагадування про перерву та підсумок сеансу.", // EN: Make an app that sets up a work focus mode. Include do not disturb, focus light, break reminder and session summary steps.
+    "Akşamüstü ışıkları tek dokunuşla sakin bir tona çevir; salon, mutfak ve koridor için hazır akşam sahneleri sun.": "Одним дотиком переведіть вечірнє світло в спокійний тон, з готовими сценами для вітальні, кухні та коридору.", // EN: Turn the evening lights to a calm tone with one tap, with ready evening scenes for the living room, kitchen and hallway.
+    "Sahne Tonları": "Тони сцени", // EN: Scene tones
+    "Oda Geçişleri": "Переходи між кімнатами", // EN: Room transitions
+    "Karartma": "Приглушення", // EN: Dimming
+    "Hızlı Sahne": "Швидка сцена", // EN: Quick scene
+    "Akşam ortamını kuran bir ışık sahnesi uygulaması oluştur. Oda bazlı sakin tonlar, karartma ve zamanlama aksiyonları olsun.": "Створіть застосунок світлових сцен для вечора: спокійні тони по кімнатах, приглушення та розклад.", // EN: Create a light scene app that sets the evening mood. Include calm room-based tones, dimming and scheduling actions.
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "\u041d\u0430\u0441\u0442\u0443\u043f\u043d\u0438\u0439 \u043f\u043b\u0430\u0442\u0456\u0436 \u0443 \u0440\u043e\u0437\u043c\u0456\u0440\u0456 {0} \u0431\u0443\u0434\u0435 \u0441\u0442\u044f\u0433\u043d\u0435\u043d\u043e {1}.", // EN: Next payment of {0} will be charged on {1}.
@@ -3392,50 +4540,122 @@ window.NEXUS_LANG = {
     "Konum tabanl\u0131 \u00b7 Ayd\u0131nlatma{0}": "\u041d\u0430 \u043e\u0441\u043d\u043e\u0432\u0456 \u0440\u043e\u0437\u0442\u0430\u0448\u0443\u0432\u0430\u043d\u043d\u044f \u00b7 \u041e\u0441\u0432\u0456\u0442\u043b\u0435\u043d\u043d\u044f{0}", // EN: Location-based · Lighting{0}
     "Konum tabanl\u0131 \u00b7 Klima{0}": "\u041d\u0430 \u043e\u0441\u043d\u043e\u0432\u0456 \u043c\u0456\u0441\u0446\u0435\u0437\u043d\u0430\u0445\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u00b7 \u041a\u043b\u0456\u043c\u0430\u0442{0}", // EN: Location-based · Climate{0}
     "Zamanlama tabanl\u0131 \u00b7 Ak\u0131ll\u0131 Priz{0}": "\u041d\u0430 \u043e\u0441\u043d\u043e\u0432\u0456 \u0440\u043e\u0437\u043a\u043b\u0430\u0434\u0443 \u00b7 Smart Plug{0}", // EN: Schedule-based · Smart Plug{0}
+    "Seçili: {0}": "Вибрано: {0}", // EN: Selected: {0}
+    "Ev konumu seçilmedi. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "Місце дому не вибрано. Спочатку {0}; тоді можна налаштувати цей тригер.", // EN: No home location selected. First {0}; then you can set up this trigger.
+    "Gün doğumu ve batımı ev konumuna göre hesaplanır; ev konumu seçilmedi. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "Схід і захід сонця обчислюються за місцем дому, а його не вибрано. Спочатку {0}; тоді можна налаштувати цей тригер.", // EN: Sunrise and sunset are calculated from the home location; no home location is selected. First {0}; then you can set up this trigger.
+    "Gün doğumu/batımı için ev konumu gerekir. {0}": "Для сходу/заходу сонця потрібне місце дому. {0}", // EN: Sunrise/sunset needs a home location. {0}
+    "Yerel ağa eşli, açılıp kapanabilen cihaz yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "У локальній мережі немає пристрою, який можна вмикати й вимикати. Спочатку {0}; тоді можна налаштувати цей тригер.", // EN: There is no device paired on the local network that can be turned on and off. First {0}; then you can set up this trigger.
+    "Yerel ağa eşli hareket sensörü yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "У локальній мережі немає датчика руху. Спочатку {0}; тоді можна налаштувати цей тригер.", // EN: There is no motion sensor paired on the local network. First {0}; then you can set up this trigger.
+    "Yerel ağa eşli kapı/pencere sensörü yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "У локальній мережі немає датчика дверей/вікна. Спочатку {0}; тоді можна налаштувати цей тригер.", // EN: There is no door/window sensor paired on the local network. First {0}; then you can set up this trigger.
+    "Yerel ağa eşli duman, su ya da gaz sensörü yok. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "У локальній мережі немає датчика диму, води чи газу. Спочатку {0}; тоді можна налаштувати цей тригер.", // EN: There is no smoke, water or gas sensor paired on the local network. First {0}; then you can set up this trigger.
+    "Ev konumu seçilmedi, hava verisi okunamaz. Önce {0}; sonra bu tetikleyiciyi kurabilirsin.": "Місце дому не вибрано, погоду прочитати неможливо. Спочатку {0}; тоді можна налаштувати цей тригер.", // EN: No home location is selected, so weather data can't be read. First {0}; then you can set up this trigger.
+    "Eşleşmiş cihazlarına uyan hazır senaryo yok. {0}": "Немає готових сценаріїв для ваших пристроїв. {0}", // EN: There is no ready-made scene that matches your paired devices. {0}
   },
   patterns: {
-    "^(.+) ve (\\d+) b\u00f6l\u00fcm daha eklendi$": "", // EN: $1 and $2 more parts added
-    "^(\\S+) adresindeki cihaz\u0131n MAC adresi \\(([0-9a-f:]+)\\) otomatik okundu\\. Bilgisayar ya da TV ise uykudayken uyand\u0131rmak i\u00e7in ekleyebilirsin\\. Cihaz\u0131n ayarlar\u0131nda Wake-on-LAN a\u00e7\u0131k olmal\u0131\\.$": "", // EN: The MAC address ($2) of the device at $1 was read automatically. If it is a computer or TV, you can add it to wake it from sleep. Wake-on-LAN must be enabled in the device settings.
-    "^(.+) eklendi\\. Ana sayfadaki d\u00fc\u011fme uyand\u0131rma paketi g\u00f6nderir\\.$": "", // EN: $1 added. The button on the home page sends a wake-up packet.
-    "^(\\S+) adresindeki Tuya cihaz\u0131n\u0131n kimli\u011fi ve s\u00fcr\u00fcm\u00fc otomatik okundu\\. Eklemek i\u00e7in yaln\u0131zca yerel anahtar\u0131 \\(Tuya IoT hesab\u0131ndan\\) gir\\. Anahtar yaln\u0131zca bu cihazda saklan\u0131r\\.$": "", // EN: The Tuya device at $1 was identified automatically (ID and version). To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device.
-    "^(\\S+) \u00b7 yaln\u0131zca yerel anahtar gerekir$": "", // EN: $1 · only the local key is needed
-    "^Giri\u015f yap\u0131lamad\u0131: (.+)$": "", // EN: Sign-in failed: $1
-    "^Davet e-postas\u0131 g\u00f6nderildi: (.+)$": "", // EN: Invitation email sent: $1
-    "^\u0130ptal edildi \u2014 (.+) tarihine kadar ge\u00e7erli$": "", // EN: Cancelled — valid until $1
-    "^(.+) kontrol ekran\u0131$": "", // EN: {t:1} control screen
-    "^(.+) a\u00e7\\/kapat$": "", // EN: Turn {t:1} on/off
-    "^NEXUS - (.+)$": "", // EN: NEXUS - {t:1}
-    "^NEXUS \u2014 (.+)$": "", // EN: NEXUS — {t:1}
-    "^(.+) se\u00e7ildi\\.$": "", // EN: {t:1} selected.
-    "^(.+) uyguland\u0131\\.$": "", // EN: {t:1} applied.
-    "^(.+) \u00e7al\u0131\u015ft\u0131r\u0131ld\u0131\\.$": "", // EN: {t:1} ran.
-    "^(.+) paneli$": "", // EN: {t:1} panel
-    "^(.+): 1 cihaz ayarland\u0131 \\(1 cihaza yerel a\u011fdan komut gitti\\)\\.$": "", // EN: {t:1}: 1 device adjusted (1 got a command over the local network).
-    "^(.+): (\\d+) cihaz ayarland\u0131 \\((\\d+) cihaza yerel a\u011fdan komut gitti\\)\\.$": "", // EN: {t:1}: $2 devices adjusted ($3 got a command over the local network).
-    "^(.+): 1 cihaz ayarland\u0131\\.$": "", // EN: {t:1}: 1 device adjusted.
-    "^(.+): (\\d+) cihaz ayarland\u0131\\.$": "", // EN: {t:1}: $2 devices adjusted.
-    "^Hedef (.+)$": "", // EN: Target $1
-    "^Son besleme:? (.+)$": "", // EN: Last fed $1
-    "^Bug\u00fcn (\\d.+)$": "", // EN: Today $1
-    "^D\u00fcn (\\d.+)$": "", // EN: Yesterday $1
-    "^Sabah (\\d.+)$": "", // EN: Morning $1
-    "^Ak\u015fam (\\d.+)$": "", // EN: Evening $1
-    "^Gece (\\d.+)$": "", // EN: Night $1
-    "^(.+) taran\u0131yor\u2026$": "", // EN: Scanning $1…
-    "^(\\d+) ayd\u0131nlatma cihaz\u0131 i\u00e7in (.+) oda g\u00f6r\u00fcn\u00fcm\u00fc haz\u0131r\\.$": "", // EN: Room view for {t:2} ready for $1 lighting devices.
-    "^Tekrar ho\u015f geldin, (.+)!$": "", // EN: Welcome back, $1!
-    "^(.+) \u00b7 (\\d{1,2}[:.]\\d{2}( [AP]M)?)$": "", // EN: {t:1} · $2
-    "^(.+) set to (.+)\\.$": "", // EN: $1 set to $2.
-    "^(.+) sulama$": "", // EN: {t:1} watering
-    "^\"(.+)\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin\\. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin\\.$": "", // EN: You can run the "$1" scenario with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
-    "^(.+) tarihinden beri aktif$": "", // EN: Active since $1
-    "^Sonraki Yenileme: (.+)$": "", // EN: Next Renewal: $1
-    "^(\\d+) G\u00fcn \u00dccretsiz Dene$": "", // EN: Try Free for $1 Days
-    "^(.+) \\+(\\d+)$": "", // EN: {t:1} +$2
-    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncelleme var: (.+)$": "", // EN: Version $1 · update available: $2
-    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncel$": "", // EN: Version $1 · up to date
-    "^S\u00fcr\u00fcm (\\S+)$": "", // EN: Version $1
-    "^(.+) bulundu$": "", // EN: {t:1} found
-    "^(.+) aran\u0131yor\u2026$": "", // EN: Searching for $1…
+    "^(.+) ve (\\d+) b\u00f6l\u00fcm daha eklendi$": "Додано: $1 і ще $2", // EN: $1 and $2 more parts added
+    "^(\\S+) adresindeki cihaz\u0131n MAC adresi \\(([0-9a-f:]+)\\) otomatik okundu\\. Bilgisayar ya da TV ise uykudayken uyand\u0131rmak i\u00e7in ekleyebilirsin\\. Cihaz\u0131n ayarlar\u0131nda Wake-on-LAN a\u00e7\u0131k olmal\u0131\\.$": "MAC-адресу ($2) пристрою $1 зчитано автоматично. Якщо це комп’ютер чи телевізор, додайте його, щоб будити. Увімкніть Wake-on-LAN у його налаштуваннях.", // EN: The MAC address ($2) of the device at $1 was read automatically. If it is a computer or TV, you can add it to wake it from sleep. Wake-on-LAN must be enabled in the device settings.
+    "^(.+) eklendi\\. Ana sayfadaki d\u00fc\u011fme uyand\u0131rma paketi g\u00f6nderir\\.$": "$1 додано. Кнопка на головній надсилає пакет пробудження.", // EN: $1 added. The button on the home page sends a wake-up packet.
+    "^(\\S+) adresindeki Tuya cihaz\u0131n\u0131n kimli\u011fi ve s\u00fcr\u00fcm\u00fc otomatik okundu\\. Eklemek i\u00e7in yaln\u0131zca yerel anahtar\u0131 \\(Tuya IoT hesab\u0131ndan\\) gir\\. Anahtar yaln\u0131zca bu cihazda saklan\u0131r\\.$": "Пристрій Tuya за адресою $1 визначено (ID і версія). Для додавання потрібен лише локальний ключ (з облікового запису Tuya IoT). Ключ зберігається на цьому пристрої.", // EN: The Tuya device at $1 was identified automatically (ID and version). To add it, enter only the local key (from your Tuya IoT account). The key is stored only on this device.
+    "^(\\S+) \u00b7 yaln\u0131zca yerel anahtar gerekir$": "$1 · потрібен лише локальний ключ", // EN: $1 · only the local key is needed
+    "^Giri\u015f yap\u0131lamad\u0131: (.+)$": "Не вдалося увійти: $1", // EN: Sign-in failed: $1
+    "^Davet e-postas\u0131 g\u00f6nderildi: (.+)$": "Запрошення надіслано: $1", // EN: Invitation email sent: $1
+    "^\u0130ptal edildi \u2014 (.+) tarihine kadar ge\u00e7erli$": "Скасовано — діє до $1", // EN: Cancelled — valid until $1
+    "^(.+) kontrol ekran\u0131$": "Керування: {t:1}", // EN: {t:1} control screen
+    "^(.+) a\u00e7\\/kapat$": "Увімк./вимк. {t:1}", // EN: Turn {t:1} on/off
+    "^NEXUS - (.+)$": "NEXUS - {t:1}", // EN: NEXUS - {t:1}
+    "^NEXUS \u2014 (.+)$": "NEXUS — {t:1}", // EN: NEXUS — {t:1}
+    "^(.+) se\u00e7ildi\\.$": "Вибрано: {t:1}.", // EN: {t:1} selected.
+    "^(.+) uyguland\u0131\\.$": "Застосовано: {t:1}.", // EN: {t:1} applied.
+    "^(.+) \u00e7al\u0131\u015ft\u0131r\u0131ld\u0131\\.$": "Виконано: {t:1}.", // EN: {t:1} ran.
+    "^(.+) paneli$": "Панель: {t:1}", // EN: {t:1} panel
+    "^(.+): 1 cihaz ayarland\u0131 \\(1 cihaza yerel a\u011fdan komut gitti\\)\\.$": "{t:1}: налаштовано 1 пристрій (1 отримав команду локальною мережею).", // EN: {t:1}: 1 device adjusted (1 got a command over the local network).
+    "^(.+): (\\d+) cihaz ayarland\u0131 \\((\\d+) cihaza yerel a\u011fdan komut gitti\\)\\.$": "{t:1}: налаштовано пристроїв: $2 (команду локальною мережею отримали: $3).", // EN: {t:1}: $2 devices adjusted ($3 got a command over the local network).
+    "^(.+): 1 cihaz ayarland\u0131\\.$": "{t:1}: налаштовано 1 пристрій.", // EN: {t:1}: 1 device adjusted.
+    "^(.+): (\\d+) cihaz ayarland\u0131\\.$": "{t:1}: налаштовано пристроїв: $2.", // EN: {t:1}: $2 devices adjusted.
+    "^Hedef (.+)$": "Ціль $1", // EN: Target $1
+    "^Son besleme:? (.+)$": "Годували $1", // EN: Last fed $1
+    "^Bug\u00fcn (\\d.+)$": "Сьогодні $1", // EN: Today $1
+    "^D\u00fcn (\\d.+)$": "Учора $1", // EN: Yesterday $1
+    "^Sabah (\\d.+)$": "Ранок $1", // EN: Morning $1
+    "^Ak\u015fam (\\d.+)$": "Вечір $1", // EN: Evening $1
+    "^Gece (\\d.+)$": "Ніч $1", // EN: Night $1
+    "^(.+) taran\u0131yor\u2026$": "Сканування $1…", // EN: Scanning $1…
+    "^(\\d+) ayd\u0131nlatma cihaz\u0131 i\u00e7in (.+) oda g\u00f6r\u00fcn\u00fcm\u00fc haz\u0131r\\.$": "Вигляд «{t:2}» готовий, світильників: $1.", // EN: Room view for {t:2} ready for $1 lighting devices.
+    "^Tekrar ho\u015f geldin, (.+)!$": "З поверненням, $1!", // EN: Welcome back, $1!
+    "^(.+) \u00b7 (\\d{1,2}[:.]\\d{2}( [AP]M)?)$": "{t:1} · $2", // EN: {t:1} · $2
+    "^(.+) set to (.+)\\.$": "$1: встановлено $2.", // EN: $1 set to $2.
+    "^(.+) sulama$": "Полив: {t:1}", // EN: {t:1} watering
+    "^\"(.+)\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin\\. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin\\.$": "Поки запускайте сцену «$1» одним дотиком з картки «Торкніться й запустіть» на головній. Коли NEXUS з’явиться в App Store, її можна буде додати в Siri звідси.", // EN: You can run the "$1" scenario with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
+    "^(.+) tarihinden beri aktif$": "Активна з $1", // EN: Active since $1
+    "^Sonraki Yenileme: (.+)$": "Наступне поновлення: $1", // EN: Next Renewal: $1
+    "^(\\d+) G\u00fcn \u00dccretsiz Dene$": "$1 днів безкоштовно", // EN: Try Free for $1 Days
+    "^(.+) \\+(\\d+)$": "{t:1} +$2", // EN: {t:1} +$2
+    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncelleme var: (.+)$": "Версія $1 · доступне оновлення: $2", // EN: Version $1 · update available: $2
+    "^S\u00fcr\u00fcm (.+) \u00b7 g\u00fcncel$": "Версія $1 · актуальна", // EN: Version $1 · up to date
+    "^S\u00fcr\u00fcm (\\S+)$": "Версія $1", // EN: Version $1
+    "^(.+) bulundu$": "Знайдено: {t:1}", // EN: {t:1} found
+    "^(.+) aran\u0131yor\u2026$": "Пошук $1…", // EN: Searching for $1…
+    "^1 saat$": "1 година", // EN: 1 hour
+    "^(\\d+) saat$": "Годин: $1", // EN: $1 hours
+    "^(.+?) Otomatik tetikleyici olarak kullan\\.$": "$1 Використати як автоматичний тригер.", // EN: $1 Use it as an automatic trigger.
+    "^SIRADAKİ \\((.+?)\\)$": "ДАЛІ ($1)", // EN: NEXT ($1)
+    "^(.+): (\\d+) cihaz ayarlandı (\\(.+\\))\\.$": "{t:1}: налаштовано пристроїв: $2 {t:3}.", // EN: {t:1}: $2 device(s) set {t:3}.
+    "^(.+?): tanımlı eylem yok\\.$": "{t:1}: дію не задано.", // EN: {t:1}: no action defined.
+    "^(.+?): güvenlik modu (.+?) yapıldı\\.$": "{t:1}: режим безпеки: {t:2}.", // EN: {t:1}: security mode set to {t:2}.
+    "^(.+?): adımlardaki cihazlar artık eşleşmiş değil\\.$": "{t:1}: пристрої з кроків більше не сполучені.", // EN: {t:1}: the devices in its steps are no longer paired.
+    "^(.+?) Gönderme şu an kapalı\\.$": "{t:1} Надсилання зараз недоступне.", // EN: {t:1} Sending is unavailable right now.
+    "^(.+?) · son 7 gün$": "$1 · останні 7 днів", // EN: $1 · last 7 days
+    "^Aile verisi sunucudan alınamadı: (.+?)$": "Не вдалося отримати сімейні дані з сервера: $1", // EN: Family data could not be loaded from the server: $1
+    "^(.+?) ev hesabına bağlandı — aile özellikleri açık\\.$": "$1 прив’язано до облікового запису дому — сімейні функції увімкнено.", // EN: $1 linked to the home account — family features are on.
+    "^(\\d+) oda · (\\d+) üye · (.+)$": "Кімнат: $1 · учасників: $2 · {t:3}", // EN: $1 room(s) · $2 member(s) · {t:3}
+    "^(.+?) evin sahibi olur; sen üye olursun ve evi silme, izin verme yetkini kaybedersin\\. Emin misin\\?$": "$1 стане власником дому; ви станете учасником і не зможете видалити дім чи надавати права. Ви впевнені?", // EN: $1 becomes the owner of the home; you become a member and lose the right to delete the home and grant permissions. Are you sure?
+    "^\"(.+?)\" evinden ayrılırsan üye listesinden çıkarılırsın ve sohbeti göremezsin\\.$": "Якщо залишити «$1», вас вилучать з учасників і чат стане недоступним.", // EN: If you leave "$1", you are removed from the member list and can no longer see the chat.
+    "^(.+?) için NEXUS daveti$": "Запрошення NEXUS: $1", // EN: NEXUS invitation for $1
+    "^Merhaba (.*), (.+) evine katılman için davet kodun: (.+) NEXUS içinde \"Bir Eve Katıl\" alanına bu kodu gir \\(7 gün geçerli, yalnızca bu e-postayla çalışır\\)\\.$": "Вітаємо, $1! Ваш код, щоб приєднатися до $2: $3 Введіть його в NEXUS у «Приєднатися до дому» (діє 7 днів, лише з цим e-mail).", // EN: Hello $1, here is your invite code to join $2: $3 Enter this code in NEXUS under "Join a Home" (valid for 7 days, works only with this email).
+    "^Yalnızca yerel ağ adreslerine komut gönderilir \\((.+?) yerel değil\\)\\.$": "Команди надсилаються лише на адреси локальної мережі ($1 не локальна).", // EN: Commands are sent only to local network addresses ($1 is not local).
+    "^(.+?): desteklenmeyen işlev (.+?)$": "$1: непідтримувана функція $2", // EN: $1: unsupported function $2
+    "^Tuya protokol sürümü (.+?) desteklenmiyor \\(yalnızca 3\\.3 ve 3\\.4\\)\\.$": "Версія протоколу Tuya $1 не підтримується (лише 3.3 і 3.4).", // EN: Tuya protocol version $1 is not supported (only 3.3 and 3.4).
+    "^Tuya cihazı komutu reddetti \\(kod (.+?)\\)\\.$": "Пристрій Tuya відхилив команду (код $1).", // EN: The Tuya device rejected the command (code $1).
+    "^Tapo cihazı hata döndü \\(kod (.+?)\\)\\.$": "Пристрій Tapo повернув помилку (код $1).", // EN: The Tapo device returned an error (code $1).
+    "^Bu Tapo cihaz türü \\((.+?)\\) henüz desteklenmiyor\\.$": "Цей тип пристрою Tapo ($1) ще не підтримується.", // EN: This Tapo device type ($1) is not supported yet.
+    "^Broker bu konuya abone olmaya izin vermedi: (.+?)$": "Брокер не дозволив підписку на топік: $1", // EN: The broker did not allow subscribing to this topic: $1
+    "^Son güncelleme (.+?)$": "Останнє оновлення $1", // EN: Last updated $1
+    "^Doğrulama bağlantısı (.+?) adresine gönderildi ✓$": "Посилання для підтвердження надіслано на $1 ✓", // EN: A verification link was sent to $1 ✓
+    "^yapay zeka ile olustur: (.+?)$": "створити з ШІ: $1", // EN: create with AI: $1
+    "^Aile(Yıllık|Aylık)$": "Family {t:1}", // EN: Family {t:1}
+    "^· (.+?) tamamladı$": "· виконав(ла) $1", // EN: · completed by $1
+    "^Liste( · .+)$": "Список$1", // EN: List$1
+    "^(.+?) Pano şu an kapalı\\.$": "{t:1} Дошка зараз недоступна.", // EN: {t:1} The board is unavailable right now.
+    "^(.+?) · güncelleme var: (.+?)$": "$1 · доступне оновлення: $2", // EN: $1 · update available: $2
+    "^(.+?) · güncel$": "$1 · актуально", // EN: $1 · up to date
+    "^Cihaz (\\d+)$": "Пристрій $1", // EN: Device $1
+    "^Kesintiden sonra (.+?) durumu$": "Стан {t:1} після вимкнення живлення", // EN: {t:1} state after a power cut
+    "^([\\d:]+) - ([\\d:]+) Planlı$": "$1 - $2 за розкладом", // EN: $1 - $2 scheduled
+    "^Eklenen aydınlatma cihazları için (.+) oda görünümünde, %(\\d+) parlaklık ve (.+) vurgu rengi kullanan bir akıllı uygulama oluştur\\.$": "Створи розумний застосунок для доданих ламп у вигляді {t:1} з яскравістю $2% і акцентним кольором $3.", // EN: Create a smart app for the added lighting devices in the {t:1} room view, using $2% brightness and the accent colour $3.
+    "^Bugün (.+?)$": "Сьогодні $1", // EN: Today $1
+    "^Yeni sürüm bulundu: NEXUS (.+?)$": "Знайдено нову версію: NEXUS $1", // EN: New version found: NEXUS $1
+    "^Güncelleme hazır: NEXUS (.+?)$": "Оновлення готове: NEXUS $1", // EN: Update ready: NEXUS $1
+    "^Kurulu sürüm: NEXUS (.+?)$": "Встановлена версія: NEXUS $1", // EN: Installed version: NEXUS $1
+    "^Aile(Yıllık|Aylık)$": "Family {t:1}", // EN: Family {t:1}
+    "^Doğrulama bağlantısını (.+?) adresine gönderdik\\. Bağlantıya tıkladıktan sonra giriş yapabilirsin\\.$": "Ми надіслали посилання для підтвердження на $1. Після переходу можна увійти.", // EN: We sent a verification link to $1. You can sign in after clicking the link.
+    "^Yerel ağ adresi bulundu: (.+?)\\. Cihaz tanınıyor…$": "Знайдено локальну адресу: $1. Розпізнаємо пристрій…", // EN: Local network address found: $1. Identifying the device…
+    "^(.+) (açıldığında|kapandığında|durumu değişince) çalışır$": "Запускається {t:2}: $1", // EN: Runs {t:2}: $1
+    "^(.+?) açıldığında \\/ algıladığında çalışır$": "Запускається, коли $1 вмикається або щось виявляє", // EN: Runs when $1 turns on or detects something
+    "^Bu akıllı uygulamayı oluştur: (.+?)\\. (.+?)$": "Створи цей розумний застосунок: {t:1}. {t:2}", // EN: Create this smart app: {t:1}. {t:2}
+    "^(\\d+) cihaz · (.+)$": "Пристроїв: $1 · $2", // EN: $1 device(s) · $2
+    "^(.+) cihazına ulaşılamadı; cihazın açık ve aynı Wi-Fi'da olduğundan emin ol\\.$": "Немає зв’язку з $1; перевірте, чи пристрій увімкнений і в тій самій Wi-Fi.", // EN: Could not reach $1; make sure the device is on and on the same Wi-Fi.
+    "^(.+?) için yapay zeka ile oluştur: (.+?)$": "Створити з ШІ для {t:1}: $2", // EN: Create with AI for {t:1}: $2
+    "^yerel ağda: (.+?)$": "у локальній мережі: $1", // EN: on the local network: $1
+    "^(.+?) eklendi\\. Ana sayfadan yönetebilirsin\\.$": "$1 додано. Керувати можна з головного екрана.", // EN: $1 added. You can manage it from the home screen.
+    "^(.+):(\\d+) adresinde MQTT kapısı açık\\. Sunucuda kullanıcı adı ve parola varsa gir; yoksa boş bırak\\. Bilgiler yalnızca bu cihazda saklanır\\. Şimdilik lamba ve prizlerde aç\\/kapat ve parlaklık desteklenir\\.$": "Порт MQTT відкрито на $1:$2. Якщо сервер має логін і пароль, введіть їх, інакше залиште порожніми. Дані лишаються на цьому пристрої. Поки підтримуються увімк./вимк. і яскравість ламп та розеток.", // EN: The MQTT port is open at $1:$2. If the server has a username and password, enter them; otherwise leave them empty. The details are stored only on this device. For now, on/off and brightness are supported for lamps and plugs.
+    "^(\\d+) cihaz bulundu\\. Eklemek istediklerini seç\\. (\\(.+\\))$": "Знайдено пристроїв: $1. Виберіть, що додати. {t:2}", // EN: $1 device(s) found. Choose the ones to add. {t:2}
+    "^(.+?) bulut bağlantısı NEXUS\\+ ile açılır$": "Хмарне підключення $1 відкривається з NEXUS+", // EN: The $1 cloud connection is unlocked with NEXUS+
+    "^(.+?) algılayınca$": "коли $1 щось виявляє", // EN: when $1 detects something
+    "^Isı (.+?)$": "Температура $1", // EN: Temperature $1
+    "^(\\d+) yerel ağ cihazı kontrol edildi · (\\d+) çevrimiçi(, .+)?\\.$": "Перевірено локальних пристроїв: $1 · у мережі: $2{t:3}.", // EN: $1 local network device(s) checked · $2 online{t:3}.
+    "^Yeni sürüm var: v(.+?) — indirmek için dokun$": "Доступна нова версія: v$1 — торкніться, щоб завантажити", // EN: New version available: v$1 — tap to download
+    "^Kamera (\\d+)$": "Камера $1", // EN: Camera $1
+    "^Liste · (\\d+) açık$": "Список · відкритих: $1", // EN: List · $1 open
+    "^(.+) \\(Alt\\+(\\d)\\)$": "{t:1} (Alt+$2)", // EN: {t:1} (Alt+$2)
   },
 };

@@ -134,7 +134,7 @@
     else listEl.removeAttribute("aria-activedescendant");
     if (window.nexusAnnounce && input && input.value) {
       var n = items.length;
-      window.nexusAnnounce(n === 0 ? T("Sonuç yok", "No results") : n + " " + T("sonuç", n === 1 ? "result" : "results"));
+      window.nexusAnnounce(n === 0 ? T("Sonuç yok", "No results") : n + " " + (n === 1 ? T("sonuç", "result") : T("sonuç", "results")));
     }
     if (window.lucide) lucide.createIcons();
   }

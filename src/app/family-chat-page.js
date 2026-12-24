@@ -467,6 +467,8 @@
       HC.setActiveChat(homeId);
       composer.classList.remove("hidden");
       composer.classList.add("flex");
+      // Özet düğmesi ancak bir ev açıkken görünür (görünmezken yeri korunur, başlık kaymaz).
+      document.getElementById("summary-btn").classList.remove("invisible");
       loadHistory();
     }
 

@@ -13,6 +13,7 @@
   // İki dilli metin: sohbet sayfası ses modülüyle aynı desen (nxVoiceIsTr) —
   // dinamik kurulu cümleler kataloğa giremez, ikisi de burada taşınır.
   function tr(s, en) {
+    if (window.nexusT) return window.nexusT(s, en || s);
     var isTr = (document.documentElement.lang || "tr").slice(0, 2) === "tr";
     return isTr ? s : (en || s);
   }
@@ -173,12 +174,17 @@
     var p = load();
     if (!p) return "";
     var unit = budgetUnitLabel(p);
+    var watched = p.devices && p.devices.length
+      ? tr("{0} cihaz", "{0} devices").split("{0}").join(p.devices.length) + " (" + p.devices.join(", ") + ")"
+      : tr("genel tüketim", "overall usage");
     return tr(
-      "Enerji izleme planım: " + (p.devices && p.devices.length ? p.devices.length + " cihaz (" + p.devices.join(", ") + ")" : "genel tüketim") +
-      ", aylık hedef " + p.budget + " " + unit + ", dikkat saatleri " + pad2(p.hours.from) + ":00–" + pad2(p.hours.to) + ":00. Bu planı benimle takip et; hedefi aşarsam neyi azaltmam gerektiğini söyle.",
-      "My energy monitoring plan: " + (p.devices && p.devices.length ? p.devices.length + " devices (" + p.devices.join(", ") + ")" : "overall usage") +
-      ", monthly goal " + p.budget + " " + unit + ", attention hours " + pad2(p.hours.from) + ":00–" + pad2(p.hours.to) + ":00. Track this plan with me and tell me what to cut when I go over."
-    );
+      "Enerji izleme planım: {0}, aylık hedef {1}, dikkat saatleri {2}:00–{3}:00. Bu planı benimle takip et; hedefi aşarsam neyi azaltmam gerektiğini söyle.",
+      "My energy monitoring plan: {0}, monthly goal {1}, attention hours {2}:00–{3}:00. Track this plan with me and tell me what to cut when I go over."
+    )
+      .split("{0}").join(watched)
+      .split("{1}").join(p.budget + " " + unit)
+      .split("{2}").join(pad2(p.hours.from))
+      .split("{3}").join(pad2(p.hours.to));
   }
 
   function sendToChat() {
@@ -281,7 +287,7 @@
     var mark = "nexusEnergyPlanAlert:" + today;
     if (nexusGetItem(mark) === "1") return;
     nexusSetItem(mark, "1");
-    if (window.nexusToast) window.nexusToast(tr("Dikkat: dün günlük hedefi aştın (" + fmt(y) + " kWh).", "Heads-up: yesterday exceeded the daily goal (" + fmt(y) + " kWh)."), { type: "warning", duration: 4200, key: "plan" });
+    if (window.nexusToast) window.nexusToast(tr("Dikkat: dün günlük hedefi aştın ({0} kWh).", "Heads-up: yesterday exceeded the daily goal ({0} kWh).").split("{0}").join(fmt(y)), { type: "warning", duration: 4200, key: "plan" });
   }
 
   window.nexusEnergyPlan = {

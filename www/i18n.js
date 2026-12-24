@@ -291,6 +291,16 @@
 
   // JS içinden doğrudan kullanılabilir: nexusTr("Kaydet") → "Save"
   window.nexusTr = function (s) { var t = translate(s); return t == null ? s : t; };
+  // nexusT("Türkçe", "English") çağrıları: önce İngilizce metnin birebir karşılığı (boşluk ve satır sonu
+  // korunur), yoksa aynı anlamdaki Türkçe anahtarın çevirisi ("Ayarlar" = "Settings"), o da yoksa parçalı çeviri.
+  var BASE = DICT.text || {};
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  window.nexusTrPair = function (tr, en) {
+    if (has(TEXT, en) && TEXT[en] !== en) return TEXT[en];
+    if (has(BASE, tr) && String(BASE[tr]).toLowerCase() === String(en).toLowerCase() && TEXT[tr] !== BASE[tr]) return TEXT[tr];
+    var t = translate(en);
+    return t == null ? en : t;
+  };
   window.__i18nFlush = flush;
   // Bir öğenin özgün (Türkçe) metni — kayıt anahtarı ya da tür tanıma gibi mantıkta kullanılır.
   // Kullanıcı metni değiştirdiyse (ör. düzenlenebilir başlık) güncel değer döner.

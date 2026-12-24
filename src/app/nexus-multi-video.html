@@ -93,6 +93,12 @@
     var h = String((d && d.host) || '').replace(/^https?:\/\//, '').split('/')[0];
     return h || null;
   }
+  function nativeHttp() {
+    var c = window.Capacitor;
+    if (!c || !c.isNativePlatform || !c.isNativePlatform()) return null;
+    var p = c.Plugins && c.Plugins.CapacitorHttp;
+    return p && typeof p.request === 'function' ? p : null;
+  }
   function snapTick(idx, host) {
     var st = snapState[idx];
     if (!st || st.dead || st.busy) return;
@@ -133,8 +139,26 @@
           done(true);
         })
         .catch(function () { done(false); });
+    } else if (nativeHttp()) {
+      // Telefon: https sayfa http görseli yükleyemez; görüntü telefonun ağ yığınından çekilir.
+      // /mjpeg bitmeyen bir akıştır, tek istekte alınamaz.
+      if (path === '/mjpeg') { done(false); return; }
+      var settledN = false;
+      var finishN = function (ok) { if (settledN) return; settledN = true; clearTimeout(timerN); done(ok); };
+      var timerN = setTimeout(function () { finishN(false); }, 6000);
+      Promise.resolve(nativeHttp().request({ method: 'GET', url: url, responseType: 'blob', connectTimeout: 4000, readTimeout: 4000 }))
+        .then(function (r) {
+          if (settledN) return;
+          var data = r && typeof r.data === 'string' ? r.data : '';
+          var ct = String((r && r.headers && (r.headers['content-type'] || r.headers['Content-Type'])) || '');
+          var isJpeg = data.indexOf('/9j/') === 0;
+          if (!r || r.status !== 200 || !data || (!isJpeg && ct.indexOf('image') !== 0)) { finishN(false); return; }
+          img.setAttribute('src', 'data:' + (isJpeg ? 'image/jpeg' : ct) + ';base64,' + data.replace(/\s+/g, ''));
+          finishN(true);
+        })
+        .catch(function () { finishN(false); });
     } else {
-      // Web/Android: doğrudan img (CORS görsellere işlemez; ulaşılamayan kamera yüklemeyi kilitlemesin diye 4 sn zaman aşımı).
+      // Web: doğrudan img (CORS görsellere işlemez; ulaşılamayan kamera yüklemeyi kilitlemesin diye 4 sn zaman aşımı).
       var probe = new Image();
       var settled = false;
       var finish = function (ok) { if (settled) return; settled = true; clearTimeout(timer); done(ok); };
@@ -168,7 +192,7 @@
       '</div>' +
       '<div class="flex items-center justify-between px-3 py-2">' +
       '<span class="text-xs font-medium text-slate-500">' + esc(status) + (d.room ? ' · ' + esc(d.room) : '') + '</span>' +
-      '<span class="text-xs font-bold text-[#4C7DFF]">Ayarlar</span>' +
+      '<span class="nx-linkbtn text-xs">Ayarlar</span>' +
       '</div>' +
       '</a>';
   }).join('');

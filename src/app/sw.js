@@ -7,7 +7,7 @@
  *  - API/lambilgi (supabase, open-meteo, whop, workers): asla önbelleklenmez
  * Cihaz kontrolü yerel ağa gider; SW bu isteklere dokunmaz (aynı-origin değil).
  */
-var CACHE = 'nexus-shell-c5e7deb132ea'; // Sürüm elle yazılmaz: scripts/sync-www.mjs SHELL içeriğinin SHA-256'sını buraya damgalar (src/app ile www aynı damgayı taşır; bayat kabuk riski yok).
+var CACHE = 'nexus-shell-04faf2973c02'; // Sürüm elle yazılmaz: scripts/sync-www.mjs SHELL içeriğinin SHA-256'sını buraya damgalar (src/app ile www aynı damgayı taşır; bayat kabuk riski yok).
 var SHELL = [
   'css/tailwind.css', 'css/nexus-ui.css', 'css/nexus-controls.css', 'css/nexus-desktop.css', 'css/quick-scenes.css', 'quick-scenes.js',
   'fonts/inter/inter.css',
@@ -21,7 +21,12 @@ var SHELL = [
   'nexus-home.html', 'nexus-login.html', 'nexus-onboarding.html'
 ];
 
+// Telefon uygulaması (https://localhost): dosyalar pakette, önbellek güncellemeden sonra eski sürümü gösterir.
+// Orada bu çalışan kendini kaldırır; eski kurulumdan kalan sayfa bir kez yeniden yüklenir.
+var NATIVE = self.location.protocol === 'https:' && self.location.host === 'localhost';
+
 self.addEventListener('install', function (e) {
+  if (NATIVE) { e.waitUntil(self.skipWaiting()); return; }
   e.waitUntil(caches.open(CACHE).then(function (c) {
     // Kabuk tek tek eklenir; bir öğe yoksa kurulum patlamasın
     return Promise.allSettled(SHELL.map(function (f) { return c.add(f); }));
@@ -29,6 +34,18 @@ self.addEventListener('install', function (e) {
 });
 
 self.addEventListener('activate', function (e) {
+  if (NATIVE) {
+    e.waitUntil(caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+      .then(function () { return self.clients.matchAll({ type: 'window' }); })
+      .then(function (pages) {
+        return self.registration.unregister().then(function () {
+          pages.forEach(function (p) { p.navigate(p.url).catch(function () {}); });
+        });
+      }));
+    return;
+  }
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
@@ -38,7 +55,7 @@ var NEVER = /supabase|open-meteo|whop|workers\.dev|api\.github|geocoding/;
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
-  if (req.method !== 'GET') return;
+  if (NATIVE || req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; // yerel ağ/API trafiğine dokunma
   if (NEVER.test(url.pathname)) return;

@@ -218,27 +218,24 @@
         });
         if (modeSet && !done) {
           var modeTr = { home: "Evde", away: "Dışarıda", night: "Gece" }[modeSet];
-          summary = tr(
-            item.title + ": güvenlik modu " + modeTr + " yapıldı.",
-            item.title + ": security mode set to " + modeSet + ".",
-          );
+          summary = tr("{0}: güvenlik modu {1} yapıldı.", "{0}: security mode set to {1}.")
+            .split("{0}").join(item.title)
+            .split("{1}").join(tr(modeTr, modeSet));
         } else {
-          summary = tr(
-            item.title + ": " + done + " cihaz güncellendi.",
-            item.title + ": " + done + " device(s) updated.",
-          );
+          summary = tr("{0}: {1} cihaz güncellendi.", "{0}: {1} device(s) updated.")
+            .split("{0}").join(item.title)
+            .split("{1}").join(done);
         }
       } else {
         // Dürüst kayıt: eylem tanımlı değil; "çalıştı" sanılmasın
         summary = tr(
-          item.title +
-            " tetiklendi; tanımlı eylem yok (Senaryo Ayarları'ndan bir senaryo seçebilirsin).",
-          item.title + " triggered; no action defined (pick a scenario from Scenario Settings).",
-        );
+          "{0} tetiklendi; tanımlı eylem yok (Senaryo Ayarları'ndan bir senaryo seçebilirsin).",
+          "{0} triggered; no action defined (pick a scenario from Scenario Settings).",
+        ).split("{0}").join(item.title);
       }
       logEvent("automation", item.title, summary);
       markRun(item.id, { summary: summary });
-      toast(tr("Otomasyon: " + summary, "Automation: " + summary));
+      toast(tr("Otomasyon: {0}", "Automation: {0}").split("{0}").join(summary));
     });
   }
 
@@ -259,10 +256,7 @@
         });
       }
       var summary = changed
-        ? tr(
-            "Gece stratejisi: " + changed + " cihazın gücü kesildi.",
-            "Night strategy: " + changed + " device(s) powered off.",
-          )
+        ? tr("Gece stratejisi: {0} cihazın gücü kesildi.", "Night strategy: {0} device(s) powered off.").split("{0}").join(changed)
         : tr(
             "Gece stratejisi tetiklendi; seçili enerji cihazı yok.",
             "Night strategy triggered; no selected energy devices.",

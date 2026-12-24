@@ -611,7 +611,7 @@ window.NEXUS_LANG = {
     "Tapo: uygulamas\u0131ndan ayarlar \u2192 cihaz\u0131 kald\u0131r/s\u0131f\u0131rla; kamera ise SETUP d\u00fc\u011fmesi 5 sn.": "Tapo: iz aplikacije, Postavke \u2192 ukloni/resetuj ure\u0111aj; kamere koriste SETUP dugme 5 sekundi.", // EN: Tapo: from its app, Settings → remove/reset the device; cameras use the SETUP button for 5 s.
     "Cihaz\u0131 s\u0131f\u0131rlamak i\u00e7in \u00fcreticinin uygulamas\u0131ndaki Fabrika S\u0131f\u0131rlama ad\u0131m\u0131n\u0131 kullan.": "Za resetovanje ure\u0111aja, koristite korak Vra\u0107anje na fabri\u010dka pode\u0161avanja u aplikaciji proizvo\u0111a\u010da.", // EN: To reset the device, use the Factory Reset step in the manufacturer's app.
     "En az 8 karakter; harf + rakam kullan.": "Najmanje 8 znakova; koristite slova + brojeve.", // EN: At least 8 characters; use letters + digits.
-    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "Veoma slabo \u2014 koristite najmanje 8 karaktera. Slabo \u2014 dodajte slova + brojeve. Dovoljno \u2014 dodajte veliko slovo ili simbol. Dobro. Sna\u017ena lozinka. Dolazi uskoro (TOTP kodovi iz aplikacije) Provjera Dostupno sa cloud nalogom Prijavite se prvo sa svojim cloud nalogom. Nije mogu\u0107e u\u010ditati status Autentifikator kod je uklju\u010den Verifikacija u dva koraka zahtijeva cloud nalog. Unesite kod autentifikatora da ga isklju\u010dite. Skenirajte kod sa svojom autentifikatorskom aplikacijom, zatim unesite 6 cifara. Kod za postavljanje Ako ne mo\u017eete skenirati, upi\u0161ite ovaj klju\u010d u aplikaciju: Kod mora imati 6 cifara. Kod je neta\u010dan ili je istekao. Kod je neta\u010dan ili je istekao. Kodovi se ne poklapaju ako sat na va\u0161em telefonu nije automatski postavljen; prebacite ga na automatski i poku\u0161ajte sa osvje\u017eenim kodom. Kod nije mogao biti potvr\u0111en. Akcija nije mogla biti izvr\u0161ena.", // EN: Very weak — use at least 8 characters.
+    "\u00c7ok zay\u0131f \u2014 en az 8 karakter kullan.": "", // EN: Very weak — use at least 8 characters.
     "Zay\u0131f \u2014 harf + rakam ekle.": "Slaba \u2014 dodaj slova i brojeve.", // EN: Weak — add letters + digits.
     "Orta \u2014 b\u00fcy\u00fck harf veya simge ekle.": "Srednja \u2014 dodaj veliko slovo ili simbol.", // EN: Fair — add an uppercase letter or symbol.
     "\u0130yi.": "Dobra.", // EN: Good.
@@ -675,7 +675,7 @@ window.NEXUS_LANG = {
     "Hesab\u0131n ve verilerin silindi.": "Va\u0161 ra\u010dun i podaci su obrisani.", // EN: Your account and data were deleted.
     "Bu cihazdaki NEXUS verilerini silmek i\u00e7in Ayarlar \u2192 \u00c7\u0131k\u0131\u015f Yap yeterli; bulut hesab\u0131 yok.": "Da biste uklonili NEXUS podatke sa ovog ure\u0111aja, dovoljno je Pode\u0161avanja \u2192 Odjava; ne postoji oblak ra\u010dun.", // EN: To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.
     "Hesap silme fonksiyonu hen\u00fcz da\u011f\u0131t\u0131lmad\u0131. \u015eimdilik \u00e7\u0131k\u0131\u015f yapabilirsin.": "Brisanje ra\u010duna sa strane servera jo\u0161 nije implementirano. Za sada se mo\u017eete odjaviti.", // EN: The server-side account deletion isn't deployed yet. You can sign out for now.
-    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Uklju\u010dio/la sam Ne smetaj; nijedna obavijest vas ne\u0107e ometati. [AKCIJA: UKLJU\u010cI_NSD]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
+    "! Rahats\u0131z etme modunu a\u00e7t\u0131m, hi\u00e7bir bildirim seni rahats\u0131z etmeyecek. [ACTION: ENABLE_DND]": "! Uključio/la sam Ne smetaj; nijedna obavijest vas neće ometati. [ACTION: ENABLE_DND]", // EN: ! I turned on Do Not Disturb; no notifications will bother you. [ACTION: ENABLE_DND]
     "\" senaryosunu \u015fimdilik ana ekrandaki T\u0131kla ve \u00c7al\u0131\u015ft\u0131r kart\u0131ndan tek dokunu\u015fla \u00e7al\u0131\u015ft\u0131rabilirsin. NEXUS App Store'da yay\u0131nland\u0131\u011f\u0131nda bu ekrandan do\u011frudan Siri'ye ekleyebileceksin.": "\"scenarij se za sada mo\u017ee pokrenuti jednim dodirom sa kartice 'Dodirni za pokretanje' na po\u010detnom ekranu. Nakon \u0161to NEXUS bude dostupan u App Storeu, mo\u0107i \u0107ete ga dodati Siri direktno sa ovog ekrana.", // EN: " scenario can be run with one tap from the Tap to Run card on the home screen for now. Once NEXUS is on the App Store, you'll be able to add it to Siri directly from this screen.
     "\" ve t\u00fcm ayarlar\u0131 kal\u0131c\u0131 olarak silinecek. Emin misin?": "\" i sva njena pode\u0161avanja \u0107e biti trajno izbrisana. Jeste li sigurni?", // EN: " and all its settings will be deleted permanently. Are you sure?
     "%100 \u015earj \u2022 \u00c7\u00f6p kutusu bo\u015f": "100% napunjeno \u2022 Kanta prazna", // EN: 100% charged • Bin empty
@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "Otvori JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Uti\u010dnice, releji i sijalice sa open-source firmwareom", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Svijetla tema uklju\u010dena", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Preba\u010deno na svijetlu temu. [AKCIJA: UKLJU\u010cI_SVJETLOSNI_MOD]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Prebačeno na svijetlu temu. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "Uklju\u010deno \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "Uklju\u010deno \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "Uklju\u010deno \u00b7 Procenat zvuka %", // EN: On · Volume %
@@ -1178,7 +1178,7 @@ window.NEXUS_LANG = {
     "G\u00fcncellemeleri Kontrol Et": "Provjeri a\u017euriranja", // EN: Check for Updates
     "Yeniden Ba\u015flat ve Y\u00fckle": "Restartuj i instaliraj", // EN: Restart and Install
     "Cihazlar\u0131n durumu de\u011fi\u015fti\u011finde di\u011fer senaryolar\u0131 otomatik olarak tetikleyin.": "Automatski pokreni druge scenarije kada se status va\u0161ih ure\u0111aja promijeni.", // EN: Trigger other scenarios automatically when your devices' status changes.
-    "Cihazlar\u0131na dair i\u00e7g\u00f6r\u00fcler edin, stratejilerle otomatik tasarruf et.": "Dobijte uvid u va\u0161e ure\u0111aje i automatski \u0161tedite uz strategije. Mo\u017eete dodati va\u0161e ure\u0111aje putem automatskog skeniranja, QR koda, koda za postavljanje ili ru\u010dnog kataloga. Dobijte uvid u va\u0161e ure\u0111aje i savjete za energiju. Potvrdite ure\u0111aj. Odaberite ure\u0111aj. Uklonite ure\u0111aj. Za\u0161to moj ure\u0111aj pokazuje da je van mre\u017ee? Unesite IP adresu ure\u0111aja i NEXUS \u0107e odrediti koji protokol koristi. Provjerite Wi-Fi vezu ure\u0111aja i va\u0161 ruter. Ako problem i dalje postoji, uklonite ure\u0111aj i dodajte ga ponovo. Koraci: Ure\u0111aji > odaberite ure\u0111aj > Ukloni. Provjerite Wi-Fi vezu ure\u0111aja i va\u0161 ruter. Ako problem i dalje postoji, uklonite ure\u0111aj iz NEXUS aplikacije i dodajte ga ponovo. Ako se va\u0161 ure\u0111aj ne pojavljuje, koristite skeniranje QR koda ili kod za postavljanje. Mo\u017eete otvoriti stranicu pomo\u0107i za podr\u0161ku i upute.", // EN: Get insights about your devices and save automatically with strategies.
+    "Cihazlar\u0131na dair i\u00e7g\u00f6r\u00fcler edin, stratejilerle otomatik tasarruf et.": "", // EN: Get insights about your devices and save automatically with strategies.
     "Cihazlar\u0131n\u0131 otomatik tarama, QR kod, kurulum kodu ya da manuel katalog ile ekleyebilirsin.": "Ure\u0111aje mo\u017ee\u0161 dodati automatskim skeniranjem, QR kodom, kodom za postavljanje ili ru\u010dno iz kataloga.", // EN: You can add your devices with automatic scan, QR code, setup code or the manual catalog.
     "Cihazlar\u0131n\u0131za dair i\u00e7g\u00f6r\u00fcler edinin ve enerji ipu\u00e7lar\u0131 al\u0131n.": "Saznaj vi\u0161e o svojim ure\u0111ajima i dobij savjete o energiji.", // EN: Get insights about your devices and energy tips.
     "Cihaz\u0131 Do\u011frula": "Potvrdi ure\u0111aj", // EN: Verify Device
@@ -1383,7 +1383,7 @@ window.NEXUS_LANG = {
     "Evden \u00c7\u0131k\u0131\u015f\u0131 Tamamla": "Zavr\u0161etak odlaska iz ku\u0107e", // EN: Finish Leaving Home
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilit durumunu ve enerji ayarlar\u0131n\u0131 tek ekranda g\u00f6steren bir \u00e7\u0131k\u0131\u015f kontrol\u00fc uygulamas\u0131 olu\u015ftur. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme butonlar\u0131 ekle.": "Napravite aplikaciju za provjeru pri odlasku iz ku\u0107e koja prikazuje ure\u0111aje koji su uklju\u010deni, status zaklju\u010davanja i postavke energije na jednom ekranu. Dodajte tipke za brzo isklju\u010divanje i aktivaciju sigurnosti.", // EN: Create a leaving-home check app that shows devices left on, lock status and energy settings on one screen. Add quick shut-off and security activation buttons.
     "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ak\u0131\u015fta kontrol edin.": "Provjerite ure\u0111aje koji su uklju\u010deni, zaklju\u010davanja i status energije u jednom toku prilikom napu\u0161tanja ku\u0107e.", // EN: Check devices left on, locks and energy status in one flow when leaving home.
-    "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ekranda g\u00f6ster.": "Prika\u017ei ure\u0111aje koji su ostali upaljeni, status brave i energije na jednom ekranu prilikom napu\u0161tanja ku\u0107e. Pogledajte svjetla, uti\u010dnice, klima ure\u0111aje i sigurnosne postavke koje su ostale uklju\u010dene prije nego \u0161to napustite ku\u0107u, na jednom panelu. Sakupite brze korake za isklju\u010divanje i aktiviranje sigurnosti u jedan tok. Napravimo zavr\u0161ne provjere prije nego \u0161to odete. Automatski isklju\u010dite svjetla nakon napu\u0161tanja ku\u0107e. Automatski isklju\u010dite svjetla nakon \u0161to napustite ku\u0107u i uklju\u010dite ih kada se vratite. Automatski isklju\u010dite klima ure\u0111aj kada nema nikoga kod ku\u0107e i izbjegavajte nepotro\u0161nju energije. Automatski isklju\u010dite ure\u0111aje u re\u017eimu \u010dekanja u vremenu koje odaberete no\u0107u. Prilikom napu\u0161tanja ku\u0107e. Isklju\u010dite uti\u010dnicu kada napu\u0161tate ku\u0107u. Napu\u0161tam ku\u0107u. Kod ku\u0107e sam. Dobrodo\u0161li ku\u0107i. Kada stignete ku\u0107i ili kada odlazite.", // EN: Show devices left on, locks and energy status on one screen when leaving home.
+    "Evden \u00e7\u0131karken a\u00e7\u0131k cihazlar\u0131, kilitleri ve enerji durumunu tek ekranda g\u00f6ster.": "", // EN: Show devices left on, locks and energy status on one screen when leaving home.
     "Evden \u00e7\u0131kmadan \u00f6nce a\u00e7\u0131k kalan \u0131\u015f\u0131k, priz, klima ve g\u00fcvenlik ayarlar\u0131n\u0131 tek panelde g\u00f6r. H\u0131zl\u0131 kapatma ve g\u00fcvenlik aktif etme ad\u0131mlar\u0131n\u0131 tek ak\u0131\u015fa topla.": "Prije odlaska od ku\u0107e na jednoj plo\u010di pogledaj svjetla, uti\u010dnice, klima-ure\u0111aje i sigurnosne postavke koji su ostali uklju\u010deni. Brzo isklju\u010divanje i aktivaciju sigurnosti objedini u jedan tijek.", // EN: See lights, plugs, ACs and security settings left on before leaving home, on one panel. Gather quick shut-off and security activation steps into one flow.
     "Evden \u00e7\u0131kmadan \u00f6nce son kontrolleri yapal\u0131m.": "Obavimo zavr\u0161ne provjere prije nego \u0161to ode\u0161.", // EN: Let's do the final checks before you leave.
     "Evden \u00e7\u0131kt\u0131ktan sonra \u0131\u015f\u0131\u011f\u0131 otom...": "Automatski ugasi svjetla nakon izlas...", // EN: Turn off the lights automatically after leav...
@@ -1587,7 +1587,7 @@ window.NEXUS_LANG = {
     "Hareket sens\u00f6rleri": "Senzori pokreta", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Izgleda sjajno", // EN: Looking Great
     "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Sjajna ideja! Kreirao sam izvr\u0161iv smart scenario na osnovu va\u0161ih podataka i dodao ga na listu. Pogledajte ispod! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Sjajna ideja! Napravio sam novi pametni scenario na osnovu va\u0161ih detalja i dodao ga na karticu \"Dodirnite za pokretanje\". Pogledajte ispod! [AKCIJA: NAPRAVI_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Sjajna ideja! Napravio sam novi pametni scenario na osnovu vaših detalja i dodao ga na karticu \"Dodirnite za pokretanje\". Pogledajte ispod! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Precizna kuhinjska vaga", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Prijava gre\u0161ke", // EN: Bug Report
     "Hava": "Zrak", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Po\u010dni", // EN: Get Started
     "Hemen Ba\u015flat": "Po\u010dni sada", // EN: Start Now
     "Hemen devreye girsin": "Po\u010dni odmah", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Uklju\u010divanje tamne teme, sada lak\u0161e za o\u010di. [AKCIJA: UKLJU\u010cI_TAMNI_RE\u017dIM]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Uključivanje tamne teme, sada lakše za oči. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Jo\u0161 nije nahranjeno", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Jo\u0161 nema ure\u0111aja", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Jo\u0161 nisu dodani ure\u0111aji za osvjetljenje. Ovaj ekran se popunjava u\u017eivo kako dodajete ure\u0111aje.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -1988,7 +1988,7 @@ window.NEXUS_LANG = {
     "Mutfak, Salon, Hol": "Kuhinja, dnevni boravak, hodnik", // EN: Kitchen, Living Room, Hall
     "M\u00fckemmel": "Odli\u010dno", // EN: Excellent
     "M\u00fczik Ba\u015flat": "Pokreni muziku", // EN: Start Music
-    "M\u00fczik Servisi": "Muzik\u0430lna usluga", // EN: Music Service
+    "M\u00fczik Servisi": "Muzikalna usluga", // EN: Music Service
     "NEM": "VLAGA", // EN: HUMIDITY
     "NEXUS - AI Koruma": "NEXUS - AI za\u0161tita", // EN: NEXUS - AI Protection
     "NEXUS - Ak\u0131ll\u0131 Uygulama": "NEXUS - Pametna aplikacija", // EN: NEXUS - Smart App
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Radi na svim NEXUS ure\u0111ajima", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Svi kompatibilni ure\u0111aji", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Upravljajte svim svojim ure\u0111ajima s jednog mjesta, glasom ili pomo\u0107u automatskih scenarija.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Kreirajte pametnu plo\u010du za osvjetljenje koja kontrolira cijeli dom po sobama. Uklju\u010dite kontrole za uklju\u010divanje/isklju\u010divanje, svjetlinu i temperaturu boje za svaku sobu. Dodajte spremne procente i akcije uklju\u010di sve/isklju\u010di sve.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Kreirajte pametnu plo\u010du za osvjetljenje koja kontrolira cijeli dom po sobama. Uklju\u010dite kontrole za uklju\u010divanje/isklju\u010divanje, svjetlinu i temperaturu boje za svaku sobu. Dodajte spremne procente i akcije uklju\u010di sve/isklju\u010di sve.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "Sve za\u0161tite privatnosti su isklju\u010dene.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Sve kamere", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Sva vrata otvorena", // EN: All doors open
@@ -3293,12 +3293,12 @@ window.NEXUS_LANG = {
     "Attachment options": "Opcije za privitke", // EN: Attachment options
     "Ask my devices": "Pitaj moje ure\u0111aje", // EN: Ask my devices
     "What is the status of my devices?": "Koji je status mojih ure\u0111aja?", // EN: What is the status of my devices?
-    "[Image: ": "[Slika: Primio sam va\u0161u sliku, ali jo\u0161 ne mogu analizirati slike. Mo\u017eete me pitati o svojim ure\u0111ajima i aplikaciji putem teksta.]", // EN: [Image:
-    "I received your image but I can not analyse images yet. You can ask me about your devices and the app in text.": "Dobrodo\u0161li nazad,", // EN: I received your image but I can not analyse images yet. You can ask me about your devices and the app in text.
+    "[Image: ": "", // EN: [Image:
+    "I received your image but I can not analyse images yet. You can ask me about your devices and the app in text.": "", // EN: I received your image but I can not analyse images yet. You can ask me about your devices and the app in text.
     "Welcome back, ": "Odgovara ovoj strategiji", // EN: Welcome back,
     "Fits this strategy": "Povratne informacije", // EN: Fits this strategy
     "Feedback": "Ponovo online.", // EN: Feedback
-    "Back online.": "Off-line ste \u2014 ure\u0111aji nastavljaju raditi na va\u0161oj lokalnoj mre\u017ei.", // EN: Back online.
+    "Back online.": "", // EN: Back online.
     "You're offline \u2014 devices keep working on your local network.": "Ovaj ure\u0111aj mo\u017ee pristupiti lokalnoj mre\u017ei", // EN: You're offline — devices keep working on your local network.
     "This device can reach your local network": "Lokalna mre\u017ea ovdje nije dostupna", // EN: This device can reach your local network
     "The local network is not reachable here": "Lokalna mre\u017ea ovdje nije dostupna", // EN: The local network is not reachable here
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Dnevni reset", // EN: Daily reset
     "Monthly allowance used up; resets next month": "Mjese\u010dni limit iskori\u0161ten; resetuje se sljede\u0107eg mjeseca", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Dnevni limit iskori\u0161ten; resetuje se sutra", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Upravljaj", // EN: Manage
+    "Hesap Oluştur": "Kreiraj račun", // EN: Create Account
+    "Sahneler": "Scene", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "", // EN: Next payment of {0} will be charged on {1}.

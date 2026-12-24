@@ -951,7 +951,7 @@ window.NEXUS_LANG = {
     "A\u00e7\u0131k JSON API": "\u00c5pne JSON API", // EN: Open JSON API
     "A\u00e7\u0131k kaynak yaz\u0131l\u0131ml\u0131 priz, r\u00f6le ve ampuller": "Plugger, releer og p\u00e6rer med \u00e5pen kildekode-firmware", // EN: Plugs, relays and bulbs with open-source firmware
     "A\u00e7\u0131k tema aktif edildi": "Lystema sl\u00e5tt p\u00e5", // EN: Light theme turned on
-    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Byttet til lystemaet.[HANDLING: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
+    "A\u00e7\u0131k temaya ge\u00e7i\u015f yapt\u0131m. [ACTION: ENABLE_LIGHT_MODE]": "Byttet til lystemaet. [ACTION: ENABLE_LIGHT_MODE]", // EN: Switched to the light theme. [ACTION: ENABLE_LIGHT_MODE]
     "A\u00e7\u0131k \u00b7": "P\u00e5 \u00b7", // EN: On ·
     "A\u00e7\u0131k \u00b7 %": "P\u00e5 \u00b7 %", // EN: On · %
     "A\u00e7\u0131k \u00b7 Ses %": "P\u00e5 \u00b7 Volum %", // EN: On · Volume %
@@ -1586,8 +1586,8 @@ window.NEXUS_LANG = {
     "Hareket bildirimi kapal\u0131": "Bevegelsesvarsler av", // EN: Motion notifications off
     "Hareket sens\u00f6rleri": "Bevegelsessensorer", // EN: Motion sensors
     "Harika G\u00f6r\u00fcn\u00fcyor": "Ser flott ut", // EN: Looking Great
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Flott id\u00e9!Jeg har bygget et kj\u00f8rbart smart scenario fra detaljene dine og lagt det til listen.Ta en titt nedenfor![HANDLING: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
-    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Flott id\u00e9!Jeg har bygget et nytt smart scenario fra detaljene dine og lagt det til i kategorien \"Trykk for \u00e5 kj\u00f8re\".Ta en titt nedenfor![HANDLING: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re uygulanabilir bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve ilgili listeye ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Flott idé!Jeg har bygget et kjørbart smart scenario fra detaljene dine og lagt det til listen.Ta en titt nedenfor! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a runnable smart scenario from your details and added it to the list. Take a look below! [ACTION: CREATE_SCENARIO]
+    "Harika bir fikir! \u0130stedi\u011fin detaylara g\u00f6re yeni bir ak\u0131ll\u0131 senaryo kurgulad\u0131m ve hemen \"T\u0131kla ve \u00c7al\u0131\u015ft\u0131r\" sekmesine ekledim. A\u015fa\u011f\u0131dan hemen g\u00f6z atabilirsin! [ACTION: CREATE_SCENARIO]": "Flott idé!Jeg har bygget et nytt smart scenario fra detaljene dine og lagt det til i kategorien \"Trykk for å kjøre\".Ta en titt nedenfor! [ACTION: CREATE_SCENARIO]", // EN: Great idea! I've built a new smart scenario from your details and added it to the "Tap to Run" tab. Take a look below! [ACTION: CREATE_SCENARIO]
     "Hassas Mutfak Terazisi": "Presisjon kj\u00f8kkenvekt", // EN: Precision Kitchen Scale
     "Hata Bildirimi": "Feilrapport", // EN: Bug Report
     "Hava": "Luft", // EN: Air
@@ -1621,7 +1621,7 @@ window.NEXUS_LANG = {
     "Hemen Ba\u015fla": "Kom i gang", // EN: Get Started
     "Hemen Ba\u015flat": "Start n\u00e5", // EN: Start Now
     "Hemen devreye girsin": "Start umiddelbart", // EN: Start immediately
-    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Sl\u00e5r p\u00e5 det m\u00f8rke temaet n\u00e5, lettere for \u00f8ynene dine.[HANDLING: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
+    "Hemen karanl\u0131k temay\u0131 aktif ediyorum, g\u00f6zlerin art\u0131k daha rahat edecek. [ACTION: ENABLE_DARK_MODE]": "Slår på det mørke temaet nå, lettere for øynene dine. [ACTION: ENABLE_DARK_MODE]", // EN: Turning on the dark theme now, easier on your eyes. [ACTION: ENABLE_DARK_MODE]
     "Hen\u00fcz beslenmedi": "Ikke matet enn\u00e5", // EN: Not fed yet
     "Hen\u00fcz cihaz yok": "Ingen enheter enn\u00e5", // EN: No devices yet
     "Hen\u00fcz eklenmi\u015f ayd\u0131nlatma cihaz\u0131 yok. Cihaz ekledik\u00e7e bu ekran canl\u0131 dolacak.": "Ingen belysningsenheter lagt til enn\u00e5.Denne skjermen fylles ut n\u00e5r du legger til enheter.", // EN: No lighting devices added yet. This screen fills in live as you add devices.
@@ -2484,7 +2484,7 @@ window.NEXUS_LANG = {
     "T\u00fcm NEXUS cihazlar\u0131nda \u00e7al\u0131\u015f\u0131r": "Fungerer p\u00e5 alle NEXUS-enheter", // EN: Works on all NEXUS devices
     "T\u00fcm Uyumlu Cihazlar": "Alle kompatible enheter", // EN: All Compatible Devices
     "T\u00fcm cihazlar\u0131n\u0131z\u0131 tek bir merkezden, sesinizle veya otomatik senaryolarla y\u00f6netin.": "Administrer alle enhetene dine fra ett sted, med stemmen din eller med automatiske scenarier.", // EN: Manage all your devices from one place, with your voice or with automatic scenarios.
-    "T\u00fcm evi oda bazl\u0131 kontrol eden bir ak\u0131ll\u0131 \u0131\u015f\u0131k paneli olu\u015ftur. Her oda i\u00e7in ac/kapat, parlakl\u0131k ve renk s\u0131cakl\u0131\u011f\u0131 kontrolleri olsun. Hemen kullan\u0131labilecek h\u0131zl\u0131 yuzdeler ve tumunu ac/tumunu kapat aksiyonlar\u0131 ekle.": "Lag et smart lyspanel som styrer hele hjemmet rom for rom.Inkluder p\u00e5/av, lysstyrke og fargetemperaturkontroller for hvert rom.Legg til klare til bruk raske prosenter og alle av/p\u00e5-handlinger.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
+    "Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.": "Lag et smart lyspanel som styrer hele hjemmet rom for rom.Inkluder p\u00e5/av, lysstyrke og fargetemperaturkontroller for hvert rom.Legg til klare til bruk raske prosenter og alle av/p\u00e5-handlinger.", // EN: Create a smart lighting panel that controls the whole home room by room. Include on/off, brightness and color temperature controls for each room. Add ready-to-use quick percentages and all on/all off actions.
     "T\u00fcm gizlilik korumalar\u0131 kapal\u0131.": "All personvern er av.", // EN: All privacy protections are off.
     "T\u00fcm kameralar": "Alle kameraer", // EN: All cameras
     "T\u00fcm kap\u0131lar a\u00e7\u0131k": "Alle d\u00f8rer \u00e5pnes", // EN: All doors open
@@ -3373,6 +3373,9 @@ window.NEXUS_LANG = {
     "Daily reset": "Daglig tilbakestilling", // EN: Daily reset
     "Monthly allowance used up; resets next month": "M\u00e5nedlig godtgj\u00f8relse brukt opp;tilbakestilles neste m\u00e5ned", // EN: Monthly allowance used up; resets next month
     "Daily allowance used up; resets tomorrow": "Dagpenger brukt opp;tilbakestilles i morgen", // EN: Daily allowance used up; resets tomorrow
+    "Yönet": "Administrer", // EN: Manage
+    "Hesap Oluştur": "Opprett konto", // EN: Create Account
+    "Sahneler": "Scener", // EN: Scenes
   },
   slots: {
     "Sonraki \u00f6deme {0} tutar\u0131nda {1} tarihinde al\u0131nacak.": "Neste betaling p\u00e5 {0} vil bli belastet {1}.", // EN: Next payment of {0} will be charged on {1}.
