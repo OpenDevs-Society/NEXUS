@@ -1,7 +1,7 @@
 {
   "name": "nexus-desktop",
   "productName": "NEXUS",
-  "version": "1.0.74",
+  "version": "1.0.75",
   "description": "NEXUS — smart home assistant for your desktop",
   "homepage": "https://nexus-smarthome.pages.dev",
   "main": "main.cjs",

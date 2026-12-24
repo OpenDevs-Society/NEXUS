@@ -2,6 +2,12 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.75
+
+### 🐛 Fixed
+- app: lighting screen counts and marks only the lights that are really on
+- app: unreachable devices look greyed out in the card picker
+
 ## v1.0.74
 
 ### 🐛 Fixed

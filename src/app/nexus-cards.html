@@ -244,7 +244,7 @@
           return;
         }
         list.innerHTML = filteredDevices.map(device => {
-          const isOffline = device.state === 'Bağlantı Yok';
+          const isOffline = device.state === 'Ulaşılamıyor' || device.state === 'Çevrimdışı';
           const accent = isOffline ? { wrap: 'bg-slate-100 text-slate-400' } : (window.getDeviceAccent ? window.getDeviceAccent(device) : {wrap: 'bg-slate-100 text-slate-600'});
           const svg = window.getDeviceIconSvg ? window.getDeviceIconSvg(device.type, isOffline) : '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"></path></svg>';
           return renderRow({
