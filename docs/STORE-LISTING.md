@@ -130,6 +130,8 @@ esphome
 • Translations: misplaced and garbled labels fixed, many more screens translated
 • Buttons that had nothing to act on are now hidden
 • Store version: updates and start with Windows are handled by Windows
+• Damaged device pictures repaired
+• Night preparation and summary pages now show your devices on the first open
 ```
 
 ---
@@ -215,4 +217,6 @@ esphome
 • Çeviriler: kaymış ve bozuk yazılar düzeltildi, çok daha fazla ekran çevrildi
 • Yapacak bir şeyi olmayan düğmeler artık gizli
 • Mağaza sürümünde güncellemeleri ve açılışta başlatmayı Windows yönetiyor
+• Bozuk görünen cihaz resimleri onarıldı
+• Gece hazırlığı ve özet sayfaları cihazlarınızı ilk açılışta gösteriyor
 ```
