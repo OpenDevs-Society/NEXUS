@@ -1,7 +1,7 @@
 # CSP Migration (`unsafe-inline` Borcu)
 
 Durum: 2026-12-25. Tüm uygulama ekranlarında `script-src 'unsafe-inline'` kaldırıldı.
-`style-src 'unsafe-inline'` hâlâ gereklidir: 66 ekranın kaynak HTML'inde toplam
+`style-src 'unsafe-inline'` hâlâ gereklidir: 66 ekranın 32'sindeki kaynak HTML'de toplam
 109 `style=` özniteliği vardır; JavaScript'in `.style` ile oluşturduğu dinamik stiller
 bu sayıya dâhil değildir. Stil politikasını kaldırmak, bu statik ve dinamik stiller
 önce sınıf/harici CSS kurallarına taşınmadan güvenli değildir.
