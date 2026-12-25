@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>NEXUS — Keşfet</title>
 <!-- Include Tailwind CSS v3 -->
@@ -40,7 +40,7 @@
 <!-- BEGIN: Header -->
 <header class="flex items-center justify-between px-5 pt-12 pb-4">
 <!-- Home Selector -->
-<button onclick="toggleHomeSelector()" class="flex items-center gap-2 py-1 pr-2 text-[#4C7DFF] active:scale-95 transition-transform" data-purpose="home-selector">
+<button class="flex items-center gap-2 py-1 pr-2 text-[#4C7DFF] active:scale-95 transition-transform" data-purpose="home-selector">
   <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
   <span class="max-w-[8rem] truncate text-lg font-bold tracking-tight leading-none text-slate-900 dark:text-white" data-bind="householdName">Evim</span>
   <svg class="w-4 h-4 flex-shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
@@ -55,7 +55,7 @@
 </a>
 </div>
 </header>
-<script>if (window.nxHydrateEarly) window.nxHydrateEarly();</script>
+<script src="nexus-discover-hydrate.js"></script>
 <!-- END: Header -->
 <!-- BEGIN: Main Features List -->
 <main class="flex-1 px-5 space-y-4 pb-24 overflow-y-auto" style="padding-bottom: max(8rem, calc(env(safe-area-inset-bottom) + 84px))">
@@ -371,27 +371,20 @@
 </nav>
 <!-- END: Bottom Navigation -->
 <script src="js/lucide.js"></script>
-<script>
-lucide.createIcons();
-// Ev adını gerçek veriden (nexusHousehold) senkronize et
-(function () {
-  var name = typeof window.getPrimaryHouseholdName === 'function' ? window.getPrimaryHouseholdName() : 'Evim';
-  document.querySelectorAll('[data-bind="householdName"]').forEach(function (el) { el.textContent = name; });
-})();
-</script>
+<script src="nexus-discover-icons.js"></script>
 <!-- Home Selector Modal -->
-<div id="home-selector-backdrop" class="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none" onclick="toggleHomeSelector()"></div>
+<div id="home-selector-backdrop" class="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none"></div>
 <div id="home-selector-modal" class="fixed inset-x-0 top-0 z-[70] bg-white rounded-b-[2rem] shadow-2xl border-b border-slate-100 flex flex-col transform transition-transform duration-300 -translate-y-full">
   <div class="px-5 pt-12 pb-4 border-b border-slate-50 bg-slate-50/50 flex justify-between items-center">
     <div id="home-selector-handle" class="absolute left-1/2 top-3 h-1.5 w-14 -translate-x-1/2 rounded-full bg-slate-200"></div>
     <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ev Seçimi</h3>
-    <button aria-label="Ev seçiciyi kapat" onclick="toggleHomeSelector()" class="p-2 -mr-2 text-slate-400 hover:text-slate-600 rounded-full">
+    <button aria-label="Ev seçiciyi kapat" id="home-selector-close" class="p-2 -mr-2 text-slate-400 hover:text-slate-600 rounded-full">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
     </button>
   </div>
   <div class="p-4 flex flex-col gap-2">
     <!-- Active Home -->
-    <button onclick="toggleHomeSelector()" class="flex items-center gap-3 p-4 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] text-left w-full transition-transform active:scale-[0.98]">
+    <button type="button" id="home-selector-active" class="flex items-center gap-3 p-4 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] text-left w-full transition-transform active:scale-[0.98]">
       <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
       <span class="font-bold text-base flex-grow" data-bind="householdName">Evim</span>
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
@@ -405,155 +398,6 @@ lucide.createIcons();
   </div>
 </div>
 
-<script>
-function toggleHomeSelector() {
-  const modal = document.getElementById('home-selector-modal');
-  const backdrop = document.getElementById('home-selector-backdrop');
-
-  // If it's currently hidden (-translate-y-full)
-  if (modal.classList.contains('-translate-y-full')) {
-    // Show it
-    modal.classList.remove('-translate-y-full');
-    modal.classList.add('translate-y-0');
-
-    backdrop.classList.remove('opacity-0', 'pointer-events-none');
-    backdrop.classList.add('opacity-100', 'pointer-events-auto');
-  } else {
-    // Hide it
-    modal.classList.remove('translate-y-0');
-    modal.classList.add('-translate-y-full');
-
-    backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-    backdrop.classList.add('opacity-0', 'pointer-events-none');
-  }
-}
-
-if (window.NexusSheetGestures) {
-  window.NexusSheetGestures.bindTopSheet({
-    sheetId: 'home-selector-modal',
-    handleId: 'home-selector-handle',
-    backdropId: 'home-selector-backdrop',
-    isOpen: function () { return document.getElementById('home-selector-modal').classList.contains('translate-y-0'); },
-    close: toggleHomeSelector
-  });
-}
-
-(function () {
-  var bar = document.getElementById('discover-jump');
-  if (!bar) return;
-  bar.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('button[data-jump]') : null;
-    if (!btn) return;
-    var target = document.querySelector(btn.getAttribute('data-jump'));
-    if (!target) return;
-    bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-    if (typeof target.scrollIntoView === 'function') {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    if (bar.scrollWidth > bar.clientWidth && typeof bar.scrollTo === 'function') {
-      bar.scrollTo({
-        left: Math.max(0, btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2),
-        behavior: 'smooth'
-      });
-    }
-  });
-})();
-
-(function () {
-  var input = document.getElementById('discover-search');
-  var clearBtn = document.getElementById('discover-search-clear');
-  var emptyMsg = document.getElementById('discover-search-empty');
-  if (!input) return;
-  function norm(s) { return String(s || '').toLocaleLowerCase('tr').trim(); }
-  function apply() {
-    var q = norm(input.value);
-    if (clearBtn) {
-      clearBtn.classList.toggle('hidden', !q);
-      clearBtn.classList.toggle('flex', !!q);
-    }
-    var totalShown = 0;
-    document.querySelectorAll('.nx-disc-row').forEach(function (row) {
-      var shown = 0;
-      row.querySelectorAll(':scope > a').forEach(function (card) {
-        var hit = !q || norm(card.textContent).indexOf(q) !== -1;
-        card.classList.toggle('hidden', !hit);
-        if (hit) shown++;
-      });
-      var heading = row.previousElementSibling;
-      row.classList.toggle('hidden', shown === 0);
-      if (heading && heading.tagName === 'H3') heading.classList.toggle('hidden', shown === 0);
-      totalShown += shown;
-    });
-    if (emptyMsg) emptyMsg.classList.toggle('hidden', totalShown > 0);
-    document.querySelectorAll('.nx-disc-row').forEach(function (row) {
-      if (row._nxUpdateDiscDots) row._nxUpdateDiscDots();
-    });
-  }
-  input.addEventListener('input', apply);
-  if (clearBtn) {
-    clearBtn.addEventListener('click', function () {
-      input.value = '';
-      apply();
-      input.focus();
-    });
-  }
-})();
-
-// Telefonda Discover kartları gerçek bir carousel olarak çalışır: tam genişlik,
-// scroll-snap ve dokunulabilir sayfa göstergesi. Masaüstü/tablet gridlerine dokunmaz.
-(function () {
-  function visibleCards(row) {
-    return Array.prototype.filter.call(row.querySelectorAll(':scope > a'), function (card) {
-      return !card.classList.contains('hidden');
-    });
-  }
-  function init() {
-    document.querySelectorAll('.nx-disc-row').forEach(function (row) {
-      if (row._nxDiscDotsReady) return;
-      row._nxDiscDotsReady = true;
-      var dots = document.createElement('div');
-      dots.className = 'nx-disc-dots';
-      dots.setAttribute('aria-label', 'Kart sayfaları');
-      row.parentNode.insertBefore(dots, row.nextSibling);
-      function update() {
-        var cards = visibleCards(row);
-        var index = 0;
-        if (cards.length) {
-          var rowLeft = row.getBoundingClientRect().left;
-          var best = Infinity;
-          cards.forEach(function (card, i) {
-            var distance = Math.abs(card.getBoundingClientRect().left - rowLeft);
-            if (distance < best) { best = distance; index = i; }
-          });
-        }
-        if (row._nxDiscIndex === index && row._nxDiscCount === cards.length && dots.childElementCount === cards.length) return;
-        row._nxDiscIndex = index;
-        row._nxDiscCount = cards.length;
-        dots.innerHTML = '';
-        dots.style.display = cards.length < 2 ? 'none' : '';
-        cards.forEach(function (card, i) {
-          var button = document.createElement('button');
-          button.type = 'button';
-          button.className = i === index ? 'is-active' : '';
-          button.setAttribute('aria-label', (i + 1) + '. kart');
-          button.setAttribute('aria-pressed', i === index ? 'true' : 'false');
-          button.addEventListener('click', function () {
-            var left = row.scrollLeft + card.getBoundingClientRect().left - row.getBoundingClientRect().left;
-            if (typeof row.scrollTo === 'function') row.scrollTo({ left: left, behavior: 'smooth' });
-            else row.scrollLeft = left;
-          });
-          dots.appendChild(button);
-        });
-      }
-      row._nxUpdateDiscDots = update;
-      row.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
+<script src="nexus-discover-page.js"></script>
 </body></html>
 

@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,24 +16,7 @@
   <!-- Lucide Icons -->
 
 <!-- Custom Tailwind Configuration (NEXUS brand colors, same as DND page) -->
-<script>
-    window.tailwind = window.tailwind || {};
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'nexus-purple': '#4C7DFF',
-            'nexus-cyan': '#22D3EE',
-            'nexus-bg': '#F8F7FC',
-            'nexus-border': '#F1F1F4',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    }
-  </script>
+
 <!-- NOTE: Yeni özellik/sayfa eklerken bu dosyadaki NEXUS tasarım sistemine (renk, font, kart stili) uyulmalı -->
 <style data-purpose="custom-styling">
     body {
@@ -102,9 +85,9 @@
 <body class="flex flex-col min-h-screen text-slate-900">
 <!-- BEGIN: Header (İptal / Kaydet) -->
 <header class="flex justify-between items-center px-5 pt-14 pb-4" data-purpose="header-nav">
-<a class="nx-linkbtn nx-linkbtn--quiet nx-tap" href="javascript:void(0)" onclick="cancelSchedule()">İptal</a>
+<a class="nx-linkbtn nx-linkbtn--quiet nx-tap" href="#" data-program-action="cancel">İptal</a>
 <h1 class="text-lg font-bold tracking-tight">Program Ekle</h1>
-<button class="nx-linkbtn nx-tap" onclick="saveSchedule()">Kaydet</button>
+<button class="nx-linkbtn nx-tap" data-program-action="save">Kaydet</button>
 </header>
 <!-- END: Header -->
 <!-- BEGIN: Page Title (non-AI feature: plain NEXUS branding) -->
@@ -154,7 +137,7 @@
 <!-- BEGIN: Settings Card -->
 <section class="bg-white rounded-2xl overflow-hidden shadow-sm" data-purpose="settings-card">
 <!-- Cihazlar Row -->
-<button class="w-full flex items-center px-4 py-4 active:bg-slate-50 transition-colors text-left" onclick="openSheet('devices')">
+<button class="w-full flex items-center px-4 py-4 active:bg-slate-50 transition-colors text-left" data-program-action="open-devices">
 <div class="w-10 flex justify-center">
 <i class="w-6 h-6 text-slate-800 stroke-[1.5]" data-lucide="lightbulb"></i>
 </div>
@@ -164,7 +147,7 @@
 </button>
 <div class="ml-14 border-t border-slate-100"></div>
 <!-- Tekrarla Row -->
-<button class="w-full flex items-center px-4 py-4 active:bg-slate-50 transition-colors text-left" onclick="openSheet('repeat')">
+<button class="w-full flex items-center px-4 py-4 active:bg-slate-50 transition-colors text-left" data-program-action="open-repeat">
 <div class="w-10 flex justify-center">
 <i class="w-6 h-6 text-slate-800 stroke-[1.5]" data-lucide="repeat"></i>
 </div>
@@ -186,13 +169,13 @@
 </main>
 <!-- END: Main Content -->
 <!-- BEGIN: Sheet backdrop -->
-<div class="fixed inset-0 bg-black/40 z-40 hidden" id="sheet-backdrop" onclick="closeSheets()"></div>
+<div class="fixed inset-0 bg-black/40 z-40 hidden" id="sheet-backdrop" data-program-action="close-sheets"></div>
 <!-- BEGIN: Devices Sheet -->
 <div class="sheet nx-full fixed bottom-0 inset-x-0 bg-white z-50" data-purpose="devices-sheet" id="sheet-devices" role="dialog" aria-modal="true" aria-labelledby="devices-sheet-title">
-<div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" onclick="closeSheets()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="devices-sheet-title">Cihaz Seç</h2></div>
+<div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" data-program-action="close-sheets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="devices-sheet-title">Cihaz Seç</h2></div>
 <p class="nx-full-lead">Hangi cihazlar sessize alınsın?</p>
 <div class="nx-full-card" id="program-devices-list"></div>
-<div class="nx-full-foot"><button class="w-full bg-nexus-purple text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" onclick="confirmDevices()">Tamam</button></div>
+<div class="nx-full-foot"><button class="w-full bg-nexus-purple text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" data-program-action="confirm-devices">Tamam</button></div>
 </div>
 <!-- END: Devices Sheet -->
 <!-- BEGIN: Repeat Sheet -->
@@ -200,195 +183,24 @@
 <div class="nx-sheet-head mb-4"><span class="nx-sheet-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><h3>Hangi günler tekrarlansın?</h3></div>
 <!-- Quick options -->
 <div class="flex gap-2 mb-5" data-purpose="quick-repeat">
-<button class="quick-btn flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600" onclick="quickRepeat([0,1,2,3,4,5,6])">Her Gün</button>
-<button class="quick-btn flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600" onclick="quickRepeat([0,1,2,3,4])">Hafta içi</button>
-<button class="quick-btn flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600" onclick="quickRepeat([5,6])">Hafta sonu</button>
+<button class="quick-btn flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600" data-program-action="quick-repeat" data-days="0,1,2,3,4,5,6">Her Gün</button>
+<button class="quick-btn flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600" data-program-action="quick-repeat" data-days="0,1,2,3,4">Hafta içi</button>
+<button class="quick-btn flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600" data-program-action="quick-repeat" data-days="5,6">Hafta sonu</button>
 </div>
 <!-- Day pills -->
 <div class="flex justify-between mb-5" id="day-pills">
-<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" onclick="toggleDay(this)">Pt</button>
-<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" onclick="toggleDay(this)">Sa</button>
-<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" onclick="toggleDay(this)">Ça</button>
-<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" onclick="toggleDay(this)">Pe</button>
-<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" onclick="toggleDay(this)">Cu</button>
-<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" onclick="toggleDay(this)">Ct</button>
-<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" onclick="toggleDay(this)">Pz</button>
+<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" type="button" data-program-action="toggle-day">Pt</button>
+<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" type="button" data-program-action="toggle-day">Sa</button>
+<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" type="button" data-program-action="toggle-day">Ça</button>
+<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" type="button" data-program-action="toggle-day">Pe</button>
+<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" type="button" data-program-action="toggle-day">Cu</button>
+<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" type="button" data-program-action="toggle-day">Ct</button>
+<button class="day-pill w-10 h-10 rounded-full text-sm font-bold" type="button" data-program-action="toggle-day">Pz</button>
 </div>
-<button class="w-full bg-nexus-purple text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" onclick="confirmRepeat()">Tamam</button>
+<button class="w-full bg-nexus-purple text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" data-program-action="confirm-repeat">Tamam</button>
 </div>
 <!-- END: Repeat Sheet -->
 <script src="js/lucide.js"></script>
-<script data-purpose="schedule-interactions">
-    lucide.createIcons();
-
-    /* ---------- Functional scroll-snap time wheels ---------- */
-    function buildWheel(el, max, step) {
-      // 2 empty slots at each end so first/last values can reach center
-      var html = '<div class="wheel-item"></div><div class="wheel-item"></div>';
-      for (var v = 0; v < max; v += step) {
-        html += '<div class="wheel-item" data-value="' + v + '">' + String(v).padStart(2, '0') + '</div>';
-      }
-      html += '<div class="wheel-item"></div><div class="wheel-item"></div>';
-      el.innerHTML = html;
-      // Highlight whichever item sits in the center band while scrolling
-      el.addEventListener('scroll', function () { highlight(el); });
-      // Jump to the default value
-      var def = parseInt(el.dataset.default, 10);
-      el.scrollTop = (def / step) * 40;
-      highlight(el);
-    }
-    function highlight(el) {
-      var idx = Math.round(el.scrollTop / 40) + 2; // +2 for leading empty slots
-      el.querySelectorAll('.wheel-item').forEach(function (it, i) {
-        it.classList.toggle('selected', i === idx);
-      });
-    }
-    function wheelValue(el) {
-      var sel = el.querySelector('.wheel-item.selected');
-      return sel ? sel.dataset.value : el.dataset.default;
-    }
-    buildWheel(document.getElementById('wheel-sh'), 24, 1);
-    buildWheel(document.getElementById('wheel-sm'), 60, 5);
-    buildWheel(document.getElementById('wheel-eh'), 24, 1);
-    buildWheel(document.getElementById('wheel-em'), 60, 5);
-
-    /* ---------- input type=time yedeği: tekerleklerle iki yönlü eşleme ---------- */
-    (function () {
-      var pairs = [
-        { input: document.getElementById('time-start'), h: document.getElementById('wheel-sh'), m: document.getElementById('wheel-sm') },
-        { input: document.getElementById('time-end'), h: document.getElementById('wheel-eh'), m: document.getElementById('wheel-em') }
-      ];
-      function pad(v) { return String(v).padStart(2, '0'); }
-      pairs.forEach(function (p) {
-        if (!p.input || !p.h || !p.m) return;
-        function fromWheels() { p.input.value = pad(wheelValue(p.h)) + ':' + pad(wheelValue(p.m)); }
-        fromWheels();
-        var t = 0;
-        [p.h, p.m].forEach(function (w) {
-          w.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(fromWheels, 120); });
-        });
-        p.input.addEventListener('change', function () {
-          var m = /^(\d{1,2}):(\d{2})/.exec(p.input.value || '');
-          if (!m) return;
-          var hh = Math.min(23, parseInt(m[1], 10));
-          var mm = Math.min(55, Math.round(parseInt(m[2], 10) / 5) * 5);
-          p.h.scrollTop = hh * 40; highlight(p.h);
-          p.m.scrollTop = (mm / 5) * 40; highlight(p.m);
-          fromWheels();
-        });
-      });
-    })();
-
-    // Initialize day pills styling
-    quickRepeat([0, 1, 2, 3, 4]);
-
-    /* ---------- Device list from storage ---------- */
-    function populateProgramDevices() {
-      var container = document.getElementById('program-devices-list');
-      if (!container) return;
-
-      var devices = [];
-      try { devices = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]'); } catch(e) {}
-
-      if (!devices.length) {
-        container.innerHTML = '<div class="py-4 text-center text-sm text-slate-400 font-medium">Henüz eşleştirilmiş cihaz yok.</div>' +
-          '<a href="nexus-pair.html" class="nx-linkbtn nx-linkbtn--center text-sm mb-2">Cihaz ekle</a>';
-        return;
-      }
-
-      container.innerHTML = devices.map(function(d, i) {
-        // Ana sayfa kartıyla aynı görsel kimlik: seçim satırında cihazın ürün görseli
-        var thumb = window.NX
-          ? '<img src="' + NX.imageUrl(d) + '" alt="" class="w-9 h-9 object-contain shrink-0" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'
-          : '';
-        return '<label class="flex items-center gap-3 py-3 border-b border-slate-100 last:border-0 cursor-pointer">' +
-          '<input type="checkbox" class="rounded dev-item" data-device-index="' + i + '">' +
-          thumb +
-          '<span class="font-medium text-slate-900">' + (d.name || 'Cihaz ' + (i + 1)) + '</span>' +
-          '</label>';
-      }).join('');
-    }
-
-    /* ---------- Bottom sheets ---------- */
-    function openSheet(name) {
-      document.getElementById('sheet-backdrop').classList.remove('hidden');
-      document.getElementById('sheet-' + name).classList.add('open');
-      if (name === 'devices') populateProgramDevices();
-    }
-    function closeSheets() {
-      document.getElementById('sheet-backdrop').classList.add('hidden');
-      document.querySelectorAll('.sheet').forEach(function (s) { s.classList.remove('open'); });
-    }
-
-    /* ---------- Devices selection ---------- */
-    function devicesLabel() {
-      var checked = document.querySelectorAll('.dev-item:checked');
-      var all = document.querySelectorAll('.dev-item');
-      if (all.length === 0) return 'Tüm Cihazlar';
-      if (checked.length === all.length) return 'Tüm Cihazlar';
-      if (checked.length === 0) return 'Cihaz yok';
-      return checked.length + ' Cihaz';
-    }
-    function confirmDevices() {
-      document.getElementById('devices-value').textContent = devicesLabel();
-      closeSheets();
-    }
-
-    /* ---------- Repeat selection ---------- */
-    var dayNames = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
-    function pills() { return document.querySelectorAll('#day-pills .day-pill'); }
-    function paintPills() {
-      pills().forEach(function (p) {
-        var on = p.classList.contains('on');
-        p.classList.toggle('bg-nexus-purple', on);
-        p.classList.toggle('text-white', on);
-        p.classList.toggle('bg-slate-100', !on);
-        p.classList.toggle('text-slate-500', !on);
-      });
-    }
-    function toggleDay(pill) { pill.classList.toggle('on'); paintPills(); }
-    function quickRepeat(indexes) {
-      pills().forEach(function (p, i) { p.classList.toggle('on', indexes.indexOf(i) !== -1); });
-      paintPills();
-    }
-    function repeatLabel() {
-      var on = [];
-      pills().forEach(function (p, i) { if (p.classList.contains('on')) on.push(i); });
-      if (on.length === 7) return 'Her Gün';
-      if (on.join() === '0,1,2,3,4') return 'Hafta içi';
-      if (on.join() === '5,6') return 'Hafta sonu';
-      if (on.length === 0) return 'Bir kez';
-      return on.map(function (i) { return dayNames[i]; }).join(', ');
-    }
-    function confirmRepeat() {
-      document.getElementById('repeat-value').textContent = repeatLabel();
-      closeSheets();
-    }
-    // Default selection: weekdays (matches the "Hafta içi" label)
-    quickRepeat([0, 1, 2, 3, 4]);
-
-    /* ---------- Save: sync the schedule to the DND page via localStorage ---------- */
-    function saveSchedule() {
-      if (typeof nexusSetItem !== 'function') return;
-      var schedule = {
-        start: String(wheelValue(document.getElementById('wheel-sh'))).padStart(2, '0') + ':' + String(wheelValue(document.getElementById('wheel-sm'))).padStart(2, '0'),
-        end: String(wheelValue(document.getElementById('wheel-eh'))).padStart(2, '0') + ':' + String(wheelValue(document.getElementById('wheel-em'))).padStart(2, '0'),
-        devices: devicesLabel(),
-        repeat: repeatLabel()
-      };
-      nexusSetItem('nexusDndSchedule', JSON.stringify(schedule));
-      // replace: bu sayfa geçmişte kÇalışmasın, DND'deki geri oku döngüye girmesin
-      location.replace('nexus-dnd.html');
-    }
-
-    /* ---------- Cancel: kayıt yapmadan geldiğin sayfaya dön ---------- */
-    function cancelSchedule() {
-      if (window.history.length > 1) {
-        history.back();
-      } else {
-        location.replace('nexus-dnd.html');
-      }
-    }
-  </script>
+<script src="nexus-program-page.js"></script>
 </body></html>
 

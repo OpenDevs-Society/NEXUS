@@ -5,6 +5,16 @@
  * diğer ayarlar cihaz kaydında (state) tutulur.
  */
 (function () {
+  if (!window.__nxDeviceImageFallbackBound) {
+    window.__nxDeviceImageFallbackBound = true;
+    document.addEventListener("error", function (event) {
+      var image = event.target;
+      if (!image || !image.matches || !image.matches("img[data-image-fallback]")) return;
+      if (image.getAttribute("data-image-fallback") === "display") image.style.display = "none";
+      else image.style.visibility = "hidden";
+    }, true);
+  }
+
   var IMAGE_VERSION = "20261031-products-11";
 
   var IMAGE_RENAMES = {
@@ -244,7 +254,7 @@
   function thumbHtml(device, cls) {
     try {
       var src = device ? imageUrl(device) : "";
-      return src ? '<img src="' + escapeHtml(src) + '" alt="" class="' + (cls || "w-6 h-6 object-contain shrink-0") + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : "";
+      return src ? '<img src="' + escapeHtml(src) + '" alt="" class="' + (cls || "w-6 h-6 object-contain shrink-0") + '" loading="lazy" decoding="async" data-image-fallback="display">' : "";
     } catch (e) { return ""; }
   }
 

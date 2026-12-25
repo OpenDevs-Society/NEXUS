@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,26 +20,6 @@
   <script src="lan-connectors.js"></script>
   <script src="device-controls.js"></script>
   <script src="ai-fab.js"></script>
-  <script>
-    window.tailwind = window.tailwind || {};
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            nexusPurple: "#4C7DFF",
-            nexusCyan: "#22D3EE"
-          },
-          fontFamily: {
-            sans: ["Inter", "sans-serif"]
-          },
-          backgroundImage: {
-            "nexus-gradient": "linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%)"
-          }
-        }
-      }
-    };
-  </script>
   <style>
     @keyframes radar-pulse {
       0% { transform: scale(0.6); opacity: 0; }
@@ -134,11 +114,11 @@
 <body>
   <div class="w-full min-h-screen flex flex-col nx-clip-x">
     <header class="shrink-0 pt-14 pb-4 px-5 flex items-center justify-between">
-      <a href="javascript:void(0)" onclick="window.history.length > 1 ? history.back() : window.location.href='nexus-home.html'" aria-label="Geri" class="p-1 -ml-1">
+      <a href="nexus-home.html" id="pair-back" aria-label="Geri" class="p-1 -ml-1">
         <i data-lucide="chevron-left" class="w-7 h-7 text-slate-700 dark:text-slate-200"></i>
       </a>
       <h1 class="text-lg font-bold tracking-tight">Cihaz Ekle</h1>
-      <button type="button" aria-label="Yardım" onclick="openHelp()" class="p-1 -mr-1 flex items-center justify-center transition-transform active:scale-90">
+      <button type="button" id="pair-help-btn" aria-label="Yardım" class="p-1 -mr-1 flex items-center justify-center transition-transform active:scale-90">
         <i data-lucide="info" class="text-xl text-nexusPurple"></i>
       </button>
     </header>
@@ -169,7 +149,7 @@
 
         <!-- Üç ekleme yolu ilk ekranda eşit kartlar: Ağı tara · QR · Kurulum kodu -->
         <div class="nx-pair-methods grid grid-cols-3 gap-3 w-full max-w-xl mt-5" data-purpose="pair-methods">
-          <button type="button" id="pair-method-scan" onclick="startAutoScan()" class="nx-pair-method">
+          <button type="button" id="pair-method-scan" class="nx-pair-method">
             <span class="nx-pair-method__icon"><i data-lucide="radar" aria-hidden="true"></i></span>
             <span class="nx-pair-method__title">Ağı tara</span>
             <span class="nx-pair-method__sub">Otomatik bul</span>
@@ -193,7 +173,7 @@
               <i data-lucide="radar" class="w-4 h-4 text-nexusCyan shrink-0"></i>
               <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Yakınındaki Cihazları Bul</h3>
             </div>
-            <button type="button" id="lan-auto-btn" onclick="startAutoScan()" class="nx-linkbtn nx-tap shrink-0 text-xs active:scale-[0.98]"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Yeniden Tara</span></button>
+            <button type="button" id="lan-auto-btn" class="nx-linkbtn nx-tap shrink-0 text-xs active:scale-[0.98]"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Yeniden Tara</span></button>
           </div>
           <div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden="true">
             <div id="lan-auto-bar" class="h-full w-0 rounded-full bg-nexusPurple transition-all duration-300"></div>
@@ -222,13 +202,13 @@
           <input id="ha-direct-host" type="url" autocomplete="off" placeholder="http://homeassistant.local:8123" aria-label="Home Assistant adresi" style="min-height:44px;border:1px solid rgba(148,163,184,0.45);border-radius:12px;padding:0 12px;font-size:13px;" class="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
           <input id="ha-direct-token" type="password" autocomplete="off" placeholder="Erişim jetonu" aria-label="Home Assistant erişim jetonu" style="min-height:44px;border:1px solid rgba(148,163,184,0.45);border-radius:12px;padding:0 12px;font-size:13px;" class="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
         </div>
-        <button type="button" id="ha-direct-connect-btn" onclick="connectHaDirect()" class="nx-ha-connect-btn active:scale-[0.98] transition-transform">Home Assistant'a Bağlan</button>
+        <button type="button" id="ha-direct-connect-btn" class="nx-ha-connect-btn active:scale-[0.98] transition-transform">Home Assistant'a Bağlan</button>
         <p id="ha-direct-status" class="hidden text-xs font-semibold"></p>
         <div id="ha-list" class="space-y-2"></div>
       </section>
 
       <section id="manual-catalog-section" class="glass-card bg-white/80 backdrop-blur-md rounded-[2.5rem] border border-white/60 nexus-shadow overflow-hidden">
-        <button type="button" onclick="openCatalogCategory('all')" class="plain-card flex w-full items-center justify-between gap-3 p-6 text-left active:bg-slate-50 dark:border-slate-800">
+        <button type="button" id="pair-manual-catalog-btn" class="plain-card flex w-full items-center justify-between gap-3 p-6 text-left active:bg-slate-50 dark:border-slate-800">
           <div class="flex min-w-0 flex-1 items-center gap-3">
             <div class="w-11 h-11 shrink-0 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-500 dark:bg-slate-800 dark:text-slate-300">
               <i data-lucide="layers" class="text-xl"></i>
@@ -249,38 +229,21 @@
         <div>
           <p class="text-sm font-bold text-slate-900 dark:text-white">Sorun mu yaşıyorsun?</p>
           <p class="text-xs font-medium text-slate-500 mt-1 leading-relaxed dark:text-slate-300">Cihazın görünmüyorsa QR tarama veya kurulum kodu yolunu kullan. Destek ve yönlendirme için yardım sayfasını açabilirsin.</p>
-          <button type="button" onclick="window.location.href='nexus-feedback.html'" class="nx-linkbtn nx-linkbtn--center nx-tap mt-2 text-xs"><i data-lucide="life-buoy" class="w-3.5 h-3.5"></i>Yardımı aç</button>
+          <a href="nexus-feedback.html" class="nx-linkbtn nx-linkbtn--center nx-tap mt-2 text-xs no-underline"><i data-lucide="life-buoy" class="w-3.5 h-3.5"></i>Yardımı aç</a>
         </div>
       </div>
     </main>
 
     <footer class="shrink-0 px-5 pb-[34px] pt-2">
-      <button id="pair-nearby-btn" onclick="window.location.href='nexus-scan.html'" class="w-full bg-[#4C7DFF] text-white py-4 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl">
+      <a id="pair-nearby-btn" href="nexus-scan.html" class="w-full bg-[#4C7DFF] text-white py-4 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl no-underline">
         <i data-lucide="scan-search" class="text-lg"></i>
         Tarama Merkezini Aç
-      </button>
+      </a>
     </footer>
   </div>
 
   <script src="js/lucide.js"></script>
 <script src="pair-page.js"></script>
-<script>
-  (function () {
-    var canScan = !!(window.nexusLan && typeof window.nexusLan.usingNativeTransport === 'function' && window.nexusLan.usingNativeTransport());
-    if (canScan) return;
-    var scanBtn = document.getElementById('pair-method-scan');
-    var radarWrap = document.getElementById('pair-lan-radar-wrap');
-    var methods = document.querySelector('[data-purpose="pair-methods"]');
-    if (scanBtn) scanBtn.style.display = 'none';
-    if (radarWrap) radarWrap.style.display = 'none';
-    if (methods) { methods.classList.remove('grid-cols-3'); methods.classList.add('grid-cols-2'); }
-    var sub = document.getElementById('pair-hero-sub');
-    if (sub) {
-      sub.textContent = window.nexusT
-        ? nexusT('Cihazlarını QR kod, kurulum kodu, Home Assistant ya da manuel katalog ile ekleyebilirsin.', 'Add devices via QR code, setup code, Home Assistant, or the manual catalog.')
-        : 'Cihazlarını QR kod, kurulum kodu, Home Assistant ya da manuel katalog ile ekleyebilirsin.';
-    }
-  })();
-</script>
+<script src="nexus-pair-page.js"></script>
 </body>
 </html>

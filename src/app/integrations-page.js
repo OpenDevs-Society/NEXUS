@@ -1,5 +1,9 @@
 lucide.createIcons();
 
+function showIntegrationsToast(msg) {
+  if (typeof window.nexusToast === "function") window.nexusToast(msg, { type: "info" });
+}
+
 function focusCatalogSearch() {
   const input = document.getElementById("catalog-search");
   if (!input) return;
@@ -54,33 +58,10 @@ function catalogTileHtml(item, groupTitle) {
   var safeGroup = escapeCatalogHtml(groupTitle || "Genel");
   var image = catalogFunctionImage(item.img || "generic-smart-hub.png");
   var imageVersion = "20261031-products-11";
-  return (
-    '<button type="button" class="product-tile product-card text-left active:scale-[0.98] transition-transform cursor-pointer group" onclick="searchAndPairDevice(this, \'' +
-    safe +
-    "')\">" +
-    '<div class="product-image-stage">' +
-    '<img src="assets/products/' +
-    image +
-    "?v=" +
-    imageVersion +
-    '" data-file="' +
-    image +
-    '" alt="' +
-    safe +
-    '" class="catalog-img object-contain transition-transform duration-300 group-active:scale-95" loading="lazy" onerror="this.onerror=null;this.src=&quot;assets/products/generic-smart-hub.png?v=' +
-    imageVersion +
-    '&quot;;" />' +
-    "</div>" +
-    '<div class="px-1 pt-1 flex min-h-[30px] flex-col items-center justify-start">' +
-    '<span class="product-name">' +
-    safe +
-    "</span>" +
-    '<span class="product-category-pill">' +
-    safeGroup +
-    "</span>" +
-    "</div>" +
-    "</button>"
-  );
+  return `<button type="button" class="product-tile product-card text-left active:scale-[0.98] transition-transform cursor-pointer group" data-catalog-action="pair" data-device-name="${safe}">
+    <div class="product-image-stage"><img src="assets/products/${image}?v=${imageVersion}" data-file="${image}" alt="${safe}" class="catalog-img object-contain transition-transform duration-300 group-active:scale-95" loading="lazy" data-image-fallback="assets/products/generic-smart-hub.png?v=${imageVersion}" /></div>
+    <div class="px-1 pt-1 flex min-h-[30px] flex-col items-center justify-start"><span class="product-name">${safe}</span><span class="product-category-pill">${safeGroup}</span></div>
+  </button>`;
 }
 
 function catalogGroupHtml(title, items) {
@@ -496,6 +477,52 @@ function hideOverlay() {
   document.getElementById("loading-overlay").style.display = "none";
 }
 
+function processProductImage(img) {
+  img.dataset.processed = "true";
+}
+
+function makeImagesTransparent() {
+  document.querySelectorAll(".product-tile img").forEach(function (img) {
+    if (img.complete) processProductImage(img);
+    else img.addEventListener("load", function () { processProductImage(img); }, { once: true });
+  });
+}
+
+window.refreshProductImageTransparency = makeImagesTransparent;
+window.addEventListener("load", function () { setTimeout(makeImagesTransparent, 200); });
+
+document.addEventListener("click", function (event) {
+  var action = event.target.closest ? event.target.closest("[data-integration-action]") : null;
+  if (action) {
+    var name = action.getAttribute("data-integration-action");
+    if (name === "back") {
+      event.preventDefault();
+      if (window.history.length > 1) window.history.back(); else window.location.href = "nexus-home.html";
+    } else if (name === "focus-search") focusCatalogSearch();
+    else if (name === "cancel-code") closeCodeModal();
+    else if (name === "submit-code") submitCode();
+    else if (name === "cancel-search") cancelDeviceSearch();
+    else if (name === "close-search") hideOverlay();
+    else if (name === "setup-code") { hideOverlay(); window.location.href = "nexus-setup-code.html"; }
+    else if (name === "add-device") { hideOverlay(); window.location.href = "nexus-pair.html"; }
+    return;
+  }
+  var tile = event.target.closest ? event.target.closest('[data-catalog-action="pair"]') : null;
+  if (tile) searchAndPairDevice(tile, tile.getAttribute("data-device-name"));
+});
+
+var catalogContent = document.getElementById("catalog-content");
+if (catalogContent) {
+  catalogContent.addEventListener("error", function (event) {
+    var img = event.target;
+    if (!img || img.tagName !== "IMG") return;
+    var fallback = img.getAttribute("data-image-fallback");
+    if (!fallback) return;
+    img.removeAttribute("data-image-fallback");
+    img.src = fallback;
+  }, true);
+}
+
 function getPairedDevices() {
   let devices = [];
   try {
@@ -537,3 +564,4 @@ if (_catalogClearBtn && _catalogSearchEl) {
 }
 syncCatalogClear();
 renderCatalogContent();
+makeImagesTransparent();

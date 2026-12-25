@@ -15,7 +15,7 @@ import { join, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "www");
 const PORT = 4823;
 const USER = "probe@nexus.local";
 const MIME = {
@@ -43,7 +43,9 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
 
-const past = new Date(Date.now() - 2 * 60 * 1000);
+const now = new Date();
+now.setHours(12, 0, 0, 0);
+const past = new Date(now.getTime() - 2 * 60 * 1000);
 const pastHHMM =
   String(past.getHours()).padStart(2, "0") + ":" + String(past.getMinutes()).padStart(2, "0");
 
@@ -75,7 +77,10 @@ const seed = (cfg) => {
 };
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "tr-TR" });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "tr-TR", serviceWorkers: "block" });
+await ctx.route("**/*", route => new URL(route.request().url()).origin === `http://127.0.0.1:${PORT}` ? route.continue() : route.abort());
+await ctx.clock.setFixedTime(now);
+ctx.setDefaultTimeout(6000);
 await ctx.addInitScript(seed, { user: USER, hhmm: pastHHMM });
 
 const results = [];
@@ -159,18 +164,17 @@ const check = (name, ok, detail) => {
   await pg.close();
 }
 
-// --- 5) Beceriler: sahne seçici + dürüstlük notu ---
+// --- 5) Tarayıcıda mobil konum gizli, cihaz yokken bildirim seçilebilir. ---
 {
   const pg = await ctx.newPage();
   await pg.goto(`http://127.0.0.1:${PORT}/nexus-skills.html?type=automation`, {
     waitUntil: "networkidle",
   });
-  await pg.click('button.nx-reset:has-text("Konum")');
-  await pg.waitForTimeout(300);
-  const note = await pg.isVisible("text=Bu tetikleyici türü henüz otomatik çalışmıyor");
-  const sceneButtons = await pg.locator("#scene-option-list button").count();
-  check("beceriler: dürüstlük notu görünüyor (Konum kartı)", note);
-  check("beceriler: senaryo seçici dolu", sceneButtons > 5, "seçenek: " + sceneButtons);
+  check("beceriler: konum yalnız mobilde", !(await pg.isVisible('[data-trigger="Konum"]')));
+  check("beceriler: cihaz ekleme önerisi", await pg.isVisible("#trigger-devices-note"));
+  await pg.click('[data-trigger="Zamanlayıcı"]');
+  await pg.locator('[data-scene="notify"]').waitFor({state:"visible"});
+  check("beceriler: cihazsız bildirim seçeneği", await pg.isVisible('[data-scene="notify"]'));
   await pg.close();
 }
 

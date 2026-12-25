@@ -373,6 +373,13 @@
   // yapacağını hiç göstermiyordu; uygun cihaz yokken çalıştır çubuğu da açıklamasız kayboluyordu.
   var TEMPLATE_SCENES = ['good-morning', 'away-home', 'leave-home', 'night-security', 'sleep-mode', 'clean-start'];
 
+  function bindImageFallbacks(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-image-fallback]'), function (image) {
+      image.addEventListener('error', function () { image.style.visibility = 'hidden'; }, { once: true });
+    });
+  }
+
   function renderTemplateSteps() {
     var main = document.querySelector('main');
     var hero = main && main.querySelector('section');
@@ -398,7 +405,7 @@
       if (rows.length) {
         sec.innerHTML = head + rows.map(function (r) {
           return '<div class="feature-card bg-white dark:bg-slate-800 rounded-3xl p-4 flex items-center gap-4">' +
-            '<img src="' + NX.imageUrl(r.d) + '" alt="" class="w-12 h-12 object-contain" onerror="this.style.visibility=\'hidden\'">' +
+            '<img src="' + NX.imageUrl(r.d) + '" alt="" data-image-fallback class="w-12 h-12 object-contain">' +
             '<div class="flex-1 min-w-0"><h4 class="text-[15px] font-bold text-slate-900 dark:text-white truncate">' + NX.escapeHtml(r.d.name) + '</h4>' +
             '<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">' + NX.escapeHtml(r.text || '') + '</p></div></div>';
         }).join('');
@@ -420,6 +427,7 @@
           add + '</div>';
       }
       hero.parentNode.insertBefore(sec, hero.nextSibling);
+      bindImageFallbacks(sec);
       if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
     });
   }
@@ -439,7 +447,7 @@
       });
       var card = function (r) {
         return '<div class="feature-card bg-white dark:bg-slate-800 rounded-3xl p-4 flex items-center gap-4">' +
-          '<img src="' + NX.imageUrl(r.d) + '" alt="" class="w-12 h-12 object-contain" onerror="this.style.visibility=\'hidden\'">' +
+          '<img src="' + NX.imageUrl(r.d) + '" alt="" data-image-fallback class="w-12 h-12 object-contain">' +
           '<div class="flex-1 min-w-0"><h4 class="text-[15px] font-bold text-slate-900 dark:text-white truncate">' + NX.escapeHtml(r.d.name) + '</h4>' +
           '<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">' + NX.escapeHtml(r.text) + '</p></div></div>';
       };
@@ -461,6 +469,7 @@
         ? main.querySelector('section.space-y-4 .grid')
         : main.querySelector('section.space-y-6 .grid');
       if (grid) grid.innerHTML = html;
+      bindImageFallbacks(grid);
       if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
       if (count) count.textContent = rows.length + ' cihaz';
       var badge = main.querySelector('[data-scene-badge]');

@@ -853,6 +853,8 @@
     nexusLastRecoveryValue: 1,
     nexusLastRecoveryMethod: 1,
     nexusPairedDevices: 1,
+    // Görünüm aralığı bu cihaz ve kullanıcıya özgüdür.
+    nexusDensity: 1,
     // Kullanıcının kendi cihaz fotoğrafları yalnızca bu cihazda kalır (gizlilik).
     nexusDevicePhotos: 1,
     // Tapo hesap bilgisi / Tuya yerel anahtarı: yalnızca bu cihazda kalır.
@@ -863,6 +865,9 @@
     nexusPlusEnd: 1,
     nexusPlusCancel: 1,
     nexusPlusCurrency: 1,
+    nexusPlusMember: 1,
+    nexusPlusInterval: 1,
+    nexusPlusPastDue: 1,
     // Bildirim kanal kurulumu bu CİHAZA özeldir: Telegram bot anahtarı ve webhook
     // adresi buluta asla taşınmaz (kullanıcının kendi sırrı).
     nexusNotifyChannels: 1,
@@ -1412,13 +1417,15 @@
 
   function billingAccount(action) {
     if (!enabled()) return Promise.reject(new Error("bulut yapılandırması yok"));
+    var owner = activeUser();
     return session().then(function (current) {
-      if (!current) return Promise.reject(new Error("oturum yok"));
+      if (!current || owner !== activeUser()) return Promise.reject(new Error("oturum yok"));
       return api("/functions/v1/whop-account", {
         method: "POST",
         headers: { Authorization: "Bearer " + current.accessToken },
         body: JSON.stringify({ action: action === "cancel" ? "cancel" : "status" }),
       }).then(function (d) {
+        if (owner !== activeUser()) throw new Error("oturum değişti");
         var m = d && d.membership;
         // Aile üyesinin kendi üyeliği yoktur; yetki ev sahibinden gelir, boş yanıtla silinmez.
         if (!m && window.nexusGetItem && window.nexusGetItem("nexusPlusPlan") === "Aile") {
@@ -1480,12 +1487,15 @@
   }
 
   function pullEntitlement() {
+    var owner = activeUser();
+    var skipped = { active: false, plan: "none", skipped: true };
     if (!enabled()) return Promise.resolve({ active: false, plan: "none", skipped: true });
     return session().then(function (current) {
-      if (!current) return { active: false, plan: "none", skipped: true };
+      if (!current || owner !== activeUser()) return skipped;
       return api("/rest/v1/nexus_entitlements?select=plan,status,currency,cancel_at_period_end,period_end,past_due_at&limit=1", {
         headers: { Authorization: "Bearer " + current.accessToken },
       }).then(function (rows) {
+        if (owner !== activeUser()) return skipped;
         var applied = applyEntitlement(rows && rows[0]);
         if (applied.active) return applied;
         // Aile üyesi: kendi satırı yok; ev sahibinin Aile yetkisi RPC ile sorulur (arayüz durumu).
@@ -1494,6 +1504,7 @@
           headers: { Authorization: "Bearer " + current.accessToken },
           body: "{}",
         }).then(function (isFamily) {
+          if (owner !== activeUser()) return skipped;
           if (isFamily === true) {
             if (window.nexusSetItem) {
               window.nexusSetItem("nexusPlusPlan", "Aile");
@@ -1769,7 +1780,7 @@
   function importBackup(data) {
     var user = currentUserKey();
     if (!user) return { ok: false, error: "Önce hesabınla giriş yap." };
-    if (!data || data.app !== BACKUP_APP || data.version !== BACKUP_VERSION || !data.keys || typeof data.keys !== "object")
+    if (!data || data.app !== BACKUP_APP || data.version !== BACKUP_VERSION || !data.keys || typeof data.keys !== "object" || Array.isArray(data.keys) || (data.devices !== undefined && !Array.isArray(data.devices)))
       return { ok: false, error: "Bu dosya bir NEXUS yedeği değil ya da sürümü desteklenmiyor." };
     var keys = 0;
     // Kimlik ve çalışma anı kayıtları geri yüklenmez: yedek başka bir hesaptan gelmiş olabilir.

@@ -28,11 +28,10 @@ const FILES = [
   "packages/web/dist/tr/index.html",
   "packages/web/dist/tr/light.html",
   "packages/server/src/marketing-premium-body.ts",
-];
+].filter((rel) => fs.existsSync(path.join(__dirname, "..", rel)));
 
 for (const rel of FILES) {
   const file = path.join(__dirname, "..", rel);
-  if (!fs.existsSync(file)) continue; // örn. public/ henüz copy-static.mjs tarafından oluşturulmamış olabilir
   let html = fs.readFileSync(file, "utf-8");
   let total = 0;
 

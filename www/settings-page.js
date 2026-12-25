@@ -123,8 +123,12 @@
         card.style.display = match ? '' : 'none';
         if (match && !card.classList.contains('hidden')) shown++;
       });
-      if (logoutWrap) logoutWrap.style.display = (q || activeCat === 'all' || activeCat === 'account') ? '' : 'none';
-      if (masonry) masonry.classList.toggle('nx-masonry-single', !q && activeCat !== 'all' && shown <= 1);
+      if (logoutWrap) {
+        var showLogout = q ? norm(logoutWrap.textContent).indexOf(q) !== -1 : activeCat === 'all' || activeCat === 'account';
+        logoutWrap.style.display = showLogout ? '' : 'none';
+        if (showLogout) shown++;
+      }
+      if (masonry) masonry.classList.toggle('nx-masonry-single', shown <= 1);
       if (jumpBar) jumpBar.classList.toggle('hidden', !!q);
       empty.classList.toggle('hidden', !q || shown > 0);
     }
@@ -447,6 +451,14 @@
   refreshTempLabel();
   refreshFontScale();
   refreshAccent();
+  document.querySelectorAll('input[name="nx-density"]').forEach(function (radio) {
+    radio.checked = radio.value === (document.documentElement.dataset.nxDensity || 'normal');
+    radio.addEventListener('change', function () {
+      if (!radio.checked) return;
+      nexusSetItem('nexusDensity', radio.value);
+      window.dispatchEvent(new Event('nexusDensityChanged'));
+    });
+  });
   refreshChime();
 
   // Masaüstü uygulaması: uygulama içi güncelleme kontrolü ve yükleme.

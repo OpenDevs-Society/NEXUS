@@ -8,18 +8,10 @@ import { fileURLToPath } from "node:url";
  * yolları denenir; gizlilik modundaki kameradan ASLA görüntü çekilmez;
  * yol bulunamazsa dürüst etiket gösterilir (RTSP varmış gibi davranılmaz).
  */
-const PAGE = readFileSync(
-  resolve(
-    dirname(fileURLToPath(import.meta.url)),
-    "..",
-    "..",
-    "..",
-    "src",
-    "app",
-    "nexus-multi-video.html",
-  ),
-  "utf8",
-);
+const APP = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "src", "app");
+const PAGE =
+  readFileSync(resolve(APP, "nexus-multi-video.html"), "utf8") +
+  readFileSync(resolve(APP, "nexus-multi-video-page.js"), "utf8");
 
 describe("kamera anlık görüntü", () => {
   it("gizli moddaki kameradan görüntü çekilmez (host gizlilikte null)", () => {

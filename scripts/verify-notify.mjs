@@ -42,11 +42,15 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
 
 const out = [];
-const ok = (name, pass, extra = "") =>
+const ok = (name, pass, extra = "") => {
+  if (!pass) process.exitCode = 1;
   out.push(`${pass ? "✅" : "❌"} ${name}${extra ? " — " + extra : ""}`);
+};
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "tr-TR" });
+const localOnly = route => new URL(route.request().url()).origin === `http://127.0.0.1:${PORT}` ? route.continue() : route.abort();
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "tr-TR", serviceWorkers: "block" });
+await ctx.route("**/*", localOnly);
 // auth.js oturum yoksa her sayfayı onboarding'e atıyor: denetim için sahte oturum kurulur
 await ctx.addInitScript(() => {
   localStorage.setItem("nexusCurrentUser", "denetim@nexus.app");
@@ -58,6 +62,10 @@ const errs = [];
 page.on("pageerror", (e) => errs.push(String(e.message)));
 const sent = [];
 await page.route("https://api.telegram.org/**", (route) => {
+  // Arka plandaki komut sorgusu bildirim gönderimi değildir.
+  if (new URL(route.request().url()).pathname.endsWith("/getUpdates")) {
+    return route.fulfill({ status: 200, json: { ok: true, result: [] } });
+  }
   sent.push({
     url: route.request().url(),
     headers: route.request().headers(),
@@ -152,10 +160,7 @@ ok("master kapalı → dağıtım kesilir", muted === "master", String(muted));
 // gerçek olay akışı: nexusEvents'e sayı ts ile yazılan olay kanala gider mi
 sent.length = 0;
 await page.evaluate(() => {
-  const list = JSON.parse(
-    localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith("nexusEvents")) || "k") ||
-      "[]",
-  );
+  const list = JSON.parse(window.nexusGetItem("nexusEvents") || "[]");
   list.push({
     id: "auto-" + Date.now(),
     type: "automation",
@@ -163,14 +168,12 @@ await page.evaluate(() => {
     detail: "Ön kapı",
     ts: Date.now(),
   });
-  Object.keys(localStorage)
-    .filter((k) => k.endsWith("nexusEvents"))
-    .forEach((k) => localStorage.setItem(k, JSON.stringify(list)));
+  window.nexusSetItem("nexusEvents", JSON.stringify(list));
 });
 await page.evaluate(() => window.nexusNotify.checkNew());
 await page.waitForTimeout(800);
 ok(
-  "sayı ts'li gerçek olay dağıtıldı (master kapalıyken gitmez)",
+  "ana anahtar kapalıyken olay gönderilmez",
   sent.length === 0,
   sent.length + " istek",
 );
@@ -264,18 +267,19 @@ async function izinSenaryosu(ad, izinDugumu) {
     viewport: { width: 1280, height: 900 },
     locale: "tr-TR",
   });
+  await sctx.route("**/*", localOnly);
   await sctx.route("**/sw.js", (r) => r.fulfill({ status: 404, body: "" }));
   await sctx.addInitScript(
     ({ currentUser, permission }) => {
       localStorage.setItem("nexusCurrentUser", currentUser);
       let n = 0;
       Object.defineProperty(window.Notification, "permission", {
-        get: () => permission,
+        get: () => permission === "refuse-prompt" ? (n ? "denied" : "default") : permission,
         configurable: true,
       });
       window.Notification.requestPermission = () => {
         n++;
-        return Promise.resolve(permission === "denied" ? "denied" : "granted");
+        return Promise.resolve(permission === "refuse-prompt" || permission === "denied" ? "denied" : "granted");
       };
       Object.defineProperty(window, "__permAskCount", { get: () => n, configurable: true });
     },
@@ -287,6 +291,17 @@ async function izinSenaryosu(ad, izinDugumu) {
   const hasLegacyButtons = await sp.evaluate(
     () => !!document.getElementById("system-permission") || !!document.getElementById("notify-test"),
   );
+  if (izinDugumu === "denied") {
+    const blocked = await sp.evaluate(() => ({
+      master: document.querySelector("#master-toggle").checked,
+      saved: window.nexusGetItem("nexusInstantNotif:master"),
+      disabled: document.querySelector('input[data-channel="system"]').disabled,
+      asks: window.__permAskCount,
+    }));
+    ok(ad, !blocked.master && blocked.saved === "false" && blocked.disabled && blocked.asks === 0, JSON.stringify(blocked));
+    await sctx.close();
+    return;
+  }
   const wasOn = await sp.evaluate(
     () => document.querySelector('input[data-channel="system"]').checked,
   );
@@ -316,7 +331,9 @@ const asked = await izinSenaryosu("izin ilk kez soruluyor", "default");
 ok("bilinmeyen izinde anahtar izni tek kez ister", asked.ask === 1, `${asked.ask} kez requestPermission`);
 ok("izin verilince anahtar açık kalır", asked.on && asked.saved, JSON.stringify(asked));
 
-const refused = await izinSenaryosu("izin reddedilmiş", "denied");
+await izinSenaryosu("önceden reddedilmiş izinde ana anahtar kapanır ve kanal kilitlenir", "denied");
+const refused = await izinSenaryosu("izin sorulduğunda reddedildi", "refuse-prompt");
+ok("ret yanıtında izin bir kez sorulur", refused.ask === 1);
 ok("reddedilmişte anahtar açık kalmaz", !refused.on && !refused.saved, JSON.stringify(refused));
 ok(
   "reddedilmişte suçlayıcı değil, yol gösterici metin",

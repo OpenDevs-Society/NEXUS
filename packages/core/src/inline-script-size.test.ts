@@ -4,14 +4,10 @@ import { join } from "node:path";
 
 // Issue #102: dev ekranlar (src/app/nexus-*.html) içine gömülen satır içi <script> blokları
 // büyümesin. Bir blok MAX_LINES'ı aşıyorsa kod ayrı bir src/app/<ad>.js dosyasına taşınmalı.
-// Mevcut borç BUYUK_EKRANLAR'da tutulur: değerler yalnızca AZALABİLİR; blok sınırın altına
-// inince girdi listeden silinmelidir (borç ancak küçülür).
+// Kalan istisnalar BUYUK_EKRANLAR'da tutulur ve yalnızca küçülebilir. CSP geçişinde
+// taşınan ekranlar listeden çıkarıldı; yeni büyük satır içi scriptler bu testte yakalanır.
 const MAX_LINES = 350;
-const BUYUK_EKRANLAR: Record<string, number> = {
-  "nexus-account-security.html": 608,
-  "nexus-chat.html": 667,
-  "nexus-device.html": 1455,
-};
+const BUYUK_EKRANLAR: Record<string, number> = {};
 
 const APP = join(process.cwd(), "src", "app");
 

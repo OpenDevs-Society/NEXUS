@@ -101,7 +101,7 @@
     var PRESENCE_POS = "position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;box-sizing:border-box;";
     function memberAvatar(member) {
       var inner = member.avatar
-        ? '<img src="' + esc(member.avatar) + '" alt="" class="h-11 w-11 rounded-full object-cover" onerror="this.outerHTML=\'<div class=&quot;flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] font-bold text-white&quot;>' + esc((member.name || "?").charAt(0).toUpperCase()) + '</div>\'"/>'
+        ? '<img src="' + esc(member.avatar) + '" alt="" class="h-11 w-11 rounded-full object-cover" data-household-avatar-fallback="' + esc((member.name || "?").charAt(0).toUpperCase()) + '"/>'
         : '<div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] font-bold text-white">' + esc((member.name || "?").charAt(0).toUpperCase()) + "</div>";
       // Yalnız bulut üyelerinin kalp atışı vardır; yerel üyede nokta gösterilmez.
       var p = member && member.lastSeenAt && HC && HC.presenceOf ? HC.presenceOf(member) : null;
@@ -130,7 +130,7 @@
         text = refreshInfo.reason === "offline"
           ? "Sunucuya ulaşılamıyor (çevrimdışı olabilirsin). Son bilinen veriler gösteriliyor; değişiklikler şu an yapılamaz."
           : "Aile verisi sunucudan alınamadı: " + refreshInfo.message;
-        action = '<button class="mt-3 rounded-xl border border-amber-300 px-4 py-2 text-sm font-bold text-amber-800 dark:border-amber-700 dark:text-amber-200" onclick="reloadCloud()">Tekrar Dene</button>';
+        action = '<button class="mt-3 rounded-xl border border-amber-300 px-4 py-2 text-sm font-bold text-amber-800 dark:border-amber-700 dark:text-amber-200" data-household-action="reload-cloud">Tekrar Dene</button>';
       }
       if (!text) { el.classList.add("hidden"); el.innerHTML = ""; return; }
       el.classList.remove("hidden");
@@ -178,8 +178,8 @@
           '<p class="font-bold">' + esc(inv.household_name) + '</p>' +
           '<p class="mt-1 text-sm text-slate-500">' + esc(inv.invited_by_name || "Bir ev üyesi") + ' seni <b>' + esc(HC.roleLabel(inv.role)) + '</b> olarak davet etti.</p>' +
           '<div class="mt-4 flex gap-3">' +
-          '<button class="flex-1 rounded-xl bg-slate-100 py-3 font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-200" onclick="declineInvite(\'' + esc(inv.invite_id) + '\')">Reddet</button>' +
-          '<button class="flex-1 rounded-xl bg-[#4C7DFF] py-3 font-bold text-white" onclick="acceptInvite(\'' + esc(inv.invite_id) + '\')">Katıl</button></div></div>';
+          '<button class="flex-1 rounded-xl bg-slate-100 py-3 font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-200" data-household-action="decline-invite" data-invite-id="' + esc(inv.invite_id) + '">Reddet</button>' +
+          '<button class="flex-1 rounded-xl bg-[#4C7DFF] py-3 font-bold text-white" data-household-action="accept-invite" data-invite-id="' + esc(inv.invite_id) + '">Katıl</button></div></div>';
       }).join("");
     }
     function acceptInvite(id) {
@@ -208,7 +208,7 @@
           ? esc(HC.roleLabel(home.myRole))
           : "Yalnızca bu cihazda";
         return '<article class="surface card-shadow overflow-hidden rounded-3xl border border-transparent bg-white dark:bg-slate-900">' +
-          '<button class="flex w-full items-center justify-between p-5 text-left active:bg-slate-50 dark:active:bg-slate-800/60" onclick="openHomeDetail(\'' + esc(home.id) + '\')">' +
+          '<button class="flex w-full items-center justify-between p-5 text-left active:bg-slate-50 dark:active:bg-slate-800/60" data-household-action="open-home-detail" data-home-id="' + esc(home.id) + '">' +
           '<div class="flex items-center gap-4">' +
           '<div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-white"><i class="w-6 h-6" data-lucide="home"></i></div>' +
           '<div><h2 class="text-lg font-bold leading-tight">' + esc(home.name) + '</h2>' +
@@ -232,7 +232,7 @@
       var trailing = value == null
         ? (enabled ? '<i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i>' : '<i class="w-5 h-5 text-slate-300" data-lucide="lock"></i>')
         : '<span class="max-w-[11rem] truncate text-right font-medium text-slate-400">' + esc(value) + '</span><i class="w-5 h-5 shrink-0 text-slate-300" data-lucide="' + (enabled ? 'chevron-right' : 'lock') + '"></i>';
-      return '<button class="flex w-full items-center justify-between px-5 py-4 ' + (enabled ? 'active:bg-slate-50 dark:active:bg-slate-800/60' : 'opacity-70') + '" onclick="' + (enabled ? action : "deniedPerm()") + '">' +
+      return '<button class="flex w-full items-center justify-between px-5 py-4 ' + (enabled ? 'active:bg-slate-50 dark:active:bg-slate-800/60' : 'opacity-70') + '" data-household-action="' + (enabled ? esc(action) : 'denied-permission') + '">' +
         '<span class="text-base font-bold">' + esc(label) + '</span><span class="flex items-center gap-2">' + trailing + '</span></button>';
     }
     function deniedPerm() {
@@ -263,8 +263,8 @@
             '<p class="truncate text-sm text-slate-400">' + esc(invite.email) + '</p>' +
             '<p class="mt-1 text-xs font-semibold text-[#4C7DFF]">' + esc(HC.roleLabel(invite.role)) + ' · ' + status + '</p></div>' +
             '<div class="flex shrink-0 flex-col gap-2">' +
-            '<button class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200" onclick="resendInvite(\'' + esc(invite.id) + '\')">Yeniden Gönder</button>' +
-            '<button class="rounded-xl border border-red-200 px-3 py-2 text-xs font-semibold text-red-500 dark:border-red-900" onclick="cancelInvite(\'' + esc(invite.id) + '\')">İptal Et</button></div>' +
+            '<button class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200" data-household-action="resend-invite" data-invite-id="' + esc(invite.id) + '">Yeniden Gönder</button>' +
+            '<button class="rounded-xl border border-red-200 px-3 py-2 text-xs font-semibold text-red-500 dark:border-red-900" data-household-action="cancel-invite" data-invite-id="' + esc(invite.id) + '">İptal Et</button></div>' +
             '</div></div>';
         }).join("") : '<p class="py-4 text-center text-sm text-slate-400">Şu an bekleyen davet yok.</p>';
       }, function (e) {
@@ -295,42 +295,42 @@
       var chatBlock = "";
       if (home.cloud) {
         chatBlock = '<section class="surface card-shadow mb-6 overflow-hidden rounded-3xl border border-transparent bg-white dark:bg-slate-900">' +
-          '<button class="flex w-full items-center justify-between px-5 py-4 active:bg-slate-50 dark:active:bg-slate-800/60" onclick="location.href=\'nexus-family-chat.html?home=' + esc(home.id) + '\'">' +
-          '<span class="flex items-center gap-3 text-base font-bold"><i class="w-5 h-5 text-[#4C7DFF]" data-lucide="message-circle"></i>Aile Sohbeti</span><i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i></button>' +
+          '<a class="flex w-full items-center justify-between px-5 py-4 no-underline active:bg-slate-50 dark:active:bg-slate-800/60" href="nexus-family-chat.html?home=' + esc(home.id) + '">' +
+          '<span class="flex items-center gap-3 text-base font-bold"><i class="w-5 h-5 text-[#4C7DFF]" data-lucide="message-circle"></i>Aile Sohbeti</span><i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i></a>' +
           '<div class="mx-5 border-t border-slate-100 dark:border-slate-800"></div>' +
-          '<button class="flex w-full items-center justify-between px-5 py-4 active:bg-slate-50 dark:active:bg-slate-800/60" onclick="location.href=\'nexus-board.html\'">' +
-          '<span class="flex items-center gap-3 text-base font-bold"><i class="w-5 h-5 text-[#4C7DFF]" data-lucide="clipboard-list"></i>Ev Panosu</span><i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i></button></section>';
+          '<a class="flex w-full items-center justify-between px-5 py-4 no-underline active:bg-slate-50 dark:active:bg-slate-800/60" href="nexus-board.html">' +
+          '<span class="flex items-center gap-3 text-base font-bold"><i class="w-5 h-5 text-[#4C7DFF]" data-lucide="clipboard-list"></i>Ev Panosu</span><i class="w-5 h-5 text-slate-300" data-lucide="chevron-right"></i></a></section>';
       } else {
         chatBlock = '<section class="surface mb-6 rounded-3xl border border-transparent bg-white p-5 text-sm text-slate-500 dark:bg-slate-900"><p class="font-bold text-slate-700 dark:text-slate-200">Bu ev yalnızca bu cihazda.</p>' +
           '<p class="mt-1">' + (cloudState.ok ? 'Ev hesabına bağlanıyor — bir kez bağlanan evde aile sohbeti, davet ve izinler doğrudan açık olur.' : 'Üye davet etmek ve aile sohbeti için önce oturum aç; ev hesabına otomatik bağlanır.') + '</p></section>';
       }
       var settings = '<section class="surface card-shadow mb-6 overflow-hidden rounded-3xl border border-transparent bg-white dark:bg-slate-900">' +
-        settingRow("Ev İsmi", home.name, "openEditName()", canSettings) + divider +
-        settingRow("Oda yönetimi", home.rooms.length + " Oda", "openRooms()", canSettings) + divider +
-        settingRow("Ev Konumu", looksLikeCoords(home.location) ? "Seçilen Konum" : (home.location || "Otomatik algılanmadı"), "openEditLocation()", canSettings) +
-        (home.cloud && isOwner(home) ? divider + settingRow("İzinleri Yönet", null, "openPermissions()", true) : "") +
-        (home.cloud && isOwner(home) ? divider + settingRow("Kritik uyarıları üyelere bildir", home.shareAlerts ? "Açık" : "Kapalı", "toggleShareAlerts()", true) : "") + '</section>';
+        settingRow("Ev İsmi", home.name, "edit-name", canSettings) + divider +
+        settingRow("Oda yönetimi", home.rooms.length + " Oda", "open-rooms", canSettings) + divider +
+        settingRow("Ev Konumu", looksLikeCoords(home.location) ? "Seçilen Konum" : (home.location || "Otomatik algılanmadı"), "edit-location", canSettings) +
+        (home.cloud && isOwner(home) ? divider + settingRow("İzinleri Yönet", null, "open-permissions", true) : "") +
+        (home.cloud && isOwner(home) ? divider + settingRow("Kritik uyarıları üyelere bildir", home.shareAlerts ? "Açık" : "Kapalı", "toggle-share-alerts", true) : "") + '</section>';
       var membersRows = home.members.map(function (member, index) {
-        var ref = home.cloud ? "'" + esc(member.userId) + "'" : index;
+        var ref = home.cloud ? member.userId : String(index);
         var me = home.cloud && member.userId === home.myUserId;
-        return '<button class="flex w-full items-center gap-3 px-5 py-4 text-left active:bg-slate-50 dark:active:bg-slate-800/60" onclick="openMember(' + ref + ')">' +
+        return '<button class="flex w-full items-center gap-3 px-5 py-4 text-left active:bg-slate-50 dark:active:bg-slate-800/60" data-household-action="open-member" data-member-ref="' + esc(ref) + '" data-member-cloud="' + (home.cloud ? 'true' : 'false') + '">' +
           memberAvatar(member) +
           '<div class="min-w-0 flex-1"><p class="truncate font-bold leading-tight">' + esc(member.name) + (me ? ' <span class="text-xs font-semibold text-slate-400">(sen)</span>' : '') + '</p><p class="truncate text-sm text-slate-400">' + esc(member.email || "E-posta eklenmedi") + '</p>' + (home.cloud ? memberPresenceLabel(member) : "") + '</div>' +
           '<span class="shrink-0 text-sm font-medium text-slate-400">' + esc(member.role) + '</span><i class="w-5 h-5 shrink-0 text-slate-300" data-lucide="chevron-right"></i></button>';
       }).join(divider);
       var inviteBtn = home.cloud
         ? (canInvite
-            ? '<button class="flex w-full items-center gap-2 px-5 py-4 font-semibold text-[#4C7DFF] active:bg-slate-50 dark:active:bg-slate-800/60" onclick="openAddMember()"><i class="w-5 h-5" data-lucide="mail-plus"></i>Üye davet et</button>'
+            ? '<button class="flex w-full items-center gap-2 px-5 py-4 font-semibold text-[#4C7DFF] active:bg-slate-50 dark:active:bg-slate-800/60" data-household-action="open-add-member"><i class="w-5 h-5" data-lucide="mail-plus"></i>Üye davet et</button>'
             : '<p class="px-5 py-4 text-sm text-slate-400">Üye davet etme iznin yok.</p>')
-        : '<button class="flex w-full items-center gap-2 px-5 py-4 font-semibold text-[#4C7DFF] active:bg-slate-50 dark:active:bg-slate-800/60" onclick="openAddMember()"><i class="w-5 h-5" data-lucide="mail-plus"></i>Üye davet et</button>';
+        : '<button class="flex w-full items-center gap-2 px-5 py-4 font-semibold text-[#4C7DFF] active:bg-slate-50 dark:active:bg-slate-800/60" data-household-action="open-add-member"><i class="w-5 h-5" data-lucide="mail-plus"></i>Üye davet et</button>';
       var members = '<p class="mb-2 px-1 text-sm font-medium text-slate-500">Ev Üyeleri</p>' +
         '<section class="surface card-shadow mb-6 overflow-hidden rounded-3xl border border-transparent bg-white dark:bg-slate-900">' +
         membersRows + divider + inviteBtn + '</section>';
       var destroy = "";
-      if (!home.cloud) destroy = '<button class="surface card-shadow w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 active:scale-[0.98] transition-transform dark:bg-slate-900" onclick="openDeleteConfirm()">Evi Sil</button>';
+      if (!home.cloud) destroy = '<button class="surface card-shadow w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 active:scale-[0.98] transition-transform dark:bg-slate-900" data-household-action="open-delete-confirm">Evi Sil</button>';
       else if (home.myRole === "owner") destroy = (home.members.filter(function (m) { return m.roleKey === "owner"; }).length > 1
-        ? '<button class="surface card-shadow mb-3 w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 dark:bg-slate-900" onclick="leaveHome()">Evden Ayrıl</button>' : '') + '<button class="surface card-shadow w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 active:scale-[0.98] transition-transform dark:bg-slate-900" onclick="openDeleteConfirm()">Evi Sil</button>';
-      else destroy = '<button class="surface card-shadow w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 active:scale-[0.98] transition-transform dark:bg-slate-900" onclick="leaveHome()">Evden Ayrıl</button>';
+        ? '<button class="surface card-shadow mb-3 w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 dark:bg-slate-900" data-household-action="leave-home">Evden Ayrıl</button>' : '') + '<button class="surface card-shadow w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 active:scale-[0.98] transition-transform dark:bg-slate-900" data-household-action="open-delete-confirm">Evi Sil</button>';
+      else destroy = '<button class="surface card-shadow w-full rounded-3xl border border-transparent bg-white py-4 font-bold text-red-500 active:scale-[0.98] transition-transform dark:bg-slate-900" data-household-action="leave-home">Evden Ayrıl</button>';
       document.getElementById("home-detail-body").innerHTML = chatBlock + settings + (canInvite ? renderInvitePanel(home) : "") + members +
         (home.cloud ? '<p class="mb-2 px-1 text-sm font-medium text-slate-500">Son Etkinlikler</p><section id="activity-panel" class="surface card-shadow mb-6 rounded-3xl border border-transparent bg-white p-5 dark:bg-slate-900"><p class="py-2 text-center text-sm text-slate-400">Yükleniyor…</p></section>' : "") + destroy;
       if (canInvite) loadPendingInvites(home);
@@ -733,7 +733,7 @@
             return '<div class="flex items-center justify-between border-b border-slate-100 py-3 last:border-0 dark:border-slate-800">' +
               '<div class="flex min-w-0 items-center gap-3"><div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500 dark:bg-slate-800"><i class="w-5 h-5" data-lucide="door-open"></i></div>' +
               '<span class="truncate font-semibold">' + esc(room) + '</span></div>' +
-              '<button class="p-2 text-red-400 active:text-red-600" aria-label="Odayı kaldır" onclick="removeRoom(' + index + ')"><i class="w-5 h-5" data-lucide="trash-2"></i></button></div>';
+              '<button class="p-2 text-red-400 active:text-red-600" aria-label="Odayı kaldır" data-household-action="remove-room" data-room-index="' + index + '"><i class="w-5 h-5" data-lucide="trash-2"></i></button></div>';
           }).join("")
         : '<p class="py-6 text-center font-medium text-slate-400">Henüz oda eklenmedi</p>';
       lucide.createIcons();
@@ -774,7 +774,7 @@
       var hint = disabled ? 'Ev sahibi yetkileri kapatılamaz' : (enabled ? 'Yetkiyi kapat' : 'Yetkiyi aç');
       return '<button type="button" role="switch" aria-checked="' + (enabled ? 'true' : 'false') + '" title="' + hint + '"' +
         ' class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none ' + trackBg + ' ' + cursorCls + '"' +
-        (disabled ? ' disabled' : ' onclick="togglePerm(\'' + esc(ref) + '\',\'' + key + '\')"') + '>' +
+        (disabled ? ' disabled' : ' data-household-action="toggle-permission" data-user-id="' + esc(ref) + '" data-permission-key="' + esc(key) + '"') + '>' +
         '<span class="pointer-events-none block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 absolute top-1 left-1" style="' + transformStyle + '"></span></button>';
     }
     function openPermissions() {
@@ -803,11 +803,11 @@
           var restricted = member.perms && Array.isArray(member.perms.rooms) ? member.perms.rooms : null;
           roomChips = '<div class="mt-1 border-t border-slate-200 dark:border-slate-700" style="padding-top:0.625rem">' +
             '<p class="mb-2 text-xs font-bold text-slate-400">Oda Erişimi</p><div class="flex flex-wrap gap-1.5">' +
-            '<button type="button" onclick="setMemberRoomsAll(\'' + esc(member.userId) + '\')" class="rounded-full px-3 py-1 text-xs font-bold transition-colors ' +
+            '<button type="button" data-household-action="all-member-rooms" data-user-id="' + esc(member.userId) + '" class="rounded-full px-3 py-1 text-xs font-bold transition-colors ' +
               (restricted === null ? "bg-[#4C7DFF] text-white" : "bg-white text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700") + '">Tüm odalar</button>' +
             home.rooms.map(function (room, roomIndex) {
               var on = restricted !== null && restricted.indexOf(room) !== -1;
-              return '<button type="button" onclick="toggleMemberRoom(\'' + esc(member.userId) + '\',' + roomIndex + ')" class="rounded-full px-3 py-1 text-xs font-bold transition-colors ' +
+              return '<button type="button" data-household-action="toggle-member-room" data-user-id="' + esc(member.userId) + '" data-room-index="' + roomIndex + '" class="rounded-full px-3 py-1 text-xs font-bold transition-colors ' +
                 (on ? "bg-[#4C7DFF] text-white" : "bg-white text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700") + '">' + esc(room) + '</button>';
             }).join("") + "</div>" +
             '<p class="mt-1.5 text-[11px] text-slate-400">' + (restricted === null ? "Tüm odalardaki cihazları görür." : "Yalnızca seçili odalardaki cihazları görür.") + '</p></div>';
@@ -873,6 +873,75 @@
       closeHomeDetail();
       renderHomes();
     }
+
+    // CSP uyumlu tek olay delegasyonu; dinamik ev/üye satırları da bu yoldan çalışır.
+    document.addEventListener("click", function (event) {
+      var target = event.target instanceof Element ? event.target : null;
+      var control = target && target.closest("[data-household-action]");
+      if (control) {
+        var action = control.getAttribute("data-household-action");
+        switch (action) {
+          case "open-input-sheet": openInputSheet(control.getAttribute("data-mode")); break;
+          case "confirm-input-sheet": confirmInputSheet(); break;
+          case "detect-home-location": detectHomeLocation(); break;
+          case "close-home-detail": closeHomeDetail(); break;
+          case "open-home-detail": openHomeDetail(control.getAttribute("data-home-id")); break;
+          case "reload-cloud": reloadCloud(); break;
+          case "accept-invite": acceptInvite(control.getAttribute("data-invite-id")); break;
+          case "decline-invite": declineInvite(control.getAttribute("data-invite-id")); break;
+          case "resend-invite": resendInvite(control.getAttribute("data-invite-id")); break;
+          case "cancel-invite": cancelInvite(control.getAttribute("data-invite-id")); break;
+          case "edit-name": openEditName(); break;
+          case "edit-location": openEditLocation(); break;
+          case "open-rooms": openRooms(); break;
+          case "open-permissions": openPermissions(); break;
+          case "toggle-share-alerts": toggleShareAlerts(); break;
+          case "open-member": {
+            var memberRefValue = control.getAttribute("data-member-ref");
+            openMember(control.getAttribute("data-member-cloud") === "true" ? memberRefValue : Number(memberRefValue));
+            break;
+          }
+          case "open-add-member": openAddMember(); break;
+          case "open-delete-confirm": openDeleteConfirm(); break;
+          case "leave-home": leaveHome(); break;
+          case "close-member": closeMemberSheet(); break;
+          case "confirm-member": confirmMember(); break;
+          case "transfer-ownership": transferOwnership(); break;
+          case "remove-member": removeMember(); break;
+          case "close-rooms": closeRooms(); break;
+          case "add-room": addRoom(); break;
+          case "remove-room": removeRoom(Number(control.getAttribute("data-room-index"))); break;
+          case "close-permissions": closePerms(); break;
+          case "toggle-permission": togglePerm(control.getAttribute("data-user-id"), control.getAttribute("data-permission-key")); break;
+          case "all-member-rooms": setMemberRoomsAll(control.getAttribute("data-user-id")); break;
+          case "toggle-member-room": toggleMemberRoom(control.getAttribute("data-user-id"), Number(control.getAttribute("data-room-index"))); break;
+          case "close-confirm": closeConfirm(); break;
+          case "confirm-delete-home": confirmDeleteHome(); break;
+          case "denied-permission": deniedPerm(); break;
+        }
+        return;
+      }
+      var overlay = target && target.closest("[data-household-overlay]");
+      if (!overlay || event.target !== overlay) return;
+      switch (overlay.getAttribute("data-household-overlay")) {
+        case "input": closeInputSheet(); break;
+        case "member": closeMemberSheet(); break;
+        case "rooms": closeRooms(); break;
+        case "permissions": closePerms(); break;
+        case "confirm": closeConfirm(); break;
+      }
+    });
+
+    // Bozuk profil fotoğrafında güvenli baş harf fallback'i; CSP'de inline onerror yok.
+    document.addEventListener("error", function (event) {
+      var image = event.target;
+      if (!(image instanceof HTMLImageElement) || !image.hasAttribute("data-household-avatar-fallback")) return;
+      var fallback = document.createElement("span");
+      fallback.className = "flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] font-bold text-white";
+      fallback.setAttribute("aria-hidden", "true");
+      fallback.textContent = image.getAttribute("data-household-avatar-fallback") || "?";
+      image.replaceWith(fallback);
+    }, true);
 
     // ---- başlangıç ---------------------------------------------------------------------
     renderBanner();

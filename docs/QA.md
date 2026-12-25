@@ -1,31 +1,142 @@
 # NEXUS — QA Ladder
 
 What is verified automatically, on which channel, and what still needs a
-human with hardware. Last recorded run: **2026-12-22** (Windows host, Node 22,
-pnpm 10). Counts below are refreshed each tour; the suite itself is the source
-of truth (`pnpm test`).
+human with hardware. Local checks on **2026-12-25** used Windows and Node 24.
+The suite itself is the source of truth (`pnpm test`). Historical CI results
+below do not imply that a release or hosted workflow ran locally.
+
+## Local release checks
+
+| Command                                             | Local result and limits                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm build`                                        | Static build passed with no pre-existing public directory. No server or installer is built by this command.                                                                                                                                                                                                                                                                                                                                                                         |
+| `node scripts/qa-ui-states.mjs`                     | 62 screens × 3 states, no reported violations. Public authentication pages are excluded.                                                                                                                                                                                                                                                                                                                                                                                            |
+| `pnpm verify:layout`                                | 320, 360, 390 and 430 px phones plus 768 px tablet and 1920 px desktop × three densities. Zero page overflow. Checks phone search, expanded security panel, reload, account and preview isolation. At 320 px, all three Smart tabs stay on one line in Turkish, English, German and Spanish, with no tab-row overflow. It also checks the DND program title remains below its header in a 844×390 landscape phone after its time wheels initialize. Load times are diagnostic only. |
+| `pnpm verify:notify`                                | Browser permission grant, denial at prompt, previously denied state, muted events and intercepted channel delivery passed. Real push remains open.                                                                                                                                                                                                                                                                                                                                  |
+| `node scripts/verify-a11y.mjs`                      | **23/23** keyboard, search, focus, undo and live-region checks passed. The test fixture fixes Turkish as the language. Manual screen-reader testing remains open.                                                                                                                                                                                                                                                                                                                   |
+| `node scripts/verify-automation-live.mjs`           | **15/15** checks passed with a fixed local clock, including run history, device-free states and browser trigger availability.                                                                                                                                                                                                                                                                                                                                                       |
+| `pnpm verify:lan-e2e` and `pnpm verify:virtual-lab` | **10/10** local HTTP checks and **11/11** virtual lab tests passed. Physical model reports remain open.                                                                                                                                                                                                                                                                                                                                                                             |
+| `pnpm audit --audit-level high`                     | No known dependency vulnerabilities.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+## UI and account regression checks
+
+Run `pnpm verify:layout` on the synchronized shell. In Turkish at widths 320, 360, 390
+and 430, it checks all three Smart tab selections and the gap above the category buttons
+in Settings and Notifications (12 px observed). Set `NEXUS_UI_PREVIEW` to a local directory
+to capture those screens. The same run verifies arrow-key navigation, expansion state,
+profile script loading and a backup round trip into another account without a device key.
+The same run checks that scrolling the DND time wheels does not fold its page header over the
+title on an 844×390 landscape phone.
+
+Run `pnpm verify:family-db` with Docker available. This starts an isolated PostgreSQL 16
+container, creates two local test identities and runs the repository migrations with
+minimal auth functions. It checks rollback, repeat application, permissions, visibility,
+invites, shared AI quota, membership revocation and ownership transfer. The test changes
+an entitlement row locally. It does not process a payment or run hosted cron jobs.
+
+## Visual screen pass (2026-12-25)
+
+Start `py -m http.server 4826 --directory www`, then run
+`node scripts/review-screens.mjs phone small tablet desktop`. It captures all 66 application
+pages at 390×844 Turkish, 320×700 German, 834×1112 Spanish and 1440×900 English. The
+review uses isolated browser profiles and blocks external requests. It records page errors,
+horizontal overflow, clipped labels, wrapped navigation labels, small controls and obscured
+actions. Small-hit checks include the CSS pseudo-element targets used by NEXUS buttons and
+links. Results default to `%TEMP%\nexus-screen-review`; the latest four-profile run was
+saved there.
+The three CarPlay, Siri Shortcuts and scenario-settings routes intentionally redirect to
+their parent page when opened without a platform or device context. The final four-profile
+run opened 264 screens with zero page errors, viewport overflow, clipped text, obscured
+actions or undersized effective touch targets. Long German headings use natural line wraps.
+
+The final narrow-screen pass kept all three card-picker category labels on one line at 320 px
+in Turkish, German and Spanish with zero viewport overflow. The German card title uses two
+lines. The Spanish onboarding copy and three mixed bold-label descriptions on Device Updates
+were corrected; `pnpm audit:i18n nexus-device-updates` passed in both desktop and phone
+profiles. The complete live language sweep passed: all 66 pages × desktop and phone
+profiles (132 openings), zero untranslated Turkish text, zero blank screens.
+
+## Full local qualification (2026-12-25)
+
+- `pnpm test`: **164 files, 2,907 tests passed**.
+- `pnpm typecheck`, `pnpm verify:layout`, `pnpm audit:i18n:coverage`,
+  `pnpm verify:desktop`, `pnpm audit:i18n`, and `pnpm verify:site` passed.
+- Full `pnpm audit:ui -- --no-shots`: **1,072 measurements across 66 pages and
+  eight viewport profiles**. The summary reports zero findings; a direct report
+  count also found zero page errors, console errors, failed requests, clipping,
+  broken images, overlap, horizontal overflow or undersized touch targets.
+- The focused Settings and Notifications audit passed **20/20 phone measurements**
+  at 320 px and 390 px. The audit now waits for local fonts before recording requests,
+  avoiding a false `ERR_ABORTED` when a redirected page closes during font loading.
+- CSP source scan: every `nexus-*.html` page has no `unsafe-inline` in
+  `script-src` and no inline event attributes. `docs/CSP-MIGRATION.md` records
+  the screen-by-screen extraction and service-worker copies.
+- `pnpm verify:family-db` could not run: Docker Desktop's Linux engine pipe was
+  unavailable. Its PostgreSQL migration, rollback and ownership-transfer checks
+  remain unverified on this machine.
+
+## Local release artifacts (2026-12-25)
+
+- Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
+  (versionCode 10076).
+  `pnpm release:mobile` copied the release output to the canonical APK names and
+  generated matching SHA-256 files. All three APK copies have hash
+  `9bb93baf59dcc05e60cb5f235bc544c58102e0a77ec71a911936fe0a9e185376`;
+  `apksigner verify` passed, and all 577 packaged web assets match the Android
+  shell byte for byte. No physical Android device was connected; the local AVD
+  install and in-place upgrade are recorded separately below.
+- Windows: `pnpm run dist:win` passed from this workspace path, including its `&`.
+  Electron Builder packaged x64 and ARM64 and produced `desktop/dist/NEXUS-Setup.exe`.
+  The `app.asar` includes all 575 files from `desktop/app`; `latest.yml` reports
+  version 1.0.76 and matches the installer size and SHA-512. No Windows signing
+  certificate is configured, so the executable and installer remain unsigned.
+- Live health check: the site, AI worker, Supabase health endpoint and Windows/Linux
+  download URLs responded; Supabase returned its expected unauthenticated 401. The
+  public `latest.yml` still says 1.0.75 while the local candidate is 1.0.76. The
+  public installer is **293,022,623** bytes; the local installer is **293,044,158**
+  bytes with its own matching local SHA-512 manifest. Public reachability passes, but
+  the 1.0.76 candidate has not been published.
+- Android update path: on a separate clean Android 36 AVD, the local signed 1.0.62
+  baseline installed, then 1.0.75 installed over it with `adb install -r`. The
+  package data directory stayed the same, MainActivity resumed and logcat had no
+  fatal app error. A pre-existing 1.0.74 AVD copy was debuggable and used a different
+  signer; Android correctly rejected a release-over-debug update without changing it.
+  The available `Nexus_Test` AVD currently contains 1.0.74; no 1.0.76 install was
+  attempted on it. Physical-phone install and upgrade remain untested.
+
+## Family release prerequisites
+
+Review the 22 and 23 December migrations in a disposable staging database first.
+Use a single transaction and check that a failed constraint update rolls back both changes.
+Check function grants, existing plans, new Family entitlements, repeated payment events and refunds.
+Verify owner transfer and revoked access across two signed-in devices before release.
+
+The manual Supabase workflow has an optional `apply_family_updates` input, off by default.
+It targets the workflow's configured project and also runs the existing support and account
+deployment steps. It is **not a staging dry run**. The workflow itself is checked statically.
+No remote migration, checkout or refund was performed in the local run.
 
 ## Always-on (CI, every push/PR)
 
-| Gate | Channel | Last result |
-| --- | --- | --- |
-| Typecheck (`tsc --noEmit`) | `ci.yml` → build | ✅ clean |
-| Unit + integration suite (vitest) | `ci.yml` → build | ✅ 159 files / **2724/2724** |
-| Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite | ✅ |
-| Brand assets (launcher/splash, 26 Android densities + iOS) | inside the suite | ✅ |
-| Prettier format check | `ci.yml` → build | ✅ |
-| Dependency audit ≥ high | `ci.yml` → security | ✅ 0 open (2026-10-29) |
-| Site bundle secret scan (`service_role` grep) | `web-deploy.yml` | ✅ |
-| Translation coverage gate | `audit:i18n:coverage` | ✅ **1410/1410 = 100%** |
+| Gate                                                                                                                  | Channel               | Last result                              |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
+| Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 164 files / **2906/2906** locally     |
+| Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
+| Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
+| Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |
+| Dependency audit ≥ high                                                                                               | `ci.yml` → security   | ✅ 0 open (2026-12-25)                   |
+| Site bundle secret scan (`service_role` grep)                                                                         | `web-deploy.yml`      | ✅                                       |
+| Translation coverage gate                                                                                             | `audit:i18n:coverage` | ✅ **1414/1414** catalog entries locally |
 
 ## Release channels (tag `v*` or `main` push)
 
-| Channel | What it proves |
-| --- | --- |
-| `web-deploy.yml` | Site builds → smoke-verifies → deploys to `nexus-smarthome.pages.dev` |
+| Channel               | What it proves                                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `web-deploy.yml`      | Site builds → smoke-verifies → deploys to `nexus-smarthome.pages.dev`                                                                                  |
 | `desktop-release.yml` | Signed? no → unsigned but consistent Windows/Linux installers + checksums; macOS gated behind `MACOS_BUILD`, now signable via `MACOS_SIGN` (see below) |
-| `android-release.yml` | Signed APK + `.sha256.txt` (keystore from secrets) |
-| `release-catchup.yml` | Self-heals any release tag missing assets |
+| `android-release.yml` | Signed APK + `.sha256.txt` (keystore from secrets)                                                                                                     |
+| `release-catchup.yml` | Self-heals any release tag missing assets                                                                                                              |
 
 ## Automated UI / flow audits (local host, `pnpm` scripts)
 
@@ -33,7 +144,7 @@ Recorded 2026-10-29 against the current `www/` mirror:
 
 - **UI grid audit** (`node scripts/ui-audit.mjs --only=home,smart,pair,settings --profiles=phone,desktop --no-shots`):
   52 page/profile measurements across 13 pages → **no layout or functional
-  failures**; 4 findings, all the *intentional* behavior of
+  failures**; 4 findings, all the _intentional_ behavior of
   `nexus-smart-app-detail.html` redirecting to `nexus-smart.html` when opened
   without a device context.
 - **Login / MFA flow** (Playwright/Chromium, phone viewport 420×750, via
@@ -66,11 +177,11 @@ Recorded 2026-10-29 against the current `www/` mirror:
      `{switch: true}` ▶ read-back `value: 1` ✅
   7. `setCharacteristics {"aid.bri": 40}` ▶ log `{brightness: 40}` ✅
   8. Outlet `On:=true` ▶ log `{switch: true}` ✅
-  Verdict line: `KİT-E2E: TAMAM` (scratch log database under gitignored
-  `.audit-shots/kit-e2e/`). Same flow the i18n suite tests app-side surfaces:
-  suite total after this release is 1089/1089; i18n static coverage 657/657
-  (100%). Honest boundary: nothing here claims a real iPhone completed the
-  pairing — that is the human step below.
+     Verdict line: `KİT-E2E: TAMAM` (scratch log database under gitignored
+     `.audit-shots/kit-e2e/`). Same flow the i18n suite tests app-side surfaces:
+     suite total after this release is 1089/1089; i18n static coverage 657/657
+     (100%). Honest boundary: nothing here claims a real iPhone completed the
+     pairing — that is the human step below.
 
 ## Requires a human (cannot be faked — house rule number 1)
 
@@ -79,8 +190,8 @@ Recorded 2026-10-29 against the current `www/` mirror:
   are software-only checks against local simulated devices; they do not satisfy this
   human/hardware step. See `docs/VIRTUAL-LAB.md`.
 - **macOS signing/notarization**: request Apple Developer credentials, then
-  set repo *secrets* `MACOS_IDENTITY`, `APPLE_ID`,
-  `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`, set *variable*
+  set repo _secrets_ `MACOS_IDENTITY`, `APPLE_ID`,
+  `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`, set _variable_
   `MACOS_SIGN=true` and rebuild a `v*` tag. The unsigned build remains the
   default until then.
 - **Third app language**: `lang-en.js` is a full overlay (~2.9k keys) behind a

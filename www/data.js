@@ -107,7 +107,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting'],
         heroImage: 'assets/photos/photo-1586023492125-27b2c045efd7.jpg',
         introduction: 'Evdeki aydınlatma cihazlarını oda bazlı tek bir akış içinde yönet. Aç kapa, parlaklık, renk sıcaklığı ve hızlı sahne kısayolları aynı uygulamada toplansın.',
-        features: ['Işık Aç/Kapat', 'Renk Sıcaklığı', 'Parlaklık Kontrolü', 'Hızlı Yüzdeler', 'Oda Bazlı Geçiş'],
+        features: ['Işık Aç/Kapat', 'Renk Sıcaklığı', 'Parlaklık Kontrolü', 'Hızlı Yüzdeler', 'Oda Bazlı Geçiş', 'Tümünü Aç/Kapat', 'Sahne Kısayolları', 'Oda Durumu'],
         prompt: 'Tüm evi oda bazlı kontrol eden bir akıllı ışık paneli oluştur. Her oda için aç/kapat, parlaklık ve renk sıcaklığı kontrolleri olsun. Hemen kullanılabilecek hızlı yüzdeler ve tümünü aç/tümünü kapat aksiyonları ekle.',
         quickRunLabel: 'Akşam Ortamı'
     },
@@ -119,7 +119,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['climate'],
         heroImage: 'assets/photos/photo-1524758631624-e2822e304c36.jpg',
         introduction: 'Klima ve termostatları tek panelden yönet, odalara göre konfor profilleri oluştur ve günlük kullanım için hazır modlar kullan.',
-        features: ['Sıcaklık Ayarı', 'Eko Modu', 'Oda Bazlı Kontrol', 'Hızlı Modlar', 'Konfor Profilleri'],
+        features: ['Sıcaklık Ayarı', 'Eko Modu', 'Oda Bazlı Kontrol', 'Hızlı Modlar', 'Konfor Profilleri', 'Isıtma/Soğutma Modu', 'Oda Sıcaklık Özeti', 'Zamanlama'],
         prompt: 'Evdeki klima ve termostatları tek panelde yöneten bir iklim konfor uygulaması oluştur. Sıcaklık ayarı, hızlı mod seçenekleri, eko modu ve oda bazlı kontrol aksiyonları olsun.',
         quickRunLabel: 'Konfor Modu'
     },
@@ -131,7 +131,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['security'],
         heroImage: 'assets/photos/photo-1558002038-1055907df827.jpg',
         introduction: 'Kamera, kilit ve sensörleri aynı ekranda gör. Evdeyim ve dışarıdayım modları, kritik durum özetleri ve hızlı güvenlik aksiyonları tek yerde toplansın.',
-        features: ['Kamera Durumu', 'Kilit Kontrolü', 'Dışarıdayım Modu', 'Hızlı Güvenlik', 'Durum Özeti'],
+        features: ['Kamera Durumu', 'Kilit Kontrolü', 'Dışarıdayım Modu', 'Hızlı Güvenlik', 'Durum Özeti', 'Sensör Uyarıları', 'Evdeyim Modu', 'Kritik Durumlar'],
         prompt: 'Kamera, kilit ve sensörleri tek ekranda gösteren bir ev güvenlik merkezi oluştur. Evdeyim ve dışarıdayım modları, hızlı kontrol butonları ve kritik durum özetleri ekle.',
         quickRunLabel: 'Güvenlik Kontrolü'
     },
@@ -143,7 +143,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['media'],
         heroImage: 'assets/photos/photo-1489599849927-2ee91cede3ba.jpg',
         introduction: 'TV, medya kutusu ve ortam ışıklarını tek aksiyonda birleştir. Film başlat, gece modu ve dikkat dağıtmayan eğlence sahneleri kolayca kurulabilsin.',
-        features: ['Film Başlat', 'Ortam Işıkları', 'Ses Seviyesi', 'Gece Modu', 'Eğlence Sahnesi'],
+        features: ['Film Başlat', 'Ortam Işıkları', 'Ses Seviyesi', 'Gece Modu', 'Eğlence Sahnesi', 'TV Kontrolü', 'Medya Başlatma', 'Işık Senkronu'],
         prompt: 'TV ve medya cihazları için bir sinema modu uygulaması oluştur. Film başlat, ses seviyesi, ortam ışıkları ve dikkat dağıtmayan gece eğlence kısayolları olsun.',
         quickRunLabel: 'Film Başlat'
     },
@@ -155,7 +155,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['energy'],
         heroImage: 'assets/photos/photo-1416339306562-f3d12fefd36f.jpg',
         introduction: 'Akıllı prizler ve enerji tüketen cihazları tek merkezde topla. Hemen uygulanabilen tasarruf profilleri ve zamanlı eko aksiyonları oluştur.',
-        features: ['Hızlı Kapatma', 'Eko Profilleri', 'Zamanlı Tasarruf', 'Tüketim Özeti', 'Priz Grupları'],
+        features: ['Hızlı Kapatma', 'Eko Profilleri', 'Zamanlı Tasarruf', 'Tüketim Özeti', 'Priz Grupları', 'Anlık Güç Durumu', 'Cihaz Bazlı Takip', 'Tasarruf Zamanı'],
         prompt: 'Akıllı prizleri ve enerji tüketen cihazları yöneten bir enerji tasarruf paneli oluştur. Hızlı kapatma, eko profiller, zamanlanmış tasarruf ve tüketim özetleri ekle.',
         quickRunLabel: 'Tasarruf Başlat'
     },
@@ -167,7 +167,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting', 'security', 'media'],
         heroImage: 'assets/photos/photo-1595526114035-0d45ed16cfbf.jpg',
         introduction: 'Misafir gelmeden önce giriş, aydınlatma, ortak alan ve eğlence cihazlarını tek panelde hazırla. Ev içinde rahat ama güvenli bir karşılama akışı oluştur.',
-        features: ['Karşılama Işığı', 'Ortak Alan Hazırlık', 'Misafir Erişimi', 'Sessiz Bildirim', 'Tek Dokunuş Hazırlık'],
+        features: ['Karşılama Işığı', 'Ortak Alan Hazırlık', 'Misafir Erişimi', 'Sessiz Bildirim', 'Tek Dokunuş Hazırlık', 'Giriş Kontrolü', 'Ortak Alan Işıkları', 'Misafir Senaryosu'],
         prompt: 'Misafir geldiği anda giriş, aydınlatma ve ortak alan cihazlarını hazırlayan bir misafir modu uygulaması oluştur. Karşılama ışığı, sessiz bildirim ve misafir erişim adımları olsun.',
         quickRunLabel: 'Misafir Modu'
     },
@@ -179,7 +179,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting', 'security', 'climate'],
         heroImage: 'assets/photos/photo-1586105251261-72a756497a11.jpg',
         introduction: 'Yatmadan önce gerekli tüm ev kontrollerini tek merkezde topla. Işık azaltma, rahatsız etme, kilit kontrolü ve gece iklim ayarları tek ekranda yönetilsin.',
-        features: ['Işık Azaltma', 'Rahatsız Etme', 'Kilit Kontrolü', 'Gece Sıcaklığı', 'Son Kontrol Özeti'],
+        features: ['Işık Azaltma', 'Rahatsız Etme', 'Kilit Kontrolü', 'Gece Sıcaklığı', 'Son Kontrol Özeti', 'Gece Kilit Kontrolü', 'Sessiz Bildirim', 'Yatma Zamanı'],
         prompt: 'Yatmadan önce ışık, sessiz mod, kilit ve iklim ayarlarını yöneten bir uykuya hazırlık merkezi oluştur. Son kontrol özeti ve tek dokunuş gece modu ekle.',
         quickRunLabel: 'Uykuya Geç'
     },
@@ -191,7 +191,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting', 'security', 'energy'],
         heroImage: 'assets/photos/photo-1522708323590-d24dbb6b0267.jpg',
         introduction: 'Evden çıkmadan önce açık kalan ışık, priz, klima ve güvenlik ayarlarını tek panelde gör. Hızlı kapatma ve güvenlik aktif etme adımlarını tek akışa topla.',
-        features: ['Açık Cihaz Özeti', 'Hızlı Kapatma', 'Kilit Durumu', 'Enerji Kontrolü', 'Çıkış Hazırlığı'],
+        features: ['Açık Cihaz Özeti', 'Hızlı Kapatma', 'Kilit Durumu', 'Enerji Kontrolü', 'Çıkış Hazırlığı', 'Açık Işıkları Gör', 'Çıkışta Kapat', 'Güvenliği Etkinleştir'],
         prompt: 'Evden çıkarken açık cihazları, kilit durumunu ve enerji ayarlarını tek ekranda gösteren bir çıkış kontrolü uygulaması oluştur. Hızlı kapatma ve güvenlik aktif etme butonları ekle.',
         quickRunLabel: 'Evden Çıkıyorum'
     },
@@ -203,7 +203,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting', 'climate', 'media'],
         heroImage: 'assets/photos/photo-1493809842364-78817add7ffb.jpg',
         introduction: 'Sabahları evini yumuşak bir geçişle uyandır. Işıklar kademeli açılır, iklim konfor seviyesine gelir ve günün özeti tek ekranda seni karşılar.',
-        features: ['Kademeli Işık', 'Sabah İklimi', 'Gün Özeti', 'Müzik Başlat', 'Tek Dokunuş'],
+        features: ['Kademeli Işık', 'Sabah İklimi', 'Gün Özeti', 'Müzik Başlat', 'Tek Dokunuş', 'Perde Açma', 'Kademeli Başlatma', 'Sabah Rutini'],
         prompt: 'Sabah uyanma rutinini yöneten bir günaydın akışı oluştur. Kademeli açılan ışıklar, iklim ayarı, gün özeti ve müzik başlatma adımları olsun.',
         quickRunLabel: 'Günaydın'
     },
@@ -215,7 +215,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting', 'climate', 'media'],
         heroImage: 'assets/photos/photo-1600585154340-be6161a56a0c.jpg',
         introduction: 'Eve vardığında ev seni hazırlasın: giriş ve salon ışıkları, ideal sıcaklık ve istediğin müzik tek senaryoda buluşur.',
-        features: ['Giriş Işığı', 'Salon Hazırlığı', 'İklim Karşılama', 'Müzik', 'Konum Tetikleyici'],
+        features: ['Giriş Işığı', 'Salon Hazırlığı', 'İklim Karşılama', 'Müzik', 'Konum Tetikleyici', 'Oda Işıkları', 'Kapı Girişi', 'Karşılama Senaryosu'],
         prompt: 'Eve geldiğinde çalışacak bir karşılama senaryosu uygulaması oluştur. Giriş ışıkları, salon hazırlığı, iklim ve müzik adımları olsun.',
         quickRunLabel: 'Eve Geldim'
     },
@@ -227,7 +227,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['security', 'lighting', 'energy'],
         heroImage: 'assets/photos/photo-1600566753190-17f0baa2a6c3.jpg',
         introduction: 'Evden uzun süre uzak kalırken enerji kesilsin, ışıklar evde biri varmış gibi davransın ve kritik sensörler anında haber versin.',
-        features: ['Tasarruf Modu', 'Taklit Işık', 'Sensör Nöbeti', 'Anlık Uyarı', 'Dönüş Hazırlığı'],
+        features: ['Tasarruf Modu', 'Taklit Işık', 'Sensör Nöbeti', 'Anlık Uyarı', 'Dönüş Hazırlığı', 'Evdeymiş Gibi Işık', 'Kapı/Pencere Takibi', 'Tatil Planı'],
         prompt: 'Tatil modunda evi koruyan bir uygulama oluştur. Enerji tasarrufu, evde biri varmış izlenimi veren ışık planı, sensör nöbeti ve anlık uyarı adımları olsun.',
         quickRunLabel: 'Evde Yokum'
     },
@@ -239,7 +239,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['general'],
         heroImage: 'assets/photos/photo-1558317374-067fb5f30001.jpg',
         introduction: 'Temizlik cihazlarını gün ve oda bazlı planla. Süpürme saatleri, bölgeler ve temizlik sonrası özet tek akışta yürüsün.',
-        features: ['Oda Planı', 'Zamanlı Temizlik', 'Bölge Seçimi', 'Durum Özeti', 'Hızlı Başlat'],
+        features: ['Oda Planı', 'Zamanlı Temizlik', 'Bölge Seçimi', 'Durum Özeti', 'Hızlı Başlat', 'Süpürme Başlat', 'Temizlik Durumu', 'Oda Sırası'],
         prompt: 'Robot süpürge ve temizlik cihazlarını yöneten bir temizlik rutini uygulaması oluştur. Oda bazlı plan, zamanlı temizlik, bölge seçimi ve hızlı başlat aksiyonları olsun.',
         quickRunLabel: 'Temizlik Başlat'
     },
@@ -251,7 +251,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['general'],
         heroImage: 'assets/photos/photo-1416879595882-3373a0480b5b.jpg',
         introduction: 'Bahçeni saat ve toprak nemine göre sula. Bölge bazlı programlar, yağış erteleme ve sulama özeti tek panelde toplansın.',
-        features: ['Bölge Sulama', 'Nem Sensörü', 'Yağış Erteleme', 'Zamanlama', 'Sulama Özeti'],
+        features: ['Bölge Sulama', 'Nem Sensörü', 'Yağış Erteleme', 'Zamanlama', 'Sulama Özeti', 'Toprak Nem Durumu', 'Yağmura Göre Ertele', 'Bölge Zamanlayıcı'],
         prompt: 'Bahçe sulamasını yöneten bir uygulama oluştur. Bölge bazlı sulama, toprak nemi kontrolü, yağışta erteleme ve zamanlama adımları olsun.',
         quickRunLabel: 'Sulama Başlat'
     },
@@ -263,7 +263,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['energy', 'security'],
         heroImage: 'assets/photos/photo-1618221195710-dd6b41faaea6.jpg',
         introduction: 'Hava kalitesi düştüğünde temizleyici ve havalandırmayı devreye al. Ölçümler, eşikler ve alınan aksiyonlar tek ekranda izlensin.',
-        features: ['Canlı Ölçüm', 'Eşik Uyarısı', 'Otomatik Temizlik', 'Havalandırma', 'Günlük Özet'],
+        features: ['Canlı Ölçüm', 'Eşik Uyarısı', 'Otomatik Temizlik', 'Havalandırma', 'Günlük Özet', 'Sensör Durumu', 'Hava Temizleyici Kontrolü', 'Ölçüm Geçmişi'],
         prompt: 'Hava kalitesini izleyen bir uygulama oluştur. Sensör ölçümleri, eşik uyarıları, temizleyici ve havalandırma otomasyonu ve günlük özet adımları olsun.',
         quickRunLabel: 'Hava Taraması'
     },
@@ -275,7 +275,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting', 'media'],
         heroImage: 'assets/photos/photo-1519710164239-da123dc03ef4.jpg',
         introduction: 'Çalışmaya başlarken bildirimler kısılır, ışık odaklanmaya uygun seviyeye gelir ve mola sonları hatırlatılır.',
-        features: ['Rahatsız Etme', 'Odak Işığı', 'Mola Hatırlatıcı', 'Sahne Geçişi', 'Oturum Özeti'],
+        features: ['Rahatsız Etme', 'Odak Işığı', 'Mola Hatırlatıcı', 'Sahne Geçişi', 'Oturum Özeti', 'Çalışma Başlat', 'Mola Döngüsü', 'Çalışma Alanı'],
         prompt: 'Çalışma odak modu oluşturan bir uygulama yap. Rahatsız etme, odak ışığı, mola hatırlatıcı ve oturum özeti adımları olsun.',
         quickRunLabel: 'Odak Başlat'
     },
@@ -287,7 +287,7 @@ const NEXUS_SMART_APP_TEMPLATES = [
         deviceTypes: ['lighting'],
         heroImage: 'assets/photos/photo-1565814329452-e1efa11c5b89.jpg',
         introduction: 'Akşamüstü ışıkları tek dokunuşla sakin bir tona çevir; salon, mutfak ve koridor için hazır akşam sahneleri sun.',
-        features: ['Sahne Tonları', 'Oda Geçişleri', 'Zamanlama', 'Karartma', 'Hızlı Sahne'],
+        features: ['Sahne Tonları', 'Oda Geçişleri', 'Zamanlama', 'Karartma', 'Hızlı Sahne', 'Gün Batımı Planı', 'Salon Işığı', 'Hazır Sahneler'],
         prompt: 'Akşam ortamını kuran bir ışık sahnesi uygulaması oluştur. Oda bazlı sakin tonlar, karartma ve zamanlama aksiyonları olsun.',
         quickRunLabel: 'Akşam Sahnesi'
     }
@@ -1462,7 +1462,7 @@ function renderDevices() {
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path></svg>
                     İlk cihazını ekle
                 </a>
-                <button type="button" class="nx-empty__demo" onclick="window.nexusOpenDemoHome && window.nexusOpenDemoHome()">
+                <button type="button" class="nx-empty__demo" data-nx-empty-action="demo-home">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     Örnek Evi İncele (Demo)
                 </button>
@@ -1507,7 +1507,7 @@ function renderDevices() {
                 try { imgSrc = window.NX.imageUrl(device); } catch (e) { imgSrc = ''; }
             }
             const visual = imgSrc
-                ? `<div class="mb-2 flex items-center" style="height:56px"><img src="${imgSrc}" alt="" style="height:56px;width:72px;object-fit:contain;object-position:left center" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/products/generic-smart-hub.png'"></div>`
+                ? `<div class="mb-2 flex items-center" style="height:56px"><img src="${imgSrc}" alt="" style="height:56px;width:72px;object-fit:contain;object-position:left center" loading="lazy" decoding="async" data-image-fallback="assets/products/generic-smart-hub.png"></div>`
                 : `<div class="w-10 h-10 rounded-full ${bg} ${color} flex items-center justify-center mb-3">${iconSvg}</div>`;
             // Ad kutuya sığmazsa tek satırda kesmek telefon kartında cihazı tanınmaz kılıyordu
             // ("Oturma Odası Lambası" → "Oturma Odası La…"). Tasarım sistemindeki .nx-name gibi
@@ -1637,3 +1637,19 @@ function renderStatusStrip() {
 window.renderNexusStatusStrip = renderStatusStrip;
 
 window.renderNexusDevices = renderDevices;
+
+// Shared device cards are rendered dynamically on several screens, so their actions and
+// image fallback use document listeners instead of inline event attributes.
+document.addEventListener('click', function (event) {
+    const target = event.target instanceof Element ? event.target : null;
+    const demoButton = target && target.closest('[data-nx-empty-action="demo-home"]');
+    if (demoButton && typeof window.nexusOpenDemoHome === 'function') window.nexusOpenDemoHome();
+});
+document.addEventListener('error', function (event) {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+    const fallback = image.getAttribute('data-image-fallback');
+    if (!fallback) return;
+    image.removeAttribute('data-image-fallback');
+    image.src = fallback;
+}, true);

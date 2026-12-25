@@ -23,6 +23,82 @@ export const APP_JS = [
   "lan-connectors.js",
   "integrations-page.js",
   "pair-page.js",
+  "profile-page.js",
+  "nexus-leave-home-summary-page.js",
+  "scene-page-icons.js",
+  "nexus-board-page.js",
+  "nexus-logs-page.js",
+  "nexus-services-page.js",
+  "nexus-smart-app-detail-page.js",
+  "nexus-orders-page.js",
+  "nexus-home-schedule-page.js",
+  "nexus-movie-mode-page.js",
+  "nexus-air-quality-page.js",
+  "nexus-carplay-page.js",
+  "nexus-ai-protect-page.js",
+  "nexus-guest-mode-page.js",
+  "nexus-home-network-page.js",
+  "nexus-cards-page.js",
+  "nexus-forgot-password-page.js",
+  "nexus-energy-devices-page.js",
+  "nexus-dnd-config.js",
+  "nexus-dnd-page.js",
+  "nexus-menu-config.js",
+  "nexus-menu-page.js",
+  "nexus-web-guard.js",
+  "nexus-web-page.js",
+  "nexus-homekit-platform.js",
+  "nexus-homekit-desktop-bridge.js",
+  "nexus-homekit-page.js",
+  "nexus-room-scenes-storage.js",
+  "nexus-room-scenes-page.js",
+  "nexus-room-scenes-icons.js",
+  "nexus-feedback-page.js",
+  "nexus-instant-notifications-page.js",
+  "nexus-instant-notifications-push.js",
+  "nexus-scenario-settings-compat.js",
+  "nexus-scenario-settings-page.js",
+  "nexus-setup-code-config.js",
+  "nexus-setup-code-page.js",
+  "nexus-multi-video-page.js",
+  "nexus-multi-video-icons.js",
+  "nexus-onboarding-page.js",
+  "nexus-onboarding-mockups.js",
+  "nexus-billing-page.js",
+  "nexus-messages-page.js",
+  "nexus-device-updates-page.js",
+  "nexus-device-updates-toast.js",
+  "nexus-device-page.js",
+  "nexus-map-page.js",
+  "nexus-discover-hydrate.js",
+  "nexus-discover-icons.js",
+  "nexus-discover-page.js",
+  "nexus-lighting-master-page.js",
+  "nexus-lighting-master-icons.js",
+  "nexus-siri-platform.js",
+  "nexus-siri-storage.js",
+  "nexus-siri-shortcuts-page.js",
+  "nexus-energy-strategy-page.js",
+  "nexus-energy-page.js",
+  "nexus-energy-metrics.js",
+  "nexus-register-oauth.js",
+  "nexus-register-icons.js",
+  "nexus-register-password.js",
+  "nexus-register-page.js",
+  "nexus-user-info-page.js",
+  "nexus-skills-page.js",
+  "nexus-plus-page.js",
+  "nexus-scan-page.js",
+  "nexus-program-page.js",
+  "nexus-pair-page.js",
+  "nexus-account-security-page.js",
+  "nexus-chat-config.js",
+  "nexus-chat-page.js",
+  "nexus-home-hydrate.js",
+  "nexus-home-page.js",
+  "nexus-smart-config.js",
+  "nexus-smart-hydrate.js",
+  "nexus-smart-page.js",
   "skills-page.js",
   "household-page.js",
   "family-chat-page.js",
@@ -61,7 +137,17 @@ export const APP_JS = [
   "location-trigger.js",
   "energy-strategies.js",
 ];
-export const APP_FILES = ["index.html", "logos.json", "logo.png", "siri-logo.png", "favicon.ico", "sw.js", "firebase-messaging-sw.js", "manifest.webmanifest", "automation-worker.html"];
+export const APP_FILES = [
+  "index.html",
+  "logos.json",
+  "logo.png",
+  "siri-logo.png",
+  "favicon.ico",
+  "sw.js",
+  "firebase-messaging-sw.js",
+  "manifest.webmanifest",
+  "automation-worker.html",
+];
 export const APP_DIRS = ["css", "fonts", "js", "assets", "icons", "leaflet"];
 
 function copy(src, dst) {
@@ -78,10 +164,18 @@ function copy(src, dst) {
 }
 
 let n = 0;
+const mirroredFiles = [];
 for (const f of fs.readdirSync(APP)) {
   // lang-<kod>.js topluluk sözlükleri kendiliğinden gelir (docs/TRANSLATING.md); listeye eklenmesi gerekmez.
-  if (/^nexus-.*\.html$/.test(f) || /^lang-[a-z]{2,3}(-[A-Za-z]{2,4})?\.js$/.test(f) || APP_FILES.includes(f) || APP_JS.includes(f))
+  if (
+    /^nexus-.*\.html$/.test(f) ||
+    /^lang-[a-z]{2,3}(-[A-Za-z]{2,4})?\.js$/.test(f) ||
+    APP_FILES.includes(f) ||
+    APP_JS.includes(f)
+  ) {
     n += copy(path.join(APP, f), path.join(WWW, f));
+    mirroredFiles.push(f);
+  }
 }
 for (const d of APP_DIRS) n += copy(path.join(ROOT, d), path.join(WWW, d));
 
@@ -110,7 +204,9 @@ function stampSwVersion() {
   }
   fs.writeFileSync(swPath, stamped);
   const srcSw = path.join(APP, "sw.js");
-  const srcText = fs.readFileSync(srcSw, "utf8").replace(/nexus-shell-(__NEXUS_SW_VERSION__|[0-9a-f]{12})/g, stamp);
+  const srcText = fs
+    .readFileSync(srcSw, "utf8")
+    .replace(/nexus-shell-(__NEXUS_SW_VERSION__|[0-9a-f]{12})/g, stamp);
   fs.writeFileSync(srcSw, srcText);
 }
 stampSwVersion();
@@ -148,8 +244,7 @@ if (fs.existsSync(path.join(ROOT, "android", "app", "src", "main", "assets"))) {
 }
 
 // Masaüstü kabuğu (tek kaynak ilkesi): desktop/app, Electron'un yüklediği kopyadır.
-// Yalnız varlıklar (ikon/logo/manifest) aynalanır; HTML/JS oradan da aynı kaynaktan
-// gelir, ama desktop.js gibi kabuğa özel dosyalar korunur.
+// Uygulamanın güncel HTML/JS dosyaları dahil edilir. Kabuğun kendi yapılandırması korunur.
 const DESKTOP_APP = path.join(ROOT, "desktop", "app");
 if (fs.existsSync(DESKTOP_APP)) {
   let d = 0;
@@ -166,7 +261,7 @@ if (fs.existsSync(DESKTOP_APP)) {
   // APP_FILES (index.html, sw.js, manifest...) da tek kaynaktan gelir: repo-source
   // bekçisi masaüstü kabuğunun src/app ile bayt özdeş olmasını şart koşar. cloud-config.js
   // kabuğa özgü üretilen dosyadır, aynalanmaz.
-  for (const name of APP_FILES) {
+  for (const name of mirroredFiles) {
     if (name === "cloud-config.js") continue;
     const from = path.join(WWW, name);
     if (!fs.existsSync(from)) continue;

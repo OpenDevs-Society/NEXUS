@@ -4,8 +4,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-const HTML = readFileSync(resolve(REPO_ROOT, "src/app/nexus-energy.html"), "utf8");
-const block = HTML.split("// >>> energy-history")[1]?.split("// <<< energy-history")[0] ?? "";
+const PAGE_SCRIPT = readFileSync(resolve(REPO_ROOT, "src/app/nexus-energy-page.js"), "utf8");
+const block =
+  PAGE_SCRIPT.split("// >>> energy-history")[1]?.split("// <<< energy-history")[0] ?? "";
 
 type S = { t: number; w: number; d: [string, number][] };
 const eh = new Function(

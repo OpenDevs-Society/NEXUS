@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,21 +11,6 @@
 <title>NEXUS — Plus</title>
 <!-- Tailwind CSS v3 CDN -->
 <link href="css/tailwind.css" rel="stylesheet"/><link href="css/nexus-ui.css" rel="stylesheet"/>
-<!-- Custom Configuration for Tailwind (NEXUS brand palette) -->
-<script>
-    window.tailwind = window.tailwind || {};
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'nexus-purple': '#4C7DFF',
-            'nexus-cyan': '#22D3EE',
-            'nexus-brand': '#4C7DFF',
-          }
-        }
-      }
-    }
-  </script>
 <!-- Google Fonts: Inter (NEXUS body font) -->
 <link href="fonts/inter/inter.css" rel="stylesheet"/>
   <!-- BEGIN: Custom Styles -->
@@ -66,7 +51,7 @@
 <!-- BEGIN: Navigation Bar -->
 <header class="w-full flex justify-between items-center pb-4 mb-4 pt-6" data-purpose="top-navigation">
 <!-- Back Arrow Icon -->
-<button onclick="window.history.length > 1 ? history.back() : window.location.href='nexus-home.html'" aria-label="Geri" class="p-1 -ml-1">
+<button id="plus-back" aria-label="Geri" class="p-1 -ml-1">
 <svg class="h-7 w-7 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
@@ -74,7 +59,7 @@
 <!-- Abonelik durumu badge -->
 <span id="plan-badge" class="hidden text-xs font-bold px-3 py-1.5 rounded-full text-white" style="background:var(--nx-accent,#4C7DFF)">Aktif</span>
 <!-- Document Icon -->
-<button onclick="window.location.href='nexus-billing.html'" aria-label="Ödemeler ve Abonelik" class="p-2">
+<button id="plus-billing" aria-label="Ödemeler ve Abonelik" class="p-2">
 <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
@@ -105,21 +90,21 @@
 <!-- BEGIN: Pricing Plans -->
 <section class="w-full max-w-md grid grid-cols-2 gap-4 mb-8" data-purpose="subscription-plans">
 <!-- Annual Plan (Highlighted) -->
-<div role="button" tabindex="0" id="plan-annual" onclick="selectPlan('Yıllık')" class="bg-white dark:bg-slate-800 dark:bg-slate-800 border-2 border-nexus-purple rounded-3xl p-5 text-center flex flex-col justify-center shadow-sm relative cursor-pointer ring-2 ring-nexus-purple transition-all" data-plan="Yıllık">
+<div role="button" aria-pressed="true" tabindex="0" id="plan-annual" class="bg-white dark:bg-slate-800 dark:bg-slate-800 border-2 border-nexus-purple rounded-3xl p-5 text-center flex flex-col justify-center shadow-sm relative cursor-pointer ring-2 ring-nexus-purple transition-all focus-visible:outline-none focus-visible:ring-4" data-plan="Yıllık">
 <div class="absolute -top-3 left-1/2 -translate-x-1/2 nx-accent-contrast text-white text-xs font-bold px-3 py-1 rounded-full">Popüler</div>
 <h3 class="text-xl font-bold text-black dark:text-white dark:text-white">Yıllık</h3>
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">7 gün ücretsiz deneme</p>
 <div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pa-price">—</div>
 <div class="text-gray-400 text-sm" id="pa-sub">—</div>
-<button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Yıllık'); ctaAction();"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>Ücretsiz Dene</span></button>
+<button type="button" class="nx-plan-cta" data-plus-action="annual-trial"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>Ücretsiz Dene</span></button>
 </div>
 <!-- Monthly Plan -->
-<div role="button" tabindex="0" id="plan-monthly" onclick="selectPlan('Aylık')" class="bg-white dark:bg-slate-800 dark:bg-slate-800 border-2 border-gray-100 rounded-3xl p-5 text-center flex flex-col justify-center shadow-sm cursor-pointer transition-all" data-plan="Aylık">
+<div role="button" aria-pressed="false" tabindex="0" id="plan-monthly" class="bg-white dark:bg-slate-800 dark:bg-slate-800 border-2 border-gray-100 rounded-3xl p-5 text-center flex flex-col justify-center shadow-sm cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-4" data-plan="Aylık">
 <h3 class="text-xl font-bold text-black dark:text-white dark:text-white">Aylık</h3>
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-sm mb-2">3 gün ücretsiz deneme</p>
 <div class="text-2xl font-bold text-black dark:text-white dark:text-white" id="pm-price">—</div>
 <div class="text-gray-400 text-sm" id="pm-sub">—</div>
-<button type="button" class="nx-plan-cta" onclick="event.stopPropagation(); selectPlan('Aylık'); ctaAction();"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>Ücretsiz Dene</span></button>
+<button type="button" class="nx-plan-cta" data-plus-action="monthly-trial"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/></svg>Ücretsiz Dene</span></button>
 </div>
 </section>
 <!-- BEGIN: Family Plan Card -->
@@ -139,7 +124,7 @@
 <p class="text-gray-600 dark:text-gray-300 text-sm mt-3 leading-relaxed">NEXUS+'taki her şey ve ortak AI yanıt havuzu. Ev üyeleri, izinler ve aile sohbeti zaten ücretsiz.</p>
 <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700/70">
 <div class="flex items-baseline gap-1"><span class="text-2xl font-extrabold text-black dark:text-white" id="fam-price">—</span><span class="text-gray-400 text-sm font-medium" id="fam-sub">—</span></div>
-<button type="button" id="fam-cta" class="nx-plan-cta" style="margin-top:0 !important;min-width:170px;" onclick="openFamilyCheckout()"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Aileyi Başlat</span></button>
+<button type="button" id="fam-cta" data-plus-action="family-checkout" class="nx-plan-cta" style="margin-top:0 !important;min-width:170px;"><span class="inline-flex items-center justify-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Aileyi Başlat</span></button>
 </div>
 </section>
 <!-- BEGIN: Feature List Card -->
@@ -195,14 +180,14 @@
 <!-- BEGIN: Footer Actions -->
 <footer class="w-full max-w-md flex flex-col items-center gap-4 mt-auto mb-6" data-purpose="footer-navigation">
 <!-- Main Call to Action -->
-<button id="cta-btn" onclick="ctaAction()" class="nexus-cta w-full text-white font-bold py-6 rounded-2xl text-xl shadow-xl active:scale-95 transition-transform">
+<button id="cta-btn" data-plus-action="main-cta" class="nexus-cta w-full text-white font-bold py-6 rounded-2xl text-xl shadow-xl active:scale-95 transition-transform">
       Ücretsiz Dene
     </button>
 <!-- BEGIN: Checkout Confirmation Sheet (gerçek onay adımı: tek dokunuşla abonelik başlamaz) -->
-<div class="hidden fixed inset-0 bg-black/60 z-50 flex items-end" id="checkout-sheet" onclick="closeCheckout()">
-<div class="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 w-full rounded-t-3xl p-6 pb-10" onclick="event.stopPropagation()">
+<div class="hidden fixed inset-0 bg-black/60 z-50 flex items-end" id="checkout-sheet" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+<div class="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 w-full rounded-t-3xl p-6 pb-10">
 <div class="w-10 h-1 bg-slate-200 dark:bg-slate-600 rounded-full mx-auto mb-5"></div>
-<h2 class="font-bold text-lg mb-4">Aboneliği Onayla</h2>
+<h2 id="checkout-title" class="font-bold text-lg mb-4">Aboneliği Onayla</h2>
 <div class="bg-slate-50 dark:bg-slate-700/50 rounded-2xl p-4 space-y-2 mb-4">
 <div class="flex justify-between text-[15px]"><span class="text-slate-500 dark:text-slate-300">Plan</span><span class="font-bold" id="co-plan">NEXUS+ Yıllık</span></div>
 <div class="flex justify-between text-[15px]"><span class="text-slate-500 dark:text-slate-300">Ücretsiz deneme</span><span class="font-bold" id="co-trial">7 gün</span></div>
@@ -217,15 +202,15 @@
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Tek hesap, tüm NEXUS cihazlarında geçerli</span></li>
 </ul>
 <p class="text-xs text-slate-400 mb-4">Ödeme sayfasında <b>yukarıdaki hesap e-postasını</b> kullan; abonelik bu e-postayla eşleşir. Deneme süresi bitmeden iptal edersen ücret alınmaz. Aboneliğini Faturalandırma sayfasından istediğin an yönetebilirsin.</p>
-<button class="nexus-cta w-full inline-flex items-center justify-center gap-2 text-white font-bold py-4 rounded-xl active:scale-[0.98] transition-transform mb-2" onclick="confirmCheckout()"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Ödemeye Geç</button>
-<button class="w-full py-3 font-semibold text-slate-500 dark:text-slate-300" onclick="closeCheckout()">Vazgeç</button>
+<button id="checkout-confirm" class="nexus-cta w-full inline-flex items-center justify-center gap-2 text-white font-bold py-4 rounded-xl active:scale-[0.98] transition-transform mb-2"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Ödemeye Geç</button>
+<button id="checkout-cancel" class="w-full py-3 font-semibold text-slate-500 dark:text-slate-300">Vazgeç</button>
 </div>
 </div>
 <!-- END: Checkout Confirmation Sheet -->
-<div class="hidden fixed inset-0 bg-black/60 z-50 flex items-end" id="checkout-embed" onclick="closeEmbed()">
-<div class="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 w-full rounded-t-3xl p-4 pb-8 max-h-[90vh] overflow-auto" onclick="event.stopPropagation()">
+<div class="hidden fixed inset-0 bg-black/60 z-50 flex items-end" id="checkout-embed" role="dialog" aria-modal="true" aria-labelledby="checkout-embed-title" aria-hidden="true">
+<div class="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 w-full rounded-t-3xl p-4 pb-8 max-h-[90vh] overflow-auto">
 <div class="w-10 h-1 bg-slate-200 dark:bg-slate-600 rounded-full mx-auto mb-4"></div>
-<h2 class="font-bold text-lg mb-3">Ödeme</h2>
+<h2 id="checkout-embed-title" class="font-bold text-lg mb-3">Ödeme</h2>
 <ul class="text-sm space-y-1.5 mb-3 text-slate-700 dark:text-slate-200" data-plan-features>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Ücretsiz plandaki her şey dahil</span></li>
 <li class="flex items-start gap-2"><span class="text-[#4C7DFF] font-bold">✓</span><span>Günde 30 yerine ayda 2.000 NEXUS AI yanıtı</span></li>
@@ -234,241 +219,10 @@
 </ul>
 <div id="checkout-embed-mount" class="min-h-[280px]"></div>
 <p class="text-xs text-slate-400 mt-3">Ödemeyi tamamlayınca bu sayfada kal; aboneliğin hesabına yazılır.</p>
-<button class="w-full py-3 font-semibold text-slate-500 dark:text-slate-300" onclick="closeEmbed()">Kapat</button>
+<button id="checkout-embed-close" class="w-full py-3 font-semibold text-slate-500 dark:text-slate-300">Kapat</button>
 </div>
 </div>
-<script>
-  let selectedPlan = nexusGetItem('nexusSelectedPlan') || 'Yıllık';
-
-  // Para birimi: Türkçe arayüz TL, diğer diller USD (Whop'ta ayrı planlar).
-  // Fiyat tek kaynaktan gelir: cloud-sync.js PRICES tablosu (bu sayfada yüklenir).
-  function money() {
-    var c = window.nexusCloud;
-    return c && c.prices ? c.prices() : {};
-  }
-  function planPriceText(plan) { var m = money(); return plan === 'Yıllık' ? m['Yıllık'] + m.perYear : m['Aylık'] + m.perMonth; }
-  function applyPrices() {
-    var m = money();
-    // Fiyat kaynağı yüklenemediyse (çevrimdışı ilk açılış) metni bozmuyoruz:
-    // yalnızca gerçekten gelen değerleri yazıyoruz, aksi halde "undefined" görünürdü.
-    var set = function (id, value) {
-      if (!value) return;
-      var el = document.getElementById(id);
-      if (el) el.textContent = value;
-    };
-    set('pa-price', m['Yıllık']);
-    set('pa-sub', m.perMonthOfYear && m.perMonth ? m.perMonthOfYear + m.perMonth : '');
-    set('pm-price', m['Aylık']);
-    set('pm-sub', m.perMonth);
-    set('fam-price', m['AileYıllık']);
-    set('fam-sub', m.perYear);
-    var legalEl = document.getElementById('legal-line');
-    if (legalEl && (m['Yıllık'] || m['Aylık'])) {
-      var isAnnual = selectedPlan === 'Yıllık';
-      var priceVal = isAnnual ? m['Yıllık'] : m['Aylık'];
-      if (priceVal) {
-        var tpl = isAnnual
-          ? (window.nexusT ? nexusT('7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.', '7 days free, then just {0} per year. Cancel anytime.') : '7 gün ücretsiz, sonra yılda yalnızca {0}. İstediğiniz zaman iptal edin.')
-          : (window.nexusT ? nexusT('3 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.', '3 days free, then just {0} per month. Cancel anytime.') : '3 gün ücretsiz, sonra ayda yalnızca {0}. İstediğiniz zaman iptal edin.');
-        legalEl.textContent = tpl.replace('{0}', priceVal);
-      }
-    }
-  }
-
-  // Initialize selected plan on page load
-  applyPrices();
-  selectPlan(selectedPlan);
-  // #legal-line footer'ı bu inline script'ten SONRA parse edilir. Guard sayesinde yüklemeyi
-  // patlatmıyoruz; DOMContentLoaded'da bir kez daha çağırıp yasal satırı doğru fiyatla dolduruyoruz.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyPrices);
-  }
-
-  function selectPlan(plan) {
-    selectedPlan = plan;
-    nexusSetItem('nexusSelectedPlan', selectedPlan);
-    document.getElementById('plan-annual').classList.toggle('border-nexus-purple', plan==='Yıllık');
-    document.getElementById('plan-annual').classList.toggle('ring-2', plan==='Yıllık');
-    document.getElementById('plan-annual').classList.toggle('ring-nexus-purple', plan==='Yıllık');
-    document.getElementById('plan-annual').classList.toggle('border-gray-100', plan!=='Yıllık');
-    document.getElementById('plan-monthly').classList.toggle('border-nexus-purple', plan==='Aylık');
-    document.getElementById('plan-monthly').classList.toggle('ring-2', plan==='Aylık');
-    document.getElementById('plan-monthly').classList.toggle('ring-nexus-purple', plan==='Aylık');
-    document.getElementById('plan-monthly').classList.toggle('border-gray-100', plan!=='Aylık');
-    applyPrices();
-    if (!nexusGetItem('nexusPlusPlan')) document.getElementById('cta-btn').textContent = 'Ücretsiz Dene';
-  }
-
-  function toast(text) { window.nexusToast(text, { type: 'info', duration: 3200 }); }
-
-  // Ödeme yenileme sorunu: yetki sürer (Whop kartı tekrar dener), kullanıcıya dürüstçe söylenir.
-  (function paintPastDue() {
-    try {
-      if (!nexusGetItem('nexusPlusPastDue')) return;
-      var btn = document.getElementById('cta-btn');
-      if (!btn || !btn.parentNode) return;
-      var box = document.createElement('div');
-      box.className = 'mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-700/40 dark:bg-amber-900/20 dark:text-amber-200';
-      box.setAttribute('role', 'alert');
-      box.textContent = window.nexusT
-        ? nexusT('Aboneliğin aktif kalıyor; ancak son ödemen yenilenemedi. Kartını kontrol et — ödeme sağlayıcın tekrar denemeye devam ediyor.', 'Your subscription stays active, but the last payment could not be renewed. Check your card — the payment provider keeps retrying.')
-        : 'Aboneliğin aktif kalıyor; ancak son ödemen yenilenemedi. Kartını kontrol et.';
-      btn.parentNode.insertBefore(box, btn);
-    } catch (e) {}
-  })();
-
-  // CTA: abonelik varsa yönetime, yoksa onay ekranına götürür
-  function ctaAction() {
-    if (nexusGetItem('nexusPlusPlan')) {
-      window.location.href = 'nexus-billing.html';
-      return;
-    }
-    openCheckout();
-  }
-
-  // Family akışı: yıllık Aile planı (sunucu env'den çözer; tanımlı değilse kasa dürüstçe hata verir).
-  var checkoutPlan = null;
-  function openFamilyCheckout() {
-    if (nexusGetItem('nexusPlusPlan')) { window.location.href = 'nexus-billing.html'; return; }
-    var cloud = window.nexusCloud;
-    if (!cloud || !cloud.enabled()) {
-      toast('Abonelik için bulut hesabı gerekir. Bu sürümde bulut kapalı.');
-      return;
-    }
-    cloud.session().then(function (s) {
-      if (!s || !s.email) {
-        toast('Abonelik için önce e-posta hesabınla giriş yapmalısın.');
-        return;
-      }
-      checkoutPlan = 'Aile';
-      var m = money();
-      var firstCharge = new Date();
-      firstCharge.setDate(firstCharge.getDate() + 7);
-      document.getElementById('co-plan').textContent = 'NEXUS Family (Yıllık)';
-      document.getElementById('co-trial').textContent = '7 gün';
-      document.getElementById('co-price').textContent = (m['AileYıllık'] || '') + m.perYear;
-      document.getElementById('co-date').textContent = firstCharge.toLocaleDateString((window.nexusLocale || 'tr-TR'), { year: 'numeric', month: 'long', day: 'numeric' });
-      document.getElementById('co-email').textContent = s.email;
-      document.getElementById('checkout-sheet').dataset.email = s.email;
-      document.getElementById('checkout-sheet').classList.remove('hidden');
-    });
-  }
-
-  // Satın alma, bulut hesabına bağlı olmalı: abonelik hesabın e-postasıyla eşleşir ve her cihazda geçerli olur.
-  function openCheckout() {
-    checkoutPlan = null;
-    var cloud = window.nexusCloud;
-    if (!cloud || !cloud.enabled()) {
-      toast('Abonelik için bulut hesabı gerekir. Bu sürümde bulut kapalı.');
-      return;
-    }
-    cloud.session().then(function (s) {
-      if (!s || !s.email) {
-        toast('Abonelik için önce e-posta hesabınla giriş yapmalısın.');
-        return;
-      }
-      const trialDays = selectedPlan === 'Yıllık' ? 7 : 3;
-      const firstCharge = new Date();
-      firstCharge.setDate(firstCharge.getDate() + trialDays);
-      document.getElementById('co-plan').textContent = 'NEXUS+ ' + selectedPlan;
-      document.getElementById('co-trial').textContent = trialDays + ' gün';
-      document.getElementById('co-price').textContent = planPriceText(selectedPlan);
-      document.getElementById('co-date').textContent = firstCharge.toLocaleDateString((window.nexusLocale || 'tr-TR'), { year: 'numeric', month: 'long', day: 'numeric' });
-      document.getElementById('co-email').textContent = s.email;
-      document.getElementById('checkout-sheet').dataset.email = s.email;
-      document.getElementById('checkout-sheet').classList.remove('hidden');
-    });
-  }
-
-  function closeCheckout() {
-    document.getElementById('checkout-sheet').classList.add('hidden');
-  }
-
-  function closeEmbed() {
-    var el = document.getElementById('checkout-embed');
-    if (el) el.classList.add('hidden');
-    var mount = document.getElementById('checkout-embed-mount');
-    if (mount) mount.innerHTML = '';
-    var loader = document.getElementById('nxWhopLoader');
-    if (loader) loader.remove();
-  }
-
-  // Kart bilgisi uygulamaya girmez; ödeme gömülü kasada tamamlanır. Gömülemezse aynı kasa bağlantısı açılır.
-  function confirmCheckout() {
-    var email = document.getElementById('checkout-sheet').dataset.email || '';
-    var currency = window.nexusCloud.currencyForLang();
-    var plan = checkoutPlan || selectedPlan;
-    var planId = window.nexusCloud.checkoutPlanId ? window.nexusCloud.checkoutPlanId(plan, currency) : '';
-    var url = window.nexusCloud.checkoutUrl(plan, email, currency);
-    closeCheckout();
-    if (!planId && !url && plan !== 'Aile') { toast('Ödeme bağlantısı bulunamadı.'); return; }
-    // Ödeme oturumu hesabın kimliğini Whop'a taşır; açılamazsa plan kimliğiyle (e-posta eşleşmesi) devam edilir.
-    // Aile'de istemci plan kimliği bilmez; oturum sunucudan (env) çözülür. Oturum açılmazsa dürüstçe söylenir.
-    var opening = window.nexusCloud.createCheckoutSession
-      ? window.nexusCloud.createCheckoutSession(plan, currency).catch(function () { return null; })
-      : Promise.resolve(null);
-    opening.then(function (co) {
-      if (plan === 'Aile' && !(co && (co.session || co.purchaseUrl))) {
-        toast(window.nexusT ? nexusT('Family şu an satışa kapalı.', 'Family is not on sale yet.') : 'Family şu an satışa kapalı.');
-        return;
-      }
-      if (co && co.purchaseUrl) url = co.purchaseUrl;
-      mountCheckout(planId, co && co.session, email, url);
-    });
-  }
-
-  function mountCheckout(planId, sessionId, email, url) {
-    var mount = document.getElementById('checkout-embed-mount');
-    var sheet = document.getElementById('checkout-embed');
-    if (!mount || !sheet || !planId) {
-      if (url) window.open(url, '_blank', 'noopener');
-      toast('Ödemeyi tamamlayınca bu sayfaya dön; aboneliğin otomatik görünür.');
-      return;
-    }
-    mount.innerHTML = '';
-    var box = document.createElement('div');
-    box.id = 'whop-embedded-checkout';
-    box.setAttribute('data-whop-checkout-plan-id', planId);
-    if (sessionId) box.setAttribute('data-whop-checkout-session', sessionId);
-    if (email) box.setAttribute('data-whop-checkout-prefill-email', email);
-    box.setAttribute('data-whop-checkout-return-url', location.href.split('#')[0]);
-    mount.appendChild(box);
-    var old = document.getElementById('nxWhopLoader');
-    if (old) old.remove();
-    var s = document.createElement('script');
-    s.id = 'nxWhopLoader';
-    s.src = 'https://js.whop.com/static/checkout/loader.js';
-    s.async = true;
-    document.body.appendChild(s);
-    sheet.classList.remove('hidden');
-    setTimeout(function () {
-      if (!mount.querySelector('iframe') && url) {
-        window.open(url, '_blank', 'noopener');
-        toast('Ödemeyi tamamlayınca bu sayfaya dön; aboneliğin otomatik görünür.');
-      }
-    }, 4000);
-  }
-
-  // Aktif abonelik görünümü (sayfa açılışı + ödeme sonrası ortak)
-  function applyActiveState() {
-    const plan = nexusGetItem('nexusPlusPlan');
-    if (!plan) { document.getElementById('cta-btn').textContent = 'Ücretsiz Dene'; document.getElementById('plan-badge').classList.add('hidden'); return; }
-    document.getElementById('cta-btn').textContent = 'Aboneliği Yönet';
-    document.getElementById('plan-badge').textContent = 'NEXUS+ ' + plan;
-    document.getElementById('plan-badge').classList.remove('hidden');
-  }
-  applyActiveState();
-
-  // Ödeme başka sekmede/tarayıcıda yapıldığı için sayfaya dönülünce sunucudan durum yenilenir.
-  function refreshPlan() {
-    if (window.nexusCloud && window.nexusCloud.enabled()) {
-      window.nexusCloud.pullEntitlement().then(applyActiveState).catch(function () {});
-    }
-  }
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refreshPlan(); });
-  window.addEventListener('focus', refreshPlan);
-  refreshPlan();
-</script>
+<script src="nexus-plus-page.js"></script>
 <!-- Footer Legal Text -->
 <div class="text-center space-y-1 text-gray-500 dark:text-gray-300 dark:text-gray-300">
 <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 text-xs font-medium">

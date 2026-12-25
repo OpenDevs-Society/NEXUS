@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>NEXUS — SSS ve Geri Bildirim</title>
 <!-- Tailwind CSS CDN -->
@@ -38,7 +38,7 @@
 <body class="bg-gradient-custom dark:bg-slate-900 text-slate-900 dark:text-white dark:text-white min-h-screen flex flex-col">
 <!-- BEGIN: Header -->
 <header class="pt-14 pb-4 px-5 flex items-center relative" data-purpose="page-header">
-<a aria-label="Geri" class="p-1 -ml-1" href="nexus-profile.html" onclick="event.preventDefault(); if (history.length > 1) history.back(); else location.href = 'nexus-home.html';">
+<a aria-label="Geri" id="feedback-back" class="p-1 -ml-1" href="nexus-profile.html">
 <i class="w-7 h-7 text-slate-700 dark:text-white" data-lucide="chevron-left"></i>
 </a>
 <h1 class="text-lg font-bold tracking-tight absolute left-1/2 -translate-x-1/2 whitespace-nowrap">SSS ve Geri Bildirim</h1>
@@ -50,28 +50,28 @@
 <h2 class="text-lg font-bold mb-3">Sık Sorulan Sorular</h2>
 <section class="bg-white dark:bg-slate-800 rounded-3xl menu-container-shadow divide-y divide-slate-50 dark:divide-slate-700/50 overflow-hidden mb-8" data-purpose="faq-list">
 <div>
-<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" onclick="toggleFaq(this)">
+<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" data-faq-toggle>
 <span class="font-semibold pr-3">Cihazım neden çevrimdışı görünüyor?</span>
 <i class="w-5 h-5 text-slate-300 dark:text-slate-500 transition-transform flex-shrink-0" data-lucide="chevron-down"></i>
 </button>
 <p class="hidden px-5 pb-5 text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500">Cihazın Wi-Fi bağlantısını ve modeminizi kontrol edin. Sorun sürerse cihazı NEXUS uygulamasından kaldırıp yeniden ekleyin.</p>
 </div>
 <div>
-<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" onclick="toggleFaq(this)">
+<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" data-faq-toggle>
 <span class="font-semibold pr-3">Yeni cihazı nasıl eklerim?</span>
 <i class="w-5 h-5 text-slate-300 dark:text-slate-500 transition-transform flex-shrink-0" data-lucide="chevron-down"></i>
 </button>
 <p class="hidden px-5 pb-5 text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500">Ana ekranın sağ üstündeki + butonuna dokunun ve "Tara" ile cihazın QR kodunu okutun ya da kurulum kodunu elle girin.</p>
 </div>
 <div>
-<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" onclick="toggleFaq(this)">
+<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" data-faq-toggle>
 <span class="font-semibold pr-3">NEXUS AI yanıt hakkı nedir?</span>
 <i class="w-5 h-5 text-slate-300 dark:text-slate-500 transition-transform flex-shrink-0" data-lucide="chevron-down"></i>
 </button>
 <p class="hidden px-5 pb-5 text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500">NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.</p>
 </div>
 <div>
-<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" onclick="toggleFaq(this)">
+<button class="w-full flex items-center justify-between p-5 text-left active:bg-slate-50 dark:bg-slate-700/50 dark:active:bg-slate-700/50" data-faq-toggle>
 <span class="font-semibold pr-3">Verilerim güvende mi?</span>
 <i class="w-5 h-5 text-slate-300 dark:text-slate-500 transition-transform flex-shrink-0" data-lucide="chevron-down"></i>
 </button>
@@ -107,7 +107,7 @@
 </select>
 <label class="block text-sm font-semibold text-slate-500 dark:text-slate-400 dark:text-slate-500 mb-2" for="feedback-text">Mesajın</label>
 <textarea class="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 mb-4 font-medium focus:border-[#4C7DFF] focus:ring-[#4C7DFF] dark:bg-slate-900 dark:text-white" id="feedback-text" placeholder="Bize düşünceni yaz..." rows="4"></textarea>
-<button aria-label="Gönder" class="w-full flex items-center justify-center gap-2 bg-[#4C7DFF] text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" onclick="sendFeedback()"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Gönder</button>
+<button aria-label="Gönder" class="w-full flex items-center justify-center gap-2 bg-[#4C7DFF] text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" id="feedback-send"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Gönder</button>
 </section>
 <!-- Success state (shown after submit) -->
 <section class="hidden bg-white dark:bg-slate-800 rounded-3xl menu-container-shadow p-8 flex-col items-center text-center" data-purpose="feedback-success" id="feedback-success">
@@ -154,69 +154,6 @@
 </main>
 <!-- END: MainContent -->
 <script src="js/lucide.js"></script>
-<script data-purpose="faq-interactions">
-    lucide.createIcons();
-    // Expand/collapse FAQ answers
-    function toggleFaq(btn) {
-      btn.parentElement.querySelector('p').classList.toggle('hidden');
-      btn.querySelector('.lucide-chevron-down').classList.toggle('rotate-180');
-    }
-    // Swap the form for the thank-you card
-    // Geri bildirim gerçekten iletilir: konu ve mesaj doldurulmuş bir e-posta taslağı açılır (ücretsiz, sunucu gerekmez)
-    function sendFeedback() {
-      var text = document.getElementById('feedback-text').value.trim();
-      if (!text) { document.getElementById('feedback-text').focus(); return; }
-      var topic = document.getElementById('feedback-topic');
-      var subject = 'NEXUS — ' + (topic ? topic.options[topic.selectedIndex].text : nexusT('Geri bildirim', 'Feedback'));
-      var body = text + '\n\n— ' + navigator.userAgent;
-      var to = window.NEXUS_SUPPORT_EMAIL || '';
-      if (to) {
-        window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      } else {
-        // Henüz doğrulanmış bir destek adresi yok: mesaj bu cihazda saklanır, adres tanımlanınca iletilebilir
-        try {
-          var box = JSON.parse(localStorage.getItem('nexusFeedbackOutbox') || '[]');
-          box.push({ at: new Date().toISOString(), subject: subject, body: body });
-          localStorage.setItem('nexusFeedbackOutbox', JSON.stringify(box.slice(-20)));
-        } catch (e) {}
-      }
-      document.getElementById('feedback-form').classList.add('hidden');
-      var ok = document.getElementById('feedback-success');
-      ok.classList.remove('hidden');
-      ok.classList.add('flex');
-    }
-    // Support assistant: keyword-matched quick answers, escalates to feedback form
-    function askAssistant() {
-      var input = document.getElementById('assist-input');
-      var log = document.getElementById('assist-log');
-      if (!input || !log) return; // DOM elementleri yoksa erken çık
-      var text = input.value.trim();
-      if (!text) return;
-      log.insertAdjacentHTML('beforeend', '<div class="bg-[#4C7DFF] text-white rounded-2xl rounded-tr-md px-4 py-3 text-sm max-w-[85%] ml-auto"></div>');
-      log.lastElementChild.textContent = text;
-      input.value = '';
-      var t = text.toLowerCase();
-      var reply;
-      if (t.indexOf('çevrimdışı') !== -1 || t.indexOf('bağlan') !== -1 || t.indexOf('wifi') !== -1 || t.indexOf('wi-fi') !== -1) {
-        reply = 'Cihazın Wi-Fi bağlantısını ve modemini kontrol et. Sorun sürerse cihazı kaldırıp yeniden ekle. Adımlar: Cihazlar > cihazı seç > Kaldır.';
-      } else if (t.indexOf('cihazı ekle') !== -1 || t.indexOf('yeni cihazı') !== -1 || t.indexOf('qr') !== -1) {
-        reply = 'Ana ekranın sağ üstündeki + butonuna dokun, "Tara" ile QR kodu okut ya da kurulum kodunu elle gir.';
-      } else if (t.indexOf('puan') !== -1 || t.indexOf('limit') !== -1 || t.indexOf('abonelik') !== -1) {
-        reply = 'NEXUS AI ile yaptığınız her görüşme 1 yanıt hakkı kullanır. Ücretsiz günlük haklar her gün yenilenir.';
-      } else if (t.indexOf('güvenli') !== -1 || t.indexOf('veri') !== -1 || t.indexOf('gizlilik') !== -1) {
-        reply = "Cihaz komutları yerel ağda doğrudan cihazına gider. Bulut oturumu açıksa hesap ve ev verilerin senkronize edilir; AI sohbetinde mesajın ve gerekli cihaz durumları AI servisine iletilir. İsteğe bağlı ntfy, Telegram, e-posta veya webhook açarsan bildirim özeti yalnızca seçtiğin kanala gider.";
-      } else if (t.indexOf('teşekk') !== -1 || t.indexOf('tamam') !== -1 || t.indexOf('oldu') !== -1) {
-        reply = 'Rica ederim! Başka bir sorun olursa buradayım.';
-      } else {
-        reply = 'Bunu tam çözemedim. Aşağıdaki formdan ekibimize geri bildirim gönderirsen en kısa sürede dönüş yapalım; ya da "Tam sohbeti aç" ile devam edebilirsin.';
-      }
-      setTimeout(function () {
-        log.insertAdjacentHTML('beforeend', '<div class="bg-slate-50 dark:bg-slate-700/50 rounded-2xl rounded-tl-md px-4 py-3 text-sm text-slate-600 max-w-[85%]"></div>');
-        log.lastElementChild.textContent = reply;
-        log.scrollTop = log.scrollHeight;
-      }, 500);
-      log.scrollTop = log.scrollHeight;
-    }
-  </script>
+<script src="nexus-feedback-page.js"></script>
 </body></html>
 

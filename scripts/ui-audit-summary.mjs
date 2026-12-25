@@ -32,6 +32,7 @@ const buckets = {
   brokenAsset: [], icons: [], tinyTarget: [], tinyFont: [], overlap: [], empty: [],
   jsError: [], netFail: [], redirect: [], cls: [], deskWidth: [],
 };
+const expectedRedirects = [];
 
 for (const r of R) {
   // Oturum açıkken public sayfalar eve yönlendirir; ölçüm home'un olur, atla.
@@ -44,8 +45,13 @@ for (const r of R) {
   if (r.landedOn && r.landedOn !== r.page && !r.error) {
     const isPublic = ["nexus-login.html", "nexus-onboarding.html", "nexus-forgot-password.html", "nexus-register.html"].includes(r.page);
     const isDeskWebRedirect = r.page === "nexus-web.html" && r.profile === "deskmin" && r.landedOn === "nexus-settings.html";
+    const isExpectedProductRedirect =
+      (r.page === "nexus-carplay.html" && r.landedOn === "nexus-home.html") ||
+      (r.page === "nexus-scenario-settings.html" && r.landedOn === "nexus-smart.html" && !/[?&](?:id|type)=/.test(r.url)) ||
+      (r.page === "nexus-siri-shortcuts.html" && r.landedOn === "nexus-smart.html" && ["deskmin", "desktop", "desk_uw"].includes(r.profile));
     // Oturum açıkken public sayfadan eve yönlendirmek ve Electron'da web erişimi ayarlara yönlendirmek tasarım gereği.
-    if (!(isPublic && r.state !== "anonim") && !isDeskWebRedirect) buckets.redirect.push(`${tag}: → ${r.landedOn}`);
+    if (isExpectedProductRedirect) expectedRedirects.push(`${tag}: → ${r.landedOn}`);
+    else if (!(isPublic && r.state !== "anonim") && !isDeskWebRedirect) buckets.redirect.push(`${tag}: → ${r.landedOn}`);
   }
 
   // Mod beklentileri: telefon profilleri her yönde mobil kalmalı; tablet dikey=nx-tab, yatay=nx-desk; Electron 900+=nx-desk
@@ -79,9 +85,20 @@ for (const r of R) {
   if ((r.pageErrors || []).length) buckets.jsError.push(`${tag}: JS HATASI → ${r.pageErrors.join(" || ")}`);
   if ((r.consoleErrors || []).length) buckets.jsError.push(`${tag}: console.error → ${r.consoleErrors.slice(0, 3).join(" || ")}`);
   if ((r.failedReqs || []).length) buckets.netFail.push(`${tag}: istek başarısız → ${r.failedReqs.slice(0, 6).join(", ")}`);
+  if (["settings", "account-security", "instant-notifications"].includes(m.nxPage) && m.mainColW) {
+    const available = m.vw - (m.sidebar?.w || 0);
+    if ((m.isTab || (m.isDesk && m.vw >= 1600)) && m.mainColW < Math.min(available, 2000) * 0.9) {
+      buckets.deskWidth.push(`${tag}: çalışma alanı dar (${m.mainColW}/${available}px)`);
+      process.exitCode = 1;
+    }
+    if (m.mainTopMargin > 80) {
+      buckets.deskWidth.push(`${tag}: içerik üstünde ${m.mainTopMargin}px boşluk`);
+      process.exitCode = 1;
+    }
+  }
   if (["desktop", "desk_uw", "deskmin", "tablet_land"].includes(r.profile) && m.isDesk && !AUTH_PAGES.includes(r.page)) {
     if (!m.sidebar) buckets.deskWidth.push(`${tag}: sol menü bulunamadı/görünmüyor`);
-    if (m.mainColW && m.mainColW > 1420 && m.nxPage !== "scan" && !String(m.htmlClass || "").includes("nx-desk-fill")) buckets.deskWidth.push(`${tag}: içerik sütunu çok geniş (${m.mainColW}px)`);
+    if (m.mainColW && m.mainColW > (String(m.htmlClass).includes("nx-workspace") ? 2080 : 1420) && m.nxPage !== "scan" && !String(m.htmlClass || "").includes("nx-desk-fill")) buckets.deskWidth.push(`${tag}: içerik sütunu çok geniş (${m.mainColW}px)`);
   }
 }
 
@@ -119,6 +136,7 @@ for (const k of Object.keys(TITLES)) {
   lines.push("");
 }
 lines.push(`TOPLAM BULGU KAYDI: ${total}`);
+lines.push(`BEKLENEN YÖNLENDİRME: ${expectedRedirects.length} kayıt (CarPlay kapalı, kimliksiz senaryo, masaüstünde iOS'a özel Siri)`);
 
 /* KALICI KAPI — WCAG 2.2 AA (SC 2.5.8): 24px altında GERÇEK dokunma hedefi bırakılamaz.
    Ölçüm isabet alanıdır (::after taşması ve eylemi yürüten ata kapsayıcı dahil), bu

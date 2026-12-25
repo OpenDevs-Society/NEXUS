@@ -1,7 +1,7 @@
 {
   "name": "nexus-desktop",
   "productName": "NEXUS",
-  "version": "1.0.75",
+  "version": "1.0.76",
   "description": "NEXUS — smart home assistant for your desktop",
   "homepage": "https://nexus-smarthome.pages.dev",
   "main": "main.cjs",
@@ -14,10 +14,10 @@
   "scripts": {
     "prepare-app": "node scripts/prepare-app.cjs",
     "start": "npm run prepare-app && electron .",
-    "dist": "npm run prepare-app && electron-builder",
-    "dist:win": "npm run prepare-app && electron-builder --win",
-    "dist:store": "npm run prepare-app && electron-builder --win appx --x64",
-    "dist:linux": "npm run prepare-app && electron-builder --linux"
+    "dist": "node scripts/prepare-app.cjs && node node_modules/electron-builder/cli.js",
+    "dist:win": "node scripts/prepare-app.cjs && node node_modules/electron-builder/cli.js --win",
+    "dist:store": "node scripts/prepare-app.cjs && node node_modules/electron-builder/cli.js --win appx --x64",
+    "dist:linux": "node scripts/prepare-app.cjs && node node_modules/electron-builder/cli.js --linux"
   },
   "dependencies": {
     "@noble/ciphers": "2.5.0",

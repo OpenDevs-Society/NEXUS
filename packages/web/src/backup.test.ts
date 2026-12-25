@@ -119,11 +119,29 @@ describe("yedekten geri yükleme", () => {
   it("geçersiz ya da yabancı dosyayı reddeder, hiçbir şey yazmaz", () => {
     const { cloud, storage, user } = load("ayse@ornek.com");
     const before = storage.length;
-    for (const bad of [null, {}, { app: "x" }, backup({ version: 2 }), backup({ keys: "yok" })]) {
+    for (const bad of [
+      null,
+      {},
+      { app: "x" },
+      backup({ version: 2 }),
+      backup({ keys: "yok" }),
+      backup({ keys: [] }),
+      backup({ devices: {} }),
+    ]) {
       expect(cloud.importBackup(bad).ok).toBe(false);
     }
     expect(storage.length).toBe(before);
     expect(storage.getItem(`${user}_nexusDarkMode`)).toBeNull();
+  });
+
+  it("cihaz tercihi ve abonelik önbelleği yedekle başka profile taşınmaz", () => {
+    const { cloud, storage, user } = load("ayse@ornek.com");
+    const keys = ["nexusDensity", "nexusPlusMember", "nexusPlusInterval", "nexusPlusPastDue"];
+    for (const k of keys) storage.setItem(user + "_" + k, "local");
+    const exported = cloud.exportBackup();
+    for (const k of keys) expect(exported.keys).not.toHaveProperty(k);
+    cloud.importBackup(backup({ keys: Object.fromEntries(keys.map((k) => [k, "other"])) }));
+    for (const k of keys) expect(storage.getItem(user + "_" + k)).toBe("local");
   });
 
   it("ayarları yazar; kimlik e-postası, sırlar ve bildirim kanalları geri yüklenmez", () => {

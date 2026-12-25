@@ -9,6 +9,52 @@ protocol documentation and covered by automated tests, but **most have not been 
 hardware yet** — see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and
 [docs/HARDWARE-VERIFICATION.md](docs/HARDWARE-VERIFICATION.md).
 
+## Release priorities
+
+Preserve working behavior. Ship fixes in independently reversible changes and use
+[QA](docs/QA.md) for the local checks. Record the exact app build, platform and outcome
+for each external test. A simulator result covers only the simulated path.
+
+| Order | Work                                  | Evidence to advance                                                                                                                                                                                                                                       |
+| ----- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Protect existing workflows            | Build from a clean checkout. Pass the suite, keyboard and automation checks, notification permissions, responsive layouts and per-account preferences.                                                                                                    |
+| 2     | Prove local control                   | On Android and Windows, pair a real device, send a command, read back its state, disconnect it and reconnect. Report each verified model in the compatibility list.                                                                                       |
+| 3     | Verify accounts and data              | Restore a backup into a clean profile. Check that device secrets stay local. Test invite, access removal and ownership transfer with two accounts.                                                                                                        |
+| 4     | Verify paid access and cloud services | In staging, test the schema updates, purchase, repeated webhook, refund and AI quota. Confirm that revocation survives sign-in and sync. Test closed-app push on Android and web.                                                                         |
+| 5     | Check usability and performance       | Test screen readers, large text and four app languages. Compare cold start, idle CPU, memory and battery use against the prior build on the same devices. Keep the completed [script policy](docs/CSP-MIGRATION.md) covered by source and runtime checks. |
+| 6     | Qualify each platform                 | Start with Android and Windows. Test fresh install, upgrade, data retention and rollback. Record Linux, macOS and iOS results separately. Keep unverified platforms labeled.                                                                              |
+| 7     | Expand device support                 | Prioritize requests backed by hardware. Prototype cameras, background location and Matter separately. Require permission handling, failure states and device reports before advertising support.                                                          |
+
+## Interface acceptance
+
+- Inspect the actual screens after layout checks. A page can fit the viewport while a label wraps or a sticky bar covers a result.
+- On phones, keep all three Smart tabs on one line in Turkish, English, German and Spanish from 320 px. At larger text sizes, allow horizontal tab scrolling without moving the page sideways.
+- Keep the search field and category controls close together in Settings and Notifications. Verify the first result remains usable when searching, clearing, scrolling and changing categories.
+- Check light and dark themes, large text, keyboard focus, selected tabs, expanded security sections and touch targets. Verify visible feedback for empty, paired, offline, loading and failed states.
+- Walk through sign-in, first pairing, first successful command, automation creation, invite, backup and restore on release builds. Record platform, viewport, language and any manual findings alongside the automated report.
+
+## Local qualification (2026-12-25)
+
+The current local code pass has no known open automated layout, CSP or translation
+defects: **2,907 tests pass**, all **1,072 full UI measurements** have zero findings,
+and the live English sweep reports zero untranslated Turkish strings across 132
+screen-profile opens. All 1,414 source UI strings have dictionary entries. The 320 px
+card picker keeps its translated category labels on one line in Turkish, German and
+Spanish. Android 1.0.75 and Windows x64/ARM64 packages were rebuilt and checked;
+Spanish. Android 1.0.76 and Windows x64/ARM64 local release candidates were rebuilt
+and checked; Windows remains unsigned until a code-signing certificate is configured.
+Public health endpoints and download URLs respond, but public downloads still report
+1.0.75. A new release tag and successful public asset check remain open. Detailed
+evidence and boundaries are in [QA](docs/QA.md).
+
+This does not close the external qualification work in priorities 2–6. A clean Android
+36 emulator passed an in-place update from the local signed 1.0.62 baseline to 1.0.75;
+the 1.0.76 candidate has not been installed on a real phone or the available 1.0.74
+test AVD. Docker was unavailable for
+the isolated Family database migration run. Staging payment/cloud credentials,
+closed-app push, macOS signing and iOS/Xcode access are also not available in this
+local run. Record each result before calling the project fully qualified for release.
+
 ## Done
 
 - Local control for 16 device families (Shelly, Tasmota, WLED, ESPHome, Hue, Home Assistant, Kasa, Tapo,
@@ -22,7 +68,7 @@ hardware yet** — see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and
 - Device credentials stay on the device; on desktop they are encrypted with the operating-system keychain
 - Local error log you can read and copy, adjustable sync interval, headers that hide while scrolling
 - Backup and restore of local settings, automations and the device list (no secrets are ever exported)
-- Automated checks on every change: typecheck, 2724 tests, format, dependency audit, secret scan, UI states and
+- Automated checks on every change: typecheck, unit and integration tests, format, dependency audit, secret scan, UI states and
   accessibility checks
 - Dedicated tablet / iPad layouts, desktop & tablet category filter tabs, isolated interactive Demo Home preview, and updated 68-language marketing site
 - Release checksums (SHA-256) for every platform; build provenance for Android
@@ -38,19 +84,18 @@ to end yet.
 
 ## Help wanted
 
-| Area                   | What                                                                                                        | Needs                     |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------- |
-| **Verify on hardware** | Try your device and file a [device report][device-report]                                                   | A real device, 10 minutes |
-| **Test Family**        | Create a home, invite a second account, chat, check permissions                                             | Two accounts, two devices |
-| **Test push**          | Closed-app notification on a phone or browser                                                               | A phone                   |
-| New brands             | Open a [device support request][device-support] or write a connector                                        | Code, ideally the device  |
-| Translations           | Add or fix languages                                                                                        | Code-only                 |
-| Background location    | Arrive/leave triggers while the app is closed (needs background-location permission and review)             | Code, a phone to test     |
-| Windows arm64 build    | Add an arm64 Windows installer without breaking the x64 auto-update manifest, and test it on arm64 hardware | An arm64 Windows device   |
-| CSP hardening          | Remove `unsafe-inline` by moving inline scripts/styles to files and checking every screen for violations    | Code-only                 |
-| Cameras                | Live view over RTSP/ONVIF on desktop                                                                        | Code, an IP camera        |
-| Matter                 | Open-source SDK, long term                                                                                  | Experience with Matter    |
-| Screen-reader pass     | Manual accessibility testing with real assistive tech                                                       | A screen reader           |
+| Area                   | What                                                                                            | Needs                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------- | ------------------------- |
+| **Verify on hardware** | Try your device and file a [device report][device-report]                                       | A real device, 10 minutes |
+| **Test Family**        | Create a home, invite a second account, chat, check permissions                                 | Two accounts, two devices |
+| **Test push**          | Closed-app notification on a phone or browser                                                   | A phone                   |
+| New brands             | Open a [device support request][device-support] or write a connector                            | Code, ideally the device  |
+| Translations           | Add or fix languages                                                                            | Code-only                 |
+| Background location    | Arrive/leave triggers while the app is closed (needs background-location permission and review) | Code, a phone to test     |
+| Windows arm64 build    | Verify the configured x64/arm64 NSIS installer and automatic updates on both architectures      | An arm64 Windows device   |
+| Cameras                | Live view over RTSP/ONVIF on desktop                                                            | Code, an IP camera        |
+| Matter                 | Open-source SDK, long term                                                                      | Experience with Matter    |
+| Screen-reader pass     | Manual accessibility testing with real assistive tech                                           | A screen reader           |
 
 [device-report]: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_report.yml
 [device-support]: https://github.com/OpenDevs-Society/NEXUS/issues/new?template=device_support.yml

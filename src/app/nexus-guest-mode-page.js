@@ -1,0 +1,1 @@
+window.tailwind = window.tailwind || {}; tailwind.config = { darkMode: 'class', theme: { extend: { colors: { nexusPurple: '#4C7DFF', nexusCyan: '#22D3EE' }, borderRadius: { '3xl': '24px', '4xl': '32px' } } } }

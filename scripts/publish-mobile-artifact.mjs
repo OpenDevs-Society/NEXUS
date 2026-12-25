@@ -14,23 +14,31 @@
  *   node scripts/publish-mobile-artifact.mjs --debug    # debug APK'si + etiket
  */
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const ANDROID_OUT = join(ROOT, "mobile-app", "android", "app", "build", "outputs", "apk");
+const ANDROID_OUT = join(ROOT, "android", "app", "build", "outputs", "apk");
 const DOWNLOADS = join(ROOT, "public", "downloads");
 const wantDebug = process.argv.includes("--debug");
 
-const version = JSON.parse(readFileSync(join(ROOT, "mobile-app", "package.json"), "utf8")).version;
+const version = JSON.parse(readFileSync(join(ROOT, "desktop", "package.json"), "utf8")).version;
 const variant = wantDebug ? "debug" : "release";
 const sourceDir = join(ANDROID_OUT, variant);
 
 if (!existsSync(sourceDir)) {
   console.error(
     `APK bulunamadi: ${sourceDir}\n` +
-      `Once derle: cd mobile-app/android && ./gradlew assemble${wantDebug ? "Debug" : "Release"}`,
+      `Once derle: cd android && ./gradlew${process.platform === "win32" ? ".bat" : ""} assemble${wantDebug ? "Debug" : "Release"}`,
   );
   process.exit(1);
 }
@@ -43,9 +51,22 @@ if (!apk) {
 
 mkdirSync(DOWNLOADS, { recursive: true });
 const targetName = wantDebug ? `NEXUS-${version}-debug.apk` : `NEXUS-${version}.apk`;
+const source = join(sourceDir, apk);
 const target = join(DOWNLOADS, targetName);
-copyFileSync(join(sourceDir, apk), target);
+copyFileSync(source, target);
 console.log(`kopyalandi: ${apk} -> public/downloads/${targetName}`);
+
+if (!wantDebug) {
+  const canonicalName = "NEXUS-Android.apk";
+  const digest = createHash("sha256").update(readFileSync(source)).digest("hex");
+  const checksum = digest + "  " + canonicalName + "\n";
+  copyFileSync(source, join(ROOT, canonicalName));
+  copyFileSync(source, join(ROOT, "android", canonicalName));
+  writeFileSync(join(ROOT, canonicalName + ".sha256.txt"), checksum, "utf8");
+  writeFileSync(join(ROOT, "SHA256SUMS-Android.txt"), checksum, "utf8");
+  writeFileSync(join(ROOT, "android", canonicalName + ".sha256.txt"), checksum, "utf8");
+  console.log("kopyalandi: " + canonicalName + " + SHA-256 sidecar");
+}
 
 // Saglama toplamlari, site ile ayni klasorden okundugu icin hemen ardindan uretilir.
 const manifest = spawnSync(process.execPath, [join(ROOT, "scripts", "release-manifest.mjs")], {

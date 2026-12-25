@@ -215,7 +215,7 @@ function scanLanHost() {
           ? '<label class="block mb-2 text-xs font-semibold text-slate-500 dark:text-slate-300">ESPHome bileşen kimliği (YAML\'daki id, ör. relay)' +
             '<input id="esphome-entity" data-enter="addScannedDevice" enterkeyhint="go" class="mt-1 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm dark:bg-slate-900 dark:border-slate-700" placeholder="relay"></label>'
           : "") +
-        '<button type="button" onclick="addScannedDevice()" ' +
+        '<button type="button" data-pair-action="add-scanned-device" ' +
         'class="plain-card w-full rounded-2xl border border-slate-100 bg-white px-4 py-3 text-left active:scale-[0.99] dark:border-slate-800 flex items-center gap-3">' +
         foundImageHtml(found, "device-thumb w-11 h-11") +
         '<span class="min-w-0 flex-1"><span class="block text-sm font-bold truncate">' +
@@ -404,9 +404,9 @@ function renderHuePairing(target, host) {
     '<div class="plain-card rounded-2xl border border-slate-100 bg-white p-4 dark:border-slate-800">' +
     '<p class="text-sm font-bold">Hue köprüsü bulundu</p>' +
     '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Köprünün üstündeki yuvarlak düğmeye bas, ardından 30 saniye içinde “Köprüyü bağla”ya dokun.</p>' +
-    '<button type="button" id="hue-pair-btn" onclick="pairHueBridge(\'' +
+    '<button type="button" id="hue-pair-btn" data-pair-action="hue-pair" data-host="' +
     escapeHtml(host) +
-    '\')" class="mt-3 w-full min-h-[44px] rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Köprüyü bağla</button>' +
+    '" class="mt-3 w-full min-h-[44px] rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Köprüyü bağla</button>' +
     '<p id="hue-pair-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300"></p></div>';
 }
 
@@ -471,7 +471,7 @@ function renderHaPairing(target, host) {
     '<p class="text-sm font-bold">Home Assistant bulundu</p>' +
     '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Home Assistant\'ta Profil → Güvenlik → Uzun ömürlü erişim jetonları bölümünden bir jeton oluştur ve buraya yapıştır. Jeton yalnızca bu cihazda saklanır.</p>' +
     '<input id="ha-token" type="password" autocomplete="off" data-enter="connectHomeAssistant" enterkeyhint="go" class="mt-3 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm dark:bg-slate-900 dark:border-slate-700" placeholder="Erişim jetonu">' +
-    '<button type="button" id="ha-connect-btn" onclick="connectHomeAssistant()" class="mt-3 w-full min-h-[44px] rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Bağlan</button>' +
+    '<button type="button" id="ha-connect-btn" data-pair-action="connect-home-assistant" class="mt-3 w-full min-h-[44px] rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Bağlan</button>' +
     '<p id="ha-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300"></p>' +
     '<div id="ha-list" class="mt-3 space-y-2"></div></div>';
 }
@@ -613,7 +613,7 @@ function renderHaEntities() {
   }).length;
   host.innerHTML =
     (rest > 1
-      ? '<button type="button" onclick="addAllHaEntities()" class="w-full min-h-[40px] rounded-full bg-slate-900 text-xs font-bold text-white active:scale-[0.98] dark:bg-slate-100 dark:text-slate-900">Tümünü ekle (' +
+      ? '<button type="button" data-pair-action="add-all-ha-entities" class="w-full min-h-[40px] rounded-full bg-slate-900 text-xs font-bold text-white active:scale-[0.98] dark:bg-slate-100 dark:text-slate-900">Tümünü ekle (' +
         rest +
         ")</button>"
       : "") +
@@ -629,9 +629,9 @@ function renderHaEntities() {
           "</p></div>" +
           (addedKeys[it.entity]
             ? '<span class="shrink-0 text-[11px] font-bold text-emerald-600">ekli</span>'
-            : '<button type="button" class="shrink-0 rounded-full bg-[#4C7DFF] px-3 py-1.5 text-[11px] font-bold text-white active:scale-[0.98]" onclick="addHaEntity(' +
+            : '<button type="button" class="shrink-0 rounded-full bg-[#4C7DFF] px-3 py-1.5 text-[11px] font-bold text-white active:scale-[0.98]" data-pair-action="add-ha-entity" data-index="' +
               i +
-              ')">Ekle</button>') +
+              '">Ekle</button>') +
           "</div>"
         );
       })
@@ -673,11 +673,11 @@ function renderWolPairing(target, host, mac) {
     '<input id="wol-name" autocomplete="off" class="' +
     FIELD_CLS +
     '" placeholder="Cihaz adı" value="Bilgisayar / TV">' +
-    '<button type="button" id="wol-btn" onclick="addWolDevice(\'' +
+    '<button type="button" id="wol-btn" data-pair-action="add-wol-device" data-host="' +
     escapeHtml(host) +
-    "', '" +
+    '" data-mac="' +
     escapeHtml(mac) +
-    '\')" class="' +
+    '" class="' +
     BTN_CLS +
     '">Uyandırma cihazı olarak ekle</button>' +
     '<p id="wol-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300" role="status"></p></div>';
@@ -722,9 +722,9 @@ function renderTapoPairing(target, host) {
     '<input id="tapo-pass" type="password" autocomplete="off" data-enter="connectTapo" enterkeyhint="go" class="' +
     FIELD_CLS +
     '" placeholder="TP-Link hesabı şifresi">' +
-    '<button type="button" id="tapo-btn" onclick="connectTapo(\'' +
+    '<button type="button" id="tapo-btn" data-pair-action="connect-tapo" data-host="' +
     escapeHtml(host) +
-    '\')" class="' +
+    '" class="' +
     BTN_CLS +
     '">Bağlan ve ekle</button>' +
     '<p id="tapo-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300"></p></div>';
@@ -793,9 +793,9 @@ function renderTuyaPairing(target, host, hint) {
     '<select id="tuya-ver" class="' +
     FIELD_CLS +
     '"><option value="3.3">Protokol sürümü 3.3</option><option value="3.4">Protokol sürümü 3.4</option></select>' +
-    '<button type="button" id="tuya-btn" onclick="connectTuya(\'' +
+    '<button type="button" id="tuya-btn" data-pair-action="connect-tuya" data-host="' +
     escapeHtml(host) +
-    '\')" class="' +
+    '" class="' +
     BTN_CLS +
     '">Bağlan ve ekle</button>' +
     '<p id="tuya-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300" role="status"></p></div>';
@@ -867,11 +867,11 @@ function renderMqttPairing(target, host, port) {
     '<input id="mqtt-base" autocomplete="off" spellcheck="false" class="' +
     FIELD_CLS +
     '" placeholder="Temel konu (varsayılan zigbee2mqtt)">' +
-    '<button type="button" id="mqtt-btn" onclick="listMqttDevices(\'' +
+    '<button type="button" id="mqtt-btn" data-pair-action="list-mqtt-devices" data-host="' +
     escapeHtml(host) +
-    "', " +
+    '" data-port="' +
     Number(port) +
-    ')" class="' +
+    '" class="' +
     BTN_CLS +
     '">Cihazları getir</button>' +
     '<p id="mqtt-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300" role="status"></p>' +
@@ -942,9 +942,9 @@ function renderMqttList() {
         "</p></div>" +
         (already
           ? '<span class="shrink-0 flex items-center gap-1 text-[11px] font-bold text-emerald-600"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i>Ekli</span>'
-          : '<button type="button" class="shrink-0 rounded-full bg-nexusPurple px-4 py-2 text-[11px] font-bold text-white active:scale-[0.98]" onclick="addMqttDevice(' +
+          : '<button type="button" class="shrink-0 rounded-full bg-nexusPurple px-4 py-2 text-[11px] font-bold text-white active:scale-[0.98]" data-pair-action="add-mqtt-device" data-index="' +
             i +
-            ')">Ekle</button>') +
+            '">Ekle</button>') +
         "</div>"
       );
     })
@@ -1021,9 +1021,9 @@ function renderSubnetFindings() {
         "</div></div>" +
         (already
           ? '<span class="shrink-0 flex items-center gap-1 text-[11px] font-bold text-emerald-600"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i>Ekli</span>'
-          : '<button type="button" class="shrink-0 rounded-full bg-nexusPurple px-4 py-2 text-[11px] font-bold text-white active:scale-[0.98]" onclick="addSubnetFinding(' +
+          : '<button type="button" class="shrink-0 rounded-full bg-nexusPurple px-4 py-2 text-[11px] font-bold text-white active:scale-[0.98]" data-pair-action="add-subnet-finding" data-index="' +
             index +
-            ')">Ekle</button>') +
+            '">Ekle</button>') +
         "</div>"
       );
     })
@@ -1118,9 +1118,9 @@ function renderSecureFindings() {
         "</p></div>" +
         (already
           ? '<span class="shrink-0 flex items-center gap-1 text-[11px] font-bold text-emerald-600"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i>Ekli</span>'
-          : '<button type="button" class="shrink-0 rounded-full bg-nexusPurple px-4 py-2 text-[11px] font-bold text-white active:scale-[0.98]" onclick="connectSecureCandidate(' +
+          : '<button type="button" class="shrink-0 rounded-full bg-nexusPurple px-4 py-2 text-[11px] font-bold text-white active:scale-[0.98]" data-pair-action="connect-secure-candidate" data-index="' +
             index +
-            ')">Bağla</button>') +
+            '">Bağla</button>') +
         "</div>"
       );
     })
@@ -1360,5 +1360,53 @@ if (!new URLSearchParams(location.search).get("host"))
 window.addEventListener("DOMContentLoaded", function () {
   if (window.location.hash === "#manual-catalog-section") {
     setTimeout(scrollToManualCatalog, 120);
+  }
+});
+
+document.addEventListener("click", function (event) {
+  var target = event.target && event.target.closest
+    ? event.target.closest("[data-pair-action]")
+    : null;
+  if (!target) return;
+
+  var action = target.getAttribute("data-pair-action");
+  var index = Number(target.getAttribute("data-index"));
+  switch (action) {
+    case "add-scanned-device":
+      addScannedDevice();
+      break;
+    case "hue-pair":
+      pairHueBridge(target.getAttribute("data-host") || "");
+      break;
+    case "connect-home-assistant":
+      connectHomeAssistant();
+      break;
+    case "add-all-ha-entities":
+      addAllHaEntities();
+      break;
+    case "add-ha-entity":
+      addHaEntity(index);
+      break;
+    case "add-wol-device":
+      addWolDevice(target.getAttribute("data-host") || "", target.getAttribute("data-mac") || "");
+      break;
+    case "connect-tapo":
+      connectTapo(target.getAttribute("data-host") || "");
+      break;
+    case "connect-tuya":
+      connectTuya(target.getAttribute("data-host") || "");
+      break;
+    case "list-mqtt-devices":
+      listMqttDevices(target.getAttribute("data-host") || "", Number(target.getAttribute("data-port")));
+      break;
+    case "add-mqtt-device":
+      addMqttDevice(index);
+      break;
+    case "add-subnet-finding":
+      addSubnetFinding(index);
+      break;
+    case "connect-secure-candidate":
+      connectSecureCandidate(index);
+      break;
   }
 });

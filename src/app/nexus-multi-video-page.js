@@ -1,0 +1,143 @@
+(function () {
+  lucide.createIcons();
+  var devices = [];
+  try { devices = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || []; } catch (e) {}
+  var cams = devices.filter(function (d) { return window.NX && NX.kindOf(d) === 'camera'; });  var list = document.getElementById('camera-list');
+  var empty = document.getElementById('camera-empty');
+  var count = document.getElementById('camera-count');
+
+  count.textContent = cams.length ? cams.length + ' cihaz' : '';
+
+  if (!cams.length) {
+    empty.classList.remove('hidden');
+    lucide.createIcons();
+    return;
+  }
+
+  var esc = NX.escapeHtml;
+  // Canlı anlık görüntü: HTTP anlık-görüntü adresi sunan kameralarda yavaş yenileme.
+  // RTSP akışı tarayıcıda yoktur; sunmayan kamerada dürüst etiket kalır.
+  var SNAP_PATHS = ['/snapshot.jpg', '/snap.jpg', '/cgi-bin/snapshot.cgi', '/onvif/snapshot-media', '/mjpeg'];
+  var snapState = {}; // index -> { path: n, dead: bool, busy: bool }
+  function snapHostOf(d) {
+    var h = String((d && d.host) || '').replace(/^https?:\/\//, '').split('/')[0];
+    return h || null;
+  }
+  function nativeHttp() {
+    var c = window.Capacitor;
+    if (!c || !c.isNativePlatform || !c.isNativePlatform()) return null;
+    var p = c.Plugins && c.Plugins.CapacitorHttp;
+    return p && typeof p.request === 'function' ? p : null;
+  }
+  function snapTick(idx, host) {
+    var st = snapState[idx];
+    if (!st || st.dead || st.busy) return;
+    var img = list.querySelector('[data-snap="' + idx + '"]');
+    if (!img) return;
+    st.busy = true;
+    var path = SNAP_PATHS[st.path];
+    var url = 'http://' + host + path;
+    var done = function (ok) {
+      st.busy = false;
+      if (ok) {
+        img.style.display = '';
+        var lbl = list.querySelector('[data-snap-label="' + idx + '"]');
+        if (lbl) lbl.textContent = 'Canlı anlık görüntü';
+      } else {
+        st.path += 1;
+        if (st.path >= SNAP_PATHS.length) {
+          st.dead = true;
+          var lbl2 = list.querySelector('[data-snap-label="' + idx + '"]');
+          if (lbl2) lbl2.textContent = 'Görüntü alınamadı — kamera anlık görüntü vermiyor olabilir';
+          img.removeAttribute('src');
+        }
+      }
+    };
+    var bridge = window.nexusDesktop && typeof window.nexusDesktop.http === 'function' ? window.nexusDesktop.http : null;
+    if (bridge) {
+      Promise.resolve(bridge({ method: 'GET', url: url, binary: true, timeoutMs: 4000 }))
+        .then(function (r) {
+          if (!r || r.status !== 200 || !r.bytes || !r.bytes.length) { done(false); return; }
+          var bin = new Uint8Array(r.bytes);
+          var isJpeg = bin.length > 3 && bin[0] === 0xff && bin[1] === 0xd8;
+          var ct = (r.headers && (r.headers['content-type'] || r.headers['Content-Type'])) || '';
+          if (!isJpeg && String(ct).indexOf('image') !== 0) { done(false); return; }
+          var blobUrl = URL.createObjectURL(new Blob([bin], { type: isJpeg ? 'image/jpeg' : ct }));
+          var old = img.getAttribute('src');
+          img.setAttribute('src', blobUrl);
+          if (old && old.indexOf('blob:') === 0) setTimeout(function () { try { URL.revokeObjectURL(old); } catch (e) {} }, 1000);
+          done(true);
+        })
+        .catch(function () { done(false); });
+    } else if (nativeHttp()) {
+      // Telefon: https sayfa http görseli yükleyemez; görüntü telefonun ağ yığınından çekilir.
+      // /mjpeg bitmeyen bir akıştır, tek istekte alınamaz.
+      if (path === '/mjpeg') { done(false); return; }
+      var settledN = false;
+      var finishN = function (ok) { if (settledN) return; settledN = true; clearTimeout(timerN); done(ok); };
+      var timerN = setTimeout(function () { finishN(false); }, 6000);
+      Promise.resolve(nativeHttp().request({ method: 'GET', url: url, responseType: 'blob', connectTimeout: 4000, readTimeout: 4000 }))
+        .then(function (r) {
+          if (settledN) return;
+          var data = r && typeof r.data === 'string' ? r.data : '';
+          var ct = String((r && r.headers && (r.headers['content-type'] || r.headers['Content-Type'])) || '');
+          var isJpeg = data.indexOf('/9j/') === 0;
+          if (!r || r.status !== 200 || !data || (!isJpeg && ct.indexOf('image') !== 0)) { finishN(false); return; }
+          img.setAttribute('src', 'data:' + (isJpeg ? 'image/jpeg' : ct) + ';base64,' + data.replace(/\s+/g, ''));
+          finishN(true);
+        })
+        .catch(function () { finishN(false); });
+    } else {
+      // Web: doğrudan img (CORS görsellere işlemez; ulaşılamayan kamera yüklemeyi kilitlemesin diye 4 sn zaman aşımı).
+      var probe = new Image();
+      var settled = false;
+      var finish = function (ok) { if (settled) return; settled = true; clearTimeout(timer); done(ok); };
+      var timer = setTimeout(function () { try { probe.src = ''; } catch (e) {} finish(false); }, 4000);
+      probe.onload = function () { if (settled) return; img.setAttribute('src', url); finish(true); };
+      probe.onerror = function () { finish(false); };
+      probe.src = url + (url.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now();
+    }
+  }
+  list.innerHTML = cams.map(function (d) {
+    var i = devices.indexOf(d);
+    var status = NX.statusOf(d).text;
+    var privacy = d && d.fields && d.fields.privacy === true;
+    var host = !privacy ? snapHostOf(d) : null;
+    snapState[i] = { path: 0, dead: false, busy: false };
+    return '<a href="' + NX.deviceUrl(i) + '" class="block bg-white rounded-3xl p-2 nexus-card-shadow active-scale transition-transform">' +
+      // Canlı anlık görüntü yoksa ürün fotoğrafı gerçek görüntü gibi algılanmaz: nötr yer tutucu + dürüst etiket.
+      '<div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-2">' +
+      (host
+        ? '<img data-snap="' + i + '" class="h-full w-full object-cover" style="display:none" alt="" loading="lazy" decoding="async">' +
+          '<span data-snap-label="' + i + '" class="text-xs font-semibold text-slate-500 dark:text-slate-300">Anlık görüntü deneniyor…</span>'
+        : '<img src="' + esc(NX.imageUrl(d)) + '" class="h-16 w-auto object-contain" alt="" loading="lazy" decoding="async">' +
+          '<span class="text-xs font-semibold text-slate-500 dark:text-slate-300">Canlı görüntü cihaz uygulamasında</span>') +
+      (privacy
+        ? '<div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-white"><i class="w-8 h-8" data-lucide="eye-off"></i><span class="text-xs font-bold tracking-wide">GİZLİLİK MODU</span></div>'
+        : '') +
+      '<div class="absolute top-3 left-3 bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-2">' +
+      '<span class="w-1.5 h-1.5 ' + (status === 'Çevrimiçi' || status === 'Bağlı' ? 'bg-emerald-400' : 'bg-slate-400') + ' rounded-full"></span>' +
+      '<span class="text-white text-[10px] font-bold tracking-wider">' + esc((d.name || 'Kamera').toUpperCase()) + '</span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="flex items-center justify-between px-3 py-2">' +
+      '<span class="text-xs font-medium text-slate-500">' + esc(status) + (d.room ? ' · ' + esc(d.room) : '') + '</span>' +
+      '<span class="nx-linkbtn text-xs">Ayarlar</span>' +
+      '</div>' +
+      '</a>';
+  }).join('');
+  lucide.createIcons();
+
+  // Anlık görüntü yenileme (yalnız adresi olan kameralar; gizlilik modundakiler hariç).
+  var snapTimer = null;
+  function snapAll() {
+    cams.forEach(function (d) {
+      var i = devices.indexOf(d);
+      var host = snapHostOf(d);
+      if (host && !(d.fields && d.fields.privacy === true)) snapTick(i, host);
+    });
+  }
+  snapAll();
+  snapTimer = setInterval(snapAll, 3000);
+  window.addEventListener('pagehide', function () { if (snapTimer) clearInterval(snapTimer); });
+})();

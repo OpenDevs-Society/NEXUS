@@ -3042,6 +3042,9 @@ window.NEXUS_LANG = {
     "Aile Mesajları": "Mensajes familiares", // EN: Family Messages
     "Ev üyelerinden yeni mesaj": "Nuevo mensaje de los miembros de casa.", // EN: New message from home members
     "Yazı Boyutu": "Tamaño del texto", // EN: Text Size
+    "Kart ve satır aralığı": "Espacio entre tarjetas y filas",
+    "Sıkı": "Compacto",
+    "Rahat": "Amplio",
     "Broker'a bağlanılamadı. Adresin ve portun doğru, broker'ın açık olduğundan emin ol.": "No se pudo conectar con el corredor. Asegúrese de que la dirección y el puerto sean correctos y que el corredor esté ejecutándose.", // EN: Could not connect to the broker. Make sure the address and port are correct and the broker is running.
     "MQTT broker üzerinden Zigbee lamba ve prizler (masaüstü uygulamasında); şimdilik aç/kapat ve parlaklık": "Zigbee se enciende y se conecta a través de un corredor MQTT (en la aplicación de escritorio); encendido/apagado y brillo por ahora", // EN: Zigbee lights and plugs through an MQTT broker (in the desktop app); on/off and brightness for now
     "Zigbee2MQTT cihazı ekle (MQTT broker)": "Agregue un dispositivo Zigbee2MQTT (broker MQTT)", // EN: Add a Zigbee2MQTT device (MQTT broker)
@@ -4524,6 +4527,9 @@ window.NEXUS_LANG = {
     "Akşam ortamını kuran bir ışık sahnesi uygulaması oluştur. Oda bazlı sakin tonlar, karartma ve zamanlama aksiyonları olsun.": "Crea una app de escenas de luz para el ambiente de la tarde. Con tonos suaves por habitación, atenuación y horarios.", // EN: Create a light scene app that sets the evening mood. Include calm room-based tones, dimming and scheduling actions.
   },
   slots: {
+    "{0} Sürüm bilgisi ve güncelleme durumu doğrudan yerel ağdan okunur.": "{0} La versión de firmware y el estado se leen directamente en tu red local.", // EN: {0} Firmware version and update status are read directly over your local network.
+    "{0} Bağlı cihazların durumu ve erişilebilirliği Ev Ağı üzerinden izlenir.": "{0} El estado y la disponibilidad de los dispositivos conectados se supervisan desde la red doméstica.", // EN: {0} Connected device status and reachability are monitored through Home Network.
+    "{0} Sürüm yükseltmeleri üreticinin kendi uygulaması üzerinden yapılır.": "{0} El firmware se actualiza desde la app del fabricante.", // EN: {0} Firmware upgrades are performed through the manufacturer's own app.
     "Sonraki ödeme {0} tutarında {1} tarihinde alınacak.": "El próximo pago de {0} se cobrará el {1}.", // EN: Next payment of {0} will be charged on {1}.
     "Aşağıdaki cihazlar internet bağlantısı olmadan, ev ağında NEXUS'a bağlanır. Eklediğin cihazlar {0} modelden seçilir.": "Los dispositivos a continuación se conectan a NEXUS en su red doméstica, sin conexión a Internet. Elija entre {0} modelos.", // EN: The devices below connect to NEXUS on your home network, without an internet connection. Choose from {0} models.
     "NEXUS, cihazlarına doğrudan kendi uygulamasından erişir; HomeKit köprüsü içermez. Apple Ev (HomeKit) ile kullanmak istersen en pratik yol {0}: cihazlarını Home Assistant'a ekler, HA'nın HomeKit entegrasyonunu açarsın.": "NEXUS llega a tus dispositivos directamente desde su propia aplicación; no tiene puente HomeKit incorporado. Para usarlos con Apple Home (HomeKit), la ruta práctica es {0}: agregue sus dispositivos a Home Assistant y luego habilite la integración de HomeKit de HA.", // EN: NEXUS reaches your devices directly from its own app; it has no built-in HomeKit bridge. To use them with Apple Home (HomeKit), the practical path is {0}: add your devices to Home Assistant, then enable HA's HomeKit integration.

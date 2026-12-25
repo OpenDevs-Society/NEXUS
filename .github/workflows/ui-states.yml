@@ -35,3 +35,14 @@ jobs:
 
       - name: Audit screens in 3 states
         run: node scripts/qa-ui-states.mjs
+
+      - name: Check density isolation, search and responsive settings
+        run: pnpm verify:layout
+
+      - name: Check notification permission and delivery scenarios
+        run: pnpm verify:notify
+
+      - name: Check keyboard navigation, undo and automation flows
+        run: |
+          node scripts/verify-a11y.mjs
+          node scripts/verify-automation-live.mjs

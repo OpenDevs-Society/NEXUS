@@ -570,6 +570,48 @@ window.addEventListener('error', function(e) {
   applyFontScale();
   window.addEventListener('nexusFontScaleChanged', applyFontScale);
 
+  function applyDensity() {
+    var value;
+    try { value = nexusGetItem('nexusDensity'); } catch (e) {}
+    if (value === 'compact' || value === 'roomy') document.documentElement.dataset.nxDensity = value;
+    else document.documentElement.removeAttribute('data-nx-density');
+  }
+  applyDensity();
+  window.addEventListener('nexusDensityChanged', applyDensity);
+
+  // Kategori şeritlerinde klavye odağı ve seçili filtre birlikte ilerler.
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('#settings-jump, #notif-jump').forEach(function (bar) {
+      var header = document.querySelector('body > header');
+      if (header && window.ResizeObserver) {
+        new ResizeObserver(function () {
+          var height = getComputedStyle(bar.parentElement).overflowY === 'visible' ? header.offsetHeight : 0;
+          bar.style.setProperty('--nx-filter-top', height + 'px');
+        }).observe(header);
+      }
+      var tabs = Array.from(bar.querySelectorAll('button[role="tab"][data-filter]'));
+      function updateFocus() {
+        tabs.forEach(function (tab) {
+          tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+        });
+      }
+      updateFocus();
+      bar.addEventListener('click', function () { queueMicrotask(updateFocus); });
+      bar.addEventListener('keydown', function (event) {
+        var index = tabs.indexOf(event.target);
+        if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowRight') index = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') index = 0;
+        else if (event.key === 'End') index = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[index].focus({ preventScroll: true });
+        tabs[index].click();
+      });
+    });
+  });
+
   // Vurgu rengi (Ayarlar → Görünüm ve Genel → Vurgu Rengi): hazır, beyaz yazıyla okunur renklerden biri.
   // css/nexus-ui.css'teki örtü katmanı ve var(--nx-accent) kullanan kurallar bu değişkenleri okur;
   // varsayılan (mavi) seçiliyken hiçbir şey eklenmez.
@@ -1535,6 +1577,9 @@ window.nexusCopy = function (text) {
       }
       // İç kaydırıcı: büyük, başlığı içermeyen, sabit panelde olmayan alan
       if (!t || !t.getBoundingClientRect || t.contains(h) || h.contains(t)) return;
+      // Saat seçici gibi küçük form tekerlekleri yatay telefonda görünümün yarısından
+      // biraz uzun olabilir; kaydırılırken sayfa başlığını katlamasın.
+      if (t.matches && t.matches('.wheel')) return;
       if (t.__nxHdrInner === undefined) {
         var ok = t.clientHeight > window.innerHeight * 0.5;
         for (var n = t; ok && n && n !== document.body; n = n.parentElement) {

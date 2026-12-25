@@ -53,12 +53,14 @@
     "nexus-home-health.html", "nexus-leave-home-summary.html", "nexus-leave-home.html", "nexus-lighting-master.html",
     "nexus-movie-mode.html", "nexus-night-security.html", "nexus-room-comfort.html", "nexus-sleep-mode.html",
     "nexus-sleep-prep.html", "nexus-welcome-home.html", "nexus-smart-app-detail.html"];
-  // Tam ekran genişlik kullanan yoğun çok sütunlu panolar ve bento merkezleri (1600px+ ekranda tam yayılır).
-  // Odaklanmış tek konulu çalışma alanları ve ayar formları aşırı ince şeritlere gerilmemesi için
-  // dengeli masaüstü sütununda (1080–1280px) kalır.
+  // Yoğun panolar ve çok sütunlu çalışma alanları. Tek konulu formlar dar kalır.
   var FILL_WIDE = ["nexus-home.html", "nexus-smart.html", "nexus-discover.html", "nexus-integrations.html",
     "nexus-multi-video.html", "nexus-energy.html", "nexus-device.html", "nexus-map.html",
     "nexus-profile.html", "nexus-household.html", "nexus-messages.html", "nexus-skills.html"];
+  var WORKSPACES = ["nexus-settings.html", "nexus-instant-notifications.html", "nexus-account-security.html",
+    "nexus-air-quality.html", "nexus-ai-protect.html", "nexus-device-updates.html", "nexus-menu.html",
+    "nexus-homekit.html", "nexus-billing.html", "nexus-settings-remote.html", "nexus-logs.html",
+    "nexus-home-network.html", "nexus-home-schedule.html", "nexus-board.html", "nexus-room-scenes.html"];
 
   function get(key) {
     try { return typeof nexusGetItem === "function" ? nexusGetItem(key) : localStorage.getItem(key); } catch (e) { return null; }
@@ -199,6 +201,7 @@
     root.classList.toggle("nx-logged-in", isLoggedIn() && !authMode);
     root.classList.toggle("nx-desk-wide", on && !authMode && WIDE.indexOf(page) !== -1);
     root.classList.toggle("nx-desk-fill", on && !authMode && FILL_WIDE.indexOf(page) !== -1);
+    root.classList.toggle("nx-workspace", on && !authMode && WORKSPACES.indexOf(page) !== -1);
     root.classList.toggle("nx-tab", tab);
     root.classList.toggle("nx-mobile", !on && !tab);
     applySide(); // ilk boyamadan önce: menü genişliği titremesin
@@ -748,63 +751,6 @@
     railScript.src = "desktop-rail.js";
     (document.head || root).appendChild(railScript);
   }
-
-  // Geniş ve yüksek pencerede seyrek sayfalar üste yığılıp altı boş kalmasın: yalnız kısa
-  // sayfaların dikey dengesi korunur. Geniş ekran zoom'u kullanılmaz; tipografi ve içerik
-  // genişliği tüm sayfalarda aynı kalır. Kullanıcı sayfaya dokunduktan sonra yer değiştirmez.
-  (function balanceTallScreens() {
-    if (isAuthPage() || /^(chat|map|scan)$/.test(root.getAttribute("data-nx-page") || "")) return;
-    var touched = false, frame = 0;
-    function contentBottom(scope) {
-      var bottom = 0;
-      scope.forEach(function (box) {
-        Array.prototype.forEach.call(box.querySelectorAll("*"), function (el) {
-          if (!el.getClientRects().length) return;
-          var s = getComputedStyle(el);
-          if (s.visibility === "hidden" || Number(s.opacity) === 0 || s.position === "fixed") return;
-          var leaf = /^(IMG|svg|INPUT|BUTTON|SELECT|TEXTAREA|CANVAS)$/.test(el.tagName) ||
-            Array.prototype.some.call(el.childNodes, function (c) { return c.nodeType === 3 && c.nodeValue.trim(); });
-          if (leaf) bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
-        });
-      });
-      return bottom;
-    }
-    var observer = null;
-    function balance() {
-      frame = 0;
-      var main = document.querySelector("main");
-      if (!main) return;
-      var roomy = isDesk() && window.innerWidth >= 1700 && window.innerHeight >= 900;
-      main.style.marginTop = "";
-      // Zoom, 1920px gibi geniş pencerelerde bazı sayfaların içerik sütununu ve yazısını
-      // diğerlerinden büyütüyordu. Dikey denge için margin yeterlidir; ölçek sabit kalır.
-      // Yalnız kısa sayfalar aşağı alınır. Başlığı <main> içinde olanlar (ana sayfa vb.) ve uzun sayfalar
-      // yukarıda kalır; yoksa başlıkla içerik arasında boşluk açılır ya da sayfanın altı taşar.
-      if (roomy && window.scrollY === 0 && !main.querySelector(":scope > header")) {
-        var footer = main.parentElement.querySelector(":scope > footer");
-        var bottom = contentBottom(footer ? [main, footer] : [main]);
-        if (bottom > 0 && bottom < window.innerHeight * 0.62) {
-          main.style.marginTop = Math.round((window.innerHeight - bottom - 32) * 0.4) + "px";
-        }
-      }
-      if (observer) observer.takeRecords(); // kendi stil değişikliğimiz yeni bir tur başlatmasın
-    }
-    function schedule() { if (!frame) frame = requestAnimationFrame(balance); }
-    function watch() {
-      var main = document.querySelector("main");
-      if (!main) return;
-      schedule();
-      observer = new MutationObserver(function () { if (!touched) schedule(); });
-      observer.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
-      ["pointerdown", "keydown", "wheel"].forEach(function (type) {
-        window.addEventListener(type, function () { touched = true; observer.disconnect(); }, { once: true, passive: true });
-      });
-      window.addEventListener("load", function () { if (!touched) schedule(); });
-      window.addEventListener("resize", schedule);
-    }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
-    else watch();
-  })();
 
   window.nexusLayout = { isDesk: isDesk, isTab: isTab, isMobileDevice: MOBILE_DEVICE, refresh: function () { classifyFixed(); transferBackground(); } };
 })();

@@ -1,6 +1,27 @@
 /* Vurgu rengi: varsayılan marka mavisi; theme.js Ayarlar'daki seçime göre html üzerinde değiştirir. */
 :root { --nx-accent: #4C7DFF; --nx-accent-rgb: 76 125 255; --nx-accent-rgbc: 76,125,255; --nx-accent-press: #3F6FFF; --nx-accent-text: #2452D9; --nx-accent-dark-text: #93B4FF; }
 
+/* Yoğunluk yazı ölçeğinden bağımsızdır. Normalde her ekranın kendi ölçüleri korunur. */
+html[data-nx-density="compact"] { --nx-row-pad: 12px; --nx-card-gap: 10px; --nx-card-min: 88px; }
+html[data-nx-density="roomy"] { --nx-row-pad: 26px; --nx-card-gap: 22px; --nx-card-min: 132px; }
+html[data-nx-density] :is([data-purpose="settings-card"] > .py-5, .nx-disc-row > a, .nx-rail-card) {
+  padding-block: var(--nx-row-pad) !important;
+  min-height: 44px;
+}
+html[data-nx-density] .nx-disc-row > a { min-height: var(--nx-card-min); }
+html[data-nx-density][data-nx-page] :is(#favorites-grid, #dynamic-devices-grid, #tap-to-run-grid, .nx-disc-row, main.nx-has-rail > .nx-rail) {
+  gap: var(--nx-card-gap) !important;
+}
+.nx-density { min-width: 0; margin: 0; padding: 16px 20px; }
+.nx-density legend { float: left; width: 100%; font-weight: 500; padding-bottom: 12px; }
+.nx-density > div { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.nx-density label { position: relative; display: grid; cursor: pointer; }
+.nx-density input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.nx-density span { display: grid; place-items: center; min-height: 44px; border-radius: 12px; font-size: .875rem; background: rgba(148,163,184,.12); overflow-wrap: anywhere; }
+.nx-density input:checked + span { background: rgba(var(--nx-accent-rgbc),.14); box-shadow: inset 0 0 0 2px var(--nx-accent); font-weight: 700; }
+.nx-density input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 1px; }
+
+
 /*
  * NEXUS UI — ortak tasarım katmanı
  * --------------------------------
@@ -1945,8 +1966,20 @@ html.nx-desk #settings-jump,
 html.nx-desk #notif-jump {
   display: flex !important; flex-wrap: wrap; overflow: visible; padding: 0 0 2px; gap: 8px;
 }
-html.nx-desk #settings-jump.hidden,
-html.nx-desk #notif-jump.hidden { display: none !important; }
+html #settings-jump.hidden,
+html #notif-jump.hidden { display: none !important; }
+:is(#settings-jump, #notif-jump) [role="tab"]:focus-visible,
+button[aria-controls$="-section"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+@media (pointer: coarse), (max-width: 767px) {
+  :is(#settings-jump, #notif-jump) [role="tab"],
+  :is(#settings-search-clear, #notif-search-clear) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
 .nx-mob-jump button, .nx-mob-jump a {
   flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 0 13px; border-radius: 9999px;
   font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
@@ -1968,13 +2001,21 @@ html.dark .nx-mob-jump button.is-active, html.dark .nx-mob-jump a.is-active {
 @media (max-width: 767px) {
   html.nx-mobile #settings-jump,
   html.nx-mobile #notif-jump {
-    position: sticky; top: var(--nx-header-h, 108px); z-index: 35;
+    /* Başlık kaydırmada ekranın dışına çıkar; filtresi 108px'e sabitlemek arama ile çipler arasında gereksiz boşluk bırakır. */
+    position: sticky; top: max(0px, calc(var(--nx-header-h, 108px) - 44px)); z-index: 35;
     margin: 0 -20px; padding: 8px 20px; box-sizing: border-box;
     background: color-mix(in srgb, var(--nx-page, #ECE9FD) 90%, transparent);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
   /* Ayarlar'ın gövdesi 16 px dolguludur; 20 px taşırmak sayfayı yana kaydırır. */
   html.nx-mobile #settings-jump { margin: 0 -16px; padding: 8px 16px; }
+  html.nx-mobile main > div:has(+ :is(#settings-jump, #notif-jump):not(.hidden)) {
+    margin-bottom: 0 !important;
+  }
+  html.nx-mobile main > :is(#settings-jump, #notif-jump) {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+  }
   html.nx-mobile #discover-jump {
     position: sticky; top: 0; z-index: 35;
     margin: 0 -20px; padding: 8px 20px; box-sizing: border-box;
@@ -1986,6 +2027,11 @@ html.dark .nx-mob-jump button.is-active, html.dark .nx-mob-jump a.is-active {
   [id^="notif-sec-"] { scroll-margin-top: calc(var(--nx-header-h, 108px) + 64px) !important; }
   [id^="disc-"] { scroll-margin-top: 64px !important; }
 }
+
+/* Kart seçici sekmeleri her genişlikte tek satırda kalır; dar pencerede şerit kaydırılır. */
+.picker-shell > nav { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.picker-shell > nav::-webkit-scrollbar { display: none; }
+.picker-shell > nav .picker-tab { flex: 0 0 auto; white-space: nowrap; }
 #account-settings-card, #ai-settings, #sound-motion-settings, #notifications-settings,
 #appearance-settings, #backup-settings, #remote-hosts-settings-link, #error-log-settings,
 [id^="notif-sec-"], [id^="disc-"] { scroll-margin-top: 14px; }
@@ -2116,3 +2162,24 @@ html.nx-plat-android:not(.nx-desk) header.pt-14 { padding-top: calc(env(safe-are
 html.nx-plat-android:not(.nx-desk) main.pt-12,
 html.nx-plat-android:not(.nx-desk) div.px-5.pt-12 { padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem); }
 html.nx-plat-android:not(.nx-desk) .nx-full-head { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+/* Kart seçicide iki eylem başlığın alanını daraltmasın; uzun çeviriler en çok iki satırda kalsın. */
+@media (max-width: 360px) {
+  .picker-shell > header { gap: 6px; }
+  .picker-shell > header .nx-linkbtn { padding-inline: 8px !important; font-size: 13px !important; white-space: nowrap; }
+  .picker-shell > header h1 { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; font-size: 15px !important; line-height: 1.2; overflow-wrap: normal; hyphens: auto; }
+  .picker-shell > nav { justify-content: space-between; gap: 4px; }
+  .picker-shell > nav .picker-tab { flex: 0 0 auto; min-height: 36px; padding-inline: 0; font-size: 12px !important; white-space: nowrap; }
+}
+
+/* Akıllı sayfa sekmeleri dar telefonda etiketleri satır satır kırmak yerine kaydırır. */
+html[data-nx-page="smart"] nav[data-purpose="tabs"] {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-nx-page="smart"] nav[data-purpose="tabs"]::-webkit-scrollbar { display: none; }
+html[data-nx-page="smart"] nav[data-purpose="tabs"] > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}

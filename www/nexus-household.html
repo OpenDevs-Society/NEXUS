@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
@@ -39,7 +39,7 @@
 </head>
 <body class="text-slate-900 dark:text-slate-50">
   <header class="pt-14 pb-4 px-5 flex items-center relative">
-    <a aria-label="Geri" class="p-1 -ml-1 text-slate-700 dark:text-slate-200" href="#" onclick="event.preventDefault(); if (history.length > 1) history.back(); else location.href = 'nexus-home.html';">
+    <a aria-label="Geri" class="p-1 -ml-1 text-slate-700 dark:text-slate-200" href="nexus-home.html" id="household-back">
       <i class="w-7 h-7" data-lucide="chevron-left"></i>
     </a>
     <h1 class="text-lg font-bold tracking-tight absolute left-1/2 -translate-x-1/2 whitespace-nowrap">Ev Yönetimi</h1>
@@ -51,15 +51,15 @@
     <section id="homes-list" class="space-y-4"></section>
     <!-- Birincil: ev oluştur; ikincil (daha hafif): davet koduyla katıl -->
     <section class="mt-6 space-y-2" style="margin-top: 24px !important;">
-      <button class="w-full rounded-2xl bg-[#4C7DFF] py-4 text-base font-bold text-white shadow-md active:scale-[0.98] transition-transform flex items-center justify-center gap-2" onclick="openInputSheet('create')"><i class="w-5 h-5" data-lucide="plus"></i>Yeni Ev Oluştur</button>
-      <button class="nx-linkbtn nx-linkbtn--center text-base active:scale-[0.98] transition-transform" onclick="openInputSheet('join')"><i class="w-5 h-5" data-lucide="door-open"></i>Bir Eve Katıl</button>
+      <button class="w-full rounded-2xl bg-[#4C7DFF] py-4 text-base font-bold text-white shadow-md active:scale-[0.98] transition-transform flex items-center justify-center gap-2" data-household-action="open-input-sheet" data-mode="create"><i class="w-5 h-5" data-lucide="plus"></i>Yeni Ev Oluştur</button>
+      <button class="nx-linkbtn nx-linkbtn--center text-base active:scale-[0.98] transition-transform" data-household-action="open-input-sheet" data-mode="join"><i class="w-5 h-5" data-lucide="door-open"></i>Bir Eve Katıl</button>
     </section>
   </main>
 
   <div id="home-detail" class="fixed inset-0 z-40 hidden flex-col">
     <div class="absolute inset-0 bg-[#ECE9FD] dark:bg-slate-950"></div>
     <header class="relative pt-14 pb-4 px-5 flex items-center">
-      <button aria-label="Geri" class="p-1 -ml-1 text-slate-700 dark:text-slate-200" onclick="event.preventDefault(); closeHomeDetail();">
+      <button type="button" aria-label="Geri" class="p-1 -ml-1 text-slate-700 dark:text-slate-200" data-household-action="close-home-detail">
         <i class="w-7 h-7" data-lucide="chevron-left"></i>
       </button>
       <h2 class="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xl font-bold">Ev Ayarı</h2>
@@ -67,21 +67,21 @@
     <main id="home-detail-body" class="relative flex-1 overflow-y-auto px-5 pt-2 pb-12"></main>
   </div>
 
-  <div id="input-sheet" class="fixed inset-0 z-[60] hidden items-end bg-black/50" onclick="closeInputSheet()">
-    <div class="surface w-full rounded-t-3xl border border-transparent bg-white p-6 pb-10 dark:bg-slate-900" onclick="event.stopPropagation()">
+  <div id="input-sheet" class="fixed inset-0 z-[60] hidden items-end bg-black/50" data-household-overlay="input">
+    <div class="surface w-full rounded-t-3xl border border-transparent bg-white p-6 pb-10 dark:bg-slate-900" data-household-stop>
       <div class="mx-auto mb-5 h-1 w-10 rounded-full bg-slate-200 dark:bg-slate-700"></div>
       <div class="nx-sheet-head"><span class="nx-sheet-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span><h2 id="sheet-title">Yeni Ev Oluştur</h2></div>
       <p id="sheet-desc" class="mb-4 text-sm text-slate-500 dark:text-slate-400">Evine bir isim ver.</p>
       <input id="sheet-input" data-enter="confirmInputSheet" enterkeyhint="go" type="text" class="mb-4 w-full rounded-xl border border-slate-200 px-4 py-3 font-medium focus:border-[#4C7DFF] focus:ring-[#4C7DFF] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50" placeholder="Örn. Yazlık" aria-label="Ev adı"/>
       <p id="sheet-error" class="hidden -mt-2 mb-3 text-sm font-medium text-red-600 dark:text-red-400" role="alert"></p>
-      <button id="sheet-auto-location" type="button" class="mb-3 hidden w-full rounded-xl border border-slate-200 py-3 font-semibold text-slate-700 active:scale-[0.98] transition-transform dark:border-slate-700 dark:text-slate-200 flex items-center justify-center gap-2" onclick="detectHomeLocation()"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-linecap="round"/></svg>Konumu Otomatik Algıla</button>
-      <button class="w-full rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform flex items-center justify-center gap-2" onclick="confirmInputSheet()"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Onayla</button>
+      <button id="sheet-auto-location" type="button" class="mb-3 hidden w-full rounded-xl border border-slate-200 py-3 font-semibold text-slate-700 active:scale-[0.98] transition-transform dark:border-slate-700 dark:text-slate-200 flex items-center justify-center gap-2" data-household-action="detect-home-location"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-linecap="round"/></svg>Konumu Otomatik Algıla</button>
+      <button class="w-full rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform flex items-center justify-center gap-2" data-household-action="confirm-input-sheet"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Onayla</button>
     </div>
   </div>
 
-  <div id="member-sheet" class="nx-full-wrap fixed inset-0 z-[60] hidden items-end bg-black/50" onclick="closeMemberSheet()">
-    <div class="surface nx-full w-full bg-white dark:bg-slate-900" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="member-sheet-title">
-      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" onclick="closeMemberSheet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="member-sheet-title">Üye Davet Et</h2></div>
+  <div id="member-sheet" class="nx-full-wrap fixed inset-0 z-[60] hidden items-end bg-black/50" data-household-overlay="member">
+    <div class="surface nx-full w-full bg-white dark:bg-slate-900" data-household-stop role="dialog" aria-modal="true" aria-labelledby="member-sheet-title">
+      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" data-household-action="close-member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="member-sheet-title">Üye Davet Et</h2></div>
       <p id="member-sheet-desc" class="nx-full-lead">Davet edilecek kişinin bilgilerini gir.</p>
       <div class="nx-full-card">
       <label for="member-name" class="mb-1 block text-sm font-semibold text-slate-600 dark:text-slate-300">Ad Soyad</label>
@@ -96,40 +96,40 @@
       </select>
       </div>
       <div class="nx-full-foot">
-      <button id="member-confirm-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform" onclick="confirmMember()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/></svg>Daveti Gönder</button>
-      <button id="member-transfer-btn" class="mt-2 hidden w-full rounded-xl border border-slate-200 bg-white py-3.5 font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" onclick="transferOwnership()">Sahipliği Devret</button>
-      <button id="member-remove-btn" class="mt-2 hidden w-full py-3.5 font-semibold text-red-500" onclick="removeMember()">Üyeyi Çıkar</button>
+      <button id="member-confirm-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#4C7DFF] py-3.5 font-bold text-white active:scale-[0.98] transition-transform" data-household-action="confirm-member"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/></svg>Daveti Gönder</button>
+      <button id="member-transfer-btn" class="mt-2 hidden w-full rounded-xl border border-slate-200 bg-white py-3.5 font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200" data-household-action="transfer-ownership">Sahipliği Devret</button>
+      <button id="member-remove-btn" class="mt-2 hidden w-full py-3.5 font-semibold text-red-500" data-household-action="remove-member">Üyeyi Çıkar</button>
       </div>
     </div>
   </div>
 
-  <div id="rooms-modal" class="nx-full-wrap fixed inset-0 z-[60] hidden items-end bg-black/50" onclick="closeRooms()">
-    <div class="surface nx-full w-full bg-white dark:bg-slate-900" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="rooms-modal-title">
-      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" onclick="closeRooms()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="rooms-modal-title">Oda Yönetimi</h2></div>
+  <div id="rooms-modal" class="nx-full-wrap fixed inset-0 z-[60] hidden items-end bg-black/50" data-household-overlay="rooms">
+    <div class="surface nx-full w-full bg-white dark:bg-slate-900" data-household-stop role="dialog" aria-modal="true" aria-labelledby="rooms-modal-title">
+      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" data-household-action="close-rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="rooms-modal-title">Oda Yönetimi</h2></div>
       <p class="nx-full-lead">Evindeki odaları ekle veya kaldır.</p>
       <div id="rooms-list" class="nx-full-card mb-4"></div>
       <div class="nx-full-foot flex gap-2">
         <input id="room-input" data-enter="addRoom" enterkeyhint="done" type="text" class="flex-1 rounded-xl border border-slate-200 px-4 py-3 font-medium focus:border-[#4C7DFF] focus:ring-[#4C7DFF] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50" placeholder="Örn. Oturma Odası" aria-label="Oda adı"/>
-        <button class="rounded-xl bg-[#4C7DFF] px-5 font-bold text-white active:scale-[0.98] transition-transform inline-flex items-center justify-center gap-1.5" onclick="addRoom()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Ekle</button>
+        <button class="rounded-xl bg-[#4C7DFF] px-5 font-bold text-white active:scale-[0.98] transition-transform inline-flex items-center justify-center gap-1.5" data-household-action="add-room"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Ekle</button>
       </div>
     </div>
   </div>
 
-  <div id="perm-modal" class="nx-full-wrap fixed inset-0 z-[60] hidden items-end bg-black/50" onclick="closePerms()">
-    <div class="surface nx-full w-full bg-white dark:bg-slate-900" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="perm-modal-title">
-      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" onclick="closePerms()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="perm-modal-title">İzinleri Yönet</h2></div>
+  <div id="perm-modal" class="nx-full-wrap fixed inset-0 z-[60] hidden items-end bg-black/50" data-household-overlay="permissions">
+    <div class="surface nx-full w-full bg-white dark:bg-slate-900" data-household-stop role="dialog" aria-modal="true" aria-labelledby="perm-modal-title">
+      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" data-household-action="close-permissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="perm-modal-title">İzinleri Yönet</h2></div>
       <p class="nx-full-lead">Her üyenin yetkilerini ayrı ayrı açıp kapatabilirsin.</p>
       <div id="perm-list" class="nx-full-card"></div>
     </div>
   </div>
 
-  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 px-6" onclick="closeConfirm()">
-    <div class="surface w-full max-w-sm rounded-3xl border border-transparent bg-white p-6 dark:bg-slate-900" onclick="event.stopPropagation()">
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 px-6" data-household-overlay="confirm">
+    <div class="surface w-full max-w-sm rounded-3xl border border-transparent bg-white p-6 dark:bg-slate-900" data-household-stop>
       <div class="nx-sheet-head"><span class="nx-sheet-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></span><h2>Evi Sil</h2></div>
       <p id="confirm-desc" class="mb-5 text-center text-sm text-slate-500 dark:text-slate-400">Bu evi ve tüm ayarlarını kalıcı olarak silmek istediğine emin misin?</p>
       <div class="flex gap-3">
-        <button class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-3.5 font-bold text-slate-600 active:bg-slate-200 dark:bg-slate-800 dark:text-slate-200" onclick="closeConfirm()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>Vazgeç</button>
-        <button class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-500 py-3.5 font-bold text-white active:bg-red-600" onclick="confirmDeleteHome()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V4h8v2"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 6l-1 14H6L5 6"/></svg>Sil</button>
+        <button class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-3.5 font-bold text-slate-600 active:bg-slate-200 dark:bg-slate-800 dark:text-slate-200" data-household-action="close-confirm"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>Vazgeç</button>
+        <button class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-500 py-3.5 font-bold text-white active:bg-red-600" data-household-action="confirm-delete-home"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 6V4h8v2"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 6l-1 14H6L5 6"/></svg>Sil</button>
       </div>
     </div>
   </div>

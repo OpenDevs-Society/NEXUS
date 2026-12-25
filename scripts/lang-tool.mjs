@@ -31,7 +31,12 @@ function codeStrings(known) {
   const STR = String.raw`("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')`;
   const TR_LETTER = /[çğıöşüÇĞİÖŞÜ]/;
   const forms = [
-    { re: new RegExp(String.raw`nexusT\(\s*${STR}\s*,\s*${STR}\s*\)`, "g") },
+    {
+      re: /nexusT\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)/g,
+    },
+    {
+      re: /nexusT\(\s*('(?:[^'\\]|\\.)*')\s*,\s*('(?:[^'\\]|\\.)*')\s*\)/g,
+    },
     { re: new RegExp(String.raw`(?<![\w.])(?:T|t|tt|_t|aiTr|_tzT|tr)\(\s*${STR}\s*,\s*${STR}\s*\)`, "g"), reuse: true },
     { re: new RegExp(String.raw`\[\s*${STR}\s*,\s*${STR}\s*\]`, "g"), turkishOnly: true, reuse: true },
     { re: new RegExp(String.raw`\btr\s*:\s*${STR}\s*,\s*en\s*:\s*${STR}`, "g"), turkishOnly: true, reuse: true },

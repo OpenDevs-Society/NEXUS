@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -72,7 +72,7 @@
 
   <div id="slide-container" class="relative flex flex-col min-h-[100dvh] items-center justify-center px-6 py-4 w-full max-w-md mx-auto my-auto box-border" style="padding-top: max(1rem, env(safe-area-inset-top, 0px)); padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px))">
     <!-- Skip Button (Top Right of container) -->
-    <button id="skip-btn" class="nx-tap absolute z-50 px-3 py-1.5 text-[#4C7DFF] font-bold tracking-wide rounded-full hover:bg-white/40 active:scale-95 transition-all cursor-pointer" style="top: max(1.25rem, env(safe-area-inset-top, 0px)); right: max(1.5rem, env(safe-area-inset-right, 0px))" onclick="goToLogin()">
+    <button id="skip-btn" class="nx-tap absolute z-50 px-3 py-1.5 text-[#4C7DFF] font-bold tracking-wide rounded-full hover:bg-white/40 active:scale-95 transition-all cursor-pointer" style="top: max(1.25rem, env(safe-area-inset-top, 0px)); right: max(1.5rem, env(safe-area-inset-right, 0px))">
       Geç
     </button>
     <!-- Header -->
@@ -114,186 +114,15 @@
 
       <!-- Button exactly below description -->
       <div class="w-full max-w-[280px] mb-2">
-        <button id="next-btn" class="btn-primary w-full py-3.5 rounded-full text-white text-base font-bold focus:outline-none shadow-md" onclick="nextSlide()">
+        <button id="next-btn" class="btn-primary w-full py-3.5 rounded-full text-white text-base font-bold focus:outline-none shadow-md">
           İleri
         </button>
       </div>
     </main>
   </div>
 
-<script>
-  const T = function (tr, en) {
-    return window.nexusT ? window.nexusT(tr, en) : tr;
-  };
-
-  const slides = [
-    {
-      subtitleTr: "Geleceğin Evi",
-      subtitleEn: "Home of the Future",
-      image: "assets/photos/photo-1600607687939-ce8a6c25118c.jpg",
-      descTr: "Yapay zeka ile evinizi akıllıca yönetin, enerjiden tasarruf edin ve konforunuzu artırın.",
-      descEn: "Intelligently manage your home with artificial intelligence, save energy and increase your comfort."
-    },
-    {
-      subtitleTr: "Akıllı Kontrol",
-      subtitleEn: "Smart Control",
-      image: "assets/photos/photo-1518770660439-4636190af475.jpg",
-      descTr: "Tüm cihazlarınızı tek bir merkezden, sesinizle veya otomatik senaryolarla yönetin.",
-      descEn: "Control all your devices from a single center, with your voice or automated scenarios."
-    },
-    {
-      subtitleTr: "Kişisel Asistan",
-      subtitleEn: "Personal Assistant",
-      image: "assets/photos/photo-1466692476868-aef1dfb1e735.jpg",
-      descTr: "NEXUS AI alışkanlıklarınızı öğrenir ve evinizi size özel mükemmel bir yaşam alanına dönüştürür.",
-      descEn: "NEXUS AI learns your habits and transforms your home into a personalized, perfect living space."
-    }
-  ];
-
-  let currentIndex = 0;
-
-  const subtitleEl = document.getElementById('slide-subtitle');
-  const imageEl = document.getElementById('slide-image');
-  const bgEl = document.getElementById('slide-bg');
-  const descEl = document.getElementById('slide-desc');
-  const indicatorsEl = document.getElementById('indicators');
-  const nextBtn = document.getElementById('next-btn');
-  const skipBtn = document.getElementById('skip-btn');
-
-  // Dikey fotoğrafta kırpma yerine tam gösterim: arkaya aynı fotoğrafın
-  // bulanık kopyası konur, yatay fotoğraflar olduğu gibi kaplamaya devam eder.
-  imageEl.addEventListener('load', function () {
-    const portrait = imageEl.naturalHeight > imageEl.naturalWidth;
-    imageEl.classList.toggle('img-portrait', portrait);
-    bgEl.src = imageEl.src;
-    bgEl.classList.toggle('active', portrait);
-  });
-
-  function renderSlide(index, immediate) {
-    function apply() {
-      const slide = slides[index];
-      subtitleEl.textContent = T(slide.subtitleTr, slide.subtitleEn);
-      imageEl.src = slide.image;
-      descEl.textContent = T(slide.descTr, slide.descEn);
-
-      // Update indicators
-      let indHtml = "";
-      for (let i = 0; i < slides.length; i++) {
-        if (i === index) {
-          indHtml += '<div class="h-2 rounded-full transition-all duration-300 w-6 bg-[#4C7DFF]"></div>';
-        } else {
-          indHtml += '<div class="h-2 rounded-full transition-all duration-300 w-2 bg-slate-300"></div>';
-        }
-      }
-      indicatorsEl.innerHTML = indHtml;
-
-      // Update buttons
-      if (index === slides.length - 1) {
-        nextBtn.textContent = T("Hemen Başla", "Get Started");
-        skipBtn.classList.add("hidden");
-      } else {
-        nextBtn.textContent = T("İleri", "Next");
-        skipBtn.textContent = T("Geç", "Skip");
-        skipBtn.classList.remove("hidden");
-      }
-
-      // Fade in
-      subtitleEl.style.opacity = "1";
-      imageEl.style.opacity = "1";
-      descEl.style.opacity = "1";
-    }
-    if (immediate) { apply(); return; }
-    // Fade out
-    subtitleEl.style.opacity = "0";
-    imageEl.style.opacity = "0";
-    descEl.style.opacity = "0";
-    setTimeout(apply, 200);
-  }
-
-  function nextSlide() {
-    if (currentIndex < slides.length - 1) {
-      currentIndex++;
-      renderSlide(currentIndex);
-    } else {
-      goToLogin();
-    }
-  }
-
-  function goToLogin() {
-    window.location.replace('nexus-login.html');
-  }
-
-  // Preload images for smooth transition
-  slides.forEach(function(s) {
-    const img = new Image();
-    img.src = s.image;
-  });
-
-  // Init
-  document.title = T('Nexus AI: Karşılama', 'Nexus AI: Welcome');
-  skipBtn.textContent = T('Geç', 'Skip');
-  renderSlide(0, true);
-</script>
-<script data-purpose="onboarding-mockups">
-// Onboarding: stok fotoğraf yerine ürünün kendi arayüzünden sade kesitler (cihaz kartı, senaryo, asistan).
-// Örnek çizimlerdir; kullanıcı verisi değildir ve hiçbir yere kaydedilmez. Adım göstergesi düğmenin yanına alınır.
-(function () {
-  var T = function (tr, en) { return window.nexusT ? window.nexusT(tr, en) : tr; };
-  var ICON = {
-    bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>',
-    snow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg>',
-    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>'
-  };
-  function devices() {
-    return '<div class="nx-ob-grid">' +
-      '<div class="nx-ob-card is-on"><span class="nx-ob-ic">' + ICON.bulb + '</span><b>' + T('Işıklar', 'Lights') + '</b><small>' + T('Açık', 'On') + '</small><i class="nx-ob-sw is-on"></i></div>' +
-      '<div class="nx-ob-card"><span class="nx-ob-ic">' + ICON.snow + '</span><b>' + T('Klima', 'Air conditioner') + '</b><small>22°C</small><i class="nx-ob-sw"></i></div>' +
-      '</div>';
-  }
-  function scene() {
-    var steps = [T('Işıkları kapat', 'Turn off the lights'), T('Klimayı 21°C yap', 'Set the AC to 21°C'), T('Perdeleri kapat', 'Close the curtains')];
-    return '<div class="nx-ob-scene"><div class="nx-ob-scene__head"><span class="nx-ob-ic">' + ICON.moon + '</span><b>' + T('İyi geceler', 'Good night') + '</b></div>' +
-      steps.map(function (s) { return '<p><span class="nx-ob-tick">' + ICON.check + '</span>' + s + '</p>'; }).join('') + '</div>';
-  }
-  function chat() {
-    return '<div class="nx-ob-chat"><p class="me">' + T('Akşam 7\'de salon ışıklarını aç', 'Turn on the living room lights at 7 pm') + '</p>' +
-      '<p class="ai">' + T('Tamam, her akşam 19:00\'da açacağım.', 'Sure, I\'ll turn them on every evening at 19:00.') + '</p></div>';
-  }
-  var MOCKS = [devices, scene, chat];
-
-  var frame = document.getElementById('slide-image');
-  frame = frame && frame.parentNode;
-  if (!frame) return;
-  var mock = document.createElement('div');
-  mock.className = 'nx-ob-mock';
-  mock.setAttribute('aria-hidden', 'true');
-  frame.appendChild(mock);
-  document.documentElement.classList.add('nx-ob-mocked');
-
-  // Adım göstergesi düğmenin yanına
-  var ind = document.getElementById('indicators');
-  var btn = document.getElementById('next-btn');
-  if (ind && btn && btn.parentNode) {
-    btn.parentNode.classList.add('nx-ob-actions');
-    btn.parentNode.insertBefore(ind, btn);
-  }
-
-  var idx = 0;
-  function show(i, immediate) {
-    idx = i;
-    function apply() { mock.innerHTML = MOCKS[Math.max(0, Math.min(MOCKS.length - 1, i))](); mock.style.opacity = '1'; }
-    if (immediate) { apply(); return; }
-    mock.style.opacity = '0';
-    setTimeout(apply, 200);
-  }
-  if (typeof window.renderSlide === 'function') {
-    var orig = window.renderSlide;
-    window.renderSlide = function (i, immediate) { orig(i, immediate); show(i, immediate); };
-  }
-  show(typeof window.currentIndex === 'number' ? window.currentIndex : 0, true);
-})();
-</script>
+<script src="nexus-onboarding-page.js"></script>
+<script src="nexus-onboarding-mockups.js"></script>
 </body>
 </html>
 

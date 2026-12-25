@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -245,7 +245,7 @@
   <!-- Header -->
   <header id="int-header" class="pt-14 pb-4 px-5 flex items-center justify-between nx-hdr-blend z-50 relative">
     <div class="flex items-center gap-3">
-      <a aria-label="Geri" class="p-1 -ml-1 text-slate-700 active:scale-95 transition-transform" href="#" onclick="event.preventDefault(); if (history.length > 1) history.back(); else location.href = 'nexus-home.html';">
+      <a aria-label="Geri" class="p-1 -ml-1 text-slate-700 active:scale-95 transition-transform" href="#" data-integration-action="back">
         <i class="w-7 h-7" data-lucide="chevron-left"></i>
       </a>
     </div>
@@ -255,7 +255,7 @@
       <a aria-label="QR ile ekle" class="p-1 text-slate-500 active:scale-95 transition-transform" href="nexus-scan.html">
         <i class="w-6 h-6" data-lucide="scan-search"></i>
       </a>
-      <button aria-label="Aramaya odaklan" class="p-1 text-slate-500 active:scale-95 transition-transform" onclick="focusCatalogSearch()">
+      <button aria-label="Aramaya odaklan" class="p-1 text-slate-500 active:scale-95 transition-transform" data-integration-action="focus-search">
         <i class="w-6 h-6" data-lucide="search"></i>
       </button>
     </div>
@@ -299,8 +299,8 @@
         <input type="text" id="setup-code-input" data-enter="submitCode" enterkeyhint="go" class="w-full text-center text-3xl tracking-[0.2em] font-bold text-slate-800 border-none bg-slate-50 rounded-2xl py-4 focus:ring-2 focus:ring-[#4C7DFF]" placeholder="00000000" aria-label="Kurulum kodu" maxlength="8" autocomplete="off" />
       </div>
       <div class="flex gap-3">
-        <button class="flex-1 py-3.5 rounded-2xl font-bold text-slate-600 bg-slate-100 active:bg-slate-200 transition-colors" onclick="closeCodeModal()">İptal</button>
-        <button class="flex-1 py-3.5 rounded-2xl font-bold text-white bg-[#4C7DFF] active:bg-[#3F6FFF] transition-colors shadow-md shadow-[#4C7DFF]/30" onclick="submitCode()">Bağlan</button>
+        <button class="flex-1 py-3.5 rounded-2xl font-bold text-slate-600 bg-slate-100 active:bg-slate-200 transition-colors" data-integration-action="cancel-code">İptal</button>
+        <button class="flex-1 py-3.5 rounded-2xl font-bold text-white bg-[#4C7DFF] active:bg-[#3F6FFF] transition-colors shadow-md shadow-[#4C7DFF]/30" data-integration-action="submit-code">Bağlan</button>
       </div>
     </div>
   </div>
@@ -311,7 +311,7 @@
       <div class="w-16 h-16 rounded-full border-4 border-slate-100 border-t-[#4C7DFF] animate-spin mb-4"></div>
       <p id="loading-title" class="text-slate-800 font-bold text-lg text-center px-6">Cihaz Aranıyor...</p>
       <p id="loading-sub" class="text-slate-500 text-sm mt-1 text-center px-6">Lütfen cihazın açık ve aynı Wi-Fi ağında olduğundan emin olun.</p>
-      <button type="button" class="mt-5 text-slate-500 font-medium py-2 px-4" onclick="cancelDeviceSearch()">Vazgeç</button>
+      <button type="button" class="mt-5 text-slate-500 font-medium py-2 px-4" data-integration-action="cancel-search">Vazgeç</button>
     </div>
     <div id="loading-notfound" class="hidden flex-col items-center px-8 w-full max-w-sm">
       <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-3">
@@ -319,40 +319,15 @@
       </div>
       <p id="loading-notfound-title" class="text-slate-800 font-bold text-lg">Cihaz Bulunamadı</p>
       <p id="loading-notfound-desc" class="text-slate-500 text-sm mt-1 mb-5 text-center">Ağda bu cihaz bulunamadı. Cihazı Wi-Fi'a bağlayıp tekrar dene; bağlanmadan ana sayfaya eklenmez.</p>
-      <button class="w-full inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" onclick="hideOverlay()"><i class="w-4 h-4" data-lucide="check"></i>Tamam</button>
-      <button class="w-full inline-flex items-center justify-center gap-2 text-[#4C7DFF] font-semibold py-3 mt-1" onclick="hideOverlay(); window.location.href='nexus-setup-code.html';"><i class="w-4 h-4" data-lucide="hash"></i>Kurulum koduyla ekle</button>
-      <button class="w-full inline-flex items-center justify-center gap-2 text-slate-600 font-semibold py-2.5 mt-1" onclick="hideOverlay(); window.location.href='nexus-pair.html';"><i class="w-4 h-4" data-lucide="plus"></i>Cihaz Ekle</button>
-      <button class="w-full text-slate-500 font-medium py-3 mt-1" onclick="hideOverlay()">Vazgeç</button>
+      <button class="w-full inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white font-bold py-3.5 rounded-xl active:scale-[0.98] transition-transform" data-integration-action="close-search"><i class="w-4 h-4" data-lucide="check"></i>Tamam</button>
+      <button class="w-full inline-flex items-center justify-center gap-2 text-[#4C7DFF] font-semibold py-3 mt-1" data-integration-action="setup-code"><i class="w-4 h-4" data-lucide="hash"></i>Kurulum koduyla ekle</button>
+      <button class="w-full inline-flex items-center justify-center gap-2 text-slate-600 font-semibold py-2.5 mt-1" data-integration-action="add-device"><i class="w-4 h-4" data-lucide="plus"></i>Cihaz Ekle</button>
+      <button class="w-full text-slate-500 font-medium py-3 mt-1" data-integration-action="close-search">Vazgeç</button>
     </div>
   </div>
 
   <script src="js/lucide.js"></script>
 <script src="integrations-page.js"></script>
-<script>
-function showIntegrationsToast(msg) { window.nexusToast(msg, { type: 'info' }); }
-</script>
-<script data-purpose="product-image-transparency">
-  // Beyaz arka planlı ürün görsellerini şeffaflaştırır. Eskiden bu kod, src niteliği
-  // olan bir script etiketinin İÇİNDE duruyordu; tarayıcı src'li script gövdesini
-  // çalıştırmadığı için hiç çalışmıyordu.
-  function makeImagesTransparent() {
-    document.querySelectorAll('.product-tile img').forEach(function (img) {
-      if (img.complete) processProductImage(img);
-      else img.addEventListener('load', function () { processProductImage(img); }, { once: true });
-    });
-  }
-
-  // Eski sürümde burada görsellerin beyaza yakın pikselleri silinip src data: adresiyle değiştiriliyordu.
-  // Ürün fotoğrafları artık şeffaf PNG; bu işlem beyaz cihazların (anahtar plakaları vb.) içini oyuyor ve
-  // görselleri bozuyordu. Görseller olduğu gibi gösterilir.
-  function processProductImage(img) {
-    img.dataset.processed = 'true';
-  }
-
-  window.refreshProductImageTransparency = makeImagesTransparent;
-  window.addEventListener('load', function () { setTimeout(makeImagesTransparent, 200); });
-  makeImagesTransparent();
-</script>
 </body>
 </html>
 

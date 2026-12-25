@@ -7,7 +7,9 @@ import { describe, expect, it } from "vitest";
  * (kablosuz ağda ilk açılışı belirler). Bütçeyi aşan değişiklik bilinçli olarak bütçeyi artırmalı.
  */
 const ROOT = resolve(__dirname, "../../..");
-const SHELL_BUDGET_KB = 2600; // ölçülen ~2050 KB (1.0.39), ~%25 pay
+// 119 dosyalı çevrimdışı kabuk 2.836 KB ölçülüyor. 3 MiB, tüm sayfaları ve
+// paylaşılan sözlük/simgeleri kurulumda hazır tutarken yaklaşık %8 alan bırakır.
+const SHELL_BUDGET_KB = 3 * 1024;
 
 function shellFiles(): string[] {
   const sw = readFileSync(resolve(ROOT, "src/app/sw.js"), "utf8");

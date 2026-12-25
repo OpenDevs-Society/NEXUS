@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,10 +35,7 @@
       min-height: 100dvh;
     }
   </style>
-  <script>
-    // Masaüstü uygulamasının içindeyken "masaüstü uygulamasını kullan" ekranı anlamsız: Ayarlar'a dön.
-    if (window.nexusDesktop || location.protocol === "nexus:") location.replace("nexus-settings.html");
-  </script>
+  <script src="nexus-web-guard.js"></script>
   <script src="auth.js"></script>
   <script src="theme.js"></script>
 <script src="data.js"></script>
@@ -47,7 +44,7 @@
 <body class="bg-gradient-custom text-slate-900 min-h-screen flex flex-col">
 <!-- BEGIN: Header -->
 <header class="pt-14 pb-4 px-5 flex items-center relative" data-purpose="page-header">
-<a aria-label="Geri" class="p-1 -ml-1" href="#" onclick="event.preventDefault(); if (history.length > 1) history.back(); else location.href = 'nexus-home.html';">
+<a aria-label="Geri" id="web-back" class="p-1 -ml-1" href="#" >
 <i class="w-7 h-7 text-slate-700" data-lucide="chevron-left"></i>
 </a>
 <h1 class="text-lg font-bold tracking-tight absolute left-1/2 -translate-x-1/2 whitespace-nowrap">NEXUS AI Masaüstü</h1>
@@ -66,7 +63,7 @@
 <p class="text-sm font-semibold text-slate-500 mb-2">Hesap ve indirme sitesi</p>
 <div class="flex items-center justify-between gap-3 bg-slate-50 rounded-xl px-3 py-3">
 <span class="min-w-0 font-bold text-[13px] text-[#4C7DFF] break-all" id="web-url" data-url="https://nexus-smarthome.pages.dev">nexus-smarthome.pages.dev</span>
-<button aria-label="Bağlantıyı kopyala" class="nx-tap w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-400 flex-shrink-0" id="copy-icon" onclick="copyUrl()">
+<button aria-label="Bağlantıyı kopyala" class="nx-tap w-9 h-9 inline-flex items-center justify-center rounded-xl text-slate-400 flex-shrink-0" id="copy-icon">
 <i class="w-5 h-5" data-lucide="copy"></i>
 </button>
 </div>
@@ -92,17 +89,6 @@
 </main>
 <!-- END: MainContent -->
 <script src="js/lucide.js"></script>
-<script data-purpose="web-interactions">
-    lucide.createIcons();
-    // Copy the web address to clipboard with confirmation
-    function copyUrl() {
-      nexusCopy(document.getElementById('web-url').getAttribute('data-url') || document.getElementById('web-url').textContent).then(function (ok) {
-        var note = document.getElementById('copied-note');
-        note.textContent = ok ? 'Bağlantı kopyalandı' : 'Kopyalanamadı — adresi elle seç';
-        note.classList.remove('hidden');
-        setTimeout(function () { note.classList.add('hidden'); }, 1800);
-      });
-    }
-  </script>
+<script src="nexus-web-page.js"></script>
 </body></html>
 

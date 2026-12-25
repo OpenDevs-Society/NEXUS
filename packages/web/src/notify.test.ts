@@ -694,7 +694,7 @@ describe("sistem izni — sorulmayan şey 'soruldu' yazılmaz", () => {
   });
 });
 
-describe("kanal yüzeyi daraltıldı (yalnız Telegram + sistem)", () => {
+describe("bildirim kanalı yüzeyi", () => {
   it("test(['system']) tek kanala iner, filtresiz test hepsine gider", async () => {
     const { notify, calls } = loadNotify({
       channels: {
@@ -710,10 +710,9 @@ describe("kanal yüzeyi daraltıldı (yalnız Telegram + sistem)", () => {
   });
 
   it("ekranda tüm kanallar anahtar ve alanlarıyla görünür (ntfy/webhook yüzeye döndü)", () => {
-    const screen = readFileSync(
-      join(REPO_ROOT, "src", "app", "nexus-instant-notifications.html"),
-      "utf8",
-    );
+    const screen =
+      readFileSync(join(REPO_ROOT, "src", "app", "nexus-instant-notifications.html"), "utf8") +
+      readFileSync(join(REPO_ROOT, "src", "app", "nexus-instant-notifications-page.js"), "utf8");
     // Motorun tanıdığı her kanalın arayüzü olmalı: anahtarı olmayan kanal
     // susturulamayan gönderimdir. ntfy/webhook gizliyken bu bekçi onları
     // arayüzden YOK sayıyordu; kanallar yüzeye döndüğünde bekçi tersine döndü.
@@ -731,10 +730,9 @@ describe("kanal yüzeyi daraltıldı (yalnız Telegram + sistem)", () => {
   });
 
   it("durum satırı kanal anahtarını ham yazmaz (Türkçe arayüzde 'system' kalıntısı)", () => {
-    const screen = readFileSync(
-      join(REPO_ROOT, "src", "app", "nexus-instant-notifications.html"),
-      "utf8",
-    );
+    const screen =
+      readFileSync(join(REPO_ROOT, "src", "app", "nexus-instant-notifications.html"), "utf8") +
+      readFileSync(join(REPO_ROOT, "src", "app", "nexus-instant-notifications-page.js"), "utf8");
     expect(screen, "'Açık kanal: ' + on.join(', ') ham anahtar basıyordu").not.toMatch(
       /on\.join\(/,
     );

@@ -560,6 +560,20 @@ describe("hesap durumu senkronu (profil, ayarlar, sahneler ...)", () => {
     expect(sent).not.toContain("tok-");
   });
 
+  it("cihaza özel aralık ve sunucu üyelik alanları iki yönde de eşitlenmez", async () => {
+    const backend = fakeBackend();
+    const keys = ["nexusDensity", "nexusPlusMember", "nexusPlusInterval", "nexusPlusPastDue"];
+    const local = Object.fromEntries(keys.map((key) => [key, "local"]));
+    const { cloud, storage } = await freshDevice(backend, local);
+    await cloud.syncState();
+    for (const key of keys) {
+      expect(backend.db.has(key)).toBe(false);
+      backend.db.set(key, { value: "remote", updated_at: new Date().toISOString() });
+    }
+    await cloud.syncState();
+    for (const key of keys) expect(storage.getItem("a@b.co_" + key)).toBe("local");
+  });
+
   it("değişmeyen veri tekrar gönderilmez; yalnızca değişen anahtar gider", async () => {
     const backend = fakeBackend();
     const { cloud, storage } = await freshDevice(backend, {
@@ -932,6 +946,32 @@ describe("NEXUS+ aboneliği (Whop webhook'u → nexus_entitlements)", () => {
     };
   }
 
+  it.each(["nexus_entitlements", "nexus_family_status", "whop-account"])(
+    "%s yanıtı hesap değişiminden sonra yeni kullanıcıya yazılmaz",
+    async (endpoint) => {
+      const respond = withEntitlement([]);
+      const { cloud, storage } = load({
+        config: CONFIG,
+        user: "a@b.co",
+        handler: (call: Call) => {
+          if (!new URL(call.url).pathname.endsWith("/" + endpoint)) return respond(call);
+          storage.setItem("nexusCurrentUser", "other@example.test");
+          if (endpoint === "nexus_entitlements") return [{ plan: "Aile", status: "active" }];
+          if (endpoint === "whop-account") return { membership: { plan: "Aile" } };
+          return true;
+        },
+      });
+      await cloud.signIn("a@b.co", "parola-123");
+      if (endpoint === "whop-account") {
+        await expect(cloud.billingAccount("status")).rejects.toThrow("oturum değişti");
+      } else {
+        expect(await cloud.pullEntitlement()).toMatchObject({ skipped: true });
+      }
+      expect(storage.getItem("other@example.test_nexusPlusPlan")).toBeNull();
+      expect(storage.getItem("other@example.test_nexusPlusMember")).toBeNull();
+    },
+  );
+
   it("aktif abonelik yerel plan anahtarlarına yansır (plan, dönem sonu, iptal bilgisi)", async () => {
     const { cloud, storage } = load({
       config: CONFIG,
@@ -1090,6 +1130,15 @@ describe("NEXUS+ aboneliği (Whop webhook'u → nexus_entitlements)", () => {
     await cloud.billingAccount("status");
     expect(storage.getItem("a@b.co_nexusPlusPlan")).toBe("Aile");
     expect(storage.getItem("a@b.co_nexusPlusMember")).toBe("1");
+  });
+
+  it("Aile geçişleri isteğe bağlıdır ve tek işlemde çalışır", () => {
+    const workflow = readFileSync(join(REPO_ROOT, ".github/workflows/supabase-deploy.yml"), "utf8");
+    expect(workflow).toMatch(/apply_family_updates:[\s\S]*?default: false/);
+    const step = workflow.split("if: inputs.apply_family_updates")[1]?.split("- name:")[0];
+    expect(step).toMatch(
+      /BEGIN;[\s\S]*20261222_function_hardening\.sql[\s\S]*20261223_family_plan_allowed\.sql[\s\S]*COMMIT;[\s\S]*supabase db query/,
+    );
   });
 
   it("Aile plan kimlikleri üç ödeme fonksiyonunda ve veritabanı kısıtında tanınır", () => {
@@ -1385,7 +1434,9 @@ describe("oturum alan adları: sayfalar camelCase okur", () => {
   });
 
   it("hesap silme akışı cloud-sync'in kendi session API'sini kullanır", () => {
-    const src = readFileSync(join(REPO_ROOT, "src", "app", "nexus-account-security.html"), "utf8");
+    const src = ["nexus-account-security.html", "nexus-account-security-page.js"]
+      .map((file) => readFileSync(join(REPO_ROOT, "src", "app", file), "utf8"))
+      .join("\n");
     expect(src).toContain("nexusCloud.session()");
     expect(src).toContain("session.accessToken");
   });
@@ -1738,7 +1789,9 @@ describe("şifresiz (Google) hesap: ilk şifre akışı", () => {
   });
 
   it("AAL2 reddi arayüzü kurtarma mektubuna yönlendirir", async () => {
-    const src = readFileSync(join(REPO_ROOT, "src", "app", "nexus-account-security.html"), "utf8");
+    const src = ["nexus-account-security.html", "nexus-account-security-page.js"]
+      .map((file) => readFileSync(join(REPO_ROOT, "src", "app", file), "utf8"))
+      .join("\n");
     expect(src).toContain("setPasswordWithSession(next)");
     expect(src).toContain("passwordStatus()");
     expect(src).toContain("cloud.recover(email)");
@@ -1778,10 +1831,9 @@ describe("şifresiz (Google) hesap: ilk şifre akışı", () => {
 
   it("yeni metinlerin İngilizce karşılığı sözlükte var", () => {
     const dict = readFileSync(join(REPO_ROOT, "src", "app", "lang-en.js"), "utf8");
-    const screen = readFileSync(
-      join(REPO_ROOT, "src", "app", "nexus-account-security.html"),
-      "utf8",
-    );
+    const screen = ["nexus-account-security.html", "nexus-account-security-page.js"]
+      .map((file) => readFileSync(join(REPO_ROOT, "src", "app", file), "utf8"))
+      .join("\n");
     const added = [
       "Şifre Belirle",
       "Bu hesapta henüz şifre yok",

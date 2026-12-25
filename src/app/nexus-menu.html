@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,20 +33,7 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     }
   </style>
-<script>
-    window.tailwind = window.tailwind || {};
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'text-primary': '#111827',
-            'text-secondary': '#6b7280',
-            'bg-main': '#f9f9fb',
-          }
-        }
-      }
-    }
-  </script>
+<script src="nexus-menu-config.js"></script>
 <style>
     body {
       min-height: 100dvh;
@@ -62,7 +49,7 @@
 <main class="max-w-md mx-auto px-6 flex flex-col gap-8 pt-12 pb-8">
 <!-- BEGIN: TopNavigation -->
 <nav class="relative flex items-center justify-center mb-2 h-11" aria-label="Üst gezinme">
-<a href="javascript:void(0)" onclick="window.history.length > 1 ? history.back() : window.location.href='nexus-home.html'" aria-label="Geri" class="absolute left-0 top-1/2 -translate-y-1/2 p-2 -ml-2" id="back-button">
+<a href="javascript:void(0)"  aria-label="Geri" class="absolute left-0 top-1/2 -translate-y-1/2 p-2 -ml-2" id="back-button">
 <svg aria-hidden="true" class="h-7 w-7 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
@@ -116,45 +103,6 @@
 <!-- END: OtherSettingsSection -->
 </main>
 <!-- END: MainContainer -->
-<script data-purpose="real-user-data">
-  // Gerçek AI puan sayacı: nexusAiPoints {date, used} — gün değişince 30/30'a döner
-  (function () {
-    var P = window.nexusPoints;
-    var LIMIT = P.limit();
-    var left = P.left();
-    // Ne kaldığı ve ne zaman yenileneceği açık yazılır ("Günlük sıfırlama 30/30" belirsizdi)
-    var T = window.nexusT || function (tr) { return tr; };
-    document.getElementById('points-label').textContent = P.isPlus()
-      ? T('Bu ay {0}/{1} yanıt kaldı', '{0}/{1} replies left this month').split('{0}').join(left).split('{1}').join(LIMIT)
-      : T('Bugün {0}/{1} yanıt kaldı', '{0}/{1} replies left today').split('{0}').join(left).split('{1}').join(LIMIT);
-    document.getElementById('points-bar').style.width = Math.round((left / LIMIT) * 100) + '%';
-  })();
-
-  // Gerçek sohbet geçmişi: nexusChatHistory (son güncellenen üstte)
-  (function () {
-    var list = [];
-    try { list = JSON.parse(nexusGetItem('nexusChatHistory') || '[]') || []; } catch (e) {}
-    list = list.filter(function (c) { return c && c.messages && c.messages.length; });
-    list.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
-    var box = document.getElementById('chat-history-list');
-    if (!list.length) {
-      box.innerHTML = '<div class="nx-empty nx-empty--hero nx-menu-chat-empty bg-white p-8 rounded-3xl soft-shadow border border-gray-50 flex flex-col items-center justify-center text-center gap-2">' +
-        '<div class="nx-empty__icon" aria-hidden="true"><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M8 10h8M8 14h5M21 12a9 9 0 11-4.5-7.8L21 3l-1.2 4.5c.77 1.3 1.2 2.84 1.2 4.5z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>' +
-        '<p class="nx-empty__title">Henüz sohbet geçmişin yok</p>' +
-        '<p class="nx-empty__text">Asistanla konuşmaya başladığında sohbetlerin burada listelenir.</p>' +
-        '<a href="nexus-chat.html" class="nx-empty__cta inline-flex items-center gap-1.5 mt-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Yeni Sohbet Başlat</a>' +
-        '</div>';
-      return;
-    }
-    var esc = function (s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    };
-    box.innerHTML = list.map(function (c) {
-      return '<a href="nexus-chat.html?chat=' + encodeURIComponent(c.id) + '" class="block bg-white p-5 rounded-2xl soft-shadow border border-gray-50 active:bg-gray-50 transition-colors">' +
-        '<p class="text-lg font-medium text-text-primary truncate">' + esc(c.title || 'Sohbet') + '</p>' +
-        '</a>';
-    }).join('');
-  })();
-</script>
+<script src="nexus-menu-page.js"></script>
 </body></html>
 

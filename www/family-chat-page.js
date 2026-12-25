@@ -13,6 +13,19 @@
     var lastIso = "";
     var pollTimer = null;
 
+    document.addEventListener("error", function (event) {
+      var image = event.target;
+      if (!image || !image.matches || !image.matches("img[data-family-avatar-fallback]")) return;
+      image.outerHTML = image.getAttribute("data-fallback") || "";
+    }, true);
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      var action = target && target.closest ? target.closest("[data-family-action]") : null;
+      if (!action) return;
+      if (action.getAttribute("data-family-action") === "reload") window.location.reload();
+      else if (action.getAttribute("data-family-action") === "household") window.location.href = "nexus-household.html";
+    });
+
     function esc(value) {
       return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
@@ -50,7 +63,7 @@
     function chatAvatar(member, name, mine) {
       var letter = esc(String(name || "?").charAt(0).toUpperCase());
       var inner = member && member.avatar
-        ? '<img src="' + esc(member.avatar) + '" alt="" class="h-8 w-8 rounded-full object-cover" onerror="this.outerHTML=this.dataset.fallback" data-fallback="<div class=&quot;flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-sm font-bold text-white&quot;>' + letter + '</div>"/>'
+        ? '<img src="' + esc(member.avatar) + '" alt="" class="h-8 w-8 rounded-full object-cover" data-family-avatar-fallback data-fallback="<div class=&quot;flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-sm font-bold text-white&quot;>' + letter + '</div>"/>'
         : '<div class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-sm font-bold text-white">' + letter + '</div>';
       var p = member && member.lastSeenAt && HC && HC.presenceOf ? HC.presenceOf(member) : null;
       var dot = p
@@ -331,6 +344,14 @@
       var el = document.getElementById("summary-overlay");
       el.classList.add("hidden"); el.classList.remove("flex");
     }
+    var summaryOverlay = document.getElementById("summary-overlay");
+    var summaryClose = document.getElementById("summary-close-btn");
+    if (summaryOverlay) {
+      summaryOverlay.addEventListener("click", function (event) {
+        if (event.target === summaryOverlay) closeSummary();
+      });
+    }
+    if (summaryClose) summaryClose.addEventListener("click", closeSummary);
     function openSummary() {
       if (!homeId) return;
       var body = document.getElementById("summary-body");
@@ -484,11 +505,11 @@
         return HC.refresh().then(function (res) {
           var homes = HC.homes();
           if (!res.ok && !homes.length) {
-            emptyState("Sunucuya ulaşılamadı", "Aile verisi alınamadı; çevrimdışı olabilirsin. İnternet bağlantını kontrol edip tekrar dene.", '<button class="mt-5 rounded-xl bg-[#4C7DFF] px-5 py-3 font-bold text-white" onclick="location.reload()">Tekrar Dene</button>');
+            emptyState("Sunucuya ulaşılamadı", "Aile verisi alınamadı; çevrimdışı olabilirsin. İnternet bağlantını kontrol edip tekrar dene.", '<button data-family-action="reload" class="mt-5 rounded-xl bg-[#4C7DFF] px-5 py-3 font-bold text-white">Tekrar Dene</button>');
             return;
           }
           if (!homes.length) {
-            emptyState("Henüz bir evin yok", "Aile sohbeti için bir ev oluştur ya da sana gönderilen davetle bir eve katıl.", '<button class="mt-5 rounded-xl bg-[#4C7DFF] px-5 py-3 font-bold text-white" onclick="location.href=\'nexus-household.html\'">Ev Yönetimi</button>');
+            emptyState("Henüz bir evin yok", "Aile sohbeti için bir ev oluştur ya da sana gönderilen davetle bir eve katıl.", '<button data-family-action="household" class="mt-5 rounded-xl bg-[#4C7DFF] px-5 py-3 font-bold text-white">Ev Yönetimi</button>');
             return;
           }
           var wanted = qs("home");

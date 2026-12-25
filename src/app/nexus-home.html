@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -85,7 +85,7 @@
 <header class="pt-12 pb-4 flex items-center justify-between px-5" data-purpose="main-header">
 <div class="flex items-center">
 <!-- Home Selector -->
-<button onclick="toggleHomeSelector()" class="flex items-center gap-2 py-1 pr-2 text-[#4C7DFF] active:scale-95 transition-transform" data-purpose="home-selector">
+<button data-home-action="toggle-home-selector" class="flex items-center gap-2 py-1 pr-2 text-[#4C7DFF] active:scale-95 transition-transform" data-purpose="home-selector">
   <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
   <span class="max-w-[8rem] truncate text-lg font-bold tracking-tight leading-none text-slate-900 dark:text-white" data-bind="householdName">Evim</span>
   <svg class="w-4 h-4 flex-shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
@@ -93,11 +93,11 @@
 </div>
 <div class="flex items-center gap-4">
 <!-- Arama: telefonda klavye kısayolu yok; palet bu simgeyle açılır (masaüstünde Ctrl+K) -->
-<button type="button" aria-label="Ara" class="nx-tap nx-desk-hide text-[#4C7DFF]" onclick="if (window.nexusOpenPalette) window.nexusOpenPalette(this)">
+<button type="button" aria-label="Ara" class="nx-tap nx-desk-hide text-[#4C7DFF]" data-home-action="open-search">
 <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"></circle><path d="M20 20l-3.5-3.5" stroke-linecap="round" stroke-width="2"></path></svg>
 </button>
 <!-- Plus Icon (opens quick add menu) -->
-<button aria-label="Hızlı ekle" class="text-[#4C7DFF]" onclick="toggleQuickAdd()">
+<button aria-label="Hızlı ekle" class="text-[#4C7DFF]" data-home-action="toggle-quick-add">
 <svg class="h-8 w-8" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
@@ -106,12 +106,12 @@
 </header>
 <!-- END: Header -->
 <!-- BEGIN: QuickAddMenu (buzlu cam alt sayfa) -->
-<div class="fixed inset-0 z-40 hidden bg-black/20" id="quick-add-backdrop" onclick="toggleQuickAdd()" style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"></div>
+<div class="fixed inset-0 z-40 hidden bg-black/20" id="quick-add-backdrop" data-home-action="toggle-quick-add" style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"></div>
 <div class="qa-sheet fixed inset-x-0 bottom-0 z-50 rounded-t-[3rem] pt-6 pb-12 px-6 flex flex-col items-center" data-purpose="quick-add-menu" id="quick-add-menu" style="background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(240,236,255,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 -10px 40px rgba(0,0,0,0.1);">
 <div id="quick-add-handle" class="w-14 h-1.5 rounded-full bg-slate-300/80 mb-4"></div>
 <!-- Kapat butonu -->
 <div class="w-full flex justify-end mb-2">
-<button aria-label="Kapat" class="bg-slate-200/60 p-2 rounded-full text-slate-500 active:bg-slate-300 transition-colors" onclick="toggleQuickAdd()">
+<button aria-label="Kapat" class="bg-slate-200/60 p-2 rounded-full text-slate-500 active:bg-slate-300 transition-colors" data-home-action="toggle-quick-add">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
 <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
 </svg>
@@ -180,7 +180,7 @@
 <!-- Mic Icon -->
 <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <!-- Filter Icon -->
-<button aria-label="NEXUS AI yardımcısını aç" type="button" data-ai-helper-action onclick="event.preventDefault(); event.stopPropagation(); window.location.href='nexus-chat.html?helper=ready'" class="nx-tap text-gray-600 hover:text-gray-800 transition-colors">
+<button aria-label="NEXUS AI yardımcısını aç" type="button" data-ai-helper-action data-home-action="open-ai-helper" class="nx-tap text-gray-600 hover:text-gray-800 transition-colors">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 </button>
 </div>
@@ -195,7 +195,7 @@
 <!-- Favorites Section Header -->
 <div class="flex items-center justify-between mb-6" data-purpose="section-title">
 <h2 class="text-2xl font-bold tracking-tight">Favoriler</h2>
-<button aria-label="Favorileri daralt" class="nx-tap transition-transform" id="favorites-toggle-btn" onclick="document.getElementById('favorites-grid').classList.toggle('hidden'); this.classList.toggle('-rotate-90'); nexusSetItem('nexusFavoritesCollapsed', document.getElementById('favorites-grid').classList.contains('hidden') ? 'true' : 'false')">
+<button aria-label="Favorileri daralt" class="nx-tap transition-transform" id="favorites-toggle-btn" data-home-action="toggle-favorites">
 <svg class="h-6 w-6 text-slate-800" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
 </svg>
@@ -238,57 +238,7 @@
 <!-- Extra Smart Home Kartları (varsa 2'li akar) -->
 <div id="extra-smart-home-grid" class="contents" style="display: contents;"></div>
 </div>
-<script>
-// İLK BOYAMA hidrasyonu: favori kart değerleri depodan senkron okunup ilk boyadan önce
-// uygulanır — "yanlış değer görünüp sonra düzelmesi" önlenir. Asıl render syncCards()
-// (sayfa sonu) tarafından yapılır; bu yalnız erken boyama içindir, değerler aynı kaynaktan.
-(function () {
-  function g(k) { try { return window.nexusGetItem ? window.nexusGetItem(k) : null; } catch (e) { return null; } }
-  if (window.nxHydrateEarly) window.nxHydrateEarly();
-  // Enerji kartı
-  var eEl = document.getElementById('energy-today');
-  if (eEl) {
-    var map = {}; try { map = JSON.parse(g('nexusEnergyEnabledMap') || '{}'); } catch (e) {}
-    var n = 0; Object.keys(map).forEach(function (k) { if (map[k]) n++; });
-    eEl.textContent = n > 0 ? n + ' strateji etkin' : 'Strateji yok';
-    eEl.classList.toggle('nx-fav-empty', !(n > 0));
-  }
-  // DND kartı (syncCards'taki renderDndCard ile aynı kurallar)
-  var dEl = document.getElementById('dnd-state');
-  if (dEl) {
-    var st = g('nexusDndState'), sch = g('nexusDndSchedule'), end = parseInt(g('nexusDndEndTime') || '0', 10);
-    var txt = 'Kapalı', act = false;
-    if (st && st !== 'Kapalı') {
-      if (end) {
-        var rem = end - Date.now();
-        if (rem > 0) { var tm = Math.ceil(rem / 60000); txt = Math.floor(tm / 60) + ':' + String(tm % 60).padStart(2, '0') + ' kaldı'; act = true; }
-      } else { txt = st; act = true; }
-    }
-    if (!act && sch) { try { var s2 = JSON.parse(sch); if (s2.start && s2.end) { txt = s2.start + ' - ' + s2.end + ' Planlı'; act = true; } } catch (e) {} }
-    dEl.textContent = txt;
-    dEl.classList.toggle('text-[#FF3B5C]', act);
-    dEl.classList.toggle('font-semibold', act);
-    dEl.classList.toggle('text-slate-400', !act);
-  }
-  // AI Koruma kartı
-  var aEl = document.getElementById('ai-protect-state');
-  if (aEl) {
-    var as = null; try { as = JSON.parse(g('nexusAiProtectStatus') || 'null'); } catch (e) {}
-    var t = window.nexusT || function (x) { return x; };
-    if (as && as.enabled) { aEl.textContent = t('Aktif · {0} olay', 'Active · {0} events').split('{0}').join(as.threats || 0); aEl.classList.remove('nx-fav-empty'); }
-    else { aEl.textContent = t('Henüz açılmadı', 'Not turned on yet'); aEl.classList.add('nx-fav-empty'); }
-  }
-  // Hava durumu: son başarılı satır önbellekten ANINDA gösterilir; ağ cevabı gelince
-  // syncCards sessizce günceller. Önbellek yoksa ilk durum metni kalır.
-  var wEl = document.getElementById('weather-location');
-  var wCached = g('nexusWeatherLineCache');
-  if (wEl && wCached && g('nexusWeatherLocation')) {
-    wEl.textContent = wCached;
-    wEl.classList.remove('nx-fav-empty');
-    wEl.setAttribute('data-hydrated', '1');
-  }
-})();
-</script>
+<script src="nexus-home-hydrate.js"></script>
 
 <!-- BEGIN: Devices Section (Kategori Ayrımı: Cihazlar) -->
 <section class="mt-8" id="devices-section" data-purpose="devices-section">
@@ -299,7 +249,7 @@
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"></path></svg>
     Cihaz Ekle
   </a>
-  <button aria-label="Cihazları daralt" class="nx-tap transition-transform" id="devices-toggle-btn" onclick="document.getElementById('dynamic-devices-grid').classList.toggle('hidden'); this.classList.toggle('-rotate-90'); nexusSetItem('nexusDevicesCollapsed', document.getElementById('dynamic-devices-grid').classList.contains('hidden') ? 'true' : 'false')">
+  <button aria-label="Cihazları daralt" class="nx-tap transition-transform" id="devices-toggle-btn" data-home-action="toggle-devices">
     <svg class="h-6 w-6 text-slate-800" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
     </svg>
@@ -339,60 +289,7 @@
     <a class="nx-aside-link" href="nexus-air-quality.html"><i data-lucide="wind"></i><span>Hava Kalitesi</span></a>
   </div>
 </aside>
-<script data-purpose="home-desk-aside-hydration">
-(function () {
-  function g(k) { try { return window.nexusGetItem ? window.nexusGetItem(k) : localStorage.getItem(k); } catch (e) { return null; } }
-  function arr(k) { try { var v = JSON.parse(g(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function updateAside() {
-    var devs = arr('nexusPairedDevices').concat(arr('nexusLocalDevices'));
-    var autos = arr('nexusCustomAutomations');
-    var states = {}; try { states = JSON.parse(g('nexusDeviceStates') || '{}') || {}; } catch (e) {}
-    var active = 0;
-    devs.forEach(function (d, idx) {
-      var st = (d && d.id && states[d.id]) || states[idx] || (d && d.state) || {};
-      if (st.switch === true || st.on === true) active++;
-    });
-    var dEl = document.getElementById('nx-aside-dev-count');
-    var aEl = document.getElementById('nx-aside-auto-count');
-    var onEl = document.getElementById('nx-aside-active-count');
-    if (dEl) dEl.textContent = String(devs.length);
-    if (aEl) aEl.textContent = String(autos.length);
-    if (onEl) onEl.textContent = String(active);
-    var sDot = document.getElementById('nx-aside-dot');
-    var sTxt = document.getElementById('nx-aside-status-text');
-    if (sDot && sTxt) {
-      var tt = window.nexusT || function (a) { return a; };
-      sDot.className = 'nx-sdot' + (active > 0 ? ' is-on' : '');
-      sTxt.textContent = devs.length === 0
-        ? tt('Henüz cihaz eklenmedi', 'No devices added yet')
-        : (active > 0 ? tt('Evde açık cihaz var', 'Devices are on at home') : tt('Tüm cihazlar kapalı', 'All devices are off'));
-    }
-  }
-  /* Favori kartların durum noktası: yalnızca gerçek duruma göre yeşil yanar */
-  function paintFavDots() {
-    ['card-weather', 'card-dnd', 'card-energy', 'card-ai-protect'].forEach(function (id) {
-      var card = document.getElementById(id);
-      if (!card) return;
-      var p = card.querySelector('p[id]');
-      if (!p) return;
-      var txt = (p.textContent || '').trim();
-      var off = p.classList.contains('nx-fav-empty') || /^(Kapalı|Strateji yok|Henüz|Konum seçilmedi|Off|No |Not )/i.test(txt) || !txt;
-      card.setAttribute('data-live', off ? '0' : '1');
-    });
-  }
-  (function () {
-    var grid = document.getElementById('favorites-grid');
-    if (!grid || !window.MutationObserver) return;
-    new MutationObserver(paintFavDots).observe(grid, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
-    window.addEventListener('load', paintFavDots);
-    paintFavDots();
-  })();
-  updateAside();
-  window.nexusUpdateAside = updateAside;
-  window.addEventListener('storage', updateAside);
-  window.addEventListener('focus', updateAside);
-})();
-</script>
+
 <!-- Bugün: yalnızca gerçek olay kaydından (nexusEvents) bugünün son olayları; veri yoksa dürüst boş satır. Masaüstünde sağ sütunda yer alır. -->
 <section class="nx-today" id="nx-today" data-purpose="today-panel" aria-labelledby="nx-today-title">
 <div class="nx-today__head"><h2 class="text-xl font-bold tracking-tight" id="nx-today-title">Bugün</h2><a class="nx-today__all nx-tap" href="nexus-messages.html">Tümünü Gör</a></div>
@@ -428,261 +325,21 @@
 </nav>
 <!-- END: BottomNavigation -->
 <script src="js/lucide.js"></script>
-<script>
-            lucide.createIcons();
 
-    function syncCards() {
-      var selectedSmartHome = null;
-      try {
-        selectedSmartHome = JSON.parse(nexusGetItem('nexusSelectedSmartHomeCards') || 'null');
-      } catch(e) {}
-      var selectedIds = Array.isArray(selectedSmartHome) ? selectedSmartHome : ['weather', 'energy', 'dnd', 'ai-protect'];
-
-      ['weather', 'dnd', 'energy', 'ai-protect'].forEach(function(id) {
-        var el = document.getElementById('card-' + id);
-        if (el) {
-          el.style.display = selectedIds.indexOf(id) !== -1 ? 'flex' : 'none';
-        }
-      });
-
-      // Harita sayfasında kaydedilen hava durumu konumuyla senkron.
-      // Öncelik: kayıtlı koordinatlar (nexusWeatherCoords) — sokak/mahalle adları
-      // şehir geokodlamasında bulunamayabilir; koordinat her zaman çalışır.
-      var loc = nexusGetItem('nexusWeatherLocation');
-      var weatherEl = document.getElementById('weather-location');
-      // Boş favori kartı (konum yok) bir sonraki adımı göstersin: metin birincil renkte + ok.
-      if (weatherEl && loc) weatherEl.classList.remove('nx-fav-empty');
-      function looksLikeCoords(v) {
-        // Eski kayıtlarda konum adı alanına "41.0150, 28.9850" gibi koordinat yazılmış olabilir
-        return /-?\d{1,3}\.\d{2,}\s*,\s*-?\d{1,3}\.\d{2,}/.test(String(v || ''));
-      }
-      function describeWeather(code) {
-        var desc = 'Açık';
-        if (code >= 1 && code <= 3) desc = 'Bulutlu';
-        if (code >= 45 && code <= 48) desc = 'Sisli';
-        if (code >= 51 && code <= 67) desc = 'Yağmurlu';
-        if (code >= 71 && code <= 77) desc = 'Karlı';
-        if (code >= 80 && code <= 82) desc = 'Sağanak Yağışlı';
-        if (code >= 95) desc = 'Fırtınalı';
-        return desc;
-      }
-      function showForecast(lat, lon) {
-        return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current_weather=true')
-          .then(function(res2) { return res2.json(); })
-          .then(function(data2) {
-            if (data2.current_weather) {
-              var tF = (typeof nexusGetItem === 'function' && nexusGetItem('nexusTempUnit') === 'F');
-              var temp = Math.round(tF ? data2.current_weather.temperature * 9 / 5 + 32 : data2.current_weather.temperature);
-              var desc = describeWeather(data2.current_weather.weathercode);
-              // Seçilen konumun adını da göster (kısaltılmış); koordinat asla gösterilmez
-              var shortLoc = (loc || '').split(',')[0].trim();
-              if (looksLikeCoords(shortLoc) || looksLikeCoords(loc)) shortLoc = '';
-              var wLine = temp + (tF ? '°F ' : '°C ') + desc + (shortLoc ? ' · ' + shortLoc : '');
-              weatherEl.textContent = wLine;
-              weatherEl.removeAttribute('data-hydrated');
-              try { nexusSetItem('nexusWeatherLineCache', wLine); } catch (e) {}
-            } else {
-              if (!nexusGetItem('nexusWeatherLineCache')) weatherEl.textContent = 'Veri alınamadı';
-            }
-          });
-      }
-      if (loc && weatherEl) {
-        // Önbellekte son başarılı satır varsa "Yükleniyor..." gösterme — hidrate scripti
-        // zaten değeri yazdı; ağ cevabı gelince sessizce güncellenir.
-        var wCached2 = nexusGetItem('nexusWeatherLineCache');
-        if (!wCached2 && weatherEl.getAttribute('data-hydrated') !== '1') weatherEl.textContent = "Yükleniyor...";
-        var coords = null;
-        try { coords = JSON.parse(nexusGetItem('nexusWeatherCoords') || 'null'); } catch(e) {}
-        if (coords && isFinite(coords.lat) && isFinite(coords.lon)) {
-          showForecast(coords.lat, coords.lon)
-            .catch(function(err) { if (!nexusGetItem('nexusWeatherLineCache')) weatherEl.textContent = "Bağlantı Hatası"; });
-        } else {
-          fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(loc) + '&count=1&language=tr&format=json')
-            .then(function(res) { return res.json(); })
-            .then(function(data) {
-              if (data.results && data.results.length > 0) {
-                return showForecast(data.results[0].latitude, data.results[0].longitude);
-              }
-              weatherEl.textContent = "Konum Bulunamadı";
-            })
-            .catch(function(err) {
-              if (!nexusGetItem('nexusWeatherLineCache')) weatherEl.textContent = "Bağlantı Hatası";
-            });
-        }
-      }
-
-      // Enerji kartı: gerçek durum. Tüketim sayacı entegrasyonu olmadığı için
-      // uydurma kWh değeri GÖSTERİLMEZ. Bunun yerine etkin tasarruf
-      // stratejisi sayısı (nexusEnergyEnabledMap) gösterilir; yoksa dürüst boş durum.
-      var energyEl = document.getElementById('energy-today');
-      if (energyEl) {
-        var enabledMap = {};
-        try { enabledMap = JSON.parse(nexusGetItem('nexusEnergyEnabledMap') || '{}'); } catch(e) { enabledMap = {}; }
-        var activeCount = 0;
-        if (enabledMap && typeof enabledMap === 'object') {
-          Object.keys(enabledMap).forEach(function(k) { if (enabledMap[k]) activeCount++; });
-        }
-        if (activeCount > 0) {
-          energyEl.textContent = activeCount + ' strateji etkin';
-        } else {
-          energyEl.textContent = 'Strateji yok';
-        }
-        energyEl.classList.toggle('nx-fav-empty', !(activeCount > 0));
-      }
-
-      // Rahatsız Etme (DND) Senkronizasyonu
-      var dndEl = document.getElementById('dnd-state');
-      function renderDndCard() {
-        if (!dndEl) return;
-        var state = nexusGetItem('nexusDndState');
-        var scheduleRaw = nexusGetItem('nexusDndSchedule');
-        var endTime = parseInt(nexusGetItem('nexusDndEndTime') || '0', 10);
-        var displayText = 'Kapalı';
-        var isActive = false;
-
-        if (state && state !== 'Kapalı') {
-          if (endTime) {
-            var remainMs = endTime - Date.now();
-            if (remainMs <= 0) {
-              // Süre doldu: durumu gerçekten kapat
-              nexusSetItem('nexusDndState', 'Kapalı');
-              nexusRemoveItem('nexusDndEndTime');
-              nexusSetItem('nexusDndActive', 'false');
-            } else {
-              // Kalan süre geri sayımı: "3 saatlik" yerine örn. 23:45 kaldı
-              var totalMin = Math.ceil(remainMs / 60000);
-              var h = Math.floor(totalMin / 60);
-              var m = totalMin % 60;
-              displayText = h + ':' + String(m).padStart(2, '0') + ' kaldı';
-              isActive = true;
-            }
-          } else {
-            // Eski kayıt (bitiş zamanı yok): etiketi olduğu gibi göster
-            displayText = state;
-            isActive = true;
-          }
-        }
-
-        if (!isActive && scheduleRaw) {
-          try {
-            var s = JSON.parse(scheduleRaw);
-            if (s.start && s.end) {
-              displayText = s.start + ' - ' + s.end + ' Planlı';
-              isActive = true;
-            }
-          } catch(e){}
-        }
-
-        dndEl.textContent = displayText;
-        if (isActive) {
-          dndEl.classList.remove('text-slate-400');
-          dndEl.classList.add('text-[#FF3B5C]', 'font-semibold');
-        } else {
-          dndEl.classList.remove('text-[#FF3B5C]', 'font-semibold');
-          dndEl.classList.add('text-slate-400');
-        }
-      }
-      renderDndCard();
-      // Geri sayımı güncel tut (dakika hassasiyeti yeterli)
-      setInterval(renderDndCard, 30000);
-
-      // Gerçek hane adıyla senkron (nexusHousehold)
-      var householdName = typeof window.getPrimaryHouseholdName === 'function'
-        ? window.getPrimaryHouseholdName()
-        : (nexusGetItem('nexusHouseholdName') || 'Evim');
-      document.querySelectorAll('[data-bind="householdName"]').forEach(function (el) { el.textContent = householdName; });
-
-      // Kullanıcı Bilgileri sayfasında değiştirilen fotoğrafla senkron
-      var avatar = nexusGetItem('nexusAvatar');
-      if (avatar) {
-        var avatarEl = document.getElementById('home-avatar');
-        if (avatarEl) avatarEl.src = avatar;
-      }
-
-      // AI Koruma kartı senkronizasyonu
-      var aiProtectEl = document.getElementById('ai-protect-state');
-      if (aiProtectEl) {
-        var aiStatus = null;
-        try { aiStatus = JSON.parse(nexusGetItem('nexusAiProtectStatus') || 'null'); } catch(e){}
-        var aiTr = window.nexusT || function (t) { return t; };
-        if (aiStatus && aiStatus.enabled) {
-          var aiThreats = aiStatus.threats || 0;
-          aiProtectEl.textContent = aiTr('Aktif · {0} olay', 'Active · {0} events').split('{0}').join(aiThreats);
-          aiProtectEl.classList.remove('nx-fav-empty');
-        } else {
-          aiProtectEl.classList.add('nx-fav-empty');
-          // Kaydedilmiş bir koruma durumu yoksa "güvenli" demek gerçeği yansıtmaz.
-          aiProtectEl.textContent = aiTr('Henüz açılmadı', 'Not turned on yet');
-        }
-      }
-
-      // Extra smart home kartları ve tap-to-run bölümünü doldur
-      if (typeof window.renderExtraSmartHomeCards === 'function') window.renderExtraSmartHomeCards();
-      if (typeof window.renderTapToRunCards === 'function') window.renderTapToRunCards();
-      if (typeof window.renderDevices === 'function') window.renderDevices();
-      if (typeof window.renderNexusDevices === 'function') {
-        window.renderNexusDevices();
-      }
-    }
-
-    // Call on load
-    syncCards();
-
-    // Favoriler ve Cihazlar collapse durumunu restore et
-    (function() {
-      var favGrid = document.getElementById('favorites-grid');
-      var favToggleBtn = document.getElementById('favorites-toggle-btn');
-      if (favGrid && nexusGetItem('nexusFavoritesCollapsed') === 'true') {
-        favGrid.classList.add('hidden');
-        if (favToggleBtn) favToggleBtn.classList.add('-rotate-90');
-      }
-      var devGrid = document.getElementById('dynamic-devices-grid');
-      var devToggleBtn = document.getElementById('devices-toggle-btn');
-      if (devGrid && nexusGetItem('nexusDevicesCollapsed') === 'true') {
-        devGrid.classList.add('hidden');
-        if (devToggleBtn) devToggleBtn.classList.add('-rotate-90');
-      }
-    })();
-
-    // Call when page is restored from bfcache
-    window.addEventListener('pageshow', function(event) {
-      if (event.persisted) {
-        syncCards();
-      }
-    });
-
-    // Also call on visibilitychange just to be absolutely sure for mobile web views
-    document.addEventListener('visibilitychange', function() {
-      if (!document.hidden) {
-        syncCards();
-      }
-    });
-
-    // renderNexusDevices alias — data.js'teki renderDevices ile aynı
-    if (typeof window.renderDevices === 'function' && typeof window.renderNexusDevices === 'undefined') {
-      window.renderNexusDevices = window.renderDevices;
-    }
-
-    // Quick add menu open/close
-    function toggleQuickAdd() {
-      document.getElementById('quick-add-menu').classList.toggle('open');
-      document.getElementById('quick-add-backdrop').classList.toggle('hidden');
-    }
-  </script>
 
 <!-- Home Selector Modal -->
-<div id="home-selector-backdrop" class="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none" onclick="toggleHomeSelector()"></div>
+<div id="home-selector-backdrop" class="fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none" data-home-action="toggle-home-selector"></div>
 <div id="home-selector-modal" class="fixed inset-x-0 top-0 z-[70] bg-white rounded-b-[2rem] shadow-2xl border-b border-slate-100 flex flex-col transform transition-transform duration-300 -translate-y-full">
   <div class="px-5 pt-12 pb-4 border-b border-slate-50 bg-slate-50/50 flex justify-between items-center">
     <div id="home-selector-handle" class="absolute left-1/2 top-3 h-1.5 w-14 -translate-x-1/2 rounded-full bg-slate-200"></div>
     <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ev Seçimi</h3>
-    <button aria-label="Ev seçiciyi kapat" onclick="toggleHomeSelector()" class="p-2 -mr-2 text-slate-400 hover:text-slate-600 rounded-full">
+    <button aria-label="Ev seçiciyi kapat" data-home-action="toggle-home-selector" class="p-2 -mr-2 text-slate-400 hover:text-slate-600 rounded-full">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
     </button>
   </div>
   <div class="p-4 flex flex-col gap-2">
     <!-- Active Home -->
-    <button onclick="toggleHomeSelector()" class="flex items-center gap-3 p-4 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] text-left w-full transition-transform active:scale-[0.98]">
+    <button data-home-action="toggle-home-selector" class="flex items-center gap-3 p-4 rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF] text-left w-full transition-transform active:scale-[0.98]">
       <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
       <span class="font-bold text-base flex-grow" data-bind="householdName">Evim</span>
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
@@ -696,146 +353,9 @@
   </div>
 </div>
 
-<script>
-function toggleHomeSelector() {
-  const modal = document.getElementById('home-selector-modal');
-  const backdrop = document.getElementById('home-selector-backdrop');
 
-  // If it's currently hidden (-translate-y-full)
-  if (modal.classList.contains('-translate-y-full')) {
-    // Show it
-    modal.classList.remove('-translate-y-full');
-    modal.classList.add('translate-y-0');
 
-    backdrop.classList.remove('opacity-0', 'pointer-events-none');
-    backdrop.classList.add('opacity-100', 'pointer-events-auto');
-  } else {
-    // Hide it
-    modal.classList.remove('translate-y-0');
-    modal.classList.add('-translate-y-full');
 
-    backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-    backdrop.classList.add('opacity-0', 'pointer-events-none');
-  }
-}
-
-if (window.NexusSheetGestures) {
-  window.NexusSheetGestures.bindBottomSheet({
-    sheetId: 'quick-add-menu',
-    handleId: 'quick-add-handle',
-    backdropId: 'quick-add-backdrop',
-    isOpen: function () { return document.getElementById('quick-add-menu').classList.contains('open'); },
-    close: toggleQuickAdd
-  });
-
-  window.NexusSheetGestures.bindTopSheet({
-    sheetId: 'home-selector-modal',
-    handleId: 'home-selector-handle',
-    backdropId: 'home-selector-backdrop',
-    isOpen: function () { return document.getElementById('home-selector-modal').classList.contains('translate-y-0'); },
-    close: toggleHomeSelector
-  });
-}
-
-// Pull-to-refresh implementation for mobile dashboard
-(function initPullToRefresh() {
-  var startY = 0;
-  var pullDist = 0;
-  var isPulling = false;
-  var ptr = document.getElementById('nexus-ptr');
-  var ptrIcon = document.getElementById('nexus-ptr-icon');
-  var ptrText = document.getElementById('nexus-ptr-text');
-  if (!ptr) return;
-  // Çekme-yenileme yalnızca dokunmatik ekranlar için. Masaüstünde gizli rozet
-  // sabit başlığın altında durmasın diye düğümü kaldır (ekran okuyucuya da görünmez).
-  if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) { ptr.remove(); return; }
-
-  window.addEventListener('touchstart', function(e) {
-    if (window.scrollY <= 2 && e.touches.length === 1) {
-      startY = e.touches[0].clientY;
-      isPulling = true;
-    }
-  }, { passive: true });
-
-  window.addEventListener('touchmove', function(e) {
-    if (!isPulling) return;
-    var currentY = e.touches[0].clientY;
-    pullDist = currentY - startY;
-    if (pullDist > 15 && window.scrollY <= 2) {
-      ptr.classList.remove('hidden');
-      ptr.style.opacity = String(Math.min(1, pullDist / 60));
-      ptr.style.transform = 'translate(-50%, ' + Math.min(pullDist * 0.35, 25) + 'px)';
-      if (pullDist > 65) {
-        ptrText.textContent = 'Yenilemek için bırakın';
-      } else {
-        ptrText.textContent = 'Yenilemek için çekin';
-      }
-    }
-  }, { passive: true });
-
-  window.addEventListener('touchend', function() {
-    if (!isPulling) return;
-    isPulling = false;
-    if (pullDist > 65 && window.scrollY <= 2) {
-      if (typeof window.nexusHaptic === 'function') window.nexusHaptic('medium');
-      if (window.nexusFeedback) window.nexusFeedback.play('pull');
-      if (ptrIcon) ptrIcon.classList.remove('hidden');
-      if (ptrText) ptrText.textContent = 'Yenileniyor…';
-      if (typeof window.renderDevices === 'function') window.renderDevices();
-      if (window.nexusCloud && typeof window.nexusCloud.syncNow === 'function') window.nexusCloud.syncNow();
-      setTimeout(function() {
-        ptr.style.opacity = '0';
-        ptr.style.transform = 'translate(-50%, 0)';
-        if (ptrIcon) ptrIcon.classList.add('hidden');
-        if (ptrText) ptrText.textContent = 'Yenilendi';
-        setTimeout(function() { if (!isPulling) ptr.classList.add('hidden'); }, 220);
-      }, 650);
-    } else {
-      ptr.style.opacity = '0';
-      ptr.style.transform = 'translate(-50%, 0)';
-      setTimeout(function() { if (!isPulling) ptr.classList.add('hidden'); }, 220);
-    }
-    pullDist = 0;
-  }, { passive: true });
-})();
-</script>
-
-<script data-purpose="today-panel">
-(function () {
-  // Bugün paneli: nexusEvents (automation-engine, sahneler, bildirimler) tek kaynağından bugünün son 5 olayı.
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function render() {
-    var list = document.getElementById("nx-today-list"), empty = document.getElementById("nx-today-empty");
-    if (!list || !empty) return;
-    var ev = [];
-    try { ev = JSON.parse(window.nexusGetItem("nexusEvents") || "[]"); } catch (e) {}
-    if (!Array.isArray(ev)) ev = [];
-    var today = new Date().toDateString();
-    ev = ev.filter(function (x) { var d = new Date(x && x.ts); return x && x.title && !isNaN(d.getTime()) && d.toDateString() === today; })
-      .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }).slice(0, 5);
-    function evIcon(title) {
-      var s = String(title || "").toLowerCase();
-      if (/enerji|tasarruf|güç|watt|kwh|bekleme/.test(s)) return { bg: "rgba(245,158,11,0.14)", fg: "#d97706", d: "M13 2 3 14h9l-1 8 10-12h-9l1-8z" };
-      if (/güvenlik|alarm|kilit|koruma|tehdit|acil/.test(s)) return { bg: "rgba(16,185,129,0.14)", fg: "#059669", d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" };
-      if (/sahne|senaryo|mod|otomasyon|günaydın|uyku/.test(s)) return { bg: "rgba(139,92,246,0.14)", fg: "#7c3aed", d: "m12 3-1.9 5.8L4.3 10.7l5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9Z" };
-      return { bg: "rgba(76,125,255,0.14)", fg: "#4C7DFF", d: "M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" };
-    }
-    list.innerHTML = ev.map(function (x) {
-      var t = new Date(x.ts).toLocaleTimeString(window.nexusLocale || "tr-TR", { hour: "2-digit", minute: "2-digit" });
-      var ic = evIcon(x.title);
-      return "<li class=\"nx-today__row\" style=\"display:flex;align-items:center;gap:10px;\">" +
-        "<span style=\"width:32px;height:32px;border-radius:10px;background:" + ic.bg + ";color:" + ic.fg + ";display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;\">" +
-        "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"" + ic.d + "\"/></svg></span>" +
-        "<span class=\"nx-today__txt\" style=\"flex:1;min-width:0;\"><b>" + esc(x.title) + "</b>" + (x.detail ? "<small>" + esc(x.detail) + "</small>" : "") + "</span>" +
-        "<time class=\"nx-today__time\" style=\"flex-shrink:0;\">" + esc(t) + "</time></li>";
-    }).join("");
-    list.hidden = !ev.length;
-    empty.hidden = !!ev.length;
-  }
-  render();
-  window.addEventListener("storage", function (e) { if (e && e.key && /nexusEvents$/.test(e.key)) render(); });
-  window.addEventListener("focus", render);
-})();
-</script>
+<script src="nexus-home-page.js"></script>
 </body></html>
 

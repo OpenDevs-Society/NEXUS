@@ -23,7 +23,7 @@ describe("login error → reset link", () => {
   });
 
   it("forgot-password page prefills the email from the query", () => {
-    const forgot = read("nexus-forgot-password.html");
+    const forgot = read("nexus-forgot-password.html") + read("nexus-forgot-password-page.js");
     expect(forgot).toContain("get('email')");
     expect(forgot).toContain("recovery-input");
   });

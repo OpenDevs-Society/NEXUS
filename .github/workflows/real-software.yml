@@ -13,6 +13,8 @@ on:
       - "src/app/lan-mqtt.js"
       - "desktop/main.cjs"
       - "scripts/verify-real-software.mjs"
+      - "scripts/verify-family-db.mjs"
+      - "supabase/migrations/**"
       - ".github/workflows/real-software.yml"
 
 permissions:
@@ -31,6 +33,9 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false # betik yalnızca Node yerleşiklerini kullanır; pnpm kurulmaz
+
+      - name: Aile ve yetki geçişlerini geçici PostgreSQL üzerinde doğrula
+        run: node scripts/verify-family-db.mjs
 
       - name: Mosquitto'yu başlat
         run: |

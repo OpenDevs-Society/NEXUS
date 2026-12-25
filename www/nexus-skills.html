@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover" name="viewport"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -57,11 +57,11 @@
 
   <!-- Header -->
   <header class="pt-14 pb-4 px-5 flex items-center justify-between relative" data-purpose="page-header">
-    <a aria-label="Geri" class="p-1 -ml-1" href="#" onclick="event.preventDefault(); if (history.length > 1) history.back(); else location.href = 'nexus-home.html';">
+    <a aria-label="Geri" class="p-1 -ml-1" href="nexus-home.html" id="skills-back">
       <i class="w-7 h-7 text-slate-700" data-lucide="chevron-left"></i>
     </a>
     <h1 class="text-lg font-bold tracking-tight whitespace-nowrap absolute left-1/2 -translate-x-1/2">Akıllı Senaryolar</h1>
-    <button aria-label="Ayarlar" class="p-1 text-slate-700" onclick="window.location.href='nexus-settings.html'">
+    <button aria-label="Ayarlar" class="p-1 text-slate-700" id="skills-settings">
       <i class="w-6 h-6" data-lucide="settings"></i>
     </button>
   </header>
@@ -76,7 +76,7 @@
     </div>
 
     <!-- Hızlı Oluştur: yalnız cihazlarına uyan hazır öneri varsa görünür (skills-page.js) -->
-    <button type="button" class="qs-feature hidden" id="quick-create-card" onclick="toggleQuickCreate()">
+    <button type="button" class="qs-feature hidden" id="quick-create-card">
       <span class="qs-feature-ico"><i data-lucide="zap"></i></span>
       <span class="qs-trig-body"><span class="qs-feature-title">Hızlı Oluştur</span><span class="qs-feature-desc">Cihazlarına uyan hazır otomasyonlardan birini tek dokunuşla ekle.</span></span>
       <i class="qs-trig-chev" data-lucide="chevron-right"></i>
@@ -151,7 +151,7 @@
   <!-- Tetikleyici ayarı: tam ekran görünüm (sayfa gibi sağdan gelir; Geri ve tarayıcı geri tuşu kapatır) -->
   <div id="configure-screen" class="qs-screen qs-wrap" role="dialog" aria-modal="true" aria-labelledby="config-sheet-title" aria-hidden="true">
     <header class="qs-screen-head">
-      <button type="button" class="qs-screen-back" aria-label="Geri" onclick="closeConfigureSheet()"><i data-lucide="chevron-left"></i></button>
+      <button type="button" id="configure-screen-back" class="qs-screen-back" aria-label="Geri"><i data-lucide="chevron-left"></i></button>
       <h1>Yeni Otomasyon</h1>
     </header>
     <div class="qs-screen-body" id="config-scroll">
@@ -165,7 +165,7 @@
       </div>
     </div>
     <div class="qs-screen-foot" id="config-foot">
-      <button type="button" id="config-save" class="qs-save inline-flex items-center justify-center gap-2" onclick="confirmAddAutomation()"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Senaryoyu kaydet</button>
+      <button type="button" id="config-save" class="qs-save inline-flex items-center justify-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Senaryoyu kaydet</button>
       <p class="qs-hint" id="config-hint"></p>
     </div>
   </div>
@@ -173,7 +173,7 @@
   <!-- Hızlı Öneriler: tam ekran görünüm -->
   <div id="quick-create-screen" class="qs-screen qs-wrap" role="dialog" aria-modal="true" aria-labelledby="quick-create-title" aria-hidden="true">
     <header class="qs-screen-head">
-      <button type="button" class="qs-screen-back" aria-label="Geri" onclick="toggleQuickCreate()"><i data-lucide="chevron-left"></i></button>
+      <button type="button" id="quick-create-screen-back" class="qs-screen-back" aria-label="Geri"><i data-lucide="chevron-left"></i></button>
       <h1 id="quick-create-title">Hızlı Öneriler</h1>
     </header>
     <div class="qs-screen-body">
@@ -189,10 +189,8 @@
   </div>
 
   <script src="js/lucide.js"></script>
-  <script>
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-  </script>
   <script src="skills-page.js"></script>
+  <script src="nexus-skills-page.js"></script>
 </body>
 
 </html>

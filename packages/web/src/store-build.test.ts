@@ -27,7 +27,9 @@ describe("Microsoft Store build", () => {
   // Mağaza kuralı 11.16: üretken yapay zekâ yanıtı geliştiriciye bildirilebilmeli.
   it("lets people report an AI reply", () => {
     const chat = readFileSync(join(root, "src", "app", "nexus-chat.html"), "utf8");
-    expect(chat).toContain("aiResponse.querySelector('.ai-bubble').appendChild(report);");
-    expect(chat).toContain("window.NEXUS_SUPPORT_EMAIL");
+    const page = readFileSync(join(root, "src", "app", "nexus-chat-page.js"), "utf8");
+    expect(chat).toContain('src="nexus-chat-page.js"');
+    expect(page).toContain("aiResponse.querySelector('.ai-bubble').appendChild(report);");
+    expect(page).toContain("window.NEXUS_SUPPORT_EMAIL");
   });
 });

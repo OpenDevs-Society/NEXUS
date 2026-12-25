@@ -924,8 +924,17 @@ html.nx-desk .nx-lead-action { width: 100%; height: 52px; margin-top: 14px; bord
 html.nx-desk .nx-lead-action.alt { background: #ffffff; color: #0f172a; border: 1px solid rgba(148, 163, 184, 0.35); box-shadow: none; }
 html.nx-desk.dark .nx-lead-action.alt { background: #1e293b; color: #f8fafc; border-color: #334155; }
 
-/* ---------- Tablet (Android/iOS, her yönde) ve dar masaüstü penceresi: ortalanmış telefon sütunu ---------- */
+/* Tablet: içerik, alt menü ve sabit araçlar aynı kenarları paylaşır. */
 html.nx-tab { --tab-max: 720px; }
+html.nx-tab.nx-logged-in { --tab-max: clamp(720px, 96vw, 960px); }
+@media (min-width: 768px) {
+  html.nx-tab[data-nx-page="settings"] .nx-settings-masonry:not(.nx-masonry-single) {
+    display: block; columns: 2; column-gap: 16px;
+  }
+  html.nx-tab[data-nx-page="settings"] .nx-settings-masonry > :not(.hidden) {
+    break-inside: avoid; margin: 0 0 16px;
+  }
+}
 html.nx-tab body > .nx-desk-col { max-width: var(--tab-max) !important; margin-left: auto !important; margin-right: auto !important; width: 100%; }
 /* Not: nx-desk-hide secicisi nav ile sinirlandi — classifyFixed() bu sinifi calisma aninda
    sabit <nav> lara ekler; statik ogelere (orn. home header arama butonu) uygulandiginda
@@ -1237,6 +1246,18 @@ html.nx-desk main > div + section > h3:first-child {
   }
   html.nx-desk.nx-two-pane[data-nx-page="account-security"] main > section[id^="nx-pane-"] > div { flex: 1 1 auto; }
 }
+@media (min-width: 1200px) {
+  /* Açık akordiyon tek sütunu uzatıp yanında boşluk bırakmasın; ayrıntıyı tam alana yay. */
+  html.nx-desk.nx-two-pane[data-nx-page="account-security"] main > section:has(
+    #password-section:not(.hidden),
+    #email-section:not(.hidden),
+    #two-factor-panel:not(.hidden),
+    #recovery-section:not(.hidden),
+    #trusted-section:not(.hidden)
+  ) {
+    grid-column: 2 / -1 !important;
+  }
+}
 html.nx-desk[data-nx-page="home-schedule"] main > section:has(.grid) {
   margin-top: 20px !important;
 }
@@ -1488,13 +1509,17 @@ html.nx-desk[data-nx-page="dnd"] body > footer.px-6 { padding-top: 8px; }
   }
 }
 
-/* Geniş ekran doluluk modu: yalnızca desktop.js FILL_WIDE listesindeki sayfalarda.
-   1600px altında eski akıcı ölçü korunur; üstünde sabit 1400/1120/1240px tavanlar
-   kaldırılır ve içerik kenar boşluğu 32px kalacak şekilde kullanılabilir alanı doldurur.
-   !important, sayfa bazlı eski --page-max kurallarının bu açık seçimi ezmesini önler. */
+/* Çok sütunlu sayfalarda menü daraltıldığında da başlık ve içerik aynı hizada kalır.
+   Panolar tam genişler; ayarlarda çok uzun satırları sınırlayıp kartlara sütun ekle. */
 @media (min-width: 1600px) {
+  html.nx-desk.nx-workspace {
+    --page-max: min(2000px, calc(100vw - var(--side) - 2 * var(--gutter))) !important;
+  }
   html.nx-desk.nx-desk-fill {
-    --page-max: calc(100vw - var(--side) - 2 * var(--gutter) - 64px) !important;
+    --page-max: calc(100vw - var(--side) - 2 * var(--gutter)) !important;
+  }
+  html.nx-desk[data-nx-page="settings"] .nx-settings-masonry:not(.nx-masonry-single) {
+    columns: 420px 3;
   }
 }
 
@@ -1733,7 +1758,7 @@ html.nx-tab[data-nx-page="profile"] main.nx-has-rail > .nx-rail { margin-bottom:
 @media (min-width: 1180px) {
   html.nx-desk main.nx-has-rail,
   html.nx-desk.nx-scene-page body.nx-scene main.nx-has-rail {
-    display: grid !important; grid-template-columns: minmax(0, 1fr) 360px !important;
+    display: grid !important; grid-template-columns: minmax(0, 1fr) clamp(360px, 27%, 520px) !important;
     column-gap: 28px; row-gap: 0; align-items: start; align-content: start;
     max-width: var(--page-max) !important; margin-left: auto !important; margin-right: auto !important; width: 100%;
   }

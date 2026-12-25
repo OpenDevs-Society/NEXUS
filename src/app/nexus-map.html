@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>NEXUS — Konum Seç</title>
 <!-- Tailwind CSS CDN with plugins -->
@@ -83,7 +83,7 @@
 <div class="bg-white rounded-2xl shadow-md flex items-center px-4 py-3 gap-3" data-purpose="address-search">
 <svg class="w-5 h-5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35" stroke-linecap="round"></path></svg>
 <input class="nx-tap-f flex-grow border-none focus:ring-0 p-0 text-slate-800 font-medium bg-transparent min-w-0" enterkeyhint="search" id="address-input" placeholder="Adres veya semt ara" aria-label="Adres veya semt ara" type="text" value=""/>
-<button aria-label="Temizle" class="nx-tap w-6 h-6 text-slate-400 flex items-center justify-center flex-shrink-0 active:scale-90 transition-transform" onclick="document.getElementById('address-input').value=''; document.getElementById('address-input').focus()">
+<button aria-label="Temizle" id="map-clear-address" class="nx-tap w-6 h-6 text-slate-400 flex items-center justify-center flex-shrink-0 active:scale-90 transition-transform">
 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"></path></svg>
 </button>
 </div>
@@ -106,7 +106,7 @@
 </div>
 <!-- END: CenterPin -->
 <!-- BEGIN: LocateButton -->
-<button aria-label="Konumumu bul" class="absolute bottom-12 right-5 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#4C7DFF] active:scale-95 transition-transform" style="bottom: max(3rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)))" data-purpose="locate-me" onclick="locateMe()">
+<button aria-label="Konumumu bul" class="absolute bottom-12 right-5 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#4C7DFF] active:scale-95 transition-transform" style="bottom: max(3rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)))" data-purpose="locate-me">
 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke-linecap="round"></path></svg>
 </button>
 <!-- END: LocateButton -->
@@ -116,323 +116,12 @@
 <p class="text-sm font-semibold text-slate-500 mb-1">Konum seçildi</p>
 <p class="font-bold text-slate-900 mb-4 truncate" id="confirm-address"></p>
 <div class="flex gap-3">
-<button aria-label="İptal Et" class="flex-1 inline-flex items-center justify-center gap-2 bg-white border border-slate-200 rounded-2xl py-3.5 font-bold text-slate-700 active:scale-[0.98] transition-transform" onclick="discardLocation()"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>İptal Et</button>
-<button aria-label="Ayarları Kaydet" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white rounded-2xl py-3.5 font-bold active:scale-[0.98] transition-transform" style="background: var(--nx-accent-text, #2452D9);" onclick="saveLocation()"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ayarları Kaydet</button>
+<button aria-label="İptal Et" id="map-discard-location" class="flex-1 inline-flex items-center justify-center gap-2 bg-white border border-slate-200 rounded-2xl py-3.5 font-bold text-slate-700 active:scale-[0.98] transition-transform"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>İptal Et</button>
+<button aria-label="Ayarları Kaydet" id="map-save-location" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white rounded-2xl py-3.5 font-bold active:scale-[0.98] transition-transform" style="background: var(--nx-accent-text, #2452D9);"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ayarları Kaydet</button>
 </div>
 </div>
 </div>
 <!-- END: ConfirmBar -->
-<script data-purpose="map-interactions">
-    /* ---------- Leaflet haritası (tam etkileşimli) ---------- */
-    var map = L.map('map', { zoomControl: false, attributionControl: true })
-      .setView([41.015, 28.985], 15);
-    map.attributionControl.setPrefix(false); // "Leaflet" yazısını kaldır
-    var tiles = null;
-    /* ---------- Çevrimdışı / harita karolarına ulaşılamıyor durumu ----------
-       OSM karoları ve Nominatim internet ister. Bağlantı yokken boş harita
-       yerine ne olduğunu ve ne yapılabileceğini söyle; adres yazma/kaydetme
-       internet gerektirmediği için yol her zaman açık kalır. */
-    var offlineNote = document.getElementById('offline-note');
-    var tileErrors = 0;
-    var OFFLINE_TR = 'Çevrimdışısın — harita yüklenemiyor. Yazdığın adres yine de kaydedilebilir.';
-    var OFFLINE_EN = "You're offline — the map can't load. You can still save the address you type.";
-    var TILE_TR = 'Harita karolarına ulaşılamıyor. Adres girerek veya haritayı sürükleyerek konum seçebilirsin.';
-    var TILE_EN = "Can't reach map tiles. Enter an address or drag the map to pick a location.";
-    function showOffline(msg) {
-      document.body.classList.toggle('nx-map-offline', !!msg);
-      if (!offlineNote) return;
-      offlineNote.textContent = msg || '';
-      offlineNote.classList.toggle('hidden', !msg);
-    }
-    function showOfflineForConnection() {
-      showOffline(navigator.onLine === false ? nexusT(OFFLINE_TR, OFFLINE_EN) : nexusT(TILE_TR, TILE_EN));
-    }
-    function ensureMapTiles() {
-      if (tiles || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
-      tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap'
-      }).addTo(map);
-      tiles.on('tileerror', function () {
-        tileErrors += 1;
-        if (tileErrors >= 3) showOfflineForConnection();
-      });
-      tiles.on('tileload', function (e) {
-        var img = e && e.tile;
-        if (img && (img.naturalWidth === 0 || (img.classList && img.classList.contains('nx-img-fallback')))) return;
-        if (tileErrors) { tileErrors = 0; showOffline(''); }
-      });
-    }
-    ensureMapTiles();
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) showOfflineForConnection();
-    window.addEventListener('online', function () {
-      tileErrors = 0;
-      showOffline('');
-      ensureMapTiles();
-    });
-    window.addEventListener('offline', showOfflineForConnection);
-
-    /* ---------- Mod: varsayılan hava durumu / enerji / beceri tetikleyicisi ---------- */
-    var returnParam = new URLSearchParams(location.search).get('return');
-    var energyMode = returnParam === 'energy';
-    var skillsMode = returnParam === 'skills';
-    var homeLocMode = energyMode || skillsMode;
-    var returnPage = energyMode ? 'nexus-energy-strategy.html' : (skillsMode ? 'nexus-skills.html' : 'nexus-home.html');
-    var storageKey = homeLocMode ? 'nexusHomeLocation' : 'nexusWeatherLocation';
-    // Koordinatlar da kaydedilir: hava durumu kartı sokak/mahalle adlarını
-    // geokodlayamadığında doğrudan bu koordinatları kullanır.
-    var coordsKey = homeLocMode ? 'nexusHomeCoords' : 'nexusWeatherCoords';
-    var cancelLink = document.getElementById('cancel-link');
-    var saveLink = document.getElementById('save-link');
-    cancelLink.href = returnPage;
-    if (homeLocMode) document.getElementById('map-title').textContent = 'Ev Konumu';
-
-    /* ---------- Kayıtlı konumu yükle ---------- */
-    var pending = null; // henüz kaydedilmemiş seçim
-    (function () {
-      var saved = nexusGetItem(storageKey);
-      if (!saved) return;
-      if (looksLikeCoords(saved)) {
-        // Eski kayıt: ters geokodlama yapılamadığından konum adına koordinat metni
-        // yazılmış olabilir. Koordinatı GÖSTERMEYELİM: etiketle başla, gerçek yer
-        // adı çözülürse kaydı da sessizce düzelt.
-        var nice = coordsFallbackName();
-        document.getElementById('address-input').value = nice;
-        document.getElementById('pin-label').textContent = nice;
-        var cOld = null;
-        try { cOld = JSON.parse(nexusGetItem(coordsKey) || 'null'); } catch (e) {}
-        if (cOld && isFinite(cOld.lat) && isFinite(cOld.lon)) {
-          resolvePlaceName(cOld.lat, cOld.lon).then(function (name) {
-            if (name === coordsFallbackName()) return; // çözülemedi: etiketi koru
-            nexusSetItem(storageKey, name);
-            document.getElementById('address-input').value = name;
-            document.getElementById('pin-label').textContent = name;
-          });
-        }
-        return;
-      }
-      document.getElementById('address-input').value = saved;
-      document.getElementById('pin-label').textContent = saved;
-    })();
-
-    /* ---------- Gerçek adres arama (OpenStreetMap Nominatim) ---------- */
-    var addressInput = document.getElementById('address-input');
-    addressInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); searchAddress(); }
-    });
-    function showPermCard(msg) {
-      var card = document.getElementById('loc-perm-card');
-      if (!card) return;
-      document.getElementById('loc-perm-text').textContent = msg || '';
-      card.classList.toggle('hidden', !msg);
-    }
-    function setStatus(msg) {
-      if (msg) showPermCard('');
-      var el = document.getElementById('search-status');
-      el.textContent = msg || '';
-      el.classList.toggle('hidden', !msg);
-    }
-    function searchAddress() {
-      var q = addressInput.value.trim();
-      if (!q) { addressInput.focus(); return; }
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        setStatus(nexusT('Arama servisine ulaşılamadı, yazdığın adres kullanılacak.', 'Search service unreachable; your typed address will be used.'));
-        var offlineName = looksLikeCoords(q) ? coordsFallbackName() : q;
-        addressInput.value = offlineName;
-        selectLocation(offlineName);
-        return;
-      }
-      setStatus('Aranıyor…');
-      fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=tr&q=' + encodeURIComponent(q))
-        .then(function (r) { return r.json(); })
-        .then(function (results) {
-          if (!results.length) { setStatus('Sonuç bulunamadı, adresi kontrol et.'); return; }
-          setStatus('');
-          var r = results[0];
-          moveMap(parseFloat(r.lat), parseFloat(r.lon));
-          selectLocation(shortName(r.display_name), parseFloat(r.lat), parseFloat(r.lon));
-        })
-        .catch(function () {
-          // Çevrimdışı: yazılan adres yine de seçim olarak kullanılabilir.
-          // (Kullanıcı koordinat yazmışsa da koordinat gösterilmemeli; etikete çevrilir.)
-          setStatus('Arama servisine ulaşılamadı, yazdığın adres kullanılacak.');
-          var name = looksLikeCoords(q) ? coordsFallbackName() : q;
-          addressInput.value = name;
-          selectLocation(name);
-        });
-    }
-    function shortName(displayName) {
-      // "Cadde, Mahalle, İlçe, İl, ..." -> ilk 2 parça yeterli
-      return displayName.split(',').slice(0, 2).join(',').trim();
-    }
-    /* Koordinat hiçbir yerde metin olarak GÖSTERİLMEZ ya da konum adı olarak
-       KAYDEDİLMEZ. Adres servislerine ulaşılamazsa anlaşılır bir etiket kullanılır;
-       koordinatlar yalnızca coordsKey kaydında sayısal olarak yaşamaya devam eder.
-       (Etiket fonksiyon içinde sabit olarak tutulur: sayfanın başındaki kayıt
-       yükleme bloğu bu yardımcıları daha önce çağırabildiği için var'a bağlı kalmaz.) */
-    function coordsFallbackName() { return nexusT('Seçilen Konum', 'Selected location'); }
-    function looksLikeCoords(value) {
-      return /-?\d{1,3}\.\d{2,}\s*,\s*-?\d{1,3}\.\d{2,}/.test(String(value || ''));
-    }
-    function nominatimName(lat, lon) {
-      return fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=tr&lat=' + lat + '&lon=' + lon)
-        .then(function (r) { return r.json(); })
-        .then(function (r) {
-          if (!r || !r.display_name) throw new Error('isim çözülemedi');
-          return shortName(r.display_name);
-        });
-    }
-    // Nominatim ulaşılamazsa yedek servis (BigDataCloud) ile aynı işi dener.
-    function bigdatacloudName(lat, lon) {
-      return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=tr', { headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error('geo hatası'); return r.json(); })
-        .then(function (d) {
-          var local = String((d && (d.locality || d.city)) || '').trim();
-          var region = String((d && d.principalSubdivision) || '').trim();
-          var text = (local && region && local.toLowerCase() !== region.toLowerCase()) ? (local + ', ' + region) : (local || region);
-          if (!text) throw new Error('isim çözülemedi');
-          return text;
-        });
-    }
-    function resolvePlaceName(lat, lon, fallback) {
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        return Promise.resolve(fallback || coordsFallbackName());
-      }
-      return nominatimName(lat, lon)
-        .catch(function () { return bigdatacloudName(lat, lon); })
-        .catch(function () { return fallback || coordsFallbackName(); });
-    }
-    function moveMap(lat, lon) {
-      programmaticMove = true;
-      map.setView([lat, lon], 16);
-    }
-
-    /* ---------- Manuel seçim: haritayı sürükle, pin ortada kalır, bırakınca seçilir ---------- */
-    var programmaticMove = false;
-    var dragTimer = null;
-    map.on('movestart', function () {
-      if (!programmaticMove) document.getElementById('confirm-bar').classList.remove('show');
-    });
-    map.on('moveend', function () {
-      if (programmaticMove) { programmaticMove = false; return; }
-      // Kısa bekleme: art arda sürüklemelerde gereksiz istek atma
-      clearTimeout(dragTimer);
-      dragTimer = setTimeout(function () {
-        var c = map.getCenter();
-        setStatus('Konum alınıyor…');
-        // İki servis dener; ikisi de başarısızsa asla koordinat değil, etiket döner.
-        resolvePlaceName(c.lat, c.lng).then(function (name) {
-          setStatus('');
-          addressInput.value = name;
-          selectLocation(name, c.lat, c.lng);
-        });
-      }, 500);
-    });
-    /* Tıklanan noktayı da seç: harita tıklanan yere kayar, pin oraya oturur */
-    map.on('click', function (e) {
-      map.panTo(e.latlng); // moveend tetiklenir, seçim otomatik yapılır
-    });
-
-    /* ---------- Konumumu bul: gerçek geolocation + ters geokodlama ---------- */
-    function isNative() {
-      return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-    }
-    var permBtn = document.getElementById('loc-perm-btn');
-    if (permBtn) permBtn.addEventListener('click', function () { showPermCard(''); locateMe(false); });
-    async function locateMe(silent) {
-      setStatus('Konumun bulunuyor...');
-      try {
-        let lat, lon;
-        var geo = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Geolocation;
-        if (isNative() && geo) {
-          // Önce izin durumunu kontrol et, gerekiyorsa kullanıcıdan iste
-          var perm = await geo.checkPermissions();
-          if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
-            perm = await geo.requestPermissions();
-          }
-          if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
-            setStatus('');
-            if (!silent) showPermCard('Konum izni verilmedi. Uygulama ayarlarından izin verebilirsin.');
-            return;
-          }
-          const position = await geo.getCurrentPosition({ enableHighAccuracy: true, timeout: 15000 });
-          lat = position.coords.latitude;
-          lon = position.coords.longitude;
-        } else {
-          if (!navigator.geolocation) {
-            setStatus('Cihazın konum servisini desteklemiyor.');
-            return;
-          }
-          const p = await new Promise((resolve, reject) => {
-            navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
-          });
-          lat = p.coords.latitude;
-          lon = p.coords.longitude;
-        }
-
-        moveMap(lat, lon);
-        resolvePlaceName(lat, lon, nexusT('Mevcut Konum', 'Current location')).then(function (name) {
-          setStatus('');
-          addressInput.value = name;
-          selectLocation(name, lat, lon);
-        });
-      } catch (e) {
-        // Hataya özel mesaj: izin reddi / GPS kapalı / zaman aşımı
-        var msg = 'Konum alınamadı, tekrar dene.';
-        var raw = (e && (e.message || '')) + '';
-        if (e && e.code === 1) msg = 'Konum izni verilmedi. Uygulama ayarlarından izin verebilirsin.';
-        else if (e && e.code === 2) msg = 'Konum belirlenemedi. Cihazın konum (GPS) servisi kapalı olabilir.';
-        else if (e && e.code === 3) msg = 'Konum araması zaman aşımına uğradı, tekrar dene.';
-        else if (raw.toLowerCase().indexOf('location services') !== -1 || raw.toLowerCase().indexOf('disabled') !== -1) msg = 'Cihazın konum (GPS) servisi kapalı. Açıp tekrar dene.';
-        if (e && e.code === 1) { setStatus(''); showPermCard(msg); }
-        else setStatus(silent ? '' : msg);
-      }
-    }
-
-    /* ---------- Seçim + Kaydet/İptal onayı ---------- */
-    var pendingCoords = null; // seçimin koordinatları (kaydedilince kalıcı olur)
-    function selectLocation(name, lat, lon) {
-      pending = name;
-      if (typeof lat === 'number' && typeof lon === 'number' && isFinite(lat) && isFinite(lon)) {
-        pendingCoords = { lat: lat, lon: lon };
-      } else {
-        var c = map.getCenter();
-        pendingCoords = { lat: c.lat, lon: c.lng };
-      }
-      document.getElementById('pin-label').textContent = name;
-      document.getElementById('confirm-address').textContent = name;
-      document.getElementById('confirm-bar').classList.add('show');
-    }
-    function discardLocation() {
-      pending = null;
-      pendingCoords = null;
-      document.getElementById('confirm-bar').classList.remove('show');
-      var saved = nexusGetItem(storageKey);
-      document.getElementById('pin-label').textContent = saved || 'Konum seçilmedi';
-      addressInput.value = saved || '';
-    }
-    function saveCoords() {
-      if (pendingCoords) {
-        try { nexusSetItem(coordsKey, JSON.stringify(pendingCoords)); } catch (e) {}
-      }
-    }
-    function saveLocation() {
-      if (pending) { nexusSetItem(storageKey, pending); saveCoords(); }
-      location.href = returnPage;
-    }
-    // Üstteki Kaydet de aynı davranır: bekleyen seçim varsa kalıcı olur
-    saveLink.addEventListener('click', function (e) {
-      e.preventDefault();
-      var value = pending || addressInput.value.trim();
-      if (value) { nexusSetItem(storageKey, value); saveCoords(); }
-      location.href = returnPage;
-    });
-
-    // Otomatik konum bulma (sayfa yüklendiğinde)
-    window.addEventListener('load', function() {
-      // Kayıtlı konum yoksa mevcut konumu otomatik bul (sessiz mod: geçici hataları gösterme)
-      locateMe(true);
-    });
-  </script>
+<script src="nexus-map-page.js"></script>
 </body></html>
 

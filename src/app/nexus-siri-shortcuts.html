@@ -2,22 +2,12 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
   <title>NEXUS — Siri Kısayolları</title>
   <link href="css/tailwind.css" rel="stylesheet"/><link href="css/nexus-ui.css" rel="stylesheet"/>
   <script src="auth.js"></script>
-  <script>
-    (function () {
-      var ua = navigator.userAgent || '';
-      var isApple = /iPhone|iPad|iPod|Macintosh/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      try {
-        var cap = window.Capacitor;
-        if (cap && typeof cap.getPlatform === 'function' && cap.getPlatform() === 'ios') isApple = true;
-      } catch (e) {}
-      if (!isApple) location.replace('nexus-smart.html');
-    })();
-  </script>
+  <script src="nexus-siri-platform.js"></script>
   <script src="theme.js"></script>
   <link href="fonts/inter/inter.css" rel="stylesheet"/>
   
@@ -30,19 +20,12 @@
       -webkit-tap-highlight-color: transparent;
     }
   </style>
-  <script>
-    if (typeof nexusGetItem !== 'function') {
-      window.nexusGetItem = function(key) { return localStorage.getItem(key); };
-    }
-    if (typeof nexusSetItem !== 'function') {
-      window.nexusSetItem = function(key, value) { localStorage.setItem(key, value); };
-    }
-  </script>
+  <script src="nexus-siri-storage.js"></script>
 </head>
 <body class="text-slate-900 flex flex-col">
   <!-- Premium Header -->
   <header class="pt-12 pb-4 px-5 flex items-center justify-between sticky top-0 z-50 nx-hdr-blend">
-    <button onclick="history.length > 1 ? history.back() : (location.href = 'nexus-home.html')" class="p-1 -ml-1 text-slate-700 active:scale-95 transition-transform">
+    <button id="siri-back" aria-label="Geri" class="p-1 -ml-1 text-slate-700 active:scale-95 transition-transform">
       <i class="w-7 h-7" data-lucide="chevron-left"></i>
     </button>
     <h1 class="text-lg font-bold tracking-tight text-slate-900 absolute left-1/2 -translate-x-1/2">Siri Kısayolları</h1>
@@ -53,7 +36,7 @@
     <!-- Hero Section -->
     <div class="text-center mb-10 mt-4">
       <div class="w-20 h-20 mx-auto flex items-center justify-center mb-2">
-        <img src="siri-logo.png" class="w-20 h-20 object-contain drop-shadow-md transform scale-125" alt="Siri" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;w-16 h-16 rounded-full bg-gradient-to-br from-[#4C7DFF] via-[#22D3EE] to-[#FF4FD8] flex items-center justify-center text-white font-extrabold text-2xl shadow-lg&quot;>S</div>';">
+        <img src="siri-logo.png" class="w-20 h-20 object-contain drop-shadow-md transform scale-125" alt="Siri" data-siri-logo-fallback>
       </div>
       <h2 class="text-[22px] font-extrabold text-slate-900 tracking-tight">Siri'ye Ekle</h2>
       <p class="text-[14px] text-slate-500 mt-2 max-w-[260px] mx-auto leading-relaxed">NEXUS senaryolarınızı Siri komutlarıyla saniyeler içinde sesle çalıştırın.</p>
@@ -73,9 +56,9 @@
   </main>
 
   <!-- Siri'ye ekleme rehberi: tam ekran. Kestirme nexus://run/<kimlik> bağlantısını açar; uygulama senaryoyu çalıştırır. -->
-  <div id="siri-guide" class="nx-full-wrap hidden fixed inset-0 z-[60]" onclick="closeSiriGuide()">
-    <div class="nx-full" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="siri-guide-title">
-      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" onclick="closeSiriGuide()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="siri-guide-title">Siri'ye Ekle</h2></div>
+  <div id="siri-guide" class="nx-full-wrap hidden fixed inset-0 z-[60]">
+    <div id="siri-guide-panel" class="nx-full" role="dialog" aria-modal="true" aria-labelledby="siri-guide-title">
+      <div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="siri-guide-title">Siri'ye Ekle</h2></div>
       <p class="nx-full-lead" id="siri-guide-lead"></p>
       <div class="nx-full-card space-y-5">
         <div>
@@ -83,7 +66,7 @@
           <p class="text-[13px] text-slate-500 mb-3">Bu bağlantı NEXUS'u açar ve senaryoyu hemen çalıştırır.</p>
           <div class="flex items-center gap-2">
             <code id="siri-guide-link" data-no-i18n class="flex-1 min-w-0 truncate rounded-xl bg-slate-50 px-3 py-3 text-[13px] text-slate-700"></code>
-            <button type="button" id="siri-copy-btn" class="shrink-0 rounded-xl bg-[#4C7DFF] px-4 py-3 text-[13px] font-bold text-white active:scale-[0.98] transition-transform" onclick="copySiriLink()">Kopyala</button>
+            <button type="button" id="siri-copy-btn" class="shrink-0 rounded-xl bg-[#4C7DFF] px-4 py-3 text-[13px] font-bold text-white active:scale-[0.98] transition-transform">Kopyala</button>
           </div>
         </div>
         <div>
@@ -100,96 +83,6 @@
   </div>
 
   <script src="js/lucide.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const clickruns = readAndNormalizeItems('nexusCustomClickRun', 'clickrun');
-      const scenarioList = document.getElementById('scenario-list');
-
-      if (!clickruns || clickruns.length === 0) {
-        scenarioList.innerHTML = `
-          <div class="nx-empty bg-white rounded-[1.5rem] shadow-sm">
-            <div class="nx-empty__icon"><i data-lucide="zap"></i></div>
-            <p class="nx-empty__title">Senaryo Bulunamadı</p>
-            <p class="nx-empty__text">Siri'ye ekleyebilmek için önce uygulamanızda yeni bir "Tıkla ve Çalıştır" senaryosu oluşturmalısınız.</p>
-            <a class="nx-empty__cta inline-flex items-center gap-1.5" href="nexus-smart.html?tab=tab-clickrun"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Senaryo Oluştur</a>
-          </div>
-        `;
-        lucide.createIcons();
-        return;
-      }
-
-      // Kestirme yalnız iPhone uygulamasında kurulabilir; başka yerde liste görünür ama eklenemez (sahte "+" yok).
-      const onIos = isIosApp();
-      document.getElementById('siri-platform-note').classList.toggle('hidden', onIos);
-
-      clickruns.forEach((scenario) => {
-        const scenarioElement = document.createElement('div');
-        scenarioElement.className = "bg-white rounded-3xl p-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex items-center justify-between" + (onIos ? " cursor-pointer active:scale-[0.98] transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] group" : "");
-        if (onIos) {
-          scenarioElement.setAttribute('role', 'button');
-          scenarioElement.tabIndex = 0;
-          scenarioElement.onclick = () => openSiriGuide(scenario);
-          scenarioElement.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSiriGuide(scenario); } };
-        }
-
-        // Use data.js helper functions
-        const accent = window.getCardAccentClasses ? window.getCardAccentClasses(scenario.icon) : {wrap: 'bg-slate-100 text-slate-600'};
-        let svg = '';
-        if (window.getCardIconSvg) {
-          svg = window.getCardIconSvg(scenario.icon);
-        }
-
-        // Fallback for svg if it doesn't return proper string
-        if (!svg || !svg.includes('<svg')) {
-          svg = '<i data-lucide="'+scenario.icon+'" class="w-6 h-6"></i>';
-        }
-
-        scenarioElement.innerHTML = `
-          <div class="flex items-center gap-4 w-full overflow-hidden">
-            <div class="w-14 h-14 rounded-2xl ${accent.wrap} flex items-center justify-center shrink-0">
-              ${svg}
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-bold text-slate-900 text-[16px] group-active:text-[#4C7DFF] transition-colors truncate">${escSiri(scenario.title)}</h3>
-              <p class="text-[13px] text-slate-500 mt-0.5 truncate">${escSiri(scenario.desc)}</p>
-            </div>
-          </div>
-          ${onIos ? `<div class="w-10 h-10 ml-3 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center shrink-0 group-active:bg-blue-50 group-active:text-[#4C7DFF] transition-colors">
-            <i class="w-5 h-5" data-lucide="plus"></i>
-          </div>` : ''}
-        `;
-
-        scenarioList.appendChild(scenarioElement);
-      });
-
-      lucide.createIcons();
-    });
-
-    // Siri: iPhone'daki Kestirmeler uygulamasında "URL'leri Aç" eylemiyle nexus://run/<kimlik> açılır;
-    // cloud-sync.js bağlantıyı yakalar, ana ekran (data.js runLinkedItem) senaryoyu NX.runItem ile çalıştırır.
-    function isIosApp() {
-      try { return !!(window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === 'ios'); } catch (e) { return false; }
-    }
-    var siriLink = '';
-    function openSiriGuide(scenario) {
-      siriLink = 'nexus://run/' + encodeURIComponent(scenario.id);
-      var T = window.nexusT || function (tr) { return tr; };
-      document.getElementById('siri-guide-lead').textContent = scenario.title;
-      document.getElementById('siri-guide-link').textContent = siriLink;
-      document.getElementById('siri-copy-btn').textContent = T('Kopyala', 'Copy');
-      document.getElementById('siri-guide-say').textContent = T(
-        'Kestirmenin adı Siri komutun olur. Örneğin "' + scenario.title + '" adını verirsen "Hey Siri, ' + scenario.title + '" demen yeterli.',
-        'The shortcut name becomes your Siri phrase. Name it "' + scenario.title + '" and just say "Hey Siri, ' + scenario.title + '".');
-      document.getElementById('siri-guide').classList.remove('hidden');
-    }
-    function closeSiriGuide() { document.getElementById('siri-guide').classList.add('hidden'); }
-    function copySiriLink() {
-      var btn = document.getElementById('siri-copy-btn');
-      var T = window.nexusT || function (tr) { return tr; };
-      var done = function (ok) { btn.textContent = ok ? T('Kopyalandı', 'Copied') : T('Kopyalanamadı', 'Copy failed'); };
-      try { navigator.clipboard.writeText(siriLink).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
-    }
-    function escSiri(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  </script>
+<script src="nexus-siri-shortcuts-page.js"></script>
 </body>
 </html>

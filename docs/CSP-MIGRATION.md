@@ -1,12 +1,68 @@
 # CSP Migration (`unsafe-inline` Borcu)
 
-Durum: 2026-12-15. Hedef: hiçbir sayfada `script-src 'unsafe-inline'` kalmamak.
+Durum: 2026-12-25. Hedef: hiçbir sayfada `script-src 'unsafe-inline'` kalmamak.
 `style-src 'unsafe-inline'` şimdilik sürüyor (satır içi style öznitelikleri yaygın).
 
 ## Tamamlanan sayfalar (sıkı script-src)
 
+- `nexus-profile.html` — misafir karşılama, ad, avatar ve HomeKit işlemleri `profile-page.js` üzerinden yükleniyor. `pnpm verify:layout` profil adını ve tarayıcıdaki CSP hatalarını denetler.
+
 - `nexus-login.html` — inline betikler `login-page.js`'e taşındı, `onclick` → dinleyici (pilot, Playwright ile sıfır ihlal doğrulandı).
 - `nexus-settings.html` — inline betikler `settings-page.js`'e taşındı, 9 `onclick` → dinleyici; uzaktan erişim bölümü `nexus-settings-remote.html` alt sayfasına ayrıldı (sıkı CSP ile doğrulandı).
+- `nexus-leave-home-summary.html` — geri düğmesi ve simge başlatma `nexus-leave-home-summary-page.js` dosyasına taşındı; cihaz satırlarında dinamik `onerror` da normal olay dinleyicisine dönüştürüldü. `node scripts/ui-audit.mjs --only=nexus-leave-home-summary --profiles=phone --no-shots` ile yeni, cihazlı, karanlık ve çevrimdışı durumlarda CSP/console/page hatası sıfır doğrulandı.
+- `nexus-away-home.html`, `nexus-good-morning.html`, `nexus-leave-home.html`, `nexus-night-security.html`, `nexus-sleep-mode.html` ve `nexus-cleaning-start.html` — geri düğmeleri `smart-scene-page.js` dinleyicisine bağlandı, simge başlatma `scene-page-icons.js` içine taşındı ve senaryo kartlarındaki görsel fallback dinleyiciye dönüştürüldü. Gerekli betikler service worker kabuğunda çevrimdışı ilk açılış için önbelleğe alınıyor.
+- `nexus-home-health.html`, `nexus-privacy-mode.html`, `nexus-room-comfort.html` ve `nexus-sleep-prep.html` — geri ve simge işlemleri dış betiğe taşındı; cihaz ve ürün görseli fallback'leri olay dinleyicisi kullanıyor.
+- `nexus-welcome-home.html` — geri ve simge işlemleri ortak sahne betiklerine taşındı.
+- `nexus-board.html` — pano etkileşimleri ve geri davranışı `nexus-board-page.js` dosyasına taşındı; script çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-logs.html` — olay günlüğü çizimi ve geri davranışı `nexus-logs-page.js` dosyasına taşındı; script çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-services.html` — hizmet durumları ve geri davranışı `nexus-services-page.js` dosyasına taşındı; script çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-smart-app-detail.html` — uygulama ayrıntısı ve geri davranışı `nexus-smart-app-detail-page.js` dosyasına taşındı; script çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-orders.html` — sipariş çizimi ve geri davranışı `nexus-orders-page.js` dosyasına taşındı; script çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-family-chat.html` — özet kapatma, boş durum eylemleri ve avatar fallback'i satır içi özniteliklerden olay dinleyicilerine taşındı.
+- `nexus-home-schedule.html` — otomasyon programı ve geri davranışı `nexus-home-schedule-page.js` dosyasına taşındı; script çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-movie-mode.html` — sayfa renk yapılandırması ve simge kurulumu dış betiklere taşındı; sahne geri düğmesi mevcut dinleyiciyle çalışıyor.
+- `nexus-air-quality.html` — ölçüm ve temizleyici durumu ile geri davranışı dış betiklere taşındı.
+- `nexus-carplay.html` — özellik kapısı, geri davranışı ve simge kurulumu `nexus-carplay-page.js` dosyasına taşındı.
+- `nexus-ai-protect.html` — cihaz güvenlik taraması ve geri davranışı dış betiğe taşındı.
+- `nexus-guest-mode.html` — sayfa teması dış betiğe taşındı; geri/simge davranışları ortak dinleyicilerde.
+- `nexus-home-network.html` — yerel ağ taraması, “Tümünü Kontrol Et” ve geri davranışı dış betiğe taşındı.
+- `nexus-cards.html` — kart seçici düğmeleri ve dinamik satır seçimi olay dinleyicilerine taşındı; çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-forgot-password.html` — sıfırlama, şifre kaydetme ve geri davranışı dış betik dinleyicilerine taşındı; betik çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-energy-devices.html` — cihaz seçimi, sıfırlama ve geri davranışı dış betik ve delegasyon dinleyicisine taşındı; betik çevrimdışı kabukta önbelleğe alınıyor.
+- `nexus-dnd.html` — tema yapılandırması ve DND seçeneklerinin click/klavye davranışı dış betiklere taşındı; seçenekler Enter ve Space ile de etkinleşiyor.
+- `nexus-menu.html` — menü yapılandırması ve geri davranışı dış betiklere taşındı.
+- `nexus-web.html` — masaüstü yönlendirme kapısı, geri ve adres kopyalama dinleyicileri dış betiklere taşındı.
+- `nexus-homekit.html` — platform algılama, masaüstü köprüsü, simge ve geri davranışı dış betiklere taşındı.
+- `nexus-room-scenes.html` — depolama uyumluluğu, sahne çizimi, simge başlatma ve geri davranışı dış betiklere taşındı.
+- `nexus-feedback.html` — SSS aç/kapat, geri bildirim gönderme ve geri davranışı olay dinleyicilerine taşındı.
+- `nexus-instant-notifications.html` — bildirim ayarları ve arama davranışı dış betiklere taşındı; geri davranışı dinleyiciye bağlandı.
+- `nexus-scenario-settings.html` — senaryo verisi uyumluluğu ve kaydet/sil/geri eylemleri dış betiklere taşındı.
+- `nexus-setup-code.html` — kurulum kodu doğrulama, LAN eşleştirme ve geri eylemleri dinleyicilere taşındı.
+- `nexus-multi-video.html` — kamera görünümü, simge başlatma ve geri davranışı dış betiklere taşındı.
+- `nexus-onboarding.html` — tanıtım slaytları ve adım görselleri dış betiklere taşındı.
+- `nexus-billing.html` — abonelik yönetimi, iptal onayı ve geri davranışı dış dinleyicilere taşındı.
+- `nexus-messages.html` — sekmeler, tümünü okundu işaretleme ve avatar fallback'i dinleyicilere taşındı.
+- `nexus-device-updates.html` — firmware kontrol düğmeleri ve cihaz görsel fallback'i delegasyon dinleyicilerine taşındı.
+- `nexus-map.html` — adres temizleme, konum, iptal ve kaydetme davranışları dış betik dinleyicilerine taşındı.
+- `nexus-discover.html` — erken görünüm hazırlama, ev seçici, kategori atlama ve arama dış betiklere taşındı.
+- `nexus-lighting-master.html` — oda, renk ve sahne seçimleri delegasyon dinleyicilerine taşındı; oda adları HTML olarak kaçırılıyor ve özel renkler doğrulanıyor.
+- `nexus-siri-shortcuts.html` — platform kapısı, depolama uyumluluğu, kılavuz davranışı ve logo fallback'i dış dinleyicilere taşındı; dinamik senaryo kartları klavyeyle de çalışıyor.
+- `nexus-energy-strategy.html` — ayar ve mini uygulama menüsü işlemleri olay dinleyicilerine taşındı; kaydetme, geri ve sayfa kapatma davranışları dış betikten yönetiliyor.
+- `nexus-energy.html` — sayaç, geçmiş, dışa aktarım ve enerji planı mantığı dış betiklere taşındı; dinamik plan düğmeleri tek delegasyon dinleyicisiyle çalışıyor.
+- `nexus-register.html` — kayıt ve OAuth işlemleri, parola gücü göstergesi ve geri davranışı dış betiklere taşındı.
+- `nexus-user-info.html` — ad, avatar ve saat dilimi düzenlemeleri dış dinleyicilere taşındı; IANA bölge seçimi filtrelenebilir ve klavye/dokunma dinleyicisiyle çalışıyor.
+- `nexus-skills.html` — tetikleyici ayarı, hızlı öneri ve kayıt eylemleri ortak otomasyon dosyasından sonra yüklenen dış betik dinleyicilerine bağlandı.
+- `nexus-plus.html` — plan seçimi, klavye erişimi ve ödeme onay panelleri dış dinleyicilere taşındı; onay panelleri Escape, odak ve arka plan kaydırmasını yönetiyor.
+- `nexus-integrations.html` — arama, kurulum ve ağ tarama eylemleri delegasyon dinleyicisine taşındı; katalog kartları ve ürün görseli fallback'i de CSP uyumlu.
+- `nexus-scan.html` — kamera/QR akışı, fener, yardım penceresi ve dinamik tarama eylemleri dış betikte; yardım penceresi klavye odağını yönetiyor.
+- `nexus-program.html` — saat tekerlekleri, tekrar günleri, cihaz seçimi ve kaydetme dinleyicilere taşındı; cihaz adları güvenli metin olarak çiziliyor.
+- `nexus-pair.html` — sayfa kontrolleri `nexus-pair-page.js` dinleyicilerine; tarama ve cihaz eşleştirme sonuçlarındaki dinamik eylemler `pair-page.js` delegasyonuna taşındı. CSP sıkılaştırıldı ve sayfa betiği çevrimdışı kabuğa eklendi.
+- `nexus-account-security.html` — parola, e-posta, oturum, iki adımlı doğrulama ve hesap işlemleri dış betiğe taşındı; dinamik oturum düğmeleri olay delegasyonu kullanıyor.
+- `nexus-household.html` — ev, davet, üye, oda ve izin eylemleri `household-page.js` delegasyonuna taşındı; avatar fallback'i olay dinleyicisiyle çalışıyor. CSP sıkılaştırıldı.
+- `nexus-chat.html` — sohbet sayacı/geçmişi ve Tailwind tema ayarı dış betiklere taşındı; hızlı mesaj, ses ve ek eylemleri delegasyonla çalışıyor. CSP sıkılaştırıldı ve iki betik çevrimdışı kabuğa eklendi.
+- `nexus-home.html` — ilk boyama hidrasyonu ayrı dış betikte korundu; favori/cihaz daraltma, ev seçici, hızlı ekle ve asistan açma kontrolleri delegasyona taşındı. CSP sıkılaştırıldı.
+- `nexus-smart.html` — ilk ekran hidrasyonu korunup kalan sayfa mantığı dış betiğe taşındı; sekmeler, hızlı ekle, AI girişi ve senaryo silme delegasyona geçti. Senaryo satırları da güvenli metin olarak çiziliyor. CSP sıkılaştırıldı.
+- `nexus-device.html` — cihaz kontrol alanları, bilgi sayfası, fotoğraf akışı ve ana eylemler dış betik delegasyonuna taşındı; CSP sıkılaştırıldı ve script çevrimdışı kabuğa eklendi.
 
 ## Desen (yeni sayfada aynen uygula)
 
@@ -16,12 +72,7 @@ Durum: 2026-12-15. Hedef: hiçbir sayfada `script-src 'unsafe-inline'` kalmamak.
 4. `scripts/sync-www.mjs` APP_JS listesine + `sw.js` SHELL'e dosyayı ekle, `node scripts/sync-www.mjs` koş.
 5. Doğrula: `node scripts/ui-audit.mjs --only=nexus-<sayfa> --profiles=phone` → CSP ihlali/console hatası 0 (cloud-config 404'ü yerel sunumda normaldir) ve ilgili testler yeşil.
 
-## Kalan sayfalar (onclick yoğunluğuna göre)
+## Durum
 
-`nexus-household.html` (25), `nexus-device.html` (23), `nexus-smart.html` (19),
-`nexus-program.html` (18), `nexus-account-security.html` (17), `nexus-plus.html` (15),
-`nexus-user-info.html` (14), `nexus-chat.html` (14), `nexus-home.html` (11) ve diğerleri.
-Paylaşılan şablonlar (`device-controls.js`, `data.js`, `pair-page.js`, `skills-page.js`,
-`household-page.js`) içindeki `onclick="..."` dizgeleri de delegasyona çevrilmeden
-bu sayfalar sıkı CSP'ye geçemez. Sıra: en az onclick'li sayfalardan başla;
-her sayfayı ayrı commit + görsel denetimle ilerlet.
+Son kaynak taramasında gevşek `script-src` kullanan uygulama ekranı kalmadı. Paylaşılan cihaz kartları, senaryo kartları, sayfa gezinmesi ve dinamik görsel fallback'leri de tarandı; inline handler gerektiren kalan bir ekran yok.
+Tam yerel denetimde tüm `nexus-*.html` sayfaları `script-src` içindeki `unsafe-inline` ve satır içi olay özniteliklerine karşı tarandı. 1.072 tam arayüz ölçümünde CSP, konsol veya sayfa hatası kaydı çıkmadı; bkz. [docs/QA.md](QA.md).

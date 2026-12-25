@@ -198,9 +198,16 @@
     var NX = window.NX;
     var st = NX.statusOf(d, index);
     return '<div class="bg-white dark:bg-slate-800 rounded-3xl p-4 flex items-center gap-4 nexus-shadow">' +
-      '<img src="' + NX.imageUrl(d) + '" alt="" class="w-12 h-12 object-contain" onerror="this.style.visibility=\'hidden\'">' +
+      '<img src="' + NX.imageUrl(d) + '" alt="" data-image-fallback class="w-12 h-12 object-contain">' +
       '<div class="flex-1 min-w-0"><p class="text-[15px] font-bold text-slate-900 dark:text-white break-words leading-snug">' + esc(d.name) + '</p>' +
       '<p class="text-xs font-medium text-slate-500 dark:text-slate-400">' + esc(st.text) + '</p></div>' + (rightHtml || '') + '</div>';
+  }
+
+  function bindImageFallbacks(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-image-fallback]'), function (image) {
+      image.addEventListener('error', function () { image.style.visibility = 'hidden'; }, { once: true });
+    });
   }
 
   function sectionHtml(title, rows, emptyText, iconName, tintClass) {
@@ -239,6 +246,7 @@
         sectionHtml('GÜVENLİK CİHAZLARI', secRows, 'Kilit, kapı sensörü veya kamera eklenmemiş.', 'shield', 'bg-[#4C7DFF]/10 text-[#4C7DFF]') +
       '</div></div>';
     if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    bindImageFallbacks(main);
     Array.prototype.forEach.call(main.querySelectorAll('[data-off]'), function (b) {
       b.addEventListener('click', function () {
         try { NX.setField(parseInt(b.getAttribute('data-off'), 10), 'switch', false); } catch (e) {}
@@ -267,6 +275,7 @@
     main.innerHTML = '<div class="text-center mt-2 mb-4"><h2 class="text-2xl font-extrabold tracking-tight">Son okunan ölçümler</h2>' +
       '<p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Skor üretmiyoruz; yalnızca cihazlardan okunan gerçek değerler gösterilir.</p></div>' +
       '<section class="grid grid-cols-2 gap-4">' + cards.join('') + '</section>';
+    bindImageFallbacks(main);
   }
 
   function describeAct(a) {
@@ -300,7 +309,7 @@
   function sceneRowHtml(r) {
     var NX = window.NX;
     return '<div class="bg-white dark:bg-slate-800 rounded-3xl p-4 flex items-center gap-4 nexus-shadow">' +
-      '<img src="' + NX.imageUrl(r.d) + '" alt="" class="w-12 h-12 object-contain" onerror="this.style.visibility=\'hidden\'">' +
+      '<img src="' + NX.imageUrl(r.d) + '" alt="" data-image-fallback class="w-12 h-12 object-contain">' +
       '<div class="flex-1 min-w-0"><p class="text-[15px] font-bold text-slate-900 dark:text-white truncate">' + esc(r.d.name) + '</p>' +
       '<p class="text-xs font-medium text-slate-500 dark:text-slate-400">' + esc(r.text) + '</p></div></div>';
   }
@@ -370,6 +379,7 @@
         var k = NX.kindOf(r.d);
         return (k === 'ac' || k === 'thermostat') ? controlRowHtml(r) : sceneRowHtml(r);
       }).join('') + '</div>';
+    bindImageFallbacks(main);
     bindInlineControls(main, renderSleepPrep);
   }
 
@@ -389,6 +399,7 @@
     main.innerHTML = '<div class="text-center mt-2 mb-4">' +
       '<p class="text-sm font-medium text-slate-500 dark:text-slate-400">İklim cihazlarının son bilinen durumu ve okunan ölçümler.</p></div>' +
       '<div class="space-y-3">' + rows.join('') + '</div>';
+    bindImageFallbacks(main);
     bindInlineControls(main, renderRoomComfort);
     // "Tümünü Optimize Et" yalnızca senaryonun uygulayacağı bir cihaz varsa gösterilir.
     if (NX.sceneAffected('comfort-room') <= 0) Array.prototype.forEach.call(document.querySelectorAll('footer'), function (f) { f.remove(); });
@@ -406,12 +417,13 @@
           '<div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-[#4C7DFF] after:content-[\'\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div></label>'
         : '<span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Desteklenmiyor</span>';
       rows.push('<div class="bg-white dark:bg-slate-800 rounded-3xl p-4 flex items-center gap-4 nexus-shadow">' +
-        '<img src="' + NX.imageUrl(d) + '" alt="" class="w-12 h-12 object-contain" onerror="this.style.visibility=\'hidden\'">' +
+        '<img src="' + NX.imageUrl(d) + '" alt="" data-image-fallback class="w-12 h-12 object-contain">' +
         '<div class="flex-1 min-w-0"><p class="text-[15px] font-bold text-slate-900 dark:text-white break-words leading-snug">' + esc(d.name) + '</p>' +
         '<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Gizlilik modu · ' + (supported ? (on ? 'Açık' : 'Kapalı') : 'bu kamera için ayarlanamıyor') + '</p></div>' + right + '</div>');
     });
     main.innerHTML = '<div class="text-center mt-2 mb-4"><h2 class="text-2xl font-extrabold tracking-tight">Kamera gizliliği</h2>' +
       '<p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Her kameranın gizlilik modunu ayrı ayrı yönet.</p></div><div class="space-y-3">' + rows.join('') + '</div>';
+    bindImageFallbacks(main);
     Array.prototype.forEach.call(main.querySelectorAll('[data-priv]'), function (c) {
       c.addEventListener('change', function () {
         try { NX.setField(parseInt(c.getAttribute('data-priv'), 10), 'privacy', c.checked); } catch (e) {}

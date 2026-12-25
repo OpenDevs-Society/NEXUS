@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
@@ -88,13 +88,13 @@
   </div>
 
   <!-- Haftalık Özet katmanı: son 7 günün etkinlik özeti (etkinlik akışından hesaplanır) -->
-  <div id="summary-overlay" class="fixed inset-0 z-[80] hidden flex-col bg-slate-900/50 backdrop-blur-sm" onclick="if(event.target===this)closeSummary()">
+  <div id="summary-overlay" class="fixed inset-0 z-[80] hidden flex-col bg-slate-900/50 backdrop-blur-sm">
     <div class="mx-auto mt-auto w-full max-w-md rounded-t-[2rem] bg-white p-6 pb-10 dark:bg-slate-900" style="padding-bottom:max(2.5rem, env(safe-area-inset-bottom));">
       <div class="mx-auto mb-4 h-1.5 w-14 rounded-full bg-slate-200"></div>
       <h2 class="text-lg font-bold">Haftalık Özet</h2>
       <p id="summary-sub" class="mt-0.5 text-xs font-medium text-slate-400"></p>
       <div id="summary-body" class="mt-4 space-y-2"></div>
-      <button type="button" onclick="closeSummary()" class="mt-5 w-full py-3.5 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] font-bold text-sm active:scale-[0.98] transition-transform">Kapat</button>
+      <button id="summary-close-btn" type="button" class="mt-5 w-full py-3.5 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] font-bold text-sm active:scale-[0.98] transition-transform">Kapat</button>
     </div>
   </div>
 

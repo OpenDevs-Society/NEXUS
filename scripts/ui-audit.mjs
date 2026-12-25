@@ -435,11 +435,15 @@ const MEASURE = () => {
   out.cls = Number(cls.toFixed(3));
 
   // 10) Masaüstü kabuk ölçüsü
+  // Başlık ile çalışma alanı arasına ekran yüksekliği kadar boşluk girmesin.
+  const main = document.querySelector("main");
+  if (main && (out.isTab || out.isDesk)) {
+    out.mainColW = Math.round(rect(main).width);
+    out.mainTopMargin = parseFloat(cs(main).marginTop);
+  }
   if (out.isDesk) {
     const side = document.querySelector(".nx-side, aside, [data-purpose='side-nav']");
     out.sidebar = side && visible(side) ? { w: Math.round(rect(side).width) } : null;
-    const main = document.querySelector("main");
-    out.mainColW = main ? Math.round(rect(main).width) : null;
     out.mainLeft = main ? Math.round(rect(main).left) : null;
   }
   return out;
@@ -517,6 +521,7 @@ async function runJob(job) {
     const resp = await pg.goto(rec.url, { waitUntil: "domcontentloaded", timeout: 20000 });
     rec.httpStatus = resp?.status();
     await pg.waitForTimeout(1600);
+    await pg.evaluate(() => document.fonts.ready.then(() => true));
     rec.landedOn = pg.url().includes(page) ? page : pg.url().split("/").pop();
     rec.metrics = await pg.evaluate(MEASURE);
     if (!NO_SHOTS) {

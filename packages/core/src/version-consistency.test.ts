@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-// Issue #28: sürüm numarası üç yerde tutuluyor (desktop/package.json,
-// android versionName, nexus-settings NEXUS_APP_VERSION). Bu test üçünün
-// aynı sürümü gösterdiğini ve versionCode'un monoton artış düzenine
-// uyduğunu denetler (CI kart kilidi çözülünce ci.yml'a da bağlanabilir).
+// Workspace and desktop manifests, Android, app-version and iOS must describe
+// one release. The desktop npm lockfile must match its package manifest, and
+// Android/iOS build numbers must remain monotonic.
 describe("sürüm tek kaynak tutarlılığı (issue #28)", () => {
   const root = process.cwd();
+  const rootPkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   const pkg = JSON.parse(readFileSync(join(root, "desktop", "package.json"), "utf8"));
+  const desktopLock = JSON.parse(readFileSync(join(root, "desktop", "package-lock.json"), "utf8"));
   const gradle = readFileSync(join(root, "android", "app", "build.gradle"), "utf8");
   const settings = readFileSync(join(root, "src", "app", "app-version.js"), "utf8");
 
@@ -18,6 +19,15 @@ describe("sürüm tek kaynak tutarlılığı (issue #28)", () => {
 
   it("desktop/package.json geçerli bir semver taşır", () => {
     expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+
+  it("workspace and desktop versions match", () => {
+    expect(rootPkg.version).toBe(pkg.version);
+  });
+
+  it("desktop npm lockfile matches the package manifest", () => {
+    expect(desktopLock.version).toBe(pkg.version);
+    expect(desktopLock.packages[""].version).toBe(pkg.version);
   });
 
   it(`android versionName eşit: ${pkg.version}`, () => {
