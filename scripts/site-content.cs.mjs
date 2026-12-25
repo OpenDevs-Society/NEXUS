@@ -46,7 +46,7 @@ export const cs = {
     "trust": [
       "Zdarma, neomezený počet zařízení",
       "Ovládání nevyžaduje cloud",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const cs = {
           "100% soukromí: žádné sledování ani sbírání dat"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

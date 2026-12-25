@@ -1,7 +1,10 @@
 # CSP Migration (`unsafe-inline` Borcu)
 
-Durum: 2026-12-25. Hedef: hiçbir sayfada `script-src 'unsafe-inline'` kalmamak.
-`style-src 'unsafe-inline'` şimdilik sürüyor (satır içi style öznitelikleri yaygın).
+Durum: 2026-12-25. Tüm uygulama ekranlarında `script-src 'unsafe-inline'` kaldırıldı.
+`style-src 'unsafe-inline'` hâlâ gereklidir: 66 ekranın kaynak HTML'inde toplam
+109 `style=` özniteliği vardır; JavaScript'in `.style` ile oluşturduğu dinamik stiller
+bu sayıya dâhil değildir. Stil politikasını kaldırmak, bu statik ve dinamik stiller
+önce sınıf/harici CSS kurallarına taşınmadan güvenli değildir.
 
 ## Tamamlanan sayfalar (sıkı script-src)
 
@@ -76,3 +79,8 @@ Durum: 2026-12-25. Hedef: hiçbir sayfada `script-src 'unsafe-inline'` kalmamak.
 
 Son kaynak taramasında gevşek `script-src` kullanan uygulama ekranı kalmadı. Paylaşılan cihaz kartları, senaryo kartları, sayfa gezinmesi ve dinamik görsel fallback'leri de tarandı; inline handler gerektiren kalan bir ekran yok.
 Tam yerel denetimde tüm `nexus-*.html` sayfaları `script-src` içindeki `unsafe-inline` ve satır içi olay özniteliklerine karşı tarandı. 1.072 tam arayüz ölçümünde CSP, konsol veya sayfa hatası kaydı çıkmadı; bkz. [docs/QA.md](QA.md).
+
+Kalan iş yalnızca sayı azaltmak değildir: dinamik renk, yükseklik, konum ve görünürlük değerlerini
+durum sınıflarına veya harici stil kurallarına taşımak gerekir. 109 statik özniteliği ve
+`element.style` yazımlarını envanterleyip parça parça taşımadan önce `style-src` politikasını
+sıkılaştırmayın. Yeni kaynak denetimi: 2026-12-25, `src/app/nexus-*.html`.

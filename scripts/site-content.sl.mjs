@@ -46,7 +46,7 @@ export const sl = {
     "trust": [
       "Brezplačno, neomejeno število naprav",
       "Za nadzor ni potreben oblak",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sl = {
           "100 % zasebno: brez sledenja, brez zbiranja podatkov"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

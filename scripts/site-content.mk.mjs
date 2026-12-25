@@ -46,7 +46,7 @@ export const mk = {
     "trust": [
       "Бесплатни, неограничени уреди",
       "Не е потребен облак за контрола",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const mk = {
           "100% приватно: без следење, без собирање податоци"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

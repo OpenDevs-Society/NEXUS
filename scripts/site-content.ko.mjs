@@ -46,7 +46,7 @@ export const ko = {
     "trust": [
       "무료, 기기 수 무제한",
       "제어에 클라우드가 필요 없음",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ko = {
           "100% 프라이버시: 추적 없음, 데이터 수집 없음"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

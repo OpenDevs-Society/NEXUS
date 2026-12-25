@@ -30,7 +30,7 @@ export const tr = {
     trust: [
       "Ücretsiz, sınırsız cihaz",
       "Kontrol için internet şart değil",
-      "Windows · Linux · Android",
+      "Windows · macOS · Linux · Android",
     ],
   },
   features: {
@@ -129,7 +129,7 @@ export const tr = {
           "Odaların ve cihazların tüm ekranlarında aynı",
           "Reklam yok, bilgilerin satılmaz",
         ],
-        cta: { label: "Windows · Linux · Android", href: "#downloads" },
+        cta: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
       },
       {
         name: "NEXUS+",

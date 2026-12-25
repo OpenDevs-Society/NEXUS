@@ -46,7 +46,7 @@ export const ca = {
     "trust": [
       "Gratuït, dispositius il·limitats",
       "Cap núvol necessari per al control",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ca = {
           "100% privat: sense seguiment ni recollida de dades"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

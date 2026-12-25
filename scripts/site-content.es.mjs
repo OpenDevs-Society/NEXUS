@@ -46,7 +46,7 @@ export const es = {
     "trust": [
       "Dispositivos ilimitados y gratuitos",
       "No se requiere la nube para el control",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const es = {
           "100% privado: sin seguimiento, sin recolección de datos"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

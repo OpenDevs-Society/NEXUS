@@ -1,8 +1,8 @@
 # NEXUS public beta konumlandırma ve yayın planı
 
-Son güncelleme: 2026-12-19. `v1.0.62` **“NEXUS 1.0.62 — Direct Public Beta” olarak yayınlanmıştır** (tam sürüm — `releases/latest` artık v1.0.62; site indirme linkleri ve masaüstü auto-updater bu sürüme çözülür). Tanıtım sitesi **deploy edilmiştir**: sürüm rozeti v1.0.62, indirme linkleri 1.0.62 asset’lerine gider, macOS DMG chip’i doğrudan kurucuya bağlanır, iOS uygulaması iddiası kaldırılmıştır. Topluluk paylaşımı veya Store başvurusu yapılmamıştır.
+Son güncelleme: 2026-12-25. Güncel herkese açık sürüm **v1.0.76**; Windows, Linux x64/ARM64, Android ve macOS paketleri yayımlandı. Site dağıtımı ve canlı indirme bağlantıları doğrulandı. Microsoft Store ayrı bir kanaldır; GitHub sürümü onun paketini güncellemez. Aşağıdaki v1.0.62 kontrolleri ve 19 Aralık indirme sayıları tarihsel kayıttır; güncel kanıt için [QA](QA.md) ve [Roadmap](../ROADMAP.md) belgelerine bakın.
 
-## Karar
+## İlk yayın kararı (2026-12-19)
 
 Kullanıcı bulmayı yayın için ön şart yapmayalım. Önce **dürüst bir direct public beta** yayınlayıp cihaz bazlı test çağrısını dağıtalım. Microsoft Store/Google Play/App Store başvurusu ve geniş çaplı launch ise gerçek kurulum, cihaz raporu ve aktivasyon kanıtı sonrasında gelsin.
 
@@ -61,17 +61,15 @@ Uygulama için hesap gerektiğini gizlemeyelim. Hesap/cloud sync ile cihaz komut
 - **Secondary CTA:** `Test it with my device`
 - **Trust lines:** `Core local control is free` · `Account required` · `Public hardware reports`
 
-Bu metinler henüz `scripts/site-content.*` dosyalarına uygulanmamıştır. Diğer dillere yaymadan önce İngilizce ve Türkçe kaynak metin birlikte gözden geçirilmelidir.
+Yukarıdaki hero metinleri taslaktır; canlı site kopyasının birebir dökümü değildir. Site içeriği `scripts/site-content.*.mjs` dosyalarındadır.
 
-## Yayın öncesi düzeltilmesi gereken iddialar
+## Açık metin incelemesi
 
-| Yer                                        | Sorun                                                                                                                 | Yapılacak iş                                                                           |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `docs/FAQ.md`                              | “Hesapsız çalışır” diyor; `src/app/auth.js` ise preview dışında auth guard uyguluyor. Site “hesap gerekli” diyor.     | FAQ bu paketle kaynak davranışa göre düzeltilir.                                       |
-| `scripts/site-content.en.mjs` ve `.tr.mjs` | Açıklamada iOS geçiyor; release’da iOS asset’i yok. macOS asset’leri var fakat download kartları macOS’u göstermiyor. | Platform listesini gerçek asset ve kurulum kanıtına göre hizala.                       |
-| Aynı site metinleri                        | “Dakikalar içinde bağlan”, “tüm otomasyonlar internet kesilse de çalışır” gibi ölçülmemiş genellemeler var.           | Desteklenen LAN komutlarıyla sınırla; kurulum süresini gerçek kullanıcıyla ölç.        |
-| `docs/STORE-LISTING.md`                    | “Zero latency”, “sub-millisecond”, “100% offline”, mutlak gizlilik ve bazı platform iddiaları var.                    | Bu taslak olduğu gibi Store’a gönderilmemeli; kanıtlanan ifadelerle yeniden yazılmalı. |
-| `docs/OSS-LAUNCH-PLAN.md`                  | Repo hâlâ private gibi duran eski durum notları var.                                                                  | Tarihi plan olarak işaretle; güncel gate için bu belgeyi kullan.                       |
+| Yer | Bulgular ve sonraki adım |
+| --- | --- |
+| `README.md`, `docs/FAQ.md`, `docs/translations/` | Hesap zorunluluğu ve donanım doğrulama sınırları belgelerde açıkça belirtiliyor; Türkçe README/SSS eklendi. Yerelleştirilmiş hukuki ve pazarlama metinlerinin ana dili konuşan kişilerce incelenmesi açık. |
+| `scripts/site-content.*.mjs` | Tüm platform etiketlerine yayımlı macOS seçeneği eklendi. Çevrimdışı kullanım cevabı hava durumu gibi internet gerektiren otomasyonları ayırmalı; 68 dildeki metin ve site FAQ hesabı açıkça belirtme ihtiyacı native review bekliyor. |
+| `docs/STORE-LISTING.md` | Taslakta “zero latency”, “sub-millisecond”, “100% offline” ve mutlak gizlilik gibi kanıtlanamayan iddialar var. Mağaza metni bu ifadelerle gönderilmemeli; her platform için gerçek kurulum ve kullanım kanıtı sonrasında gözden geçirilmeli. |
 
 ## Demo senaryosu — yalnızca gerçek cihazla
 

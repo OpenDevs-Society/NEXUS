@@ -46,7 +46,7 @@ export const ne = {
     "trust": [
       "निःशुल्क, असीमित डिभाइस",
       "नियन्त्रणका लागि क्लाउड आवश्यक छैन",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ne = {
           "१००% निजी: कुनै ट्र्याकिङ छैन, डेटा संकलन छैन"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

@@ -46,7 +46,7 @@ export const ml = {
     "trust": [
       "സൗജന്യം, പരിധിയില്ലാത്ത ഉപകരണങ്ങൾ",
       "നിയന്ത്രണത്തിന് ക്ലൗഡ് ആവശ്യമില്ല",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ml = {
           "100% സ്വകാര്യം: ട്രാക്കിംഗ് ഇല്ല, ഡാറ്റ ശേഖരണം ഇല്ല"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

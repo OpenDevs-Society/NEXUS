@@ -46,7 +46,7 @@ export const ru = {
     "trust": [
       "Бесплатно, устройства без ограничений",
       "Для управления облако не нужно",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ru = {
           "100% приватно: никакого отслеживания и сбора данных"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

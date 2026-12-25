@@ -46,7 +46,7 @@ export const zu = {
     "trust": [
       "Amadivayisi amasha, angenamkhawulo",
       "Akudingi ifu ukulawula",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const zu = {
           "100% yangasese: akukho ukulandela, akukho ukuqoqa idatha"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

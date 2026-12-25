@@ -1,5 +1,7 @@
 # FAQ / SSS
 
+> Languages: [English](FAQ.md) · [Türkçe](translations/FAQ.tr.md)
+
 ## Is NEXUS really free?
 
 Yes. The apps and local device control are free. Supported direct connectors do not require a hub or vendor cloud;

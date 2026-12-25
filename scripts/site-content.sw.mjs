@@ -46,7 +46,7 @@ export const sw = {
     "trust": [
       "Bure, vifaa bila kikomo",
       "Hakuna wingu linalohitajika kwa udhibiti",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sw = {
           "Faragha 100%: hakuna ufuatiliaji, hakuna ukusanyaji wa data"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

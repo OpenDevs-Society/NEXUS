@@ -46,7 +46,7 @@ export const am = {
     "trust": [
       "ነፃ፣ ያልተገደበ መሣሪያዎች",
       "ለቁጥጥር ደመና አያስፈልግም",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const am = {
           "100% ግላዊ፦ ክትትል የለም፣ የውሂብ ማሰባሰብ የለም"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

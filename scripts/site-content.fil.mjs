@@ -46,7 +46,7 @@ export const fil = {
     "trust": [
       "Libre, walang limitasyong mga aparato",
       "Hindi kailangan ang cloud para sa kontrol",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const fil = {
           "100% pribado: walang pagsubaybay, walang pagkuha ng data"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

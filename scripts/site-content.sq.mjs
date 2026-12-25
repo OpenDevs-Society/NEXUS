@@ -46,7 +46,7 @@ export const sq = {
     "trust": [
       "Pajisje falas, të pakufizuara",
       "Për kontroll nuk kërkohet cloud",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sq = {
           "100% privat: pa ndjekje, pa mbledhje të të dhënave"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

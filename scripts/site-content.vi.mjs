@@ -46,7 +46,7 @@ export const vi = {
     "trust": [
       "Miễn phí, không giới hạn thiết bị",
       "Điều khiển không cần đám mây",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const vi = {
           "Riêng tư 100%: không theo dõi, không thu thập dữ liệu"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

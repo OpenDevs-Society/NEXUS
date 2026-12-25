@@ -65,15 +65,23 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   eight viewport profiles**. The summary reports zero findings; a direct report
   count also found zero page errors, console errors, failed requests, clipping,
   broken images, overlap, horizontal overflow or undersized touch targets.
+- RTL layout audit: **610 measurements for each of Arabic, Persian, Hebrew and
+  Urdu (2,440 total)** across 66 pages and five viewport profiles. The direction
+  and HTML language checks passed for Arabic, Persian and Hebrew. Urdu's first
+  full sweep had one 20-second timeout on the offline desktop sleep-prep page;
+  its focused four-state desktop rerun passed with zero findings. This checks
+  automated layout and language metadata, not native-speaker review or assistive
+  technology use.
 - The focused Settings and Notifications audit passed **20/20 phone measurements**
   at 320 px and 390 px. The audit now waits for local fonts before recording requests,
   avoiding a false `ERR_ABORTED` when a redirected page closes during font loading.
 - CSP source scan: every `nexus-*.html` page has no `unsafe-inline` in
   `script-src` and no inline event attributes. `docs/CSP-MIGRATION.md` records
   the screen-by-screen extraction and service-worker copies.
-- `pnpm verify:family-db` could not run: Docker Desktop's Linux engine pipe was
-  unavailable. Its PostgreSQL migration, rollback and ownership-transfer checks
-  remain unverified on this machine.
+- `pnpm verify:family-db`: passed in an isolated, network-disabled PostgreSQL 16
+  container. Migration rollback/repeat, grants, two-account visibility, invite,
+  AI quota, revocation, ownership and removal checks passed. This does not verify
+  hosted Supabase behavior, payment or cron jobs.
 
 ## Release artifacts (2026-12-25)
 
@@ -101,13 +109,15 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   its expected unauthenticated 401. Windows and macOS packages are unsigned, and
   macOS notarization was skipped. Microsoft Store is a separate channel and this
   release did not replace its package.
-- Android update path: on a separate clean Android 36 AVD, the local signed 1.0.62
-  baseline installed, then 1.0.75 installed over it with `adb install -r`. The
-  package data directory stayed the same, MainActivity resumed and logcat had no
-  fatal app error. A pre-existing 1.0.74 AVD copy was debuggable and used a different
-  signer; Android correctly rejected a release-over-debug update without changing it.
-  No 1.0.76 install or upgrade was attempted on an AVD or physical phone. Physical-phone
-  install and upgrade remain untested.
+- Android update path: on a separate clean Android 36 AVD, the exact public signed
+  1.0.75 APK installed and launched, then the exact public 1.0.76 APK installed over
+  it with `adb install -r`. Version codes advanced from 10075 to 10076; both APKs
+  had the same signing certificate. The UID and package data directory stayed the
+  same, MainActivity resumed and logcat had no fatal app error. This confirms the
+  package-level in-place upgrade path; it did not assert the contents of a signed-in
+  user's settings or device data. Physical-phone install, upgrade and rollback remain
+  untested. A separate attempt to update a debuggable 1.0.74 AVD copy was correctly
+  rejected because it had a different signer.
 
 ## Family release prerequisites
 
@@ -126,7 +136,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 164 files / **2906/2906** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 164 files / **2907/2907** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |
@@ -183,10 +193,9 @@ Recorded 2026-10-29 against the current `www/` mirror:
   7. `setCharacteristics {"aid.bri": 40}` ▶ log `{brightness: 40}` ✅
   8. Outlet `On:=true` ▶ log `{switch: true}` ✅
      Verdict line: `KİT-E2E: TAMAM` (scratch log database under gitignored
-     `.audit-shots/kit-e2e/`). Same flow the i18n suite tests app-side surfaces:
-     suite total after this release is 1089/1089; i18n static coverage 657/657
-     (100%). Honest boundary: nothing here claims a real iPhone completed the
-     pairing — that is the human step below.
+     `.audit-shots/kit-e2e/`). This is protocol testing on the local machine;
+     it does not claim that a real iPhone completed pairing. That remains the
+     human step below.
 
 ## Requires a human (cannot be faked — house rule number 1)
 
@@ -199,9 +208,10 @@ Recorded 2026-10-29 against the current `www/` mirror:
   `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`, set _variable_
   `MACOS_SIGN=true` and rebuild a `v*` tag. The unsigned build remains the
   default until then.
-- **Third app language**: `lang-en.js` is a full overlay (~2.9k keys) behind a
-  100%-coverage gate; a third language needs committed translations, not a
-  partial skeleton (the gate would fail it — by design).
+- **Native-language and accessibility review**: Arabic, Persian, Hebrew and Urdu
+  now pass automated RTL layout and metadata checks. A fluent speaker still needs
+  to inspect real screens at different text sizes, and screen-reader use remains
+  unverified. See the limits recorded above and in issue #260/#259.
 - **HomeKit: real iPhone/iPad pairing**: the bridge follows HomeKit
   `pairSetup` correctly (proven by `hap-controller` on the same machine), but
   an actual Apple Home pairing (device adds NEXUS bridge, real device flips

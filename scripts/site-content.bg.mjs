@@ -46,7 +46,7 @@ export const bg = {
     "trust": [
       "Безплатни, неограничени устройства",
       "Не е необходим облак за управление",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const bg = {
           "100% поверително: без проследяване, без събиране на данни"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

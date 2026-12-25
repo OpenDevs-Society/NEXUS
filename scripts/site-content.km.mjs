@@ -46,7 +46,7 @@ export const km = {
     "trust": [
       "ឧបករណ៍ឥតគិតថ្លៃ និងគ្មានកំណត់",
       "មិនចាំបាច់ប្រើពពកសម្រាប់ការគ្រប់គ្រង",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const km = {
           "ឯកជន ១០០%៖ គ្មានការតាមដាន, គ្មានការប្រមូលទិន្នន័យ"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

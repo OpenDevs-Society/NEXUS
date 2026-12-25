@@ -46,7 +46,7 @@ export const si = {
     "trust": [
       "නොමිලේ, සීමා රහිත උපාංග",
       "පාලනයට cloud අවශ්‍ය නැත",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const si = {
           "100% පෞද්ගලික: ලුහුබැඳීමක් නැත, දත්ත එකතු කිරීමක් නැත"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

@@ -46,7 +46,7 @@ export const lt = {
     "trust": [
       "Nemokamai, neribotas įrenginių skaičius",
       "Valdymui debesies nereikia",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const lt = {
           "100 % privatu: jokio sekimo, jokio duomenų rinkimo"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

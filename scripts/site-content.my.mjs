@@ -46,7 +46,7 @@ export const my = {
     "trust": [
       "အခမဲ့၊ အကန့်အသတ်မရှိ device များ",
       "ထိန်းချုပ်မှုအတွက် ကလောင်လိုအပ်မှုမရှိ",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const my = {
           "တ百分ရာ ကိုယ်ပိုင်: လိုက်သရောက်ခြင်းမရှိ၊ ဒေတာ စုဆောင်းခြင်းမရှိ"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

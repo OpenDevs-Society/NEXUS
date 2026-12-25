@@ -46,7 +46,7 @@ export const ptBR = {
     "trust": [
       "Grátis, dispositivos ilimitados",
       "Sem nuvem para controlar",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ptBR = {
           "100% privado: sem rastreamento, sem coleta de dados"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

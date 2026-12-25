@@ -46,7 +46,7 @@ export const lv = {
     "trust": [
       "Bez maksas, neierobežots ierīču skaits",
       "Vadībai mākonis nav vajadzīgs",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const lv = {
           "100% privāti: bez izsekošanas, bez datu vākšanas"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

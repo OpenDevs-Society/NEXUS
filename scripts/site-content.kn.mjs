@@ -46,7 +46,7 @@ export const kn = {
     "trust": [
       "ಉಚಿತ, ಅಸೀಮಿತ ಸಾಧನಗಳು",
       "ನಿಯಂತ್ರಣಕ್ಕೆ ಕ್ಲೌಡ್ ಅಗತ್ಯವಿಲ್ಲ",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {

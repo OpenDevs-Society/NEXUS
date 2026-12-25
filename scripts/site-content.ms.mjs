@@ -46,7 +46,7 @@ export const ms = {
     "trust": [
       "Percuma, tiada had peranti",
       "Tiada awan diperlukan untuk kawalan",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ms = {
           "100% peribadi: tiada penjejakan, tiada pengumpulan data"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

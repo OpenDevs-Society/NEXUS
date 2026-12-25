@@ -46,7 +46,7 @@ export const hi = {
     "trust": [
       "मुफ़्त, असीमित डिवाइस",
       "नियंत्रण के लिए क्लाउड की ज़रूरत नहीं",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const hi = {
           "100% निजी: कोई ट्रैकिंग नहीं, कोई डेटा संग्रह नहीं"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

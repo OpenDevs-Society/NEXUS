@@ -7,6 +7,7 @@
 //   node scripts/ui-audit.mjs                → tam tarama (fresh + cihazlı durum)
 //   node scripts/ui-audit.mjs --only=home,smart
 //   node scripts/ui-audit.mjs --profiles=phone,desktop
+//   node scripts/ui-audit.mjs --language=ar   → dil/yön kontrolü
 //   node scripts/ui-audit.mjs --no-shots     → yalnızca metrik
 import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
@@ -24,6 +25,10 @@ const OUT = join(ROOT, `.shot-ui-audit-${SERVE_DIR}`);
 const PORT = 4823;
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
 const NO_SHOTS = process.argv.includes("--no-shots");
+const LANGUAGE = arg("language") || "tr";
+if (!/^[a-z]{2}(?:-[A-Za-z]{2})?$/.test(LANGUAGE)) {
+  throw new Error(`Geçersiz --language değeri: ${LANGUAGE}`);
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
@@ -179,6 +184,8 @@ const MEASURE = () => {
   const out = {
     title: document.title,
     htmlClass: root.className,
+    htmlLang: root.lang,
+    dir: root.dir,
     nxPage: root.getAttribute("data-nx-page"),
     isDesk: root.classList.contains("nx-desk"),
     isTab: root.classList.contains("nx-tab"),
@@ -464,11 +471,11 @@ for (const pk of profileKeys) {
     ctx.setDefaultTimeout(15000);
     if (st.offline) await ctx.route(/^https?:\/\/(?!(?:127\.0\.0\.1|localhost|192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.))/, (r) => r.abort());
     await ctx.addInitScript(
-      ([user, seeded, devices, dark, bridge, offline]) => {
+      ([user, seeded, devices, dark, bridge, offline, language]) => {
         try {
           if (offline) Object.defineProperty(navigator, "onLine", { configurable: true, get: () => false });
           localStorage.setItem("nexusCurrentUser", user);
-          localStorage.setItem("nexusLanguage", "tr");
+          localStorage.setItem("nexusLanguage", language);
           localStorage.setItem("nexusLanguageManual", "1");
           localStorage.setItem(`${user}_nexusThemeSystem`, "false");
           localStorage.setItem(`${user}_nexusDarkMode`, dark ? "true" : "false");
@@ -480,7 +487,7 @@ for (const pk of profileKeys) {
           }
         } catch (e) {}
       },
-      [QA_USER, sk !== "fresh", SEEDED_DEVICES, !!st.dark, !!prof.desktopBridge, !!st.offline],
+      [QA_USER, sk !== "fresh", SEEDED_DEVICES, !!st.dark, !!prof.desktopBridge, !!st.offline, LANGUAGE],
     );
     contexts[`${pk}|${sk}`] = ctx;
   }
@@ -516,7 +523,7 @@ async function runJob(job) {
   });
   pg.on("response", (r) => { if (r.status() >= 400 && r.url().includes("127.0.0.1")) failedReqs.push(`${r.url().replace(`http://127.0.0.1:${PORT}/`, "")} → HTTP ${r.status()}`); });
 
-  const rec = { page, profile: pk, state: sk, url: `http://127.0.0.1:${PORT}/${page}` };
+  const rec = { page, profile: pk, state: sk, language: LANGUAGE, url: `http://127.0.0.1:${PORT}/${page}` };
   try {
     const resp = await pg.goto(rec.url, { waitUntil: "domcontentloaded", timeout: 20000 });
     rec.httpStatus = resp?.status();
@@ -557,12 +564,16 @@ const anonResults = [];
 for (const pk of ["phone_xs", "phone", "phone_land", "desktop"]) {
   const ctx = await browser.newContext({ ...PROFILES[pk] });
   ctx.setDefaultTimeout(15000);
+  await ctx.addInitScript((language) => {
+    localStorage.setItem("nexusLanguage", language);
+    localStorage.setItem("nexusLanguageManual", "1");
+  }, LANGUAGE);
   for (const page of [...PUBLIC_PAGES].filter((p) => pages.includes(p))) {
     const pg = await ctx.newPage();
     const ce = [], pe = [];
     pg.on("console", (m) => { if (m.type() === "error") ce.push(m.text().slice(0, 200)); });
     pg.on("pageerror", (e) => pe.push(String(e.message).slice(0, 200)));
-    const rec = { page, profile: pk, state: "anonim", url: `http://127.0.0.1:${PORT}/${page}` };
+    const rec = { page, profile: pk, state: "anonim", language: LANGUAGE, url: `http://127.0.0.1:${PORT}/${page}` };
     try {
       await pg.goto(rec.url, { waitUntil: "domcontentloaded", timeout: 20000 });
       await pg.waitForTimeout(1600);
@@ -583,5 +594,5 @@ await browser.close();
 server.close();
 
 await writeFile(join(OUT, "report.json"), JSON.stringify(results, null, 1));
-console.log(`\nTAMAM: ${results.length} ölçüm → ${join(OUT, "report.json")}`);
+console.log(`\nTAMAM: ${results.length} ölçüm · dil ${LANGUAGE} → ${join(OUT, "report.json")}`);
 console.log(`Ekran görüntüleri: ${join(OUT, "shots")}`);

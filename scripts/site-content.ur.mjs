@@ -46,7 +46,7 @@ export const ur = {
     "trust": [
       "مفت، آلات کی لامحدود تعداد",
       "کنٹرول کے لیے کلاؤڈ ضروری نہیں",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ur = {
           "100% نجی: نہ ٹریکنگ، نہ ڈیٹا کی کٹائی"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

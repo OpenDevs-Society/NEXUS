@@ -46,7 +46,7 @@ export const is = {
     "trust": [
       "Ókeypis, ótakmörkuð tæki",
       "Engin skýþjónusta nauðsynleg fyrir stýringu",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const is = {
           "100% einkamál: engin rekjanleiki, engin gagnasöfnun"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

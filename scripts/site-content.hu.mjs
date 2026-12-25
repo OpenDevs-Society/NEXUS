@@ -46,7 +46,7 @@ export const hu = {
     "trust": [
       "Ingyenes, korlátlan számú eszköz",
       "A vezérléshez nincs szükség felhőre",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const hu = {
           "100%-ban privát: nincs követés, nincs adatgyűjtés"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

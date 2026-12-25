@@ -46,7 +46,7 @@ export const sv = {
     "trust": [
       "Gratis, obegränsat antal enheter",
       "Ingen molntjänst krävs för styrning",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sv = {
           "100 % privat: ingen spårning, ingen datainsamling"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

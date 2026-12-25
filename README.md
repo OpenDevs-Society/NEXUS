@@ -14,6 +14,7 @@ vendor cloud, no subscription required (a free NEXUS account is). Windows · Lin
 ### Other languages
 
 - [Polski](docs/translations/README.pl.md) ([FAQ](docs/translations/FAQ.pl.md))
+- [Türkçe](docs/translations/README.tr.md) ([SSS](docs/translations/FAQ.tr.md))
 
 <p align="center">
   <img src="docs/store/screenshots/en/01-home.png" width="420" alt="Home screen on desktop with devices and their live state"/>
@@ -81,7 +82,7 @@ src/app (single source)                generated copies — never edit by hand
 ├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions + migrations (accounts, billing webhooks, invites)
 ├─ scripts/        build/verify tooling (measure-layout, verify-site, site-*, legal-pdf…)
-├─ packages/       unit-tested modules (vitest: 2724 tests) — mirror & hygiene guards included
+├─ packages/       unit-tested modules (vitest: 2,907 tests) — mirror & hygiene guards included
 └─ desktop/        Electron main/preload (tray mode, auto-update, automation worker)
 ```
 
@@ -103,7 +104,7 @@ pnpm test                              # full suite (unit + guard tests)
 node scripts/sync-www.mjs              # root → www
 node desktop/scripts/prepare-app.cjs   # → desktop/app
 npx cap sync android                   # → android (rebuild APK for release)
-npm run audit:ui                       # 66 screens × 4 device profiles audit
+npm run audit:ui                       # 66 screens × 8 viewport profiles audit
 npm run audit:i18n:coverage            # translation coverage gate
 ```
 

@@ -46,7 +46,7 @@ export const zh_Hans = {
     "trust": [
       "免费，无限制设备",
       "控制无需云端",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const zh_Hans = {
           "100% 私密：无追踪，无数据收集"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

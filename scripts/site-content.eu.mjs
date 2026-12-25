@@ -46,7 +46,7 @@ export const eu = {
     "trust": [
       "Doakoa, gailu mugagabeak",
       "Kontrolerako ez da hodeirik behar",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const eu = {
           "% 100 pribatua: jarraipenik eta datu-bilketarik ez"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

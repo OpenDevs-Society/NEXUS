@@ -46,7 +46,7 @@ export const gl = {
     "trust": [
       "Gratis, dispositivos ilimitados",
       "Non necesita a nube para o control",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const gl = {
           "100 % privado: sen rastrexo, sen recollida de datos"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

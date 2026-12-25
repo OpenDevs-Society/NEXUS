@@ -46,7 +46,7 @@ export const uk = {
     "trust": [
       "Безкоштовно, без обмежень кількості пристроїв",
       "Для керування хмара не потрібна",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const uk = {
           "100% приватно: без стеження та збору даних"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

@@ -46,7 +46,7 @@ export const ja = {
     "trust": [
       "無料で無制限のデバイス対応",
       "制御にクラウドは不要",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ja = {
           "100% プライベート：追跡なし、データ収集なし"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

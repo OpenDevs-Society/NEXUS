@@ -46,7 +46,7 @@ export const id = {
     "trust": [
       "Gratis, perangkat tanpa batas",
       "Tidak perlu cloud untuk kendali",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const id = {
           "100% privat: tanpa pelacakan, tanpa pengumpulan data"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

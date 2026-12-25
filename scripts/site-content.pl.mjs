@@ -46,7 +46,7 @@ export const pl = {
     "trust": [
       "Bezpłatne, nieograniczone urządzenia",
       "Do kontroli nie jest potrzebna chmura",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const pl = {
           "100% prywatne: brak śledzenia, brak zbierania danych"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

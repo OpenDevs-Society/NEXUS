@@ -46,7 +46,7 @@ export const mn = {
     "trust": [
       "Үнэгүй, хязгааргүй тооны төхөөрөмж",
       "Удирдахад үүл шаардлагагүй",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const mn = {
           "100% нууц: хяналт байхгүй, дата цуглуулалт байхгүй"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

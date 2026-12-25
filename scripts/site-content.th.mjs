@@ -46,7 +46,7 @@ export const th = {
     "trust": [
       "อุปกรณ์ไม่จำกัด ฟรี",
       "ไม่ต้องใช้คลาวด์ในการควบคุม",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const th = {
           "ความเป็นส่วนตัว 100%: ไม่มีการติดตาม, ไม่มีการเก็บข้อมูล"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

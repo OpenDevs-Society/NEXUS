@@ -46,7 +46,7 @@ export const af = {
     "trust": [
       "Gratis, onbeperkte toestelle",
       "Geen wolk nodig vir beheer nie",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const af = {
           "100% privaat: geen opsporing, geen data-insameling nie"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

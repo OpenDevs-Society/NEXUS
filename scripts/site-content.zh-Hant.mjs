@@ -46,7 +46,7 @@ export const zh_Hant = {
     "trust": [
       "免費，設備無限",
       "控制不需要雲端",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const zh_Hant = {
           "100% 私密：無追蹤，無資料收集"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

@@ -46,7 +46,7 @@ export const fa = {
     "trust": [
       "رایگان، با دستگاه‌های نامحدود",
       "برای کنترل نیازی به فضای ابری نیست",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const fa = {
           "۱۰۰٪ خصوصی: بدون ردیابی و بدون جمع‌آوری داده"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

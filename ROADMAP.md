@@ -35,22 +35,25 @@ for each external test. A simulator result covers only the simulated path.
 
 ## Release qualification (2026-12-25)
 
-The automated code pass has no known open layout, CSP or translation defects: **2,907
-tests pass**, all **1,072 full UI measurements** have zero findings, and the live English
-sweep reports zero untranslated Turkish strings across 132 screen-profile opens. All
-1,414 source UI strings have dictionary entries. The 320 px card picker keeps its
-translated category labels on one line in Turkish, German and Spanish.
+The automated code pass has **2,907 passing tests**, **1,072 full UI measurements with
+zero findings**, and a live English sweep with zero untranslated Turkish strings across
+132 screen-profile opens. All 1,414 source UI strings have dictionary entries. The
+320 px card picker keeps its translated category labels on one line in Turkish, German
+and Spanish. Four automated RTL sweeps add 2,440 measurements across Arabic, Persian,
+Hebrew and Urdu; the Urdu timeout was clean on a focused rerun. Native-speaker review
+and screen-reader use remain open.
 
 Version **1.0.76 is published** at [the public release page](https://github.com/Enard52/nexus-releases/releases/tag/v1.0.76). Windows, Linux x64 and ARM64, Android, and macOS release jobs passed. CI, UI states, CodeQL, site deployment and the post-release smoke check passed. The public manifests report 1.0.76; all ten published package SHA-256 entries match GitHub's asset digests, and the Windows manifest size matches its installer. Windows and macOS packages are unsigned; macOS notarization was skipped. The Microsoft Store is a separate channel and this GitHub release does not update its package. Detailed evidence and limits are in [QA](docs/QA.md).
 
 Release publication does not close the external qualification work in priorities 2–6. A
-clean Android 36 emulator passed an in-place update from the local signed 1.0.62 baseline
-to 1.0.75; version 1.0.76 has not been installed on a real phone or the available 1.0.74
-test AVD. Real-device LAN control and HomeKit pairing, staging payment and database
-checks, closed-app push, macOS signing/notarization and iOS/Xcode testing remain open.
-The isolated Family database migration run could not start because Docker Desktop's
-Linux engine was unavailable. Record these results before calling every platform and
-service fully qualified.
+clean Android 36 emulator passed an in-place update from the public signed 1.0.75 APK to
+1.0.76; the package UID and data directory stayed the same. This did not assert the
+contents of a signed-in user's data, and a physical phone still needs testing. The
+isolated Family database migration checks now pass in a local PostgreSQL 16 container;
+hosted Supabase, payment and cron behavior remain unverified. Real-device LAN control and
+HomeKit pairing, closed-app push, macOS signing/notarization and iOS/Xcode testing remain
+open. Automated RTL layout checks covered Arabic, Persian, Hebrew and Urdu; native-speaker
+visual review and screen-reader use remain open. See [QA](docs/QA.md) for exact evidence.
 
 ## Done
 
@@ -68,6 +71,7 @@ service fully qualified.
 - Automated checks on every change: typecheck, unit and integration tests, format, dependency audit, secret scan, UI states and
   accessibility checks
 - Dedicated tablet / iPad layouts, desktop & tablet category filter tabs, isolated interactive Demo Home preview, and updated 68-language marketing site
+- Turkish README and FAQ translations at [docs/translations](docs/translations/README.tr.md)
 - Release checksums (SHA-256) for every platform; build provenance for Android
 
 ## Built, waiting for real-world testing

@@ -46,7 +46,7 @@ export const ka = {
     "trust": [
       "უფასო, შეუზღუდავი მოწყობილობები",
       "კონტროლისთვის ღრუბელი საჭირო არ არის",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ka = {
           "100% პირადი: არანაირი კონტროლი, არანაირი მონაცემების შეგროვება"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

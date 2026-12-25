@@ -46,7 +46,7 @@ export const sr = {
     "trust": [
       "Бесплатно, неограничен број уређаја",
       "Облак није потребан за управљање",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sr = {
           "100% приватно: без праћења и без прикупљања података"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

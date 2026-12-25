@@ -46,7 +46,7 @@ export const fi = {
     "trust": [
       "Ilmaiset, rajattomat laitteet",
       "Hallintaan ei tarvita pilveä",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const fi = {
           "100 % yksityinen: ei seurantaa, ei tietojen keruuta"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

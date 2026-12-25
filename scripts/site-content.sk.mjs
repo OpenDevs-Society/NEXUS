@@ -46,7 +46,7 @@ export const sk = {
     "trust": [
       "Bezplatné, neobmedzené zariadenia",
       "Na ovládanie nie je potrebný žiadny cloud",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sk = {
           "100 % súkromné: bez sledovania, bez zhromažďovania údajov"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

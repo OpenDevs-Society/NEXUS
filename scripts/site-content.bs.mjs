@@ -46,7 +46,7 @@ export const bs = {
     "trust": [
       "Besplatni, neograničeni uređaji",
       "Za kontrolu nije potreban oblak",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const bs = {
           "100% privatno: bez praćenja, bez skupljanja podataka"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

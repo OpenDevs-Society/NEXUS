@@ -46,7 +46,7 @@ export const ga = {
     "trust": [
       "Gléasanna saor in aisce, gan teorainn",
       "Ní gá scamall chun rialú",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ga = {
           "100% príobháideach: gan rianú, gan bailiú sonraí"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

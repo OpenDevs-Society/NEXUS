@@ -46,7 +46,7 @@ export const et = {
     "trust": [
       "Tasuta, piiramatu arv seadmeid",
       "Juhtimiseks pole pilve vaja",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const et = {
           "100% privaatne: ei mingit jälgimist ega andmekogumist"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

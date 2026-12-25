@@ -46,7 +46,7 @@ export const ta = {
     "trust": [
       "இலவசம், வரம்பற்ற சாதனங்கள்",
       "கட்டுப்பாட்டிற்கு கிளவுட் தேவையில்லை",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ta = {
           "100% தனிப்பட்டது: கண்காணிப்பு இல்லை, தரவு சேகரிப்பு இல்லை"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

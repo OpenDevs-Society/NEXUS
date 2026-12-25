@@ -46,7 +46,7 @@ export const he = {
     "trust": [
       "חינם, מכשירים ללא הגבלה",
       "אין צורך בענן לשליטה",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const he = {
           "פרטי ב-100%: בלי מעקב, בלי איסוף נתונים"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

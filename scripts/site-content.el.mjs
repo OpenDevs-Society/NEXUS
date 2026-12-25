@@ -46,7 +46,7 @@ export const el = {
     "trust": [
       "Δωρεάν, απεριόριστες συσκευές",
       "Δεν απαιτείται cloud για έλεγχο",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const el = {
           "100% ιδιωτικό: χωρίς παρακολούθηση, χωρίς συλλογή δεδομένων"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

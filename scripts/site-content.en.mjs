@@ -30,7 +30,7 @@ export const en = {
     trust: [
       "Free, unlimited devices",
       "Controls work without the internet",
-      "Windows · Linux · Android",
+      "Windows · macOS · Linux · Android",
     ],
   },
   features: {
@@ -129,7 +129,7 @@ export const en = {
           "The same rooms and devices on all your screens",
           "No ads, your data is not sold",
         ],
-        cta: { label: "Windows · Linux · Android", href: "#downloads" },
+        cta: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
       },
       {
         name: "NEXUS+",

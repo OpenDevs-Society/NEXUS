@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = `.shot-ui-audit-${process.env.SERVE_DIR || "www"}`;
 const R = JSON.parse(await readFile(join(ROOT, DIR, "report.json"), "utf8"));
+const RTL_LANGS = new Set(["ar", "fa", "he", "ur"]);
 const AUTH_PAGES = ["nexus-login.html", "nexus-register.html", "nexus-forgot-password.html", "nexus-onboarding.html", "index.html"];
 
 const PLABEL = {
@@ -30,7 +31,7 @@ for (const r of R) {
 const buckets = {
   hardError: [], mode: [], overflow: [], navCover: [], headerCover: [], clipped: [],
   brokenAsset: [], icons: [], tinyTarget: [], tinyFont: [], overlap: [], empty: [],
-  jsError: [], netFail: [], redirect: [], cls: [], deskWidth: [],
+  jsError: [], netFail: [], redirect: [], cls: [], deskWidth: [], direction: [],
 };
 const expectedRedirects = [];
 
@@ -40,6 +41,15 @@ for (const r of R) {
   if (isPublicPage && r.state !== "anonim") continue;
   const tag = `${r.page} · ${PLABEL[r.profile]} · ${SLABEL[r.state]}`;
   const m = r.metrics || {};
+  const language = r.language || "tr";
+  const languageBase = language.split("-")[0];
+  const expectedDirection = RTL_LANGS.has(languageBase) ? "rtl" : "ltr";
+  if (m.dir && m.dir !== expectedDirection) {
+    buckets.direction.push(`${tag}: ${language} beklenen ${expectedDirection}, gerçek ${m.dir}`);
+  }
+  if (m.htmlLang && m.htmlLang.split("-")[0] !== languageBase) {
+    buckets.direction.push(`${tag}: html lang=${m.htmlLang}, seçili dil=${language}`);
+  }
   if (r.error) buckets.hardError.push(`${tag}: YÜKLENEMEDİ — ${r.error}`);
   if (r.httpStatus && r.httpStatus !== 200) buckets.hardError.push(`${tag}: HTTP ${r.httpStatus}`);
   if (r.landedOn && r.landedOn !== r.page && !r.error) {
@@ -119,12 +129,14 @@ const TITLES = {
   empty: "N) BOŞ EKRAN",
   cls: "O) YÜKSEK CLS",
   deskWidth: "P) MASAÜSTÜ KABUK SORUNU",
+  direction: "Q) DİL VE YAZI YÖNÜ UYUMSUZLUĞU",
   redirect: "R) BEKLENMEDİK YÖNLENDİRME",
 };
 
 let total = 0;
 const lines = [];
 lines.push(`TOPLAM ÖLÇÜM: ${R.length}  ·  SAYFA: ${byPage.size}`);
+lines.push(`DİLLER: ${[...new Set(R.map((r) => r.language || "tr"))].join(", ")}`);
 lines.push(`PROFİLLER: ${[...new Set(R.map((r) => r.profile))].join(", ")}`);
 lines.push("");
 for (const k of Object.keys(TITLES)) {

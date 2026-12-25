@@ -46,7 +46,7 @@ export const ar = {
     "trust": [
       "مجاني، أجهزة غير محدودة",
       "لا حاجة إلى السحابة للتحكم",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ar = {
           "خصوصية 100%: لا تتبّع ولا جمع للبيانات"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

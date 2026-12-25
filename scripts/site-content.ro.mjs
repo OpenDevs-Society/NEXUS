@@ -46,7 +46,7 @@ export const ro = {
     "trust": [
       "Gratuit, dispozitive nelimitate",
       "Fără cloud pentru control",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ro = {
           "100% privat: fără urmărire, fără colectare de date"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

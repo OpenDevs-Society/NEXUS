@@ -46,7 +46,7 @@ export const nb = {
     "trust": [
       "Gratis, ubegrenset antall enheter",
       "Ingen sky nødvendig for styring",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const nb = {
           "100 % privat: ingen sporing, ingen datainnhøsting"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },

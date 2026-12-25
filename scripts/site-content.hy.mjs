@@ -46,7 +46,7 @@ export const hy = {
     "trust": [
       "Անվճար, անսահմանափակ թվով սարքեր",
       "Կառավարման համար ամպ պարտադիր չէ",
-      "Windows · Linux · Android"
+      "Windows · macOS · Linux · Android"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const hy = {
           "100% գաղտնի. ոչ հետևում, ոչ տվյալների հավաքագրում"
         ],
         "cta": {
-          "label": "Windows · Linux · Android",
+          "label": "Windows · macOS · Linux · Android",
           "href": "#downloads"
         }
       },
