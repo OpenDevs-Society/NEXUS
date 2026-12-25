@@ -81,7 +81,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   (versionCode 10076).
   `pnpm release:mobile` copied the release output to the canonical APK names and
   generated matching SHA-256 files. All three APK copies have hash
-  `9bb93baf59dcc05e60cb5f235bc544c58102e0a77ec71a911936fe0a9e185376`;
+  `41869542d7f6edd64ebae804a68ec43a970de8f9f96769db8690e9dfaf8674df`;
   `apksigner verify` passed, and all 577 packaged web assets match the Android
   shell byte for byte. No physical Android device was connected; the local AVD
   install and in-place upgrade are recorded separately below.
@@ -93,7 +93,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
 - Live health check: the site, AI worker, Supabase health endpoint and Windows/Linux
   download URLs responded; Supabase returned its expected unauthenticated 401. The
   public `latest.yml` still says 1.0.75 while the local candidate is 1.0.76. The
-  public installer is **293,022,623** bytes; the local installer is **293,044,158**
+  public installer is **293,022,623** bytes; the local installer is **293,044,224**
   bytes with its own matching local SHA-512 manifest. Public reachability passes, but
   the 1.0.76 candidate has not been published.
 - Android update path: on a separate clean Android 36 AVD, the local signed 1.0.62
