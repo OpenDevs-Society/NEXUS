@@ -22,7 +22,14 @@ function computeStamp(wwwDir: string, entries: string[]): string {
   for (const entry of entries) {
     hash.update(entry + "\n");
     const f = join(wwwDir, entry);
-    if (existsSync(f)) hash.update(readFileSync(f));
+    if (existsSync(f)) {
+      const contents = readFileSync(f);
+      if (/\.(?:css|html|js)$/i.test(entry)) {
+        hash.update(contents.toString("utf8").replace(/\r\n?/g, "\n"));
+      } else {
+        hash.update(contents);
+      }
+    }
     hash.update("\n");
   }
   return "nexus-shell-" + hash.digest("hex").slice(0, 12);
