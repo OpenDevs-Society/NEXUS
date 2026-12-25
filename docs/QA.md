@@ -75,7 +75,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   unavailable. Its PostgreSQL migration, rollback and ownership-transfer checks
   remain unverified on this machine.
 
-## Local release artifacts (2026-12-25)
+## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
   (versionCode 10076).
@@ -90,19 +90,24 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   The `app.asar` includes all 575 files from `desktop/app`; `latest.yml` reports
   version 1.0.76 and matches the installer size and SHA-512. No Windows signing
   certificate is configured, so the executable and installer remain unsigned.
-- Live health check: the site, AI worker, Supabase health endpoint and Windows/Linux
-  download URLs responded; Supabase returned its expected unauthenticated 401. The
-  public `latest.yml` still says 1.0.75 while the local candidate is 1.0.76. The
-  public installer is **293,022,623** bytes; the local installer is **293,044,224**
-  bytes with its own matching local SHA-512 manifest. Public reachability passes, but
-  the 1.0.76 candidate has not been published.
+- Public release: [v1.0.76](https://github.com/Enard52/nexus-releases/releases/tag/v1.0.76)
+  is published with Windows, Linux x64/ARM64, Android and macOS assets. CI, UI states,
+  CodeQL, site deployment, Android/desktop release jobs and the post-release smoke
+  check passed. The public Windows installer is 293,043,025 bytes; its `latest.yml`
+  reports 1.0.76 and the same size. Linux x64/ARM64 and macOS update manifests also
+  report 1.0.76. All ten package SHA-256 entries match the digests GitHub reports for
+  the corresponding release assets. The live health script returned 200 for the site,
+  AI worker, Windows installer, Linux AppImage/deb and `latest.yml`; Supabase returned
+  its expected unauthenticated 401. Windows and macOS packages are unsigned, and
+  macOS notarization was skipped. Microsoft Store is a separate channel and this
+  release did not replace its package.
 - Android update path: on a separate clean Android 36 AVD, the local signed 1.0.62
   baseline installed, then 1.0.75 installed over it with `adb install -r`. The
   package data directory stayed the same, MainActivity resumed and logcat had no
   fatal app error. A pre-existing 1.0.74 AVD copy was debuggable and used a different
   signer; Android correctly rejected a release-over-debug update without changing it.
-  The available `Nexus_Test` AVD currently contains 1.0.74; no 1.0.76 install was
-  attempted on it. Physical-phone install and upgrade remain untested.
+  No 1.0.76 install or upgrade was attempted on an AVD or physical phone. Physical-phone
+  install and upgrade remain untested.
 
 ## Family release prerequisites
 
@@ -131,12 +136,12 @@ No remote migration, checkout or refund was performed in the local run.
 
 ## Release channels (tag `v*` or `main` push)
 
-| Channel               | What it proves                                                                                                                                         |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `web-deploy.yml`      | Site builds → smoke-verifies → deploys to `nexus-smarthome.pages.dev`                                                                                  |
-| `desktop-release.yml` | Signed? no → unsigned but consistent Windows/Linux installers + checksums; macOS gated behind `MACOS_BUILD`, now signable via `MACOS_SIGN` (see below) |
-| `android-release.yml` | Signed APK + `.sha256.txt` (keystore from secrets)                                                                                                     |
-| `release-catchup.yml` | Self-heals any release tag missing assets                                                                                                              |
+| Channel               | What it proves                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `web-deploy.yml`      | Site builds → smoke-verifies → deploys to `nexus-smarthome.pages.dev`                                                    |
+| `desktop-release.yml` | Windows and Linux x64/ARM64 installers, macOS DMG/ZIP and checksums; macOS signing/notarization is off unless configured |
+| `android-release.yml` | Signed APK + `.sha256.txt` (keystore from secrets)                                                                       |
+| `release-catchup.yml` | Self-heals any release tag missing assets                                                                                |
 
 ## Automated UI / flow audits (local host, `pnpm` scripts)
 
