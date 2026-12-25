@@ -44,11 +44,13 @@ for (const r of R) {
   const language = r.language || "tr";
   const languageBase = language.split("-")[0];
   const expectedDirection = RTL_LANGS.has(languageBase) ? "rtl" : "ltr";
-  if (m.dir && m.dir !== expectedDirection) {
-    buckets.direction.push(`${tag}: ${language} beklenen ${expectedDirection}, gerçek ${m.dir}`);
-  }
-  if (m.htmlLang && m.htmlLang.split("-")[0] !== languageBase) {
-    buckets.direction.push(`${tag}: html lang=${m.htmlLang}, seçili dil=${language}`);
+  if (r.language) {
+    if (m.dir !== expectedDirection) {
+      buckets.direction.push(`${tag}: ${language} beklenen ${expectedDirection}, gerçek ${m.dir || "(eksik)"}`);
+    }
+    if (!m.htmlLang || m.htmlLang.split("-")[0] !== languageBase) {
+      buckets.direction.push(`${tag}: html lang=${m.htmlLang || "(eksik)"}, seçili dil=${language}`);
+    }
   }
   if (r.error) buckets.hardError.push(`${tag}: YÜKLENEMEDİ — ${r.error}`);
   if (r.httpStatus && r.httpStatus !== 200) buckets.hardError.push(`${tag}: HTTP ${r.httpStatus}`);
