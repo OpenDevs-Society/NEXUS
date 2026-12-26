@@ -509,7 +509,7 @@ window.addEventListener('error', function(e) {
       var strip = document.createElement('div');
       strip.id = 'nx-drag-strip';
       strip.setAttribute('aria-hidden', 'true');
-      strip.style.cssText = 'position:fixed;top:0;left:' + (mac ? '76px' : '0') + ';right:' + (mac ? '0' : '150px') + ';height:14px;z-index:2147483000;-webkit-app-region:drag;';
+      strip.className = mac ? 'nx-drag-mac' : '';
       document.body.appendChild(strip);
     } catch (e) {}
   }

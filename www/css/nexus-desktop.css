@@ -2303,3 +2303,7 @@ html.nx-desk #room-chips > button { padding-left: 14px !important; padding-right
   html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child):not(#x) > * { grid-column: 1 !important; }
   html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child):not(#x) > section:first-child { grid-row: auto !important; position: static !important; margin-bottom: 16px !important; }
 }
+
+/* Electron pencere surukleme tutamaci (theme.js addDesktopDragStrip; eskiden satir ici cssText) */
+#nx-drag-strip { position: fixed; top: 0; left: 0; right: 150px; height: 14px; z-index: 2147483000; -webkit-app-region: drag; }
+#nx-drag-strip.nx-drag-mac { left: 76px; right: 0; }
