@@ -92,15 +92,15 @@
     var current = window.nexusUiLang || (window.nexusLang === 'en' ? 'en' : 'tr');
     wrap = document.createElement('div');
     wrap.className = 'nx-full-wrap';
-    wrap.style.cssText = 'position:fixed;inset:0;z-index:60';
     wrap.innerHTML =
       '<div class="nx-full" role="dialog" aria-modal="true" aria-labelledby="nx-lang-title">' +
-      '<div class="nx-full-head"><button type="button" class="nx-full-back" aria-label="Geri" onclick="nexusCloseLanguagePicker()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="nx-lang-title">Dil</h2></div>' +
+      '<div class="nx-full-head"><button type="button" id="nx-lang-back" class="nx-full-back" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="nx-lang-title">Dil</h2></div>' +
       '<p class="nx-full-lead">Uygulama dilini seç.</p>' +
       '<label class="nx-lang-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>' +
       '<input type="search" id="nx-lang-q" placeholder="Dil ara" autocomplete="off" aria-label="Dil ara"></label>' +
       '<div class="nx-full-card nx-lang-list" id="nx-lang-list"></div></div>';
     document.body.appendChild(wrap);
+    wrap.querySelector('#nx-lang-back').addEventListener('click', function () { window.nexusCloseLanguagePicker(); });
     var list = wrap.querySelector('#nx-lang-list');
     var input = wrap.querySelector('#nx-lang-q');
     render(list, '', current);

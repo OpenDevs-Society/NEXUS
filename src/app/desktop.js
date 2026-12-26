@@ -236,6 +236,19 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // Yan menü avatar görseli yüklenemezse baş harfler Span'ına düşer (satır içi onerror yerine delegated dinleyici).
+  if (!window.__nxSideAvatarFallbackBound) {
+    window.__nxSideAvatarFallbackBound = true;
+    document.addEventListener("error", function (event) {
+      var img = event.target;
+      if (!img || !img.matches || !img.matches("img.nx-side-avatar[data-avatar-initials]")) return;
+      var span = document.createElement("span");
+      span.className = "nx-side-avatar";
+      span.textContent = img.getAttribute("data-avatar-initials") || "M";
+      img.replaceWith(span);
+    }, true);
+  }
+
   function buildSidebar() {
     if (isAuthPage() || !isLoggedIn()) {
       var existingSide = document.getElementById("nx-side");
@@ -247,7 +260,7 @@
     var initials = name.trim().split(/\s+/).map(function (p) { return p.charAt(0); }).join("").slice(0, 2).toLocaleUpperCase("tr-TR");
     var avatar = get("nexusAvatar");
     var avatarHtml = avatar
-      ? '<img src="' + esc(avatar) + '" alt="" class="nx-side-avatar" style="object-fit:cover;" onerror="this.outerHTML=\'<span class=\\\'nx-side-avatar\\\'>' + esc(initials || "M") + '</span>\'"/>'
+      ? '<img src="' + esc(avatar) + '" alt="" class="nx-side-avatar" data-avatar-initials="' + esc(initials || "M") + '"/>'
       : '<span class="nx-side-avatar">' + esc(initials || "M") + '</span>';
     var dark = root.classList.contains("dark");
     var html = '<a href="nexus-home.html" class="nx-side-brand" aria-label="NEXUS ana sayfa">' +

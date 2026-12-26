@@ -418,6 +418,7 @@ html.dark .nx-sheet-head .nx-sheet-ico { color: #8fb0ff; }
    aynen kalır; yalnızca görünüm değişir. Üstte sayfalardaki gibi Geri oku + ortalı başlık (.nx-full-head),
    altta sabit eylem alanı (.nx-full-foot). Kısa onaylar, menüler ve tek alanlı düzenlemeler alt sayfa kalır.
    Kapsayıcı katmanı olan pencerelerde kapsayıcıya .nx-full-wrap verilir (theme.js geri tuşu bunu kapatır). */
+.nx-full-wrap { position: fixed; inset: 0; z-index: 60; }
 .nx-full {
   position: fixed !important; inset: 0 !important; z-index: 60;
   width: auto !important; max-width: none !important; height: 100dvh !important; max-height: none !important;
