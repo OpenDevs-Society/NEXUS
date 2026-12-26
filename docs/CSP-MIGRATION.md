@@ -90,7 +90,13 @@ bulgu verdi; ayrıntılar [docs/QA.md](QA.md).
 Son kaynak taramasında gevşek `script-src` kullanan uygulama ekranı kalmadı. Paylaşılan cihaz kartları, senaryo kartları, sayfa gezinmesi ve dinamik görsel fallback'leri de tarandı; inline handler gerektiren kalan bir ekran yok.
 Tam yerel denetimde tüm `nexus-*.html` sayfaları `script-src` içindeki `unsafe-inline` ve satır içi olay özniteliklerine karşı tarandı. 1.072 tam arayüz ölçümünde CSP, konsol veya sayfa hatası kaydı çıkmadı; bkz. [docs/QA.md](QA.md).
 
-Kalan CSP işi dinamik renk, yükseklik, konum ve görünürlük değerlerini durum sınıflarına veya
-harici stil kurallarına taşımaktır. Ardından `<style>` bloklarını da dışarı alıp tüm ekranları
-CSP ihlali, görsel ve işlev açısından yeniden tarayın. Yeni kaynak denetimi: 2026-12-26,
-`src/app/nexus-*.html` (statik `style=` özniteliği: 0).
+### Stil taşıma ilerlemesi (2026-12-26)
+
+Statik `style=` öznitelikleri HTML kaynaklarında 0'a indirildikten sonra JavaScript tarafındaki satır içi stiller de taşındı:
+
+- **`cssText`/`setProperty` envanteri: 26 → 12.** Kalanlar gerçek dinamik CSS özel mülkleridir: tema vurgu değişkenleri (`--nx-accent` vb., theme.js), ölçülen yükseklik (`--nx-filter-top`), input yüzdesi (`--fill`), halo, toast ömrü (`--nx-toast-life`) ve settings-page.js'teki iki yarı-dinamik vurgu örneği (kullanıcı rengi). Statik cssText'lerin tamamı sınıflara taşındı (dialog/overlay, update banner, desktop rail, aile rozeti, saat sarmalayıcısı, kurulum kodu sonucu, vurgu sıfırlama düğmesi, Electron sürükleme çubuğu, arka plan taşıma).
+- **JS template `style="` envanteri: ~106 → 13.** Kalan 13'ün tamamı gerçek dinamik değerlerdir: kamera sayısına bağlı grid kolonları, AQI genişlik %, olay çubuğu yükseklikleri, cihaz sayfası CSS değişkenleri (`--fill`, `--halo`), renk örneği arka planı, pencere panel genişlikleri, settings özel renk düğmesi, kullanıcı genişletebilir lighting-master vurgu paleti, enerji planı genişlik %. Statik olanların tamamı sınıflara/Tailwind yardımcılarına taşındı (qs ailesi, senaryo meta ikonları, cihaz sayfası, presence noktaları, mesaj/logs/scan kartlar, room-scenes katalog renkleri, data.js kart görselleri).
+- **Regresyon düzeltmesi:** 97ed7dea sırasında `enhance()` select'i `hidden` sınıfıyla gizlemeye geçmişti; sınıf listesi `data-nx-class`'ı zehirlediği için tüm özel select düğmeleri uygulama genelinde gizli doğuyordu (saat tekerlekleri, enerji planı, feedback, household rol). `acb13c9a` ile gizleme `hidden` özniteliğine döndü (preflight `[hidden]{display:none!important}`); fonksiyonel probe'larla saat tekerlekleri, panel açma ve değer yazma uçtan uca doğrulandı.
+- Her dilimde kaskad analizi yapıldı: katmansız (unlayered) kuralların Tailwind katmanlı yardımcılarını ezdiği durumlar için bileşik seçiciler ve dark-mode override'ları eklendi (örn. `.nx-scene-meta__row span`, `button.nx-reset`, `html.dark .nx-btn.primary`).
+
+Kalan CSP işi: (1) sayfalardaki `<style>` bloklarını dışarı almak, (2) dinamik `.style.*` özellik atamalarını (desktop.js arka plan taşıma, notify yüksekliği, setup-code hata opaklığı vb.) durum sınıflarına veya CSS değişkenlerine taşımak. Ardından tüm ekranları CSP ihlali, görsel ve işlev açısından yeniden tarayın. Yeni kaynak denetimi: 2026-12-26, `src/app/nexus-*.html` (statik `style=` özniteliği: 0), `src/app/*.js` (template `style="`: 13 dinamik, `cssText`/`setProperty`: 12 dinamik).
