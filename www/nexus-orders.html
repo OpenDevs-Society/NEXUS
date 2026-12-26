@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"
+      content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover" />
 
@@ -20,13 +20,13 @@
     <link rel="stylesheet" href="css/pages/nexus-orders-1.css" data-purpose="custom-typography"/>
     <link rel="stylesheet" href="css/pages/nexus-orders-2.css" data-purpose="custom-layout"/>
     <link rel="stylesheet" href="css/pages/nexus-orders-3.css"/>
-    <script src="auth.js"></script>
-    <script src="theme.js"></script>
+    <link id="nexus-preview-scroll" rel="stylesheet" href="css/runtime/nexus-preview-scroll.css"/><script src="auth.js"></script>
+    <link id="nexus-dark-overrides" rel="stylesheet" href="css/runtime/nexus-dark-overrides.css"/><link id="nexus-base-layout" rel="stylesheet" href="css/runtime/nexus-base-layout.css"/><link id="nexus-badge-style" rel="stylesheet" href="css/runtime/nexus-badge-style.css"/><script src="theme.js"></script>
     <script src="cloud-config.js"></script>
     <script src="cloud-sync.js"></script>
     <script src="data.js"></script>
-    <script src="ai-fab.js"></script>
-  </head>
+    <link id="nexus-ai-fab-style" rel="stylesheet" href="css/runtime/nexus-ai-fab-style.css"/><script src="ai-fab.js"></script>
+  <link id="nx-toast-style" rel="stylesheet" href="css/runtime/nx-toast-style.css"/><link id="nx-feedback-style" rel="stylesheet" href="css/runtime/nx-feedback-style.css"/><link id="nx-dialog-style" rel="stylesheet" href="css/runtime/nx-dialog-style.css"/><link id="nx-undo-style" rel="stylesheet" href="css/runtime/nx-undo-style.css"/></head>
   <body class="bg-gradient-custom text-slate-900 min-h-screen flex flex-col">
     <!-- BEGIN: Header -->
     <header class="pt-14 pb-4 px-5 flex items-center relative" data-purpose="page-header">

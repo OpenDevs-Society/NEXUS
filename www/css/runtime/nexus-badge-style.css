@@ -1,0 +1,9 @@
+.nexus-badge-host { position: relative; display: inline-flex; }
+.nav-badge {
+  position: absolute; top: -2px; right: -2px;
+  width: 10px; height: 10px; border-radius: 9999px;
+  background: #FF3B5C; border: 2px solid #ffffff;
+  z-index: 10; transform: scale(0); animation: nexusBadgePop 0.3s forwards;
+}
+html.dark .nav-badge { border-color: #0f172a; }
+@keyframes nexusBadgePop { to { transform: scale(1); } }

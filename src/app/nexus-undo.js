@@ -121,29 +121,8 @@
   }
 
   // ---- geri alma çubuğu ----
-  var STYLE_ID = "nx-undo-style";
+  // Stiller css/runtime/nx-undo-style.css dosyasından yüklenir.
   var bar = null, timer = null, pending = null;
-
-  function injectStyle() {
-    if (document.getElementById(STYLE_ID)) return;
-    var s = document.createElement("style");
-    s.id = STYLE_ID;
-    s.textContent =
-      ".nx-undo{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);" +
-      "z-index:190;display:flex;align-items:center;gap:12px;max-width:min(92vw,420px);" +
-      "padding:10px 12px 10px 18px;border-radius:999px;background:#0f172a;color:#f1f5f9;" +
-      "box-shadow:0 18px 40px -14px rgba(15,23,42,.55);font:600 13.5px/1.3 Inter,system-ui,sans-serif;" +
-      "animation:nxUndoIn .22s cubic-bezier(.2,.9,.3,1.15)}" +
-      "html.dark .nx-undo,html[data-theme='dark'] .nx-undo{background:#1e293b}" +
-      ".nx-undo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-      ".nx-undo-btn{flex:none;min-height:38px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;" +
-      "font:800 13.5px/1 Inter,system-ui,sans-serif;color:#fff;" +
-      "background:linear-gradient(135deg,#6f9bff,var(--nx-accent,#4C7DFF) 60%,#8b7bff);transition:transform .15s ease}" +
-      ".nx-undo-btn:active{transform:scale(.96)}" +
-      ".nx-undo-btn:focus-visible{outline:2px solid #8fb0ff;outline-offset:2px}" +
-      "@keyframes nxUndoIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}";
-    document.head.appendChild(s);
-  }
 
   function dismiss() {
     if (timer) { clearTimeout(timer); timer = null; }
@@ -153,7 +132,6 @@
   }
 
   function showBar(label, oldRaw, key, countAtArm) {
-    injectStyle();
     dismiss();
     pending = { key: key, raw: oldRaw, countAtArm: countAtArm };
 

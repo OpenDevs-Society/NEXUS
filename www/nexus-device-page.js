@@ -111,9 +111,9 @@ var params = new URLSearchParams(location.search);
         return (
           '<div class="nx-big"><input type="range" min="0" max="100" step="1" value="' +
           value +
-          '" style="--fill:' +
+          '" data-nx-fill="' +
           value +
-          '%" aria-label="' +
+          '" aria-label="' +
           esc(title) +
           '" ' +
           'data-device-action="range" data-device-field="' + esc(field) + '">' +
@@ -268,7 +268,7 @@ var params = new URLSearchParams(location.search);
           '<div class="nx-hero ' +
           (extraClass || "") +
           '"' +
-          (halo ? ' style="--halo:' + halo + '"' : "") +
+          (halo ? ' data-nx-halo="' + esc(halo) + '"' : "") +
           '><div class="halo"></div>' +
           '<img src="' +
           NX.imageUrl(device) +
@@ -355,8 +355,8 @@ var params = new URLSearchParams(location.search);
                 '<div class="nx-swatches" role="group" aria-label="Renk">' +
                   COLORS.map(function (c) {
                     return (
-                      '<button type="button" class="nx-swatch" style="background:' +
-                      c[0] +
+                      '<button type="button" class="nx-swatch" data-nx-swatch="' +
+                      esc(c[0]) +
                       '" aria-pressed="' +
                       ((st.color || "#FFB45C").toUpperCase() === c[0]) +
                       '" aria-label="' +
@@ -464,11 +464,11 @@ var params = new URLSearchParams(location.search);
               "Kontrol",
               when(
                 F("position"),
-                '<div class="nx-window" aria-hidden="true"><div class="rail"></div><div class="panel l" style="width:' +
+                '<div class="nx-window" aria-hidden="true"><div class="rail"></div><div class="panel l" data-nx-panel-width="' +
                   w +
-                  '%"></div><div class="panel r" style="width:' +
+                  '"></div><div class="panel r" data-nx-panel-width="' +
                   w +
-                  '%"></div></div>',
+                  '"></div></div>',
               ) +
                 '<div class="nx-round-row mt-4">' +
                 round("Aç", "chevrons-up", "coverAction", "open", pos === 100) +
@@ -1333,6 +1333,21 @@ var params = new URLSearchParams(location.search);
         );
       }
 
+      function applyDynamicStyles(root) {
+        root.querySelectorAll("[data-nx-fill]").forEach(function (input) {
+          input.style.setProperty("--fill", input.getAttribute("data-nx-fill") + "%");
+        });
+        root.querySelectorAll("[data-nx-halo]").forEach(function (hero) {
+          hero.style.setProperty("--halo", hero.getAttribute("data-nx-halo"));
+        });
+        root.querySelectorAll("[data-nx-swatch]").forEach(function (swatch) {
+          swatch.style.background = swatch.getAttribute("data-nx-swatch");
+        });
+        root.querySelectorAll("[data-nx-panel-width]").forEach(function (panel) {
+          panel.style.width = panel.getAttribute("data-nx-panel-width") + "%";
+        });
+      }
+
       function render() {
         var main = document.getElementById("device-main");
         var bar = document.getElementById("device-actionbar");
@@ -1401,6 +1416,7 @@ var params = new URLSearchParams(location.search);
             : "") +
           (view.top || "") +
           view.html;
+        applyDynamicStyles(main);
         if (infoOpen()) fillInfo();
         // Masaüstünde ilk kart (cihaz görseli) sol sütunda sabit durur ve ana eylem onun altına taşınır
         var lead = main.querySelector(".nx-hero")

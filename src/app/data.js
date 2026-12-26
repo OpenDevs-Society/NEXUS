@@ -1065,7 +1065,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
                     </div>
                     ${live ? '<span class="text-[9px] font-bold bg-sky-100 px-1.5 py-0.5 rounded text-sky-600">CANLI</span>' : '<span class="text-[9px] font-bold bg-slate-100 px-1.5 py-0.5 rounded text-slate-500">ÇEVRİMDIŞI</span>'}
                 </div>
-                <div class="grid gap-1.5 mt-auto ${!live ? 'opacity-50 grayscale' : ''}" style="grid-template-columns: repeat(${shownCameras}, minmax(0, 1fr));">
+                <div class="grid gap-1.5 mt-auto ${!live ? 'opacity-50 grayscale' : ''}" data-nx-camera-columns="${shownCameras}">
                     ${Array.from({ length: shownCameras }).map((_, index) => `<div class="aspect-[4/3] bg-slate-100 rounded-lg border border-slate-200 flex items-center justify-center relative"><svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><div class="absolute bottom-1 left-1 text-[7px] text-slate-500 font-bold bg-white/80 px-1 rounded">Kamera ${index + 1}</div></div>`).join('')}
                 </div>
             `;
@@ -1115,7 +1115,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
                 <div class="mt-auto">
                     <h3 class="font-extrabold text-slate-900 text-xl leading-tight mb-2">AQI: ${airQuality.aqi}</h3>
                     <div class="w-full bg-slate-100 rounded-full h-1.5">
-                        <div style="width: ${Math.min(100, airQuality.aqi)}%;" class="h-full ${barBg} rounded-full transition-all"></div>
+                        <div data-nx-aqi-width="${Math.min(100, airQuality.aqi)}" class="h-full ${barBg} rounded-full transition-all"></div>
                     </div>
                 </div>
             `;
@@ -1174,7 +1174,7 @@ function emptyCardState(title, detail, iconHtml, colorClass = 'text-slate-500') 
                         <span class="text-[10px] text-slate-500 font-bold mb-0.5">olay</span>
                     </div>
                     <div class="flex gap-1 h-5 items-end">
-                        ${[20, 32, 44, eventCount ? 78 : 24, 36].map((height, index) => `<div class="w-full ${eventCount && index === 3 ? 'bg-[#4C7DFF] shadow-[0_0_8px_rgba(76,125,255,0.35)]' : 'bg-sky-100'} rounded-t-sm" style="height: ${height}%"></div>`).join('')}
+                        ${[20, 32, 44, eventCount ? 78 : 24, 36].map((height, index) => `<div class="w-full ${eventCount && index === 3 ? 'bg-[#4C7DFF] shadow-[0_0_8px_rgba(76,125,255,0.35)]' : 'bg-sky-100'} rounded-t-sm" data-nx-event-height="${height}"></div>`).join('')}
                     </div>
                 </div>
             `;
@@ -1349,6 +1349,18 @@ function syncHomeStaticCards() {
     });
 }
 
+function applyDynamicCardStyles(root) {
+    root.querySelectorAll('[data-nx-camera-columns]').forEach(el => {
+        el.style.gridTemplateColumns = `repeat(${el.getAttribute('data-nx-camera-columns')}, minmax(0, 1fr))`;
+    });
+    root.querySelectorAll('[data-nx-aqi-width]').forEach(el => {
+        el.style.width = el.getAttribute('data-nx-aqi-width') + '%';
+    });
+    root.querySelectorAll('[data-nx-event-height]').forEach(el => {
+        el.style.height = el.getAttribute('data-nx-event-height') + '%';
+    });
+}
+
 function renderExtraSmartHomeCards() {
     const grid = document.getElementById('extra-smart-home-grid');
     if (!grid) return;
@@ -1362,6 +1374,7 @@ function renderExtraSmartHomeCards() {
 
     grid.classList.remove('hidden');
     grid.innerHTML = extras.map(card => buildCustomHomeCard(card)).join('');
+    applyDynamicCardStyles(grid);
 }
 
 function renderTapToRunCards() {

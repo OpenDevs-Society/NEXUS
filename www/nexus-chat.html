@@ -2,7 +2,7 @@
 
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="css/pages/nexus-chat-1.css" data-purpose="custom-fonts"/>
 <link rel="stylesheet" href="css/pages/nexus-chat-2.css" data-purpose="layout-utilities"/>
 <link rel="stylesheet" href="css/pages/nexus-chat-3.css"/>
-  <script src="auth.js"></script>
-  <script src="theme.js"></script>
+  <link id="nexus-preview-scroll" rel="stylesheet" href="css/runtime/nexus-preview-scroll.css"/><script src="auth.js"></script>
+  <link id="nexus-dark-overrides" rel="stylesheet" href="css/runtime/nexus-dark-overrides.css"/><link id="nexus-base-layout" rel="stylesheet" href="css/runtime/nexus-base-layout.css"/><link id="nexus-badge-style" rel="stylesheet" href="css/runtime/nexus-badge-style.css"/><script src="theme.js"></script>
 <script src="data.js"></script>
 <script src="cloud-config.js"></script>
 <script src="supported-devices.js"></script>
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="css/pages/nexus-chat-4.css" data-purpose="custom-gradient-border"/>
 
   <link rel="stylesheet" href="css/pages/nexus-chat-5.css"/>
-</head>
+<link id="nx-voice-call-style" rel="stylesheet" href="css/runtime/nx-voice-call-style.css"/><link id="nx-toast-style" rel="stylesheet" href="css/runtime/nx-toast-style.css"/><link id="nx-feedback-style" rel="stylesheet" href="css/runtime/nx-feedback-style.css"/><link id="nx-dialog-style" rel="stylesheet" href="css/runtime/nx-dialog-style.css"/><link id="nx-undo-style" rel="stylesheet" href="css/runtime/nx-undo-style.css"/></head>
 <body class="bg-dashboard-gradient text-gray-900 overflow-hidden h-[100dvh] flex flex-col">
 <!-- BEGIN: MainHeader -->
 <header class="flex items-center justify-between gap-2 px-4 pt-12 pb-4 nx-hdr-blend" data-purpose="app-header">

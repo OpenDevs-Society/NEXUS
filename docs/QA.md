@@ -95,6 +95,44 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   `measure-layout --check` (shell standard compliant), `verify:desktop`, i18n coverage
   100% and the live language sweep all passed.
 
+## Style CSP final qualification (2026-12-27)
+
+- All **68 `src/app` HTML files** (66 NEXUS pages plus `index.html` and
+  `automation-worker.html`) now use `style-src 'self'` with no `'unsafe-inline'`.
+  The 66 NEXUS pages already had strict `script-src`; the two remaining script-policy
+  exceptions are separate work and were not changed by the style codemod.
+- Static and runtime extraction is complete: **113 page CSS files**, **12 runtime CSS
+  files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
+  `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
+  runtime `createElement('style')` remains in `src/app`.
+- Final suite: **165 files / 2,915 tests passed**. `node scripts/measure-layout.mjs
+  --check` printed `STANDART UYUMLU ✓`.
+- Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
+  Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
+  cover state changes, the measured energy-plan calculation, lighting and settings
+  colors, `cssText`, color/language pickers, voice overlay, AI FAB, auth exclusions,
+  index redirect, and automation-worker. There were zero CSP console errors, page
+  errors, or local stylesheet failures.
+- Strict-vs-pre-strict A/B capture: **132/132 scenarios identical in computed style and
+  geometry**, with no new console errors or local CSS failures. This run used
+  `--skip-sheets`; it is not evidence about rule-owner/rule-order. The earlier
+  original/runtime comparison had only two FAB-label transition-time hashes at 1600 ms;
+  the focused 2500 ms rerun was 4/4 identical.
+- Full strict UI audit: **1,072 measurements across 66 pages and eight profiles**,
+  **0 findings**, plus 39 expected redirects (CarPlay unavailable, missing scenario
+  context, and desktop-only iOS Siri).
+- Essential offline SHELL: **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**,
+  below the 3072 KiB budget; stamp `nexus-shell-420b79911c8f`. Adding every page/runtime
+  stylesheet was rejected because its 3077.6 KiB projection exceeded the budget.
+- A post-sync CSS whitespace normalization once left the SW stamp stale; `sw-version`
+  correctly caught it. A fresh `node scripts/sync-www.mjs` after the last content edit
+  restored the content hash and the full suite passed. The stamp is generated, never
+  hand-edited.
+
+These checks do not replace physical-device connector tests, payment/hosted-service
+verification, native screen-reader walkthroughs, or community language review; those
+items remain explicitly open.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -148,7 +186,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 164 files / **2907/2907** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 165 files / **2915/2915** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

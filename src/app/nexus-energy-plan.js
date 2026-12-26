@@ -85,7 +85,7 @@
           (over ? tr("Dün hedefi aştın: ", "Yesterday was over: ") : tr("Dün hedef içinde: ", "Yesterday within goal: ")) + fmt(yKwh) + " / " + fmt(pr.dayCap) + " kWh</p>";
       }
       var bar = pr.pct == null ? "" :
-        '<div class="mt-3 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full ' + (pr.pct > 100 ? "bg-rose-500" : "bg-[#4C7DFF]") + '" style="width:' + Math.min(100, pr.pct) + '%"></div></div>';
+        '<div class="mt-3 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full ' + (pr.pct > 100 ? "bg-rose-500" : "bg-[#4C7DFF]") + '" data-nx-plan-width="' + Math.min(100, pr.pct) + '"></div></div>';
       body.innerHTML =
         '<div class="flex items-center justify-between gap-3">' +
           '<div class="min-w-0"><p class="text-sm font-bold text-slate-800 dark:text-slate-100">' + tr("Hedef", "Goal") + ": " + esc(String(p.budget).replace(".", ",")) + " " + esc(unit) + pctTxt + "</p>" +
@@ -102,6 +102,8 @@
           '<button type="button" data-plan-action="remove" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>' + tr("Sil", "Delete") + "</button>" +
         "</div>";
     }
+    var planBar = body.querySelector('[data-nx-plan-width]');
+    if (planBar) planBar.style.width = planBar.getAttribute('data-nx-plan-width') + '%';
     if (window.lucide) window.lucide.createIcons();
   }
 

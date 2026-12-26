@@ -430,6 +430,24 @@ if (window.NexusSheetGestures) {
 (function () {
   // Bugün paneli: nexusEvents (automation-engine, sahneler, bildirimler) tek kaynağından bugünün son 5 olayı.
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function applyTodayStyles(root) {
+    root.querySelectorAll("[data-nx-today-row]").forEach(function (el) {
+      Object.assign(el.style, { display: "flex", alignItems: "center", gap: "10px" });
+    });
+    root.querySelectorAll("[data-nx-today-icon]").forEach(function (el) {
+      Object.assign(el.style, {
+        width: "32px", height: "32px", borderRadius: "10px",
+        background: el.getAttribute("data-nx-bg"), color: el.getAttribute("data-nx-fg"),
+        display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: "0"
+      });
+    });
+    root.querySelectorAll("[data-nx-today-text]").forEach(function (el) {
+      Object.assign(el.style, { flex: "1", minWidth: "0" });
+    });
+    root.querySelectorAll("[data-nx-today-time]").forEach(function (el) {
+      Object.assign(el.style, { flexShrink: "0" });
+    });
+  }
   function render() {
     var list = document.getElementById("nx-today-list"), empty = document.getElementById("nx-today-empty");
     if (!list || !empty) return;
@@ -449,12 +467,13 @@ if (window.NexusSheetGestures) {
     list.innerHTML = ev.map(function (x) {
       var t = new Date(x.ts).toLocaleTimeString(window.nexusLocale || "tr-TR", { hour: "2-digit", minute: "2-digit" });
       var ic = evIcon(x.title);
-      return "<li class=\"nx-today__row\" style=\"display:flex;align-items:center;gap:10px;\">" +
-        "<span style=\"width:32px;height:32px;border-radius:10px;background:" + ic.bg + ";color:" + ic.fg + ";display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;\">" +
+      return "<li class=\"nx-today__row\" data-nx-today-row>" +
+        "<span data-nx-today-icon data-nx-bg=\"" + ic.bg + "\" data-nx-fg=\"" + ic.fg + "\">" +
         "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"" + ic.d + "\"/></svg></span>" +
-        "<span class=\"nx-today__txt\" style=\"flex:1;min-width:0;\"><b>" + esc(x.title) + "</b>" + (x.detail ? "<small>" + esc(x.detail) + "</small>" : "") + "</span>" +
-        "<time class=\"nx-today__time\" style=\"flex-shrink:0;\">" + esc(t) + "</time></li>";
+        "<span class=\"nx-today__txt\" data-nx-today-text><b>" + esc(x.title) + "</b>" + (x.detail ? "<small>" + esc(x.detail) + "</small>" : "") + "</span>" +
+        "<time class=\"nx-today__time\" data-nx-today-time>" + esc(t) + "</time></li>";
     }).join("");
+    applyTodayStyles(list);
     list.hidden = !ev.length;
     empty.hidden = !!ev.length;
   }

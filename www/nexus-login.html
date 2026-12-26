@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head>
 <meta charset="utf-8"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.whop.com https://*.whop.com; style-src 'self'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src 'self' data: blob: https: http: ws: wss:; media-src 'self' data: blob: https: http:; frame-src 'self' https://*.whop.com https://js.whop.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.whop.com"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,11 +15,11 @@
   <!-- Lucide Icons CDN -->
 
 <link rel="stylesheet" href="css/pages/nexus-login-1.css" data-purpose="custom-layouts"/>
-  <script src="auth.js"></script>
-  <script src="theme.js"></script>
+  <link id="nexus-preview-scroll" rel="stylesheet" href="css/runtime/nexus-preview-scroll.css"/><script src="auth.js"></script>
+  <link id="nexus-dark-overrides" rel="stylesheet" href="css/runtime/nexus-dark-overrides.css"/><link id="nexus-base-layout" rel="stylesheet" href="css/runtime/nexus-base-layout.css"/><link id="nexus-badge-style" rel="stylesheet" href="css/runtime/nexus-badge-style.css"/><script src="theme.js"></script>
   <script src="cloud-config.js"></script>
   <script src="cloud-sync.js"></script>
-  </head>
+  <link id="nx-toast-style" rel="stylesheet" href="css/runtime/nx-toast-style.css"/><link id="nx-feedback-style" rel="stylesheet" href="css/runtime/nx-feedback-style.css"/><link id="nx-dialog-style" rel="stylesheet" href="css/runtime/nx-dialog-style.css"/></head>
 <body class="flex flex-col items-center justify-center px-6 text-slate-900 min-h-[100dvh] overflow-y-auto select-none">
 <!-- BEGIN: MainContent -->
 <main class="w-full max-w-sm flex flex-col items-center justify-center my-auto" data-purpose="login-form-container">

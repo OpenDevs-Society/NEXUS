@@ -359,12 +359,28 @@
       ';box-shadow:' + (isCustom ? '0 0 0 2.5px ' + ringBg + ',0 0 0 4.5px ' + cur : 'inset 0 0 0 2px rgba(255,255,255,.85)') +
       ';transition:transform .14s ease,box-shadow .14s ease';
     if (isCustom) {
-      customBtn.innerHTML = '<span style="width:26px;height:26px;border-radius:9999px;background:' + cur + ';display:inline-flex;align-items:center;justify-content:center">' + checkSvg('#fff') + '</span>' +
-        '<span style="font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--nx-accent-text,' + cur + ')">' + cur.toUpperCase() + '</span>';
+      customBtn.innerHTML = '<span data-nx-accent-check>' + checkSvg('#fff') + '</span>' +
+        '<span data-nx-accent-value>' + cur.toUpperCase() + '</span>';
     } else {
-      customBtn.innerHTML = '<span style="width:24px;height:24px;border-radius:9999px;background:' + ringBg + ';display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.18);color:var(--nx-accent-text,#3358D4)">' +
+      customBtn.innerHTML = '<span data-nx-accent-pick>' +
         '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>';
     }
+    var accentCheck = customBtn.querySelector('[data-nx-accent-check]');
+    if (accentCheck) Object.assign(accentCheck.style, {
+      width: '26px', height: '26px', borderRadius: '9999px', background: cur,
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center'
+    });
+    var accentValue = customBtn.querySelector('[data-nx-accent-value]');
+    if (accentValue) Object.assign(accentValue.style, {
+      font: '700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace',
+      color: 'var(--nx-accent-text,' + cur + ')'
+    });
+    var accentPick = customBtn.querySelector('[data-nx-accent-pick]');
+    if (accentPick) Object.assign(accentPick.style, {
+      width: '24px', height: '24px', borderRadius: '9999px', background: ringBg,
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      boxShadow: '0 1px 4px rgba(0,0,0,.18)', color: 'var(--nx-accent-text,#3358D4)'
+    });
     customBtn.onclick = function () {
       if (typeof window.nexusOpenColorPicker === 'function') {
         window.nexusOpenColorPicker({

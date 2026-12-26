@@ -733,197 +733,10 @@ window.addEventListener('error', function(e) {
     tailwind.config = cfg;
   }
 
-  // Global karanlık tema geçersiz kılmaları:
-  // Sayfaların çoğunda dark: sınıfı olmadığından, ortak yardımcı sınıfları
-  // html.dark altında tek merkezden koyulaştırarak tüm sayfalarda tutarlı karanlık tema sağlar.
-  var darkCss = [
-    /* Base Body - handle custom gradients properly */
-    /* background-image: none => sayfa içi body{background: açık-gradyan} tanımlarını da söndürür (plus/radar/skills) */
-    'html.dark body { background-color: #0f172a !important; background-image: none !important; color: #e2e8f0 !important; }',
-    'html.dark body.bg-dashboard-gradient, html.dark body.bg-gradient-custom, html.dark body.bg-miniapp-gradient { background: linear-gradient(180deg, #020617 0%, #0f172a 100%) !important; }',
-    /* Tam sayfa paneller (ör. Ev Yönetimi detay paneli #home-detail) bg-gradient-custom'u body'de değil div'de kullanır; koyu temada da koyulaştır */
-    'html.dark .bg-gradient-custom { background: linear-gradient(180deg, #020617 0%, #0f172a 100%) !important; }',
-    'html.dark body.bg-smart-gradient { background: linear-gradient(180deg, #020617 0%, #0f172a 100%) !important; }',
-    
-    /* General Backgrounds */
-    'html.dark .bg-white { background-color: #1e293b !important; border-color: rgba(255,255,255,0.05) !important; }',
-    'html.dark [class*="bg-white/"] { background-color: rgba(30,41,59,0.85) !important; border-color: rgba(255,255,255,0.05) !important; }',
-    'html.dark .bg-slate-50, html.dark .bg-slate-100, html.dark .bg-gray-50, html.dark .bg-gray-100 { background-color: #334155 !important; }',
-    'html.dark .bg-slate-200, html.dark .bg-slate-300 { background-color: #475569 !important; }',
-    /* Yarı saydam açık zeminler (örn. bg-slate-50/50 üst başlıklar) */
-    'html.dark [class*="bg-slate-50/"], html.dark [class*="bg-gray-50/"], html.dark [class*="bg-slate-100/"] { background-color: rgba(30,41,59,0.7) !important; }',
-    /* Yarı saydam koyu-gri zeminler (ör. hızlı aksiyon kapat butonu bg-slate-200/60) — koyu temada görünür olsun */
-    'html.dark [class*="bg-slate-200/"], html.dark [class*="bg-slate-300/"] { background-color: #475569 !important; }',
-    /* Keyfî açık hex zeminler (sayfa içi bg-[#...] sınıfları) */
-    'html.dark [class*="bg-[#F3F2F9]"], html.dark [class*="bg-[#F1F7FF]"], html.dark [class*="bg-[#f8fafc]"] { background-color: #1e293b !important; }',
-    /* Sayfa özel renk tokenları (tailwind.config içinden gelen açık zeminler) */
-    'html.dark .bg-bg-main, html.dark .bg-nexus-bg { background-color: #0f172a !important; }',
-    'html.dark .bg-nexus-bg-light { background-color: #334155 !important; }',
-    /* Sohbet ana alanı (bg-nexus-gradient) ve kullanıcı bilgisi zemini (bg-nexus-tint) */
-    'html.dark .bg-nexus-gradient, html.dark .bg-nexus-tint { background-image: linear-gradient(180deg, #020617 0%, #0f172a 100%) !important; }',
-    /* Cam paneller ve ana sayfa AI arama kutusu (inline açık arka planlı özel sınıflar) */
-    'html.dark .glass-panel { background: rgba(30,41,59,0.8) !important; }',
-    'html.dark .custom-gradient-border { background: #1e293b !important; background-clip: padding-box !important; }',
-    /* Alt navigasyon cam efekti (sayfa içi .bottom-nav { background: beyaz } tanımları) */
-    'html.dark .bottom-nav { background-color: rgba(15,23,42,0.92) !important; border-top-color: rgba(255,255,255,0.08) !important; }',
-    /* Harita: Leaflet zemini ve beyaz üst başlık gradyanı */
-    'html.dark .leaflet-container { background-color: #0f172a !important; }',
-    'html.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }',
-    'html.dark .leaflet-control-attribution { background: rgba(15,23,42,0.88) !important; color: #cbd5e1 !important; }',
-    'html.dark .leaflet-control-attribution a { color: #cbd5e1 !important; }',
-    'html.dark .bg-gradient-to-b.from-white { background-image: linear-gradient(to bottom, rgba(15,23,42,0.96) 0%, rgba(15,23,42,0.86) 65%, transparent 100%) !important; }',
-    
-    /* Specific Sheets / Modals with inline light gradients that break text visibility */
-    'html.dark .qa-sheet, html.dark #quick-create-sheet, html.dark #code-modal-content { background: #1e293b !important; border: 1px solid rgba(255,255,255,0.1) !important; }',
-
-    /* Text Colors */
-    'html.dark .text-black, html.dark .text-slate-900, html.dark .text-slate-800, html.dark .text-gray-900, html.dark .text-gray-800 { color: #f8fafc !important; }',
-    'html.dark .text-slate-700, html.dark .text-slate-600, html.dark .text-gray-700, html.dark .text-gray-600 { color: #cbd5e1 !important; }',
-    /* #a8b4c6: #334155 yüzeyinde bile >= 4.5:1 (eski #94a3b8 orada 4.04 idi) */
-    'html.dark .text-slate-500, html.dark .text-slate-400, html.dark .text-gray-500, html.dark .text-gray-400 { color: #a8b4c6 !important; }',
-    /* Sayfa özel metin tokenları (örn. menü: text-primary #111827) */
-    'html.dark .text-text-primary { color: #f8fafc !important; }',
-    'html.dark .text-text-secondary { color: #a8b4c6 !important; }',
-    /* Vurgu renkli METİN koyu yüzeylerde 2.8-3.9:1 kalıyordu; vurguyu beyazla açarak >= 4.5:1 */
-    'html.dark [class*="text-[#4C7DFF]"], html.dark .text-nexus-purple, html.dark .text-nexusPurple { color: #9db8ff !important; color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 55%, #fff) !important; }',
-    /* Açık amber uyarı kutusu koyu modda açık kalıp metni (açık renk) görünmez yapıyordu */
-    'html.dark .bg-amber-50 { background-color: rgba(245,158,11,0.14) !important; }',
-    /* bg-amber-50 koyu modda saydam amber'e döner; üzerindeki koyu amber metin okunmazdı, aç */
-    'html.dark .bg-amber-50.text-amber-700, html.dark .bg-amber-50 .text-amber-700 { color: #fbbf24 !important; }',
-    /* Kırmızı metin koyu yüzeyde 3:1'in altındaydı; aç. bg-red-50 çipler artık koyu saydam kırmızıya döndü; üzerlerindeki metin de açık kırmızı kalır (aşağıdaki toplu renk kuralları). */
-    'html.dark .text-red-600 { color: #fca5a5 !important; }',
-    /* Renkli pastel chipler ve ikon kareleri (bg-<renk>-50/100) koyu modda acik kalip
-       parlak beyaz noktalar olusturuyordu (orn. Kart Ekle ikon kareleri). Her renk, 500 tonunun
-       saydamina doner; uzerindeki koyu metinler (600-900) okunur aciga (300 tonu) cekilir. */
-    'html.dark .bg-red-50 { background-color: rgba(239,68,68,0.14) !important; }',
-    'html.dark .bg-red-50.text-red-600, html.dark .bg-red-50 .text-red-600, html.dark .bg-red-50.text-red-700, html.dark .bg-red-50 .text-red-700, html.dark .bg-red-50.text-red-800, html.dark .bg-red-50 .text-red-800, html.dark .bg-red-50.text-red-900, html.dark .bg-red-50 .text-red-900 { color: #fca5a5 !important; }',
-    'html.dark .bg-red-100 { background-color: rgba(239,68,68,0.20) !important; }',
-    'html.dark .bg-red-100.text-red-600, html.dark .bg-red-100 .text-red-600, html.dark .bg-red-100.text-red-700, html.dark .bg-red-100 .text-red-700, html.dark .bg-red-100.text-red-800, html.dark .bg-red-100 .text-red-800, html.dark .bg-red-100.text-red-900, html.dark .bg-red-100 .text-red-900 { color: #fca5a5 !important; }',
-    'html.dark .bg-emerald-50 { background-color: rgba(16,185,129,0.14) !important; }',
-    'html.dark .bg-emerald-50.text-emerald-600, html.dark .bg-emerald-50 .text-emerald-600, html.dark .bg-emerald-50.text-emerald-700, html.dark .bg-emerald-50 .text-emerald-700, html.dark .bg-emerald-50.text-emerald-800, html.dark .bg-emerald-50 .text-emerald-800, html.dark .bg-emerald-50.text-emerald-900, html.dark .bg-emerald-50 .text-emerald-900 { color: #6ee7b7 !important; }',
-    'html.dark .bg-emerald-100 { background-color: rgba(16,185,129,0.20) !important; }',
-    'html.dark .bg-emerald-100.text-emerald-600, html.dark .bg-emerald-100 .text-emerald-600, html.dark .bg-emerald-100.text-emerald-700, html.dark .bg-emerald-100 .text-emerald-700, html.dark .bg-emerald-100.text-emerald-800, html.dark .bg-emerald-100 .text-emerald-800, html.dark .bg-emerald-100.text-emerald-900, html.dark .bg-emerald-100 .text-emerald-900 { color: #6ee7b7 !important; }',
-    'html.dark .bg-blue-50 { background-color: rgba(59,130,246,0.14) !important; }',
-    'html.dark .bg-blue-50.text-blue-600, html.dark .bg-blue-50 .text-blue-600, html.dark .bg-blue-50.text-blue-700, html.dark .bg-blue-50 .text-blue-700, html.dark .bg-blue-50.text-blue-800, html.dark .bg-blue-50 .text-blue-800, html.dark .bg-blue-50.text-blue-900, html.dark .bg-blue-50 .text-blue-900 { color: #93c5fd !important; }',
-    'html.dark .bg-blue-100 { background-color: rgba(59,130,246,0.20) !important; }',
-    'html.dark .bg-blue-100.text-blue-600, html.dark .bg-blue-100 .text-blue-600, html.dark .bg-blue-100.text-blue-700, html.dark .bg-blue-100 .text-blue-700, html.dark .bg-blue-100.text-blue-800, html.dark .bg-blue-100 .text-blue-800, html.dark .bg-blue-100.text-blue-900, html.dark .bg-blue-100 .text-blue-900 { color: #93c5fd !important; }',
-    'html.dark .bg-rose-50 { background-color: rgba(244,63,94,0.14) !important; }',
-    'html.dark .bg-rose-50.text-rose-600, html.dark .bg-rose-50 .text-rose-600, html.dark .bg-rose-50.text-rose-700, html.dark .bg-rose-50 .text-rose-700, html.dark .bg-rose-50.text-rose-800, html.dark .bg-rose-50 .text-rose-800, html.dark .bg-rose-50.text-rose-900, html.dark .bg-rose-50 .text-rose-900 { color: #fda4af !important; }',
-    'html.dark .bg-rose-100 { background-color: rgba(244,63,94,0.20) !important; }',
-    'html.dark .bg-rose-100.text-rose-600, html.dark .bg-rose-100 .text-rose-600, html.dark .bg-rose-100.text-rose-700, html.dark .bg-rose-100 .text-rose-700, html.dark .bg-rose-100.text-rose-800, html.dark .bg-rose-100 .text-rose-800, html.dark .bg-rose-100.text-rose-900, html.dark .bg-rose-100 .text-rose-900 { color: #fda4af !important; }',
-    'html.dark .bg-indigo-50 { background-color: rgba(99,102,241,0.14) !important; }',
-    'html.dark .bg-indigo-50.text-indigo-600, html.dark .bg-indigo-50 .text-indigo-600, html.dark .bg-indigo-50.text-indigo-700, html.dark .bg-indigo-50 .text-indigo-700, html.dark .bg-indigo-50.text-indigo-800, html.dark .bg-indigo-50 .text-indigo-800, html.dark .bg-indigo-50.text-indigo-900, html.dark .bg-indigo-50 .text-indigo-900 { color: #a5b4fc !important; }',
-    'html.dark .bg-indigo-100 { background-color: rgba(99,102,241,0.20) !important; }',
-    'html.dark .bg-indigo-100.text-indigo-600, html.dark .bg-indigo-100 .text-indigo-600, html.dark .bg-indigo-100.text-indigo-700, html.dark .bg-indigo-100 .text-indigo-700, html.dark .bg-indigo-100.text-indigo-800, html.dark .bg-indigo-100 .text-indigo-800, html.dark .bg-indigo-100.text-indigo-900, html.dark .bg-indigo-100 .text-indigo-900 { color: #a5b4fc !important; }',
-    'html.dark .bg-cyan-50 { background-color: rgba(6,182,212,0.14) !important; }',
-    'html.dark .bg-cyan-50.text-cyan-600, html.dark .bg-cyan-50 .text-cyan-600, html.dark .bg-cyan-50.text-cyan-700, html.dark .bg-cyan-50 .text-cyan-700, html.dark .bg-cyan-50.text-cyan-800, html.dark .bg-cyan-50 .text-cyan-800, html.dark .bg-cyan-50.text-cyan-900, html.dark .bg-cyan-50 .text-cyan-900 { color: #67e8f9 !important; }',
-    'html.dark .bg-cyan-100 { background-color: rgba(6,182,212,0.20) !important; }',
-    'html.dark .bg-cyan-100.text-cyan-600, html.dark .bg-cyan-100 .text-cyan-600, html.dark .bg-cyan-100.text-cyan-700, html.dark .bg-cyan-100 .text-cyan-700, html.dark .bg-cyan-100.text-cyan-800, html.dark .bg-cyan-100 .text-cyan-800, html.dark .bg-cyan-100.text-cyan-900, html.dark .bg-cyan-100 .text-cyan-900 { color: #67e8f9 !important; }',
-    'html.dark .bg-sky-50 { background-color: rgba(14,165,233,0.14) !important; }',
-    'html.dark .bg-sky-50.text-sky-600, html.dark .bg-sky-50 .text-sky-600, html.dark .bg-sky-50.text-sky-700, html.dark .bg-sky-50 .text-sky-700, html.dark .bg-sky-50.text-sky-800, html.dark .bg-sky-50 .text-sky-800, html.dark .bg-sky-50.text-sky-900, html.dark .bg-sky-50 .text-sky-900 { color: #7dd3fc !important; }',
-    'html.dark .bg-sky-100 { background-color: rgba(14,165,233,0.20) !important; }',
-    'html.dark .bg-sky-100.text-sky-600, html.dark .bg-sky-100 .text-sky-600, html.dark .bg-sky-100.text-sky-700, html.dark .bg-sky-100 .text-sky-700, html.dark .bg-sky-100.text-sky-800, html.dark .bg-sky-100 .text-sky-800, html.dark .bg-sky-100.text-sky-900, html.dark .bg-sky-100 .text-sky-900 { color: #7dd3fc !important; }',
-    'html.dark .bg-violet-50 { background-color: rgba(139,92,246,0.14) !important; }',
-    'html.dark .bg-violet-50.text-violet-600, html.dark .bg-violet-50 .text-violet-600, html.dark .bg-violet-50.text-violet-700, html.dark .bg-violet-50 .text-violet-700, html.dark .bg-violet-50.text-violet-800, html.dark .bg-violet-50 .text-violet-800, html.dark .bg-violet-50.text-violet-900, html.dark .bg-violet-50 .text-violet-900 { color: #c4b5fd !important; }',
-    'html.dark .bg-violet-100 { background-color: rgba(139,92,246,0.20) !important; }',
-    'html.dark .bg-violet-100.text-violet-600, html.dark .bg-violet-100 .text-violet-600, html.dark .bg-violet-100.text-violet-700, html.dark .bg-violet-100 .text-violet-700, html.dark .bg-violet-100.text-violet-800, html.dark .bg-violet-100 .text-violet-800, html.dark .bg-violet-100.text-violet-900, html.dark .bg-violet-100 .text-violet-900 { color: #c4b5fd !important; }',
-    'html.dark .bg-orange-50 { background-color: rgba(249,115,22,0.14) !important; }',
-    'html.dark .bg-orange-50.text-orange-600, html.dark .bg-orange-50 .text-orange-600, html.dark .bg-orange-50.text-orange-700, html.dark .bg-orange-50 .text-orange-700, html.dark .bg-orange-50.text-orange-800, html.dark .bg-orange-50 .text-orange-800, html.dark .bg-orange-50.text-orange-900, html.dark .bg-orange-50 .text-orange-900 { color: #fdba74 !important; }',
-    'html.dark .bg-orange-100 { background-color: rgba(249,115,22,0.20) !important; }',
-    'html.dark .bg-orange-100.text-orange-600, html.dark .bg-orange-100 .text-orange-600, html.dark .bg-orange-100.text-orange-700, html.dark .bg-orange-100 .text-orange-700, html.dark .bg-orange-100.text-orange-800, html.dark .bg-orange-100 .text-orange-800, html.dark .bg-orange-100.text-orange-900, html.dark .bg-orange-100 .text-orange-900 { color: #fdba74 !important; }',
-    'html.dark .bg-teal-50 { background-color: rgba(20,184,166,0.14) !important; }',
-    'html.dark .bg-teal-50.text-teal-600, html.dark .bg-teal-50 .text-teal-600, html.dark .bg-teal-50.text-teal-700, html.dark .bg-teal-50 .text-teal-700, html.dark .bg-teal-50.text-teal-800, html.dark .bg-teal-50 .text-teal-800, html.dark .bg-teal-50.text-teal-900, html.dark .bg-teal-50 .text-teal-900 { color: #5eead4 !important; }',
-    'html.dark .bg-teal-100 { background-color: rgba(20,184,166,0.20) !important; }',
-    'html.dark .bg-teal-100.text-teal-600, html.dark .bg-teal-100 .text-teal-600, html.dark .bg-teal-100.text-teal-700, html.dark .bg-teal-100 .text-teal-700, html.dark .bg-teal-100.text-teal-800, html.dark .bg-teal-100 .text-teal-800, html.dark .bg-teal-100.text-teal-900, html.dark .bg-teal-100 .text-teal-900 { color: #5eead4 !important; }',
-    'html.dark .bg-green-50 { background-color: rgba(34,197,94,0.14) !important; }',
-    'html.dark .bg-green-50.text-green-600, html.dark .bg-green-50 .text-green-600, html.dark .bg-green-50.text-green-700, html.dark .bg-green-50 .text-green-700, html.dark .bg-green-50.text-green-800, html.dark .bg-green-50 .text-green-800, html.dark .bg-green-50.text-green-900, html.dark .bg-green-50 .text-green-900 { color: #86efac !important; }',
-    'html.dark .bg-green-100 { background-color: rgba(34,197,94,0.20) !important; }',
-    'html.dark .bg-green-100.text-green-600, html.dark .bg-green-100 .text-green-600, html.dark .bg-green-100.text-green-700, html.dark .bg-green-100 .text-green-700, html.dark .bg-green-100.text-green-800, html.dark .bg-green-100 .text-green-800, html.dark .bg-green-100.text-green-900, html.dark .bg-green-100 .text-green-900 { color: #86efac !important; }',
-    'html.dark .bg-purple-50 { background-color: rgba(168,85,247,0.14) !important; }',
-    'html.dark .bg-purple-50.text-purple-600, html.dark .bg-purple-50 .text-purple-600, html.dark .bg-purple-50.text-purple-700, html.dark .bg-purple-50 .text-purple-700, html.dark .bg-purple-50.text-purple-800, html.dark .bg-purple-50 .text-purple-800, html.dark .bg-purple-50.text-purple-900, html.dark .bg-purple-50 .text-purple-900 { color: #d8b4fe !important; }',
-    'html.dark .bg-purple-100 { background-color: rgba(168,85,247,0.20) !important; }',
-    'html.dark .bg-purple-100.text-purple-600, html.dark .bg-purple-100 .text-purple-600, html.dark .bg-purple-100.text-purple-700, html.dark .bg-purple-100 .text-purple-700, html.dark .bg-purple-100.text-purple-800, html.dark .bg-purple-100 .text-purple-800, html.dark .bg-purple-100.text-purple-900, html.dark .bg-purple-100 .text-purple-900 { color: #d8b4fe !important; }',
-    'html.dark .bg-lime-50 { background-color: rgba(132,204,22,0.14) !important; }',
-    'html.dark .bg-lime-50.text-lime-600, html.dark .bg-lime-50 .text-lime-600, html.dark .bg-lime-50.text-lime-700, html.dark .bg-lime-50 .text-lime-700, html.dark .bg-lime-50.text-lime-800, html.dark .bg-lime-50 .text-lime-800, html.dark .bg-lime-50.text-lime-900, html.dark .bg-lime-50 .text-lime-900 { color: #bef264 !important; }',
-    'html.dark .bg-lime-100 { background-color: rgba(132,204,22,0.20) !important; }',
-    'html.dark .bg-lime-100.text-lime-600, html.dark .bg-lime-100 .text-lime-600, html.dark .bg-lime-100.text-lime-700, html.dark .bg-lime-100 .text-lime-700, html.dark .bg-lime-100.text-lime-800, html.dark .bg-lime-100 .text-lime-800, html.dark .bg-lime-100.text-lime-900, html.dark .bg-lime-100 .text-lime-900 { color: #bef264 !important; }',
-    'html.dark .bg-yellow-50 { background-color: rgba(234,179,8,0.14) !important; }',
-    'html.dark .bg-yellow-50.text-yellow-600, html.dark .bg-yellow-50 .text-yellow-600, html.dark .bg-yellow-50.text-yellow-700, html.dark .bg-yellow-50 .text-yellow-700, html.dark .bg-yellow-50.text-yellow-800, html.dark .bg-yellow-50 .text-yellow-800, html.dark .bg-yellow-50.text-yellow-900, html.dark .bg-yellow-50 .text-yellow-900 { color: #fde047 !important; }',
-    'html.dark .bg-yellow-100 { background-color: rgba(234,179,8,0.20) !important; }',
-    'html.dark .bg-yellow-100.text-yellow-600, html.dark .bg-yellow-100 .text-yellow-600, html.dark .bg-yellow-100.text-yellow-700, html.dark .bg-yellow-100 .text-yellow-700, html.dark .bg-yellow-100.text-yellow-800, html.dark .bg-yellow-100 .text-yellow-800, html.dark .bg-yellow-100.text-yellow-900, html.dark .bg-yellow-100 .text-yellow-900 { color: #fde047 !important; }',
-    'html.dark .bg-pink-50 { background-color: rgba(236,72,153,0.14) !important; }',
-    'html.dark .bg-pink-50.text-pink-600, html.dark .bg-pink-50 .text-pink-600, html.dark .bg-pink-50.text-pink-700, html.dark .bg-pink-50 .text-pink-700, html.dark .bg-pink-50.text-pink-800, html.dark .bg-pink-50 .text-pink-800, html.dark .bg-pink-50.text-pink-900, html.dark .bg-pink-50 .text-pink-900 { color: #f9a8d4 !important; }',
-    'html.dark .bg-pink-100 { background-color: rgba(236,72,153,0.20) !important; }',
-    'html.dark .bg-pink-100.text-pink-600, html.dark .bg-pink-100 .text-pink-600, html.dark .bg-pink-100.text-pink-700, html.dark .bg-pink-100 .text-pink-700, html.dark .bg-pink-100.text-pink-800, html.dark .bg-pink-100 .text-pink-800, html.dark .bg-pink-100.text-pink-900, html.dark .bg-pink-100 .text-pink-900 { color: #f9a8d4 !important; }',
-    'html.dark .bg-amber-50.text-amber-600, html.dark .bg-amber-50 .text-amber-600, html.dark .bg-amber-50.text-amber-700, html.dark .bg-amber-50 .text-amber-700, html.dark .bg-amber-50.text-amber-800, html.dark .bg-amber-50 .text-amber-800, html.dark .bg-amber-50.text-amber-900, html.dark .bg-amber-50 .text-amber-900 { color: #fcd34d !important; }',
-    'html.dark .bg-amber-100 { background-color: rgba(245,158,11,0.20) !important; }',
-    'html.dark .bg-amber-100.text-amber-600, html.dark .bg-amber-100 .text-amber-600, html.dark .bg-amber-100.text-amber-700, html.dark .bg-amber-100 .text-amber-700, html.dark .bg-amber-100.text-amber-800, html.dark .bg-amber-100 .text-amber-800, html.dark .bg-amber-100.text-amber-900, html.dark .bg-amber-100 .text-amber-900 { color: #fcd34d !important; }',
-    'html.dark .border-amber-200 { border-color: rgba(245,158,11,0.35) !important; }',
-
-    /* Borders */
-    'html.dark .border-slate-50, html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-gray-50, html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-nexus-border { border-color: #334155 !important; }',
-    'html.dark .divide-slate-100 > *, html.dark .divide-gray-100 > * { border-color: #334155 !important; }',
-    
-    /* Form Elements */
-    'html.dark .bg-transparent, html.dark input.bg-transparent, html.dark input:not([type=checkbox]):not([type=radio]).bg-transparent { background-color: transparent !important; }',
-    'html.dark input:not([type=checkbox]):not([type=radio]), html.dark textarea, html.dark select { background-color: #0f172a !important; color: #e2e8f0 !important; border-color: #334155 !important; }',
-    
-    /* Settings Switches in Dark Mode */
-    'html.dark .switch .slider { background-color: #475569 !important; }',
-    'html.dark input:checked + .slider { background-color: var(--nx-accent,#4C7DFF) !important; }',
-    'html.dark .switch .slider:before { background-color: #cbd5e1 !important; }',
-    
-    /* Shadows */
-    'html.dark .shadow-sm, html.dark .shadow, html.dark .shadow-md, html.dark .shadow-lg, html.dark .shadow-xl { box-shadow: 0 4px 16px rgba(0,0,0,0.6) !important; }',
-    
-    /* Bottom Navigation / Top Header Borders */
-    'html.dark nav, html.dark header { border-color: rgba(255,255,255,0.05) !important; }',
-    
-    /* Hover / Active States — imleçle üzerine gelince beyazlaşmayı önler */
-    'html.dark .hover\\:bg-gray-50:hover, html.dark .hover\\:bg-slate-50:hover, html.dark .hover\\:bg-slate-100:hover { background-color: #334155 !important; }',
-    'html.dark .active\\:bg-gray-50:active, html.dark .active\\:bg-slate-50:active, html.dark .active\\:bg-slate-100:active { background-color: #334155 !important; }',
-    'html.dark .active\\:bg-slate-200:active, html.dark .active\\:bg-slate-300:active { background-color: #475569 !important; }',
-    'html.dark .bg-dashboard-gradient { background: linear-gradient(180deg, #020617 0%, #0f172a 100%) !important; }',
-    'html.dark .divide-slate-50 > * + * { border-color: #334155 !important; }'
-  ].join('\n');
-  var darkStyle = document.createElement('style');
-  darkStyle.id = 'nexus-dark-overrides';
-  darkStyle.textContent = darkCss;
-  document.head.appendChild(darkStyle);
-
-  // Temel düzen kuralları (tema bağımsız):
-  // scrollbar-gutter, kaydırma çubuğu belirip kaybolurken sayfa genişliğinin
-  // sekme geçişlerinde oynamasını engeller (masaüstü/geniş ekran).
-  var baseStyle = document.createElement('style');
-  baseStyle.id = 'nexus-base-layout';
-  baseStyle.textContent = [
-    'html { scrollbar-gutter: stable; }',
-    /* Alt gezinme sekmeleri: geçiş/animasyon yok; yalnızca dokununca (aktifken) mor renk */
-    'nav[data-purpose="bottom-nav"] a { transition: none !important; }',
-    'nav[data-purpose="bottom-nav"] a:active, nav[data-purpose="bottom-nav"] a:active i, nav[data-purpose="bottom-nav"] a:active span { color: var(--nx-accent,#4C7DFF) !important; }',
-    /* Tarayıcıların varsayılan şifre gösterme göz ikonunu gizle (Çift göz çıkmasını engeller) */
-    'input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display: none !important; }',
-    'input[type="password"]::-webkit-contacts-auto-fill-button, input[type="password"]::-webkit-credentials-auto-fill-button { visibility: hidden !important; display: none !important; pointer-events: none !important; }'
-  ].join('\n');
-  document.head.appendChild(baseStyle);
-
-  // 1.5 Gerçek Bildirim Rozeti — Mesaj Merkezi'ne giden her bağlantıda (zil, liste satırı vb.)
-  // okunmamış bildirim varsa kırmızı nokta gösterir. Veri tamamen gerçek:
-  // nexusEvents (olay akışı) + nexusReadNotifs (okunan bildirim id'leri).
-  var badgeStyle = document.createElement('style');
-  badgeStyle.id = 'nexus-badge-style';
-  badgeStyle.textContent = [
-    '.nexus-badge-host { position: relative; display: inline-flex; }',
-    '.nav-badge {',
-    '  position: absolute; top: -2px; right: -2px;',
-    '  width: 10px; height: 10px; border-radius: 9999px;',
-    '  background: #FF3B5C; border: 2px solid #ffffff;',
-    '  z-index: 10; transform: scale(0); animation: nexusBadgePop 0.3s forwards;',
-    '}',
-    'html.dark .nav-badge { border-color: #0f172a; }',
-    '@keyframes nexusBadgePop { to { transform: scale(1); } }'
-  ].join('\n');
-  document.head.appendChild(badgeStyle);
+  // Karanlık tema, temel düzen ve bildirim rozeti kuralları HTML <head> içindeki
+  // css/runtime/nexus-dark-overrides.css, nexus-base-layout.css ve nexus-badge-style.css
+  // bağlantılarından yüklenir; bağlantı sırası önceki style elemanlarıyla aynıdır.
+  // Rozet verisi gerçek nexusEvents + nexusReadNotifs kayıtlarından okunur.
 
   function updateNavBadge() {
     var links = document.querySelectorAll('a[href="nexus-messages.html"]');
@@ -1377,26 +1190,7 @@ window.nexusCopy = function (text) {
     error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>'
   };
-  function ensureStyle() {
-    if (document.getElementById('nx-toast-style')) return;
-    var s = document.createElement('style');
-    s.id = 'nx-toast-style';
-    s.textContent =
-      '#nx-toast-host{position:fixed;top:max(calc(var(--nx-safe-top,0px) + 12px),calc(env(safe-area-inset-top,0px) + 16px));left:50%;transform:translateX(-50%);z-index:2147482000;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,420px);pointer-events:none}' +
-      'html.nx-desk:not(.nx-desk-auth) #nx-toast-host{left:calc(var(--side,0px) + (100vw - var(--side,0px)) / 2)}' +
-      '.nx-toast-item{display:flex;align-items:center;gap:10px;max-width:100%;box-sizing:border-box;padding:11px 16px;border-radius:16px;background:rgba(255,255,255,.97);color:#0f172a;font:600 14px/1.35 Inter,system-ui,sans-serif;text-align:left;box-shadow:0 14px 30px -12px rgba(2,6,23,.25),0 0 0 1px rgba(15,23,42,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:nx-toast-in .22s ease both;overflow-wrap:anywhere}' +
-      '.nx-toast-item.is-out{animation:nx-toast-out .2s ease both}' +
-      '.nx-toast-item svg{width:18px;height:18px;flex:none}' +
-      '.nx-toast-item.is-success svg{color:#059669}.nx-toast-item.is-info svg{color:#3358D4}' +
-      '.nx-toast-item.is-error{background:rgba(190,18,60,.96);color:#fff}.nx-toast-item.is-error svg{color:#fff}' +
-      'html.dark .nx-toast-item{background:rgba(30,41,59,.96);color:#f8fafc;box-shadow:0 14px 30px -12px rgba(0,0,0,.65),0 0 0 1px rgba(148,163,184,.28)}' +
-      'html.dark .nx-toast-item.is-success svg{color:#34d399}html.dark .nx-toast-item.is-info svg{color:#93b4ff}' +
-      'html.dark .nx-toast-item.is-error{background:rgba(159,18,57,.97)}' +
-      '@keyframes nx-toast-in{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}' +
-      '@keyframes nx-toast-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px) scale(.98)}}' +
-      '@media (prefers-reduced-motion:reduce){.nx-toast-item,.nx-toast-item.is-out{animation:none}}';
-    document.head.appendChild(s);
-  }
+
   function host() {
     var h = document.getElementById(HOST_ID);
     if (!h) {
@@ -1418,7 +1212,6 @@ window.nexusCopy = function (text) {
       opts = opts || {};
       var text = String(message == null ? '' : message);
       if (!text || !document.body) return null;
-      ensureStyle();
       var type = opts.type === 'error' ? 'error' : opts.type === 'success' ? 'success' : 'info';
       var h = host();
       if (opts.key) {

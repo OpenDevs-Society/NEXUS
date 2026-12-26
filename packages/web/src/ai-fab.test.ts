@@ -128,7 +128,19 @@ describe("ai-fab injection", () => {
     expect(buttons).toHaveLength(1);
     expect(buttons[0].className).toBe("nexus-ai-fab");
     expect(buttons[0].attrs["aria-label"]).toBeTruthy();
-    expect(env.head.children.filter((c) => c.tag === "style")).toHaveLength(1);
+    expect(env.head.children.filter((c) => c.tag === "style")).toHaveLength(0);
+  });
+
+  it("loads its CSS externally only on pages where the FAB is active", () => {
+    const active = readFileSync(resolve(REPO_ROOT, "src/app/nexus-billing.html"), "utf8");
+    const excluded = readFileSync(resolve(REPO_ROOT, "src/app/nexus-home.html"), "utf8");
+    const link =
+      '<link id="nexus-ai-fab-style" rel="stylesheet" href="css/runtime/nexus-ai-fab-style.css"/>';
+    expect(active).toContain(link);
+    expect(excluded).not.toContain('id="nexus-ai-fab-style"');
+    expect(
+      readFileSync(resolve(REPO_ROOT, "css/runtime/nexus-ai-fab-style.css"), "utf8"),
+    ).toContain(".nexus-ai-fab");
   });
 
   it("waits for DOMContentLoaded while the document is loading", () => {

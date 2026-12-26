@@ -91,10 +91,13 @@ var LIGHTING_SCENES = [
       document.getElementById("accent-colors").innerHTML = ACCENT_COLORS.map(function (color) {
         var selected = color === selectedColor;
         var darkCheck = /^#([0-9a-f]{6})$/i.test(color) && ((parseInt(color.slice(1,3),16)*299 + parseInt(color.slice(3,5),16)*587 + parseInt(color.slice(5,7),16)*114)/1000 > 168);
-        return '<button type="button" data-lighting-action="color" data-lighting-value="' + encodeURIComponent(color) + '" aria-label="' + escapeLightingHtml(accentLabel(color)) + '" aria-pressed="' + (selected ? "true" : "false") + '" class="h-11 w-11 rounded-full flex items-center justify-center ring-4 ring-offset-2 transition ' + (selected ? 'ring-[#4C7DFF]/40 scale-105' : 'ring-transparent') + '" style="background:' + color + '">' +
+        return '<button type="button" data-lighting-action="color" data-lighting-value="' + encodeURIComponent(color) + '" aria-label="' + escapeLightingHtml(accentLabel(color)) + '" aria-pressed="' + (selected ? "true" : "false") + '" class="h-11 w-11 rounded-full flex items-center justify-center ring-4 ring-offset-2 transition ' + (selected ? 'ring-[#4C7DFF]/40 scale-105' : 'ring-transparent') + '" data-nx-lighting-color="' + escapeLightingHtml(color) + '">' +
           (selected ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="' + (darkCheck ? '#0f172a' : '#fff') + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : '') +
           '</button>';
       }).join("") + '<button type="button" aria-label="Renk ekle" class="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 active:scale-95 transition-transform" data-lighting-action="add-color"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>';
+      document.getElementById("accent-colors").querySelectorAll("[data-nx-lighting-color]").forEach(function (button) {
+        button.style.background = button.getAttribute("data-nx-lighting-color");
+      });
     }
     function addCustomColor() {
       // Uygulama içi NEXUS renk paletini aç; seçilen rengi palete ekle ve kaydet
