@@ -2296,3 +2296,40 @@ button.nx-reset.nx-accent-reset {
 .nx-perm-rooms { padding-top: 0.625rem; }
 .nx-guest-benefits.nx-guest-benefits--center { margin-left: auto; margin-right: auto; }
 .nx-guest-actions.nx-guest-actions--center { margin-left: auto; margin-right: auto; }
+
+/* Slice 14e: messages/logs/scan/misc template stilleri (eski satir ici karsiliklari) */
+.nx-msg-type-ico--rose { background: rgba(244,63,94,0.12); color: #f43f5e; }
+.nx-msg-type-ico--amber { background: rgba(245,158,11,0.14); color: #f59e0b; }
+.nx-msg-type-ico--blue { background: rgba(76,125,255,0.12); color: #4C7DFF; }
+.nx-unread-dot { position: absolute; top: -2px; right: -2px; box-shadow: 0 0 0 2px #fff; }
+.nx-soft-border { border: 1px solid rgba(148,163,184,0.18); }
+.nx-msg-nav-ico { width: 40px; height: 40px; border-radius: 12px; background: rgba(76,125,255,.12); }
+.nx-scan-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.nx-scan-btn { min-height: 44px; padding: 0 18px; border-radius: 9999px; background: var(--nx-accent,#4C7DFF); color: #fff; font-weight: 700; font-size: 14px; }
+.nx-scan-btn--ghost { background: rgba(255,255,255,.15); }
+.nx-stack-12 { display: flex; flex-direction: column; gap: 12px; }
+.nx-toast-lines { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.nx-toast-lines small { font-weight: 500; opacity: .7; font-size: 12px; text-align: left; }
+.ai-dot--d1 { animation-delay: 0.1s; }
+.ai-dot--d2 { animation-delay: 0.2s; }
+.nx-minw-0 { min-width: 0; }
+.nx-fab-logo { width: 100%; height: 100%; display: block; }
+/* room-scenes sabit SCENES katalog renkleri (nexus-room-scenes-page.js; hex 18 = %9.4 alfa) */
+.nx-rs-c-e11d48 { color: #e11d48; }
+.nx-rs-c-0ea5e9 { color: #0ea5e9; }
+.nx-rs-c-f97316 { color: #f97316; }
+.nx-rs-c-4c7dff { color: #4c7dff; }
+.nx-rs-c-f59e0b { color: #f59e0b; }
+.nx-rs-c-475569 { color: #475569; }
+.nx-rs-c-6366f1 { color: #6366f1; }
+.nx-rs-c-10b981 { color: #10b981; }
+.nx-rs-c-06b6d4 { color: #06b6d4; }
+.nx-rs-chip--e11d48 { background: #e11d4818; }
+.nx-rs-chip--0ea5e9 { background: #0ea5e918; }
+.nx-rs-chip--f97316 { background: #f9731618; }
+.nx-rs-chip--4c7dff { background: #4c7dff18; }
+.nx-rs-chip--f59e0b { background: #f59e0b18; }
+.nx-rs-chip--475569 { background: #47556918; }
+.nx-rs-chip--6366f1 { background: #6366f118; }
+.nx-rs-chip--10b981 { background: #10b98118; }
+.nx-rs-chip--06b6d4 { background: #06b6d418; }

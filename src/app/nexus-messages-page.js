@@ -46,9 +46,9 @@ lucide.createIcons();
           '<p class="nx-empty__text">Cihaz, enerji ve plan olayları gerçekleştikçe burada listelenir.</p>' +
           '<a href="nexus-instant-notifications.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Anlık Bildirimler</a></div>' +
           '<div class="nx-msg-types">' +
-            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico" style="background:rgba(244,63,94,0.12);color:#f43f5e;"><i class="w-4 h-4" data-lucide="shield-alert"></i></span><div><strong>Cihaz Uyarıları</strong><span>Bağlantı ve güvenlik durumları</span></div></div>' +
-            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico" style="background:rgba(245,158,11,0.14);color:#f59e0b;"><i class="w-4 h-4" data-lucide="zap"></i></span><div><strong>Enerji ve Planlar</strong><span>Tasarruf ve zamanlama özetleri</span></div></div>' +
-            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico" style="background:rgba(76,125,255,0.12);color:#4C7DFF;"><i class="w-4 h-4" data-lucide="sparkles"></i></span><div><strong>Sahne Olayları</strong><span>Çalıştırılan sahne kayıtları</span></div></div>' +
+            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico nx-msg-type-ico--rose"><i class="w-4 h-4" data-lucide="shield-alert"></i></span><div><strong>Cihaz Uyarıları</strong><span>Bağlantı ve güvenlik durumları</span></div></div>' +
+            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico nx-msg-type-ico--amber"><i class="w-4 h-4" data-lucide="zap"></i></span><div><strong>Enerji ve Planlar</strong><span>Tasarruf ve zamanlama özetleri</span></div></div>' +
+            '<div class="nx-msg-type-card"><span class="nx-msg-type-ico nx-msg-type-ico--blue"><i class="w-4 h-4" data-lucide="sparkles"></i></span><div><strong>Sahne Olayları</strong><span>Çalıştırılan sahne kayıtları</span></div></div>' +
           '</div>';
       } else {
         function eventBadge(ev) {
@@ -65,9 +65,9 @@ lucide.createIcons();
           var thumb = window.NX && NX.thumbForText ? NX.thumbForText((ev.title || '') + ' ' + (ev.detail || ''), 'w-10 h-10 object-contain shrink-0 rounded-xl') : '';
           var leading = thumb || ('<div class="relative w-11 h-11 rounded-2xl ' + b.bg + ' ' + b.fg + ' flex items-center justify-center flex-shrink-0">' +
             '<i class="w-5 h-5" data-lucide="' + b.icon + '"></i>' +
-            (unread ? '<span class="unread-dot w-2.5 h-2.5 bg-[#FF3B5C] rounded-full" style="position:absolute;top:-2px;right:-2px;box-shadow:0 0 0 2px #fff;"></span>' : '') +
+            (unread ? '<span class="unread-dot nx-unread-dot w-2.5 h-2.5 bg-[#FF3B5C] rounded-full"></span>' : '') +
             '</div>');
-          return '<article class="bg-white dark:bg-slate-800 rounded-2xl menu-container-shadow p-4 flex items-center gap-3.5" style="border:1px solid rgba(148,163,184,0.18);">' +
+          return '<article class="bg-white dark:bg-slate-800 rounded-2xl menu-container-shadow p-4 flex items-center gap-3.5 nx-soft-border">' +
             leading +
             '<div class="min-w-0 flex-1">' +
             '<div class="flex items-start justify-between gap-3">' +
@@ -125,7 +125,7 @@ lucide.createIcons();
       // Kısayol kartı: ikon kutusu + başlık + ok (ikon kutusu satır içi stil: derlenmiş Tailwind'de olmayan sınıflara bağımlı değil)
       function navCard(href, icon, title) {
         return '<a href="' + href + '" class="flex items-center gap-3 bg-white rounded-2xl menu-container-shadow p-4 mb-3 active:scale-[0.98] transition-transform">' +
-          '<span class="inline-flex shrink-0 items-center justify-center text-[#4C7DFF]" style="width:40px;height:40px;border-radius:12px;background:rgba(76,125,255,.12)"><i data-lucide="' + icon + '" class="w-5 h-5"></i></span>' +
+          '<span class="inline-flex shrink-0 items-center justify-center text-[#4C7DFF] nx-msg-nav-ico"><i data-lucide="' + icon + '" class="w-5 h-5"></i></span>' +
           '<span class="min-w-0 flex-1 font-bold text-slate-800">' + title + '</span>' +
           '<i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i></a>';
       }

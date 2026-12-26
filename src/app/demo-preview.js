@@ -259,7 +259,7 @@
       backdrop.innerHTML =
         '<div class="nx-demo-sheet">' +
         '  <div class="nx-demo-head">' +
-        '    <div style="min-width:0">' +
+        '    <div class="nx-minw-0">' +
         '      <span class="nx-demo-badge"><i></i>' + esc(T('DEMO ÖNİZLEME', 'DEMO PREVIEW')) + '</span>' +
         '      <h2 class="nx-demo-title" id="nx-demo-heading">' + esc(T('Örnek Akıllı Ev', 'Sample Smart Home')) + '</h2>' +
         '      <p class="nx-demo-sub">' + esc(T('Cihazları açıp kapatarak ve sahneleri deneyerek NEXUS\'u test et. Gerçek verilerin ve hesabın etkilenmez.', 'Try toggling sample devices and running scenes to explore NEXUS. Your real data and account are untouched.')) + '</p>' +

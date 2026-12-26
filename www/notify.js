@@ -1060,7 +1060,7 @@
       b.className = "nx-dlg-opt is-selected";
       b.setAttribute("role", "switch");
       b.setAttribute("aria-checked", "true");
-      b.innerHTML = '<span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><span></span><small style="font-weight:500;opacity:.7;font-size:12px;text-align:left"></small></span><i aria-hidden="true">✓</i>';
+      b.innerHTML = '<span class="nx-toast-lines"><span></span><small></small></span><i aria-hidden="true">✓</i>';
       b.firstChild.firstChild.textContent = r.title;
       b.firstChild.lastChild.textContent = r.sub;
       b.style.height = "auto";

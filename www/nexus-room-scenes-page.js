@@ -14,6 +14,8 @@
   var ROOM_ICON = [[/salon|oturma|living/, 'sofa'], [/yatak|bed/, 'bed-double'], [/mutfak|kitchen/, 'cooking-pot'], [/banyo|bath/, 'bath'],
     [/çocuk|cocuk|kid/, 'baby'], [/çalışma|calisma|ofis|office/, 'briefcase'], [/bahçe|bahce|balkon|teras|garden/, 'trees'], [/giriş|giris|koridor|hol/, 'door-open']];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // SCENES katalog hex'i -> nexus-ui.css'teki birebir renk sinifi eki (katalog sabit).
+  function rsHexCls(hex) { return String(hex || '#4C7DFF').replace('#', '').toLowerCase(); }
   function iconFor(room) { var k = NX.roomKey(room); for (var i = 0; i < ROOM_ICON.length; i++) if (ROOM_ICON[i][0].test(k)) return ROOM_ICON[i][1]; return 'house'; }
   function readState() { try { var s = JSON.parse(nexusGetItem('nexusRoomScenesActive') || '{}'); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }
 
@@ -41,7 +43,7 @@
           // Her kartta aynı "Dokun, çalışsın" yerine sahnenin bu odadaki gerçek etkisi yazılır.
           var hit = room.devices.filter(function (d) { return NX.sceneActsOf(s[0], d).length; }).length;
           return '<button type="button" data-room="' + esc(key) + '" data-room-name="' + esc(room.name) + '" data-scene="' + s[0] + '" data-title="' + esc(s[1]) + '" class="bg-slate-50 text-slate-700 border border-slate-100 rounded-2xl p-4 flex flex-col items-start gap-2 active-scale text-left">' +
-            '<i data-lucide="' + s[2] + '" class="w-6 h-6" style="color:' + s[3] + '"></i>' +
+            '<i data-lucide="' + s[2] + '" class="w-6 h-6 nx-rs-c-' + rsHexCls(s[3]) + '"></i>' +
             '<div><div class="font-bold text-sm leading-tight">' + esc(s[1]) + '</div>' +
             '<div class="text-xs text-slate-500 mt-0.5">' + (last ? 'Son çalıştırılan' : hit + ' cihaz') + '</div></div></button>';
         }).join('') + '</div></section>';
@@ -63,7 +65,7 @@
           '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' +
             previewScenes.map(function (s) {
               return '<div class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/50 flex items-center gap-3">' +
-                '<span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:' + s[3] + '18;color:' + s[3] + ';"><i data-lucide="' + s[2] + '" class="w-5 h-5"></i></span>' +
+                '<span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 nx-rs-c-' + rsHexCls(s[3]) + ' nx-rs-chip--' + rsHexCls(s[3]) + '"><i data-lucide="' + s[2] + '" class="w-5 h-5"></i></span>' +
                 '<span class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-tight">' + esc(s[1]) + '</span></div>';
             }).join('') +
           '</div>' +

@@ -47,7 +47,7 @@ lucide.createIcons();
         var leading = thumb ? ('<div class="shrink-0">' + thumb + '</div>') :
           ('<div class="w-11 h-11 rounded-2xl ' + b.bg + ' ' + b.fg + ' flex items-center justify-center flex-shrink-0">' +
             '<i class="w-5 h-5" data-lucide="' + b.icon + '"></i></div>');
-        return '<article class="bg-white dark:bg-slate-800 rounded-2xl p-4 flex gap-3.5 items-center" style="border:1px solid rgba(148,163,184,0.18);">' +
+        return '<article class="bg-white dark:bg-slate-800 rounded-2xl p-4 flex gap-3.5 items-center nx-soft-border">' +
           leading +
           '<div class="min-w-0 flex-1">' +
           '<div class="flex items-start justify-between gap-3">' +

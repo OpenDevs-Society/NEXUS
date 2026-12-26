@@ -47,9 +47,9 @@ var scanHelpReturnFocus = null;
       setScanStatus(msg.title + ' — ' + msg.text);
       var host = document.getElementById('scan-status');
       if (host && !document.getElementById('scan-lan-btn')) {
-        host.insertAdjacentHTML('afterend', '<div style="display:flex;gap:8px;justify-content:center;margin-top:12px">' +
-          '<button id="scan-lan-btn" type="button" data-scan-action="lan-pair" style="min-height:44px;padding:0 18px;border-radius:9999px;background:var(--nx-accent,#4C7DFF);color:#fff;font-weight:700;font-size:14px">Yerel ağdan ekle</button>' +
-          '<button type="button" data-scan-action="rescan" style="min-height:44px;padding:0 18px;border-radius:9999px;background:rgba(255,255,255,.15);color:#fff;font-weight:700;font-size:14px">Tekrar tara</button></div>');
+        host.insertAdjacentHTML('afterend', '<div class="nx-scan-actions">' +
+          '<button id="scan-lan-btn" type="button" data-scan-action="lan-pair" class="nx-scan-btn">Yerel ağdan ekle</button>' +
+          '<button type="button" data-scan-action="rescan" class="nx-scan-btn nx-scan-btn--ghost">Tekrar tara</button></div>');
       }
     }
 

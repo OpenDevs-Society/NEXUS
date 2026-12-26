@@ -219,7 +219,7 @@
           '<div class="w-11 h-11 rounded-2xl ' + tint + ' flex items-center justify-center flex-shrink-0"><i data-lucide="' + ico + '" class="w-5 h-5"></i></div>' +
           '<p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-snug">' + emptyText + '</p>' +
         '</div>';
-    return '<div style="display:flex;flex-direction:column;gap:12px;"><h3 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">' + title + '</h3>' +
+    return '<div class="nx-stack-12"><h3 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">' + title + '</h3>' +
       body + '</div>';
   }
 

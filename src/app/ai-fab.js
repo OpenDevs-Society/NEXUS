@@ -94,7 +94,7 @@
   fab.setAttribute('title', 'NEXUS AI Asistan');
   fab.innerHTML = [
     '<div class="fab-logo-wrap">',
-    '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXUS logo" role="img" style="width:100%;height:100%;display:block;">',
+    '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXUS logo" role="img" class="nx-fab-logo">',
     '<defs>',
     '<linearGradient id="nxlogo-fab" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">',
     '<stop stop-color="#8b7bff"/><stop offset="0.55" stop-color="#5b8dff"/><stop offset="1" stop-color="#8b7bff"/>',
