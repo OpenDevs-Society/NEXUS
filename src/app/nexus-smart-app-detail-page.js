@@ -18,7 +18,7 @@
         var mainEl = document.querySelector('main');
         var headerEl = mainEl.querySelector('header');
         Array.prototype.forEach.call(mainEl.children, function (child) {
-          if (child !== headerEl) { child.style.display = 'none'; }
+          if (child !== headerEl) { child.classList.add('hidden'); }
         });
         document.getElementById('smart-detail-title').textContent = 'Bulunamadı';
         var empty = document.createElement('section');

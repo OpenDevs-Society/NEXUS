@@ -987,8 +987,8 @@ window.addEventListener('error', function(e) {
       document.querySelectorAll('a[href="nexus-profile.html"]').forEach(function (link) {
         var existingImg = link.querySelector('.nav-user-avatar');
         var icon = link.querySelector('i[data-lucide="user"], svg.lucide-user, svg[data-lucide="user"]');
-        if (existingImg) existingImg.style.display = 'none';
-        if (icon) icon.style.display = '';
+        if (existingImg) existingImg.classList.add('hidden');
+        if (icon) icon.classList.remove('hidden');
       });
     } catch (e) {}
   }
