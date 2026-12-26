@@ -39,7 +39,7 @@ function smartHtml(value) {
             };
             if (!window.isNexusSiriSupported()) {
               var b = document.getElementById('siri-badge');
-              if (b) b.style.display = 'none';
+              if (b) b.classList.add('hidden');
             }
 
 function toggleHomeSelector() {
@@ -129,9 +129,9 @@ function switchTab(tabId, btnElement) {
       if (siriBadge) {
           const siriSupported = typeof window.isNexusSiriSupported === 'function' && window.isNexusSiriSupported();
           if (tabId === 'tab-clickrun' && siriSupported) {
-              siriBadge.style.display = 'flex';
+              siriBadge.classList.remove('hidden');
           } else {
-              siriBadge.style.display = 'none';
+              siriBadge.classList.add('hidden');
           }
       }
     }
@@ -293,16 +293,12 @@ function deleteStoredScenario(id, type) {
       const emptyAuto = document.getElementById('empty-automation');
       if (emptyAuto) {
         // 'block' yazmak .nx-empty'nin flex (ortalı) düzenini bozup ikonu sol üste atıyordu; boş değer stil dosyasındaki düzeni korur.
-        emptyAuto.style.display = (autos && autos.length > 0) ? 'none' : '';
+        emptyAuto.classList.toggle('hidden', !!(autos && autos.length > 0));
       }
 
       const emptyClick = document.getElementById('empty-clickrun');
       if (emptyClick) {
-        if (clickruns && clickruns.length > 0) {
-          emptyClick.style.display = 'none';
-        } else {
-          emptyClick.style.display = '';
-        }
+        emptyClick.classList.toggle('hidden', !!(clickruns && clickruns.length > 0));
       }
 
       // Lucide ikonlarını güncelle
