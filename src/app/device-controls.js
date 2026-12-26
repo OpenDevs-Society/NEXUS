@@ -10,8 +10,8 @@
     document.addEventListener("error", function (event) {
       var image = event.target;
       if (!image || !image.matches || !image.matches("img[data-image-fallback]")) return;
-      if (image.getAttribute("data-image-fallback") === "display") image.style.display = "none";
-      else image.style.visibility = "hidden";
+      if (image.getAttribute("data-image-fallback") === "display") image.classList.add("hidden");
+      else image.classList.add("invisible");
     }, true);
   }
 

@@ -198,6 +198,6 @@ lucide.createIcons();
     var programDevicesList = document.getElementById('program-devices-list');
     if (programDevicesList) {
       programDevicesList.addEventListener('error', function (event) {
-        if (event.target && event.target.matches('[data-hide-on-error]')) event.target.style.visibility = 'hidden';
+        if (event.target && event.target.matches('[data-hide-on-error]')) event.target.classList.add('invisible');
       }, true);
     }

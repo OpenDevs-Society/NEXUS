@@ -376,7 +376,7 @@
   function bindImageFallbacks(root) {
     if (!root) return;
     Array.prototype.forEach.call(root.querySelectorAll('[data-image-fallback]'), function (image) {
-      image.addEventListener('error', function () { image.style.visibility = 'hidden'; }, { once: true });
+      image.addEventListener('error', function () { image.classList.add('invisible'); }, { once: true });
     });
   }
 

@@ -16,11 +16,11 @@ function googleLogin() {
       var cloudOn = !!(cloud && cloud.enabled());
       // Google bulut yapılandırması varsa web, masaüstü ve mobil uygulamada sunulur
       if (!cloudOn || !cloud.googleAvailable()) {
-        if (gbtn) gbtn.style.display = 'none';
+        if (gbtn) gbtn.classList.add('hidden');
         var hint = document.getElementById('google-hint');
         if (cloudOn && hint) hint.classList.remove('hidden');
       } else {
-        if (gbtn) gbtn.style.display = 'flex';
+        if (gbtn) gbtn.classList.remove('hidden');
         var hint = document.getElementById('google-hint');
         if (hint) hint.classList.add('hidden');
       }

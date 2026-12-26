@@ -7,10 +7,10 @@ function googleLogin() {
     var hint = document.getElementById('google-hint');
     var cloudOn = !!(cloud && cloud.enabled());
     if (!cloudOn || !cloud.googleAvailable()) {
-      if (gbtn) gbtn.style.display = 'none';
+      if (gbtn) gbtn.classList.add('hidden');
       if (cloudOn && hint) hint.classList.remove('hidden');
     } else {
-      if (gbtn) gbtn.style.display = 'flex';
+      if (gbtn) gbtn.classList.remove('hidden');
       if (hint) hint.classList.add('hidden');
     }
     if (!cloudOn) return;
