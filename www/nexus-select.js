@@ -43,7 +43,10 @@
     }
     btn.__nxSync = sync;
 
-    sel.classList.add('hidden');
+    // Öznitelik ile gizle, 'hidden' SINIFI ile değil: sınıf listesi sayfanın durumudur,
+    // data-nx-class üzerinden düğmeye aynen yansır (sync isHidden). Sınıfa eklesek düğme
+    // de hidden doğar. [hidden] özniteliği preflight kuralıyla display:none!important gizler.
+    sel.hidden = true;
     sel.setAttribute('tabindex', '-1');
     sel.setAttribute('aria-hidden', 'true');
     // Sayfa kodu sınıfları (hidden, genişlik…) seçim kutusu üzerinden değiştirir: düğme bunları izler.
@@ -234,7 +237,8 @@
     sep.textContent = ':';
     sep.setAttribute('aria-hidden', 'true');
     wrap.appendChild(hh); wrap.appendChild(sep); wrap.appendChild(mm);
-    inp.classList.add('hidden');
+    // Öznitelik ile gizle (sınıf listesine dokunma: make() input sınıflarını select'lere kopyalar).
+    inp.hidden = true;
     inp.setAttribute('aria-hidden', 'true');
     inp.setAttribute('tabindex', '-1');
     inp.insertAdjacentElement('afterend', wrap);
