@@ -36,7 +36,7 @@ function renderAirQualityState(state, hasState) {
     const purifierTips = document.getElementById('air-purifier-tips');
     if (purifierToggle) {
       purifierToggle.classList.toggle('hidden', !hasState);
-      purifierToggle.style.display = hasState ? 'inline-flex' : 'none';
+      purifierToggle.classList.toggle('inline-flex', hasState);
     }
     if (purifierAdd) purifierAdd.classList.toggle('hidden', !!hasState);
     if (purifierTips) purifierTips.classList.toggle('hidden', !!hasState);

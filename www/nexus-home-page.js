@@ -97,7 +97,7 @@ lucide.createIcons();
       ['weather', 'dnd', 'energy', 'ai-protect'].forEach(function(id) {
         var el = document.getElementById('card-' + id);
         if (el) {
-          el.style.display = selectedIds.indexOf(id) !== -1 ? 'flex' : 'none';
+          el.classList.toggle('hidden', selectedIds.indexOf(id) === -1);
         }
       });
 

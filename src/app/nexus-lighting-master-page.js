@@ -191,12 +191,12 @@ var LIGHTING_SCENES = [
     if(getLightingDevices().length === 0) {
       document.documentElement.classList.add("nx-light-empty");
       var heroCard = document.getElementById("lighting-hero-card");
-      if (heroCard) { heroCard.classList.add("hidden"); heroCard.style.display = "none"; }
+      if (heroCard) { heroCard.classList.add("hidden"); }
       document.getElementById("lighting-controls").classList.add("hidden");
       var es = document.getElementById("empty-state");
       es.classList.remove("hidden");
       var ftr = document.querySelector("footer");
-      if (ftr) { ftr.classList.add("hidden"); ftr.style.display = "none"; }
+      if (ftr) { ftr.classList.add("hidden"); }
     } else {
       renderHero();
       renderRooms();

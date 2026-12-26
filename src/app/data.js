@@ -1344,7 +1344,7 @@ function syncHomeStaticCards() {
     CORE_SMART_HOME_IDS.forEach(id => {
         const el = document.getElementById('card-' + id);
         if (el) {
-            el.style.display = selected.has(id) ? 'flex' : 'none';
+            el.classList.toggle('hidden', !selected.has(id));
         }
     });
 }
@@ -1356,11 +1356,11 @@ function renderExtraSmartHomeCards() {
     const extras = window.getSelectedSmartHomeCards().filter(card => !CORE_SMART_HOME_IDS.includes(card.id));
     if (extras.length === 0) {
         grid.innerHTML = '';
-        grid.style.display = 'none';
+        grid.classList.add('hidden');
         return;
     }
 
-    grid.style.display = 'contents';
+    grid.classList.remove('hidden');
     grid.innerHTML = extras.map(card => buildCustomHomeCard(card)).join('');
 }
 

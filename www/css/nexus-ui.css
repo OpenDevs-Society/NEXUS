@@ -801,6 +801,8 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
 #extra-smart-home-grid {
   display: contents;
 }
+/* ID kuralı katmanlı .hidden'ı ezer; boşken ızgara gerçekten gizlenmeli (masaüstü !important kuralını da yener) */
+#extra-smart-home-grid.hidden { display: none !important; }
 
 /* ---------- Sohbet: yerel ağ komutu cihaza ulaşmadı ----------
    Asistan komutu gönderdiğinde "komut gitti" der; cihaz yanıt vermezse
