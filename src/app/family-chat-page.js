@@ -67,7 +67,7 @@
         : '<div class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-sm font-bold text-white">' + letter + '</div>';
       var p = member && member.lastSeenAt && HC && HC.presenceOf ? HC.presenceOf(member) : null;
       var dot = p
-        ? '<span class="nx-presence-dot rounded-full border-2 border-white dark:border-slate-900" style="position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;box-sizing:border-box;background:' + (p.key === "online" ? "#10b981" : p.key === "recent" ? "#fbbf24" : "#94a3b8") + '" title="' + esc(p.label) + '"></span>'
+        ? '<span class="nx-presence-dot nx-presence-dot--12 nx-presence-dot--' + (p.key === "online" ? "online" : p.key === "recent" ? "recent" : "offline") + ' rounded-full border-2 border-white dark:border-slate-900" title="' + esc(p.label) + '"></span>'
         : "";
       return '<span class="relative inline-flex shrink-0 ' + (mine ? "order-2" : "") + '" data-avatar-of="' + esc(member ? member.userId : "") + '">' + inner + dot + "</span>";
     }
@@ -498,7 +498,7 @@
       HC.status().then(function (st) {
         if (!st.ok) {
           if (st.reason === "cloud-off") emptyState("Bulut bağlantısı kapalı", "Aile sohbeti mesajları sunucuda saklar; bu sürümde bulut kapalı olduğu için kullanılamıyor.");
-          else emptyState("Aile Sohbeti seni bekliyor", "Ev üyelerinle şifreli mesajlaş, haftalık özeti gör.", '<ul class="nx-guest-benefits" style="margin-left:auto;margin-right:auto;"><li><span>1</span><span>Mesajlar tüm ev üyelerine anında ulaşır.</span></li><li><span>2</span><span>Hesabınla her cihazdan aynı sohbeti açarsın.</span></li></ul><div class="nx-guest-actions" style="margin-left:auto;margin-right:auto;"><a href="nexus-login.html" class="is-primary">Oturum Aç</a><a href="nexus-register.html" class="is-ghost">Hesap Oluştur</a></div>');
+          else emptyState("Aile Sohbeti seni bekliyor", "Ev üyelerinle şifreli mesajlaş, haftalık özeti gör.", '<ul class="nx-guest-benefits nx-guest-benefits--center"><li><span>1</span><span>Mesajlar tüm ev üyelerine anında ulaşır.</span></li><li><span>2</span><span>Hesabınla her cihazdan aynı sohbeti açarsın.</span></li></ul><div class="nx-guest-actions nx-guest-actions--center"><a href="nexus-login.html" class="is-primary">Oturum Aç</a><a href="nexus-register.html" class="is-ghost">Hesap Oluştur</a></div>');
           return;
         }
         me = st.userId;

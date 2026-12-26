@@ -92,20 +92,16 @@
     function isOwner(home) { return !home.cloud || home.myRole === "owner"; }
 
     // Üye görseli: varsa fotoğraf (yıkılırsa baş harfe döner) + çevrimiçi durumu noktası.
-    // Konum/boyut/renk satır içi: derlenmiş Tailwind'de -bottom-0.5 ve bg-amber-400 yok, nokta köşeden kayıyordu.
-    var PRESENCE_DOT = {
-      online: ' style="background:#10b981"',
-      recent: ' style="background:#fbbf24"',
-      offline: ' style="background:#94a3b8"',
-    };
-    var PRESENCE_POS = "position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;box-sizing:border-box;";
+    // Noktanın konum/boyut/renk stilleri nexus-ui.css'teki .nx-presence-dot sınıflarında
+    // (derlenmiş Tailwind'de -bottom-0.5 ve bg-amber-400 yoktu; satır içi stil gerekiyordu).
+    var PRESENCE_KEYS = { online: 1, recent: 1, offline: 1 };
     function memberAvatar(member) {
       var inner = member.avatar
         ? '<img src="' + esc(member.avatar) + '" alt="" class="h-11 w-11 rounded-full object-cover" data-household-avatar-fallback="' + esc((member.name || "?").charAt(0).toUpperCase()) + '"/>'
         : '<div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] font-bold text-white">' + esc((member.name || "?").charAt(0).toUpperCase()) + "</div>";
       // Yalnız bulut üyelerinin kalp atışı vardır; yerel üyede nokta gösterilmez.
       var p = member && member.lastSeenAt && HC && HC.presenceOf ? HC.presenceOf(member) : null;
-      var dot = p ? '<span class="nx-presence-dot rounded-full border-2 border-white dark:border-slate-900"' + (PRESENCE_DOT[p.key] || PRESENCE_DOT.offline).replace('style="', 'style="' + PRESENCE_POS) + ' title="' + esc(p.label) + '"></span>' : "";
+      var dot = p ? '<span class="nx-presence-dot nx-presence-dot--14 nx-presence-dot--' + (PRESENCE_KEYS[p.key] ? p.key : "offline") + ' rounded-full border-2 border-white dark:border-slate-900" title="' + esc(p.label) + '"></span>' : "";
       return '<span class="relative inline-flex shrink-0">' + inner + dot + "</span>";
     }
     function memberPresenceLabel(member) {
@@ -194,12 +190,12 @@
       var homes = loadHomes();
       var list = document.getElementById("homes-list");
       if (!homes.length) {
-        list.innerHTML = '<div class="nx-empty" style="padding:32px 24px;">' +
+        list.innerHTML = '<div class="nx-empty nx-empty--hero-pad">' +
           '<div class="nx-empty__icon" aria-hidden="true">' +
             '<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 10v10h14V10"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 20v-6h6v6"/></svg>' +
           '</div>' +
           '<p class="nx-empty__title">Henüz bir evin yok</p>' +
-          '<p class="nx-empty__text" style="max-width:420px;">Ev seçicideki &ldquo;Evim&rdquo; varsayılan yerel görünümdür. Üyeler ve bulut paylaşımı için yeni bir ev oluştur ya da davet koduyla katıl.</p>' +
+          '<p class="nx-empty__text nx-empty__text--w420">Ev seçicideki &ldquo;Evim&rdquo; varsayılan yerel görünümdür. Üyeler ve bulut paylaşımı için yeni bir ev oluştur ya da davet koduyla katıl.</p>' +
           '</div>';
         return;
       }
@@ -770,12 +766,11 @@
     function permSwitch(ref, key, enabled, disabled) {
       var trackBg = enabled ? 'bg-[#4C7DFF]' : 'bg-slate-300 dark:bg-slate-600';
       var cursorCls = disabled ? 'cursor-not-allowed opacity-75' : 'cursor-pointer active:scale-95';
-      var transformStyle = enabled ? 'transform:translateX(20px);' : 'transform:translateX(0);';
       var hint = disabled ? 'Ev sahibi yetkileri kapatılamaz' : (enabled ? 'Yetkiyi kapat' : 'Yetkiyi aç');
       return '<button type="button" role="switch" aria-checked="' + (enabled ? 'true' : 'false') + '" title="' + hint + '"' +
         ' class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none ' + trackBg + ' ' + cursorCls + '"' +
         (disabled ? ' disabled' : ' data-household-action="toggle-permission" data-user-id="' + esc(ref) + '" data-permission-key="' + esc(key) + '"') + '>' +
-        '<span class="pointer-events-none block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 absolute top-1 left-1" style="' + transformStyle + '"></span></button>';
+        '<span class="pointer-events-none block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 absolute top-1 left-1 nx-perm-knob' + (enabled ? ' nx-perm-knob--on' : '') + '"></span></button>';
     }
     function openPermissions() {
       var home = currentHome();
@@ -801,7 +796,7 @@
         var roomChips = "";
         if (!locked && Array.isArray(home.rooms) && home.rooms.length) {
           var restricted = member.perms && Array.isArray(member.perms.rooms) ? member.perms.rooms : null;
-          roomChips = '<div class="mt-1 border-t border-slate-200 dark:border-slate-700" style="padding-top:0.625rem">' +
+          roomChips = '<div class="mt-1 border-t border-slate-200 dark:border-slate-700 nx-perm-rooms">' +
             '<p class="mb-2 text-xs font-bold text-slate-400">Oda Erişimi</p><div class="flex flex-wrap gap-1.5">' +
             '<button type="button" data-household-action="all-member-rooms" data-user-id="' + esc(member.userId) + '" class="rounded-full px-3 py-1 text-xs font-bold transition-colors ' +
               (restricted === null ? "bg-[#4C7DFF] text-white" : "bg-white text-slate-500 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700") + '">Tüm odalar</button>' +

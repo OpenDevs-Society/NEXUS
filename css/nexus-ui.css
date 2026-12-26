@@ -2280,3 +2280,19 @@ button.nx-reset.nx-accent-reset {
 .nx-dev-nf-ico--blue { background: rgba(76,125,255,0.12); color: #4C7DFF; }
 .nx-dev-nf-ico--green { background: rgba(16,185,129,0.12); color: #10b981; }
 .nx-dev-nf-ico--amber { background: rgba(245,158,11,0.14); color: #f59e0b; }
+
+/* Slice 14d: presence noktasi + household/family-chat template stilleri
+   (eski satir ici karsiliklari). nx-presence-dot daha once sadece hook'ti,
+   kurali yoktu; konum/boyut/renk artik burada. */
+.nx-presence-dot { position: absolute; right: -2px; bottom: -2px; box-sizing: border-box; }
+.nx-presence-dot--14 { width: 14px; height: 14px; }
+.nx-presence-dot--12 { width: 12px; height: 12px; }
+.nx-presence-dot--online { background: #10b981; }
+.nx-presence-dot--recent { background: #fbbf24; }
+.nx-presence-dot--offline { background: #94a3b8; }
+.nx-empty .nx-empty__text--w420 { max-width: 420px; }
+.nx-perm-knob { transform: translateX(0); }
+.nx-perm-knob--on { transform: translateX(20px); }
+.nx-perm-rooms { padding-top: 0.625rem; }
+.nx-guest-benefits.nx-guest-benefits--center { margin-left: auto; margin-right: auto; }
+.nx-guest-actions.nx-guest-actions--center { margin-left: auto; margin-right: auto; }
