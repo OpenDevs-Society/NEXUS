@@ -88,7 +88,7 @@ var scanHelpReturnFocus = null;
       button.disabled = true;
       if (text) text.textContent = label;
       // Çalışmayan bir fener düğmesi gösterilmez; boş hücre ızgarayı dengeli tutar.
-      button.style.visibility = 'hidden';
+      button.classList.add('invisible');
       button.setAttribute('aria-hidden', 'true');
     }
 
@@ -107,7 +107,7 @@ var scanHelpReturnFocus = null;
         return;
       }
       button.disabled = false;
-      button.style.visibility = '';
+      button.classList.remove('invisible');
       button.removeAttribute('aria-hidden');
       if (text) text.textContent = torchOn ? 'Fener Açık' : 'Fener Kapalı';
     }

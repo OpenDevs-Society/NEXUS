@@ -35,7 +35,7 @@
       /* Fixed height for the main content area to allow scrolling if needed, minus bottom nav */
       .content-area {
         min-height: calc(100vh - 80px);
-        padding-bottom: 20px;
+        /* Alt dolgu .nx-safe-bottom-main sınıfından gelir; burada ezilmemeli (eskiden satır içi style ile korunuyordu). */
       }
       /* Custom shadow for the white container */
       .menu-container-shadow {
@@ -54,7 +54,7 @@
   </head>
   <body class="bg-gradient-custom text-slate-900">
     <!-- BEGIN: MainContent -->
-    <main class="content-area px-5 pt-12" style="padding-bottom: max(8rem, calc(env(safe-area-inset-bottom) + 84px))">
+    <main class="nx-safe-bottom-main content-area px-5 pt-12">
       <!-- BEGIN: HeaderSection (Kullanıcı Bilgileri sayfasına gider + sağ üstte Ayarlar) -->
       <div class="flex items-center justify-between mb-8">
         <a
@@ -87,9 +87,8 @@
             </div>
             <!-- User Name -->
             <h1
-              class="text-2xl font-bold tracking-tight break-words"
+              class="text-2xl font-bold tracking-tight break-words nx-profile-name"
               id="profile-name"
-              style="font-size: 28px; font-weight: 800; overflow-wrap: anywhere;"
             >
               Misafir
             </h1>
@@ -108,10 +107,10 @@
         </a>
       </div>
       <!-- END: HeaderSection -->
-      <section id="guest-welcome" class="hidden mt-5 mb-5 rounded-3xl bg-white dark:bg-slate-900 p-5 menu-container-shadow border border-slate-100 dark:border-slate-800" style="margin-bottom: 16px;">
+      <section id="guest-welcome" class="hidden mt-5 mb-4 rounded-3xl bg-white dark:bg-slate-900 p-5 menu-container-shadow border border-slate-100 dark:border-slate-800">
         <p class="text-base font-extrabold">Hoş geldin! 👋</p>
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Hesap oluşturursan cihazların, sahnelerin ve ev ayarların güvende kalır ve her cihazında seninle olur.</p>
-        <div class="nx-guest-actions" style="max-width:none;">
+        <div class="nx-guest-actions nx-guest-actions--full">
           <a href="nexus-register.html" class="is-primary">Hesap Oluştur</a>
           <a href="nexus-login.html" class="is-ghost">Oturum Aç</a>
         </div>
@@ -237,16 +236,11 @@
     <!-- BEGIN: BottomNavigation -->
     <nav
       class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-around px-2 z-50"
-      style="
-        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-        height: calc(4.5rem + env(safe-area-inset-bottom));
-      "
       data-purpose="bottom-nav"
     >
       <a
         href="nexus-home.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: #64748b"
         aria-current="false"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="home"></i>
@@ -255,7 +249,6 @@
       <a
         href="nexus-smart.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: #64748b"
         aria-current="false"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="layout-grid"></i>
@@ -264,7 +257,6 @@
       <a
         href="nexus-discover.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: #64748b"
         aria-current="false"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="compass"></i>
@@ -273,7 +265,6 @@
       <a
         href="nexus-profile.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: var(--nx-accent,#4C7DFF)"
         aria-current="page"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="user"></i>

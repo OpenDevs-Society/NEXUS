@@ -82,6 +82,18 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   container. Migration rollback/repeat, grants, two-account visibility, invite,
   AI quota, revocation, ownership and removal checks passed. This does not verify
   hosted Supabase behavior, payment or cron jobs.
+- CSP static-style migration (2026-12-26): no static `style=` attribute remains in the
+  66 `nexus-*.html` source pages. A full `pnpm audit:ui` re-run (1,072 measurements)
+  caught two consistency regressions introduced by the migration; both were fixed and
+  re-verified. `nexus-device-updates.html` header bottom padding was standardised to the
+  48/16 px shell rhythm (`pb-4`; it had been a hidden 15 px inline override). In
+  `nexus-profile.html` the page-local `.content-area` rule no longer sets
+  `padding-bottom: 20px`: an inline style used to override it, but as a class it dropped
+  the main bottom padding from 128 px to 20 px, letting the bottom nav cover the HomeKit
+  link at 320 px and landscape phone. Targeted profile re-audit after the fix:
+  16 measurements, zero findings. After the fixes: `pnpm test` 2,907/2,907, typecheck,
+  `measure-layout --check` (shell standard compliant), `verify:desktop`, i18n coverage
+  100% and the live language sweep all passed.
 
 ## Release artifacts (2026-12-25)
 

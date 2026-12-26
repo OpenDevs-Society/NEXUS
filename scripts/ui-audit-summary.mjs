@@ -44,9 +44,10 @@ for (const r of R) {
   const language = r.language || "tr";
   const languageBase = language.split("-")[0];
   const expectedDirection = RTL_LANGS.has(languageBase) ? "rtl" : "ltr";
+  const actualDirection = m.dir || "ltr";
   if (r.language) {
-    if (m.dir !== expectedDirection) {
-      buckets.direction.push(`${tag}: ${language} beklenen ${expectedDirection}, gerçek ${m.dir || "(eksik)"}`);
+    if (actualDirection !== expectedDirection) {
+      buckets.direction.push(`${tag}: ${language} beklenen ${expectedDirection}, gerçek ${actualDirection}`);
     }
     if (!m.htmlLang || m.htmlLang.split("-")[0] !== languageBase) {
       buckets.direction.push(`${tag}: html lang=${m.htmlLang || "(eksik)"}, seçili dil=${language}`);

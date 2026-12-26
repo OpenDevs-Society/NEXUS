@@ -58,7 +58,7 @@
 <script src="nexus-discover-hydrate.js"></script>
 <!-- END: Header -->
 <!-- BEGIN: Main Features List -->
-<main class="flex-1 px-5 space-y-4 pb-24 overflow-y-auto" style="padding-bottom: max(8rem, calc(env(safe-area-inset-bottom) + 84px))">
+<main class="nx-safe-bottom-main flex-1 px-5 space-y-4 pb-24 overflow-y-auto">
 <div class="relative pt-1">
   <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
     <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -351,20 +351,20 @@
 </main>
 <!-- END: Main Features List -->
 <!-- BEGIN: Bottom Navigation -->
-<nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-around px-2 z-50" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); height: calc(4.5rem + env(safe-area-inset-bottom));" data-purpose="bottom-nav">
-  <a href="nexus-home.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: #64748B;" aria-current="false">
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-around px-2 z-50" data-purpose="bottom-nav">
+  <a href="nexus-home.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="false">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="home"></i>
     <span class="text-[10px] font-semibold leading-none">Ev</span>
   </a>
-  <a href="nexus-smart.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: #64748B;" aria-current="false">
+  <a href="nexus-smart.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="false">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="layout-grid"></i>
     <span class="text-[10px] font-semibold leading-none">Ak&#305;ll&#305;</span>
   </a>
-  <a href="nexus-discover.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: var(--nx-accent,#4C7DFF);" aria-current="page">
+  <a href="nexus-discover.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="page">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="compass"></i>
     <span class="text-[10px] font-semibold leading-none">Ke&#351;fet</span>
   </a>
-  <a href="nexus-profile.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: #64748B;" aria-current="false">
+  <a href="nexus-profile.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="false">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="user"></i>
     <span class="text-[10px] font-semibold leading-none">Profil</span>
   </a>

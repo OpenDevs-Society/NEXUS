@@ -106,3 +106,205 @@
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
 }
+
+/* Shared mobile navigation geometry and selected state. */
+[data-purpose="bottom-nav"] {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  height: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+[data-purpose="bottom-nav"] > a[aria-current="page"] {
+  color: var(--nx-accent, #4c7dff);
+}
+
+[data-purpose="bottom-nav"] > a[aria-current="false"] {
+  color: #64748b;
+}
+
+.nx-safe-bottom-main {
+  padding-bottom: max(8rem, calc(env(safe-area-inset-bottom) + 84px));
+}
+
+.nx-safe-area-top {
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
+.nx-home-quick-add-backdrop {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.nx-home-quick-add-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 236, 255, 0.88) 100%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.nx-energy-empty-icon {
+  margin: 0 auto 18px;
+}
+
+.nx-empty__icon.nx-energy-empty-icon {
+  margin: 0 auto 18px;
+}
+
+.nx-energy-empty-chips {
+  margin-top: 12px;
+}
+
+.nx-energy-history-divider {
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.nx-energy-input {
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: transparent;
+  color: inherit;
+}
+
+.nx-energy-price-input {
+  min-width: 0;
+}
+
+.nx-energy-currency-input {
+  width: 6.5rem;
+}
+
+.nx-profile-name {
+  font-size: 28px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.nx-guest-actions.nx-guest-actions--full {
+  max-width: none;
+}
+
+.nx-guest-benefits.nx-guest-benefits--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.qs-hero-ico--accent {
+  background: color-mix(in srgb, var(--qs-accent) 12%, transparent);
+  color: var(--qs-accent);
+}
+
+.qs-ico--accent {
+  background: #4c7dff1f;
+  color: #4c7dff;
+}
+
+.qs-ico--cyan {
+  background: #06b6d41f;
+  color: #06b6d4;
+}
+
+.nx-safe-bottom-chat-input {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.nx-notice.nx-notice--compact {
+  padding: 8px 14px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.nx-safe-bottom-sheet {
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+
+.nx-safe-bottom-composer {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.nx-safe-bottom-24 {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.nx-safe-top-16 {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+}
+
+.nx-notification-sound-note {
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.nx-schedule-empty.nx-empty {
+  margin: 8px auto;
+  max-width: 420px;
+}
+
+.nx-map-locate-button {
+  bottom: max(3rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)));
+}
+
+.nx-map-confirm-bar {
+  padding-bottom: max(2rem, calc(1rem + env(safe-area-inset-bottom, 0px)));
+}
+
+.nx-map-save-location {
+  background: var(--nx-accent-text, #2452d9);
+}
+
+.nx-onboarding-safe-inset {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.nx-onboarding-skip-safe {
+  top: max(1.25rem, env(safe-area-inset-top, 0px));
+  right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+.nx-safe-top-register-back {
+  top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.25rem));
+}
+
+.nx-radar-ring-delay-1 {
+  animation-delay: 1s;
+}
+
+.nx-radar-ring-delay-2 {
+  animation-delay: 2s;
+}
+
+.wheel-item.wheel-sep {
+  height: 200px;
+}
+
+.nx-pair-direct-input {
+  min-height: 44px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.nx-accent-surface {
+  background: var(--nx-accent, #4c7dff);
+}
+
+.nx-plus-family-cta {
+  margin-top: 0 !important;
+  min-width: 170px;
+}
+
+.nx-empty.nx-empty--camera {
+  margin: 24px auto;
+  max-width: 420px;
+}
+
+.nx-username-value {
+  direction: rtl;
+  text-align: left;
+}
+
+.nx-leave-home-header {
+  view-transition-name: main-header;
+}
+
+.nx-leave-home-main {
+  view-transition-name: main-content;
+}

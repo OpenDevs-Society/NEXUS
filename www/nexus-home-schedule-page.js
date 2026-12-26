@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     var sWrap = document.getElementById('strategy-wrap');
     var sList = document.getElementById('strategy-list');
     if (titles.length) {
-        sWrap.style.display = '';
+        sWrap.classList.remove('hidden');
         titles.forEach(function (t) {
             var el = document.createElement('a');
             el.href = 'nexus-energy.html';

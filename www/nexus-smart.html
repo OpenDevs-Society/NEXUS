@@ -150,25 +150,14 @@
 
     <!-- BEGIN: QuickAddMenu (buzlu cam alt sayfa) -->
     <div
-      class="fixed inset-0 z-40 hidden bg-black/20"
+      class="nx-home-quick-add-backdrop fixed inset-0 z-40 hidden bg-black/20"
       id="quick-add-backdrop"
       data-smart-action="toggle-quick-add"
-      style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)"
     ></div>
     <div
-      class="qa-sheet fixed inset-x-0 bottom-0 z-50 rounded-t-[3rem] pt-6 pb-12 px-6 flex flex-col items-center translate-y-full transition-transform duration-300"
+        class="nx-home-quick-add-panel qa-sheet fixed inset-x-0 bottom-0 z-50 rounded-t-[3rem] pt-6 pb-12 px-6 flex flex-col items-center translate-y-full transition-transform duration-300"
       data-purpose="quick-add-menu"
       id="quick-add-menu"
-      style="
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.92) 0%,
-          rgba(240, 236, 255, 0.88) 100%
-        );
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
-      "
     >
       <!-- Kapat butonu -->
       <div class="w-full flex justify-end mb-2">
@@ -422,9 +411,8 @@
     <!-- END: Tabs Navigation -->
     <!-- BEGIN: Main Content / Empty State -->
     <main
-      class="flex-grow px-5 pt-6 pb-28"
+      class="nx-safe-bottom-main flex-grow px-5 pt-6 pb-28"
       data-purpose="main-content"
-      style="padding-bottom: max(8rem, calc(env(safe-area-inset-bottom) + 84px))"
     >
       <div id="tab-smart" class="block">
         <div
@@ -545,9 +533,9 @@
         </div>
         <p class="qs-sub" id="ready-sub">Dokununca eşleşmiş cihazlarında hemen çalışır.</p>
         <div class="qs-grid" id="ready-scenes"></div>
-        <div id="ready-empty" class="nx-empty" style="display: none"></div>
+        <div id="ready-empty" class="nx-empty hidden"></div>
 
-        <div class="flex items-center justify-between mb-4" style="margin-top: 28px">
+        <div class="flex items-center justify-between mt-7 mb-4">
           <h3 class="text-xl font-bold text-gray-900">Senaryolarım</h3>
           <a
             id="siri-badge"
@@ -611,16 +599,11 @@
     <!-- BEGIN: Bottom Navigation -->
     <nav
       class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-around px-2 z-50"
-      style="
-        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-        height: calc(4.5rem + env(safe-area-inset-bottom));
-      "
       data-purpose="bottom-nav"
     >
       <a
         href="nexus-home.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: #64748b"
         aria-current="false"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="home"></i>
@@ -629,7 +612,6 @@
       <a
         href="nexus-smart.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: var(--nx-accent, #4c7dff)"
         aria-current="page"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="layout-grid"></i>
@@ -638,7 +620,6 @@
       <a
         href="nexus-discover.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: #64748b"
         aria-current="false"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="compass"></i>
@@ -647,7 +628,6 @@
       <a
         href="nexus-profile.html"
         class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95"
-        style="color: #64748b"
         aria-current="false"
       >
         <i class="w-6 h-6 stroke-[1.75]" data-lucide="user"></i>

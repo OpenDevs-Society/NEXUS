@@ -70,7 +70,7 @@
       var icon = ACTION_ICON[m[0]] || "shield-check";
       return (
         '<button type="button" class="qs-choice' + (on ? " is-on" : "") + (blocked ? " opacity-50" : "") + '" data-scene="secmode:' + m[0] + '"' + (blocked ? ' disabled aria-disabled="true"' : "") + ">" +
-        '<span class="qs-ico" style="background:#06b6d41f;color:#06b6d4"><i data-lucide="' + icon + '"></i></span>' +
+        '<span class="qs-ico qs-ico--cyan"><i data-lucide="' + icon + '"></i></span>' +
         '<span class="qs-body"><span class="qs-title">' + ACTION_LABEL[m[0]] + "</span>" +
         '<span class="qs-meta">' + (blocked ? "Tetikleyiciyle aynı mod (döngüyü önlemek için devre dışı)." : "Yalnızca NEXUS modunu değiştirir; cihazlara dokunmaz.") + '</span></span><span class="qs-radio"></span></button>'
       );

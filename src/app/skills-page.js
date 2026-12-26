@@ -158,7 +158,7 @@
       if (!sw.length) return '';
       var on = S.scene === 'device';
       var h = '<button type="button" class="qs-choice' + (on ? ' is-on' : '') + '" data-scene="device">' +
-        '<span class="qs-ico" style="background:#4C7DFF1f;color:#4C7DFF"><i data-lucide="power"></i></span>' +
+        '<span class="qs-ico qs-ico--accent"><i data-lucide="power"></i></span>' +
         '<span class="qs-body"><span class="qs-title">Bir cihazı aç ya da kapat</span><span class="qs-meta">Seçtiğin tek cihaza komut gönderir.</span></span><span class="qs-radio"></span></button>';
       if (on) {
         h += '<div class="qs-preview"><h5>Hangi cihaz?</h5><div class="qs-chips">' +

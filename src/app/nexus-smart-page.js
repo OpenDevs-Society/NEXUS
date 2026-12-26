@@ -330,8 +330,8 @@ function deleteStoredScenario(id, type) {
       grid.innerHTML = '';
       var avail = QS.available();
       if (!avail.length) {
-        if (sub) sub.style.display = 'none';
-        empty.style.display = '';
+        if (sub) sub.classList.add('hidden');
+        empty.classList.remove('hidden');
         empty.innerHTML = '<div class="nx-empty__icon" aria-hidden="true"><i data-lucide="sparkles"></i></div>' +
           '<p class="nx-empty__title">Öneri hazır değil</p>' +
           '<p class="nx-empty__text">' + (QS.hasDevices()
@@ -341,8 +341,8 @@ function deleteStoredScenario(id, type) {
         if (typeof lucide !== 'undefined') lucide.createIcons();
         return;
       }
-      if (sub) sub.style.display = '';
-      empty.style.display = 'none';
+      if (sub) sub.classList.remove('hidden');
+      empty.classList.add('hidden');
       grid.innerHTML = avail.map(function (s) {
         return '<button type="button" class="qs-tile" data-scene="' + qsEsc(s.id) + '">' +
           '<span class="qs-ico" style="background:' + s.hex + '1f;color:' + s.hex + '"><i data-lucide="' + qsEsc(s.icon) + '"></i></span>' +

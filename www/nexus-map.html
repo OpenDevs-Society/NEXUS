@@ -106,18 +106,18 @@
 </div>
 <!-- END: CenterPin -->
 <!-- BEGIN: LocateButton -->
-<button aria-label="Konumumu bul" class="absolute bottom-12 right-5 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#4C7DFF] active:scale-95 transition-transform" style="bottom: max(3rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)))" data-purpose="locate-me">
+<button aria-label="Konumumu bul" class="nx-map-locate-button absolute right-5 z-10 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#4C7DFF] active:scale-95 transition-transform" data-purpose="locate-me">
 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke-linecap="round"></path></svg>
 </button>
 <!-- END: LocateButton -->
 <!-- BEGIN: ConfirmBar (konum seçilince Kaydet/İptal sorusu) -->
-<div class="confirm-bar absolute bottom-0 inset-x-0 z-20 p-4 pb-8" style="padding-bottom: max(2rem, calc(1rem + env(safe-area-inset-bottom, 0px)))" data-purpose="confirm-bar" id="confirm-bar">
+<div class="nx-map-confirm-bar confirm-bar absolute bottom-0 inset-x-0 z-20 p-4 pb-8" data-purpose="confirm-bar" id="confirm-bar">
 <div class="bg-white rounded-3xl shadow-xl p-5 max-w-xl mx-auto">
 <p class="text-sm font-semibold text-slate-500 mb-1">Konum seçildi</p>
 <p class="font-bold text-slate-900 mb-4 truncate" id="confirm-address"></p>
 <div class="flex gap-3">
 <button aria-label="İptal Et" id="map-discard-location" class="flex-1 inline-flex items-center justify-center gap-2 bg-white border border-slate-200 rounded-2xl py-3.5 font-bold text-slate-700 active:scale-[0.98] transition-transform"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>İptal Et</button>
-<button aria-label="Ayarları Kaydet" id="map-save-location" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white rounded-2xl py-3.5 font-bold active:scale-[0.98] transition-transform" style="background: var(--nx-accent-text, #2452D9);"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ayarları Kaydet</button>
+<button aria-label="Ayarları Kaydet" id="map-save-location" class="nx-map-save-location flex-1 inline-flex items-center justify-center gap-2 bg-[#4C7DFF] text-white rounded-2xl py-3.5 font-bold active:scale-[0.98] transition-transform"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ayarları Kaydet</button>
 </div>
 </div>
 </div>

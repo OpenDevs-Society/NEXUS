@@ -44,7 +44,7 @@
       <section id="camera-list" class="space-y-4"></section>
 
       <!-- Kamera cihazı yoksa dürüst boş durum -->
-      <section id="camera-empty" class="nx-empty hidden" style="margin: 24px auto; max-width: 420px;">
+      <section id="camera-empty" class="nx-empty nx-empty--camera hidden">
         <div class="nx-empty__icon"><i class="w-7 h-7" data-lucide="video-off"></i></div>
         <h3 class="nx-empty__title">Kamera cihazı yok</h3>
         <p class="nx-empty__text">Kamera ekleyince durumunu ve gizlilik ayarını buradan izlersin. Anlık görüntü (snapshot) sunan kameralarda burada canlı görünüm açılır; RTSP akışı cihaz uygulamasında kalır.</p>
@@ -52,7 +52,7 @@
       </section>
 
       <!-- Not: uygulama içinde video akışı yok; dürüst bilgi -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2" style="grid-column: 1 / -1;">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 col-span-full">
         <a href="nexus-pair.html" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-start gap-3 active:scale-[0.99] transition-transform">
           <span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center shrink-0"><i data-lucide="camera" class="w-5 h-5"></i></span>
           <div><p class="text-sm font-bold text-slate-900">Uyumlu Kamera Ekleme</p><p class="text-xs text-slate-500 mt-0.5 leading-snug">Aynı Wi-Fi ağındaki desteklenen kameraları Cihaz Ekle bölümünden tanımlayabilirsin.</p></div>

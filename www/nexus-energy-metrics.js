@@ -4,7 +4,7 @@
     function sync() {
       var live = txt('live-power') || '—', today = txt('eh-today') || '—', week = txt('eh-week') || '—';
       var hist = document.getElementById('eh-body');
-      var hasHistory = !!(hist && hist.style.display !== 'none');
+      var hasHistory = !!(hist && !hist.classList.contains('hidden'));
       var meters = false;
       try {
         var ds = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || [];

@@ -77,7 +77,7 @@
 </head>
 <body class="bg-dashboard-gradient min-h-screen flex flex-col text-slate-900">
 <!-- Pull to Refresh Indicator -->
-<div id="nexus-ptr" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 flex items-center gap-2 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-slate-100 dark:border-slate-700 text-xs font-bold text-[#4C7DFF]" style="top: max(0.75rem, env(safe-area-inset-top, 0px))">
+<div id="nexus-ptr" class="nx-safe-area-top hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 flex items-center gap-2 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-lg border border-slate-100 dark:border-slate-700 text-xs font-bold text-[#4C7DFF]">
   <svg id="nexus-ptr-icon" class="w-4 h-4 animate-spin hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
   <span id="nexus-ptr-text">Yenilemek için çekin</span>
 </div>
@@ -106,8 +106,8 @@
 </header>
 <!-- END: Header -->
 <!-- BEGIN: QuickAddMenu (buzlu cam alt sayfa) -->
-<div class="fixed inset-0 z-40 hidden bg-black/20" id="quick-add-backdrop" data-home-action="toggle-quick-add" style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"></div>
-<div class="qa-sheet fixed inset-x-0 bottom-0 z-50 rounded-t-[3rem] pt-6 pb-12 px-6 flex flex-col items-center" data-purpose="quick-add-menu" id="quick-add-menu" style="background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(240,236,255,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 -10px 40px rgba(0,0,0,0.1);">
+<div class="nx-home-quick-add-backdrop fixed inset-0 z-40 hidden bg-black/20" id="quick-add-backdrop" data-home-action="toggle-quick-add"></div>
+<div class="nx-home-quick-add-panel qa-sheet fixed inset-x-0 bottom-0 z-50 rounded-t-[3rem] pt-6 pb-12 px-6 flex flex-col items-center" data-purpose="quick-add-menu" id="quick-add-menu">
 <div id="quick-add-handle" class="w-14 h-1.5 rounded-full bg-slate-300/80 mb-4"></div>
 <!-- Kapat butonu -->
 <div class="w-full flex justify-end mb-2">
@@ -189,7 +189,7 @@
 </section>
 <!-- END: NEXUS AI Input -->
 <!-- BEGIN: MainContent -->
-<main class="flex-grow pt-4 pb-32 px-5" style="padding-bottom: max(8rem, calc(env(safe-area-inset-bottom) + 84px))">
+<main class="nx-safe-bottom-main flex-grow pt-4 pb-32 px-5">
 <!-- Durum şeridi: evdeki cihazların gerçek durumundan tek satır özet (data.js → renderStatusStrip) -->
 <div id="nx-status-strip" class="nx-status-strip" role="status" hidden></div>
 <!-- Favorites Section Header -->
@@ -236,7 +236,7 @@
 <p class="text-slate-500 text-sm font-medium leading-6" id="ai-protect-state">Henüz açılmadı</p>
 </a>
 <!-- Extra Smart Home Kartları (varsa 2'li akar) -->
-<div id="extra-smart-home-grid" class="contents" style="display: contents;"></div>
+<div id="extra-smart-home-grid" class="contents"></div>
 </div>
 <script src="nexus-home-hydrate.js"></script>
 
@@ -305,20 +305,20 @@
 </main>
 <!-- END: MainContent -->
 <!-- BEGIN: BottomNavigation -->
-<nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-around px-2 z-50" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); height: calc(4.5rem + env(safe-area-inset-bottom));" data-purpose="bottom-nav">
-  <a href="nexus-home.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: var(--nx-accent,#4C7DFF);" aria-current="page">
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-around px-2 z-50" data-purpose="bottom-nav">
+  <a href="nexus-home.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="page">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="home"></i>
     <span class="text-[10px] font-semibold leading-none">Ev</span>
   </a>
-  <a href="nexus-smart.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: #64748B;" aria-current="false">
+  <a href="nexus-smart.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="false">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="layout-grid"></i>
     <span class="text-[10px] font-semibold leading-none">Ak&#305;ll&#305;</span>
   </a>
-  <a href="nexus-discover.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: #64748B;" aria-current="false">
+  <a href="nexus-discover.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="false">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="compass"></i>
     <span class="text-[10px] font-semibold leading-none">Ke&#351;fet</span>
   </a>
-  <a href="nexus-profile.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" style="color: #64748B;" aria-current="false">
+  <a href="nexus-profile.html" class="flex w-16 h-11 flex-col items-center justify-center gap-1 transition-colors active:scale-95" aria-current="false">
     <i class="w-6 h-6 stroke-[1.75]" data-lucide="user"></i>
     <span class="text-[10px] font-semibold leading-none">Profil</span>
   </a>

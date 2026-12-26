@@ -66,13 +66,13 @@
 <p class="text-slate-500 text-sm mb-6 text-center">Cihazlarına dair içgörüler edin, stratejilerle otomatik tasarruf et.</p>
 <!-- Ölçüm yokken tek boş durum: anlık tüketim ve geçmiş kartlarının yerine tek "Priz ekle" kartı -->
 <section class="bg-white rounded-3xl card-shadow p-6 mb-6 text-center" data-purpose="energy-empty" id="energy-empty" hidden>
-<div class="nx-empty__icon" style="margin:0 auto 18px;"><i class="w-7 h-7" data-lucide="plug-zap"></i></div>
+<div class="nx-empty__icon nx-energy-empty-icon"><i class="w-7 h-7" data-lucide="plug-zap"></i></div>
 <h2 class="text-lg font-bold mt-3">Henüz ölçüm yok</h2>
 <p class="text-sm text-slate-500 mt-1">Güç ölçen bir priz ya da sayaç eklediğinde anlık tüketim ve geçmiş burada görünür.</p>
-<div class="nx-empty__chips-row" style="margin-top:12px;">
-<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="zap" class="w-3.5 h-3.5"></i>Anlık tüketim</span>
-<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="battery-charging" class="w-3.5 h-3.5"></i>Günlük kWh</span>
-<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>Haftalık trend</span>
+<div class="nx-empty__chips-row nx-energy-empty-chips">
+<span class="nx-empty__chip"><i data-lucide="zap" class="w-3.5 h-3.5"></i>Anlık tüketim</span>
+<span class="nx-empty__chip"><i data-lucide="battery-charging" class="w-3.5 h-3.5"></i>Günlük kWh</span>
+<span class="nx-empty__chip"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>Haftalık trend</span>
 </div>
 <a class="nx-tap inline-flex items-center justify-center gap-2 mt-4 px-5 min-h-[44px] rounded-full bg-[#4C7DFF] text-white text-sm font-bold" href="nexus-pair.html"><i class="w-4 h-4" data-lucide="plus"></i>Priz ekle</a>
 </section>
@@ -104,15 +104,15 @@
 </div>
 </div>
 <p class="text-sm text-slate-500" id="eh-empty">Henüz kayıtlı ölçüm yok. Güç ölçen bir cihaz ekleyip bu sayfayı açtığında okumalar burada birikir.</p>
-<div id="eh-body" style="display:none">
-<div id="eh-chart" style="color:#4C7DFF"></div>
+<div id="eh-body" class="hidden">
+<div id="eh-chart" class="text-[#4C7DFF]"></div>
 <p class="text-sm mt-3"><span class="text-slate-500">Bugün</span> <b id="eh-today">—</b> <span class="text-slate-500">kWh</span> · <span class="text-slate-500">Son 7 gün</span> <b id="eh-week">—</b> <span class="text-slate-500">kWh</span></p>
 <p class="text-xs text-slate-400 mt-1">Ölçüm alınmayan aralıklar hesaba katılmaz; bu yüzden değerler gerçek tüketimden düşük olabilir.</p>
-<div class="mt-4 pt-4" style="border-top:1px solid rgba(148,163,184,.3)">
+<div class="mt-4 pt-4 nx-energy-history-divider">
 <label class="text-sm font-semibold text-slate-500" for="eh-price">Elektrik birim fiyatı (kWh başına)</label>
 <div class="flex gap-2 mt-2">
-<input id="eh-price" type="text" inputmode="decimal" autocomplete="off" placeholder="Örn. 2,50" class="flex-1 px-3 py-2.5 rounded-xl text-sm" style="border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;min-width:0"/>
-<input id="eh-cur" type="text" maxlength="4" autocomplete="off" placeholder="Para birimi" aria-label="Para birimi" class="px-3 py-2.5 rounded-xl text-sm" style="border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;width:6.5rem"/>
+<input id="eh-price" type="text" inputmode="decimal" autocomplete="off" placeholder="Örn. 2,50" class="nx-energy-input nx-energy-price-input flex-1 px-3 py-2.5 rounded-xl text-sm"/>
+<input id="eh-cur" type="text" maxlength="4" autocomplete="off" placeholder="Para birimi" aria-label="Para birimi" class="nx-energy-input nx-energy-currency-input px-3 py-2.5 rounded-xl text-sm"/>
 <button class="px-4 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold inline-flex items-center justify-center gap-1.5" id="eh-save" type="button"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>Kaydet</button>
 </div>
 <p class="text-sm mt-3" id="eh-cost" aria-live="polite"></p>
@@ -120,7 +120,7 @@
 </div>
 </div>
 </section><!-- Dışa aktarma: yalnızca gerçek güç okuması olan cihaz varsa görünür -->
-<div class="flex flex-wrap gap-2 mb-6" id="export-row" data-purpose="energy-export" style="display:none">
+<div class="hidden flex flex-wrap gap-2 mb-6" id="export-row" data-purpose="energy-export">
 <button class="flex-1 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold inline-flex items-center justify-center gap-1.5" id="export-csv" type="button"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/><path stroke-linecap="round" d="M12 15V3"/></svg>CSV olarak dışa aktar</button>
 <button class="flex-1 py-2.5 rounded-xl bg-white card-shadow text-sm font-semibold inline-flex items-center justify-center gap-1.5" id="export-json" type="button"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/><path stroke-linecap="round" d="M12 15V3"/></svg>JSON olarak dışa aktar</button>
 <p class="text-xs text-slate-400 w-full mt-1" id="export-note"></p>

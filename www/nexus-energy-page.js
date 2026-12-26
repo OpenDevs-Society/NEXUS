@@ -139,8 +139,8 @@ lucide.createIcons();
         var now = Date.now(), samples = ehTrim(load(), now);
         var body = document.getElementById('eh-body'), empty = document.getElementById('eh-empty');
         if (!body || !empty) return;
-        if (!samples.length) { body.style.display = 'none'; empty.style.display = ''; return; }
-        empty.style.display = 'none'; body.style.display = '';
+        if (!samples.length) { body.classList.add('hidden'); empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden'); body.classList.remove('hidden');
         var daily = ehDaily(samples, now, 7);
         var labels = daily.map(function (x) { return new Date(x.start).toLocaleDateString(undefined, { weekday: 'short' }); });
         var today = daily[daily.length - 1].kwh;
@@ -267,7 +267,7 @@ lucide.createIcons();
       document.getElementById('export-json').addEventListener('click', function () {
         var r = current(), h = hist(); if (r.length || h.length) save(energyExportJson(r, h), 'application/json', 'json');
       });
-      if (current().length || hist().length) { row.style.display = ''; note(hist()); }
+      if (current().length || hist().length) { row.classList.remove('hidden'); note(hist()); }
     })();
 
     // Store the tapped strategy so the detail page shows the right content

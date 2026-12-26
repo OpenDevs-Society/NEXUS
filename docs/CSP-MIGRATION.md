@@ -1,10 +1,20 @@
 # CSP Migration (`unsafe-inline` Borcu)
 
-Durum: 2026-12-25. Tüm uygulama ekranlarında `script-src 'unsafe-inline'` kaldırıldı.
-`style-src 'unsafe-inline'` hâlâ gereklidir: 66 ekranın 32'sindeki kaynak HTML'de toplam
-109 `style=` özniteliği vardır; JavaScript'in `.style` ile oluşturduğu dinamik stiller
-bu sayıya dâhil değildir. Stil politikasını kaldırmak, bu statik ve dinamik stiller
-önce sınıf/harici CSS kurallarına taşınmadan güvenli değildir.
+Durum: 2026-12-26. Tüm uygulama ekranlarında `script-src 'unsafe-inline'` kaldırıldı.
+66 `nexus-*.html` kaynak sayfasında statik `style=` özniteliği kalmadı. `style-src
+'unsafe-inline'` hâlâ gereklidir; sayfalardaki `<style>` blokları ve JavaScript'in
+`element.style` ile uyguladığı dinamik stiller henüz harici CSS kurallarına veya durum
+sınıflarına taşınmadı. Bu iki kaynak türü taşınmadan stil politikasını sıkılaştırmayın.
+
+Statik öznitelik taşıması 2026-12-26'da tam doğrulandı: 2.907/2.907 test, tip kontrolü,
+`measure-layout --check` (48/16 başlık standardı), masaüstü paket denetimi, i18n %100 ve
+1.072 ölçümlük tam UI taraması. Tarama, taşıma sırasında oluşan iki tutarlılık sapmasını
+yakaladı; ikisi de düzeltildi: `nexus-device-updates.html` başlığı gizli 15 px yerine
+standart 16 px alt dolguya (`pb-4`) çekildi; `nexus-profile.html` içindeki `.content-area`
+kuralının `padding-bottom: 20px` bildirimi kaldırıldı (satır içi stil varken eziliyordu,
+sınıfa geçince ana alt dolguyu 128 px'ten 20 px'e düşürüyor ve alt menü HomeKit
+bağlantısını örtüyordu). Düzeltme sonrası profile hedefli taraması 16 ölçümde sıfır
+bulgu verdi; ayrıntılar [docs/QA.md](QA.md).
 
 ## Tamamlanan sayfalar (sıkı script-src)
 
@@ -80,7 +90,7 @@ bu sayıya dâhil değildir. Stil politikasını kaldırmak, bu statik ve dinami
 Son kaynak taramasında gevşek `script-src` kullanan uygulama ekranı kalmadı. Paylaşılan cihaz kartları, senaryo kartları, sayfa gezinmesi ve dinamik görsel fallback'leri de tarandı; inline handler gerektiren kalan bir ekran yok.
 Tam yerel denetimde tüm `nexus-*.html` sayfaları `script-src` içindeki `unsafe-inline` ve satır içi olay özniteliklerine karşı tarandı. 1.072 tam arayüz ölçümünde CSP, konsol veya sayfa hatası kaydı çıkmadı; bkz. [docs/QA.md](QA.md).
 
-Kalan iş yalnızca sayı azaltmak değildir: dinamik renk, yükseklik, konum ve görünürlük değerlerini
-durum sınıflarına veya harici stil kurallarına taşımak gerekir. 109 statik özniteliği ve
-`element.style` yazımlarını envanterleyip parça parça taşımadan önce `style-src` politikasını
-sıkılaştırmayın. Yeni kaynak denetimi: 2026-12-25, `src/app/nexus-*.html`.
+Kalan CSP işi dinamik renk, yükseklik, konum ve görünürlük değerlerini durum sınıflarına veya
+harici stil kurallarına taşımaktır. Ardından `<style>` bloklarını da dışarı alıp tüm ekranları
+CSP ihlali, görsel ve işlev açısından yeniden tarayın. Yeni kaynak denetimi: 2026-12-26,
+`src/app/nexus-*.html` (statik `style=` özniteliği: 0).

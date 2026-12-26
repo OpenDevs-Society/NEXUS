@@ -154,21 +154,21 @@
 <!-- END: MainHeader -->
 <!-- BEGIN: MainContent -->
 <!-- Yükseklik sabitlenmez: üst başlıktan kalan alanı doldurur (min-height:0 olmadan içerik büyüyünce main taşar ve yazı kutusu ekran dışına kayar) -->
-<main class="flex flex-col relative bg-nexus-gradient" style="flex: 1 1 0%; min-height: 0" data-purpose="main-chat-area">
+<main class="flex flex-1 min-h-0 flex-col relative bg-nexus-gradient" data-purpose="main-chat-area">
 
   <!-- Chat Messages Area (Scrollable) -->
   <div id="chat-messages" class="flex-grow overflow-y-auto px-4 py-6 space-y-4 flex flex-col justify-start">
 
     <!-- Central Greeting (Hidden when chat starts) -->
     <div id="hero-greeting" class="flex flex-col items-center justify-center text-center mt-10 mb-8 transition-opacity duration-300">
-      <h1 class="text-3xl text-nexus-purple leading-tight mb-6 nx-greeting" style="font-weight: 500;">
+      <h1 class="text-3xl text-nexus-purple leading-tight mb-6 nx-greeting font-medium">
         Tekrar görüşmek güzel!<br/>Nasıl yardımcı olabilirim?
       </h1>
       <!-- Features Scrolling Pills -->
       <!-- Etiketler her zaman başlığın altında ortalanır; dar ekranda alt satıra sarar (kaydırma yok) -->
       <p id="nx-chat-chips-note">Hızlı kısayollar</p>
       <div class="w-full pb-2">
-        <div class="flex items-center gap-3 px-4" style="flex-wrap:wrap;justify-content:center">
+        <div class="flex items-center gap-3 px-4 flex-wrap justify-center">
 
           <button data-chat-action="quick-message" data-chat-message="Klimayı 22 dereceye ayarla" class="flex items-center gap-2 px-4 py-2 bg-white/70 backdrop-blur-md border border-blue-100/50 rounded-2xl shadow-sm text-sm font-medium text-gray-700 shrink-0 transition-transform active:scale-95">
             <svg class="h-4 w-4 text-[#4C7DFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
@@ -197,7 +197,7 @@
   </div>
 
   <!-- Input Bar -->
-  <div class="relative px-4 pb-6 pt-2 shrink-0 bg-white/80 backdrop-blur-md" style="padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));" data-purpose="chat-input-container">
+  <div class="nx-safe-bottom-chat-input relative px-4 pb-6 pt-2 shrink-0 bg-white/80 backdrop-blur-md" data-purpose="chat-input-container">
     <!-- + menüsü: doğrudan dosya açmak yerine seçenekler sunulur -->
     <div id="attach-menu" class="hidden absolute bottom-[86px] left-4 z-40 w-56 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-md shadow-xl py-2" role="menu" aria-label="Ekle seçenekleri">
       <button type="button" role="menuitem" data-chat-action="attach-choice" data-attach-kind="gallery" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-slate-700 active:bg-slate-50">

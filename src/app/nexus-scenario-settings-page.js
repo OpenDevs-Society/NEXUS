@@ -53,7 +53,7 @@
 
     // Otomasyon etkin/pasif toggle'ı sadece automation tipinde göster
     if (scenarioType === 'automation') {
-      document.getElementById('enabled-section').style.display = '';
+      document.getElementById('enabled-section').classList.remove('hidden');
     }
 
     // Tetikleyici bilgisi

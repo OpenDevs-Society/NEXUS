@@ -127,8 +127,8 @@
       <section class="relative flex flex-col items-center py-4" id="lan-scan-section" data-purpose="lan-scan-panel">
         <div class="relative w-64 h-64 flex items-center justify-center">
           <div class="absolute w-full h-full rounded-full border border-nexusPurple/30 radar-ring"></div>
-          <div class="absolute w-full h-full rounded-full border border-nexusPurple/30 radar-ring" style="animation-delay: 1s;"></div>
-          <div class="absolute w-full h-full rounded-full border border-nexusPurple/30 radar-ring" style="animation-delay: 2s;"></div>
+          <div class="absolute w-full h-full rounded-full border border-nexusPurple/30 radar-ring nx-radar-ring-delay-1"></div>
+          <div class="absolute w-full h-full rounded-full border border-nexusPurple/30 radar-ring nx-radar-ring-delay-2"></div>
 
           <div class="relative z-10 w-24 h-24 bg-white rounded-full shadow-xl flex items-center justify-center border border-white dark:bg-slate-900 dark:border-slate-700">
             <div class="w-16 h-16 flex items-center justify-center text-[#4C7DFF]">
@@ -199,8 +199,8 @@
           <span class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">Ücretsiz</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="ha-direct-host" type="url" autocomplete="off" placeholder="http://homeassistant.local:8123" aria-label="Home Assistant adresi" style="min-height:44px;border:1px solid rgba(148,163,184,0.45);border-radius:12px;padding:0 12px;font-size:13px;" class="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
-          <input id="ha-direct-token" type="password" autocomplete="off" placeholder="Erişim jetonu" aria-label="Home Assistant erişim jetonu" style="min-height:44px;border:1px solid rgba(148,163,184,0.45);border-radius:12px;padding:0 12px;font-size:13px;" class="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
+          <input id="ha-direct-host" type="url" autocomplete="off" placeholder="http://homeassistant.local:8123" aria-label="Home Assistant adresi" class="nx-pair-direct-input w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
+          <input id="ha-direct-token" type="password" autocomplete="off" placeholder="Erişim jetonu" aria-label="Home Assistant erişim jetonu" class="nx-pair-direct-input w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
         </div>
         <button type="button" id="ha-direct-connect-btn" class="nx-ha-connect-btn active:scale-[0.98] transition-transform">Home Assistant'a Bağlan</button>
         <p id="ha-direct-status" class="hidden text-xs font-semibold"></p>

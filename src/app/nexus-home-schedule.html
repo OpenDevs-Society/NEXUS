@@ -37,7 +37,7 @@
         <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Bugünkü Program</h3>
         <div id="schedule-list" class="space-y-4"></div>
         <!-- Otomasyon yoksa dürüst boş durum -->
-        <div id="schedule-empty" class="nx-empty hidden" style="margin: 8px auto; max-width: 420px;">
+        <div id="schedule-empty" class="nx-empty nx-schedule-empty hidden">
           <div class="nx-empty__icon"><i class="w-7 h-7" data-lucide="calendar-clock"></i></div>
           <h3 class="nx-empty__title">Zamanlanmış otomasyon yok</h3>
           <p class="nx-empty__text">Saat belirleyen bir otomasyon ekleyince bugünün planı burada listelenir.</p>
@@ -46,12 +46,12 @@
       </section>
 
       <!-- Etkin enerji stratejileri (nexusEnergyEnabledMap; zamanlama tabanlı olanlar) -->
-      <section class="space-y-4" id="strategy-wrap" style="display:none;">
+      <section class="hidden space-y-4" id="strategy-wrap">
         <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Enerji Stratejileri</h3>
         <div id="strategy-list" class="space-y-4"></div>
       </section>
 
-      <section class="space-y-3" style="grid-column: 1 / -1; margin-top: 20px;">
+      <section class="space-y-3 col-span-full mt-5">
         <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Hızlı Rutinler</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <a href="nexus-good-morning.html" class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-center gap-3 active-scale transition-transform">

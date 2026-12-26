@@ -33,7 +33,7 @@
 
     <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-8">
 
-      <section class="space-y-3" style="display:flex;flex-direction:column;">
+      <section class="space-y-3 flex flex-col">
         <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Ortam Ölçümleri</h3>
         <div class="bg-white rounded-[2rem] p-6 nexus-card-shadow relative overflow-hidden flex-1 flex flex-col items-center justify-center text-center">
           <div id="air-quality-glow" class="absolute w-40 h-40 bg-slate-100 rounded-full blur-3xl opacity-60"></div>
@@ -62,7 +62,7 @@
         </div>
       </section>
 
-      <section class="space-y-3" style="display:flex;flex-direction:column;">
+      <section class="space-y-3 flex flex-col">
         <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Arıtma Cihazları</h3>
 
         <div class="bg-white/95 backdrop-blur-xl border border-white/60 rounded-[2rem] p-5 flex-1 flex flex-col justify-center gap-4 nexus-card-shadow">
@@ -76,7 +76,7 @@
                 <p id="air-purifier-status" class="text-xs font-medium text-slate-500">Cihaz eklenince kontrol görünür.</p>
               </div>
             </div>
-            <label class="relative items-center cursor-pointer hidden" id="air-purifier-toggle" style="display:none;">
+            <label class="relative items-center cursor-pointer hidden" id="air-purifier-toggle">
               <input type="checkbox" class="sr-only peer" aria-label="Arıtıcı kontrolü">
               <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4C7DFF]"></div>
             </label>
@@ -101,7 +101,7 @@
         </div>
       </section>
 
-      <section class="space-y-3" style="grid-column: 1 / -1;">
+      <section class="space-y-3 col-span-full">
         <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-2">Sağlıklı Ev Rehberi</h3>
         <div class="nx-aq-guide-grid" data-guidance>
           <div class="bg-white rounded-2xl p-4 nexus-card-shadow flex items-start gap-3">
