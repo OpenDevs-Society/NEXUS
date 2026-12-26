@@ -1,0 +1,50 @@
+
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .custom-gradient-border {
+        position: relative;
+        background: white;
+        background-clip: padding-box;
+        border: 2px solid transparent;
+        border-radius: 9999px;
+      }
+      .custom-gradient-border::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        bottom: -2px;
+        left: -2px;
+        right: -2px;
+        background: linear-gradient(
+          to right,
+          var(--nx-accent, #4c7dff),
+          #22d3ee,
+          var(--nx-accent, #4c7dff)
+        );
+        z-index: -1;
+        border-radius: 9999px;
+      }
+      .tab-active::after {
+        content: none;
+      }
+      .tab-active {
+        background: rgba(76, 125, 255, 0.16);
+        color: #075985;
+      }
+      @media (max-width: 767px) {
+        nav[data-purpose="tabs"] {
+          padding-inline: clamp(4px, 2vw, 12px);
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        nav[data-purpose="tabs"] > button {
+          flex: 1 0 auto;
+          white-space: nowrap;
+          min-height: 44px;
+          padding-inline: clamp(4px, 1.25vw, 10px);
+          font-size: clamp(11px, 3vw, 14px) !important;
+        }
+      }

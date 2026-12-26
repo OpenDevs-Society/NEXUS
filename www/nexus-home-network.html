@@ -17,35 +17,10 @@
     <link href="css/nexus-ui.css" rel="stylesheet" />
     <link href="fonts/inter/inter.css" rel="stylesheet" />
 
-    <style data-purpose="custom-typography">
-      body {
-        font-family: "Inter", sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-    </style>
-    <style data-purpose="net-check-btn">
-      /* "Kontrol et": düz metin yerine dokunulabilir hap düğme (rozetle aynı genişlikte hizalanır) */
-      .net-check-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; min-width: 112px; padding: 0 14px; border-radius: 9999px; font-size: 12px; font-weight: 700; color: var(--nx-accent,#4C7DFF); background: rgba(76,125,255,0.10); border: 1px solid rgba(76,125,255,0.35); }
-      .net-check-btn:active { transform: scale(0.97); }
-      .net-check-btn[disabled] { opacity: 0.6; }
-      .net-check-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-      .net-check-btn[disabled] svg { animation: net-spin 0.9s linear infinite; }
-      @keyframes net-spin { to { transform: rotate(360deg); } }
-      .net-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; }
-    </style>
-    <style data-purpose="custom-layout">
-      .bg-gradient-custom {
-        background: linear-gradient(to bottom, #ece9fd 0%, #f5f3ff 40%, #ffffff 100%);
-      }
-      .menu-container-shadow {
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-      }
-    </style>
-    <style>
-      body {
-        min-height: 100dvh;
-      }
-    </style>
+    <link rel="stylesheet" href="css/pages/nexus-home-network-1.css" data-purpose="custom-typography"/>
+    <link rel="stylesheet" href="css/pages/nexus-home-network-2.css" data-purpose="net-check-btn"/>
+    <link rel="stylesheet" href="css/pages/nexus-home-network-3.css" data-purpose="custom-layout"/>
+    <link rel="stylesheet" href="css/pages/nexus-home-network-4.css"/>
     <script src="auth.js"></script>
     <script src="theme.js"></script>
     <script src="cloud-config.js"></script>

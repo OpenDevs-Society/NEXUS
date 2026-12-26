@@ -1,0 +1,13 @@
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100dvh;
+  }
+  /* Arama kutusunda WebKit'in yerleşik temizle ✕'ını gizle: kendi temizle düğmemiz var
+     (çift ikon olmasın, tüm platformlarda aynı görünüm). */
+  #settings-search::-webkit-search-cancel-button,
+  #settings-search::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }

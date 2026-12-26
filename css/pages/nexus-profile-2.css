@@ -1,0 +1,14 @@
+
+      /* Subtle brand-tinted gradient background */
+      .bg-gradient-custom {
+        background: linear-gradient(to bottom, #ece9fd 0%, #f5f3ff 40%, #ffffff 100%);
+      }
+      /* Fixed height for the main content area to allow scrolling if needed, minus bottom nav */
+      .content-area {
+        min-height: calc(100vh - 80px);
+        /* Alt dolgu .nx-safe-bottom-main sınıfından gelir; burada ezilmemeli (eskiden satır içi style ile korunuyordu). */
+      }
+      /* Custom shadow for the white container */
+      .menu-container-shadow {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      }

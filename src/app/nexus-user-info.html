@@ -15,41 +15,9 @@
 <link href="fonts/inter/inter.css" rel="stylesheet"/>
   <!-- Lucide Icons -->
 
-<style data-purpose="typography">
-    body {
-      font-family: 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      -webkit-tap-highlight-color: transparent;
-    }
-  </style>
-<style data-purpose="custom-layout">
-    /* Brand-tinted content background (source blue -> NEXUS purple tint) */
-    .bg-nexus-tint {
-      background: linear-gradient(to bottom, #ECE9FD 0%, #F5F3FF 60%, #F6F5FB 100%);
-    }
-    /* iOS-style list rows */
-    .settings-row {
-      min-height: 72px;
-    }
-    .chevron-right {
-      width: 18px;
-      height: 18px;
-      color: #9CA3AF;
-    }
-    /* Bottom sheet transition */
-    .sheet { transition: transform 0.25s ease, visibility 0.25s; transform: translateY(100%); visibility: hidden; }
-    .sheet.open { transform: translateY(0); visibility: visible; }
-    /* 320px gibi çok dar ekranlarda saat dilimi değeri 24px'e ezilmesin: truncate yerine satır sar */
-    @media (max-width: 360px) {
-      #timezone-value { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
-    }
-  </style>
-<style>
-    body {
-      min-height: 100dvh;
-    }
-  </style>
+<link rel="stylesheet" href="css/pages/nexus-user-info-1.css" data-purpose="typography"/>
+<link rel="stylesheet" href="css/pages/nexus-user-info-2.css" data-purpose="custom-layout"/>
+<link rel="stylesheet" href="css/pages/nexus-user-info-3.css"/>
   <script src="auth.js"></script>
   <script src="theme.js"></script>
 <script src="data.js"></script>

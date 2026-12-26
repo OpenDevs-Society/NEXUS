@@ -1,0 +1,21 @@
+
+    /* Brand-tinted content background (source blue -> NEXUS purple tint) */
+    .bg-nexus-tint {
+      background: linear-gradient(to bottom, #ECE9FD 0%, #F5F3FF 60%, #F6F5FB 100%);
+    }
+    /* iOS-style list rows */
+    .settings-row {
+      min-height: 72px;
+    }
+    .chevron-right {
+      width: 18px;
+      height: 18px;
+      color: #9CA3AF;
+    }
+    /* Bottom sheet transition */
+    .sheet { transition: transform 0.25s ease, visibility 0.25s; transform: translateY(100%); visibility: hidden; }
+    .sheet.open { transform: translateY(0); visibility: visible; }
+    /* 320px gibi çok dar ekranlarda saat dilimi değeri 24px'e ezilmesin: truncate yerine satır sar */
+    @media (max-width: 360px) {
+      #timezone-value { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+    }

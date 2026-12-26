@@ -1,0 +1,18 @@
+
+    /* Mini-app gradient header (brand purple instead of source blue) */
+    .bg-miniapp-gradient {
+      background: linear-gradient(to bottom, #C9BEFE 0%, #E4DFFC 30%, #F2F4F9 60%, #F2F4F9 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    /* iOS style toggle */
+    .toggle-input:checked + .toggle-track {
+      background-color: var(--nx-accent,#4C7DFF);
+    }
+    .toggle-input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(20px);
+    }
+    /* Bottom sheet transition */
+    .sheet { transition: transform 0.25s ease, visibility 0.25s; transform: translateY(100%); visibility: hidden; }
+    .sheet.open { transform: translateY(0); visibility: visible; }

@@ -1,0 +1,19 @@
+
+    body {
+      font-family: "Inter", sans-serif;
+      min-height: 100dvh;
+      background: linear-gradient(to bottom, #ece9fd 0%, #f5f3ff 40%, #ffffff 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+    html.dark body {
+      background: linear-gradient(180deg, #020617 0%, #0f172a 35%, #111827 100%);
+      color: #f8fafc;
+    }
+    .card-shadow {
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    html.dark .surface {
+      background: rgba(15, 23, 42, 0.86);
+      border-color: rgba(148, 163, 184, 0.14);
+      color: #f8fafc;
+    }

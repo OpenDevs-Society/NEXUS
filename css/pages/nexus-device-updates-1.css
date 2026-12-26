@@ -1,0 +1,10 @@
+
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; background: #F3F2F9; min-height: 100dvh; }
+  .shadow-nexus { box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+  .nexus-gradient-bg { background: linear-gradient(135deg, var(--nx-accent,#4C7DFF) 0%, #22D3EE 100%); }
+  @keyframes nx-upd-spin { to { transform: rotate(360deg); } }
+  .nx-upd-spin { animation: nx-upd-spin 0.9s linear infinite; }
+  /* Sürüm kontrolü düğmesi: cihaz kontrolüyle (koyu dolu düğme) karışmasın diye açık vurgulu, yenile simgeli */
+  .nx-upd-btn { color: var(--nx-accent,#4C7DFF); background: rgba(76,125,255,0.10); border: 1px solid rgba(76,125,255,0.35); }
+  .dark .nx-upd-btn { color: #8FB0FF; background: rgba(143,176,255,0.12); border-color: rgba(143,176,255,0.35); }
+  .nx-upd-btn[disabled] { opacity: 0.6; cursor: default; }

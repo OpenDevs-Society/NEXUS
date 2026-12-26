@@ -1,0 +1,11 @@
+
+    /* Mini-app gradient header (brand purple instead of source blue) */
+    .bg-miniapp-gradient {
+      background: linear-gradient(to bottom, #D8D0FE 0%, #ECE9FD 35%, #F6F5FB 65%, #F6F5FB 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    /* Bottom sheet transition */
+    .sheet { transition: transform 0.25s ease, visibility 0.25s; transform: translateY(100%); visibility: hidden; }
+    .sheet.open { transform: translateY(0); visibility: visible; }

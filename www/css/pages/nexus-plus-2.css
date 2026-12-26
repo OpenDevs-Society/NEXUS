@@ -1,0 +1,8 @@
+
+    .text-strikethrough {
+      text-decoration: line-through;
+    }
+    /* NEXUS primary CTA gradient */
+    .nexus-cta {
+      background: linear-gradient(135deg, var(--nx-accent,#4C7DFF) 0%, #22D3EE 100%);
+    }

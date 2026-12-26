@@ -1,0 +1,20 @@
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .active-scale {
+      transition: transform 0.1s ease;
+    }
+    .active-scale:active {
+      transform: scale(0.97);
+    }
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }

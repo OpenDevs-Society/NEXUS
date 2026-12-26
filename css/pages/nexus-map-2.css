@@ -1,0 +1,19 @@
+
+    /* Confirm bar slides in after a location change */
+    .confirm-bar { transition: transform 0.25s ease; transform: translateY(140%); }
+    .confirm-bar.show { transform: translateY(0); }
+    /* Harita en altta kalsın, üst katmanlar (header/pin/butonlar) üstte */
+    #map { z-index: 0; overflow: hidden; }
+    /* Dar/kısa ekranda konum izni/durum kartı açıkken orta pini aşağı kaydır */
+    body:has(#loc-perm-card:not(.hidden), #search-status:not(.hidden), #offline-note:not(.hidden)) [data-purpose="selected-pin"] { top: 62%; }
+    @media (max-width: 360px), (max-height: 640px) {
+      body:has(#loc-perm-card:not(.hidden), #search-status:not(.hidden), #offline-note:not(.hidden)) [data-purpose="selected-pin"] { top: 67%; }
+    }
+    /* Künye 10px'teydi: telefonda okunamayacak kadar küçüktü ve OSM kaynak gösterme
+       zorunluluğu metnin okunabilir olmasını da kapsar. 11px hâlâ haritayı bastırmıyor,
+       ama telefon ekranında seçilebiliyor (ölçüldü). */
+    .leaflet-control-attribution { font-size: 11px; background: rgba(255,255,255,0.75); color: #64748B; }
+    .leaflet-control-attribution { font-size: 12px !important; line-height: 1.35 !important; color: #334155 !important; background: rgba(255, 255, 255, 0.88) !important; padding: 2px 6px !important; }
+    .leaflet-control-attribution a { color: #334155 !important; text-decoration: none; pointer-events: none; }
+    html.dark .leaflet-control-attribution { color: #e2e8f0 !important; background: rgba(15, 23, 42, 0.88) !important; }
+    html.dark .leaflet-control-attribution a { color: #e2e8f0 !important; }

@@ -1,0 +1,20 @@
+
+    .custom-gradient-border {
+      position: relative;
+      background: white;
+      background-clip: padding-box;
+      border: 2px solid transparent;
+      border-radius: 9999px;
+    }
+    .custom-gradient-border::before {
+      content: '';
+      position: absolute;
+      top: -2px; right: -2px; bottom: -2px; left: -2px;
+      z-index: -1;
+      border-radius: 9999px;
+      background: linear-gradient(to right, var(--nx-accent,#4C7DFF), #22D3EE, var(--nx-accent,#4C7DFF));
+    }
+    html.dark .custom-gradient-border {
+      background: #1e293b;
+      background-clip: padding-box;
+    }

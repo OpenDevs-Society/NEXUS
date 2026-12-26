@@ -1,0 +1,8 @@
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    /* Gradient for the main subscription card */
+    .bg-billing-hero {
+      background: linear-gradient(135deg, var(--nx-accent,#4C7DFF) 0%, #22D3EE 100%);
+    }

@@ -1,0 +1,24 @@
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .bg-comfort-gradient {
+      background: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%);
+    }
+    .dark .bg-comfort-gradient {
+      background: linear-gradient(180deg, #0F172A 0%, #020617 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .knob-shadow {
+      box-shadow: 0 10px 25px -5px rgba(var(--nx-accent-rgbc,76,125,255),0.3);
+    }

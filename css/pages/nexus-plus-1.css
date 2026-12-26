@@ -1,0 +1,7 @@
+
+    body {
+      /* Soft brand-tinted gradient background: light cyan to lavender */
+      background: linear-gradient(180deg, #E4F7FB 0%, #F5F3FF 50%, #ECE9FD 100%);
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }

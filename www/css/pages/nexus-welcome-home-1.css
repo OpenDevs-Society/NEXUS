@@ -1,0 +1,27 @@
+
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .bg-welcome-gradient {
+      background: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%);
+    }
+    .dark .bg-welcome-gradient {
+      background: linear-gradient(180deg, #0F172A 0%, #020617 100%);
+    }
+    .surface-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .dark .surface-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .tap-scale:active {
+      transform: scale(0.96);
+    }
+    .nexus-glow {
+      box-shadow: 0 12px 24px rgba(var(--nx-accent-rgbc,76,125,255),0.28);
+    }

@@ -22,58 +22,7 @@
     <script src="supported-devices.js"></script>
     <script src="lan-connectors.js"></script>
     <script src="device-controls.js"></script>
-    <style>
-      body {
-        font-family: "Inter", sans-serif;
-        min-height: 100dvh;
-        background: linear-gradient(180deg, #ece9fd 0%, #ddd8fb 100%);
-        color: #111827;
-        -webkit-tap-highlight-color: transparent;
-      }
-      html.dark body {
-        background: linear-gradient(180deg, #0f172a 0%, #111827 55%, #020617 100%);
-        color: #f8fafc;
-      }
-      .nx-pick {
-        width: 100%;
-        margin-top: 8px;
-        padding: 12px 14px;
-        border-radius: 16px;
-        border: 1px solid rgba(148, 163, 184, 0.45);
-        background: #ffffff;
-        color: #111827;
-        font: inherit;
-        font-weight: 600;
-      }
-      html.dark .nx-pick {
-        background: #1e293b;
-        color: #f8fafc;
-        border-color: rgba(148, 163, 184, 0.3);
-      }
-      .nx-info { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
-      .nx-info.hidden { display: none; }
-      .nx-info-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); }
-      .nx-info-panel {
-        position: relative; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;
-        border-radius: 28px 28px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
-        background: #ffffff; color: #111827; box-shadow: 0 -18px 50px rgba(15, 23, 42, 0.25);
-        animation: nx-info-in 0.22s ease both;
-      }
-      html.dark .nx-info-panel { background: #1e293b; color: #f8fafc; }
-      @keyframes nx-info-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-      @media (prefers-reduced-motion: reduce) { .nx-info-panel { animation: none; } }
-      @media (min-width: 700px) and (min-height: 500px) { .nx-info { align-items: center; } .nx-info-panel { border-radius: 28px; } .nx-info-panel .nx-sheet-grab { display: none; } }
-      .nx-info-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-      .nx-info-head .ico { display: inline-flex; width: 20px; height: 20px; color: var(--nx-accent,#4C7DFF); }
-      html.dark .nx-info-head .ico { color: #8fb0ff; }
-      .nx-info-head .ico svg { width: 20px; height: 20px; }
-      .nx-info-head h2 { margin: 0; flex: 1; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
-      .nx-info-head .close { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; color: #64748b; }
-      .nx-info-head .close svg { width: 18px; height: 18px; }
-      .nx-info-head .close:hover { background: rgba(148, 163, 184, 0.18); }
-      .nx-hero-photo { cursor: pointer; }
-      .nx-hero-photo:focus-visible { outline: 2px solid #4c7dff; outline-offset: 4px; border-radius: 12px; }
-    </style>
+    <link rel="stylesheet" href="css/pages/nexus-device-1.css"/>
   </head>
   <body>
     <div class="w-full min-h-screen flex flex-col nx-clip-x">

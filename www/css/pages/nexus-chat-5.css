@@ -1,0 +1,33 @@
+
+    .ai-bubble {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #1e293b;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+    }
+    html.dark .ai-bubble {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .user-bubble {
+      background: linear-gradient(135deg, var(--nx-accent,#4C7DFF) 0%, var(--nx-accent-press,#3F6FFF) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(var(--nx-accent-rgbc,76,125,255),0.28);
+    }
+    .nx-chat-plus-btn {
+      height: 36px;
+      padding: 0 14px;
+      background: linear-gradient(135deg, #8b7bff 0%, #4C7DFF 100%);
+      box-shadow: 0 4px 12px rgba(91, 141, 255, 0.30);
+      white-space: nowrap;
+    }
+    @media (max-width: 460px) {
+      .nx-chat-plus-btn { height: 34px; padding: 0 12px; font-size: 12px; }
+      #chat-input { font-size: 13px; }
+      #chat-speech, #chat-voice, #chat-send { width: 32px; height: 32px; }
+    }

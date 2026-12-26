@@ -1,0 +1,7 @@
+
+    body {
+      min-height: 100dvh;
+    }
+    /* Quick actions bottom sheet slide-up */
+    .qa-sheet { transition: transform 0.28s ease, visibility 0.28s; transform: translateY(105%); visibility: hidden; }
+    .qa-sheet.open { transform: translateY(0); visibility: visible; }

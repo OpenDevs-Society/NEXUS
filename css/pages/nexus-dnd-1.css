@@ -1,0 +1,10 @@
+
+    body {
+      -webkit-tap-highlight-color: transparent;
+      background-color: #F8F7FC;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    /* Smooth list item separators */
+    .dnd-list-item:not(:last-child) {
+      border-bottom: 1px solid #F1F1F4;
+    }

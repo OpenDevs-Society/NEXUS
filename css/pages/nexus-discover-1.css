@@ -1,0 +1,9 @@
+
+    /* Background brand-tinted gradient */
+    .bg-light-blue-gradient {
+      background: linear-gradient(180deg, #E4E0FB 0%, #F2F0FF 100%);
+    }
+    /* AI button NEXUS gradient */
+    .ai-button-gradient {
+      background: linear-gradient(135deg, var(--nx-accent,#4C7DFF) 0%, #22D3EE 100%);
+    }

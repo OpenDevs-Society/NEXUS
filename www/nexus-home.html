@@ -15,54 +15,9 @@
 <link href="fonts/inter/inter.css" rel="stylesheet"/>
 <!-- Lucide Icons Local -->
 
-<style data-purpose="typography">
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-  </style>
-<style data-purpose="layout-and-colors">
-    /* Custom gradient background matching the screenshot */
-    .bg-dashboard-gradient {
-      background: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%);
-    }
-
-    /* Custom shadow for the cards */
-    .card-shadow {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    /* Fixed bottom navigation styling */
-    .bottom-nav {
-      border-top: 1px solid rgba(0, 0, 0, 0.05);
-      background-color: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-    }
-    /* NEXUS AI input gradient border (shared with Akıllı page) */
-    .custom-gradient-border {
-      position: relative;
-      background: white;
-      background-clip: padding-box;
-      border: 2px solid transparent;
-      border-radius: 9999px;
-    }
-    .custom-gradient-border::before {
-      content: '';
-      position: absolute;
-      top: -2px; bottom: -2px;
-      left: -2px; right: -2px;
-      background: linear-gradient(to right, var(--nx-accent,#4C7DFF), #22D3EE, var(--nx-accent,#4C7DFF));
-      z-index: -1;
-      border-radius: 9999px;
-    }
-  </style>
-<style>
-    body {
-      min-height: 100dvh;
-    }
-    /* Quick actions bottom sheet slide-up */
-    .qa-sheet { transition: transform 0.28s ease, visibility 0.28s; transform: translateY(105%); visibility: hidden; }
-    .qa-sheet.open { transform: translateY(0); visibility: visible; }
-  </style>
+<link rel="stylesheet" href="css/pages/nexus-home-1.css" data-purpose="typography"/>
+<link rel="stylesheet" href="css/pages/nexus-home-2.css" data-purpose="layout-and-colors"/>
+<link rel="stylesheet" href="css/pages/nexus-home-3.css"/>
 <script src="auth.js"></script>
   <script src="theme.js"></script>
 <script src="supported-devices.js"></script>
