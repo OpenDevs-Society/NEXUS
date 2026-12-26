@@ -208,7 +208,6 @@
               var showQr = function (src) {
                 if (!src) return;
                 qr.src = src;
-                qr.style.imageRendering = 'pixelated';
                 qr.classList.remove('hidden');
               };
               var fallbackQr = function () { showQr(totp.qr_code ? qrSrc(totp.qr_code) : ''); };

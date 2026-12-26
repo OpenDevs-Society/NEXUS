@@ -9,7 +9,7 @@
     var empty = document.getElementById('remote-hosts-empty');
     var note = document.getElementById('remote-hosts-status');
     function say(text, bad) {
-      note.style.color = bad ? '#e11d48' : '';
+      note.classList.toggle('nx-status-bad', !!bad);
       note.textContent = text;
     }
     function paired() {

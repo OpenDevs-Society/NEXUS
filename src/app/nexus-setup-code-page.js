@@ -5,8 +5,8 @@
       var digits = (input.value || '').replace(/\D/g, '');
 
       if (digits.length !== 8) {
-        error.style.opacity = '1';
-        setTimeout(() => error.style.opacity = '0', 2500);
+        error.classList.add('nx-error-show');
+        setTimeout(() => error.classList.remove('nx-error-show'), 2500);
         return;
       }
       var parsed = window.nexusParseSetupCode ? nexusParseSetupCode(digits) : { type: 'homekit' };
@@ -43,7 +43,7 @@
       updateDigitBoxes(digits);
 
       if (digits.length === 8) {
-        document.getElementById('error-message').style.opacity = '0';
+        document.getElementById('error-message').classList.remove('nx-error-show');
       }
     });
 

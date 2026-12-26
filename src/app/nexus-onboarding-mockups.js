@@ -45,9 +45,9 @@
   var idx = 0;
   function show(i, immediate) {
     idx = i;
-    function apply() { mock.innerHTML = MOCKS[Math.max(0, Math.min(MOCKS.length - 1, i))](); mock.style.opacity = '1'; }
+    function apply() { mock.innerHTML = MOCKS[Math.max(0, Math.min(MOCKS.length - 1, i))](); mock.classList.remove('nx-fade-out'); }
     if (immediate) { apply(); return; }
-    mock.style.opacity = '0';
+    mock.classList.add('nx-fade-out');
     setTimeout(apply, 200);
   }
   if (typeof window.renderSlide === 'function') {

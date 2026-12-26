@@ -16,7 +16,7 @@ const STORAGE_PREFIX = 'nexusInstantNotif:';
       });
       document.querySelectorAll('.channel-row').forEach((row) => {
         row.classList.toggle('opacity-50', !enabled);
-        row.style.pointerEvents = enabled ? '' : 'none';
+        row.classList.toggle('nx-pe-none', !enabled);
         row.querySelectorAll('input, button').forEach((el) => {
           el.disabled = !enabled;
         });

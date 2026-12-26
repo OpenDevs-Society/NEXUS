@@ -74,15 +74,15 @@ const T = function (tr, en) {
       }
 
       // Fade in
-      subtitleEl.style.opacity = "1";
-      imageEl.style.opacity = "1";
-      descEl.style.opacity = "1";
+      subtitleEl.classList.remove('nx-fade-out');
+      imageEl.classList.remove('nx-fade-out');
+      descEl.classList.remove('nx-fade-out');
     }
     if (immediate) { apply(); return; }
     // Fade out
-    subtitleEl.style.opacity = "0";
-    imageEl.style.opacity = "0";
-    descEl.style.opacity = "0";
+    subtitleEl.classList.add('nx-fade-out');
+    imageEl.classList.add('nx-fade-out');
+    descEl.classList.add('nx-fade-out');
     setTimeout(apply, 200);
   }
 

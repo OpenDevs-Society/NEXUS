@@ -2337,3 +2337,13 @@ button.nx-reset.nx-accent-reset {
 /* Slice 14f: data.js cihaz karti gorsel stilleri (eski satir ici karsiliklari) */
 .nx-device-visual { height: 56px; }
 .nx-device-visual img { height: 56px; width: 72px; object-fit: contain; object-position: left center; }
+
+/* Slice 15: statik/toggle .style.* atamalari -> siniflar (eski karsiliklari) */
+.nx-error-show { opacity: 1; }
+.nx-dlg-opt.is-selected { height: auto; padding: 10px 16px; }
+.nx-fade-out { opacity: 0; }
+.nx-status-bad { color: #e11d48; }
+.nx-btn-faded { opacity: 0.55; }
+.nx-pe-none { pointer-events: none; }
+#two-factor-qr { image-rendering: pixelated; }
+body.nx-no-scroll { overflow: hidden; }

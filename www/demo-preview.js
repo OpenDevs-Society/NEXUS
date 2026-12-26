@@ -172,7 +172,7 @@
   function closeModal() {
     var el = document.getElementById(MODAL_ID);
     if (el) el.remove();
-    document.body.style.overflow = '';
+    document.body.classList.remove('nx-no-scroll');
     if (keyHandler) {
       document.removeEventListener('keydown', keyHandler);
       keyHandler = null;
@@ -358,7 +358,7 @@
 
     render();
     document.body.appendChild(backdrop);
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('nx-no-scroll');
     var closeEl = backdrop.querySelector('[data-demo-close]');
     if (closeEl && typeof closeEl.focus === 'function') closeEl.focus();
 

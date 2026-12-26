@@ -1063,8 +1063,6 @@
       b.innerHTML = '<span class="nx-toast-lines"><span></span><small></small></span><i aria-hidden="true">✓</i>';
       b.firstChild.firstChild.textContent = r.title;
       b.firstChild.lastChild.textContent = r.sub;
-      b.style.height = "auto";
-      b.style.padding = "10px 16px";
       b.addEventListener("click", function () {
         state[r.key] = !state[r.key];
         b.classList.toggle("is-selected", state[r.key]);

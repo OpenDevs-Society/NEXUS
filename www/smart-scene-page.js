@@ -239,11 +239,7 @@
         plusSvg.className.baseVal = 'w-4 h-4 shrink-0';
         plusSvg.innerHTML = '<path stroke-linecap="round" d="M12 5v14M5 12h14"/>';
         cta.insertBefore(plusSvg, cta.firstChild);
-        cta.classList.add('inline-flex', 'items-center', 'justify-center', 'gap-1.5', 'text-center', 'max-w-full');
-      }
-      if (cta.style) {
-        cta.style.whiteSpace = 'normal';
-        cta.style.minWidth = '0';
+        cta.classList.add('inline-flex', 'items-center', 'justify-center', 'gap-1.5', 'text-center', 'max-w-full', 'whitespace-normal', 'min-w-0');
       }
       cta.setAttribute('data-no-device', '1');
     }

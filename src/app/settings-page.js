@@ -20,7 +20,7 @@
         var status = document.getElementById('backup-status');
         function say(text, bad) {
           status.textContent = text;
-          status.style.color = bad ? '#e11d48' : '';
+          status.classList.toggle('nx-status-bad', !!bad);
         }
         if (!window.nexusCloud || !nexusCloud.exportBackup) {
           document.getElementById('backup-export').classList.add('hidden');
@@ -496,7 +496,7 @@
       cardEl.dataset.state = s || '';
       iconEl.innerHTML = ICON_BY_STATE[s] || '';
       checkBtn.disabled = s === 'checking' || s === 'downloading';
-      checkBtn.style.opacity = checkBtn.disabled ? '0.55' : '1';
+      checkBtn.classList.toggle('nx-btn-faded', !!checkBtn.disabled);
       progressWrap.classList.toggle('hidden', s !== 'downloading');
       progressBar.style.width = (s === 'downloading' ? Math.max(3, state.progress || 0) : 0) + '%';
       pctEl.textContent = s === 'downloading' ? (state.progress || 0) + '%' : s === 'ready' ? '100%' : '';
