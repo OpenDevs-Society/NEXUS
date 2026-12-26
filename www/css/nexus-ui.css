@@ -2273,3 +2273,10 @@ button.nx-reset.nx-accent-reset {
   color: var(--nx-accent-text, #3358D4); cursor: pointer; transition: background-color .15s ease;
 }
 .nx-accent-reset-ico { width: 14px; height: 14px; flex: none; }
+
+/* Slice 14c: cihaz bulunamadi kart ikon renkleri (nexus-device-page.js).
+   Base boyut kurali nexus-desktop.css'te (yalniz masaustu); renk modifier'lari
+   nexus-ui.css'te ki mobilde de uygulansin (eski satir ici stil her modda calisiyordu). */
+.nx-dev-nf-ico--blue { background: rgba(76,125,255,0.12); color: #4C7DFF; }
+.nx-dev-nf-ico--green { background: rgba(16,185,129,0.12); color: #10b981; }
+.nx-dev-nf-ico--amber { background: rgba(245,158,11,0.14); color: #f59e0b; }

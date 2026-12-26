@@ -321,7 +321,7 @@ var params = new URLSearchParams(location.search);
       function presetsCard(st) {
         return card(
           "Hazır ayarlar",
-          '<div class="nx-modes" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
+          '<div class="nx-modes nx-modes--3">' +
             preset("Okuma", "book-open", { brightness: 100, tone: "cool", color: "#FFFFFF" }) +
             preset("Dinlenme", "sofa", { brightness: 45, tone: "warm", color: "#FFB45C" }) +
             preset("Gece", "moon", { brightness: 10, tone: "warm", color: "#FFB45C" }) +
@@ -691,7 +691,7 @@ var params = new URLSearchParams(location.search);
         return {
           top: hero(d),
           html: cards(
-            '<section class="nx-preview" style="border-radius:28px">' +
+            '<section class="nx-preview nx-preview--r28">' +
               (privacy
                 ? icon("eye-off", "w-8 h-8") +
                   '<p class="text-sm font-semibold">Gizlilik modu açık</p><p class="text-xs text-slate-400">Kamera kayıt yapmıyor ve görüntü paylaşmıyor.</p>'
@@ -1175,7 +1175,7 @@ var params = new URLSearchParams(location.search);
             "</button>";
         var remove = confirmRemove
           ? '<div class="nx-row"><p class="t">Cihaz kaldırılsın mı?</p><div class="flex gap-2"><button type="button" class="nx-btn" data-device-action="cancel-remove">Vazgeç</button>' +
-            '<button type="button" class="nx-btn primary" style="background:#e11d48;border-color:#e11d48" data-device-action="remove-device">Kaldır</button></div></div>'
+            '<button type="button" class="nx-btn primary nx-btn--danger" data-device-action="remove-device">Kaldır</button></div></div>'
           : '<button type="button" class="nx-row" data-device-action="ask-remove"><p class="t nx-danger">Cihazı kaldır</p>' +
             icon("trash-2", "w-4 h-4 nx-danger") +
             "</button>";
@@ -1352,15 +1352,15 @@ var params = new URLSearchParams(location.search);
               '</div>' +
               '<div class="nx-dev-notfound-grid">' +
                 '<a href="nexus-pair.html" class="nx-dev-nf-card">' +
-                  '<span class="nx-dev-nf-ico" style="background:rgba(76,125,255,0.12);color:#4C7DFF;"><i class="w-5 h-5" data-lucide="circle-plus"></i></span>' +
+                  '<span class="nx-dev-nf-ico nx-dev-nf-ico--blue"><i class="w-5 h-5" data-lucide="circle-plus"></i></span>' +
                   '<div><strong>Cihaz Ekle</strong><span>Home Assistant, yerel ağ veya katalogdan yeni cihaz bağla.</span></div>' +
                 '</a>' +
                 '<a href="nexus-home-network.html" class="nx-dev-nf-card">' +
-                  '<span class="nx-dev-nf-ico" style="background:rgba(16,185,129,0.12);color:#10b981;"><i class="w-5 h-5" data-lucide="wifi"></i></span>' +
+                  '<span class="nx-dev-nf-ico nx-dev-nf-ico--green"><i class="w-5 h-5" data-lucide="wifi"></i></span>' +
                   '<div><strong>Ev Ağı</strong><span>Yerel ağındaki bağlı cihazların erişim durumunu kontrol et.</span></div>' +
                 '</a>' +
                 '<a href="nexus-logs.html" class="nx-dev-nf-card">' +
-                  '<span class="nx-dev-nf-ico" style="background:rgba(245,158,11,0.14);color:#f59e0b;"><i class="w-5 h-5" data-lucide="scroll-text"></i></span>' +
+                  '<span class="nx-dev-nf-ico nx-dev-nf-ico--amber"><i class="w-5 h-5" data-lucide="scroll-text"></i></span>' +
                   '<div><strong>Günlükler</strong><span>Son cihaz işlemlerini ve bağlantı kayıtlarını incele.</span></div>' +
                 '</a>' +
               '</div>' +
