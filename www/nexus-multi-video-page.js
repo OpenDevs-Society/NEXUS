@@ -40,7 +40,7 @@
     var done = function (ok) {
       st.busy = false;
       if (ok) {
-        img.style.display = '';
+        img.classList.remove('hidden');
         var lbl = list.querySelector('[data-snap-label="' + idx + '"]');
         if (lbl) lbl.textContent = 'Canlı anlık görüntü';
       } else {
@@ -108,7 +108,7 @@
       // Canlı anlık görüntü yoksa ürün fotoğrafı gerçek görüntü gibi algılanmaz: nötr yer tutucu + dürüst etiket.
       '<div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-2">' +
       (host
-        ? '<img data-snap="' + i + '" class="h-full w-full object-cover" style="display:none" alt="" loading="lazy" decoding="async">' +
+        ? '<img data-snap="' + i + '" class="h-full w-full object-cover hidden" alt="" loading="lazy" decoding="async">' +
           '<span data-snap-label="' + i + '" class="text-xs font-semibold text-slate-500 dark:text-slate-300">Anlık görüntü deneniyor…</span>'
         : '<img src="' + esc(NX.imageUrl(d)) + '" class="h-16 w-auto object-contain" alt="" loading="lazy" decoding="async">' +
           '<span class="text-xs font-semibold text-slate-500 dark:text-slate-300">Canlı görüntü cihaz uygulamasında</span>') +

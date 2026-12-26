@@ -1567,6 +1567,8 @@ html.nx-desk.nx-energy-empty[data-nx-page="energy"] main > [data-purpose="energy
 /* 44) Cihaz Ekle: radar 120 px ve ortasında radar ikonu (logo değil); üç yöntem eşit kartlar.
        Üç yöntem her platformda aynı kart stilinde (QR da dolu kart; kesik çizgi uyumsuzdu). */
 .nx-pair-method { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; min-height: 112px; padding: 14px 8px; border-radius: 20px; background: rgba(255,255,255,.92); border: 1px solid rgba(148,163,184,.25); box-shadow: 0 6px 18px rgba(15,23,42,.05); text-align: center; color: inherit; text-decoration: none; cursor: pointer; transition: transform .15s ease; }
+/* .nx-pair-method display:flex katmansız kuralı Tailwind .hidden'ı ezmesin (tarama yapılamayan platformda QR kartı gizlenir) */
+.nx-pair-method.hidden { display: none !important; }
 .nx-pair-method:active { transform: scale(.97); }
 .nx-pair-method:focus-visible { outline: 2px solid var(--nx-primary, #4C7DFF); outline-offset: 2px; }
 .nx-pair-method__icon { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 14px; background: rgba(var(--nx-accent-rgbc, 76,125,255), .1); color: var(--nx-primary, #4C7DFF); }

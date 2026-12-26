@@ -32,8 +32,8 @@
   var scanButton = document.getElementById("pair-method-scan");
   var radarWrap = document.getElementById("pair-lan-radar-wrap");
   var methods = document.querySelector('[data-purpose="pair-methods"]');
-  if (scanButton) scanButton.style.display = "none";
-  if (radarWrap) radarWrap.style.display = "none";
+  if (scanButton) scanButton.classList.add("hidden");
+  if (radarWrap) radarWrap.classList.add("hidden");
   if (methods) {
     methods.classList.remove("grid-cols-3");
     methods.classList.add("grid-cols-2");
