@@ -157,8 +157,7 @@
 
     if (devices.length > 0 || rooms > 0 || scenes > 0) {
       var st = el("section", "nx-rail-card");
-      var stH = el("h3", "", "");
-      stH.style.cssText = "display:flex;align-items:center;gap:7px;";
+      var stH = el("h3", "nx-rail-h", "");
       stH.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--nx-accent,#4C7DFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span></span>';
       stH.lastChild.textContent = T("Özet", "Summary");
       st.appendChild(stH);
@@ -184,16 +183,14 @@
     }
     if (cfg.how && cfg.how.length) {
       var h = el("section", "nx-rail-card");
-      var hh = el("h3", "", "");
-      hh.style.cssText = "display:flex;align-items:center;gap:7px;";
+      var hh = el("h3", "nx-rail-h", "");
       hh.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--nx-accent,#4C7DFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span></span>';
       hh.lastChild.textContent = T("Bilmen Gerekenler", "Good to know");
       h.appendChild(hh);
       var ul = el("ul", "nx-rail-list");
       cfg.how.forEach(function (t) {
-        var li = el("li", "");
-        li.style.cssText = "display:flex;align-items:flex-start;gap:8px;";
-        li.innerHTML = '<span style="width:6px;height:6px;border-radius:9999px;background:var(--nx-accent,#4C7DFF);margin-top:6px;flex-shrink:0;opacity:.75;"></span><span></span>';
+        var li = el("li", "nx-rail-li");
+        li.innerHTML = '<span class="nx-rail-dot"></span><span></span>';
         li.lastChild.textContent = t;
         ul.appendChild(li);
       });
@@ -231,20 +228,18 @@
     var DEFAULT_ICO = '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>';
     if (cfg.links && cfg.links.length) {
       var l = el("section", "nx-rail-card");
-      var lh = el("h3", "", "");
-      lh.style.cssText = "display:flex;align-items:center;gap:7px;";
+      var lh = el("h3", "nx-rail-h", "");
       lh.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--nx-accent,#4C7DFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span></span>';
       lh.lastChild.textContent = T("İlgili Sayfalar", "Related pages");
       l.appendChild(lh);
       cfg.links.forEach(function (p) {
         var a = el("a", "nx-rail-link", "");
         a.href = p[0];
-        a.style.cssText = "display:flex;align-items:center;gap:10px;";
         a.innerHTML =
-          '<span style="width:28px;height:28px;border-radius:8px;background:rgba(var(--nx-accent-rgbc,76,125,255),0.10);color:var(--nx-accent,#4C7DFF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+          '<span class="nx-rail-ico">' +
           '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LINK_ICO[p[0]] || DEFAULT_ICO) + '</svg></span>' +
-          '<span style="flex:1;min-width:0;"></span>' +
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.4;flex-shrink:0;" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+          '<span class="nx-rail-txt"></span>' +
+          '<svg class="nx-rail-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
         a.children[1].textContent = p[1];
         l.appendChild(a);
       });

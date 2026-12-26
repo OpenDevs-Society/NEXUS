@@ -2229,3 +2229,38 @@ html[data-nx-page="smart"] nav[data-purpose="tabs"] > button {
   flex: 0 0 auto;
   white-space: nowrap;
 }
+
+/* ---------- Slice 12: cssText -> sinif tasimalari ---------- */
+/* Aile okunmamis rozeti (household-cloud.js paintBadge) */
+.nx-fam-badge {
+  margin-left: 6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--nx-accent, #4C7DFF); color: #fff; font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+}
+.nx-fam-badge.nx-fam-badge--abs { position: absolute; margin: 0; transform: translate(14px, -14px); }
+.nx-fam-badge-host { position: relative; }
+
+/* Saat alani sarmalayicisi (nexus-select.js enhanceTime) */
+.nx-time { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+
+/* Kurulum kodu sonuc kutusu (nexus-setup-code-page.js) */
+#setup-code-result {
+  margin-top: 18px; padding: 16px; border-radius: 20px;
+  background: rgba(var(--nx-accent-rgbc, 76, 125, 255), .08); text-align: left;
+}
+.nx-setup-title { font-weight: 700; font-size: 15px; margin: 0 0 6px; }
+.nx-setup-text { font-size: 13px; line-height: 1.5; margin: 0 0 12px; opacity: .85; }
+.nx-setup-btn {
+  min-height: 44px; width: 100%; border-radius: 9999px;
+  background: var(--nx-accent, #4C7DFF); color: #fff; font-weight: 700; font-size: 14px;
+}
+
+/* Ayarlar vurgu rengi: varsayilana don dugmesi (settings-page.js) */
+button.nx-reset.nx-accent-reset {
+  display: inline-flex; width: 100%; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 0 16px; border-radius: 9999px;
+  border: 1px solid rgba(var(--nx-accent-rgbc, 76, 125, 255), .28);
+  background: rgba(var(--nx-accent-rgbc, 76, 125, 255), .08);
+  color: var(--nx-accent-text, #3358D4); cursor: pointer; transition: background-color .15s ease;
+}
+.nx-accent-reset-ico { width: 14px; height: 14px; flex: none; }

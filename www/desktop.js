@@ -534,7 +534,7 @@
   var bgOwner = null;
   function transferBackground() {
     var body = document.body;
-    if (bgOwner) { bgOwner.style.removeProperty("background"); bgOwner = null; }
+    if (bgOwner) { bgOwner.classList.remove("nx-bg-moved"); bgOwner = null; }
     body.style.removeProperty("background-image");
     body.style.removeProperty("background-color");
     body.style.removeProperty("background-attachment");
@@ -553,7 +553,7 @@
       body.style.backgroundImage = cs.backgroundImage;
       body.style.backgroundColor = cs.backgroundColor;
       body.style.backgroundAttachment = "fixed";
-      el.style.setProperty("background", "transparent", "important");
+      el.classList.add("nx-bg-moved");
       bgOwner = el;
       break;
     }

@@ -16,12 +16,11 @@
         box = document.createElement('div');
         box.id = 'setup-code-result';
         box.setAttribute('role', 'status');
-        box.style.cssText = 'margin-top:18px;padding:16px;border-radius:20px;background:rgba(var(--nx-accent-rgbc,76,125,255),.08);text-align:left;';
         document.getElementById('verify-btn').insertAdjacentElement('afterend', box);
       }
-      box.innerHTML = '<p style="font-weight:700;font-size:15px;margin:0 0 6px">' + msg.title + '</p>' +
-        '<p style="font-size:13px;line-height:1.5;margin:0 0 12px;opacity:.85">' + msg.text + '</p>' +
-        '<button type="button" data-setup-action="pair" style="min-height:44px;width:100%;border-radius:9999px;background:var(--nx-accent,#4C7DFF);color:#fff;font-weight:700;font-size:14px">Yerel ağdan ekle</button>';
+      box.innerHTML = '<p class="nx-setup-title">' + msg.title + '</p>' +
+        '<p class="nx-setup-text">' + msg.text + '</p>' +
+        '<button type="button" class="nx-setup-btn" data-setup-action="pair">Yerel ağdan ekle</button>';
     }
 
     function updateDigitBoxes(value) {

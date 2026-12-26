@@ -379,9 +379,8 @@
 
     var reset = document.createElement('button');
     reset.type = 'button';
-    reset.className = 'nx-reset text-xs font-bold';
-    reset.style.cssText = 'display:inline-flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:9999px;border:1px solid rgba(var(--nx-accent-rgbc,76,125,255),.28);background:rgba(var(--nx-accent-rgbc,76,125,255),.08);color:var(--nx-accent-text,#3358D4);cursor:pointer;transition:background-color .15s ease';
-    reset.innerHTML = '<svg style="width:14px;height:14px;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+    reset.className = 'nx-reset nx-accent-reset text-xs font-bold';
+    reset.innerHTML = '<svg class="nx-accent-reset-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
     reset.appendChild(document.createTextNode('Varsayılana dön (mavi)'));
     reset.hidden = cur === 'blue';
     reset.onclick = function () { setAccentValue('blue'); };

@@ -1122,6 +1122,8 @@ html.nx-desk.nx-side-collapsed .nx-side-toggle { top: 62px; right: auto; left: 5
 html.nx-desk.nx-side-collapsed .nx-side-group { height: 1px; margin: 8px 14px; padding: 0; font-size: 0; color: transparent; background: rgba(148, 163, 184, 0.28); overflow: hidden; }
 html.nx-desk.nx-side-collapsed .nx-side-link { justify-content: center; gap: 0; padding: 0; width: 48px; margin: 0 auto; }
 html.nx-desk.nx-side-collapsed .nx-side-link span { display: none; }
+/* ...ama aile okunmamis rozeti gorunur kalir (eskiden satir ici display:inline-flex kazaniyordu) */
+html.nx-desk.nx-side-collapsed .nx-side-link span.nx-fam-badge { display: inline-flex; }
 html.nx-desk.nx-side-collapsed .nx-side-ai { width: 48px; min-height: 48px; margin: 0 auto 10px; padding: 6px; justify-content: center; gap: 0; }
 html.nx-desk.nx-side-collapsed .nx-side-ai-txt, html.nx-desk.nx-side-collapsed .nx-side-ai-arrow { display: none; }
 html.nx-desk.nx-side-collapsed .nx-side-foot { flex-direction: column; align-items: center; gap: 6px; }
@@ -1645,9 +1647,18 @@ html.dark .nx-rail-devs li { background: #0f172a; color: #e2e8f0; }
 html.dark .nx-rail-devs li small { color: #94a3b8; }
 .nx-rail-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.5; color: #334155; }
 html.dark .nx-rail-list { color: #cbd5e1; }
-.nx-rail-link { display: flex; align-items: center; min-height: 44px; padding: 0 14px; margin-top: 8px; border-radius: 14px; background: #f8fafc; color: #1e293b; font-size: 14px; font-weight: 600; text-decoration: none; }
+.nx-rail-link { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; margin-top: 8px; border-radius: 14px; background: #f8fafc; color: #1e293b; font-size: 14px; font-weight: 600; text-decoration: none; }
 html.dark .nx-rail-link { background: #0f172a; color: #e2e8f0; }
 .nx-rail-link:hover { background: rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.1); }
+/* desktop-rail.js yapi taslari (eski satir ici cssText karsiliklari) */
+.nx-rail-h { display: flex; align-items: center; gap: 7px; }
+.nx-rail-li { display: flex; align-items: flex-start; gap: 8px; }
+.nx-rail-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--nx-accent, #4C7DFF); margin-top: 6px; flex-shrink: 0; opacity: .75; }
+.nx-rail-ico { width: 28px; height: 28px; border-radius: 8px; background: rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.10); color: var(--nx-accent, #4C7DFF); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nx-rail-txt { flex: 1; min-width: 0; }
+.nx-rail-chev { opacity: .4; flex-shrink: 0; }
+/* Masaustunde arka plani body'ye tasinan sarmalayici (desktop.js transferBackground) */
+.nx-bg-moved { background: transparent !important; }
 /* Tablet (html.nx-tab): iPad sınıfı 2 sütunlu alt yardımcı şerit, 3 adımlı rehberler ve 2 sütunlu Kart Ekle */
 html.nx-tab main.nx-has-rail > .nx-rail {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;

@@ -222,12 +222,9 @@
     inp.__nxTime = true;
     var wrap = document.createElement('span');
     wrap.className = 'nx-time';
-    wrap.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%';
     function make(n, part) {
       var s = document.createElement('select');
       s.className = inp.className;
-      s.style.width = 'auto';
-      s.style.flex = '1 1 0';
       s.setAttribute('aria-label', (inp.getAttribute('aria-label') ? inp.getAttribute('aria-label') + ' – ' : '') + part);
       for (var i = 0; i < n; i++) { var o = document.createElement('option'); o.value = pad2(i); o.textContent = pad2(i); s.appendChild(o); }
       return s;
