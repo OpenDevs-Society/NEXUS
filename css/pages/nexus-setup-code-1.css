@@ -1,0 +1,255 @@
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html, body{
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    transition: background 0.3s ease;
+  }
+
+  /* Light Theme Background */
+  html:not(.dark) body {
+    background: #F3F2F9;
+  }
+
+  /* Dark Theme Background - preserving the 3D aesthetic */
+  html.dark body {
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgba(var(--nx-accent-rgbc,76,125,255),0.28) 0%, transparent 55%),
+      linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  }
+
+  .phone {
+    position:relative;
+    width:100%;
+    min-height: 100%;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    padding: 44px 28px 40px;
+  }
+
+  /* subtle ambient glow blobs for depth - dark mode only */
+  html.dark .phone::before {
+    content:"";
+    position:absolute;
+    top:-80px; left:-60px;
+    width:260px; height:260px;
+    background: radial-gradient(circle, rgba(var(--nx-accent-rgbc,76,125,255),0.30), transparent 70%);
+    filter: blur(10px);
+    pointer-events:none;
+  }
+  html.dark .phone::after {
+    content:"";
+    position:absolute;
+    bottom:-100px; right:-80px;
+    width:300px; height:300px;
+    background: radial-gradient(circle, rgba(34,211,238,0.18), transparent 70%);
+    filter: blur(10px);
+    pointer-events:none;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    height:44px;
+    margin-bottom: 24px;
+    z-index: 10;
+  }
+
+  .back-btn{
+    position:absolute;
+    left:-10px;
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    padding: 10px;
+  }
+  .back-btn svg { width:24px; height:24px; }
+
+  html:not(.dark) .back-btn { color: #334155; }
+  html.dark .back-btn { color: #fff; }
+
+  .title{
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:0.2px;
+  }
+  html:not(.dark) .title { color: #0f172a; }
+  html.dark .title { color: #fff; }
+
+  /* ---------- Icon ---------- */
+  .icon-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top: 12px;
+    z-index:1;
+  }
+
+  .icon-shadow{
+    width:100px;
+    height:18px;
+    margin-top:16px;
+    border-radius:50%;
+  }
+  html:not(.dark) .icon-shadow {
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 70%);
+  }
+  html.dark .icon-shadow {
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 70%);
+  }
+
+  /* ---------- Instruction text ---------- */
+  .instruction{
+    margin-top:30px;
+    text-align:center;
+    font-size:15px;
+    line-height:1.55;
+    padding:0 6px;
+    z-index: 10;
+  }
+  html:not(.dark) .instruction { color: #475569; }
+  html.dark .instruction { color: rgba(255,255,255,0.72); }
+
+  /* ---------- Code inputs ---------- */
+  .code-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: 34px;
+    z-index: 10;
+  }
+
+  .code-row{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    pointer-events: none;
+  }
+
+  .digit{
+    width:34px;
+    height:48px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:600;
+    transition: all 0.2s ease;
+  }
+
+  html:not(.dark) .digit {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  html:not(.dark) .digit.active {
+    border-color: var(--nx-accent,#4C7DFF);
+    box-shadow: 0 0 0 3px rgba(var(--nx-accent-rgbc,76,125,255),0.2);
+    transform: translateY(-2px);
+  }
+
+  html.dark .digit {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.15);
+  }
+  html.dark .digit.active {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.25);
+    box-shadow: 0 0 12px rgba(255,255,255,0.2), inset 0 1px 2px rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .code-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 20;
+    font-size: 24px;
+    color: transparent;
+    background: transparent;
+    border: none;
+    outline: none;
+    caret-color: transparent;
+  }
+
+  .paste-hint { margin: 14px auto 0; max-width: 300px; text-align: center; font-size: 12px; line-height: 1.45; color: #475569; position: relative; z-index: 10; }
+  html.dark .paste-hint { color: rgba(255,255,255,0.65); }
+
+  /* ---------- Button Area ---------- */
+  .button-area {
+    margin-top: 28px; /* Moved directly below the code input */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+  }
+
+  /* ---------- Verify button ---------- */
+  .verify-btn{
+    width:100%;
+    padding:16px 0;
+    border:none;
+    border-radius:27px;
+    background: #416ad9; /* WCAG AA: beyaz metin için accent %15 koyulaştırılır (color-mix yedeği) */
+    background: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:0.2px;
+    cursor:pointer;
+    box-shadow:
+      0 14px 26px rgba(var(--nx-accent-rgbc,76,125,255),0.40),
+      inset 0 1px 1px rgba(255,255,255,0.4);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .verify-btn:active{ transform: translateY(1px); }
+
+  html:not(.dark) .verify-btn {
+    background: #416ad9; /* WCAG AA: beyaz metin için accent %15 koyulaştırılır (color-mix yedeği) */
+    background: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000); /* Use solid blue for light mode */
+    box-shadow: 0 8px 20px rgba(var(--nx-accent-rgbc,76,125,255),0.3);
+  }
+
+  /* ---------- QR link ---------- */
+  .qr-link{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:14px;
+    text-decoration:none;
+    cursor:pointer;
+    /* Dokunma kutusu: satır 21px'ti; button-area'da 20px boşluk olduğu için
+       32px'e doldurmak düzeni bozmaz (WCAG 2.2 AA üstü konfor sınırı). */
+    min-height:32px;
+  }
+  .qr-link span{
+    text-decoration: underline;
+    text-underline-offset:3px;
+  }
+  .qr-link svg{ width:17px; height:17px; }
+
+  html:not(.dark) .qr-link { color: #475569; }
+  html.dark .qr-link { color: rgba(255,255,255,0.85); }
+
