@@ -120,12 +120,11 @@
         var textOk = !q || norm(card.textContent).indexOf(q) !== -1;
         var match = catOk && textOk;
         card.classList.toggle('nx-search-hidden', !match);
-        card.style.display = match ? '' : 'none';
         if (match && !card.classList.contains('hidden')) shown++;
       });
       if (logoutWrap) {
         var showLogout = q ? norm(logoutWrap.textContent).indexOf(q) !== -1 : activeCat === 'all' || activeCat === 'account';
-        logoutWrap.style.display = showLogout ? '' : 'none';
+        logoutWrap.classList.toggle('hidden', !showLogout);
         if (showLogout) shown++;
       }
       if (masonry) masonry.classList.toggle('nx-masonry-single', shown <= 1);
@@ -224,8 +223,8 @@
     var isAndroidNative = false;
     try { isAndroidNative = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android'); } catch (e) {}
     if (!isAndroidNative || !keepalive) {
-      if (keepaliveRow) keepaliveRow.style.display = 'none';
-      if (keepaliveRule) keepaliveRule.style.display = 'none';
+      if (keepaliveRow) keepaliveRow.classList.add('hidden');
+      if (keepaliveRule) keepaliveRule.classList.add('hidden');
     } else {
       keepalive.checked = nexusGetItem('nexusKeepAlive') === 'true';
       keepalive.addEventListener('change', function () {
@@ -574,7 +573,7 @@
         if (ds && ds.store) {
           [autostartToggle, document.getElementById('auto-download-toggle')].forEach(function (el) {
             var row = el && el.closest('label');
-            if (row) row.style.display = 'none';
+            if (row) row.classList.add('hidden');
           });
           checkBtn.classList.add('hidden');
           statusEl.textContent = T('Güncellemeler Microsoft Store’dan gelir', 'Updates come from the Microsoft Store');

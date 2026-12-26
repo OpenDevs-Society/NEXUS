@@ -723,6 +723,10 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
 
 /* .nx-empty display:flex, Tailwind .hidden kuralını ezmesin (liste doluyken boş durum görünmesin) */
 .nx-empty.hidden { display: none !important; }
+/* Ayarlar araması: kart gizleme artık nx-search-hidden sınıfıyla yapılır; katmansız kurallar onu ezmesin */
+.nx-search-hidden { display: none !important; }
+/* Masaüstü .nx-settings-logout display:block kuralı Tailwind .hidden'ı ezmesin (arama/filtre logout satırını gizler) */
+.nx-settings-logout.hidden { display: none !important; }
 .nx-empty--page { max-width: 520px; margin: 32px auto; }
 
 /* ---------- Küçük dokunma hedeflerini telafi et ----------
