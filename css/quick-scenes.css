@@ -155,3 +155,58 @@ html.dark .qs-trig-note a { color: #93c5fd; }
 .qs-thumbs { display: flex; align-items: center; gap: 4px; min-height: 26px; }
 .qs-thumbs .qs-thumb { width: 26px; height: 26px; }
 .qs-devname { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+
+/* ---------- Slice 14a: template ici statik stiller -> siniflar ---------- */
+.qs-mt10 { margin-top: 10px; }
+.qs-mt12 { margin-top: 12px; }
+.qs-mt16 { margin-top: 16px; }
+.qs-mb10 { margin-bottom: 10px; }
+.qs-sub.qs-sub--flush { margin: 10px 0 0; }
+.qs-sub.qs-sub--tight { margin: 10px 0 6px; }
+.qs-sub.qs-sub--mode { margin: 14px 0 6px; }
+.qs-preview.qs-preview--pad14 { padding: 14px; }
+.qs-preview h5.qs-h5-mb8 { margin: 0 0 8px; }
+.qs-preview h5.qs-h5-mt14 { margin: 14px 0 8px; }
+.qs-preview h5.qs-h5-mt12 { margin-top: 12px; }
+.qs-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.qs-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.qs-grid-wx { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; align-items: center; }
+.qs-chip.qs-chip--metric { justify-content: center; gap: 6px; border-radius: 12px; padding: 10px 8px; width: 100%; }
+.qs-chip.qs-chip--op { justify-content: center; border-radius: 12px; padding: 10px 8px; width: 100%; white-space: nowrap; }
+.qs-valwrap { position: relative; display: flex; align-items: center; }
+.qs-input.qs-input--unit { padding-right: 54px; border-radius: 12px; }
+.qs-unit { position: absolute; right: 14px; font-size: 12px; font-weight: 700; color: #64748b; pointer-events: none; }
+.qs-meta.qs-meta--strong { font-weight: 700; }
+.qs-ico.qs-ico--gray { background: #64748b1f; color: #64748b; }
+
+/* Senaryo ikon/calistir renkleri — quick-scenes.js META hex katalogunun birebir
+   karsiligi (hex + "1f" = %12 alfa). Bilinmeyen hex -> modifier yok; katalog
+   sabit oldugu icin bu pratikte olusmaz (entry() varsayilani #4C7DFF kapsamda). */
+.qs-ico--f59e0b { background: #f59e0b1f; color: #f59e0b; }
+.qs-ico--10b981 { background: #10b9811f; color: #10b981; }
+.qs-ico--ef4444 { background: #ef44441f; color: #ef4444; }
+.qs-ico--6366f1 { background: #6366f11f; color: #6366f1; }
+.qs-ico--e11d48 { background: #e11d481f; color: #e11d48; }
+.qs-ico--06b6d4 { background: #06b6d41f; color: #06b6d4; }
+.qs-ico--8b5cf6 { background: #8b5cf61f; color: #8b5cf6; }
+.qs-ico--4c7dff { background: #4c7dff1f; color: #4c7dff; }
+.qs-ico--0ea5e9 { background: #0ea5e91f; color: #0ea5e9; }
+.qs-ico--7c3aed { background: #7c3aed1f; color: #7c3aed; }
+.qs-ico--475569 { background: #4755691f; color: #475569; }
+.qs-ico--f97316 { background: #f973161f; color: #f97316; }
+.qs-ico--0f172a { background: #0f172a1f; color: #0f172a; }
+.qs-ico--22c55e { background: #22c55e1f; color: #22c55e; }
+.qs-run--f59e0b { color: #f59e0b; }
+.qs-run--10b981 { color: #10b981; }
+.qs-run--ef4444 { color: #ef4444; }
+.qs-run--6366f1 { color: #6366f1; }
+.qs-run--e11d48 { color: #e11d48; }
+.qs-run--06b6d4 { color: #06b6d4; }
+.qs-run--8b5cf6 { color: #8b5cf6; }
+.qs-run--4c7dff { color: #4c7dff; }
+.qs-run--0ea5e9 { color: #0ea5e9; }
+.qs-run--7c3aed { color: #7c3aed; }
+.qs-run--475569 { color: #475569; }
+.qs-run--f97316 { color: #f97316; }
+.qs-run--0f172a { color: #0f172a; }
+.qs-run--22c55e { color: #22c55e; }

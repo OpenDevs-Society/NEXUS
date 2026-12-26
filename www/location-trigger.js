@@ -64,9 +64,9 @@
       '<p class="qs-sub">Ev konumuna göre çalışır. Yalnızca uygulama açıkken denetlenir (arka planda konum izlenmez); yaklaşık dakikada bir okunur.</p>' +
       '<div class="qs-chips">' +
       EVENTS.map(function (e) { return chip("data-locev", e[0], e[1], L.event === e[0]); }).join("") +
-      '</div><div class="qs-chips" style="margin-top:10px">' +
+      '</div><div class="qs-chips qs-mt10">' +
       RADII.map(function (r) { return chip("data-locrad", r, r + " m", L.radius === r); }).join("") +
-      '</div><p class="qs-sub" id="qs-locperm" style="margin:10px 0 0"></p>'
+      '</div><p class="qs-sub qs-sub--flush" id="qs-locperm"></p>'
     );
   }
   // Konum izni durumunu satıra yazar; izin yoksa düğme sunar.

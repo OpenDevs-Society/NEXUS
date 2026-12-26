@@ -55,9 +55,9 @@
     var cur = get();
     return (
       '<p class="qs-sub">Mod değişince çalışır (uygulama açıkken). Bu mod NEXUS içinde bir anahtardır; gerçek bir alarm paneline bağlanmaz ve cihazları kendiliğinden kilitlemez.</p>' +
-      '<p class="qs-sub" style="margin:10px 0 6px"><b>Şu moda geçince çalışsın:</b></p>' +
+      '<p class="qs-sub qs-sub--tight"><b>Şu moda geçince çalışsın:</b></p>' +
       chips("data-secmode", selected) +
-      '<p class="qs-sub" style="margin:14px 0 6px">Şimdiki mod: <b>' + esc(cur ? label(cur) : "seçilmemiş") + "</b></p>" +
+      '<p class="qs-sub qs-sub--mode">Şimdiki mod: <b>' + esc(cur ? label(cur) : "seçilmemiş") + "</b></p>" +
       chips("data-setmode", cur)
     );
   }

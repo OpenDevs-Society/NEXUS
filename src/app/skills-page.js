@@ -48,6 +48,8 @@
     var REPEATS = [['daily', 'Her gün'], ['weekdays', 'Hafta içi'], ['weekends', 'Hafta sonu']];
 
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    // Senaryo hex'i -> quick-scenes.css'teki birebir renk sinifi eki (META katalogu sabit).
+    function qsHexCls(hex) { return String(hex || '#4C7DFF').replace('#', '').toLowerCase(); }
     function toast(m, t) { if (window.nexusToast) window.nexusToast(m, { type: t || 'info' }); }
     function icons() { if (typeof lucide !== 'undefined') lucide.createIcons(); }
     function sensorKey(d) { return String(d.id || (d.host + '|' + d.name)); }
@@ -57,7 +59,7 @@
     }
     // Uygun senaryo yokken boş durum: kaydet düğmesi yerine dürüst bir sonraki adım (cihaz ekle).
     var NO_SUGGESTION = '<div class="rounded-3xl border border-slate-100 bg-white p-6 text-center shadow-sm"><div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4C7DFF]/10 text-[#4C7DFF]"><i class="w-7 h-7" data-lucide="sparkles"></i></div><h4 class="text-base font-extrabold text-slate-900">Öneri hazır değil</h4><p class="mt-2 text-sm text-slate-500">Cihaz eklenince hızlı oluşturma önerileri burada görünecek.</p>' +
-      '<a href="nexus-pair.html" class="qs-link-btn" style="margin-top:16px"><i data-lucide="plus"></i>Cihaz ekle</a></div>';
+      '<a href="nexus-pair.html" class="qs-link-btn qs-mt16"><i data-lucide="plus"></i>Cihaz ekle</a></div>';
 
     // Tam ekran görünümler quick-scenes.js'te; kayıttan sonra açık görünümün geçmiş adımı yerine geçilir.
     var openSheet = QS.openScreen, closeSheet = QS.closeScreen;
@@ -97,10 +99,10 @@
         var presets = S.sunOnly ? TIME_PRESETS.filter(function (p) { return p[0] === 'sunrise' || p[0] === 'sunset'; }) : TIME_PRESETS;
         var h = '<div class="qs-chips">' + presets.map(function (p) { return chip('data-time', p[0], p[1], S.timeMode === 'preset' && S.time === p[0]); }).join('') +
           (S.sunOnly ? '' : chip('data-time', 'custom', 'Saat seç', S.timeMode === 'custom')) + '</div>';
-        if (isSun() && !coords()) h += '<div class="qs-note" style="margin-top:10px">Gün doğumu/batımı için ev konumu gerekir. ' + link('nexus-map.html?return=skills', 'Konum seç') + '</div>';
+        if (isSun() && !coords()) h += '<div class="qs-note qs-mt10">Gün doğumu/batımı için ev konumu gerekir. ' + link('nexus-map.html?return=skills', 'Konum seç') + '</div>';
         if (S.timeMode === 'custom') h += '<div class="qs-row2"><input type="time" class="qs-input" id="qs-time" value="' + esc(S.customTime) + '"></div>';
-        h += '<div class="qs-chips" style="margin-top:10px">' + REPEATS.map(function (r) { return chip('data-repeat', r[0], r[1], S.repeat === r[0]); }).join('') + '</div>' +
-          '<p class="qs-sub" style="margin:10px 0 0">Zamanlamalar uygulama açıkken (masaüstünde tepsideyken de) çalışır.</p>';
+        h += '<div class="qs-chips qs-mt10">' + REPEATS.map(function (r) { return chip('data-repeat', r[0], r[1], S.repeat === r[0]); }).join('') + '</div>' +
+          '<p class="qs-sub qs-sub--flush">Zamanlamalar uygulama açıkken (masaüstünde tepsideyken de) çalışır.</p>';
         return h;
       }
       if (k === 'device') {
@@ -108,7 +110,7 @@
         if (!sw.length) return '<div class="qs-note">Yerel ağa eşli, açılıp kapanabilen cihaz yok. Önce ' + link('nexus-pair.html', 'bir cihaz ekle') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
         return '<p class="qs-sub">Cihazın açık/kapalı durumu uygulama açıkken yaklaşık 30 sn\'de bir okunur; değişince çalışır.</p><div class="qs-chips">' +
           sw.map(function (d) { var key = sensorKey(d); return '<button type="button" class="qs-chip' + (S.device && S.device.key === key ? ' is-on' : '') + '" data-device="' + esc(key) + '" data-name="' + esc(d.name || 'Cihaz') + '">' + NX.thumbHtml(d) + esc(d.name || 'Cihaz') + '</button>'; }).join('') +
-          '</div><div class="qs-chips" style="margin-top:10px">' +
+          '</div><div class="qs-chips qs-mt10">' +
           [['on', 'Açıldığında'], ['off', 'Kapandığında'], ['any', 'Durumu değişince']].map(function (o) { return chip('data-event', o[0], o[1], S.event === o[0]); }).join('') + '</div>';
       }
       if (k === 'sensor') {
@@ -127,25 +129,25 @@
         rain: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6M8 14v6M12 16v6"/></svg>'
       };
       return '<p class="qs-sub">Ev konumunun gerçek hava verisi yaklaşık 10 dk\'da bir okunur; koşul sağlanır hale gelince senaryo bir kez çalışır.</p>' +
-        '<div class="qs-preview" style="margin-top:10px;padding:14px;">' +
-          '<h5 style="margin:0 0 8px;">Hava ölçümü</h5>' +
-          '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">' +
+        '<div class="qs-preview qs-preview--pad14">' +
+          '<h5 class="qs-h5-mb8">Hava ölçümü</h5>' +
+          '<div class="qs-grid3">' +
             [['temp', 'Sıcaklık (°C)'], ['wind', 'Rüzgâr (km/sa)'], ['rain', 'Yağış (mm)']].map(function (m) {
               var on = S.weather.metric === m[0];
-              return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + '" data-metric="' + m[0] + '" style="justify-content:center;gap:6px;border-radius:12px;padding:10px 8px;width:100%;">' + wxIco[m[0]] + '<span>' + m[1] + '</span></button>';
+              return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + ' qs-chip--metric" data-metric="' + m[0] + '">' + wxIco[m[0]] + '<span>' + m[1] + '</span></button>';
             }).join('') +
           '</div>' +
-          '<h5 style="margin:14px 0 8px;">Koşul ve eşik değer</h5>' +
-          '<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:center;">' +
-            '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">' +
+          '<h5 class="qs-h5-mt14">Koşul ve eşik değer</h5>' +
+          '<div class="qs-grid-wx">' +
+            '<div class="qs-grid2">' +
               [['above', '↑ Üstüne çıkınca'], ['below', '↓ Altına inince']].map(function (o) {
                 var on = S.weather.op === o[0];
-                return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + '" data-op="' + o[0] + '" style="justify-content:center;border-radius:12px;padding:10px 8px;width:100%;white-space:nowrap;">' + o[1] + '</button>';
+                return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + ' qs-chip--op" data-op="' + o[0] + '">' + o[1] + '</button>';
               }).join('') +
             '</div>' +
-            '<div style="position:relative;display:flex;align-items:center;">' +
-              '<input class="qs-input" id="qs-wval" type="number" step="any" inputmode="decimal" placeholder="' + wxPh + '" value="' + esc(S.weather.value) + '" style="width:100%;padding-right:54px;border-radius:12px;">' +
-              '<span style="position:absolute;right:14px;font-size:12px;font-weight:700;color:#64748b;pointer-events:none;">' + wxUnit + '</span>' +
+            '<div class="qs-valwrap">' +
+              '<input class="qs-input qs-input--unit" id="qs-wval" type="number" step="any" inputmode="decimal" placeholder="' + wxPh + '" value="' + esc(S.weather.value) + '">' +
+              '<span class="qs-unit">' + wxUnit + '</span>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -163,7 +165,7 @@
       if (on) {
         h += '<div class="qs-preview"><h5>Hangi cihaz?</h5><div class="qs-chips">' +
           sw.map(function (d) { return chip('data-devact', d.name || 'Cihaz', NX.thumbHtml(d) + esc(d.name || 'Cihaz'), S.dev.name === (d.name || 'Cihaz')); }).join('') +
-          '</div><h5 style="margin-top:12px">Ne yapsın?</h5><div class="qs-chips">' +
+          '</div><h5 class="qs-h5-mt12">Ne yapsın?</h5><div class="qs-chips">' +
           chip('data-devval', 'on', 'Açılsın', S.dev.value === true) + chip('data-devval', 'off', 'Kapansın', S.dev.value === false) + '</div></div>';
       }
       return h;
@@ -178,10 +180,10 @@
         var on = S.scene === s.id;
         var names = s.devices.map(function (d) { return d.name; });
         h += '<button type="button" class="qs-choice' + (on ? ' is-on' : '') + '" data-scene="' + esc(s.id) + '">' +
-          '<span class="qs-ico" style="background:' + s.hex + '1f;color:' + s.hex + '"><i data-lucide="' + esc(s.icon) + '"></i></span>' +
+          '<span class="qs-ico qs-ico--' + qsHexCls(s.hex) + '"><i data-lucide="' + esc(s.icon) + '"></i></span>' +
           '<span class="qs-body"><span class="qs-title">' + esc(s.title) + '</span><span class="qs-meta">' + esc(s.desc) + '</span>' +
           '<span class="qs-thumbs">' + s.devices.slice(0, 4).map(function (d) { return d.thumb; }).join('') + '</span>' +
-          '<span class="qs-meta" style="font-weight:700">' + s.affected + ' cihaz · ' + esc(names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '')) + '</span></span>' +
+          '<span class="qs-meta qs-meta--strong">' + s.affected + ' cihaz · ' + esc(names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '')) + '</span></span>' +
           '<span class="qs-radio"></span></button>';
         if (on) h += '<div class="qs-preview"><h5>Çalışınca ne olur</h5><ul>' + s.devices.map(function (d) {
           return '<li><span class="qs-devname">' + d.thumb + esc(d.name) + '</span><span>' + esc(d.text) + '</span></li>';
@@ -191,9 +193,9 @@
       if (TYPE === 'automation') {
         h += window.nexusSecurityMode.actionChoices(S.scene, S.kind === 'security' ? S.secmode : null);
         h += '<button type="button" class="qs-choice' + (S.scene === 'notify' ? ' is-on' : '') + '" data-scene="notify">' +
-          '<span class="qs-ico" style="background:#64748b1f;color:#64748b"><i data-lucide="bell-ring"></i></span>' +
+          '<span class="qs-ico qs-ico--gray"><i data-lucide="bell-ring"></i></span>' +
           '<span class="qs-body"><span class="qs-title">Yalnızca bildirim</span><span class="qs-meta">Cihazlara dokunmaz, sadece haber verir.</span></span><span class="qs-radio"></span></button>';
-        if (!avail.length) h = '<div class="qs-note" style="margin-bottom:10px">Eşleşmiş cihazlarına uyan hazır senaryo yok. ' + link('nexus-pair.html', 'Cihaz ekle') + '</div>' + h;
+        if (!avail.length) h = '<div class="qs-note qs-mb10">Eşleşmiş cihazlarına uyan hazır senaryo yok. ' + link('nexus-pair.html', 'Cihaz ekle') + '</div>' + h;
       }
       return h;
     }
@@ -365,7 +367,7 @@
       list.innerHTML = sugg.map(function (s) {
         var done = alreadyAdded(items, s);
         var meta = (s.time && TYPE === 'automation' ? s.time.label + ' · ' : '') + s.affected + ' cihaz';
-        return '<div class="qs-sugg"><span class="qs-ico" style="background:' + s.hex + '1f;color:' + s.hex + '"><i data-lucide="' + esc(s.icon) + '"></i></span>' +
+        return '<div class="qs-sugg"><span class="qs-ico qs-ico--' + qsHexCls(s.hex) + '"><i data-lucide="' + esc(s.icon) + '"></i></span>' +
           '<span class="qs-body"><span class="qs-title">' + esc(s.title) + '</span><span class="qs-meta">' + esc(meta) + '</span>' +
           '<span class="qs-meta">' + esc(s.desc) + '</span></span>' +
           (done ? '<span class="qs-done"><i data-lucide="check"></i>Ekli</span>'

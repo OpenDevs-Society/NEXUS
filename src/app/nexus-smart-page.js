@@ -313,6 +313,8 @@ function deleteStoredScenario(id, type) {
 
     // ---- Tıkla ve çalıştır: eşleşmiş cihazlara göre hazır senaryolar ----
     function qsEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+// Senaryo hex'i -> quick-scenes.css'teki birebir renk sinifi eki (META katalogu sabit).
+function qsHexCls(hex) { return String(hex || '#4C7DFF').replace('#', '').toLowerCase(); }
     function deviceListText(devs) {
       var names = devs.map(function (d) { return d.name; });
       return names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '');
@@ -341,11 +343,11 @@ function deleteStoredScenario(id, type) {
       empty.classList.add('hidden');
       grid.innerHTML = avail.map(function (s) {
         return '<button type="button" class="qs-tile" data-scene="' + qsEsc(s.id) + '">' +
-          '<span class="qs-ico" style="background:' + s.hex + '1f;color:' + s.hex + '"><i data-lucide="' + qsEsc(s.icon) + '"></i></span>' +
+          '<span class="qs-ico qs-ico--' + qsHexCls(s.hex) + '"><i data-lucide="' + qsEsc(s.icon) + '"></i></span>' +
           '<span class="qs-title">' + qsEsc(s.title) + '</span>' +
           '<span class="qs-thumbs">' + s.devices.slice(0, 4).map(function (d) { return d.thumb; }).join('') + '</span>' +
           '<span class="qs-meta">' + s.affected + ' cihaz · ' + qsEsc(deviceListText(s.devices)) + '</span>' +
-          '<span class="qs-run" style="color:' + s.hex + '"><i data-lucide="play"></i><span class="qs-run-text">Çalıştır</span></span>' +
+          '<span class="qs-run qs-run--' + qsHexCls(s.hex) + '"><i data-lucide="play"></i><span class="qs-run-text">Çalıştır</span></span>' +
           '</button>';
       }).join('');
       Array.prototype.forEach.call(grid.querySelectorAll('.qs-tile'), function (tile) {
