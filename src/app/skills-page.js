@@ -226,7 +226,7 @@
     }
     // Düğme hiçbir zaman soluk/gri değildir: eksik seçim varsa altında yazar, dokununca da söyler.
     function refresh() {
-      document.getElementById('config-foot').style.display = impossible() ? 'none' : '';
+      document.getElementById('config-foot').classList.toggle('hidden', impossible());
       document.getElementById('config-hint').textContent = problem();
     }
     function render() {
@@ -396,7 +396,7 @@
       var main = document.querySelector('main');
       document.querySelector('header h1').textContent = 'Tıkla ve Çalıştır';
       main.className = 'flex-grow px-5 pt-4 pb-40 qs-wrap qs-form';
-      main.innerHTML = '<div class="qs-screen-inner"><div class="text-center" style="margin-bottom:18px"><h2 class="text-2xl font-bold leading-tight tracking-tight mb-1">Yeni Senaryo</h2>' +
+      main.innerHTML = '<div class="qs-screen-inner"><div class="text-center mb-[18px]"><h2 class="text-2xl font-bold leading-tight tracking-tight mb-1">Yeni Senaryo</h2>' +
         '<p class="text-slate-500 text-sm">Tek dokunuşla eşleşmiş cihazlarında çalışacak bir senaryo seç.</p></div>' +
         '<div id="click-empty"></div>' +
         '<section class="qs-section" id="click-scene-card"><div class="qs-label"><span class="qs-step">1</span>Ne yapsın?</div><div id="click-scenes"></div></section>' +
@@ -410,12 +410,12 @@
         // Uygun senaryo ya da kontrol edilebilir cihaz yoksa kaydet düğmesi hiç gösterilmez; boş durum "Cihaz ekle" der.
         var avail = !!((QS && QS.available().length) || switchable().length);
         document.getElementById('click-empty').innerHTML = avail ? '' : NO_SUGGESTION;
-        document.getElementById('click-scene-card').style.display = avail ? '' : 'none';
-        bar.style.display = avail ? '' : 'none';
+        document.getElementById('click-scene-card').classList.toggle('hidden', !avail);
+        bar.classList.toggle('hidden', !avail);
         document.getElementById('click-scenes').innerHTML = avail ? sceneHtml() : '';
         var wrap = document.getElementById('click-name-wrap');
         var has = !!S.scene && avail;
-        wrap.style.display = has ? '' : 'none';
+        wrap.classList.toggle('hidden', !has);
         if (has && !document.getElementById('qs-name')) {
           wrap.innerHTML = '<div class="qs-label"><span class="qs-step">2</span>Adı</div><input class="qs-input" id="qs-name" maxlength="40" value="">';
         }

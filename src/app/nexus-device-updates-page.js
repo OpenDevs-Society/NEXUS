@@ -82,20 +82,20 @@ const UPDATE_HISTORY_KEY = 'nexusUpdateHistory';
       const refreshBtn = document.getElementById('refresh-updates');
 
       if (!devices.length) {
-        list.innerHTML = '<div class="nx-empty nx-empty--hero" style="padding:32px 24px;"><div class="nx-empty__icon" aria-hidden="true"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><p class="nx-empty__title">Henüz kayıtlı cihaz yok</p><p class="nx-empty__text">Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.</p><a href="nexus-pair.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Cihaz Ekle</a></div>';
+        list.innerHTML = '<div class="nx-empty nx-empty--hero nx-empty--hero-pad"><div class="nx-empty__icon" aria-hidden="true"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><p class="nx-empty__title">Henüz kayıtlı cihaz yok</p><p class="nx-empty__text">Önce cihaz ekledikten sonra güncelleme kontrolleri burada görünür.</p><a href="nexus-pair.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Cihaz Ekle</a></div>';
         document.getElementById('update-count').textContent = 'Kontrol edilecek cihaz yok';
-        if (checkAllBtn) checkAllBtn.style.display = 'none';
-        if (checkFooter) checkFooter.style.display = 'none';
-        if (refreshBtn) refreshBtn.style.visibility = 'hidden';
+        if (checkAllBtn) checkAllBtn.classList.add('hidden');
+        if (checkFooter) checkFooter.classList.add('hidden');
+        if (refreshBtn) refreshBtn.classList.add('invisible');
         return;
       }
 
       document.getElementById('update-count').textContent = devices.length + ' cihaz kontrol bekliyor';
       // Toplu kontrol yalnız sürüm okunabilen cihaz varsa anlamlı; yoksa düğme gizlenir.
       var anyCheckable = devices.some(supportsFirmware);
-      if (checkAllBtn) checkAllBtn.style.display = anyCheckable ? '' : 'none';
-      if (checkFooter) checkFooter.style.display = anyCheckable ? '' : 'none';
-      if (refreshBtn) refreshBtn.style.visibility = anyCheckable ? '' : 'hidden';
+      if (checkAllBtn) checkAllBtn.classList.toggle('hidden', !anyCheckable);
+      if (checkFooter) checkFooter.classList.toggle('hidden', !anyCheckable);
+      if (refreshBtn) refreshBtn.classList.toggle('invisible', !anyCheckable);
       var refreshIcon = refreshBtn.querySelector('svg') || refreshBtn.querySelector('i');
       if (refreshIcon) refreshIcon.classList.toggle('nx-upd-spin', Object.keys(BUSY).some(function (k) { return BUSY[k]; }));
       var REFRESH_SVG = '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>';
@@ -212,5 +212,5 @@ const UPDATE_HISTORY_KEY = 'nexusUpdateHistory';
     });
     document.addEventListener('error', function (event) {
       var image = event.target;
-      if (image.matches && image.matches('img[data-hide-on-error]')) image.style.visibility = 'hidden';
+      if (image.matches && image.matches('img[data-hide-on-error]')) image.classList.add('invisible');
     }, true);
