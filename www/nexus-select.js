@@ -32,7 +32,7 @@
       var isHidden = sel.classList.contains('hidden');
       btn.className = base + ' nx-sel-btn';
       btn.hidden = isHidden;
-      btn.style.display = isHidden ? 'none' : '';
+      btn.classList.toggle('hidden', isHidden);
       btn.disabled = sel.disabled;
       var label = sel.getAttribute('aria-label');
       if (label) btn.setAttribute('aria-label', label);
@@ -43,7 +43,7 @@
     }
     btn.__nxSync = sync;
 
-    sel.style.display = 'none';
+    sel.classList.add('hidden');
     sel.setAttribute('tabindex', '-1');
     sel.setAttribute('aria-hidden', 'true');
     // Sayfa kodu sınıfları (hidden, genişlik…) seçim kutusu üzerinden değiştirir: düğme bunları izler.
@@ -234,7 +234,7 @@
     sep.textContent = ':';
     sep.setAttribute('aria-hidden', 'true');
     wrap.appendChild(hh); wrap.appendChild(sep); wrap.appendChild(mm);
-    inp.style.display = 'none';
+    inp.classList.add('hidden');
     inp.setAttribute('aria-hidden', 'true');
     inp.setAttribute('tabindex', '-1');
     inp.insertAdjacentElement('afterend', wrap);

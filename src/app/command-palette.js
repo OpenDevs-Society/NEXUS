@@ -103,6 +103,10 @@
     document.body.appendChild(el);
     input = el.querySelector(".nx-pal-input");
     listEl = el.querySelector(".nx-pal-list");
+    listEl.addEventListener("error", function (event) {
+      var t = event.target;
+      if (t && t.tagName === "IMG") t.classList.add("invisible");
+    }, true);
     el.querySelector(".nx-pal-backdrop").addEventListener("click", close);
     input.addEventListener("input", function () { render(buildItems(input.value)); });
     input.addEventListener("keydown", function (e) {
@@ -119,7 +123,7 @@
     listEl.innerHTML = items.length ? items.map(function (it, i) {
       return '<button type="button" id="nx-pal-opt-' + i + '" role="option" class="nx-pal-item' + (i === 0 ? " is-active" : "") + '" data-i="' + i + '">' +
         (it.img
-          ? '<img src="' + esc(it.img) + '" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain;flex-shrink:0" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'"/>'
+          ? '<img src="' + esc(it.img) + '" alt="" width="24" height="24" class="w-6 h-6 object-contain shrink-0" loading="lazy" decoding="async"/>'
           : '<i data-lucide="' + it.icon + '"></i>') +
         '<span class="nx-pal-label">' + esc(it.label) + "</span>" +
         '<span class="nx-pal-hint">' + esc(it.hint) + "</span></button>";

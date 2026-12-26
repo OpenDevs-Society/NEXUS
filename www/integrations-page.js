@@ -14,7 +14,7 @@ function focusCatalogSearch() {
 // Gömülü mod: pair.html içinde iframe olarak gösterilince kendi başlığını gizle
 if (new URLSearchParams(location.search).has("embed")) {
   var _ih = document.getElementById("int-header");
-  if (_ih) _ih.style.display = "none";
+  if (_ih) _ih.classList.add("hidden");
 }
 
 // ---- Tam 1:1 NEXUS Katalog Verisi (Tuya Referanslı) ----
@@ -378,7 +378,7 @@ function searchAndPairDevice(el, deviceName) {
   _search = s;
 
   const overlay = document.getElementById("loading-overlay");
-  overlay.style.display = "flex";
+  overlay.classList.add("flex");
   document.getElementById("loading-spinner").classList.remove("hidden");
   document.getElementById("loading-notfound").classList.add("hidden");
   document.getElementById("loading-notfound").classList.remove("flex");
@@ -474,7 +474,8 @@ function cancelDeviceSearch() {
 
 function hideOverlay() {
   if (_search) _search.stop = true;
-  document.getElementById("loading-overlay").style.display = "none";
+  var _ov = document.getElementById("loading-overlay");
+  _ov.classList.remove("flex");
 }
 
 function processProductImage(img) {

@@ -65,7 +65,7 @@
         var topMaster = main.querySelector(':scope > section:nth-of-type(1)');
         if (topMaster) {
           var mOk = !q || norm(topMaster.textContent).indexOf(q) !== -1;
-          topMaster.style.display = mOk ? '' : 'none';
+          topMaster.classList.toggle('hidden', !mOk);
           if (mOk) shown++;
         }
         main.querySelectorAll('[id^="notif-sec-"]').forEach(function (grp) {
@@ -75,15 +75,14 @@
           if (rows.length) {
             rows.forEach(function (row) {
               var ok = catOk && (!q || norm(row.textContent).indexOf(q) !== -1);
-              row.style.display = ok ? '' : 'none';
+              row.classList.toggle('hidden', !ok);
               if (ok) any = true;
             });
-            grp.querySelectorAll('section > div[class*="h-[1px]"]').forEach(function (d) { d.style.display = q ? 'none' : ''; });
+            grp.querySelectorAll('section > div[class*="h-[1px]"]').forEach(function (d) { d.classList.toggle('hidden', !!q); });
           } else {
             any = catOk && (!q || norm(grp.textContent).indexOf(q) !== -1);
           }
           grp.classList.toggle('nx-cat-hidden', !any);
-          grp.style.display = any ? '' : 'none';
           if (any) shown++;
         });
         if (masonry) {

@@ -729,6 +729,16 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
 .nx-search-hidden { display: none !important; }
 /* Masaüstü .nx-settings-logout display:block kuralı Tailwind .hidden'ı ezmesin (arama/filtre logout satırını gizler) */
 .nx-settings-logout.hidden { display: none !important; }
+/* Bildirim araması: grup gizleme nx-cat-hidden sınıfıyla yapılır; katmansız kurallar onu ezmesin */
+.nx-cat-hidden { display: none !important; }
+/* Masaüstü .channel-row display:flex kuralı Tailwind .hidden'ı ezmesin (arama satırı gizler) */
+.channel-row.hidden { display: none !important; }
+/* .nx-sel-btn display:inline-flex katmansız kuralı Tailwind .hidden'ı ezmesin (gizli select'in düğmesi) */
+.nx-sel-btn.hidden { display: none !important; }
+/* Entegrasyonlar sayfası stil bloğundaki #loading-overlay { display:none } ID kuralını yalnızca .flex sınıfı yensin (göster/gizle bu sınıfla yapılır) */
+#loading-overlay.flex { display: flex; }
+/* Ayarlar sayfası stil bloğundaki .nx-upd-toggle { display:flex } kuralı Tailwind .hidden'ı ezmesin (Store paketinde satır gizlenir) */
+.nx-upd-toggle.hidden { display: none !important; }
 .nx-empty--page { max-width: 520px; margin: 32px auto; }
 
 /* ---------- Küçük dokunma hedeflerini telafi et ----------
