@@ -419,10 +419,10 @@
           '<p class="nx-empty__title">Bu senaryoyu uygulayacak uygun cihaz yok</p>' +
           '<p class="nx-empty__text">Işık, perde, klima veya kilit gibi uyumlu bir cihaz eklediğinde burada listelenir.</p>' +
           '<div class="nx-empty__chips">' +
-            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>Işık</span>' +
-            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="blinds" class="w-3.5 h-3.5"></i>Perde</span>' +
-            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="air-vent" class="w-3.5 h-3.5"></i>Klima</span>' +
-            '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Kilit</span>' +
+            '<span class="nx-empty__chip"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>Işık</span>' +
+            '<span class="nx-empty__chip"><i data-lucide="blinds" class="w-3.5 h-3.5"></i>Perde</span>' +
+            '<span class="nx-empty__chip"><i data-lucide="air-vent" class="w-3.5 h-3.5"></i>Klima</span>' +
+            '<span class="nx-empty__chip"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Kilit</span>' +
           '</div>' +
           add + '</div>';
       }
@@ -451,15 +451,15 @@
           '<div class="flex-1 min-w-0"><h4 class="text-[15px] font-bold text-slate-900 dark:text-white truncate">' + NX.escapeHtml(r.d.name) + '</h4>' +
           '<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">' + NX.escapeHtml(r.text) + '</p></div></div>';
       };
-      var empty = '<div class="nx-empty nx-empty--hero" style="padding:28px 24px;">' +
+      var empty = '<div class="nx-empty nx-empty--hero nx-empty--hero-pad28">' +
         '<div class="nx-empty__icon" aria-hidden="true"><i data-lucide="layers" class="w-6 h-6"></i></div>' +
         '<p class="nx-empty__title">Bu senaryoyu uygulayacak uygun cihaz yok</p>' +
         '<p class="nx-empty__text">Işık, perde, klima veya kilit gibi uyumlu bir cihaz eklediğinde burada listelenir.</p>' +
         '<div class="nx-empty__chips">' +
-          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>Işık</span>' +
-          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="blinds" class="w-3.5 h-3.5"></i>Perde</span>' +
-          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="air-vent" class="w-3.5 h-3.5"></i>Klima</span>' +
-          '<span class="nx-empty__chip" style="gap:5px;"><i data-lucide="tv" class="w-3.5 h-3.5"></i>Medya</span>' +
+          '<span class="nx-empty__chip"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>Işık</span>' +
+          '<span class="nx-empty__chip"><i data-lucide="blinds" class="w-3.5 h-3.5"></i>Perde</span>' +
+          '<span class="nx-empty__chip"><i data-lucide="air-vent" class="w-3.5 h-3.5"></i>Klima</span>' +
+          '<span class="nx-empty__chip"><i data-lucide="tv" class="w-3.5 h-3.5"></i>Medya</span>' +
         '</div></div>';
       var html = rows.length ? rows.map(card).join('') : empty;
       var main = document.querySelector('main');
@@ -499,11 +499,11 @@
     }
     var sec = document.createElement('section');
     sec.className = 'nx-scene-meta';
-    var playIco = '<span style="width:32px;height:32px;border-radius:10px;background:rgba(76,125,255,0.12);color:var(--nx-accent,#4C7DFF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>';
-    var clkIco = '<span style="width:32px;height:32px;border-radius:10px;background:rgba(139,92,246,0.12);color:#7c3aed;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>';
+    var playIco = '<span class="nx-scene-ico nx-scene-ico--play"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>';
+    var clkIco = '<span class="nx-scene-ico nx-scene-ico--clock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>';
     sec.innerHTML =
-      '<div class="nx-scene-meta__row"><span style="display:inline-flex;align-items:center;gap:10px;">' + playIco + '<span>' + T('Başlatma', 'Start') + '</span></span><b>' + T("Bu sayfadan ya da NEXUS AI'dan", 'From this page or NEXUS AI') + '</b></div>' +
-      '<div class="nx-scene-meta__row"><span style="display:inline-flex;align-items:center;gap:10px;">' + clkIco + '<span>' + T('Son çalışma', 'Last run') + '</span></span><b data-no-i18n>' + when + '</b></div>';
+      '<div class="nx-scene-meta__row"><span class="nx-scene-meta__label">' + playIco + '<span>' + T('Başlatma', 'Start') + '</span></span><b>' + T("Bu sayfadan ya da NEXUS AI'dan", 'From this page or NEXUS AI') + '</b></div>' +
+      '<div class="nx-scene-meta__row"><span class="nx-scene-meta__label">' + clkIco + '<span>' + T('Son çalışma', 'Last run') + '</span></span><b data-no-i18n>' + when + '</b></div>';
     main.appendChild(sec);
   }
 

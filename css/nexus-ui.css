@@ -255,6 +255,7 @@ html.dark .nx-empty__demo {
 .nx-empty--hero { padding: 32px 20px 28px; gap: 8px; }
 /* Satır içi padding:32px 24px yerine sınıf (cihaz güncellemeleri boş durumu); bileşik seçici .nx-empty/.nx-empty--hero kurallarını order'dan bağımsız ezer */
 .nx-empty.nx-empty--hero-pad { padding: 32px 24px; }
+.nx-empty.nx-empty--hero-pad28 { padding: 28px 24px; }
 .nx-empty--hero .nx-empty__text { max-width: 340px; }
 .nx-empty__art { position: relative; width: 220px; height: 92px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
 .nx-empty__art .nx-empty__icon { margin: 0; }
@@ -1752,6 +1753,14 @@ html.dark .nx-scene-meta { background: rgba(255,255,255,.04); border-color: rgba
 html.dark .nx-scene-meta__row span { color: #CBD5E1; }
 html.dark .nx-scene-meta__row b { color: #f1f5f9; }
 html.dark .nx-scene-meta__row + .nx-scene-meta__row { border-top-color: rgba(255,255,255,.1); }
+/* Slice 14b: smart-scene-page.js meta satiri ikon/etiket stilleri (eski satir ici karsiliklari).
+   Bilesik seciciler sart: .nx-scene-meta__row span (ve dark varyantı) aksi halde renkleri ezer. */
+.nx-scene-meta__row span.nx-scene-ico { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nx-scene-meta__row span.nx-scene-ico--play { background: rgba(76,125,255,0.12); color: var(--nx-accent, #4C7DFF); }
+.nx-scene-meta__row span.nx-scene-ico--clock { background: rgba(139,92,246,0.12); color: #7c3aed; }
+html.dark .nx-scene-meta__row span.nx-scene-ico--play { color: var(--nx-accent, #4C7DFF); }
+html.dark .nx-scene-meta__row span.nx-scene-ico--clock { color: #7c3aed; }
+.nx-scene-meta__row span.nx-scene-meta__label { display: inline-flex; align-items: center; gap: 10px; }
 html.nx-desk.nx-scene-page:not(.nx-desk-wide):not(.nx-desk-auth) { --page-max: clamp(min(960px, calc(100vw - var(--side) - 2 * var(--gutter))), calc(100vw - var(--side) - 2 * var(--gutter) - 64px), 1240px); }
 html.nx-desk.nx-scene-page body.nx-scene main:has(> section:first-child) {
   display: grid !important; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: 28px; row-gap: 0; align-content: start; align-items: start;
