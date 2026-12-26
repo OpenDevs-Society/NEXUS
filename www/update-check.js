@@ -53,19 +53,17 @@
     var bar = document.createElement('div');
     bar.id = 'nx-update-banner';
     bar.setAttribute('role', 'status');
-    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:60;' +
-      'display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;color:#fff;' +
-      'background:var(--nx-accent,#4C7DFF);box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 14px/1.3 Inter,system-ui,sans-serif';
+    bar.className = 'nx-update-banner';
     var a = document.createElement('a');
     a.href = DOWNLOAD;
     a.target = '_blank';
     a.rel = 'noopener';
-    a.style.cssText = 'flex:1;color:inherit;text-decoration:none';
+    a.className = 'nx-update-link';
     a.textContent = tr ? 'Yeni sürüm var: v' + version + ' — indirmek için dokun' : 'New version available: v' + version + ' — tap to download';
     var x = document.createElement('button');
     x.type = 'button';
     x.setAttribute('aria-label', tr ? 'Kapat' : 'Dismiss');
-    x.style.cssText = 'background:transparent;border:0;color:inherit;font-size:20px;line-height:1;padding:4px 8px';
+    x.className = 'nx-update-close';
     x.textContent = '×';
     x.addEventListener('click', function () { set(DISMISS_KEY, version); bar.remove(); });
     bar.appendChild(a);

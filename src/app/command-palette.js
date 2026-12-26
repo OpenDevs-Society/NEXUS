@@ -195,12 +195,12 @@
     keysEl.setAttribute("role", "dialog");
     keysEl.setAttribute("aria-modal", "true");
     keysEl.setAttribute("aria-label", T("Klavye kısayolları", "Keyboard shortcuts"));
-    keysEl.style.cssText = "position:fixed;inset:0;z-index:2147482000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px";
+    keysEl.className = "nx-keys-overlay";
     var dark = document.documentElement.classList.contains("dark");
-    var html = '<div style="max-width:440px;width:100%;border-radius:20px;padding:22px;box-shadow:0 24px 60px -12px rgba(15,23,42,.45);background:' + (dark ? "#1e293b" : "#fff") + ";color:" + (dark ? "#f1f5f9" : "#0f172a") + '">' +
-      '<p style="font-size:17px;font-weight:800;margin:0 0 14px">' + esc(T("Klavye kısayolları", "Keyboard shortcuts")) + "</p>";
+    var html = '<div class="nx-keys-card">' +
+      '<p class="nx-keys-title">' + esc(T("Klavye kısayolları", "Keyboard shortcuts")) + "</p>";
     rows.forEach(function (r) {
-      html += '<div style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:14px"><kbd style="min-width:78px;text-align:center;padding:3px 8px;border-radius:8px;font:700 12px inherit;background:' + (dark ? "#334155" : "#f1f5f9") + '">' + esc(r[0]) + "</kbd><span>" + esc(r[1]) + "</span></div>";
+      html += '<div class="nx-keys-row"><kbd class="nx-keys-kbd">' + esc(r[0]) + "</kbd><span>" + esc(r[1]) + "</span></div>";
     });
     html += "</div>";
     keysEl.innerHTML = html;

@@ -1086,18 +1086,16 @@ window.nexusInfo = function (title, text, actions) {
   wrap.id = 'nx-info';
   wrap.setAttribute('role', 'dialog');
   wrap.setAttribute('aria-modal', 'true');
-  wrap.style.cssText = 'position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.45);padding:16px;';
+  wrap.className = 'nx-dialog-wrap';
   var card = document.createElement('div');
-  card.style.cssText = 'width:100%;max-width:440px;border-radius:28px;padding:22px 20px 18px;font-family:Inter,sans-serif;box-shadow:0 20px 50px rgba(15,23,42,.25);' +
-    (dark ? 'background:#0f172a;color:#f8fafc;border:1px solid rgba(148,163,184,.18);' : 'background:#fff;color:#0f172a;');
+  card.className = 'nx-dialog-card';
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var btns = (actions && actions.length ? actions : [{ label: 'Tamam', primary: true }]).map(function (a, i) {
-    return '<button type="button" data-i="' + i + '" style="flex:1;min-height:46px;border-radius:9999px;font-weight:700;font-size:14px;' +
-      (a.primary ? 'background:var(--nx-accent,#4C7DFF);color:#fff;' : (dark ? 'background:#1e293b;color:#e2e8f0;' : 'background:#f1f5f9;color:#334155;')) + '">' + esc(a.label) + '</button>';
+    return '<button type="button" data-i="' + i + '" class="nx-dialog-btn' + (a.primary ? ' is-primary' : '') + '">' + esc(a.label) + '</button>';
   }).join('');
-  card.innerHTML = '<p style="font-size:17px;font-weight:800;margin:0 0 8px">' + esc(title) + '</p>' +
-    '<p style="font-size:14px;line-height:1.55;margin:0 0 18px;opacity:.82">' + esc(text) + '</p>' +
-    '<div style="display:flex;gap:10px">' + btns + '</div>';
+  card.innerHTML = '<p class="nx-dialog-title">' + esc(title) + '</p>' +
+    '<p class="nx-dialog-text">' + esc(text) + '</p>' +
+    '<div class="nx-dialog-actions">' + btns + '</div>';
   wrap.appendChild(card);
   var close = function () { wrap.remove(); };
   wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
@@ -1125,7 +1123,7 @@ window.nexusCopy = function (text) {
   function legacy() {
     try {
       var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+      ta.value = text; ta.setAttribute('readonly', ''); ta.className = 'nx-clip-offscreen';
       document.body.appendChild(ta); ta.select();
       var ok = document.execCommand('copy'); ta.remove();
       return ok;
