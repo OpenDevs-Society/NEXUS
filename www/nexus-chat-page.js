@@ -93,7 +93,7 @@
 
   function hideGreeting() {
     const greeting = document.getElementById('hero-greeting');
-    if (greeting) greeting.style.display = 'none';
+    if (greeting) greeting.classList.add('hidden');
   }
 
   /* Kullanıcı kimliği: profil ile aynı gerçek veri (nexusUserName / nexusAvatar) */

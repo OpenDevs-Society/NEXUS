@@ -1452,6 +1452,8 @@ html.nx-tab .nx-disc-row { display: grid; grid-template-columns: repeat(2, minma
 html.nx-tab .nx-disc-row > a { flex: none; max-width: none; width: auto; }
 /* Telefon Discover: kesik ikinci kart yerine tam genişlikte carousel + sayfa göstergesi. */
 .nx-disc-dots { display: none; }
+/* .nx-disc-dots display:flex (mobil), Tailwind .hidden katmanlı kuralını ezmesin (kart sayısı < 2 iken göstergeler görünmesin) */
+.nx-disc-dots.hidden { display: none !important; }
 html.nx-mobile .nx-disc-row { margin: 0; padding: 2px 0 10px; }
 html.nx-mobile .nx-disc-row > a { flex: 0 0 100%; max-width: none; }
 html.nx-mobile .nx-disc-dots { display: flex; align-items: center; justify-content: center; gap: 0; min-height: 32px; margin: -6px 0 10px; }

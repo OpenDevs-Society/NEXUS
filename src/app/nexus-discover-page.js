@@ -122,7 +122,7 @@ if (window.NexusSheetGestures) {
         row._nxDiscIndex = index;
         row._nxDiscCount = cards.length;
         dots.innerHTML = '';
-        dots.style.display = cards.length < 2 ? 'none' : '';
+        dots.classList.toggle('hidden', cards.length < 2);
         cards.forEach(function (card, i) {
           var button = document.createElement('button');
           button.type = 'button';

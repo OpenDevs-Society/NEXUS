@@ -92,14 +92,14 @@
         ? (hasEnd ? "İptal edildi — " + dateStr + " tarihine kadar geçerli" : "İptal edildi — dönem sonuna kadar geçerli")
         : (hasEnd ? "Sonraki Yenileme: " + dateStr : "Aboneliğin aktif");
       dateFooter.textContent = dateStr;
-      document.querySelector('[data-purpose="payment-notice"]').style.display = (cancelling || !hasEnd) ? 'none' : '';
+      document.querySelector('[data-purpose="payment-notice"]').classList.toggle('hidden', cancelling || !hasEnd);
     } else {
       // Aktif abonelik yoksa
       title.textContent = "NEXUS+";
       price.textContent = "₺0,00";
       renewal.textContent = "Aboneliğin yok. NEXUS+ için Plus sayfasından ücretsiz deneyebilirsin.";
       dateFooter.textContent = "-";
-      document.querySelector('[data-purpose="payment-notice"]').style.display = 'none';
+      document.querySelector('[data-purpose="payment-notice"]').classList.add('hidden');
     }
 
     // Yönetim butonu yalnızca aktif abonelikte ve henüz iptal edilmemişse görünür
