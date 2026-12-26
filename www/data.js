@@ -1445,7 +1445,7 @@ function renderDevices() {
     if (devices.length === 0) {
         // Güçlü boş durum (css/nexus-ui.css → .nx-empty--hero): illüstrasyon + motivasyon + tek birincil aksiyon
         const ico = (d) => `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${d}"></path></svg>`;
-        html = `<div class="col-span-2 nx-empty nx-empty--hero" style="grid-column: 1 / -1;">
+        html = `<div class="col-span-full nx-empty nx-empty--hero">
             <div class="nx-empty__art" aria-hidden="true">
                 <span class="nx-empty__orb nx-empty__orb--a">${ico('M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z')}</span>
                 <span class="nx-empty__orb nx-empty__orb--b">${ico('M13 10V3L4 14h7v7l9-11h-7z')}</span>
@@ -1507,7 +1507,7 @@ function renderDevices() {
                 try { imgSrc = window.NX.imageUrl(device); } catch (e) { imgSrc = ''; }
             }
             const visual = imgSrc
-                ? `<div class="mb-2 flex items-center" style="height:56px"><img src="${imgSrc}" alt="" style="height:56px;width:72px;object-fit:contain;object-position:left center" loading="lazy" decoding="async" data-image-fallback="assets/products/generic-smart-hub.png"></div>`
+                ? `<div class="mb-2 flex items-center nx-device-visual"><img src="${imgSrc}" alt="" loading="lazy" decoding="async" data-image-fallback="assets/products/generic-smart-hub.png"></div>`
                 : `<div class="w-10 h-10 rounded-full ${bg} ${color} flex items-center justify-center mb-3">${iconSvg}</div>`;
             // Ad kutuya sığmazsa tek satırda kesmek telefon kartında cihazı tanınmaz kılıyordu
             // ("Oturma Odası Lambası" → "Oturma Odası La…"). Tasarım sistemindeki .nx-name gibi
@@ -1597,7 +1597,7 @@ function groupCardsByRoom(cards) {
     return sorted.map(room => {
         const group = cards.filter(c => c.room === room);
         const label = room ? esc(room) : T('Oda atanmamış', 'No room');
-        return `<p class="nx-room-head" style="grid-column: 1 / -1;"${room ? ' data-no-i18n' : ''}>${label}<span>${group.length}</span></p>` + group.map(c => c.card).join('');
+        return `<p class="nx-room-head col-span-full"${room ? ' data-no-i18n' : ''}>${label}<span>${group.length}</span></p>` + group.map(c => c.card).join('');
     }).join('');
 }
 

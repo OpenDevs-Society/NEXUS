@@ -2333,3 +2333,7 @@ button.nx-reset.nx-accent-reset {
 .nx-rs-chip--6366f1 { background: #6366f118; }
 .nx-rs-chip--10b981 { background: #10b98118; }
 .nx-rs-chip--06b6d4 { background: #06b6d418; }
+
+/* Slice 14f: data.js cihaz karti gorsel stilleri (eski satir ici karsiliklari) */
+.nx-device-visual { height: 56px; }
+.nx-device-visual img { height: 56px; width: 72px; object-fit: contain; object-position: left center; }
