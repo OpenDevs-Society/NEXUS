@@ -2763,7 +2763,7 @@ function renderAuthModal(c) {
           <label for="nxAuthPassword" class="nx-field-label">${isTr ? 'Şifre' : tx('Password')}</label>
           <div class="nx-password-wrap">
             <input type="password" id="nxAuthPassword" class="nx-app-input nx-password-input" required placeholder="${isTr ? '••••••••' : '••••••••'}" autocomplete="current-password">
-            <button type="button" class="nx-pw-toggle" onclick="nxTogglePwVisible()" aria-label="${isTr ? 'Şifreyi Göster' : tx('Show password')}">
+            <button type="button" class="nx-pw-toggle" data-nx-action="toggle-password" aria-label="${isTr ? 'Şifreyi Göster' : tx('Show password')}">
               <span id="nxPwEyeIcon">${icon('eyeOff')}</span>
             </button>
           </div>

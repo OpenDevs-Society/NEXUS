@@ -71,6 +71,10 @@
         nxOpenAuthModal();
         return;
       }
+      if (actionName === "toggle-password") {
+        nxTogglePwVisible();
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {

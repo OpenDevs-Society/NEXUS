@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(8364);
+    expect(handlers).toBe(7888);
     expect(offenders).toEqual([]);
   });
 
@@ -394,6 +394,53 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain('data-nx-action="open-auth"');
   });
 
+  it("removes inline password toggles while preserving every password button", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    let total = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (html.includes('onclick="nxTogglePwVisible()'))
+        offenders.push(`${file}: inline password toggle handler remains`);
+      let pageTotal = 0;
+      for (const match of html.matchAll(/<button\b[^>]*class="nx-pw-toggle"[^>]*>/gi)) {
+        total++;
+        pageTotal++;
+        const tag = match[0];
+        if (!/\bdata-nx-action="toggle-password"/.test(tag))
+          offenders.push(`${file}: password toggle action mapping missing`);
+        if (!/\baria-label="[^"]+"/.test(tag))
+          offenders.push(`${file}: password toggle accessible label changed`);
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: password button still has an inline handler`);
+      }
+      if (pageTotal) pages.set(file, pageTotal);
+    }
+    expect(total).toBe(476);
+    expect(pages.size).toBe(476);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain('onclick="nxTogglePwVisible');
+    expect(source).toContain('data-nx-action="toggle-password"');
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -529,6 +576,7 @@ describe("generated marketing site static script CSP", () => {
       const contactCalls: string[] = [];
       const themeCalls: string[] = [];
       const authOpenCalls: string[] = [];
+      const passwordCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -562,6 +610,7 @@ describe("generated marketing site static script CSP", () => {
         nxOpenContactModal: (category: string) => contactCalls.push(category),
         nxToggleTheme: () => themeCalls.push("toggle"),
         nxOpenAuthModal: () => authOpenCalls.push("open"),
+        nxTogglePwVisible: () => passwordCalls.push("toggle"),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -594,6 +643,7 @@ describe("generated marketing site static script CSP", () => {
         contactCalls,
         themeCalls,
         authOpenCalls,
+        passwordCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -768,6 +818,32 @@ describe("generated marketing site static script CSP", () => {
     });
     expect(authOpen.authOpenCalls).toEqual(["open"]);
     expect(authPrevented).toBe(false);
+
+    const password = runHead();
+    const passwordListeners = password.listeners.get("click") || [];
+    expect(passwordListeners).toHaveLength(1);
+    let passwordPrevented = false;
+    const passwordClick = (action: string) => {
+      const passwordActionElement = {
+        getAttribute: (name: string) => (name === "data-nx-action" ? action : null),
+      };
+      const passwordChild = {
+        closest: (selector: string) =>
+          selector === "[data-nx-action]" ? passwordActionElement : null,
+      };
+      passwordListeners[0]({
+        target: passwordChild,
+        preventDefault: () => {
+          passwordPrevented = true;
+        },
+      });
+    };
+    passwordClick("toggle-password");
+    expect(password.passwordCalls).toEqual(["toggle"]);
+    expect(passwordPrevented).toBe(false);
+    passwordClick("unknown");
+    expect(password.passwordCalls).toEqual(["toggle"]);
+    expect(passwordPrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {
