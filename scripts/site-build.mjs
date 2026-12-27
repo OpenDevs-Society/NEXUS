@@ -2450,6 +2450,7 @@ function renderIntGroup(g) {
 
 function renderIntegrations(c) {
   const isTr = c.lang === 'tr';
+  const contactCategory = isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request');
   return `<section id="integrations">
   <div class="wrap">
     <div class="sec-head rv"><h2>${esc(c.integrations.heading)}</h2><p>${esc(c.integrations.lead)}</p></div>
@@ -2469,7 +2470,7 @@ function renderIntegrations(c) {
         <li>${icon('wifi')}<span><b>${isTr ? 'Diğer markalar' : tx('Other brands')}</b> — ${isTr ? 'evindeki ağdan doğrudan bağlanır' : tx('connected straight over your home network')}</span></li>
       </ul>
     </div>
-    <button type="button" class="int-more" onclick="nxOpenContactModal('${isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request')}')">${esc(c.integrations.more)} ${icon('arrow')}</button>
+    <button type="button" class="int-more" data-nx-action="open-contact" data-nx-contact-value="${esc(contactCategory)}">${esc(c.integrations.more)} ${icon('arrow')}</button>
   </div>
 </section>`;
 }

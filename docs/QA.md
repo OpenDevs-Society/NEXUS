@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,951 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,952 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -659,6 +659,47 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   checks passed. SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
   `nexus-shell-420b79911c8f`, within budget.
 - Runtime `onerror` and the remaining **5,780 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Localized contact handler CSP slice (2026-12-27)
+
+- The slice removed **68 inline handlers** on the 68 localized index pages, covering **66 unique
+  connector categories**. The buttons now use `data-nx-action="open-contact"` and an escaped
+  `data-nx-contact-value`; the explicit delegated branch passes that value to the existing
+  `nxOpenContactModal()`. Existing `closest()` child targeting, native button behavior and
+  unknown-action fallthrough are preserved, with no listener-level `preventDefault()`. The footer
+  `data-nx-contact-category` allowlist remains unchanged and was **not** reused for localized
+  categories.
+- Normal baseline A/B covered **all 68 languages** with fixture-routed external HTTPS and no form
+  submission. An initial center-click run hit `BUTTON` in 68/68 cases and did not prove child
+  delegation, so the final probe deliberately targeted the button SVG: real mouse hits were
+  `PATH` in **68/68** cases. Normal baseline and migrated runs matched in **68/68 scenarios**
+  after local-origin canonicalization: decoded category equals the connector option value, modal,
+  form/success state, scroll lock, URL, options and request logs. Opening made zero interaction
+  external requests and produced zero CSP/page/console errors. Strict EN/TR/AF/AR baseline blocked
+  the inline handler with **13 load + 0 interaction** violations per scenario; migrated strict
+  opened the same localized modal as migrated normal with **12 load + 0 interaction** per scenario.
+  Totals were **52 → 48** and **0 → 0**, with zero page errors and zero migrated interaction
+  console errors. Machine verification passed with empty failure arrays and four disclosed
+  intentional strict differences.
+- Generated comparison against `09e922ab` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized/tag/hash-reference differences, only `assets/site-head.js` as non-HTML change,
+  byte-identical `site.js`, head hash `85412258bd`, zero javascript: URLs and **68 old handlers →
+  68 actions**, with 66 unique old bodies and current values. Remaining debt is **5,712 handlers:
+  3,808 onclick + 1,428 onsubmit + 476 onchange** in 12 unique bodies. A second build produced
+  **0 differences across the 923-file SHA-256 manifest**; contributors.json, sitemap.xml and
+  cloud-config.js were restored with matching hashes.
+- The targeted run passed **5 files / 34 tests**. The first full-suite attempt was
+  resource-contended and timed out in four tests across two files; after stopping a nonessential
+  read-only review child and removing obsolete session-created Temp baselines, the isolated rerun
+  passed **170 files / 2,952 tests in 23.86 seconds**. Header audit passed **340 measurements /
+  0 findings**. Smoke passed with **0 notes**. Full
+  `verify-site` exited 0 with **2 informational notes / 0 errors**, only the known EN/TR hero
+  notes; neither build log contained a GitHub 403 warning. Encoding checked **4,047 files / 0
+  errors**; format, typecheck, layout, syntax and diff checks passed. SHELL remained **144 files /
+  3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **5,712 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)

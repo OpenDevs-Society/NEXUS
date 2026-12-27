@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(5780);
+    expect(handlers).toBe(5712);
     expect(offenders).toEqual([]);
   });
 
@@ -670,6 +670,64 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain('data-nx-action="open-checkout"');
   });
 
+  it("removes localized contact handlers while preserving every connector category", () => {
+    const expectedPages = new Set(
+      getSiteLanguages().map((lang: string) =>
+        lang === "en" ? "index.html" : `${lang}/index.html`,
+      ),
+    );
+    const decode = (value: string) =>
+      value
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&");
+    const pages = new Map<string, number>();
+    const categories = new Set<string>();
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (html.includes('onclick="nxOpenContactModal('))
+        offenders.push(`${file}: inline contact handler remains`);
+      const buttons = [
+        ...html.matchAll(
+          /<button\b[^>]*\bclass="int-more"[^>]*\bdata-nx-action="open-contact"[^>]*>/gi,
+        ),
+      ];
+      if (buttons.length) pages.set(file, buttons.length);
+      const optionValues = [...html.matchAll(/<option value="([^"]*)">/g)].map((match) =>
+        decode(match[1]),
+      );
+      for (const match of buttons) {
+        const tag = match[0];
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: contact control still has an inline handler`);
+        const value = tag.match(/\bdata-nx-contact-value="([^"]+)"/);
+        if (!value) {
+          offenders.push(`${file}: contact category value missing`);
+          continue;
+        }
+        const category = decode(value[1]);
+        categories.add(category);
+        if (optionValues[1] !== category)
+          offenders.push(`${file}: contact category does not match connector option`);
+      }
+    }
+    expect(pages.size).toBe(68);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(categories.size).toBe(66);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain('onclick="nxOpenContactModal(');
+    expect(source).toContain(
+      "const contactCategory = isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request');",
+    );
+    expect(source).toContain('data-nx-action="open-contact"');
+    expect(source).toContain('data-nx-contact-value="${esc(contactCategory)}"');
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -1021,6 +1079,33 @@ describe("generated marketing site static script CSP", () => {
     contactClick("Unknown");
     expect(contact.contactCalls).toEqual(["Technical Support", "Teknik Destek"]);
     expect(contactPrevented).toBe(2);
+
+    const localizedContact = runHead();
+    const localizedContactListeners = localizedContact.listeners.get("click") || [];
+    expect(localizedContactListeners).toHaveLength(1);
+    let localizedContactPrevented = false;
+    const localizedContactClick = (action: string, category: string) => {
+      const element = {
+        getAttribute: (name: string) =>
+          name === "data-nx-action" ? action : name === "data-nx-contact-value" ? category : null,
+      };
+      const target = {
+        closest: (selector: string) => (selector === "[data-nx-action]" ? element : null),
+      };
+      localizedContactListeners[0]({
+        target,
+        preventDefault: () => {
+          localizedContactPrevented = true;
+        },
+      });
+    };
+    localizedContactClick("open-contact", "Cihaz & Bağlayıcı İsteği");
+    localizedContactClick("open-contact", "طلب موصّل");
+    expect(localizedContact.contactCalls).toEqual(["Cihaz & Bağlayıcı İsteği", "طلب موصّل"]);
+    expect(localizedContactPrevented).toBe(false);
+    localizedContactClick("unknown", "Ignored");
+    expect(localizedContact.contactCalls).toEqual(["Cihaz & Bağlayıcı İsteği", "طلب موصّل"]);
+    expect(localizedContactPrevented).toBe(false);
 
     const theme = runHead();
     const themeListeners = theme.listeners.get("click") || [];
