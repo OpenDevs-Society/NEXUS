@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(9316);
+    expect(handlers).toBe(8840);
     expect(offenders).toEqual([]);
   });
 
@@ -347,6 +347,53 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain("if(!a || e.defaultPrevented) return;");
   });
 
+  it("removes inline theme toggles while preserving every theme button", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    let total = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (html.includes('onclick="nxToggleTheme()'))
+        offenders.push(`${file}: inline theme handler remains`);
+      let pageTotal = 0;
+      for (const match of html.matchAll(/<button\b[^>]*class="theme-t"[^>]*>/gi)) {
+        total++;
+        pageTotal++;
+        const tag = match[0];
+        if (!/\bdata-nx-action="toggle-theme"/.test(tag))
+          offenders.push(`${file}: theme action mapping missing`);
+        if (!/\baria-label="[^"]+"/.test(tag) || !/\btitle="[^"]+"/.test(tag))
+          offenders.push(`${file}: theme accessible labels changed`);
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: theme button still has an inline handler`);
+      }
+      if (pageTotal) pages.set(file, pageTotal);
+    }
+    expect(total).toBe(476);
+    expect(pages.size).toBe(476);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain('onclick="nxToggleTheme');
+    expect(source).toContain('data-nx-action="toggle-theme"');
+  });
+
   it("keeps every content contact link structured with exact categories", () => {
     const moreCategories = new Map<string, number>();
     const accountCategories = new Map<string, number>();
@@ -433,6 +480,7 @@ describe("generated marketing site static script CSP", () => {
       const faqCalls: any[] = [];
       const closeCalls: string[] = [];
       const contactCalls: string[] = [];
+      const themeCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -464,6 +512,7 @@ describe("generated marketing site static script CSP", () => {
         },
         nxToggleFaq: (element: any) => faqCalls.push(element),
         nxOpenContactModal: (category: string) => contactCalls.push(category),
+        nxToggleTheme: () => themeCalls.push("toggle"),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -494,6 +543,7 @@ describe("generated marketing site static script CSP", () => {
         faqCalls,
         closeCalls,
         contactCalls,
+        themeCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -624,6 +674,31 @@ describe("generated marketing site static script CSP", () => {
     contactClick("Unknown");
     expect(contact.contactCalls).toEqual(["Technical Support", "Teknik Destek"]);
     expect(contactPrevented).toBe(2);
+
+    const theme = runHead();
+    const themeListeners = theme.listeners.get("click") || [];
+    expect(themeListeners).toHaveLength(1);
+    let themePrevented = false;
+    const themeClick = (action: string) => {
+      const element = {
+        getAttribute: (name: string) => (name === "data-nx-action" ? action : null),
+      };
+      const child = {
+        closest: (selector: string) => (selector === "[data-nx-action]" ? element : null),
+      };
+      themeListeners[0]({
+        target: child,
+        preventDefault: () => {
+          themePrevented = true;
+        },
+      });
+    };
+    themeClick("toggle-theme");
+    expect(theme.themeCalls).toEqual(["toggle"]);
+    expect(themePrevented).toBe(false);
+    themeClick("unknown");
+    expect(theme.themeCalls).toEqual(["toggle"]);
+    expect(themePrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

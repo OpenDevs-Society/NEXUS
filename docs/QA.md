@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,944 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,945 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -418,6 +418,37 @@ coverage is claimed.
   hardware/hosted/human-review items remain open; this is not a whole-project completion
   claim.
 
+## Theme handler CSP slice (2026-12-27)
+
+- The slice removed **476 `onclick="nxToggleTheme()"` attributes**, one on each regular
+  page, and replaced them with `data-nx-action="toggle-theme"`. The delegated head listener
+  has an explicit branch only for this action, uses `closest()` for child svg/path clicks,
+  does not call `preventDefault()`, and lets unknown actions fall through. The existing
+  `nxToggleTheme()` / `nxSyncPhoneTheme()` functions are unchanged.
+- Baseline A/B covered EN stored-light, TR stored-dark and AF system-dark pages with two
+  real mouse clicks per scenario. Normal baseline toggled theme and localStorage on both
+  clicks and switched all **8 phone image src values** to the matching dark/light paths and
+  back. Strict baseline stayed unchanged in **3/3 scenarios**, with **23 load + 0 interaction
+  violations per scenario**. Migrated normal runs matched every initial/click state and image
+  array in **3/3**; migrated strict runs worked in **3/3** and matched migrated normal state.
+  Total strict load violations fell **69 → 66**, interaction violations stayed **0 → 0**, and
+  the machine verification reported no unexpected differences or errors.
+- Generated comparison against `e95b3922` covered **923/923 files**: **476 changed HTML /
+  206 unchanged HTML**, zero normalized differences, and only `assets/site-head.js` as a
+  non-HTML generated change; `site.js` remained byte-identical. Remaining debt is **8,840
+  handlers: 6,936 onclick + 1,428 onsubmit + 476 onchange**. A second build produced **0
+  differences across the 923-file manifest**.
+- The targeted run passed **5 files / 27 tests**, and the full suite passed **170 files /
+  2,945 tests**. Smoke passed with **0 notes**. Full `verify-site` exited 0 with **15
+  informational notes / 0 errors**: 13 external GitHub API 403 rate-limit notes and the two
+  known EN/TR hero notes; its theme change, persistence and error checks all passed. The two
+  build logs also recorded external GitHub 403 fallback warnings for `/issues?state=all` and
+  `/contributors`; both builds exited 0, the three local files were restored with matching
+  hashes, and generated comparison found no unexpected difference. Encoding checked **4,047
+  files / 0 errors**; format, typecheck, layout, syntax and diff checks passed.
+- Runtime `onerror` and the remaining **8,840 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -471,7 +502,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2944/2944** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2945/2945** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

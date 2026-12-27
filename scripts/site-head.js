@@ -60,6 +60,14 @@
         return;
       }
     }
+    var actionControl = target && target.closest ? target.closest("[data-nx-action]") : null;
+    if (actionControl) {
+      var actionName = actionControl.getAttribute("data-nx-action");
+      if (actionName === "toggle-theme") {
+        nxToggleTheme();
+        return;
+      }
+    }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {
       nxToggleFaq(faq);

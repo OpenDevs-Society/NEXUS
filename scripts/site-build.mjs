@@ -2273,7 +2273,7 @@ function renderHeader(c, currentPath = '') {
         <span id="nxNavAuthAvatar"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0"/></svg></span>
         <span id="nxNavAuthLabel" class="nx-nav-label">${isTr ? 'Giriş Yap' : tx('Sign In')}</span>
       </button>
-      <button class="theme-t" onclick="nxToggleTheme()" aria-label="${isTr ? 'Tema değiştir' : tx('Toggle theme')}" title="${isTr ? 'Karanlık/Aydınlık Tema' : tx('Toggle theme')}">
+      <button class="theme-t" data-nx-action="toggle-theme" aria-label="${isTr ? 'Tema değiştir' : tx('Toggle theme')}" title="${isTr ? 'Karanlık/Aydınlık Tema' : tx('Toggle theme')}">
         <span class="ic-sun">${icon('sun')}</span>
         <span class="ic-moon">${icon('moon')}</span>
       </button>
