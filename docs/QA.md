@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,953 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,954 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -740,6 +740,55 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   typecheck, layout, syntax and diff checks passed. SHELL remained **144 files / 3,080,293 bytes /
   3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
 - Runtime `onerror` and the remaining **3,332 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Avatar handler CSP slice (2026-12-27)
+
+- The slice removed **1,904 inline handlers** across all **476 regular pages**: 476 each of
+  `nxSitePickAvatar()`, `nxSiteRevertGoogleAvatar()`, `nxSiteRemoveAvatar()` and
+  `nxSiteAvatarFile(this)`. The buttons now use `data-nx-action` values `pick-avatar`,
+  `revert-google-avatar` and `remove-avatar`; the file input uses the separate
+  `data-nx-change="avatar-file"` contract. Explicit delegated branches call the existing global
+  functions, and the change branch passes the actual input object to `nxSiteAvatarFile()`. Existing
+  `closest()` child targeting, native control behavior and unknown-action fallthrough are preserved,
+  with no listener-level `preventDefault()`. The runtime avatar `onerror` string is intentionally not
+  part of this slice.
+- Normal baseline A/B covered three independent fake logged-in TR scenarios with fixture-routed
+  external HTTPS and a valid repository JPEG; no real backend was contacted. Pick produced a real child
+  `SPAN` hit, opened the real file chooser and completed the existing FileReader/Image/canvas path with
+  exactly one fixture `nexus_user_state` POST, avatar update and input reset. Remove produced exactly
+  one POST with an empty value and restored the SVG fallback. Revert-google produced exactly one POST
+  with the Google URL and one fixture image GET. Normal baseline and migrated behavior matched in
+  **3/3 scenarios**, including native attributes, storage, profile/nav HTML and request bodies. Each row
+  origin was derived from `initial.url`; encoded origin was replaced before raw origin and
+  `updated_at` was canonicalized. Independent async requests were sorted by canonical
+  phase/method/url/body objects for comparison, while per-phase count and body assertions remained
+  mandatory.
+- Strict baseline intentionally blocked the four inline handlers: no file chooser or avatar POST,
+  unchanged remove/revert storage, and the direct-input selection remained at
+  `C:\fakepath\probe-avatar.jpg`. Migrated strict matched migrated normal in **3/3 scenarios**.
+  Static load violations fell from **7 → 3 per scenario**, totals **21 → 9**. The separately tracked
+  runtime `onerror` remains visible in non-load phases: baseline **4**, migrated **8** (pick
+  `avatar-upload` 2; remove `seed` + `open-profile` 1 each; revert those 2 plus
+  `revert-google-avatar` 2). The increase occurs because migrated actions now successfully insert avatar
+  images that still carry the runtime attribute; it is disclosed rather than claimed as zero-interaction
+  behavior. Machine verification passed with empty failure arrays and three intentional strict
+  differences disclosed.
+- Generated comparison against `8363345d` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, only `assets/site-head.js` as non-HTML change, byte-identical `site.js`,
+  head hash `127fccdb7b`, zero javascript: URLs and **1,904 old handlers → 1,904 actions**. Remaining
+  static debt is **1,428 onsubmit handlers** in three unique bodies; onclick and onchange are zero. A
+  second build produced **0 differences across the 923-file SHA-256 manifest**; contributors.json,
+  sitemap.xml and cloud-config.js were restored with matching hashes.
+- The targeted run passed **5 files / 36 tests**, and the full suite passed **170 files / 2,954 tests in
+  55.94 seconds**. Header audit passed **340 measurements / 0 findings**. Smoke passed with **0 notes**.
+  Full `verify-site` exited 0 with **14 informational notes / 0 errors**: 12 external GitHub API 403
+  rate-limit notes plus the two known EN/TR hero notes. Neither build log contained a GitHub 403
+  warning. Encoding checked **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff
+  checks passed. SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **1,428 onsubmit handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)

@@ -127,6 +127,18 @@
         nxSignOut();
         return;
       }
+      if (actionName === "pick-avatar") {
+        nxSitePickAvatar();
+        return;
+      }
+      if (actionName === "revert-google-avatar") {
+        nxSiteRevertGoogleAvatar();
+        return;
+      }
+      if (actionName === "remove-avatar") {
+        nxSiteRemoveAvatar();
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {
@@ -139,5 +151,17 @@
     try {
       localStorage.setItem("nx-lang", lang);
     } catch (e) {}
+  });
+  // Delegate migrated change controls without canceling their native behavior.
+  document.addEventListener("change", function (event) {
+    var target = event.target;
+    var changeControl = target && target.closest ? target.closest("[data-nx-change]") : null;
+    if (changeControl) {
+      var changeName = changeControl.getAttribute("data-nx-change");
+      if (changeName === "avatar-file") {
+        nxSiteAvatarFile(changeControl);
+        return;
+      }
+    }
   });
 })();

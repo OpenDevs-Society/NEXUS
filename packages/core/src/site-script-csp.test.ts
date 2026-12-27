@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(3332);
+    expect(handlers).toBe(1428);
     expect(offenders).toEqual([]);
   });
 
@@ -805,6 +805,113 @@ describe("generated marketing site static script CSP", () => {
     }
   });
 
+  it("removes inline avatar actions while preserving every avatar control", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const actions = [
+      {
+        action: "pick-avatar",
+        oldHandler: "nxSitePickAvatar()",
+        event: "onclick",
+        attribute: "data-nx-action",
+        tagName: "button",
+        id: "",
+        className: "nx-avatar-change",
+      },
+      {
+        action: "revert-google-avatar",
+        oldHandler: "nxSiteRevertGoogleAvatar()",
+        event: "onclick",
+        attribute: "data-nx-action",
+        tagName: "button",
+        id: "nxAvatarRevertGoogle",
+        className: "nx-site-hidden",
+      },
+      {
+        action: "remove-avatar",
+        oldHandler: "nxSiteRemoveAvatar()",
+        event: "onclick",
+        attribute: "data-nx-action",
+        tagName: "button",
+        id: "nxAvatarRemove",
+        className: "is-danger nx-site-hidden",
+      },
+      {
+        action: "avatar-file",
+        oldHandler: "nxSiteAvatarFile(this)",
+        event: "onchange",
+        attribute: "data-nx-change",
+        tagName: "input",
+        id: "nxAvatarFileInput",
+        className: "nx-site-hidden",
+      },
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const expectedKeys = new Set(
+      [...expectedPages].flatMap((file) => actions.map((item) => `${file}:${item.action}`)),
+    );
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      for (const item of actions) {
+        if (html.includes(`${item.event}="${item.oldHandler}"`))
+          offenders.push(`${file}: inline ${item.action} handler remains`);
+        const tags = [
+          ...html.matchAll(
+            new RegExp(`<${item.tagName}\\b[^>]*\\b${item.attribute}="${item.action}"[^>]*>`, "gi"),
+          ),
+        ];
+        if (tags.length) pages.set(`${file}:${item.action}`, tags.length);
+        for (const match of tags) {
+          const tag = match[0];
+          if (/\son[a-zA-Z]+\s*=/i.test(tag))
+            offenders.push(`${file}: ${item.action} still has an inline handler`);
+          if (item.tagName === "button") {
+            if (!/\btype="button"/.test(tag) || !tag.includes(`class="${item.className}"`))
+              offenders.push(`${file}: ${item.action} native type/class changed`);
+            if (item.id && !tag.includes(`id="${item.id}"`))
+              offenders.push(`${file}: ${item.action} id changed`);
+            if (
+              item.action === "pick-avatar" &&
+              (!/\btitle="[^"]+"/.test(tag) || !/\baria-label="[^"]+"/.test(tag))
+            )
+              offenders.push(`${file}: pick-avatar accessible labels changed`);
+          } else if (
+            !/\btype="file"/.test(tag) ||
+            !tag.includes(`id="${item.id}"`) ||
+            !tag.includes(`class="${item.className}"`) ||
+            !/\baccept="image\/\*"/.test(tag)
+          ) {
+            offenders.push(`${file}: avatar-file native input contract changed`);
+          }
+        }
+      }
+    }
+    expect(expectedKeys.size).toBe(1904);
+    expect(pages.size).toBe(1904);
+    expect([...pages.keys()].sort()).toEqual([...expectedKeys].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    for (const item of actions) {
+      expect(source).not.toContain(`${item.event}="${item.oldHandler}"`);
+      expect(source).toContain(`${item.attribute}="${item.action}"`);
+    }
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -948,6 +1055,8 @@ describe("generated marketing site static script CSP", () => {
       const setBillingCalls: string[] = [];
       const checkoutCalls: any[] = [];
       const accountActionCalls: string[] = [];
+      const avatarActionCalls: string[] = [];
+      const avatarFileCalls: any[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -993,6 +1102,10 @@ describe("generated marketing site static script CSP", () => {
         nxSendPasswordReset: () => accountActionCalls.push("send-password-reset"),
         nxChangeEmailPrompt: () => accountActionCalls.push("change-email"),
         nxSignOut: () => accountActionCalls.push("sign-out"),
+        nxSitePickAvatar: () => avatarActionCalls.push("pick-avatar"),
+        nxSiteRevertGoogleAvatar: () => avatarActionCalls.push("revert-google-avatar"),
+        nxSiteRemoveAvatar: () => avatarActionCalls.push("remove-avatar"),
+        nxSiteAvatarFile: (input: any) => avatarFileCalls.push(input),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -1033,6 +1146,8 @@ describe("generated marketing site static script CSP", () => {
         setBillingCalls,
         checkoutCalls,
         accountActionCalls,
+        avatarActionCalls,
+        avatarFileCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -1406,6 +1521,46 @@ describe("generated marketing site static script CSP", () => {
     accountClick("unknown");
     expect(account.accountActionCalls).toEqual(accountActions);
     expect(accountPrevented).toBe(false);
+
+    const avatar = runHead();
+    const avatarClickListeners = avatar.listeners.get("click") || [];
+    const avatarChangeListeners = avatar.listeners.get("change") || [];
+    expect(avatarClickListeners).toHaveLength(1);
+    expect(avatarChangeListeners).toHaveLength(1);
+    let avatarPrevented = false;
+    const preventAvatar = () => {
+      avatarPrevented = true;
+    };
+    const avatarClick = (action: string) => {
+      const element = {
+        getAttribute: (name: string) => (name === "data-nx-action" ? action : null),
+      };
+      const child = {
+        closest: (selector: string) => (selector === "[data-nx-action]" ? element : null),
+      };
+      avatarClickListeners[0]({ target: child, preventDefault: preventAvatar });
+    };
+    const avatarActions = ["pick-avatar", "revert-google-avatar", "remove-avatar"];
+    for (const action of avatarActions) avatarClick(action);
+    expect(avatar.avatarActionCalls).toEqual(avatarActions);
+    avatarClick("unknown");
+    expect(avatar.avatarActionCalls).toEqual(avatarActions);
+    const avatarChange = (value: string) => {
+      const element = {
+        getAttribute: (name: string) => (name === "data-nx-change" ? value : null),
+      };
+      const child = {
+        closest: (selector: string) => (selector === "[data-nx-change]" ? element : null),
+      };
+      avatarChangeListeners[0]({ target: child, preventDefault: preventAvatar });
+      return element;
+    };
+    const input = avatarChange("avatar-file");
+    expect(avatar.avatarFileCalls).toHaveLength(1);
+    expect(avatar.avatarFileCalls[0]).toBe(input);
+    avatarChange("unknown");
+    expect(avatar.avatarFileCalls).toHaveLength(1);
+    expect(avatarPrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {
