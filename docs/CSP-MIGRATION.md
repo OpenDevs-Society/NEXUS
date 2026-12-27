@@ -1,10 +1,10 @@
 # CSP Migration (`unsafe-inline` Borcu)
 
-Durum: 2026-12-27. 66 `nexus-*.html` uygulama ekranında `script-src 'unsafe-inline'` kaldırıldı; 68 `src/app` HTML dosyasının (66 NEXUS sayfası + `index.html` + `automation-worker.html`) tamamında `style-src` artık yalnızca `'self'`. `index.html` ve `automation-worker.html` içindeki script politikası ayrı bir migrasyon fazıdır; style codemod bu direktiflere dokunmadı.
+Durum: 2026-12-27. 68 `src/app` HTML dosyasının (66 NEXUS sayfası + `index.html` + `automation-worker.html`) tamamında `script-src` `'self'` ve mevcut Whop allowlist'i ile strict, `style-src` yalnızca `'self'`; `unsafe-inline` ve inline script/style kalmadı. Worker’ın depolama ve HA bridge blokları aynı bağımlılık sırasıyla iki dış modüle taşındı.
 
 Stil migrasyonu tamamlandı: HTML `<style>` blokları, markup `style=` öznitelikleri ve JavaScript'in çalışma anında `<style>` üretmesi sıfırlandı. 113 sayfa CSS dosyası aynı doküman konumundaki bağlantılara, 12 çalışma anı CSS dosyası `css/runtime/` altına taşındı; 66 NEXUS sayfasında 536 runtime stylesheet bağlantısı var. Dinamik değerler hedefli `data-*` işaretleri ve hemen ardından uygulanan CSSOM atamalarıyla korunuyor.
 
-Sıkı CSP doğrulaması: **165 dosya / 2.915 test**, `measure-layout --check` (`STANDART UYUMLU ✓`), **111/111 fonksiyonel tarayıcı kontrolü** ve pre-strict capture ile **132/132 computed-style ve geometri karşılaştırması** geçti. Güncel tam UI audit sonucu [docs/QA.md](QA.md) içinde kayıtlı.
+Sıkı CSP doğrulaması: **166 dosya / 2.921 test**, `measure-layout --check` (`STANDART UYUMLU ✓`), stil için **111/111**, worker/index için **33/33 fonksiyonel tarayıcı kontrolü** ve pre-strict capture ile **132/132 computed-style ve geometri karşılaştırması** geçti. Güncel tam UI audit sonucu [docs/QA.md](QA.md) içinde kayıtlı.
 
 Statik öznitelik taşıması 2026-12-26'da tam doğrulandı: 2.907/2.907 test, tip kontrolü,
 `measure-layout --check` (48/16 başlık standardı), masaüstü paket denetimi, i18n %100 ve
@@ -110,4 +110,11 @@ Statik `style=` öznitelikleri HTML kaynaklarında 0'a indirildikten sonra JavaS
 - **Kalıcı koruma:** `packages/web/src/style-csp-migration.test.ts` HTML/JS markup stillerini, runtime style üretimini, root/www CSS kimliğini, dinamik modül bağlantılarını, duplicate ID'leri ve src+www dahil 68 HTML dosyasında `style-src 'unsafe-inline'` bulunmamasını denetler.
 - **SW damgası dersi:** CSS whitespace normalizasyonu son sync'ten sonra yapıldığında `sw-version.test.ts` haklı olarak bayat hash yakaladı. Son app/CSS/HTML editinden sonra `node scripts/sync-www.mjs` koşulup tam suite yeniden çalıştırılmalı; damga elle düzeltilmemeli.
 
-Ayrı borçlar: `index.html` inline script içermediği için script `'unsafe-inline'` ayrıca kaldırılabilir; `automation-worker.html` iki inline script'i dışarı taşınmadan script politikası sıkılaştırılamaz. `packages/server` ve `packages/web/src/render.ts` ayrı üretilen inline-style/script mimarileri kullanır ve bu `src/app` migrasyonu kapsamında oldukları iddia edilmemelidir.
+### Script CSP final fazı (2026-12-27)
+
+- `index.html` zaten yalnızca dış `auth.js` yüklüyordu; script `'unsafe-inline'` kaldırıldı. Logged-in → `nexus-home.html` ve logged-out → `nexus-onboarding.html` yönlendirmeleri strict CSP ile doğrulandı.
+- `automation-worker.html` içindeki iki inline blok `automation-worker-storage.js` ve `automation-worker-ha-bridge.js` dosyalarına taşındı. Çalıştırılabilir gövdeler orijinal bloklarla **2/2 birebir**; storage önce, HA bridge `automation-engine.js` sonra olmak üzere yükleme sırası korundu. Orijinal/strict Chromium A/B probunda storage, çeviri, NX/engine ve tek MQTT bridge çağrısı aynıydı; toplam **33/33 kontrol** geçti.
+- İki modül `sync-www.mjs` allowlist’ine ve desktop `prepare-app.cjs` required listesine eklendi; www, Android, iOS ve desktop aynaları bayt özdeş. Worker dosyaları web/Android SHELL bütçesine eklenmedi; sayfa paket içinden yüklenen masaüstü akışıdır.
+- `packages/web/src/automation-worker-csp.test.ts` 68 HTML’de strict script politikası ve external script kuralını, worker sırasını, guest/user storage davranışını, HA bridge kapılarını/hata içermeyi ve tüm ayna/paket kayıtlarını kalıcı olarak denetler.
+
+Ayrı borç: `packages/server` ve `packages/web/src/render.ts` ayrı üretilen inline-style/script mimarileri kullanır; bu `src/app` migrasyonunun kapsadığı iddia edilmemelidir.

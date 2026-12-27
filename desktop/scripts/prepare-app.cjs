@@ -57,7 +57,7 @@ fs.mkdirSync(path.join(ROOT, "desktop", "resources", "piper", "voices"), { recur
 // theme.js bu katmanları sayfa açılırken enjekte ediyor. El ile tutulan APP_JS listesi
 // artık bir kuralın (app-file-rules.cjs) içinde eridiği için, "gerçekten paketlendi mi"
 // kontrolü burada yapılıyor: eksikse build düşer, kurulum sessiz özellik kaybıyla çıkmaz.
-const required = ["index.html", "nexus-home.html", "theme.js", "desktop.js", "lan-connectors.js", "automation-engine.js", "sw.js", "manifest.webmanifest", "automation-worker.html", "css/tailwind.css", "css/nexus-ui.css", "js/lucide.js", "fonts/inter/inter.css", "notify.js", "nexus-feedback.js", "nexus-undo.js", "nexus-dialog.js", "command-palette.js", "push.js", "firebase-messaging-sw.js"];
+const required = ["index.html", "nexus-home.html", "theme.js", "desktop.js", "lan-connectors.js", "automation-engine.js", "automation-worker-storage.js", "automation-worker-ha-bridge.js", "sw.js", "manifest.webmanifest", "automation-worker.html", "css/tailwind.css", "css/nexus-ui.css", "js/lucide.js", "fonts/inter/inter.css", "notify.js", "nexus-feedback.js", "nexus-undo.js", "nexus-dialog.js", "command-palette.js", "push.js", "firebase-messaging-sw.js"];
 const missing = required.filter((f) => !fs.existsSync(path.join(OUT, f)));
 // 4b) Kural gereği seçilen her src/app dosyası gerçekten kopyalandı mı?
 // (1.0.32'de köprü, push dalgasında push.js sessizce eksik kalıyordu — burada build düşer.)

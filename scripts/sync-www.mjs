@@ -13,6 +13,8 @@ export const APP_JS = [
   "ai-fab.js",
   "auth.js",
   "automation-engine.js",
+  "automation-worker-storage.js",
+  "automation-worker-ha-bridge.js",
   "cloud-sync.js",
   "cloud-config.js",
   "data.js",

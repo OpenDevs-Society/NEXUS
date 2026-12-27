@@ -95,24 +95,32 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   `measure-layout --check` (shell standard compliant), `verify:desktop`, i18n coverage
   100% and the live language sweep all passed.
 
-## Style CSP final qualification (2026-12-27)
+## CSP final qualification (2026-12-27)
 
 - All **68 `src/app` HTML files** (66 NEXUS pages plus `index.html` and
-  `automation-worker.html`) now use `style-src 'self'` with no `'unsafe-inline'`.
-  The 66 NEXUS pages already had strict `script-src`; the two remaining script-policy
-  exceptions are separate work and were not changed by the style codemod.
+  `automation-worker.html`) now use strict script policies (`'self'` plus the existing
+  Whop allowlist) and `style-src 'self'`, with no `'unsafe-inline'` and no inline
+  script/style blocks.
 - Static and runtime extraction is complete: **113 page CSS files**, **12 runtime CSS
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **165 files / 2,915 tests passed**. `node scripts/measure-layout.mjs
-  --check` printed `STANDART UYUMLU ✓`.
+- Final suite: **166 files / 2,921 tests passed**. `node scripts/measure-layout.mjs
+--check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
   cover state changes, the measured energy-plan calculation, lighting and settings
   colors, `cssText`, color/language pickers, voice overlay, AI FAB, auth exclusions,
   index redirect, and automation-worker. There were zero CSP console errors, page
   errors, or local stylesheet failures.
+- Worker/index Chromium A/B probe: **33/33 checks passed**. The two original inline
+  worker blocks were extracted byte-for-byte as executable bodies into
+  `automation-worker-storage.js` and `automation-worker-ha-bridge.js`, preserving
+  dependency order. Original and strict workers produced identical guest/user storage
+  behavior, translation, NX/engine initialization, and exactly one stubbed MQTT HA
+  bridge call. Index redirected logged-in users to home and logged-out users to
+  onboarding with zero CSP, page, or local-script errors. Six permanent tests cover
+  the policy, order, storage, bridge gates/failures, and all shell/package mirrors.
 - Strict-vs-pre-strict A/B capture: **132/132 scenarios identical in computed style and
   geometry**, with no new console errors or local CSS failures. This run used
   `--skip-sheets`; it is not evidence about rule-owner/rule-order. The earlier
@@ -186,7 +194,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 165 files / **2915/2915** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 166 files / **2921/2921** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |
