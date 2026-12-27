@@ -2227,7 +2227,7 @@ function renderHeader(c, currentPath = '') {
         : pathPart
           ? `/${l}/${pathPart}?lang=${l}`
           : `/${l}/?lang=${l}`;
-    return `<a href="${href}" class="lang-btn" onclick="nxSetLang('${l}')" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span></a>`;
+    return `<a href="${href}" class="lang-btn" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span></a>`;
   };
 
   const langBtns =

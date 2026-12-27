@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(47260);
+    expect(handlers).toBe(15368);
     expect(offenders).toEqual([]);
   });
 
@@ -188,6 +188,26 @@ describe("generated marketing site static script CSP", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("removes inline language clicks while preserving every language link", () => {
+    let links = 0;
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      for (const match of html.matchAll(/<a\b[^>]*class="lang-btn"[^>]*>/gi)) {
+        links++;
+        const tag = match[0];
+        if (!/\bhref="[^"]+"/.test(tag)) offenders.push(`${file}: language link has no href`);
+        if (!/\blang="[^"]+"/.test(tag)) offenders.push(`${file}: language link has no lang`);
+        if (/\sonclick\s*=/i.test(tag)) offenders.push(`${file}: inline language click remains`);
+      }
+      if (html.includes('onclick="nxSetLang'))
+        offenders.push(`${file}: nxSetLang inline handler remains`);
+    }
+    expect(links).toBe(31892);
+    expect(offenders).toEqual([]);
+  });
+
   it("keeps the migrated inline script templates out of the generator", () => {
     const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
     expect(source).not.toContain("scrollRestoration");
@@ -195,9 +215,10 @@ describe("generated marketing site static script CSP", () => {
     expect(source).not.toContain("<script>location.replace(");
     expect(source).not.toContain("<script>setTimeout(function(){location.replace");
     expect(source).not.toContain("var appUrl = 'nexus://auth'");
+    expect(source).not.toContain('onclick="nxSetLang');
   });
 
-  it("preserves head theme, reload, and hash scrolling behavior", () => {
+  it("preserves head theme, reload, hash scrolling, and language selection", () => {
     const runtime = readPub(join("assets", "site-head.js"));
 
     function runHead(
@@ -209,7 +230,8 @@ describe("generated marketing site static script CSP", () => {
       } = {},
     ) {
       const attributes = new Map<string, string>();
-      const listeners = new Map<string, Array<() => void>>();
+      const listeners = new Map<string, Array<(event?: any) => void>>();
+      const storageWrites: string[][] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -239,7 +261,10 @@ describe("generated marketing site static script CSP", () => {
                 }
               : null,
         },
-        localStorage: { getItem: () => options.stored ?? null },
+        localStorage: {
+          getItem: () => options.stored ?? null,
+          setItem: (key: string, value: string) => storageWrites.push([key, value]),
+        },
         window: {
           matchMedia: (query: string) => ({
             matches: !!options.systemDark && query.includes("dark"),
@@ -258,6 +283,7 @@ describe("generated marketing site static script CSP", () => {
       return {
         attributes,
         listeners,
+        storageWrites,
         replaceCalls,
         scrollCalls,
         history,
@@ -286,6 +312,31 @@ describe("generated marketing site static script CSP", () => {
     expect(callbacks).toHaveLength(1);
     callbacks[0]();
     expect(anchor.scrollIntoView()).toBe(1);
+
+    const language = runHead();
+    const clickListeners = language.listeners.get("click") || [];
+    expect(clickListeners).toHaveLength(1);
+    let prevented = false;
+    const link = { getAttribute: (name: string) => (name === "lang" ? "tr" : null) };
+    clickListeners[0]({
+      target: {
+        closest: (selector: string) => (selector === ".lang-btn[href][lang]" ? link : null),
+      },
+      preventDefault: () => {
+        prevented = true;
+      },
+    });
+    expect(language.storageWrites).toEqual([["nx-lang", "tr"]]);
+    expect(prevented).toBe(false);
+
+    clickListeners[0]({
+      target: { closest: () => null },
+      preventDefault: () => {
+        prevented = true;
+      },
+    });
+    expect(language.storageWrites).toHaveLength(1);
+    expect(prevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

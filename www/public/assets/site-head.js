@@ -25,4 +25,14 @@
       });
     }
   } catch (e) {}
+  // Preserve the link's href navigation; only remember the selected language.
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest(".lang-btn[href][lang]") : null;
+    var lang = link && link.getAttribute("lang");
+    if (!lang) return;
+    try {
+      localStorage.setItem("nx-lang", lang);
+    } catch (e) {}
+  });
 })();

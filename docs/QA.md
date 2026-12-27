@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,939 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,940 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -267,6 +267,35 @@ coverage is claimed.
   browser probe, not a `web-deploy.yml` check; JSON-LD is removed from the executable debt
   list rather than migrated unnecessarily.
 
+## Language-link handler CSP slice (2026-12-27)
+
+- The original generated inventory contained **47,260 handlers in 165 unique exact bodies**,
+  exactly 695 per language. The first slice isolated **31,892 `nxSetLang` onclick
+  attributes**: 67 on each of the 476 regular pages. A nine-scenario real-mouse baseline
+  recorded one navigation and `final URL === anchor href` in every scenario, including clean
+  and `.html` routes, hash loss, rest-of-language menu actions and the pre-existing double
+  slashes on EN inner-page hrefs. Those behaviors were treated as compatibility requirements,
+  not silently fixed.
+- The migration removes only the inline attribute. A delegated listener in the existing
+  `site-head.js` stores `nx-lang` and does **not** call `preventDefault()`; every href and the
+  existing `nxSetLang` function remain unchanged. Against the `eaea8ff1` baseline, **476 HTML
+  files changed and 206 did not**; normalizing only the removed attribute and site-head hash
+  produced **0 differences**. The only non-HTML generated change was `assets/site-head.js`.
+  All **31,892 language links** retain href/lang, none retains inline onclick, and the
+  remaining debt is **15,368 handlers: 13,464 onclick + 1,428 onsubmit + 476 onchange**.
+  A second build produced **0 differences across the 923-file manifest**.
+- Normal-CSP A/B passed **9/9 identical scenarios with 0 page, console or CSP errors**.
+  Strict-CSP A/B also preserved behavior in **9/9 scenarios**. As expected from the remaining
+  handler families, strict violations fell from **1,810 to 604**, exactly **1,206 = 9 × 134**
+  (67 removed links on each of the source and destination pages), with **0 new
+  `script-src-elem` violations**. The remaining 604 violations are disclosed debt; this is
+  not a claim that the whole site is strict-CSP clean.
+- The targeted run passed **5 files / 22 tests**, and the full suite passed **170 files /
+  2,940 tests**. Smoke passed with **0 notes**; full `verify-site` passed with **14
+  informational notes / 0 errors** (12 external GitHub API 403 notes plus the two known
+  EN/TR hero notes). The header audit again passed **340 measurements / 0 findings**. These
+  browser A/B probes were local, not additional `web-deploy.yml` coverage.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -320,7 +349,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2939/2939** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2940/2940** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |
