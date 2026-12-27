@@ -1974,7 +1974,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var menu = document.querySelector('.nav-mobile');
       if(menu && menu.open && !e.target.closest('.nav-mobile summary')) menu.open = false;
       var a = e.target.closest('a');
-      if(!a) return;
+      if(!a || e.defaultPrevented) return;
       var rawHref = a.getAttribute('href');
       if(!rawHref) return;
 
@@ -2611,12 +2611,24 @@ function renderFaq(c) {
 </section>`;
 }
 
+const FOOTER_CONTACT_URLS = new Map([
+  ["javascript:nxOpenContactModal('Technical Support')", 'Technical Support'],
+  ["javascript:nxOpenContactModal('Teknik Destek')", 'Teknik Destek'],
+]);
+function footerContactCategory(href) {
+  if (FOOTER_CONTACT_URLS.has(href)) return FOOTER_CONTACT_URLS.get(href);
+  if (/^javascript:/i.test(href)) throw new Error(`Unsupported javascript: footer URL: ${href}`);
+  return null;
+}
+
 function renderFooter(c) {
   const col = (title, links) =>
     `<div class="ft-col"><h4>${esc(title)}</h4>${links.map(([l, h]) => {
-      let href = h;
-      if (href.startsWith('#')) href = c.canonical + href;
-      return `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(l)}</a>`;
+      const category = footerContactCategory(h);
+      let href = category === null ? h : '#nxContactModal';
+      if (category === null && href.startsWith('#')) href = c.canonical + href;
+      const contactAttribute = category === null ? '' : ` data-nx-contact-category="${esc(category)}"`;
+      return `<a href="${href}"${contactAttribute}${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(l)}</a>`;
     }).join('')}</div>`;
 
   return `<footer class="ft">

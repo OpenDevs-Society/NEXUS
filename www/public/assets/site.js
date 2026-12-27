@@ -1711,7 +1711,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var menu = document.querySelector('.nav-mobile');
       if(menu && menu.open && !e.target.closest('.nav-mobile summary')) menu.open = false;
       var a = e.target.closest('a');
-      if(!a) return;
+      if(!a || e.defaultPrevented) return;
       var rawHref = a.getAttribute('href');
       if(!rawHref) return;
 

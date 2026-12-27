@@ -51,6 +51,15 @@
         }
       }
     }
+    var contact = target && target.closest ? target.closest("[data-nx-contact-category]") : null;
+    if (contact) {
+      var category = contact.getAttribute("data-nx-contact-category");
+      if (category === "Technical Support" || category === "Teknik Destek") {
+        event.preventDefault();
+        nxOpenContactModal(category);
+        return;
+      }
+    }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {
       nxToggleFaq(faq);

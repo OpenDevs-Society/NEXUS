@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,942 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,943 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -352,6 +352,46 @@ coverage is claimed.
   **exit 0 and 340 measurements / 0 findings** after an earlier tool timeout; the timeout was
   not counted as a test failure.
 
+## javascript: URL CSP slice (2026-12-27)
+
+- A separate inventory found **476 generated `href="javascript:..."` links**, one on each
+  regular page: **469** called `nxOpenContactModal('Technical Support')` and **7** called
+  `nxOpenContactModal('Teknik Destek')`. Against the delivered `ce97bea1` baseline, the
+  generator now parses only those two exact forms, rejects any other active footer
+  javascript: URL at build time, and emits `href="#nxContactModal"` plus an escaped
+  `data-nx-contact-category`. The delegated head listener allowlists the same two
+  categories and calls `preventDefault()` before `nxOpenContactModal(category)`; it is not
+  a generic javascript: evaluator.
+- The first migrated browser probe caught a real compatibility issue: the existing
+  same-page anchor handler in `site.js` performed its own `pushState()` despite the head
+  listener's cancellation. The anchor handler now returns when `e.defaultPrevented` is
+  true, while retaining its existing mobile-menu behavior. Final normal-CSP A/B used real
+  mouse clicks on EN, TR and AF fallback pages, with the category select deliberately moved
+  to index 1 before clicking. **3/3 scenarios matched baseline** for final URL/hash, modal
+  display/open state, scroll lock, category and errors. The AF fallback's pre-existing
+  empty category/`selectedIndex === -1` result was preserved rather than silently fixed.
+- Strict baseline blocked the original javascript: URL in **3/3 scenarios**, leaving the
+  modal closed and producing **23 load + 1 interaction `script-src-elem` violation per
+  scenario**. Migrated strict runs opened the same modal in **3/3**, preserved URL/hash and
+  matched normal final state; load violations stayed **69 → 69** in total, interaction
+  violations fell **3 → 0**, and there were no page errors or migrated interaction console
+  errors. This is the intended security difference, not a claim of strict baseline
+  equivalence.
+- Generated comparison covered **923/923 files**: **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, zero remaining generated javascript: URLs, category counts
+  **469/7**, and unchanged **9,316 `on*` handlers**. The only non-HTML generated changes were
+  `assets/site-head.js` and `assets/site.js`; all references carry current hashes. A repeat
+  build produced **0 differences across the 923-file manifest**. The targeted run passed
+  **5 files / 25 tests**, and the full suite passed **170 files / 2,943 tests**. Smoke
+  passed with **0 notes**; full `verify-site` exited 0 with **2 informational notes / 0
+  errors** (the two known EN/TR hero notes).
+  The final header audit passed **340 measurements / 0 findings**.
+- Source boundary remains explicit: the 68 `site-content.*.mjs` files still contain **136
+  javascript: string occurrences** (footer inputs now parsed by the generator and unused
+  `moreHref` values). They produce **0 generated javascript: URLs** after this slice, but
+  are still source-cleanup debt. The **9,316 `on*` handlers** and runtime `onerror` string
+  also remain; this slice does not declare the whole project CSP-clean.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -405,7 +445,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2942/2942** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2943/2943** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

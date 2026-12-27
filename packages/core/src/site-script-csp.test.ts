@@ -295,6 +295,58 @@ describe("generated marketing site static script CSP", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("removes javascript: footer URLs while preserving contact categories and fallbacks", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const categories = new Map<string, number>();
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    let total = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (/javascript:/i.test(html)) offenders.push(`${file}: javascript: URL remains`);
+      let pageTotal = 0;
+      for (const match of html.matchAll(/<a\b[^>]*data-nx-contact-category="([^"]*)"[^>]*>/gi)) {
+        total++;
+        pageTotal++;
+        const category = match[1];
+        const tag = match[0];
+        categories.set(category, (categories.get(category) || 0) + 1);
+        if (!/\bhref="#nxContactModal"/.test(tag))
+          offenders.push(`${file}: contact fallback href changed`);
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: contact link still has an inline handler`);
+        if (category !== "Technical Support" && category !== "Teknik Destek")
+          offenders.push(`${file}: unknown contact category ${category}`);
+      }
+      if (pageTotal) pages.set(file, pageTotal);
+    }
+    expect(total).toBe(476);
+    expect(pages.size).toBe(476);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(categories.get("Technical Support")).toBe(469);
+    expect(categories.get("Teknik Destek")).toBe(7);
+    expect(categories.size).toBe(2);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).toContain("if (/^javascript:/i.test(href)) throw new Error");
+    expect(source).toContain("if(!a || e.defaultPrevented) return;");
+  });
+
   it("keeps the migrated inline script templates out of the generator", () => {
     const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
     expect(source).not.toContain("scrollRestoration");
@@ -324,6 +376,7 @@ describe("generated marketing site static script CSP", () => {
       const storageWrites: string[][] = [];
       const faqCalls: any[] = [];
       const closeCalls: string[] = [];
+      const contactCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -354,6 +407,7 @@ describe("generated marketing site static script CSP", () => {
               : null,
         },
         nxToggleFaq: (element: any) => faqCalls.push(element),
+        nxOpenContactModal: (category: string) => contactCalls.push(category),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -383,6 +437,7 @@ describe("generated marketing site static script CSP", () => {
         storageWrites,
         faqCalls,
         closeCalls,
+        contactCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -487,6 +542,32 @@ describe("generated marketing site static script CSP", () => {
     expect(close.closeCalls).toEqual(["auth", "contact"]);
     expect(close.faqCalls).toHaveLength(0);
     expect(close.storageWrites).toHaveLength(0);
+
+    const contact = runHead();
+    const contactListeners = contact.listeners.get("click") || [];
+    expect(contactListeners).toHaveLength(1);
+    let contactPrevented = 0;
+    const contactClick = (category: string) => {
+      const element = {
+        getAttribute: (name: string) => (name === "data-nx-contact-category" ? category : null),
+      };
+      const target = {
+        closest: (selector: string) => (selector === "[data-nx-contact-category]" ? element : null),
+      };
+      contactListeners[0]({
+        target,
+        preventDefault: () => {
+          contactPrevented++;
+        },
+      });
+    };
+    contactClick("Technical Support");
+    contactClick("Teknik Destek");
+    expect(contact.contactCalls).toEqual(["Technical Support", "Teknik Destek"]);
+    expect(contactPrevented).toBe(2);
+    contactClick("Unknown");
+    expect(contact.contactCalls).toEqual(["Technical Support", "Teknik Destek"]);
+    expect(contactPrevented).toBe(2);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {
