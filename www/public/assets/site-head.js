@@ -28,6 +28,11 @@
   // Preserve the link's href navigation; only remember the selected language.
   document.addEventListener("click", function (event) {
     var target = event.target;
+    var faq = target && target.closest ? target.closest(".faq-q") : null;
+    if (faq) {
+      nxToggleFaq(faq);
+      return;
+    }
     var link = target && target.closest ? target.closest(".lang-btn[href][lang]") : null;
     var lang = link && link.getAttribute("lang");
     if (!lang) return;

@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,940 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,941 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -296,6 +296,32 @@ coverage is claimed.
   EN/TR hero notes). The header audit again passed **340 measurements / 0 findings**. These
   browser A/B probes were local, not additional `web-deploy.yml` coverage.
 
+## FAQ handler CSP slice (2026-12-27)
+
+- The next slice removed **816 `nxToggleFaq(this)` attributes**: 12 FAQ buttons on each of
+  68 localized index pages. The existing `site-head.js` delegated listener calls
+  `nxToggleFaq(button)` directly and does not cancel native button behavior. Against the
+  `c70ead25` baseline, **476 HTML files changed and 206 did not**; normalizing only the FAQ
+  attribute and site-head hash produced **0 differences**, and the only non-HTML generated
+  change was `assets/site-head.js`. All 816 buttons retain their initial `aria-expanded`
+  state. The remaining debt is **14,552 handlers: 12,648 onclick + 1,428 onsubmit + 476
+  onchange**. A second build produced **0 differences across the 923-file manifest**.
+- Normal-CSP A/B covered EN, TR, AR and TA, opening and closing every one of the 12 FAQs
+  (**24 actions per language, 96 per side**). Sequences were identical, including answer
+  heights sampled after 500 ms so the 320 ms CSS transition had settled. Independent checks
+  confirmed that `open-i` opens only item i and `close-i` leaves none open, with matching
+  `aria-expanded`; there were **0 page, console or CSP errors**.
+- Strict EN produced an intentional security difference rather than identical behavior:
+  the baseline's inline handlers were blocked in all 24 actions, while the migrated
+  delegated listener passed all 24 and matched its normal-CSP sequence. Load violations fell
+  from **46 to 34** (12 removed FAQ attributes), interaction violations were **0 on both
+  sides**, and there were **0 new `script-src-elem` violations**. The remaining 34 load
+  violations belong to other handler families and remain disclosed.
+- The targeted run passed **5 files / 23 tests**, and the full suite passed **170 files /
+  2,941 tests**. Smoke passed with **0 notes**; full `verify-site` passed with the two known
+  EN/TR hero informational notes and **0 errors**. The header audit again passed **340
+  measurements / 0 findings**. These probes were local, not additional workflow coverage.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -349,7 +375,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2940/2940** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2941/2941** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

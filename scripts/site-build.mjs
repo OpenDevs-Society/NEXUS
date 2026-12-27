@@ -2605,7 +2605,7 @@ function renderFaq(c) {
   <div class="wrap">
     <div class="sec-head center rv nx-faq-head"><h2>${esc(c.faq.heading)}</h2></div>
     <div class="faq-list">
-      ${c.faq.items.map(([q, a]) => `<div class="faq-item rv"><button class="faq-q" aria-expanded="false" onclick="nxToggleFaq(this)"><span>${esc(q)}</span>${icon('arrow')}</button><div class="faq-a"><div class="faq-a-in"><p>${esc(a)}</p></div></div></div>`).join('\n      ')}
+      ${c.faq.items.map(([q, a]) => `<div class="faq-item rv"><button class="faq-q" aria-expanded="false"><span>${esc(q)}</span>${icon('arrow')}</button><div class="faq-a"><div class="faq-a-in"><p>${esc(a)}</p></div></div></div>`).join('\n      ')}
     </div>
   </div>
 </section>`;

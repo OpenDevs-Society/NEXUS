@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(15368);
+    expect(handlers).toBe(14552);
     expect(offenders).toEqual([]);
   });
 
@@ -208,6 +208,27 @@ describe("generated marketing site static script CSP", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("removes inline FAQ clicks while preserving every FAQ button", () => {
+    const counts = new Map<string, number>();
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      for (const match of html.matchAll(/<button\b[^>]*class="faq-q"[^>]*>/gi)) {
+        counts.set(file, (counts.get(file) || 0) + 1);
+        const tag = match[0];
+        if (!/\baria-expanded="false"/.test(tag))
+          offenders.push(`${file}: FAQ button lost its initial aria-expanded state`);
+        if (/\sonclick\s*=/i.test(tag)) offenders.push(`${file}: inline FAQ click remains`);
+      }
+      if (html.includes('onclick="nxToggleFaq')) offenders.push(`${file}: nxToggleFaq remains`);
+    }
+    expect(counts.size).toBe(68);
+    for (const count of counts.values()) expect(count).toBe(12);
+    expect([...counts.values()].reduce((total, count) => total + count, 0)).toBe(816);
+    expect(offenders).toEqual([]);
+  });
+
   it("keeps the migrated inline script templates out of the generator", () => {
     const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
     expect(source).not.toContain("scrollRestoration");
@@ -216,6 +237,7 @@ describe("generated marketing site static script CSP", () => {
     expect(source).not.toContain("<script>setTimeout(function(){location.replace");
     expect(source).not.toContain("var appUrl = 'nexus://auth'");
     expect(source).not.toContain('onclick="nxSetLang');
+    expect(source).not.toContain('onclick="nxToggleFaq');
   });
 
   it("preserves head theme, reload, hash scrolling, and language selection", () => {
@@ -232,6 +254,7 @@ describe("generated marketing site static script CSP", () => {
       const attributes = new Map<string, string>();
       const listeners = new Map<string, Array<(event?: any) => void>>();
       const storageWrites: string[][] = [];
+      const faqCalls: any[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -261,6 +284,7 @@ describe("generated marketing site static script CSP", () => {
                 }
               : null,
         },
+        nxToggleFaq: (element: any) => faqCalls.push(element),
         localStorage: {
           getItem: () => options.stored ?? null,
           setItem: (key: string, value: string) => storageWrites.push([key, value]),
@@ -284,6 +308,7 @@ describe("generated marketing site static script CSP", () => {
         attributes,
         listeners,
         storageWrites,
+        faqCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -336,6 +361,20 @@ describe("generated marketing site static script CSP", () => {
       },
     });
     expect(language.storageWrites).toHaveLength(1);
+    expect(prevented).toBe(false);
+
+    const faq = runHead();
+    const faqListeners = faq.listeners.get("click") || [];
+    expect(faqListeners).toHaveLength(1);
+    const button = { id: "faq-button" };
+    faqListeners[0]({
+      target: { closest: (selector: string) => (selector === ".faq-q" ? button : null) },
+      preventDefault: () => {
+        prevented = true;
+      },
+    });
+    expect(faq.faqCalls).toEqual([button]);
+    expect(faq.storageWrites).toHaveLength(0);
     expect(prevented).toBe(false);
   });
 
