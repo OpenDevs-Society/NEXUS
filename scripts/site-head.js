@@ -67,6 +67,10 @@
         nxToggleTheme();
         return;
       }
+      if (actionName === "open-auth") {
+        nxOpenAuthModal();
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {

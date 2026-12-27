@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(8840);
+    expect(handlers).toBe(8364);
     expect(offenders).toEqual([]);
   });
 
@@ -347,6 +347,53 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain("if(!a || e.defaultPrevented) return;");
   });
 
+  it("removes inline auth open handlers while preserving every auth button", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    let total = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (html.includes('onclick="nxOpenAuthModal()'))
+        offenders.push(`${file}: inline auth open handler remains`);
+      let pageTotal = 0;
+      for (const match of html.matchAll(/<button\b[^>]*id="nxNavAuthBtn"[^>]*>/gi)) {
+        total++;
+        pageTotal++;
+        const tag = match[0];
+        if (!/\bdata-nx-action="open-auth"/.test(tag))
+          offenders.push(`${file}: auth open action mapping missing`);
+        if (!/\baria-label="[^"]+"/.test(tag))
+          offenders.push(`${file}: auth accessible label changed`);
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: auth button still has an inline handler`);
+      }
+      if (pageTotal) pages.set(file, pageTotal);
+    }
+    expect(total).toBe(476);
+    expect(pages.size).toBe(476);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain('onclick="nxOpenAuthModal');
+    expect(source).toContain('data-nx-action="open-auth"');
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -481,6 +528,7 @@ describe("generated marketing site static script CSP", () => {
       const closeCalls: string[] = [];
       const contactCalls: string[] = [];
       const themeCalls: string[] = [];
+      const authOpenCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -513,6 +561,7 @@ describe("generated marketing site static script CSP", () => {
         nxToggleFaq: (element: any) => faqCalls.push(element),
         nxOpenContactModal: (category: string) => contactCalls.push(category),
         nxToggleTheme: () => themeCalls.push("toggle"),
+        nxOpenAuthModal: () => authOpenCalls.push("open"),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -544,6 +593,7 @@ describe("generated marketing site static script CSP", () => {
         closeCalls,
         contactCalls,
         themeCalls,
+        authOpenCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -699,6 +749,25 @@ describe("generated marketing site static script CSP", () => {
     themeClick("unknown");
     expect(theme.themeCalls).toEqual(["toggle"]);
     expect(themePrevented).toBe(false);
+
+    const authOpen = runHead();
+    const authListeners = authOpen.listeners.get("click") || [];
+    expect(authListeners).toHaveLength(1);
+    let authPrevented = false;
+    const authActionElement = {
+      getAttribute: (name: string) => (name === "data-nx-action" ? "open-auth" : null),
+    };
+    const authChild = {
+      closest: (selector: string) => (selector === "[data-nx-action]" ? authActionElement : null),
+    };
+    authListeners[0]({
+      target: authChild,
+      preventDefault: () => {
+        authPrevented = true;
+      },
+    });
+    expect(authOpen.authOpenCalls).toEqual(["open"]);
+    expect(authPrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,945 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,946 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -447,6 +447,43 @@ coverage is claimed.
   hashes, and generated comparison found no unexpected difference. Encoding checked **4,047
   files / 0 errors**; format, typecheck, layout, syntax and diff checks passed.
 - Runtime `onerror` and the remaining **8,840 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Auth-open handler CSP slice (2026-12-27)
+
+- The slice removed **476 `onclick="nxOpenAuthModal()"` attributes**, one on each regular
+  page, and replaced them with `data-nx-action="open-auth"`. The delegated head listener has
+  an explicit branch for this action, uses `closest()` for child clicks, does not call
+  `preventDefault()`, and lets unknown actions fall through. `nxOpenAuthModal()` is unchanged.
+- Baseline A/B covered logged-out EN `/`, TR `/tr/` and AF `/af/`, plus an EN fake logged-in
+  branch. The logged-in fixture deliberately seeds `nexusCurrentUser=probe@example.com` and
+  `nexusUserName=Probe User` after page load to avoid hosted auth/avatar traffic; external
+  HTTPS is fixture-routed. A real mouse click hit child `SPAN#nxNavAuthLabel.nx-nav-label`.
+  Normal baseline and migrated runs matched every initial/opened state in **4/4 scenarios**:
+  URL, modal/scroll lock, logged-out form, fake profile name/email/plan, account class and
+  aria labelling, with zero CSP/page/console errors. Strict baseline stayed blocked in **4/4**
+  with **22 load + 0 interaction violations per scenario**. Migrated strict opened **4/4** and
+  matched migrated normal state with **21 load + 0 interaction** each: totals fell **88 → 84**,
+  interaction stayed **0 → 0**, page errors stayed zero and migrated interaction console errors
+  were zero. Machine verification had empty failure arrays and intentional strict differences
+  in all four scenarios.
+- Generated comparison against `1923ed6a` covered **923/923 files**: **476 changed HTML / 206
+  unchanged HTML**, zero normalized differences, and only `assets/site-head.js` as a non-HTML
+  generated change; `site.js` remained byte-identical. It proved **476 old handlers removed /
+  476 actions present**, zero generated javascript: URLs and remaining debt of **8,364 handlers:
+  6,460 onclick + 1,428 onsubmit + 476 onchange**. A second build produced **0 differences
+  across the 923-file SHA-256 manifest**; contributors.json, sitemap.xml and cloud-config.js
+  were restored with matching hashes.
+- The targeted run passed **5 files / 28 tests**, and the full suite passed **170 files /
+  2,946 tests**. Smoke passed with **0 notes**. Full `verify-site` exited 0 with **15
+  informational notes / 0 errors**: 13 external GitHub API 403 notes and the two known EN/TR
+  hero notes. Header audit passed **340 measurements / 0 findings**. Both build logs recorded
+  an external GitHub 403 `/contributors` fallback warning; both builds exited 0, local files
+  were restored with matching hashes and generated comparison found no unexpected difference.
+  Encoding checked **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff checks
+  passed. SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within the **3072 KiB** budget.
+- Runtime `onerror` and the remaining **8,364 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)

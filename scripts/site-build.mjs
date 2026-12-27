@@ -2269,7 +2269,7 @@ function renderHeader(c, currentPath = '') {
           <div class="lang-empty" hidden></div>
         </div>
       </details>
-      <button class="nx-auth-btn" id="nxNavAuthBtn" onclick="nxOpenAuthModal()" aria-label="${isTr ? 'Giriş Yap veya Hesap' : tx('Sign In or Account')}">
+      <button class="nx-auth-btn" id="nxNavAuthBtn" data-nx-action="open-auth" aria-label="${isTr ? 'Giriş Yap veya Hesap' : tx('Sign In or Account')}">
         <span id="nxNavAuthAvatar"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0"/></svg></span>
         <span id="nxNavAuthLabel" class="nx-nav-label">${isTr ? 'Giriş Yap' : tx('Sign In')}</span>
       </button>
