@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **168 files / 2,931 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **169 files / 2,935 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -164,6 +164,25 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   protocol was not launched on the host. Smoke passed with **0 notes**. Full `verify-site`
   exited 0 with **16 informational notes / 0 errors**, all notes being external GitHub
   API 403 rate limiting. The full suite passed **168 files / 2,931 tests**.
+- Generated marketing site localized `nxUi` CSP: **476 inline scripts** moved to **68
+  per-language assets with 476 references and 67 unique bodies**. Inline scripts fell
+  from **952 to 476** (JSON-LD only), external scripts rose from **2,041 to 2,517**, and
+  the script policy and all 47,260 handlers remained unchanged.
+- Localized `nxUi` verification: the new guard passed **4/4 tests** and the targeted
+  script/style/translation run passed **17/17**. Against `d1f4ba63`, **476 HTML files
+  changed and 206 did not**; normalized differences and inline-versus-external body
+  differences were both **0**. A second build produced **0 differences across a 923-file
+  path/size/SHA-256 manifest**. Chromium A/B passed **8/8 identical scenarios and 8/8
+  correct localized transports with zero errors**. The first six scenarios used real
+  mouse actions, TA used DOM click because of the separate header finding below, and DE
+  covered hash scrolling without actions. Smoke passed with **0 notes**; full
+  `verify-site` passed with **2 informational notes / 0 errors** (EN/TR hero tabs absent).
+  The full suite passed **169 files / 2,935 tests**.
+- Separate pre-existing UI finding: on the TA desktop index at a 1280 px viewport, the
+  theme button begins at **x=1371.72** and the auth button ends at approximately
+  **x=1361.72**, outside the viewport. Baseline and migrated geometry are identical, so
+  this was not introduced by `nxUi` externalization. An all-language header overflow
+  audit and fix remain open rather than being hidden by the green CSP result.
 - A post-sync CSS whitespace normalization once left the SW stamp stale; `sw-version`
   correctly caught it. A fresh `node scripts/sync-www.mjs` after the last content edit
   restored the content hash and the full suite passed. The stamp is generated, never
@@ -226,7 +245,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 168 files / **2931/2931** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 169 files / **2935/2935** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

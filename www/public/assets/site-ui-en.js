@@ -1,0 +1,1 @@
+window.nxUi={};window.nxU=function(k){var d=window.nxUi;return (d&&d[k])||k};

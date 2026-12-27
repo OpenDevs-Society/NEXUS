@@ -30,7 +30,7 @@ const readPub = (path: string) => readFileSync(join(PUB, path), "utf8");
 const fileName = (path: string) => path.slice(PUB.length + 1).replaceAll("\\", "/");
 
 describe("generated marketing site static script CSP", () => {
-  it("externalizes 613 static scripts and leaves only the measured nxUi and JSON-LD debt", () => {
+  it("externalizes 1,089 static scripts and leaves only the measured JSON-LD debt", () => {
     expect(htmlFiles).toHaveLength(682);
     let inline = 0;
     let external = 0;
@@ -55,9 +55,9 @@ describe("generated marketing site static script CSP", () => {
       handlers += [...html.matchAll(/\s(on[a-zA-Z]+)\s*=\s*["']/g)].length;
     }
 
-    expect(inline).toBe(952);
-    expect(external).toBe(2041);
-    expect(nxUi).toBe(476);
+    expect(inline).toBe(476);
+    expect(external).toBe(2517);
+    expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
     expect(handlers).toBe(47260);
     expect(offenders).toEqual([]);
@@ -122,6 +122,7 @@ describe("generated marketing site static script CSP", () => {
   it("keeps the migrated inline script templates out of the generator", () => {
     const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
     expect(source).not.toContain("scrollRestoration");
+    expect(source).not.toContain("<script>window.nxUi=");
     expect(source).not.toContain("<script>location.replace(");
     expect(source).not.toContain("<script>setTimeout(function(){location.replace");
     expect(source).not.toContain("var appUrl = 'nexus://auth'");

@@ -2244,7 +2244,8 @@ function renderHeader(c, currentPath = '') {
     })
     .join('\n      ');
 
-  return `<script>window.nxUi=${clientUi()};window.nxU=function(k){var d=window.nxUi;return (d&&d[k])||k};</script><a class="skip" href="#main">${isTr ? 'İçeriğe geç' : tx('Skip to content')}</a>
+  const uiAsset = `site-ui-${c.lang}.js`;
+  return `<script src="${assetSrc(uiAsset)}"></script><a class="skip" href="#main">${isTr ? 'İçeriğe geç' : tx('Skip to content')}</a>
 <header class="hd">
   <div class="wrap">
     <a class="logo" href="${c.canonical}">${brand.logoSvg}<span>NEXUS</span></a>
@@ -3533,6 +3534,11 @@ window.NEXUS_CLOUD = {
     mkdirSync(langDir, { recursive: true });
     const c = content[lang];
     CUR_UI = uiFor(lang);
+    // clientUi() CUR_UI'ye bağlıdır; hash ve çıktı aynı dil iterasyonunda sabitlenir.
+    const uiAsset = `site-ui-${lang}.js`;
+    const uiBody = `window.nxUi=${clientUi()};window.nxU=function(k){var d=window.nxUi;return (d&&d[k])||k};`;
+    ASSET_BODIES[uiAsset] = () => uiBody;
+    writeFileSync(join(PUB, 'assets', uiAsset), uiBody, 'utf8');
 
     writeFileSync(join(langDir, 'index.html'), renderLanding(c, hasShots), 'utf8');
     writeFileSync(join(langDir, 'about.html'), renderAbout(c), 'utf8');
@@ -3577,6 +3583,7 @@ window.NEXUS_CLOUD = {
   console.log('✓ assets/site.js');
   console.log('✓ assets/site-boot.js');
   console.log('✓ assets/site-head.js · site-redirect.js · site-app-auth.js');
+  console.log(`✓ assets/site-ui-*.js (${SITE_LANGS.length} languages)`);
   console.log('✓ robots.txt & sitemap.xml & manifest.webmanifest & _headers');
   console.log('Ekran görüntüleri:', hasShots ? 'VAR (images/shots/)' : 'YOK');
 }
