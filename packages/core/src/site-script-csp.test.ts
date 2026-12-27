@@ -1,0 +1,355 @@
+import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const PUB = join(ROOT, "www", "public");
+const staticScripts = ["site-head.js", "site-redirect.js", "site-app-auth.js"] as const;
+
+function htmlFilesUnder(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return htmlFilesUnder(path);
+    return entry.name.endsWith(".html") ? [path] : [];
+  });
+}
+
+function scriptTags(html: string) {
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map((match) => ({
+    attrs: match[1],
+    body: match[2],
+    src: match[1].match(/\bsrc="([^"]+)"/i)?.[1] || "",
+  }));
+}
+
+const htmlFiles = htmlFilesUnder(PUB).sort();
+const readPub = (path: string) => readFileSync(join(PUB, path), "utf8");
+const fileName = (path: string) => path.slice(PUB.length + 1).replaceAll("\\", "/");
+
+describe("generated marketing site static script CSP", () => {
+  it("externalizes 613 static scripts and leaves only the measured nxUi and JSON-LD debt", () => {
+    expect(htmlFiles).toHaveLength(682);
+    let inline = 0;
+    let external = 0;
+    let nxUi = 0;
+    let jsonLd = 0;
+    let handlers = 0;
+    const offenders: string[] = [];
+
+    for (const path of htmlFiles) {
+      const html = readFileSync(path, "utf8");
+      const file = fileName(path);
+      for (const tag of scriptTags(html)) {
+        if (tag.src) {
+          external++;
+          continue;
+        }
+        inline++;
+        if (/\btype="application\/ld\+json"/i.test(tag.attrs)) jsonLd++;
+        else if (tag.body.includes("window.nxUi=")) nxUi++;
+        else offenders.push(`${file}: unexpected inline script`);
+      }
+      handlers += [...html.matchAll(/\s(on[a-zA-Z]+)\s*=\s*["']/g)].length;
+    }
+
+    expect(inline).toBe(952);
+    expect(external).toBe(2041);
+    expect(nxUi).toBe(476);
+    expect(jsonLd).toBe(476);
+    expect(handlers).toBe(47260);
+    expect(offenders).toEqual([]);
+  });
+
+  it("mirrors all three script sources and gives every new reference a current content hash", () => {
+    for (const name of staticScripts) {
+      expect(readPub(join("assets", name)), name).toBe(
+        readFileSync(join(ROOT, "scripts", name), "utf8"),
+      );
+    }
+
+    const expectedRefs = {
+      "site-head.js": 476,
+      "site-redirect.js": 136,
+      "site-app-auth.js": 1,
+    };
+    const actualRefs = Object.fromEntries(staticScripts.map((name) => [name, 0]));
+    const offenders: string[] = [];
+
+    for (const path of htmlFiles) {
+      const html = readFileSync(path, "utf8");
+      const file = fileName(path);
+      for (const tag of scriptTags(html)) {
+        const name = staticScripts.find((candidate) => tag.src.startsWith(`/assets/${candidate}?`));
+        if (!name) continue;
+        actualRefs[name]++;
+        const assetPath = join(PUB, "assets", name);
+        if (!existsSync(assetPath)) {
+          offenders.push(`${file}: missing ${name}`);
+          continue;
+        }
+        const expected = createHash("sha256")
+          .update(readFileSync(assetPath))
+          .digest("hex")
+          .slice(0, 10);
+        const url = new URL(tag.src, "https://nexus.local");
+        if (url.searchParams.get("v") !== expected) {
+          offenders.push(`${file}: stale ${name} hash ${tag.src} != ${expected}`);
+        }
+        if (tag.body) offenders.push(`${file}: external ${name} has an inline body`);
+        if (name === "site-redirect.js") {
+          const target = tag.attrs.match(/\bdata-nx-target="([^"]+)"/)?.[1] || "";
+          const delay = tag.attrs.match(/\bdata-nx-delay="([^"]+)"/)?.[1] || "";
+          if (!target) offenders.push(`${file}: redirect target missing`);
+          const expectedDelay = file.endsWith("light.html")
+            ? "0"
+            : file.endsWith("login.html")
+              ? "700"
+              : "";
+          if (delay !== expectedDelay) {
+            offenders.push(`${file}: redirect delay ${delay} != ${expectedDelay}`);
+          }
+        }
+      }
+    }
+
+    expect(actualRefs).toEqual(expectedRefs);
+    expect(offenders).toEqual([]);
+  });
+
+  it("keeps the migrated inline script templates out of the generator", () => {
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain("scrollRestoration");
+    expect(source).not.toContain("<script>location.replace(");
+    expect(source).not.toContain("<script>setTimeout(function(){location.replace");
+    expect(source).not.toContain("var appUrl = 'nexus://auth'");
+  });
+
+  it("preserves head theme, reload, and hash scrolling behavior", () => {
+    const runtime = readPub(join("assets", "site-head.js"));
+
+    function runHead(
+      options: {
+        stored?: string | null;
+        systemDark?: boolean;
+        navType?: string;
+        hash?: string;
+      } = {},
+    ) {
+      const attributes = new Map<string, string>();
+      const listeners = new Map<string, Array<() => void>>();
+      const replaceCalls: any[][] = [];
+      const scrollCalls: number[][] = [];
+      let scrollIntoView = 0;
+      const hash = options.hash || "";
+      const history = {
+        scrollRestoration: "auto",
+        replaceState: (...args: any[]) => {
+          replaceCalls.push(args);
+        },
+      };
+      const context: Record<string, any> = {
+        document: {
+          documentElement: {
+            setAttribute: (name: string, value: string) => attributes.set(name, value),
+          },
+          addEventListener: (type: string, callback: () => void) => {
+            const callbacks = listeners.get(type) || [];
+            callbacks.push(callback);
+            listeners.set(type, callbacks);
+          },
+          getElementById: (id: string) =>
+            id === hash.slice(1)
+              ? {
+                  scrollIntoView: () => {
+                    scrollIntoView++;
+                  },
+                }
+              : null,
+        },
+        localStorage: { getItem: () => options.stored ?? null },
+        window: {
+          matchMedia: (query: string) => ({
+            matches: !!options.systemDark && query.includes("dark"),
+          }),
+        },
+        history,
+        performance: {
+          getEntriesByType: () => [{ type: options.navType || "navigate" }],
+        },
+        location: { hash, pathname: "/about", search: "" },
+        scrollTo: (...args: number[]) => {
+          scrollCalls.push(args);
+        },
+      };
+      runInNewContext(runtime, context);
+      return {
+        attributes,
+        listeners,
+        replaceCalls,
+        scrollCalls,
+        history,
+        scrollIntoView: () => scrollIntoView,
+      };
+    }
+
+    const stored = runHead({ stored: "dark" });
+    expect(stored.attributes.get("data-theme")).toBe("dark");
+    expect(stored.history.scrollRestoration).toBe("manual");
+    expect(runHead({ stored: "invalid", systemDark: true }).attributes.get("data-theme")).toBe(
+      "dark",
+    );
+    expect(runHead({ stored: "light", systemDark: true }).attributes.get("data-theme")).toBe(
+      "light",
+    );
+
+    const reload = runHead({ navType: "reload", hash: "#downloads" });
+    expect(reload.replaceCalls).toEqual([[null, "", "/about"]]);
+    expect(reload.scrollCalls).toEqual([[0, 0]]);
+    expect(reload.listeners.get("DOMContentLoaded") || []).toHaveLength(0);
+
+    const anchor = runHead({ hash: "#downloads" });
+    expect(anchor.scrollIntoView()).toBe(0);
+    const callbacks = anchor.listeners.get("DOMContentLoaded") || [];
+    expect(callbacks).toHaveLength(1);
+    callbacks[0]();
+    expect(anchor.scrollIntoView()).toBe(1);
+  });
+
+  it("preserves immediate and 700 ms redirects with a captured target", () => {
+    const runtime = readPub(join("assets", "site-redirect.js"));
+
+    function runRedirect(target: string | null, delay: string) {
+      const replacements: string[] = [];
+      const timers: Array<{ callback: () => void; ms: number }> = [];
+      const attributes: Record<string, string | null> = {
+        "data-nx-target": target,
+        "data-nx-delay": delay,
+      };
+      const context: Record<string, any> = {
+        document: {
+          currentScript: { getAttribute: (name: string) => attributes[name] ?? null },
+        },
+        location: { replace: (value: string) => replacements.push(value) },
+        setTimeout: (callback: () => void, ms: number) => {
+          timers.push({ callback, ms });
+          return 1;
+        },
+      };
+      runInNewContext(runtime, context);
+      return { replacements, timers, context };
+    }
+
+    const immediate = runRedirect("/tr/", "0");
+    expect(immediate.replacements).toEqual(["/tr/"]);
+    expect(immediate.timers).toHaveLength(0);
+
+    const delayed = runRedirect("/de/#downloads", "700");
+    expect(delayed.replacements).toEqual([]);
+    expect(delayed.timers).toHaveLength(1);
+    expect(delayed.timers[0].ms).toBe(700);
+    delayed.context.document.currentScript = null;
+    delayed.timers[0].callback();
+    expect(delayed.replacements).toEqual(["/de/#downloads"]);
+
+    const missing = runRedirect(null, "0");
+    expect(missing.replacements).toEqual([]);
+    expect(missing.timers).toHaveLength(0);
+  });
+
+  it("preserves app-auth token transfer, history cleanup, and failure rendering", () => {
+    const runtime = readPub(join("assets", "site-app-auth.js"));
+
+    function runAppAuth(options: { language: string; hash?: string; search?: string }) {
+      const elements = new Map<string, any>();
+      const document: Record<string, any> = {
+        documentElement: { lang: "" },
+        title: "",
+        getElementById: (id: string) => {
+          if (!elements.has(id)) {
+            const classes = new Set(id === "ok" || id === "fail" ? ["hidden"] : []);
+            const element: Record<string, any> = {
+              textContent: "",
+              href: "",
+              classes,
+              classList: {
+                remove: (name: string) => classes.delete(name),
+                add: (name: string) => classes.add(name),
+              },
+            };
+            element.setAttribute = (name: string, value: string) => {
+              element[name] = value;
+            };
+            elements.set(id, element);
+          }
+          return elements.get(id);
+        },
+      };
+      const historyCalls: any[][] = [];
+      const timers: Array<{ callback: () => void; ms: number }> = [];
+      const location = {
+        hash: options.hash || "",
+        search: options.search || "",
+        pathname: "/app-auth.html",
+        href: "",
+      };
+      const context: Record<string, any> = {
+        document,
+        navigator: { language: options.language },
+        location,
+        history: {
+          replaceState: (...args: any[]) => {
+            historyCalls.push(args);
+          },
+        },
+        URLSearchParams,
+        setTimeout: (callback: () => void, ms: number) => {
+          timers.push({ callback, ms });
+          return 1;
+        },
+      };
+      document.getElementById("ok");
+      document.getElementById("fail");
+      runInNewContext(runtime, context);
+      return { document, elements, location, historyCalls, timers };
+    }
+
+    const raw = "access_token=fake-access&refresh_token=fake-refresh&expires_in=3600";
+    const success = runAppAuth({ language: "tr-TR", hash: `#${raw}` });
+    const appUrl = `nexus://auth#${raw}`;
+    expect(success.document.documentElement.lang).toBe("tr");
+    expect(success.document.title).toBe("NEXUS — Giriş tamamlandı");
+    expect(success.elements.get("ok").classes.has("hidden")).toBe(false);
+    expect(success.elements.get("fail").classes.has("hidden")).toBe(true);
+    expect(success.elements.get("open-app").href).toBe(appUrl);
+    expect(success.elements.get("download-link").href).toBe("/tr/#downloads");
+    expect(success.historyCalls).toEqual([[null, "", "/app-auth.html"]]);
+    expect(success.timers).toHaveLength(1);
+    expect(success.timers[0].ms).toBe(450);
+    success.timers[0].callback();
+    expect(success.location.href).toBe(appUrl);
+
+    const query = runAppAuth({
+      language: "en-US",
+      search: "?access_token=query-access&refresh_token=query-refresh",
+    });
+    expect(query.document.documentElement.lang).toBe("en");
+    expect(query.elements.get("open-app").href).toBe(
+      "nexus://auth#access_token=query-access&refresh_token=query-refresh",
+    );
+    expect(query.elements.get("download-link").href).toBe("/#downloads");
+
+    const failure = runAppAuth({
+      language: "en-US",
+      hash: "#error=access_denied&error_description=Expired%20link",
+    });
+    expect(failure.document.title).toBe("NEXUS — Sign-in failed");
+    expect(failure.elements.get("ok").classes.has("hidden")).toBe(true);
+    expect(failure.elements.get("fail").classes.has("hidden")).toBe(false);
+    expect(failure.elements.get("fail-text").textContent).toBe("Expired link");
+    expect(failure.historyCalls).toEqual([[null, "", "/app-auth.html"]]);
+    expect(failure.timers).toHaveLength(0);
+  });
+});

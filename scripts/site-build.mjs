@@ -251,6 +251,9 @@ const CSS = readFileSync(join(ROOT, 'scripts', 'site-styles.css'), 'utf8');
 const NOT_FOUND_CSS = readFileSync(join(ROOT, 'scripts', 'site-404.css'), 'utf8');
 const SIGN_IN_CSS = readFileSync(join(ROOT, 'scripts', 'site-login.css'), 'utf8');
 const APP_AUTH_CSS = readFileSync(join(ROOT, 'scripts', 'site-app-auth.css'), 'utf8');
+const HEAD_JS = readFileSync(join(ROOT, 'scripts', 'site-head.js'), 'utf8');
+const REDIRECT_JS = readFileSync(join(ROOT, 'scripts', 'site-redirect.js'), 'utf8');
+const APP_AUTH_JS = readFileSync(join(ROOT, 'scripts', 'site-app-auth.js'), 'utf8');
 
 // ---------- Sayfa Davranış Betiği (site.js) ----------
 function pageJs() {
@@ -2958,32 +2961,7 @@ function baseHead(c, path, opts = {}) {
   ).join('\n');
   const xDefault = `<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${r.routes.en}"/>`;
   return `<meta charset="utf-8"/>
-<script>
-(function(){
-  try{
-    var d='light',t=null;
-    try{t=localStorage.getItem('nx-site-theme')}catch(e){}
-    if(t==='dark'||t==='light') d=t;
-    else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches) d='dark';
-    document.documentElement.setAttribute('data-theme',d);
-  }catch(e){}
-  try{
-    if('scrollRestoration' in history) history.scrollRestoration='manual';
-    var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-    var reload=nav&&nav.type==='reload';
-    if(reload){
-      if(location.hash) history.replaceState(null,'',location.pathname+location.search);
-      scrollTo(0,0);
-    }else if(location.hash){
-      document.addEventListener('DOMContentLoaded',function(){
-        var id=location.hash.slice(1);
-        var el=id&&document.getElementById(id);
-        if(el) el.scrollIntoView();
-      });
-    }
-  }catch(e){}
-})();
-</script>
+<script src="${assetSrc('site-head.js')}"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>${esc(opts.title || c.title)}</title>
 <meta name="description" content="${esc(opts.description || c.description)}"/>
@@ -3059,6 +3037,9 @@ function landingSchema(c) {
 const ASSET_SRC = {};
 const ASSET_BODIES = {
   'site-boot.js': () => bootJs(SITE_LANGS),
+  'site-head.js': () => HEAD_JS,
+  'site-redirect.js': () => REDIRECT_JS,
+  'site-app-auth.js': () => APP_AUTH_JS,
   'site.js': () => pageJs(),
   'site.css': () => CSS,
   'site-404.css': () => NOT_FOUND_CSS,
@@ -3282,7 +3263,7 @@ function renderNotFound(c) {
 
 function renderLightRedirect(tr) {
   const target = tr ? '/tr/' : '/';
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><meta http-equiv="refresh" content="0;url=${target}"/><script>location.replace('${target}');</script></head><body></body></html>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><meta http-equiv="refresh" content="0;url=${target}"/><script src="${assetSrc('site-redirect.js')}" data-nx-target="${target}" data-nx-delay="0"></script></head><body></body></html>`;
 }
 
 /* Giriş kısa yolu tanıtım sitesinin indirme bölümüne gider. Ayrı bir tarayıcı
@@ -3311,7 +3292,7 @@ function renderSignInRedirect(tr, lang = (tr ? 'tr' : 'en')) {
     <p>${t.p}</p>
     <a class="btn" href="${home}">${t.link}</a>
   </main>
-  <script>setTimeout(function(){location.replace(${JSON.stringify(home)});},700);</script>
+  <script src="${assetSrc('site-redirect.js')}" data-nx-target="${home}" data-nx-delay="700"></script>
 </body></html>`;
 }
 
@@ -3367,72 +3348,7 @@ function renderAppAuth() {
       <span id="sec-note">Güvenli yönlendirme · Giriş bilgisi tarayıcı geçmişine kaydedilmez</span>
     </div>
   </main>
-  <script>
-    (function () {
-      var tr = /^tr\\b/i.test(navigator.language || '');
-      document.documentElement.lang = tr ? 'tr' : 'en';
-      function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
-      function show(id) { var el = document.getElementById(id); if (el) el.classList.remove('hidden'); }
-      set('sec-note', tr ? 'Güvenli yönlendirme · Giriş bilgisi tarayıcı geçmişine kaydedilmez' : 'Secure redirect · Sign-in data is never stored in browser history');
-      set('ok-s1', 'Google'); set('ok-s2', tr ? 'Aktarım' : 'Transfer'); set('ok-s3', tr ? 'Uygulama' : 'App');
-      set('fl-s1', 'Google'); set('fl-s2', tr ? 'Aktarım' : 'Transfer'); set('fl-s3', tr ? 'Uygulama' : 'App');
-
-      var hash = location.hash && location.hash.length > 1 ? location.hash.slice(1) : '';
-      var query = location.search && location.search.length > 1 ? location.search.slice(1) : '';
-      var raw = hash || query;
-      var params = new URLSearchParams(raw);
-      var hasToken = !!(params.get('access_token') && params.get('refresh_token'));
-      var error = params.get('error') || '';
-      var appUrl = 'nexus://auth' + (raw ? '#' + raw : '');
-
-      // Belirteçleri tarayıcı geçmişinde bırakma; adres çubuğu temiz kalsın.
-      try { history.replaceState(null, '', location.pathname); } catch (e) {}
-
-      if (hasToken) {
-        show('ok');
-        if (tr) {
-          document.title = 'NEXUS — Giriş tamamlandı';
-          set('ok-title', 'Giriş tamamlandı');
-          set('ok-text', 'NEXUS uygulaması açılıyor. Açılmazsa aşağıdaki düğmeye dokun.');
-          set('open-app', 'NEXUS’u aç');
-          set('no-app', 'Uygulama yüklü değil mi?');
-          set('download-link', 'Android sürümünü indir');
-          document.getElementById('download-link').href = '/tr/#downloads';
-        } else {
-          document.title = 'NEXUS — Signed in';
-          set('ok-title', 'Signed in');
-          set('ok-text', 'Opening the NEXUS app. If it does not open, tap the button below.');
-          set('open-app', 'Open NEXUS');
-          set('no-app', 'App not installed?');
-          set('download-link', 'Download the Android version');
-          document.getElementById('download-link').href = '/#downloads';
-        }
-        var open = document.getElementById('open-app');
-        if (open) open.setAttribute('href', appUrl);
-        // Özel şemayı kendiliğinden açmayı dene; tarayıcı engellerse düğme hazır.
-        setTimeout(function () { try { location.href = appUrl; } catch (e) {} }, 450);
-        return;
-      }
-
-      show('fail');
-      if (tr) {
-        document.title = 'NEXUS — Giriş tamamlanamadı';
-        set('fail-title', 'Giriş tamamlanamadı');
-        set('fail-text', 'Bağlantının süresi dolmuş olabilir. NEXUS’a dönüp yeniden dene.');
-        set('back-app', 'NEXUS’a dön');
-      } else {
-        document.title = 'NEXUS — Sign-in failed';
-        set('fail-title', 'Sign-in failed');
-        set('fail-text', 'The link may have expired. Go back to NEXUS and try again.');
-        set('back-app', 'Return to NEXUS');
-      }
-      if (error) {
-        var desc = params.get('error_description') || error;
-        desc = desc.replace(/\\+/g, ' ');
-        set('fail-text', desc);
-      }
-    })();
-  </script>
+  <script src="${assetSrc('site-app-auth.js')}"></script>
 </body>
 </html>`;
 }
@@ -3595,7 +3511,7 @@ function build() {
   writeFileSync(join(PUB, 'assets', 'site.js'), pageJs(), 'utf8');
   writeFileSync(join(PUB, 'assets', 'contributors.json'), CONTRIBUTORS_JSON, 'utf8');
   writeFileSync(join(PUB, 'assets', 'site-boot.js'), bootJs(SITE_LANGS), 'utf8');
-  for (const name of ['site.css', 'site-404.css', 'site-login.css', 'site-app-auth.css']) {
+  for (const name of ['site.css', 'site-404.css', 'site-login.css', 'site-app-auth.css', 'site-head.js', 'site-redirect.js', 'site-app-auth.js']) {
     writeFileSync(join(PUB, 'assets', name), ASSET_BODIES[name](), 'utf8');
   }
   // Anahtar takipteki derleme çıktısına geri dönmesin: bu dosya .gitignore'da.
@@ -3660,6 +3576,7 @@ window.NEXUS_CLOUD = {
   console.log('✓ app-auth.html');
   console.log('✓ assets/site.js');
   console.log('✓ assets/site-boot.js');
+  console.log('✓ assets/site-head.js · site-redirect.js · site-app-auth.js');
   console.log('✓ robots.txt & sitemap.xml & manifest.webmanifest & _headers');
   console.log('Ekran görüntüleri:', hasShots ? 'VAR (images/shots/)' : 'YOK');
 }

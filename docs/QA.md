@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **167 files / 2,925 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **168 files / 2,931 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -148,6 +148,22 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   `Windows · Linux · Android` to the source-truth `Windows · macOS · Linux · Android`
   when the required build refreshed stale tracked HTML. This was present between
   tracked HEAD and a fresh HEAD build, not introduced by the style migration.
+- Generated marketing site static script CSP: **613 executable inline scripts** moved to
+  three hashed assets (`site-head.js`, `site-redirect.js`, `site-app-auth.js`). Inline
+  scripts fell from **1,565 to 952** and external scripts rose from **1,428 to 2,041**.
+  The script policy is deliberately unchanged: 476 `nxUi` scripts, 476 JSON-LD blocks,
+  **47,260 static inline handlers**, and one runtime `onerror` string in `site.js` remain
+  for separate slices.
+- Static-script verification: the new permanent guard passed **6/6 tests** (10/10 with
+  the style guard). Against the `7b82a3e7` baseline, **613 HTML files changed and 69 did
+  not**; after normalizing only the migrated script tags there were **0 differences**.
+  A rebuild produced **0 differences across an 855-file path/size/SHA-256 manifest**.
+  The final network-isolated, reduced-motion Chromium A/B was **13/13 identical with zero
+  page, CSP, or local-request errors**. Five redirect and three app-auth scenarios also
+  passed with a test-server-only strict `script-src 'self'`; the app-auth external
+  protocol was not launched on the host. Smoke passed with **0 notes**. Full `verify-site`
+  exited 0 with **16 informational notes / 0 errors**, all notes being external GitHub
+  API 403 rate limiting. The full suite passed **168 files / 2,931 tests**.
 - A post-sync CSS whitespace normalization once left the SW stamp stale; `sw-version`
   correctly caught it. A fresh `node scripts/sync-www.mjs` after the last content edit
   restored the content hash and the full suite passed. The stamp is generated, never
@@ -210,7 +226,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 167 files / **2925/2925** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 168 files / **2931/2931** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |
