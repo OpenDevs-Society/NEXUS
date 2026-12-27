@@ -107,6 +107,26 @@
         nxOpenContactModal(actionControl.getAttribute("data-nx-contact-value"));
         return;
       }
+      if (actionName === "google-login") {
+        nxGoogleLogin();
+        return;
+      }
+      if (actionName === "edit-profile-name") {
+        nxEditProfileName();
+        return;
+      }
+      if (actionName === "send-password-reset") {
+        nxSendPasswordReset();
+        return;
+      }
+      if (actionName === "change-email") {
+        nxChangeEmailPrompt();
+        return;
+      }
+      if (actionName === "sign-out") {
+        nxSignOut();
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {

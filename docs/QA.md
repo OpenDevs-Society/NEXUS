@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,952 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,953 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -700,6 +700,46 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   errors**; format, typecheck, layout, syntax and diff checks passed. SHELL remained **144 files /
   3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
 - Runtime `onerror` and the remaining **5,712 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Account action handler CSP slice (2026-12-27)
+
+- The slice removed **2,380 inline handlers** across all **476 regular pages**: 476 each of
+  `nxGoogleLogin()`, `nxEditProfileName()`, `nxSendPasswordReset()`, `nxChangeEmailPrompt()` and
+  `nxSignOut()`. The controls now use `data-nx-action` values `google-login`, `edit-profile-name`,
+  `send-password-reset`, `change-email` and `sign-out`; explicit delegated branches call the existing
+  global functions and return. Existing `closest()` child targeting, native button behavior and
+  unknown-action fallthrough are preserved, with no listener-level `preventDefault()`.
+- Normal baseline A/B covered logged-out EN Google and a fake logged-in TR profile with fixture-routed
+  external HTTPS; no real backend was contacted. Avatar synchronization was isolated with
+  `window.nxAvatarSaving = true`. Google produced a real child `SPAN` hit and exactly one fixture
+  `/auth/v1/authorize?provider=google` GET with canonical `redirect_to`. Edit-name and change-email
+  prompts retained their localized text, prefill/empty-input and cancel-without-confirm behavior;
+  change-email produced zero `PUT /auth/v1/user`. Password reset produced exactly one fixture
+  `/auth/v1/recover` POST with the fake email and canonical `redirect_to`, then the localized alert.
+  Sign-out was tested last and cleared all four session keys, restored logged-out navigation and closed
+  the modal. Each row origin was derived from `initial.url`; encoded origin was canonicalized before raw
+  origin. Normal baseline and migrated behavior matched in both scenarios.
+- Strict baseline intentionally blocked the inline account actions. Migrated strict matched migrated
+  normal in both scenarios, with **12 → 7 load violations per scenario**, totals **24 → 14**, and
+  interaction **0 → 0**. There were zero page errors and zero migrated interaction console errors.
+  Machine verification passed with empty failure arrays and both intentional strict differences
+  disclosed.
+- Generated comparison against `2df8dca9` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, only `assets/site-head.js` as non-HTML change, byte-identical `site.js`,
+  head hash `41677a0898`, zero javascript: URLs and **2,380 old handlers → 2,380 actions**. Each family
+  removed 476 old handlers and created 476 actions. Remaining debt is **3,332 handlers: 1,428 onclick +
+  1,428 onsubmit + 476 onchange** in seven unique bodies. A second build produced **0 differences across
+  the 923-file SHA-256 manifest**; contributors.json, sitemap.xml and cloud-config.js were restored with
+  matching hashes.
+- The targeted run passed **5 files / 35 tests**, and the full suite passed **170 files / 2,953 tests in
+  44.35 seconds**. Header audit passed **340 measurements / 0 findings**. Smoke passed with **0 notes**.
+  Full `verify-site` exited 0 with **2 informational notes / 0 errors**, only the known EN/TR hero notes;
+  neither build log contained a GitHub 403 warning. Encoding checked **4,047 files / 0 errors**; format,
+  typecheck, layout, syntax and diff checks passed. SHELL remained **144 files / 3,080,293 bytes /
+  3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **3,332 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)

@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(5712);
+    expect(handlers).toBe(3332);
     expect(offenders).toEqual([]);
   });
 
@@ -728,6 +728,83 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain('data-nx-contact-value="${esc(contactCategory)}"');
   });
 
+  it("removes inline account actions while preserving every account control", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const actions = [
+      { action: "google-login", oldHandler: "nxGoogleLogin()", className: "nx-google-btn" },
+      {
+        action: "edit-profile-name",
+        oldHandler: "nxEditProfileName()",
+        className: "nx-edit-name-btn",
+      },
+      {
+        action: "send-password-reset",
+        oldHandler: "nxSendPasswordReset()",
+        className: "nx-account-item",
+      },
+      { action: "change-email", oldHandler: "nxChangeEmailPrompt()", className: "nx-account-item" },
+      {
+        action: "sign-out",
+        oldHandler: "nxSignOut()",
+        className: "nx-account-item nx-account-signout",
+      },
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const expectedKeys = new Set(
+      [...expectedPages].flatMap((file) => actions.map((item) => `${file}:${item.action}`)),
+    );
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      for (const item of actions) {
+        if (html.includes(`onclick="${item.oldHandler}"`))
+          offenders.push(`${file}: inline ${item.action} handler remains`);
+        const tags = [
+          ...html.matchAll(
+            new RegExp(`<button\\b[^>]*\\bdata-nx-action="${item.action}"[^>]*>`, "gi"),
+          ),
+        ];
+        if (tags.length) pages.set(`${file}:${item.action}`, tags.length);
+        for (const match of tags) {
+          const tag = match[0];
+          if (/\son[a-zA-Z]+\s*=/i.test(tag))
+            offenders.push(`${file}: ${item.action} still has an inline handler`);
+          if (!/\btype="button"/.test(tag) || !tag.includes(`class="${item.className}"`))
+            offenders.push(`${file}: ${item.action} native type/class changed`);
+          if (
+            item.action === "edit-profile-name" &&
+            (!/\btitle="[^"]+"/.test(tag) || !/\baria-label="[^"]+"/.test(tag))
+          )
+            offenders.push(`${file}: edit-name accessible labels changed`);
+        }
+      }
+    }
+    expect(expectedKeys.size).toBe(2380);
+    expect(pages.size).toBe(2380);
+    expect([...pages.keys()].sort()).toEqual([...expectedKeys].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    for (const item of actions) {
+      expect(source).not.toContain(`onclick="${item.oldHandler}"`);
+      expect(source).toContain(`data-nx-action="${item.action}"`);
+    }
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -870,6 +947,7 @@ describe("generated marketing site static script CSP", () => {
       const billingActionCalls: string[] = [];
       const setBillingCalls: string[] = [];
       const checkoutCalls: any[] = [];
+      const accountActionCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -910,6 +988,11 @@ describe("generated marketing site static script CSP", () => {
         nxLoadBilling: (action: string) => billingActionCalls.push(action),
         nxSetBilling: (period: string) => setBillingCalls.push(period),
         nxOpenCheckout: (event: any) => checkoutCalls.push(event),
+        nxGoogleLogin: () => accountActionCalls.push("google-login"),
+        nxEditProfileName: () => accountActionCalls.push("edit-profile-name"),
+        nxSendPasswordReset: () => accountActionCalls.push("send-password-reset"),
+        nxChangeEmailPrompt: () => accountActionCalls.push("change-email"),
+        nxSignOut: () => accountActionCalls.push("sign-out"),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -949,6 +1032,7 @@ describe("generated marketing site static script CSP", () => {
         billingActionCalls,
         setBillingCalls,
         checkoutCalls,
+        accountActionCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -1290,6 +1374,38 @@ describe("generated marketing site static script CSP", () => {
     expect(pricing.setBillingCalls).toEqual(["monthly", "yearly"]);
     expect(pricing.checkoutCalls).toEqual([checkoutEvent]);
     expect(pricingPrevented).toBe(false);
+
+    const account = runHead();
+    const accountListeners = account.listeners.get("click") || [];
+    expect(accountListeners).toHaveLength(1);
+    let accountPrevented = false;
+    const accountClick = (action: string) => {
+      const element = {
+        getAttribute: (name: string) => (name === "data-nx-action" ? action : null),
+      };
+      const child = {
+        closest: (selector: string) => (selector === "[data-nx-action]" ? element : null),
+      };
+      accountListeners[0]({
+        target: child,
+        preventDefault: () => {
+          accountPrevented = true;
+        },
+      });
+    };
+    const accountActions = [
+      "google-login",
+      "edit-profile-name",
+      "send-password-reset",
+      "change-email",
+      "sign-out",
+    ];
+    for (const action of accountActions) accountClick(action);
+    expect(account.accountActionCalls).toEqual(accountActions);
+    expect(accountPrevented).toBe(false);
+    accountClick("unknown");
+    expect(account.accountActionCalls).toEqual(accountActions);
+    expect(accountPrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {
