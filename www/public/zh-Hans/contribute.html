@@ -2,7 +2,7 @@
 <html lang="zh-Hans" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Contribute to NEXUS — NEXUS</title>
 <meta name="description" content="Contribute to NEXUS — NEXUS"/>
@@ -210,7 +210,7 @@
       <p id="nxContactSubtitle">如有技术咨询、设备连接器或其他问题，欢迎联系我们。</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="发送中…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="发送中…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">你的姓名</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -260,7 +260,7 @@
         <h3 id="nxAuthTitle">欢迎回来</h3>
         <p id="nxAuthSubtitle">登录以管理你的智能家居。</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">邮箱地址</label>
@@ -301,7 +301,7 @@
         <p id="nxRecoverySubtitle">为你的账户设置新密码。</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">新密码</label>

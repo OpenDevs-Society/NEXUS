@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>واپسی اور منسوخی کی پالیسی — NEXUS</title>
 <meta name="description" content="یہ پالیسی NEXUS+ سبسکرپشن کے لیے آزمائش، منسوخی اور رقم کی واپسی کی شرائط بیان کرتی ہے۔ آپ کے قانونی صارفی حقوق متاثر نہیں ہوتے۔ — NEXUS"/>
@@ -215,7 +215,7 @@
       <p id="nxContactSubtitle">تکنیکی استفسارات، ڈیوائس کنیکٹرز اور سوالات کے لیے رابطہ کریں۔</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="بھیجا جا رہا ہے…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="بھیجا جا رہا ہے…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">آپ کا نام</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -265,7 +265,7 @@
         <h3 id="nxAuthTitle">خوش آمدید</h3>
         <p id="nxAuthSubtitle">اپنے اسمارٹ ہوم کا نظم کرنے کے لیے سائن اِن کریں۔</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">ای میل پتہ</label>
@@ -306,7 +306,7 @@
         <p id="nxRecoverySubtitle">اپنے اکاؤنٹ کے لیے نیا پاس ورڈ منتخب کریں۔</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">نیا پاس ورڈ</label>

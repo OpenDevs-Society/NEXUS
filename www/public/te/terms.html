@@ -2,7 +2,7 @@
 <html lang="te" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>సేవా నిబంధనలు — NEXUS</title>
 <meta name="description" content="NEXUS యాప్‌ను మరియు సంబంధిత సేవలను (“సేవలు”) డౌన్‌లోడ్ చేయడం, ఇన్‌స్టాల్ చేయడం లేదా ఉపయోగించడం ద్వారా మీరు ఈ నిబంధనలను అంగీకరిస్తున్నారు. సేవలను NEXUS అందిస్తుంది. సంప్రదింపు: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -230,7 +230,7 @@
       <p id="nxContactSubtitle">సాంకేతిక విచారణలు, పరికర కనెక్టర్లు మరియు ప్రశ్నల కోసం మమ్మల్ని సంప్రదించండి.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="పంపుతోంది…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="పంపుతోంది…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">మీ పేరు</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -280,7 +280,7 @@
         <h3 id="nxAuthTitle">తిరిగి స్వాగతం</h3>
         <p id="nxAuthSubtitle">మీ స్మార్ట్ హోమ్‌ను నిర్వహించడానికి సైన్ ఇన్ చేయండి.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">ఈమెయిల్ చిరునామా</label>
@@ -321,7 +321,7 @@
         <p id="nxRecoverySubtitle">మీ ఖాతాకు కొత్త పాస్‌వర్డ్‌ను ఎంచుకోండి.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">కొత్త పాస్‌వర్డ్</label>

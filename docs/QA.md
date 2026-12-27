@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,955 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,956 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -835,6 +835,53 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   source and generated files.
 - The remaining **1,428 onsubmit handlers** and external hardware/hosted/human-review items are still
   open. This slice is not a whole-project completion claim.
+
+## Submit handler CSP slice (2026-12-27)
+
+- The slice removed the final **1,428 static inline handlers** across all **476 regular pages**:
+  476 `onsubmit="nxSubmitAuth(event)"`, 476 `onsubmit="nxSubmitContact(event)"` and 476
+  `onsubmit="nxSubmitRecovery(event)"`. The same forms now use `data-nx-submit="auth"`,
+  `"contact"` and `"recovery"`. One bubble-phase document submit listener accepts only `FORM`
+  targets with a known marker and passes the identical event object to the existing global.
+  Unknown markers, unrelated forms and non-FORM targets are ignored. The listener itself adds no
+  `preventDefault()`; the existing `nxSubmit*` functions retain their own cancellation and logic,
+  and `site.js` remains byte-identical.
+- Normal baseline A/B used real `requestSubmit()` with fixture-routed HTTPS; no real backend was
+  contacted. Contact covered native required-field validation, one support-ticket POST and the
+  success DOM; auth covered one token POST, the follow-up avatar-state GET, session and profile
+  views; recovery covered a mismatch alert with zero requests, then one PUT, follow-up GET, session
+  and success dialog. An unrelated form emitted no request. A document observer recorded the event
+  after the migrated listener, and a window bubble observer recorded `defaultPrevented` before a
+  safety-only navigation prevention. Normal baseline/migrated comparisons passed in **3/3
+  scenarios** after removing only the intentional form attributes and sorting independent async
+  requests; per-phase method, body and count assertions remained mandatory.
+- Strict baseline intentionally blocked the static inline handlers at parse/load: **3 load
+  violations per scenario, 9 total**, with `defaultPrevented=false`, no submit requests and no
+  success DOM changes. Static handlers blocked at parse do not emit a new interaction-phase
+  violation, so interaction totals were **0 → 0**; the blocked behavior was proven by observations,
+  requests and DOM rather than inferred from violation counts. Migrated strict matched migrated
+  normal in **3/3 scenarios** and reduced load violations **9 → 0**, with zero CSP, page and console
+  errors. Machine verification passed with an empty failure array.
+- Generated comparison against `351c379c` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, exactly one non-HTML change, head hash `fb9637b657`, zero
+  javascript: URLs and zero hash-reference issues. Each family removed 476 old handlers and created
+  476 markers; `siteJsIdentical=true` with site.js hash `90319310be`. Static inventory now measures
+  **0 handlers / 0 unique bodies / 0 javascript: URLs**. A second build produced **0 differences
+  across the 923-file SHA-256 manifest**; contributors.json, sitemap.xml and cloud-config.js were
+  restored with matching hashes.
+- The targeted run passed **5 files / 38 tests** in 28.60 seconds; the full suite passed **170 files
+  / 2,956 tests** in 24.01 seconds. Header audit passed **340 measurements / 0 findings**. Smoke
+  passed with **0 notes**. Full `verify-site` exited 0 with **2 informational notes / 0 errors**,
+  only the known EN/TR hero notes; neither build log contained a GitHub 403 warning. Encoding
+  checked **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff checks passed.
+  SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget. Runtime avatar inventory remained **0 inline onerror /
+  2 preserved property handlers / 4 markers / 0 `this.outerHTML=`**.
+- Executable static inline-handler debt is now **0**. The generated marketing header still contains
+  `script-src 'unsafe-inline'` pending the separate final policy-removal slice; the **476 JSON-LD
+  blocks are non-executable data**, not handler debt. External hardware/hosted/human-review items
+  remain open, so this is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)
 

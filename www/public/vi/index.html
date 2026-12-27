@@ -2,7 +2,7 @@
 <html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — Ngôi nhà thông minh của bạn, quản lý ngay trên mạng riêng</title>
 <meta name="description" content="Điều khiển thiết bị thông minh từ một ứng dụng. Lệnh đi thẳng đến thiết bị qua mạng trong nhà. Miễn phí cho Windows, macOS, Linux và Android."/>
@@ -456,7 +456,7 @@
       <p id="nxContactSubtitle">Hãy liên hệ để hỏi về kỹ thuật, bộ kết nối thiết bị và các câu hỏi khác.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="Đang gửi…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="Đang gửi…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">Tên của bạn</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -506,7 +506,7 @@
         <h3 id="nxAuthTitle">Chào mừng trở lại</h3>
         <p id="nxAuthSubtitle">Đăng nhập để quản lý ngôi nhà thông minh của bạn.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">Địa chỉ email</label>
@@ -547,7 +547,7 @@
         <p id="nxRecoverySubtitle">Chọn mật khẩu mới cho tài khoản của bạn.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">Mật khẩu mới</label>

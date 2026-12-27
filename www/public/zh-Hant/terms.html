@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>服務條款 — NEXUS</title>
 <meta name="description" content="下載、安裝或使用 NEXUS 應用程式及相關服務（「服務」），即表示您接受本條款。服務由 NEXUS 提供。聯絡方式：nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -230,7 +230,7 @@
       <p id="nxContactSubtitle">如有技術諮詢、裝置連接器或其他問題，歡迎與我們聯絡。</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="傳送中…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="傳送中…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">你的姓名</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -280,7 +280,7 @@
         <h3 id="nxAuthTitle">歡迎回來</h3>
         <p id="nxAuthSubtitle">登入以管理你的智慧家庭。</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">電子郵件地址</label>
@@ -321,7 +321,7 @@
         <p id="nxRecoverySubtitle">為你的帳號設定新密碼。</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">新密碼</label>

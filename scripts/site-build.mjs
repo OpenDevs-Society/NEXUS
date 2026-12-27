@@ -2674,7 +2674,7 @@ function renderContactModal(c) {
       <p id="nxContactSubtitle">${isTr ? 'Teknik destek, cihaz entegrasyonu ve tüm sorularınız için doğrudan ekibimize yazın.' : tx('Reach out for technical inquiries, device connectors, and questions.')}</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="${isTr ? 'Gönderiliyor…' : tx('Sending…')}">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="${isTr ? 'Gönderiliyor…' : tx('Sending…')}">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">${isTr ? 'Adınız Soyadınız' : tx('Your Name')}</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="${isTr ? 'Ad ve soyad' : tx('Full name')}" autocomplete="name">
@@ -2756,7 +2756,7 @@ function renderAuthModal(c) {
         <h3 id="nxAuthTitle">${isTr ? 'Tekrar Hoş Geldin' : tx('Welcome Back')}</h3>
         <p id="nxAuthSubtitle">${isTr ? 'Evini tek merkezden yönetmek için giriş yap.' : tx('Sign in to manage your smart home.')}</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">${isTr ? 'E-posta Adresi' : tx('Email Address')}</label>
@@ -2797,7 +2797,7 @@ function renderAuthModal(c) {
         <p id="nxRecoverySubtitle">${isTr ? 'Hesabınız için yeni bir şifre girin.' : tx('Choose a new password for your account.')}</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">${isTr ? 'Yeni Şifre' : tx('New Password')}</label>

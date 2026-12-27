@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>شرایط استفاده از خدمات — NEXUS</title>
 <meta name="description" content="با دانلود، نصب یا استفاده از برنامه NEXUS و خدمات مرتبط («خدمات»)، این شرایط را می‌پذیرید. خدمات توسط NEXUS ارائه می‌شود. تماس: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -230,7 +230,7 @@
       <p id="nxContactSubtitle">برای پرسش‌های فنی، کانکتورهای دستگاه و سایر سؤالات با ما تماس بگیرید.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="در حال ارسال…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="در حال ارسال…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">نام شما</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -280,7 +280,7 @@
         <h3 id="nxAuthTitle">خوش آمدید</h3>
         <p id="nxAuthSubtitle">برای مدیریت خانه هوشمند خود وارد شوید.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">نشانی ایمیل</label>
@@ -321,7 +321,7 @@
         <p id="nxRecoverySubtitle">یک گذرواژه جدید برای حساب خود انتخاب کنید.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">گذرواژه جدید</label>

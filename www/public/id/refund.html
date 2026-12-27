@@ -2,7 +2,7 @@
 <html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Kebijakan Pengembalian Dana dan Pembatalan — NEXUS</title>
 <meta name="description" content="Kebijakan ini menjelaskan ketentuan uji coba, pembatalan, dan pengembalian dana untuk langganan NEXUS+. Hak konsumen Anda menurut undang-undang tidak terpengaruh. — NEXUS"/>
@@ -215,7 +215,7 @@
       <p id="nxContactSubtitle">Hubungi kami untuk pertanyaan teknis, konektor perangkat, dan hal lainnya.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="Mengirim…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="Mengirim…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">Nama Anda</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -265,7 +265,7 @@
         <h3 id="nxAuthTitle">Selamat datang kembali</h3>
         <p id="nxAuthSubtitle">Masuk untuk mengelola rumah pintar Anda.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">Alamat email</label>
@@ -306,7 +306,7 @@
         <p id="nxRecoverySubtitle">Pilih kata sandi baru untuk akun Anda.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">Kata sandi baru</label>

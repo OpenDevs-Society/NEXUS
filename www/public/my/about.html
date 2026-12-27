@@ -2,7 +2,7 @@
 <html lang="my" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — သင့်စမတ်အိမ်ကို သင့်ကိုယ်ပိုင်ကွန်ယက်မှာ စီမံနိုင်ပါသည်</title>
 <meta name="description" content="စမတ်ကိရိယာများကို အက်ပ်တစ်ခုတည်းမှ ထိန်းချုပ်ပါ။ အမိန့်များသည် အိမ်ကွန်ရက်မှ ကိရိယာဆီ တိုက်ရိုက်ရောက်ပါသည်။ Windows၊ macOS၊ Linux နှင့် Android အတွက် အခမဲ့။"/>
@@ -264,7 +264,7 @@
       <p id="nxContactSubtitle">နည်းပညာဆိုင်ရာ မေးမြန်းချက်များ၊ စက်ပစ္စည်းချိတ်ဆက်ကိရိယာများနှင့် မေးခွန်းများအတွက် ကျွန်ုပ်တို့ကို ဆက်သွယ်ပါ။</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="ပို့နေသည်…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="ပို့နေသည်…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">သင့်အမည်</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -314,7 +314,7 @@
         <h3 id="nxAuthTitle">ပြန်လည် ကြိုဆိုပါသည်</h3>
         <p id="nxAuthSubtitle">သင့်စမတ်အိမ်ကို စီမံရန် လက်မှတ်ထိုးဝင်ပါ။</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">အီးမေးလ်လိပ်စာ</label>
@@ -355,7 +355,7 @@
         <p id="nxRecoverySubtitle">သင့်အကောင့်အတွက် စကားဝှက်အသစ် ရွေးပါ။</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">စကားဝှက်အသစ်</label>

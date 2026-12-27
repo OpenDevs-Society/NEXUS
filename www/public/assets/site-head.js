@@ -164,6 +164,24 @@
       }
     }
   });
+  // Delegate migrated submits without canceling their native behavior.
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    if (!form || form.tagName !== "FORM") return;
+    var submitName = form.getAttribute("data-nx-submit");
+    if (submitName === "auth") {
+      nxSubmitAuth(event);
+      return;
+    }
+    if (submitName === "contact") {
+      nxSubmitContact(event);
+      return;
+    }
+    if (submitName === "recovery") {
+      nxSubmitRecovery(event);
+      return;
+    }
+  });
   // Avatar error events do not bubble; capture them before the target.
   document.addEventListener(
     "error",

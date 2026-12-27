@@ -2,7 +2,7 @@
 <html lang="ja" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>利用規約 — NEXUS</title>
 <meta name="description" content="NEXUS アプリおよび関連サービス(以下「本サービス」)をダウンロード、インストール、または使用することにより、お客様は本規約に同意したものとみなされます。本サービスは NEXUS により提供されます。連絡先: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -230,7 +230,7 @@
       <p id="nxContactSubtitle">技術的なお問い合わせ、デバイスコネクタ、ご質問はこちらからどうぞ。</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="送信中…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="送信中…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">お名前</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -280,7 +280,7 @@
         <h3 id="nxAuthTitle">おかえりなさい</h3>
         <p id="nxAuthSubtitle">サインインしてスマートホームを管理しましょう。</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">メールアドレス</label>
@@ -321,7 +321,7 @@
         <p id="nxRecoverySubtitle">アカウントの新しいパスワードを設定してください。</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">新しいパスワード</label>

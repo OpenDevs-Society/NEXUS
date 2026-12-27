@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(1428);
+    expect(handlers).toBe(0);
     expect(offenders).toEqual([]);
   });
 
@@ -926,6 +926,69 @@ describe("generated marketing site static script CSP", () => {
     expect(head).toContain("image.outerHTML = nxUserSvgIcon");
   });
 
+  it("removes inline submit handlers while preserving every form", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const forms = [
+      { action: "auth", id: "nxAuthForm", oldHandler: "nxSubmitAuth(event)" },
+      { action: "contact", id: "nxContactForm", oldHandler: "nxSubmitContact(event)" },
+      { action: "recovery", id: "nxRecoveryForm", oldHandler: "nxSubmitRecovery(event)" },
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const expectedKeys = new Set(
+      [...expectedPages].flatMap((file) => forms.map((item) => `${file}:${item.action}`)),
+    );
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    let markers = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      for (const item of forms) {
+        if (html.includes(`onsubmit="${item.oldHandler}"`))
+          offenders.push(`${file}: inline ${item.action} submit remains`);
+        const tags = [...html.matchAll(new RegExp(`<form\\b[^>]*\\bid="${item.id}"[^>]*>`, "gi"))];
+        if (tags.length) pages.set(`${file}:${item.action}`, tags.length);
+        for (const match of tags) {
+          const tag = match[0];
+          if (!new RegExp(`\\bdata-nx-submit="${item.action}"`).test(tag))
+            offenders.push(`${file}: ${item.action} submit mapping missing`);
+          if (/\son[a-zA-Z]+\s*=/i.test(tag))
+            offenders.push(`${file}: ${item.action} form still has an inline handler`);
+          if (item.action === "contact" && !/\bdata-sending="[^"]+"/.test(tag))
+            offenders.push(`${file}: contact data-sending changed`);
+        }
+      }
+      for (const match of html.matchAll(/\bdata-nx-submit="([^"]+)"/g)) {
+        markers++;
+        if (!forms.some((item) => item.action === match[1]))
+          offenders.push(`${file}: unknown submit mapping ${match[1]}`);
+      }
+    }
+    expect(expectedKeys.size).toBe(1428);
+    expect(pages.size).toBe(1428);
+    expect([...pages.keys()].sort()).toEqual([...expectedKeys].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(markers).toBe(1428);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    for (const item of forms) {
+      expect(source).not.toContain(`onsubmit="${item.oldHandler}"`);
+      expect(source).toContain(`data-nx-submit="${item.action}"`);
+    }
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -1073,6 +1136,7 @@ describe("generated marketing site static script CSP", () => {
       const accountActionCalls: string[] = [];
       const avatarActionCalls: string[] = [];
       const avatarFileCalls: any[] = [];
+      const submitCalls: Array<{ name: string; event: any }> = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -1125,6 +1189,9 @@ describe("generated marketing site static script CSP", () => {
         nxSiteRevertGoogleAvatar: () => avatarActionCalls.push("revert-google-avatar"),
         nxSiteRemoveAvatar: () => avatarActionCalls.push("remove-avatar"),
         nxSiteAvatarFile: (input: any) => avatarFileCalls.push(input),
+        nxSubmitAuth: (event: any) => submitCalls.push({ name: "auth", event }),
+        nxSubmitContact: (event: any) => submitCalls.push({ name: "contact", event }),
+        nxSubmitRecovery: (event: any) => submitCalls.push({ name: "recovery", event }),
         nxUserSvgIcon: avatarSvg,
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
@@ -1170,6 +1237,7 @@ describe("generated marketing site static script CSP", () => {
         accountActionCalls,
         avatarActionCalls,
         avatarFileCalls,
+        submitCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -1583,6 +1651,39 @@ describe("generated marketing site static script CSP", () => {
     avatarChange("unknown");
     expect(avatar.avatarFileCalls).toHaveLength(1);
     expect(avatarPrevented).toBe(false);
+
+    const submits = runHead();
+    const submitListeners = submits.listeners.get("submit") || [];
+    expect(submitListeners).toHaveLength(1);
+    expect(submits.listenerCaptures.get("submit")).toEqual([undefined]);
+    let submitPrevented = false;
+    const submit = (value: string | null, tagName = "FORM") => {
+      const target = {
+        tagName,
+        getAttribute: (name: string) => (name === "data-nx-submit" ? value : null),
+      };
+      const event = {
+        target,
+        preventDefault: () => {
+          submitPrevented = true;
+        },
+      };
+      submitListeners[0](event);
+      return event;
+    };
+    const authSubmit = submit("auth");
+    const contactSubmit = submit("contact");
+    const recoverySubmit = submit("recovery");
+    expect(submits.submitCalls.map((call) => call.name)).toEqual(["auth", "contact", "recovery"]);
+    expect(submits.submitCalls[0].event).toBe(authSubmit);
+    expect(submits.submitCalls[1].event).toBe(contactSubmit);
+    expect(submits.submitCalls[2].event).toBe(recoverySubmit);
+    submit("unknown");
+    submit(null);
+    submit("auth", "DIV");
+    submitListeners[0]({ target: null });
+    expect(submits.submitCalls).toHaveLength(3);
+    expect(submitPrevented).toBe(false);
 
     const runtimeAvatar = runHead();
     const errorListeners = runtimeAvatar.listeners.get("error") || [];

@@ -2,7 +2,7 @@
 <html lang="ml" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>സേവന നിബന്ധനകൾ — NEXUS</title>
 <meta name="description" content="NEXUS ആപ്പും അനുബന്ധ സേവനങ്ങളും («സേവനങ്ങൾ») ഡൗൺലോഡ് ചെയ്യുന്നതിലൂടെയോ ഇൻസ്റ്റാൾ ചെയ്യുന്നതിലൂടെയോ ഉപയോഗിക്കുന്നതിലൂടെയോ നിങ്ങൾ ഈ നിബന്ധനകൾ അംഗീകരിക്കുന്നു. സേവനങ്ങൾ നൽകുന്നത് NEXUS ആണ്. ബന്ധപ്പെടാൻ: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -230,7 +230,7 @@
       <p id="nxContactSubtitle">സാങ്കേതിക അന്വേഷണങ്ങൾ, ഉപകരണ കണക്ടറുകൾ, ചോദ്യങ്ങൾ എന്നിവയ്ക്ക് ഞങ്ങളെ ബന്ധപ്പെടുക.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="അയയ്ക്കുന്നു…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="അയയ്ക്കുന്നു…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">നിങ്ങളുടെ പേര്</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -280,7 +280,7 @@
         <h3 id="nxAuthTitle">വീണ്ടും സ്വാഗതം</h3>
         <p id="nxAuthSubtitle">നിങ്ങളുടെ സ്മാർട്ട് ഹോം നിയന്ത്രിക്കാൻ സൈൻ ഇൻ ചെയ്യുക.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">ഇമെയിൽ വിലാസം</label>
@@ -321,7 +321,7 @@
         <p id="nxRecoverySubtitle">നിങ്ങളുടെ അക്കൗണ്ടിന് ഒരു പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">പുതിയ പാസ്‌വേഡ്</label>

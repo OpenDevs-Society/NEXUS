@@ -2,7 +2,7 @@
 <html lang="km" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>គោលការណ៍ឯកជនភាព — NEXUS</title>
 <meta name="description" content="NEXUS គ្រប់គ្រងផ្ទះឆ្លាតវៃរបស់អ្នកជាចម្បងនៅលើបណ្តាញមូលដ្ឋានរបស់អ្នកផ្ទាល់។ គោលការណ៍នេះពន្យល់ឱ្យច្បាស់ថា យើងដំណើរការទិន្នន័យអ្វីខ្លះ ហេតុអ្វី និងនៅទីណា នៅពេលអ្នកបង្កើតគណនី។ — NEXUS"/>
@@ -244,7 +244,7 @@
       <p id="nxContactSubtitle">ទាក់ទងមកយើងសម្រាប់សំណួរបច្ចេកទេស connector ឧបករណ៍ និងសំណួរផ្សេងៗ។</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="កំពុងផ្ញើ…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="កំពុងផ្ញើ…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">ឈ្មោះរបស់អ្នក</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -294,7 +294,7 @@
         <h3 id="nxAuthTitle">សូមស្វាគមន៍ការត្រឡប់មកវិញ</h3>
         <p id="nxAuthSubtitle">ចូល ដើម្បីគ្រប់គ្រងផ្ទះឆ្លាតវៃរបស់អ្នក។</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">អាសយដ្ឋានអ៊ីមែល</label>
@@ -335,7 +335,7 @@
         <p id="nxRecoverySubtitle">ជ្រើសរើសពាក្យសម្ងាត់ថ្មីសម្រាប់គណនីរបស់អ្នក។</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">ពាក្យសម្ងាត់ថ្មី</label>

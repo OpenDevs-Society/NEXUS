@@ -2,7 +2,7 @@
 <html lang="sl" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Contribute to NEXUS — NEXUS</title>
 <meta name="description" content="Contribute to NEXUS — NEXUS"/>
@@ -210,7 +210,7 @@
       <p id="nxContactSubtitle">Pišite nam za tehnična vprašanja, priključke naprav in drugo.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="Pošiljanje …">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="Pošiljanje …">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">Vaše ime</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -260,7 +260,7 @@
         <h3 id="nxAuthTitle">Dobrodošli nazaj</h3>
         <p id="nxAuthSubtitle">Prijavite se in upravljajte svoj pametni dom.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">E-poštni naslov</label>
@@ -301,7 +301,7 @@
         <p id="nxRecoverySubtitle">Izberite novo geslo za svoj račun.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">Novo geslo</label>

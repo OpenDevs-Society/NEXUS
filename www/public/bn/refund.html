@@ -2,7 +2,7 @@
 <html lang="bn" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>ফেরত ও বাতিলকরণ নীতি — NEXUS</title>
 <meta name="description" content="এই নীতিতে NEXUS+ সাবস্ক্রিপশনের ট্রায়াল, বাতিলকরণ ও ফেরতের শর্ত ব্যাখ্যা করা হয়েছে। আপনার আইনগত ভোক্তা অধিকার প্রভাবিত হয় না। — NEXUS"/>
@@ -215,7 +215,7 @@
       <p id="nxContactSubtitle">প্রযুক্তিগত জিজ্ঞাসা, ডিভাইস কানেক্টর ও প্রশ্নের জন্য যোগাযোগ করুন।</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="পাঠানো হচ্ছে…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="পাঠানো হচ্ছে…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">আপনার নাম</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -265,7 +265,7 @@
         <h3 id="nxAuthTitle">আবার স্বাগতম</h3>
         <p id="nxAuthSubtitle">আপনার স্মার্ট হোম পরিচালনা করতে সাইন ইন করুন।</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">ইমেইল ঠিকানা</label>
@@ -306,7 +306,7 @@
         <p id="nxRecoverySubtitle">আপনার অ্যাকাউন্টের জন্য একটি নতুন পাসওয়ার্ড বেছে নিন।</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">নতুন পাসওয়ার্ড</label>

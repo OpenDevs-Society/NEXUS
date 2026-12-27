@@ -2,7 +2,7 @@
 <html lang="gu" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — તમારું સ્માર્ટ હોમ, તમારા પોતાના નેટવર્ક પર મેનેજ કરેલી</title>
 <meta name="description" content="તમારાં સ્માર્ટ ઉપકરણો એક જ ઍપથી ચલાવો. આદેશો ઘરના નેટવર્કથી સીધા ઉપકરણો સુધી જાય છે. Windows, macOS, Linux અને Android પર મફત."/>
@@ -264,7 +264,7 @@
       <p id="nxContactSubtitle">તકનીકી પૂછપરછ, ઉપકરણ કનેક્ટર અને પ્રશ્નો માટે અમારો સંપર્ક કરો.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="મોકલી રહ્યું છે…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="મોકલી રહ્યું છે…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">તમારું નામ</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -314,7 +314,7 @@
         <h3 id="nxAuthTitle">ફરી સ્વાગત છે</h3>
         <p id="nxAuthSubtitle">તમારું સ્માર્ટ હોમ સંચાલિત કરવા માટે સાઇન ઇન કરો.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">ઇમેઇલ સરનામું</label>
@@ -355,7 +355,7 @@
         <p id="nxRecoverySubtitle">તમારા એકાઉન્ટ માટે નવો પાસવર્ડ પસંદ કરો.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">નવો પાસવર્ડ</label>

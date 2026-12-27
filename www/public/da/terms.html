@@ -2,7 +2,7 @@
 <html lang="da" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Servicevilkår — NEXUS</title>
 <meta name="description" content="Ved at downloade, installere eller bruge NEXUS-appen og tilhørende tjenester („Tjenesterne“) accepterer du disse vilkår. Tjenesterne leveres af NEXUS. Kontakt: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -230,7 +230,7 @@
       <p id="nxContactSubtitle">Kontakt os med tekniske spørgsmål, enhedsconnectors og andre spørgsmål.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="Sender…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="Sender…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">Dit navn</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -280,7 +280,7 @@
         <h3 id="nxAuthTitle">Velkommen tilbage</h3>
         <p id="nxAuthSubtitle">Log ind for at styre dit smarte hjem.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">E-mailadresse</label>
@@ -321,7 +321,7 @@
         <p id="nxRecoverySubtitle">Vælg en ny adgangskode til din konto.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">Ny adgangskode</label>

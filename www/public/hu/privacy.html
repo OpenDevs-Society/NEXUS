@@ -2,7 +2,7 @@
 <html lang="hu" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Adatvédelmi irányelvek — NEXUS</title>
 <meta name="description" content="A NEXUS az okosotthonát elsősorban a saját helyi hálózatán kezeli. Ez az irányelv érthetően ismerteti, hogy fiók létrehozásakor milyen adatokat dolgozunk fel, miért és hol. — NEXUS"/>
@@ -244,7 +244,7 @@
       <p id="nxContactSubtitle">Írj nekünk technikai kérdésekkel, eszközcsatlakozókkal és egyéb kérdésekkel.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="Küldés…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="Küldés…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">Neved</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -294,7 +294,7 @@
         <h3 id="nxAuthTitle">Üdv újra</h3>
         <p id="nxAuthSubtitle">Jelentkezz be az okosotthonod kezeléséhez.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">E-mail-cím</label>
@@ -335,7 +335,7 @@
         <p id="nxRecoverySubtitle">Válassz új jelszót a fiókodhoz.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">Új jelszó</label>

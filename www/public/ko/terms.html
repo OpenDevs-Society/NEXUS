@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=a10fdc1c3e"></script>
+<script src="/assets/site-head.js?v=fb9637b657"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>이용약관 — NEXUS</title>
 <meta name="description" content="NEXUS 앱 및 관련 서비스(이하 “서비스”)를 다운로드, 설치 또는 사용함으로써 회원님은 본 약관에 동의하게 됩니다. 서비스는 NEXUS가 제공합니다. 연락처: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -230,7 +230,7 @@
       <p id="nxContactSubtitle">기술 문의, 기기 커넥터 및 기타 질문은 언제든 연락하세요.</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="보내는 중…">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="보내는 중…">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">이름</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="Full name" autocomplete="name">
@@ -280,7 +280,7 @@
         <h3 id="nxAuthTitle">다시 오신 것을 환영합니다</h3>
         <p id="nxAuthSubtitle">스마트홈을 관리하려면 로그인하세요.</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">이메일 주소</label>
@@ -321,7 +321,7 @@
         <p id="nxRecoverySubtitle">계정의 새 비밀번호를 선택하세요.</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">새 비밀번호</label>
