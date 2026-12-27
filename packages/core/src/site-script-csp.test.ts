@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(7888);
+    expect(handlers).toBe(7412);
     expect(offenders).toEqual([]);
   });
 
@@ -441,6 +441,55 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain('data-nx-action="toggle-password"');
   });
 
+  it("removes inline auth mode toggles while preserving every mode button", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const pages = new Map<string, number>();
+    const offenders: string[] = [];
+    let total = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (html.includes('onclick="nxToggleAuthMode()'))
+        offenders.push(`${file}: inline auth mode handler remains`);
+      let pageTotal = 0;
+      for (const match of html.matchAll(/<button\b[^>]*class="nx-auth-link"[^>]*>/gi)) {
+        total++;
+        pageTotal++;
+        const tag = match[0];
+        if (!/\bdata-nx-action="toggle-auth-mode"/.test(tag))
+          offenders.push(`${file}: auth mode action mapping missing`);
+        if (!/\btype="button"/.test(tag))
+          offenders.push(`${file}: auth mode native button type changed`);
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: auth mode button still has an inline handler`);
+      }
+      if (pageTotal && !/<span id="nxAuthSwitchPrompt">[^<]+<\/span>/.test(html))
+        offenders.push(`${file}: auth mode accessible prompt changed`);
+      if (pageTotal) pages.set(file, pageTotal);
+    }
+    expect(total).toBe(476);
+    expect(pages.size).toBe(476);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values()) expect(count).toBe(1);
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain('onclick="nxToggleAuthMode');
+    expect(source).toContain('data-nx-action="toggle-auth-mode"');
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -577,6 +626,7 @@ describe("generated marketing site static script CSP", () => {
       const themeCalls: string[] = [];
       const authOpenCalls: string[] = [];
       const passwordCalls: string[] = [];
+      const authModeCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -611,6 +661,7 @@ describe("generated marketing site static script CSP", () => {
         nxToggleTheme: () => themeCalls.push("toggle"),
         nxOpenAuthModal: () => authOpenCalls.push("open"),
         nxTogglePwVisible: () => passwordCalls.push("toggle"),
+        nxToggleAuthMode: () => authModeCalls.push("toggle"),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -644,6 +695,7 @@ describe("generated marketing site static script CSP", () => {
         themeCalls,
         authOpenCalls,
         passwordCalls,
+        authModeCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -844,6 +896,32 @@ describe("generated marketing site static script CSP", () => {
     passwordClick("unknown");
     expect(password.passwordCalls).toEqual(["toggle"]);
     expect(passwordPrevented).toBe(false);
+
+    const authMode = runHead();
+    const authModeListeners = authMode.listeners.get("click") || [];
+    expect(authModeListeners).toHaveLength(1);
+    let authModePrevented = false;
+    const authModeClick = (action: string) => {
+      const authModeActionElement = {
+        getAttribute: (name: string) => (name === "data-nx-action" ? action : null),
+      };
+      const authModeChild = {
+        closest: (selector: string) =>
+          selector === "[data-nx-action]" ? authModeActionElement : null,
+      };
+      authModeListeners[0]({
+        target: authModeChild,
+        preventDefault: () => {
+          authModePrevented = true;
+        },
+      });
+    };
+    authModeClick("toggle-auth-mode");
+    expect(authMode.authModeCalls).toEqual(["toggle"]);
+    expect(authModePrevented).toBe(false);
+    authModeClick("unknown");
+    expect(authMode.authModeCalls).toEqual(["toggle"]);
+    expect(authModePrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,947 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,948 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -519,6 +519,43 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
   `nexus-shell-420b79911c8f`, within the **3072 KiB** budget.
 - Runtime `onerror` and the remaining **7,888 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Auth mode handler CSP slice (2026-12-27)
+
+- The slice removed **476 `onclick="nxToggleAuthMode()"` attributes**, one on each regular
+  page, and replaced them with `data-nx-action="toggle-auth-mode"`. The delegated head listener
+  has an explicit branch, uses `closest()` for child clicks, does not call `preventDefault()`,
+  and lets unknown actions fall through. `nxToggleAuthMode()` remains global and unchanged
+  because checkout programmatically calls it and auth submit reads `nxAuthMode`.
+- Baseline A/B covered EN `/`, TR `/tr/` and AF `/af/`. Both sides used the same controlled
+  `nxOpenAuthModal()` setup to isolate this handler, fixture-routed external HTTPS, and filled
+  `probe@example.com` / `probe-password`. Two real mouse clicks hit child
+  `SPAN#nxAuthSwitchPrompt`. Normal baseline and migrated runs matched in **3/3 scenarios**:
+  `login → signup → login`, localized title/subtitle/submit/switch text, preserved email,
+  password and password type, unchanged URL/modal/scroll lock, and zero CSP/page/console errors.
+  Strict baseline stayed blocked in **3/3** with **20 load + 0 interaction violations per
+  scenario**. Migrated strict worked in **3/3** and matched migrated normal with **19 load + 0
+  interaction** each: totals fell **60 → 57**, interaction stayed **0 → 0**, and page/errors
+  stayed zero. The existing function normalizes outer whitespace when assigning submit
+  `innerHTML` (`\n<span>…</span>\n` → `<span>…</span>`); baseline showed the same normalization,
+  and the verifier compared that field after trimming only outer whitespace while requiring
+  every other field exact. Machine verification passed with empty failure arrays.
+- Generated comparison against `2c3d5fa1` covered **923/923 files**: **476 changed HTML / 206
+  unchanged HTML**, zero normalized differences, and only `assets/site-head.js` as a non-HTML
+  generated change; `site.js` remained byte-identical. It proved **476 old handlers removed /
+  476 actions present**, zero generated javascript: URLs, head hash `47c0c743bc`, and remaining
+  debt of **7,412 handlers: 5,508 onclick + 1,428 onsubmit + 476 onchange**. A second build
+  produced **0 differences across the 923-file SHA-256 manifest**; the three local files were
+  restored with matching hashes.
+- The targeted run passed **5 files / 30 tests**, and the full suite passed **170 files /
+  2,948 tests**. Smoke passed with **0 notes**. Full `verify-site` exited 0 with **2
+  informational notes / 0 errors**, only the known EN/TR hero notes; neither build log contained
+  a GitHub 403 warning. Header audit passed **340 measurements / 0 findings**. Encoding checked
+  **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff checks passed. SHELL
+  remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within the **3072 KiB** budget.
+- Runtime `onerror` and the remaining **7,412 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)

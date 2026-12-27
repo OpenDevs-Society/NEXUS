@@ -75,6 +75,10 @@
         nxTogglePwVisible();
         return;
       }
+      if (actionName === "toggle-auth-mode") {
+        nxToggleAuthMode();
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {

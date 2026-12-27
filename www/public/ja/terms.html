@@ -2,7 +2,7 @@
 <html lang="ja" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=9623ef12c9"></script>
+<script src="/assets/site-head.js?v=47c0c743bc"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>利用規約 — NEXUS</title>
 <meta name="description" content="NEXUS アプリおよび関連サービス(以下「本サービス」)をダウンロード、インストール、または使用することにより、お客様は本規約に同意したものとみなされます。本サービスは NEXUS により提供されます。連絡先: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -304,7 +304,7 @@
         </button>
       </form>
       <div class="nx-auth-links">
-        <button type="button" class="nx-auth-link" onclick="nxToggleAuthMode()">
+        <button type="button" class="nx-auth-link" data-nx-action="toggle-auth-mode">
           <span id="nxAuthSwitchPrompt">アカウントをお持ちでない方は 新規登録</span>
         </button>
         <button type="button" class="nx-auth-link muted" onclick="nxForgotPassword()">
