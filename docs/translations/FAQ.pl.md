@@ -1,6 +1,6 @@
 # FAQ — Często zadawane pytania
 
-> **Język / Language:** Polski · [English / Türkçe](../FAQ.md) · [README (Polski)](README.pl.md)
+> **Język / Language:** Polski · [English](../FAQ.md) · [Türkçe](FAQ.tr.md) · [README (Polski)](README.pl.md)
 
 ## Czy NEXUS naprawdę jest darmowy?
 

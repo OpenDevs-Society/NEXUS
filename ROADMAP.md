@@ -71,7 +71,8 @@ visual review and screen-reader use remain open. See [QA](docs/QA.md) for exact 
 - Automated checks on every change: typecheck, unit and integration tests, format, dependency audit, secret scan, UI states and
   accessibility checks
 - Dedicated tablet / iPad layouts, desktop & tablet category filter tabs, isolated interactive Demo Home preview, and updated 68-language marketing site
-- Turkish README and FAQ translations at [docs/translations](docs/translations/README.tr.md)
+- Turkish [README](docs/translations/README.tr.md) and [FAQ](docs/translations/FAQ.tr.md) translations
+- Polish [README](docs/translations/README.pl.md) and [FAQ](docs/translations/FAQ.pl.md) translations
 - Release checksums (SHA-256) for every platform; build provenance for Android
 
 ## Built, waiting for real-world testing
@@ -80,6 +81,7 @@ The code is in place; what is missing is someone trying it on real hardware. Not
 to end yet.
 
 - Server-backed Family (shared home, invites, permissions, chat, activity feed)
+- ONVIF HTTP JPEG snapshot discovery and display (manual pairing; no RTSP live view or HTTP Digest-only authentication)
 - Push notifications when the app is closed (web and Android)
 - The Android-specific notification features on a real phone
 
@@ -94,7 +96,7 @@ to end yet.
 | Translations           | Add or fix languages                                                                            | Code-only                 |
 | Background location    | Arrive/leave triggers while the app is closed (needs background-location permission and review) | Code, a phone to test     |
 | Windows arm64 build    | Verify the configured x64/arm64 NSIS installer and automatic updates on both architectures      | An arm64 Windows device   |
-| Cameras                | Live view over RTSP/ONVIF on desktop                                                            | Code, an IP camera        |
+| Cameras                | RTSP live view, HTTP Digest-only cameras, and real ONVIF device verification                    | Code, an IP camera        |
 | Matter                 | Open-source SDK, long term                                                                      | Experience with Matter    |
 | Screen-reader pass     | Manual accessibility testing with real assistive tech                                           | A screen reader           |
 

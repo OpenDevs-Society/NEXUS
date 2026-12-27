@@ -20,6 +20,7 @@ Never paste passwords, local keys, tokens or account e-mails.
 | ESPHome           | native HTTP API             | yes                    | none yet            |
 | Philips Hue       | local bridge, HTTPS API     | yes                    | none yet            |
 | Home Assistant    | REST (long-lived token)     | yes                    | none yet            |
+| ONVIF Camera      | Device/Media SOAP + JPEG    | yes (loopback)         | none yet            |
 | TP-Link Kasa      | local TCP (XOR protocol)    | yes                    | none yet            |
 | TP-Link Tapo      | KLAP v2 / securePassthrough | yes (simulated device) | none yet            |
 | Yeelight          | local TCP/JSON              | yes (few cases)        | none yet            |

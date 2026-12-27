@@ -419,11 +419,13 @@ function nxGetAvatarHtml(isLarge){
   var avatarUrl = null;
   try{ avatarUrl = localStorage.getItem('nexusUserAvatar'); }catch(e){}
   if(avatarUrl){
-    /* DIKKAT: bu satirlar pageJs() icindeki sabit metin (template literal) icinde
-       yaziliyor; tek tirnak kacisi iki kere kacislanmali (\'). Tek kere yazilinca
-       uretilen site.js'te syntax hatasi olusuyor ve sitedeki TUM JavaScript oliyordu
-       (olculdu: canli nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
-    return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" onerror="this.outerHTML=\'' + nxUserSvgIcon.replace(/"/g, '&quot;') + '\';">';
+    /* Runtime fallback site-head.js capture-phase error listener tarafindan
+       delegated edilir; error event bubble olmadigi icin capture=true sarttir.
+       Inline onerror yeniden eklenmeyelidir: eski template literal kacisi iki kere
+       kacislanmali (\') idi; tek kere yazilinca uretilen site.js'te syntax hatasi
+       olusuyor ve sitedeki TUM JavaScript oliyordu (olculdu: canli
+       nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
+    return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" data-nx-avatar-fallback>';
   }
   return nxUserSvgIcon;
 }

@@ -103,6 +103,42 @@
         nxOpenCheckout(event);
         return;
       }
+      if (actionName === "open-contact") {
+        nxOpenContactModal(actionControl.getAttribute("data-nx-contact-value"));
+        return;
+      }
+      if (actionName === "google-login") {
+        nxGoogleLogin();
+        return;
+      }
+      if (actionName === "edit-profile-name") {
+        nxEditProfileName();
+        return;
+      }
+      if (actionName === "send-password-reset") {
+        nxSendPasswordReset();
+        return;
+      }
+      if (actionName === "change-email") {
+        nxChangeEmailPrompt();
+        return;
+      }
+      if (actionName === "sign-out") {
+        nxSignOut();
+        return;
+      }
+      if (actionName === "pick-avatar") {
+        nxSitePickAvatar();
+        return;
+      }
+      if (actionName === "revert-google-avatar") {
+        nxSiteRevertGoogleAvatar();
+        return;
+      }
+      if (actionName === "remove-avatar") {
+        nxSiteRemoveAvatar();
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {
@@ -116,4 +152,45 @@
       localStorage.setItem("nx-lang", lang);
     } catch (e) {}
   });
+  // Delegate migrated change controls without canceling their native behavior.
+  document.addEventListener("change", function (event) {
+    var target = event.target;
+    var changeControl = target && target.closest ? target.closest("[data-nx-change]") : null;
+    if (changeControl) {
+      var changeName = changeControl.getAttribute("data-nx-change");
+      if (changeName === "avatar-file") {
+        nxSiteAvatarFile(changeControl);
+        return;
+      }
+    }
+  });
+  // Delegate migrated submits without canceling their native behavior.
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    if (!form || form.tagName !== "FORM") return;
+    var submitName = form.getAttribute("data-nx-submit");
+    if (submitName === "auth") {
+      nxSubmitAuth(event);
+      return;
+    }
+    if (submitName === "contact") {
+      nxSubmitContact(event);
+      return;
+    }
+    if (submitName === "recovery") {
+      nxSubmitRecovery(event);
+      return;
+    }
+  });
+  // Avatar error events do not bubble; capture them before the target.
+  document.addEventListener(
+    "error",
+    function (event) {
+      var image = event.target;
+      if (!image || image.tagName !== "IMG" || !image.hasAttribute("data-nx-avatar-fallback"))
+        return;
+      image.outerHTML = nxUserSvgIcon;
+    },
+    true,
+  );
 })();

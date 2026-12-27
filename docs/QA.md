@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,951 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,957 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -661,6 +661,261 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
 - Runtime `onerror` and the remaining **5,780 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
+## Localized contact handler CSP slice (2026-12-27)
+
+- The slice removed **68 inline handlers** on the 68 localized index pages, covering **66 unique
+  connector categories**. The buttons now use `data-nx-action="open-contact"` and an escaped
+  `data-nx-contact-value`; the explicit delegated branch passes that value to the existing
+  `nxOpenContactModal()`. Existing `closest()` child targeting, native button behavior and
+  unknown-action fallthrough are preserved, with no listener-level `preventDefault()`. The footer
+  `data-nx-contact-category` allowlist remains unchanged and was **not** reused for localized
+  categories.
+- Normal baseline A/B covered **all 68 languages** with fixture-routed external HTTPS and no form
+  submission. An initial center-click run hit `BUTTON` in 68/68 cases and did not prove child
+  delegation, so the final probe deliberately targeted the button SVG: real mouse hits were
+  `PATH` in **68/68** cases. Normal baseline and migrated runs matched in **68/68 scenarios**
+  after local-origin canonicalization: decoded category equals the connector option value, modal,
+  form/success state, scroll lock, URL, options and request logs. Opening made zero interaction
+  external requests and produced zero CSP/page/console errors. Strict EN/TR/AF/AR baseline blocked
+  the inline handler with **13 load + 0 interaction** violations per scenario; migrated strict
+  opened the same localized modal as migrated normal with **12 load + 0 interaction** per scenario.
+  Totals were **52 → 48** and **0 → 0**, with zero page errors and zero migrated interaction
+  console errors. Machine verification passed with empty failure arrays and four disclosed
+  intentional strict differences.
+- Generated comparison against `09e922ab` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized/tag/hash-reference differences, only `assets/site-head.js` as non-HTML change,
+  byte-identical `site.js`, head hash `85412258bd`, zero javascript: URLs and **68 old handlers →
+  68 actions**, with 66 unique old bodies and current values. Remaining debt is **5,712 handlers:
+  3,808 onclick + 1,428 onsubmit + 476 onchange** in 12 unique bodies. A second build produced
+  **0 differences across the 923-file SHA-256 manifest**; contributors.json, sitemap.xml and
+  cloud-config.js were restored with matching hashes.
+- The targeted run passed **5 files / 34 tests**. The first full-suite attempt was
+  resource-contended and timed out in four tests across two files; after stopping a nonessential
+  read-only review child and removing obsolete session-created Temp baselines, the isolated rerun
+  passed **170 files / 2,952 tests in 23.86 seconds**. Header audit passed **340 measurements /
+  0 findings**. Smoke passed with **0 notes**. Full
+  `verify-site` exited 0 with **2 informational notes / 0 errors**, only the known EN/TR hero
+  notes; neither build log contained a GitHub 403 warning. Encoding checked **4,047 files / 0
+  errors**; format, typecheck, layout, syntax and diff checks passed. SHELL remained **144 files /
+  3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **5,712 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Account action handler CSP slice (2026-12-27)
+
+- The slice removed **2,380 inline handlers** across all **476 regular pages**: 476 each of
+  `nxGoogleLogin()`, `nxEditProfileName()`, `nxSendPasswordReset()`, `nxChangeEmailPrompt()` and
+  `nxSignOut()`. The controls now use `data-nx-action` values `google-login`, `edit-profile-name`,
+  `send-password-reset`, `change-email` and `sign-out`; explicit delegated branches call the existing
+  global functions and return. Existing `closest()` child targeting, native button behavior and
+  unknown-action fallthrough are preserved, with no listener-level `preventDefault()`.
+- Normal baseline A/B covered logged-out EN Google and a fake logged-in TR profile with fixture-routed
+  external HTTPS; no real backend was contacted. Avatar synchronization was isolated with
+  `window.nxAvatarSaving = true`. Google produced a real child `SPAN` hit and exactly one fixture
+  `/auth/v1/authorize?provider=google` GET with canonical `redirect_to`. Edit-name and change-email
+  prompts retained their localized text, prefill/empty-input and cancel-without-confirm behavior;
+  change-email produced zero `PUT /auth/v1/user`. Password reset produced exactly one fixture
+  `/auth/v1/recover` POST with the fake email and canonical `redirect_to`, then the localized alert.
+  Sign-out was tested last and cleared all four session keys, restored logged-out navigation and closed
+  the modal. Each row origin was derived from `initial.url`; encoded origin was canonicalized before raw
+  origin. Normal baseline and migrated behavior matched in both scenarios.
+- Strict baseline intentionally blocked the inline account actions. Migrated strict matched migrated
+  normal in both scenarios, with **12 → 7 load violations per scenario**, totals **24 → 14**, and
+  interaction **0 → 0**. There were zero page errors and zero migrated interaction console errors.
+  Machine verification passed with empty failure arrays and both intentional strict differences
+  disclosed.
+- Generated comparison against `2df8dca9` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, only `assets/site-head.js` as non-HTML change, byte-identical `site.js`,
+  head hash `41677a0898`, zero javascript: URLs and **2,380 old handlers → 2,380 actions**. Each family
+  removed 476 old handlers and created 476 actions. Remaining debt is **3,332 handlers: 1,428 onclick +
+  1,428 onsubmit + 476 onchange** in seven unique bodies. A second build produced **0 differences across
+  the 923-file SHA-256 manifest**; contributors.json, sitemap.xml and cloud-config.js were restored with
+  matching hashes.
+- The targeted run passed **5 files / 35 tests**, and the full suite passed **170 files / 2,953 tests in
+  44.35 seconds**. Header audit passed **340 measurements / 0 findings**. Smoke passed with **0 notes**.
+  Full `verify-site` exited 0 with **2 informational notes / 0 errors**, only the known EN/TR hero notes;
+  neither build log contained a GitHub 403 warning. Encoding checked **4,047 files / 0 errors**; format,
+  typecheck, layout, syntax and diff checks passed. SHELL remained **144 files / 3,080,293 bytes /
+  3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **3,332 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Avatar handler CSP slice (2026-12-27)
+
+- The slice removed **1,904 inline handlers** across all **476 regular pages**: 476 each of
+  `nxSitePickAvatar()`, `nxSiteRevertGoogleAvatar()`, `nxSiteRemoveAvatar()` and
+  `nxSiteAvatarFile(this)`. The buttons now use `data-nx-action` values `pick-avatar`,
+  `revert-google-avatar` and `remove-avatar`; the file input uses the separate
+  `data-nx-change="avatar-file"` contract. Explicit delegated branches call the existing global
+  functions, and the change branch passes the actual input object to `nxSiteAvatarFile()`. Existing
+  `closest()` child targeting, native control behavior and unknown-action fallthrough are preserved,
+  with no listener-level `preventDefault()`. The runtime avatar `onerror` string is intentionally not
+  part of this slice.
+- Normal baseline A/B covered three independent fake logged-in TR scenarios with fixture-routed
+  external HTTPS and a valid repository JPEG; no real backend was contacted. Pick produced a real child
+  `SPAN` hit, opened the real file chooser and completed the existing FileReader/Image/canvas path with
+  exactly one fixture `nexus_user_state` POST, avatar update and input reset. Remove produced exactly
+  one POST with an empty value and restored the SVG fallback. Revert-google produced exactly one POST
+  with the Google URL and one fixture image GET. Normal baseline and migrated behavior matched in
+  **3/3 scenarios**, including native attributes, storage, profile/nav HTML and request bodies. Each row
+  origin was derived from `initial.url`; encoded origin was replaced before raw origin and
+  `updated_at` was canonicalized. Independent async requests were sorted by canonical
+  phase/method/url/body objects for comparison, while per-phase count and body assertions remained
+  mandatory.
+- Strict baseline intentionally blocked the four inline handlers: no file chooser or avatar POST,
+  unchanged remove/revert storage, and the direct-input selection remained at
+  `C:\fakepath\probe-avatar.jpg`. Migrated strict matched migrated normal in **3/3 scenarios**.
+  Static load violations fell from **7 → 3 per scenario**, totals **21 → 9**. The separately tracked
+  runtime `onerror` remains visible in non-load phases: baseline **4**, migrated **8** (pick
+  `avatar-upload` 2; remove `seed` + `open-profile` 1 each; revert those 2 plus
+  `revert-google-avatar` 2). The increase occurs because migrated actions now successfully insert avatar
+  images that still carry the runtime attribute; it is disclosed rather than claimed as zero-interaction
+  behavior. Machine verification passed with empty failure arrays and three intentional strict
+  differences disclosed.
+- Generated comparison against `8363345d` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, only `assets/site-head.js` as non-HTML change, byte-identical `site.js`,
+  head hash `127fccdb7b`, zero javascript: URLs and **1,904 old handlers → 1,904 actions**. Remaining
+  static debt is **1,428 onsubmit handlers** in three unique bodies; onclick and onchange are zero. A
+  second build produced **0 differences across the 923-file SHA-256 manifest**; contributors.json,
+  sitemap.xml and cloud-config.js were restored with matching hashes.
+- The targeted run passed **5 files / 36 tests**, and the full suite passed **170 files / 2,954 tests in
+  55.94 seconds**. Header audit passed **340 measurements / 0 findings**. Smoke passed with **0 notes**.
+  Full `verify-site` exited 0 with **14 informational notes / 0 errors**: 12 external GitHub API 403
+  rate-limit notes plus the two known EN/TR hero notes. Neither build log contained a GitHub 403
+  warning. Encoding checked **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff
+  checks passed. SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **1,428 onsubmit handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Runtime avatar error fallback CSP slice (2026-12-27)
+
+- The slice replaced the runtime avatar image’s inline `onerror` attribute with an empty
+  `data-nx-avatar-fallback` marker. A capture-phase (`capture = true`) document error listener replaces
+  only marked `IMG` elements with the existing `nxUserSvgIcon`; `error` does not bubble, so capture is
+  required. `src`, `alt`, class, fallback SVG, position inside `button[data-nx-action="open-auth"]` and
+  click bubbling/`closest()` are preserved. Unrelated images are ignored, no `preventDefault()` is added,
+  and the separate `img.onerror=function` property handler in the file-upload path remains unchanged.
+- Normal baseline A/B covered broken and valid avatar URLs in a fake logged-in TR profile with
+  fixture-routed HTTPS; no real backend was contacted. In the broken scenario, normal baseline replaced
+  nav and profile images with the same fallback SVG, a real child `path` click inside the open-auth
+  button opened the modal, and an unrelated broken image without the marker was not replaced. Strict
+  baseline intentionally blocked that fallback and logged **3 load + 1 seed + 1 open-profile**
+  violations. The valid-image scenario preserved the image in every run; strict baseline still logged
+  the inline attribute at seed/open-profile even though no error occurred.
+- Migrated normal and strict preserved the broken fallback DOM byte-for-byte against normal baseline,
+  including child structure, `.dot-online`, open-auth container and modal behavior; the real `path`
+  click still opened the profile. Valid images remained images with `data-nx-avatar-fallback=""` and no
+  inline handler, while unrelated images and error events were unchanged. Normal baseline/migrated and
+  migrated strict/normal comparisons passed in **2/2 scenarios**. Static load totals remained **6 → 6**
+  because the three submit families are still present, while runtime non-load violations fell **4 → 0**.
+  Origin was derived from `afterSeed.url`, encoded origin was replaced first, and independent async
+  requests were sorted by canonical objects. Valid-image projection excluded only intentional runtime
+  attributes/raw HTML; src/class, structure, modal, errors and requests remained mandatory. Machine
+  verification passed with empty failure arrays and two intentional strict differences disclosed.
+- Generated comparison against `f3ec2573` covered **923/923 files**: **478 raw changed files**
+  (476 HTML plus `assets/site-head.js` and `assets/site.js`), 445 unchanged, **476 changed HTML / 206
+  unchanged HTML**, zero normalized differences after normalizing both script hashes, exactly those two
+  non-HTML changes, head hash `a10fdc1c3e`, site.js hash `90319310be`, zero javascript: URLs and zero
+  hash-reference issues. `siteJsIdentical=false` was expected and verified. Static debt remains **1,428
+  onsubmit handlers** in three unique bodies. A second build produced **0 differences across the
+  923-file SHA-256 manifest**; contributors.json, sitemap.xml and cloud-config.js were restored with
+  matching hashes.
+- The targeted run passed **5 files / 37 tests**; the new runtime guard also passed alone with **1
+  passed / 23 skipped**. The full suite passed **170 files / 2,955 tests in 48.90 seconds**. Header audit
+  passed **340 measurements / 0 findings**. Smoke passed with **0 notes**. Full `verify-site` exited 0
+  with **2 informational notes / 0 errors**, only the known EN/TR hero notes; neither build log contained
+  a GitHub 403 warning. Encoding checked **4,047 files / 0 errors**; format, typecheck, layout, syntax
+  and diff checks passed. SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget. Runtime inventory measured **0 inline onerror attributes**,
+  **4 fallback markers**, **0 `this.outerHTML=` strings**, and **2 preserved property handlers** across
+  source and generated files.
+- The remaining **1,428 onsubmit handlers** and external hardware/hosted/human-review items are still
+  open. This slice is not a whole-project completion claim.
+
+## Submit handler CSP slice (2026-12-27)
+
+- The slice removed the final **1,428 static inline handlers** across all **476 regular pages**:
+  476 `onsubmit="nxSubmitAuth(event)"`, 476 `onsubmit="nxSubmitContact(event)"` and 476
+  `onsubmit="nxSubmitRecovery(event)"`. The same forms now use `data-nx-submit="auth"`,
+  `"contact"` and `"recovery"`. One bubble-phase document submit listener accepts only `FORM`
+  targets with a known marker and passes the identical event object to the existing global.
+  Unknown markers, unrelated forms and non-FORM targets are ignored. The listener itself adds no
+  `preventDefault()`; the existing `nxSubmit*` functions retain their own cancellation and logic,
+  and `site.js` remains byte-identical.
+- Normal baseline A/B used real `requestSubmit()` with fixture-routed HTTPS; no real backend was
+  contacted. Contact covered native required-field validation, one support-ticket POST and the
+  success DOM; auth covered one token POST, the follow-up avatar-state GET, session and profile
+  views; recovery covered a mismatch alert with zero requests, then one PUT, follow-up GET, session
+  and success dialog. An unrelated form emitted no request. A document observer recorded the event
+  after the migrated listener, and a window bubble observer recorded `defaultPrevented` before a
+  safety-only navigation prevention. Normal baseline/migrated comparisons passed in **3/3
+  scenarios** after removing only the intentional form attributes and sorting independent async
+  requests; per-phase method, body and count assertions remained mandatory.
+- Strict baseline intentionally blocked the static inline handlers at parse/load: **3 load
+  violations per scenario, 9 total**, with `defaultPrevented=false`, no submit requests and no
+  success DOM changes. Static handlers blocked at parse do not emit a new interaction-phase
+  violation, so interaction totals were **0 → 0**; the blocked behavior was proven by observations,
+  requests and DOM rather than inferred from violation counts. Migrated strict matched migrated
+  normal in **3/3 scenarios** and reduced load violations **9 → 0**, with zero CSP, page and console
+  errors. Machine verification passed with an empty failure array.
+- Generated comparison against `351c379c` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, exactly one non-HTML change, head hash `fb9637b657`, zero
+  javascript: URLs and zero hash-reference issues. Each family removed 476 old handlers and created
+  476 markers; `siteJsIdentical=true` with site.js hash `90319310be`. Static inventory now measures
+  **0 handlers / 0 unique bodies / 0 javascript: URLs**. A second build produced **0 differences
+  across the 923-file SHA-256 manifest**; contributors.json, sitemap.xml and cloud-config.js were
+  restored with matching hashes.
+- The targeted run passed **5 files / 38 tests** in 28.60 seconds; the full suite passed **170 files
+  / 2,956 tests** in 24.01 seconds. Header audit passed **340 measurements / 0 findings**. Smoke
+  passed with **0 notes**. Full `verify-site` exited 0 with **2 informational notes / 0 errors**,
+  only the known EN/TR hero notes; neither build log contained a GitHub 403 warning. Encoding
+  checked **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff checks passed.
+  SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget. Runtime avatar inventory remained **0 inline onerror /
+  2 preserved property handlers / 4 markers / 0 `this.outerHTML=`**.
+- Executable static inline-handler debt is now **0**. The generated marketing header still contains
+  `script-src 'unsafe-inline'` pending the separate final policy-removal slice; the **476 JSON-LD
+  blocks are non-executable data**, not handler debt. External hardware/hosted/human-review items
+  remain open, so this is not a whole-project completion claim.
+
+## Final script CSP policy slice (2026-12-27)
+
+- The generated marketing policy is now exactly `script-src 'self'` in both
+  `scripts/site-build.mjs → renderHeaders()` and `www/public/_headers`; `'unsafe-inline'` was removed.
+  Independent audit covered **923 files / 682 HTML pages** and measured **2,517 external scripts**,
+  **476 inline JSON-LD data blocks**, and zero executable inline scripts, quoted or unquoted event
+  handlers, javascript: URLs, srcdoc attributes, meta CSP tags and other offenders. JSON-LD remains
+  non-executable data. The new permanent Vitest guard and `verify-site` check require exact `'self'`.
+- Generated comparison against `dfa01967` covered **923/923 files**: only `_headers` changed, **922
+  files stayed byte-identical**, and **0 changed HTML / 682 unchanged HTML** was measured. Restoring
+  the old directive in the current header produced a byte-for-byte baseline match; normalized
+  differences were **0**. Head hash `fb9637b657` and site.js hash `90319310be` stayed identical. The
+  second build produced **0 differences across the 923-file SHA-256 manifest**; contributors.json,
+  sitemap.xml and cloud-config.js were restored with matching hashes.
+- Actual strict-header browser verification did not rewrite CSP. Submit comparisons matched the
+  previous verified migrated-normal behavior in **3/3 scenarios** and avatar full-row/DOM comparisons
+  in **2/2 scenarios**, with zero CSP, page and console errors. Contact/auth/recovery request counts,
+  native validation, `defaultPrevented`, storage and success DOM were preserved; broken avatar
+  fallback, valid images, unrelated images and modal behavior were preserved. Broken/valid avatar
+  request counts remained **4/2 GET**. Smoke passed with **0 notes** and printed the new exact-self
+  guard. Full `verify-site` exited 0 with **15 informational notes / 0 errors**: **13 external GitHub
+  API 403 notes plus two known EN/TR hero notes**. Build1 logged GitHub 403 for `/issues/comments`
+  and build2 for `/contributors`; both builds exited 0, all three restores matched, and the generated
+  comparison proved that only `_headers` changed.
+- The targeted run passed **5 files / 39 tests** in 28.53 seconds; the full suite passed **170 files
+  / 2,957 tests** in 42.67 seconds. Header audit passed **340 measurements / 0 findings**. Encoding
+  checked **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff checks passed. SHELL
+  remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget.
+- Executable inline script/handler debt in the generated marketing site is **0**, and its script
+  policy no longer allows inline execution. Separate generated architectures and external
+  hardware/hosted/human-review items are not claimed complete by this slice.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -774,6 +1029,36 @@ Recorded 2026-10-29 against the current `www/` mirror:
      `.audit-shots/kit-e2e/`). This is protocol testing on the local machine;
      it does not claim that a real iPhone completed pairing. That remains the
      human step below.
+
+## ONVIF snapshot qualification (2026-12-27)
+
+- Final suite: **171 files / 2,972 tests passed**. `packages/web/src/lan-onvif.test.ts`
+  contributes 11 tests for the real SOAP sequence, independent Node SHA-1 digest
+  verification, anonymous and authenticated discovery, profile fallback, same-host and
+  private-LAN URL guards, RTSP/userinfo/sensitive-query rejection, HTTP 401 and SOAP
+  Fault handling, binary JPEG validation, pair-record secret separation, form behavior,
+  and a real loopback HTTP discovery/fetch run.
+- `packages/web/src/camera-snapshot.test.ts` has 7 tests. The new cases prove discovered
+  ONVIF URI preference, fallback to the existing HTTP paths, zero URI resolution or
+  network transport in privacy mode, and no request to a public camera address.
+- `node scripts/verify-onvif-e2e.mjs`: **passed=true** against the actual generated
+  `www/nexus-pair.html` and `www/nexus-multi-video.html`. Chromium completed
+  GetDeviceInformation → GetCapabilities → GetProfiles → GetSnapshotUri, paired exactly
+  one camera, cleared the password input, kept credentials out of the paired record and
+  in the local secret store, rendered a real 2×2 JPEG as a blob, and made **0 new GET**
+  requests after privacy mode was enabled. Page errors and CSP errors were both zero.
+  External services were fixture-blocked; this was a loopback camera, not hardware.
+- `node scripts/ui-audit.mjs --only=pair,multi-video --profiles=phone,desktop --no-shots`:
+  **16 measurements / 0 findings**.
+- Guarded marketing build: **923/923 files, 0 differences**; all three protected generated
+  files restored with matching hashes. The user-owned root `public/` manifest stayed
+  **61/61 files, 0 differences**. ONVIF was deliberately kept out of the supported-device
+  brand list and marketing chips until real-device evidence and limitation copy exist.
+- SHELL: **144 files / 0 missing / 3,031.9 KiB**, within the 3,072 KiB budget; source,
+  www, iOS, Android and desktop stamps match `nexus-shell-157aa2ed8d83`.
+
+Limits: no real IP camera has been tried. RTSP live view and HTTP Digest-only
+authentication remain unimplemented, and no hardware-verified badge is claimed.
 
 ## Requires a human (cannot be faked — house rule number 1)
 

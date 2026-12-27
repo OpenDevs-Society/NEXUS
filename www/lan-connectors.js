@@ -3457,6 +3457,328 @@
     },
   };
 
+  // --- ONVIF HTTP anlık görüntü (elle eşleştirme; RTSP canlı yayın DEĞİL) ---
+  // Cihazın bildirdiği Media XAddr ve ProfileToken ile gerçek GetSnapshotUri çağrısı yapılır.
+  // Kimlik bilgileri yalnızca nexusLanSecrets içindeki onvifUser/onvifPass alanlarından okunur.
+  var ONVIF_DEVICE_NS = "http://www.onvif.org/ver10/device/wsdl";
+  var ONVIF_MEDIA_NS = "http://www.onvif.org/ver10/media/wsdl";
+  var ONVIF_SOAP_NS = "http://www.w3.org/2003/05/soap-envelope";
+
+  function onvifError(message, code, status) {
+    var e = secureError(message, code);
+    if (status) e.status = status;
+    return e;
+  }
+  function xmlEscape(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+  function xmlDecode(value) {
+    return String(value || "").replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, function (_, entity) {
+      if (/^amp$/i.test(entity)) return "&";
+      if (/^lt$/i.test(entity)) return "<";
+      if (/^gt$/i.test(entity)) return ">";
+      if (/^quot$/i.test(entity)) return '"';
+      if (/^apos$/i.test(entity)) return "'";
+      if (/^#x/i.test(entity)) return String.fromCharCode(parseInt(entity.slice(2), 16));
+      return String.fromCharCode(parseInt(entity.slice(1), 10));
+    });
+  }
+  function xmlRe(name, flags) {
+    return new RegExp(
+      "<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?" + name + "\\b([^>]*)>([\\s\\S]*?)<\\/(?:[A-Za-z_][A-Za-z0-9_.-]*:)?" + name + "\\s*>",
+      flags,
+    );
+  }
+  function xmlHas(text, name) { return xmlRe(name, "i").test(String(text || "")); }
+  function xmlTag(text, name) {
+    var m = xmlRe(name, "i").exec(String(text || ""));
+    return m ? xmlDecode(m[2].trim()) : "";
+  }
+  function xmlBlocks(text, name) {
+    var re = xmlRe(name, "gi"), out = [], m;
+    while ((m = re.exec(String(text || "")))) out.push({ attrs: m[1], body: m[2] });
+    return out;
+  }
+  function xmlAttr(attrs, name) {
+    var m = new RegExp("(?:^|\\s)" + name + "\\s*=\\s*([\"'])(.*?)\\1", "i").exec(String(attrs || ""));
+    return m ? xmlDecode(m[2]) : "";
+  }
+  function onvifUrl(input, defaultPath) {
+    var raw = String(input || "").trim();
+    if (!raw) throw onvifError("ONVIF adresi boş.", "unsafe-url");
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) raw = "http://" + raw;
+    var url;
+    try { url = new URL(raw); } catch (e) { throw onvifError("ONVIF adresi geçersiz.", "unsafe-url"); }
+    if (url.protocol === "rtsp:") throw onvifError("RTSP canlı yayın bu sürümde desteklenmiyor; HTTP anlık görüntü gerekir.", "rtsp-unsupported");
+    if (url.protocol !== "http:" && url.protocol !== "https:")
+      throw onvifError("ONVIF yalnız HTTP(S) adreslerini destekler.", "unsafe-url");
+    if (url.username || url.password)
+      throw onvifError("Adres içindeki kullanıcı bilgisi kabul edilmez; ayrı alanları kullan.", "unsafe-url");
+    var blocked = lanAddressError(url.href);
+    if (blocked) { blocked.code = "unsafe-url"; throw blocked; }
+    var query = url.search.replace(/^\?/, "").split("&");
+    for (var i = 0; i < query.length; i++) {
+      if (!query[i]) continue;
+      var key;
+      try { key = decodeURIComponent(query[i].split("=")[0].replace(/\+/g, " ")).toLowerCase(); } catch (e) { key = ""; }
+      if (/^(auth|authorization|token|access_token|key|apikey|api_key|password|passwd|pwd|sig|signature)$/.test(key))
+        throw onvifError("Sorgu dizesinde kimlik bilgisi taşıyan kamera adresi kabul edilmez.", "unsafe-url");
+    }
+    if (defaultPath && (!url.pathname || url.pathname === "/")) url.pathname = defaultPath;
+    url.hash = "";
+    return url.href;
+  }
+  function onvifSameCamera(device, candidate) {
+    var target = onvifUrl(candidate);
+    if (device && device.host) {
+      var base = onvifUrl(device.host);
+      var baseUrl = new URL(base), targetUrl = new URL(target);
+      if (baseUrl.hostname !== targetUrl.hostname || (baseUrl.protocol === "https:" && targetUrl.protocol !== "https:"))
+        throw onvifError("Kamera adresi Device Service ile aynı güvenli kamera adresini kullanmalı.", "unsafe-url");
+    }
+    return target;
+  }
+  function onvifCredentials(device) {
+    var s = secretsFor(device) || {};
+    return { username: String(s.onvifUser || ""), password: String(s.onvifPass || "") };
+  }
+  function onvifBasic(creds) {
+    return creds.username || creds.password
+      ? "Basic " + b64enc(strBytes(creds.username + ":" + creds.password))
+      : "";
+  }
+  function onvifSecurity(creds) {
+    var authorization = onvifBasic(creds);
+    if (!creds.username) return Promise.resolve({ header: "", authorization: authorization });
+    var nonce = randomBytes(16), created = new Date().toISOString();
+    return sha1(cat(nonce, strBytes(created), strBytes(creds.password))).then(function (digestBytes) {
+      var header =
+        '<wsse:Security s:mustUnderstand="1" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">' +
+        "<wsse:UsernameToken><wsse:Username>" + xmlEscape(creds.username) + "</wsse:Username>" +
+        '<wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest">' +
+        b64enc(digestBytes) + "</wsse:Password>" +
+        '<wsse:Nonce EncodingType="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary">' +
+        b64enc(nonce) + "</wsse:Nonce><wsu:Created>" + created + "</wsu:Created>" +
+        "</wsse:UsernameToken></wsse:Security>";
+      return { header: header, authorization: authorization };
+    });
+  }
+  function onvifSoap(device, serviceUrl, namespace, action, content) {
+    var safeUrl = onvifUrl(serviceUrl), creds = onvifCredentials(device);
+    if (creds.password && !creds.username) return Promise.reject(onvifError("ONVIF kullanıcı adı gerekli.", "auth"));
+    return onvifSecurity(creds).then(function (security) {
+      var actionUri = namespace + "/" + action;
+      var envelope =
+        '<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="' + ONVIF_SOAP_NS + '">' +
+        (security.header ? "<s:Header>" + security.header + "</s:Header>" : "") +
+        "<s:Body><" + action + ' xmlns="' + namespace + '">' + (content || "") + "</" + action + "></s:Body></s:Envelope>";
+      var headers = {
+        "Content-Type": 'application/soap+xml; charset=utf-8; action="' + actionUri + '"',
+        SOAPAction: '"' + actionUri + '"',
+        Accept: "application/soap+xml, text/xml",
+      };
+      if (security.authorization) headers.Authorization = security.authorization;
+      return request({ url: safeUrl, method: "POST", headers: headers, body: envelope, timeoutMs: 8000 });
+    }).then(function (res) {
+      if (!res || typeof res.status !== "number")
+        throw onvifError("ONVIF yanıtı alınamadı.", "http");
+      var text = typeof res.text === "string" ? res.text : "";
+      // ONVIF devices commonly return SOAP Fault with HTTP 500; inspect it before the status gate.
+      if (xmlHas(text, "Fault")) {
+        var authFault = /FailedAuthentication|NotAuthorized|Authorisation|Authorization/i.test(text);
+        throw onvifError("ONVIF SOAP: " + (xmlTag(text, "Text") || "Fault"), authFault ? "auth" : "soap", res.status);
+      }
+      if (res.status < 200 || res.status >= 300) {
+        var httpCode = res.status === 401 || res.status === 403 ? "auth" : "http";
+        throw onvifError("ONVIF HTTP " + res.status, httpCode, res.status);
+      }
+      return text;
+    });
+  }
+  function onvifDeviceInfo(device) {
+    return onvifSoap(device, device.host, ONVIF_DEVICE_NS, "GetDeviceInformation", "").then(function (text) {
+      if (!xmlHas(text, "GetDeviceInformationResponse")) throw onvifError("ONVIF cihaz bilgisi yanıtı geçersiz.", "soap");
+      return {
+        manufacturer: xmlTag(text, "Manufacturer"),
+        model: xmlTag(text, "Model"),
+        firmware: xmlTag(text, "FirmwareVersion"),
+        serial: xmlTag(text, "SerialNumber"),
+      };
+    });
+  }
+  function onvifMediaUrl(device) {
+    return onvifSoap(device, device.host, ONVIF_DEVICE_NS, "GetCapabilities", "<Category>Media</Category>").then(function (text) {
+      if (!xmlHas(text, "GetCapabilitiesResponse")) throw onvifError("ONVIF capabilities yanıtı geçersiz.", "soap");
+      var media = xmlBlocks(text, "Media")[0];
+      var xaddr = media && xmlTag(media.body, "XAddr");
+      if (!xaddr) throw onvifError("Kamera Media XAddr bildirmiyor.", "soap");
+      return onvifSameCamera(device, xaddr);
+    });
+  }
+  function onvifProfiles(device, mediaUrl) {
+    return onvifSoap(device, mediaUrl, ONVIF_MEDIA_NS, "GetProfiles", "").then(function (text) {
+      if (!xmlHas(text, "GetProfilesResponse")) throw onvifError("ONVIF profil yanıtı geçersiz.", "soap");
+      return xmlBlocks(text, "Profiles").map(function (block) {
+        return { token: xmlAttr(block.attrs, "token"), name: xmlTag(block.body, "Name") };
+      }).filter(function (profile) { return !!profile.token; }).slice(0, 8);
+    });
+  }
+  function onvifSnapshotForProfile(device, mediaUrl, profile) {
+    return onvifSoap(
+      device,
+      mediaUrl,
+      ONVIF_MEDIA_NS,
+      "GetSnapshotUri",
+      "<ProfileToken>" + xmlEscape(profile.token) + "</ProfileToken>",
+    ).then(function (text) {
+      if (!xmlHas(text, "GetSnapshotUriResponse")) throw onvifError("ONVIF snapshot yanıtı geçersiz.", "soap");
+      var uri = xmlTag(text, "Uri");
+      if (!uri) throw onvifError("Kamera anlık görüntü adresi bildirmiyor.", "soap");
+      return { uri: onvifSameCamera(device, uri), token: profile.token };
+    });
+  }
+  function onvifConnect(input, username, password) {
+    var serviceUrl, device;
+    try {
+      serviceUrl = onvifUrl(input, "/onvif/device_service");
+      var creds = { onvifUser: String(username || ""), onvifPass: String(password || "") };
+      if (creds.onvifPass && !creds.onvifUser) throw onvifError("ONVIF kullanıcı adı gerekli.", "auth");
+      device = { host: serviceUrl, protocol: "onvif", lanSecret: creds };
+    } catch (e) { return Promise.reject(e); }
+    var info, mediaUrl;
+    return onvifDeviceInfo(device).then(function (value) {
+      info = value;
+      return onvifMediaUrl(device);
+    }).then(function (value) {
+      mediaUrl = value;
+      return onvifProfiles(device, mediaUrl);
+    }).then(function (profiles) {
+      if (!profiles.length) throw onvifError("Kamera kullanılabilir ONVIF profili bildirmiyor.", "soap");
+      var index = 0, lastError = null;
+      function next() {
+        if (index >= profiles.length) throw lastError || onvifError("ONVIF anlık görüntü adresi alınamadı.", "soap");
+        var profile = profiles[index++];
+        return onvifSnapshotForProfile(device, mediaUrl, profile).catch(function (error) {
+          lastError = error;
+          if (error && error.code === "auth") throw error;
+          return next();
+        });
+      }
+      return next();
+    }).then(function (snapshot) {
+      var creds = onvifCredentials(device);
+      var model = info.model || "ONVIF";
+      var name = (info.manufacturer + " " + info.model).trim() || "ONVIF Camera";
+      var found = {
+        host: serviceUrl,
+        protocol: "onvif",
+        kind: "camera",
+        caps: ["camera", "snapshot"],
+        name: name,
+        model: model,
+        img: "security-indoor-camera.png",
+        options: { snapshotUri: snapshot.uri, profileToken: snapshot.token, mediaUrl: mediaUrl },
+      };
+      if (creds.username || creds.password) found.secret = { onvifUser: creds.username, onvifPass: creds.password };
+      return found;
+    });
+  }
+  function onvifSnapshotUrl(device) {
+    try {
+      return device && device.protocol === "onvif" && device.options && device.options.snapshotUri
+        ? onvifSameCamera(device, device.options.snapshotUri)
+        : null;
+    } catch (e) { return null; }
+  }
+  function onvifHeader(headers, name) {
+    if (!headers) return "";
+    if (typeof headers.get === "function") return headers.get(name) || "";
+    var keys = Object.keys(headers);
+    for (var i = 0; i < keys.length; i++) if (keys[i].toLowerCase() === name.toLowerCase()) return headers[keys[i]] || "";
+    return "";
+  }
+  function onvifBinaryResult(res) {
+    if (!res || typeof res.status !== "number" || res.status < 200 || res.status >= 300) {
+      var status = res && res.status;
+      throw onvifError("ONVIF görüntü HTTP " + (status || "yanıtı"), status === 401 || status === 403 ? "auth" : "http", status);
+    }
+    var contentType = String(onvifHeader(res.headers, "content-type") || "");
+    if (/multipart|x-mixed-replace/i.test(contentType)) throw onvifError("MJPEG akışı tek anlık görüntü sayılmaz.", "http");
+    function finish(value) {
+      var bytes = toU8(value);
+      if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8)
+        throw onvifError("Kamera JPEG anlık görüntü döndürmedi.", "http");
+      return { bytes: bytes, contentType: contentType || "image/jpeg" };
+    }
+    // Modern fetch Response exposes bytes() as a method; older bridges return a bytes array.
+    if (typeof res.bytes === "function") return res.bytes().then(finish);
+    if (res.bytes != null) return Promise.resolve().then(function () { return finish(res.bytes); });
+    if (res.data != null) {
+      if (typeof res.data === "string") {
+        var data = res.data.indexOf(";base64,") !== -1 ? res.data.split(";base64,").pop() : res.data;
+        return Promise.resolve().then(function () { return finish(b64dec(data)); });
+      }
+      if (typeof res.data.arrayBuffer === "function") return res.data.arrayBuffer().then(finish);
+      return Promise.resolve().then(function () { return finish(res.data); });
+    }
+    if (typeof res.arrayBuffer === "function") return res.arrayBuffer().then(finish);
+    return Promise.reject(onvifError("ONVIF görüntü gövdesi okunamadı.", "http"));
+  }
+  function onvifBinary(device, uri) {
+    if (window.nexusPreview) return Promise.reject(new Error("önizleme"));
+    var safeUrl, creds;
+    try {
+      safeUrl = onvifSameCamera(device, uri);
+      creds = onvifCredentials(device);
+      if (creds.password && !creds.username) throw onvifError("ONVIF kullanıcı adı gerekli.", "auth");
+    } catch (e) { return Promise.reject(e); }
+    var headers = { Accept: "image/jpeg" };
+    var authorization = onvifBasic(creds);
+    if (authorization) headers.Authorization = authorization;
+    var opts = { url: safeUrl, method: "GET", headers: headers, timeoutMs: 8000, binary: true };
+    if (transport) return Promise.resolve(transport(opts)).then(onvifBinaryResult);
+    var desk = desktopBridge();
+    if (desk) return desk.http(opts).then(onvifBinaryResult);
+    var plugin = nativeHttpPlugin();
+    if (plugin) {
+      return plugin.request({
+        method: "GET",
+        url: safeUrl,
+        headers: headers,
+        connectTimeout: 8000,
+        readTimeout: 8000,
+        responseType: "blob",
+      }).then(onvifBinaryResult);
+    }
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+    return fetch(safeUrl, {
+      method: "GET",
+      headers: headers,
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined,
+    }).then(onvifBinaryResult).finally(function () { if (timer) clearTimeout(timer); });
+  }
+  var onvif = {
+    id: "onvif",
+    label: "ONVIF Camera",
+    caps: ["camera", "snapshot"],
+    discoverable: false,
+    probe: function (device) {
+      var creds = onvifCredentials(device);
+      return onvifConnect(device.host, creds.username, creds.password);
+    },
+    read: function (device) {
+      return onvifDeviceInfo(device).then(function () { return { reachable: true }; });
+    },
+    write: function (device, capability) { return unsupported("onvif", capability); },
+  };
+
   var protocols = [
     shelly,
     shellyRpc,
@@ -3465,6 +3787,7 @@
     esphome,
     hue,
     homeassistant,
+    onvif,
     kasa,
     tapo,
     yeelight,
@@ -3961,6 +4284,7 @@
   window.nexusLan = {
     setTransport: setTransport,
     request: request,
+    addressError: lanAddressError,
     usingNativeTransport: function () {
       return !!transport || !!desktopBridge() || !!nativeHttpPlugin();
     },
@@ -4005,6 +4329,7 @@
     },
     hue: { pair: hue.pair, lights: hue.lights },
     homeassistant: { entities: homeassistant.entities },
+    onvif: { connect: onvifConnect, snapshotUrl: onvifSnapshotUrl, fetchSnapshot: onvifBinary },
     read: function (device) {
       if (window.nexusPreview) return Promise.reject(new Error("önizleme"));
       var p = protocolFor(device.protocol);

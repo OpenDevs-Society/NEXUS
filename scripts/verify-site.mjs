@@ -248,6 +248,12 @@ for (const [file, cur, saveText] of [
     const h = readFileSync(join(PUB, "_headers"), "utf8");
     check("site: _headers üretimden geliyor (elle kopya değil)", /site-build\.mjs → renderHeaders\(\)/.test(h));
     check("site: CSP frame-src yalnız site", /frame-src 'self'/.test(h) && !h.includes(appOrigin), h.match(/frame-src[^;]*/)?.[0]);
+    const scriptDirective = h.match(/script-src\s+([^;]+)/i)?.[1] || "";
+    check(
+      "site: script-src strict (yalnız 'self')",
+      scriptDirective.trim() === "'self'",
+      scriptDirective,
+    );
     const styleDirective = h.match(/style-src\s+([^;]+)/i)?.[1] || "";
     check(
       "site: style-src strict (unsafe-inline yok)",
