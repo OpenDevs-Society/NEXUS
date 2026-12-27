@@ -30,6 +30,10 @@ değiştiğinde): bağlayıcı kodu resmi **Home Assistant** (kendi demo entegra
 
 Bu, aşağıdaki tablodaki "Doğrulandı" rozetini vermez: rozet yalnız fiziksel cihazla verilir.
 
+ONVIF HTTP anlık görüntü bağlayıcısı da gerçek IP kamerayla doğrulanmadı. `packages/web/src/lan-onvif.test.ts`
+kayıtlı SOAP zarflarını, bağımsız digest hesabını ve gerçek loopback HTTP/JPEG akışını sınar; bu donanım
+doğrulaması değildir. RTSP canlı yayın ve HTTP Digest-only kimlik doğrulaması bu dilimde desteklenmez.
+
 ## Bağlayıcı tablosu
 
 Uygulamadaki "Doğrulandı / Henüz doğrulanmadı" rozeti `src/app/supported-devices.js` içindeki grubun
@@ -45,6 +49,7 @@ doğrulaması sayılmaz.
 | `wled` | WLED | tümü | Henüz doğrulanmadı | — |
 | `hue` | Philips Hue köprüsü | tümü | Henüz doğrulanmadı | — |
 | `homeassistant` | Home Assistant | tümü | Henüz doğrulanmadı | — |
+| `onvif` | ONVIF Camera | tümü | Henüz doğrulanmadı | — |
 | `esphome` | ESPHome | tümü | Henüz doğrulanmadı | — |
 | `nanoleaf` | Nanoleaf | tümü | Henüz doğrulanmadı | — |
 | `sonoff` | Sonoff (DIY / LAN) | tümü | Henüz doğrulanmadı | — |

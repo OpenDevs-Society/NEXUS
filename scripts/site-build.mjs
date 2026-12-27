@@ -679,11 +679,13 @@ function nxGetAvatarHtml(isLarge){
   var avatarUrl = null;
   try{ avatarUrl = localStorage.getItem('nexusUserAvatar'); }catch(e){}
   if(avatarUrl){
-    /* DIKKAT: bu satirlar pageJs() icindeki sabit metin (template literal) icinde
-       yaziliyor; tek tirnak kacisi iki kere kacislanmali (\\'). Tek kere yazilinca
-       uretilen site.js'te syntax hatasi olusuyor ve sitedeki TUM JavaScript oliyordu
-       (olculdu: canli nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
-    return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" onerror="this.outerHTML=\\'' + nxUserSvgIcon.replace(/"/g, '&quot;') + '\\';">';
+    /* Runtime fallback site-head.js capture-phase error listener tarafindan
+       delegated edilir; error event bubble olmadigi icin capture=true sarttir.
+       Inline onerror yeniden eklenmeyelidir: eski template literal kacisi iki kere
+       kacislanmali (\\') idi; tek kere yazilinca uretilen site.js'te syntax hatasi
+       olusuyor ve sitedeki TUM JavaScript oliyordu (olculdu: canli
+       nexus-smarthome.pages.dev/assets/site.js "Unexpected string"). */
+    return '<img src="' + avatarUrl + '" alt="Avatar" class="nx-avatar-photo" data-nx-avatar-fallback>';
   }
   return nxUserSvgIcon;
 }
@@ -2450,6 +2452,7 @@ function renderIntGroup(g) {
 
 function renderIntegrations(c) {
   const isTr = c.lang === 'tr';
+  const contactCategory = isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request');
   return `<section id="integrations">
   <div class="wrap">
     <div class="sec-head rv"><h2>${esc(c.integrations.heading)}</h2><p>${esc(c.integrations.lead)}</p></div>
@@ -2469,7 +2472,7 @@ function renderIntegrations(c) {
         <li>${icon('wifi')}<span><b>${isTr ? 'Diğer markalar' : tx('Other brands')}</b> — ${isTr ? 'evindeki ağdan doğrudan bağlanır' : tx('connected straight over your home network')}</span></li>
       </ul>
     </div>
-    <button type="button" class="int-more" onclick="nxOpenContactModal('${isTr ? 'Cihaz & Bağlayıcı İsteği' : tx('Connector Request')}')">${esc(c.integrations.more)} ${icon('arrow')}</button>
+    <button type="button" class="int-more" data-nx-action="open-contact" data-nx-contact-value="${esc(contactCategory)}">${esc(c.integrations.more)} ${icon('arrow')}</button>
   </div>
 </section>`;
 }
@@ -2671,7 +2674,7 @@ function renderContactModal(c) {
       <p id="nxContactSubtitle">${isTr ? 'Teknik destek, cihaz entegrasyonu ve tüm sorularınız için doğrudan ekibimize yazın.' : tx('Reach out for technical inquiries, device connectors, and questions.')}</p>
     </div>
 
-    <form id="nxContactForm" onsubmit="nxSubmitContact(event)" data-sending="${isTr ? 'Gönderiliyor…' : tx('Sending…')}">
+    <form id="nxContactForm" data-nx-submit="contact" data-sending="${isTr ? 'Gönderiliyor…' : tx('Sending…')}">
       <div class="nx-auth-field-wrap">
         <label for="nxContactName" class="nx-field-label">${isTr ? 'Adınız Soyadınız' : tx('Your Name')}</label>
         <input type="text" id="nxContactName" class="nx-app-input" required placeholder="${isTr ? 'Ad ve soyad' : tx('Full name')}" autocomplete="name">
@@ -2753,7 +2756,7 @@ function renderAuthModal(c) {
         <h3 id="nxAuthTitle">${isTr ? 'Tekrar Hoş Geldin' : tx('Welcome Back')}</h3>
         <p id="nxAuthSubtitle">${isTr ? 'Evini tek merkezden yönetmek için giriş yap.' : tx('Sign in to manage your smart home.')}</p>
       </div>
-      <form id="nxAuthForm" onsubmit="nxSubmitAuth(event)">
+      <form id="nxAuthForm" data-nx-submit="auth">
         <div id="nxAuthAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxAuthEmail" class="nx-field-label">${isTr ? 'E-posta Adresi' : tx('Email Address')}</label>
@@ -2771,7 +2774,7 @@ function renderAuthModal(c) {
         <button type="submit" id="nxAuthSubmitBtn" class="btn btn-primary w-full nx-app-submit">
           <span>${isTr ? 'Giriş Yap' : tx('Sign In')}</span>
         </button>
-        <button type="button" class="nx-google-btn" onclick="nxGoogleLogin()">
+        <button type="button" class="nx-google-btn" data-nx-action="google-login">
           <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>
           <span>${isTr ? 'Google ile devam et' : tx('Continue with Google')}</span>
         </button>
@@ -2794,7 +2797,7 @@ function renderAuthModal(c) {
         <p id="nxRecoverySubtitle">${isTr ? 'Hesabınız için yeni bir şifre girin.' : tx('Choose a new password for your account.')}</p>
         <p id="nxRecoveryEmail" class="nx-profile-email-chip nx-recovery-email"></p>
       </div>
-      <form id="nxRecoveryForm" onsubmit="nxSubmitRecovery(event)">
+      <form id="nxRecoveryForm" data-nx-submit="recovery">
         <div id="nxRecoveryAlert" class="nx-auth-alert nx-site-hidden"></div>
         <div class="nx-auth-field-wrap">
           <label for="nxRecoveryPassword" class="nx-field-label">${isTr ? 'Yeni Şifre' : tx('New Password')}</label>
@@ -2821,18 +2824,18 @@ function renderAuthModal(c) {
           <svg viewBox="0 0 24 24" class="nx-user-icon" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
         </div>
         <div class="nx-avatar-actions" id="nxAvatarActions">
-          <button type="button" class="nx-avatar-change" onclick="nxSitePickAvatar()" aria-label="${isTr ? 'Profil fotoğrafını değiştir' : tx('Change profile photo')}" title="${isTr ? 'Profil fotoğrafını değiştir' : tx('Change profile photo')}">
+          <button type="button" class="nx-avatar-change" data-nx-action="pick-avatar" aria-label="${isTr ? 'Profil fotoğrafını değiştir' : tx('Change profile photo')}" title="${isTr ? 'Profil fotoğrafını değiştir' : tx('Change profile photo')}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             <span>${isTr ? 'Fotoğrafı değiştir' : tx('Change photo')}</span>
           </button>
-          <button type="button" id="nxAvatarRevertGoogle" class="nx-site-hidden" onclick="nxSiteRevertGoogleAvatar()">${isTr ? 'Google fotoğrafına dön' : tx('Back to Google photo')}</button>
-          <button type="button" class="is-danger nx-site-hidden" id="nxAvatarRemove" onclick="nxSiteRemoveAvatar()">${isTr ? 'Fotoğrafı kaldır' : tx('Remove photo')}</button>
+          <button type="button" id="nxAvatarRevertGoogle" class="nx-site-hidden" data-nx-action="revert-google-avatar">${isTr ? 'Google fotoğrafına dön' : tx('Back to Google photo')}</button>
+          <button type="button" class="is-danger nx-site-hidden" id="nxAvatarRemove" data-nx-action="remove-avatar">${isTr ? 'Fotoğrafı kaldır' : tx('Remove photo')}</button>
         </div>
-        <input type="file" id="nxAvatarFileInput" class="nx-site-hidden" accept="image/*" onchange="nxSiteAvatarFile(this)">
+        <input type="file" id="nxAvatarFileInput" class="nx-site-hidden" accept="image/*" data-nx-change="avatar-file">
         <div class="nx-profile-name-wrap">
           <div class="nx-profile-name-row">
             <h3 id="nxProfileNameDisplay">${isTr ? 'Kullanıcı' : tx('Account')}</h3>
-            <button type="button" class="nx-edit-name-btn" onclick="nxEditProfileName()" title="${isTr ? 'İsmi düzenle' : tx('Edit name')}" aria-label="${isTr ? 'İsmi düzenle' : tx('Edit name')}">
+            <button type="button" class="nx-edit-name-btn" data-nx-action="edit-profile-name" title="${isTr ? 'İsmi düzenle' : tx('Edit name')}" aria-label="${isTr ? 'İsmi düzenle' : tx('Edit name')}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
             </button>
           </div>
@@ -2879,7 +2882,7 @@ function renderAuthModal(c) {
           </span>
           <span class="nx-account-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg></span>
         </button>
-        <button type="button" class="nx-account-item" onclick="nxSendPasswordReset()">
+        <button type="button" class="nx-account-item" data-nx-action="send-password-reset">
           <span class="nx-account-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg></span>
           <span class="nx-account-item-copy">
             <b>${isTr ? 'Şifreyi sıfırla' : tx('Reset password')}</b>
@@ -2887,7 +2890,7 @@ function renderAuthModal(c) {
           </span>
           <span class="nx-account-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg></span>
         </button>
-        <button type="button" class="nx-account-item" onclick="nxChangeEmailPrompt()">
+        <button type="button" class="nx-account-item" data-nx-action="change-email">
           <span class="nx-account-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
           <span class="nx-account-item-copy">
             <b>${isTr ? 'E-posta adresini değiştir' : tx('Change email address')}</b>
@@ -2895,7 +2898,7 @@ function renderAuthModal(c) {
           </span>
           <span class="nx-account-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg></span>
         </button>
-        <button type="button" class="nx-account-item nx-account-signout" onclick="nxSignOut()">
+        <button type="button" class="nx-account-item nx-account-signout" data-nx-action="sign-out">
           <span class="nx-account-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>
           <span class="nx-account-item-copy"><b>${isTr ? 'Oturumu kapat' : tx('Sign out')}</b></span>
         </button>
@@ -3464,7 +3467,7 @@ function renderManifest() {
 function renderHeaders() {
   const csp = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    "script-src 'self'",
     "style-src 'self'",
     "img-src 'self' data: https:",
     "font-src 'self'",

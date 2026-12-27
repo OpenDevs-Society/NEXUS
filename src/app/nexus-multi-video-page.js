@@ -18,10 +18,25 @@
   // Canlı anlık görüntü: HTTP anlık-görüntü adresi sunan kameralarda yavaş yenileme.
   // RTSP akışı tarayıcıda yoktur; sunmayan kamerada dürüst etiket kalır.
   var SNAP_PATHS = ['/snapshot.jpg', '/snap.jpg', '/cgi-bin/snapshot.cgi', '/onvif/snapshot-media', '/mjpeg'];
-  var snapState = {}; // index -> { path: n, dead: bool, busy: bool }
+  var snapState = {}; // index -> { path: n, dead: bool, busy: bool, uri: string|null }
+  function onvifUrlOf(d) {
+    return d && d.protocol === 'onvif' && window.nexusLan && window.nexusLan.onvif && typeof window.nexusLan.onvif.snapshotUrl === 'function'
+      ? window.nexusLan.onvif.snapshotUrl(d)
+      : null;
+  }
+  function showOnvifBytes(img, result) {
+    if (!result || !result.bytes || !result.bytes.length) return false;
+    var blobUrl = URL.createObjectURL(new Blob([result.bytes], { type: result.contentType || 'image/jpeg' }));
+    var old = img.getAttribute('src');
+    img.setAttribute('src', blobUrl);
+    if (old && old.indexOf('blob:') === 0) setTimeout(function () { try { URL.revokeObjectURL(old); } catch (e) {} }, 1000);
+    return true;
+  }
   function snapHostOf(d) {
     var h = String((d && d.host) || '').replace(/^https?:\/\//, '').split('/')[0];
-    return h || null;
+    if (!h) return null;
+    if (window.nexusLan && typeof window.nexusLan.addressError === 'function' && window.nexusLan.addressError(h)) return null;
+    return h;
   }
   function nativeHttp() {
     var c = window.Capacitor;
@@ -53,6 +68,23 @@
         }
       }
     };
+    if (st.uri) {
+      var discoveredUri = st.uri;
+      var fallback = function () {
+        st.uri = null;
+        st.path = 0;
+        st.busy = false;
+        snapTick(idx, host);
+      };
+      Promise.resolve()
+        .then(function () { return window.nexusLan.onvif.fetchSnapshot(devices[idx], discoveredUri); })
+        .then(function (result) {
+          if (!showOnvifBytes(img, result)) { fallback(); return; }
+          done(true);
+        })
+        .catch(fallback);
+      return;
+    }
     var bridge = window.nexusDesktop && typeof window.nexusDesktop.http === 'function' ? window.nexusDesktop.http : null;
     if (bridge) {
       Promise.resolve(bridge({ method: 'GET', url: url, binary: true, timeoutMs: 4000 }))
@@ -102,8 +134,10 @@
     var i = devices.indexOf(d);
     var status = NX.statusOf(d).text;
     var privacy = d && d.fields && d.fields.privacy === true;
+    var discovered = !privacy ? onvifUrlOf(d) : null;
     var host = !privacy ? snapHostOf(d) : null;
-    snapState[i] = { path: 0, dead: false, busy: false };
+    if (!host && discovered) host = discovered.replace(/^https?:\/\//, '').split('/')[0];
+    snapState[i] = { path: 0, dead: false, busy: false, uri: discovered };
     return '<a href="' + NX.deviceUrl(i) + '" class="block bg-white rounded-3xl p-2 nexus-card-shadow active-scale transition-transform">' +
       // Canlı anlık görüntü yoksa ürün fotoğrafı gerçek görüntü gibi algılanmaz: nötr yer tutucu + dürüst etiket.
       '<div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex flex-col items-center justify-center gap-2">' +
@@ -133,7 +167,10 @@
   function snapAll() {
     cams.forEach(function (d) {
       var i = devices.indexOf(d);
-      var host = snapHostOf(d);
+      var privacy = d.fields && d.fields.privacy === true;
+      var host = !privacy ? snapHostOf(d) : null;
+      var discovered = !privacy ? onvifUrlOf(d) : null;
+      if (!host && discovered) host = discovered.replace(/^https?:\/\//, '').split('/')[0];
       if (host && !(d.fields && d.fields.privacy === true)) snapTick(i, host);
     });
   }

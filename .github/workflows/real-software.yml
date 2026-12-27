@@ -28,7 +28,7 @@ jobs:
       MQTT_USER: nexus
       MQTT_PASS: nexus-ci-only
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 22
