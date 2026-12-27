@@ -58,7 +58,9 @@ WebView) identical. Big modules:
   Tasmota, WLED, ESPHome, Philips Hue, Home Assistant (token), Kasa (TCP
   9999), Yeelight (TCP 55443), WiZ (UDP 38899), LIFX (UDP 56700, binary
   packets), Govee (UDP 4001/4003, XOR checksum), Sonoff DIY, Tuya Local
-  (TCP 6668), Tapo, Wake-on-LAN.
+  (TCP 6668), Tapo, Wake-on-LAN. Manual ONVIF Device/Media SOAP discovery and
+  HTTP JPEG snapshots are also available; RTSP live view and HTTP Digest-only
+  authentication are not implemented.
 - `automation-engine.js` — runs schedules/sunset triggers on-device.
 - `cloud-sync.js` — optional Supabase profile/settings sync. Device
   credentials never leave the LAN.

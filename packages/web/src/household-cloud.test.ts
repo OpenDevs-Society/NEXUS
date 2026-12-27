@@ -66,10 +66,15 @@ function load(
     invite?: (i: any) => Promise<any>;
     hidden?: boolean;
     capacitor?: unknown;
+    user?: string;
     fetch?: (url: string, init: any) => Promise<unknown>;
   } = {},
 ) {
   const storage = makeStorage();
+  const owner = opts.user || "";
+  if (owner) storage.setItem("nexusCurrentUser", owner);
+  const storageKey = (key: string) =>
+    owner && key !== "nexusCurrentUser" ? `${owner}_${key}` : key;
   const calls: Call[] = [];
   const listeners: Record<string, Array<(e: any) => void>> = {};
   const dispatched: Array<{ type: string; detail: any }> = [];
@@ -79,8 +84,8 @@ function load(
   const win: Record<string, any> = {
     Capacitor: opts.capacitor,
     NEXUS_CLOUD: { url: "https://ornek.supabase.co", anonKey: "k".repeat(30) },
-    nexusGetItem: (k: string) => storage.getItem(k),
-    nexusSetItem: (k: string, v: string) => storage.setItem(k, v),
+    nexusGetItem: (k: string) => storage.getItem(storageKey(k)),
+    nexusSetItem: (k: string, v: string) => storage.setItem(storageKey(k), v),
     addEventListener: (type: string, fn: (e: any) => void) => (listeners[type] ||= []).push(fn),
     dispatchEvent: (e: any) => {
       dispatched.push({ type: e.type, detail: e.detail });
@@ -864,6 +869,7 @@ describe("Sunucu bildirimi — istemci durumları (dürüst)", () => {
     const p = plugin();
     const { hc, storage } = load({
       capacitor: cap("android", p),
+      user: "ben@ornek.com",
       fetch: (url, init) => {
         fetched.push({ url, init });
         return Promise.resolve({ ok: true });
@@ -877,8 +883,28 @@ describe("Sunucu bildirimi — istemci durumları (dürüst)", () => {
     );
     expect(fetched[0].init.method).toBe("DELETE");
     expect(fetched[0].init.headers.Authorization).toBe("Bearer AT");
-    expect(storage.getItem("nexusPushEnabled")).toBe("false");
-    expect(storage.getItem("nexusPushToken")).toBe("");
+    expect(storage.getItem("ben@ornek.com_nexusPushEnabled")).toBe("false");
+    expect(storage.getItem("ben@ornek.com_nexusPushToken")).toBe("");
+  });
+
+  it("çıkış web JSON token'ını Android tablosuna JSON nesnesi olarak GÖNDERMEZ", () => {
+    const fetched: Array<{ url: string; init: any }> = [];
+    const { hc, storage } = load({
+      user: "ben@ornek.com",
+      fetch: (url, init) => {
+        fetched.push({ url, init });
+        return Promise.resolve({ ok: true });
+      },
+    });
+    storage.setItem(
+      "ben@ornek.com_nexusPushToken",
+      JSON.stringify({ token: "WEB-TOKEN", at: 123 }),
+    );
+
+    hc.onSignOut({ accessToken: "AT" });
+
+    expect(fetched).toEqual([]);
+    expect(storage.getItem("ben@ornek.com_nexusPushToken")).toBe("");
   });
 
   it("ayar kopyası: ana anahtar/kategori/sessiz saat sunucuya gider; kayıtlı değilse hiçbir şey gitmez", async () => {

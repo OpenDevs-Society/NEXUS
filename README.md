@@ -28,9 +28,10 @@ vendor cloud, no subscription required (a free NEXUS account is). Windows · Lin
 
 - **Local-first control.** Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant
   and Sonoff (DIY) over local HTTP; TP-Link Kasa and Yeelight over local TCP;
-  WiZ, LIFX and Govee over UDP; Wake-on-LAN. Pairing is instant LAN discovery — no account,
-  key or server details per device (devices that need them are not offered). Connectors are written from public
-  protocol documentation and tested against simulated devices; **most are not yet verified on
+  WiZ, LIFX and Govee over UDP; Wake-on-LAN. Discovered devices pair over LAN without per-device
+  account details; manual connectors such as ONVIF explicitly ask for a Device Service URL and any
+  required credentials. Connectors are written from public protocol documentation and tested against
+  simulated devices; **most are not yet verified on
   real hardware** — see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and help us verify yours.
 - **Desktop with real tray automations.** The Windows/Linux program runs the same
   UI in a desktop shell with a sidebar, sits in the system tray, and keeps
@@ -82,7 +83,7 @@ src/app (single source)                generated copies — never edit by hand
 ├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions + migrations (accounts, billing webhooks, invites)
 ├─ scripts/        build/verify tooling (measure-layout, verify-site, site-*, legal-pdf…)
-├─ packages/       unit-tested modules (vitest: 2,972 tests) — mirror & hygiene guards included
+├─ packages/       unit-tested modules (vitest: 2,978 tests) — mirror & hygiene guards included
 └─ desktop/        Electron main/preload (tray mode, auto-update, automation worker)
 ```
 

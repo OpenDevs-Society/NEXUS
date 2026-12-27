@@ -75,6 +75,10 @@ describe("yedeği dışa aktarma", () => {
       `${user}_nexusRemoteHosts`,
       JSON.stringify({ "http://192.168.1.5": "http://100.64.0.5" }),
     );
+    storage.setItem(
+      `${user}_nexusPushToken`,
+      JSON.stringify({ token: "PUSH-BACKUP-SECRET", at: 123 }),
+    );
     const data = cloud.exportBackup();
     expect(data.app).toBe("nexus-backup");
     expect(data.keys.nexusDarkMode).toBe("true");
@@ -84,12 +88,14 @@ describe("yedeği dışa aktarma", () => {
     expect(data.keys).not.toHaveProperty("nexusUserPassword");
     expect(data.keys).not.toHaveProperty("nexusErrorLog");
     expect(data.keys).not.toHaveProperty("nexusRemoteHosts");
+    expect(data.keys).not.toHaveProperty("nexusPushToken");
     const text = JSON.stringify(data);
     for (const secret of [
       "SECRET-LOCAL-KEY",
       "hunter2",
       "TOKEN-123",
       "BOT-TOKEN",
+      "PUSH-BACKUP-SECRET",
       "x@y.z",
       "gizli",
     ])
@@ -109,6 +115,7 @@ describe("yedekten geri yükleme", () => {
       nexusUserEmail: "baska@hesap.com",
       nexusLanSecrets: "{}",
       nexusNotifyChannels: "{}",
+      nexusPushToken: JSON.stringify({ token: "IMPORTED-PUSH-SECRET", at: 123 }),
     },
     devices: [
       { name: "Salon Prizi", host: "http://192.168.1.50", protocol: "shelly", caps: ["switch"] },
@@ -153,6 +160,7 @@ describe("yedekten geri yükleme", () => {
     expect(storage.getItem(`${user}_nexusUserEmail`)).toBe("ayse@ornek.com");
     expect(storage.getItem(`${user}_nexusLanSecrets`)).toBeNull();
     expect(storage.getItem(`${user}_nexusNotifyChannels`)).toBeNull();
+    expect(storage.getItem(`${user}_nexusPushToken`)).toBeNull();
   });
 
   it("cihazları ekler, var olanı çoğaltmaz, yedekteki sır alanlarını yazmaz", () => {

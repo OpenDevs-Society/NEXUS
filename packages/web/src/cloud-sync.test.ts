@@ -40,6 +40,8 @@ function load(options: {
   WebSocket?: unknown;
   /** Capacitor ortamı: mobil uygulama gibi davranır. */
   native?: boolean;
+  /** Capacitor.getPlatform değeri (push token tablo seçimi için). */
+  platform?: string;
   /** Capacitor eklentileri (Browser, App...). */
   plugins?: Record<string, unknown>;
 }) {
@@ -51,6 +53,7 @@ function load(options: {
   if (options.native) {
     win.Capacitor = {
       isNativePlatform: () => true,
+      getPlatform: () => options.platform || "android",
       Plugins: options.plugins || {},
     };
   } else if (options.plugins) {
@@ -371,6 +374,81 @@ describe("Supabase kimlik doğrulama akışı", () => {
     await cloud.signOut();
     expect(storage.getItem("a@b.co_nexusCloudSession")).toBe(null);
   });
+
+  it("çıkış web JSON token'ını ham değerle nexus_push_tokens tablosundan bir kez siler", async () => {
+    const backend = fakeBackend();
+    const token = "web:TOKEN/+=?";
+    const { cloud, calls, storage, win } = await freshDevice(backend, {
+      nexusPushToken: JSON.stringify({ token, at: 123 }),
+    });
+    storage.setItem("b@b.co_nexusPushToken", JSON.stringify({ token: "B-TOKEN", at: 456 }));
+    const householdSignOut = vi.fn();
+    win.nexusHouseholdCloud = { onSignOut: householdSignOut };
+
+    await cloud.signOut();
+
+    const deletes = calls.filter(
+      (call) => call.url.includes("/rest/v1/nexus_push_tokens") && call.method === "DELETE",
+    );
+    expect(deletes).toHaveLength(1);
+    expect(deletes[0].url).toContain("token=eq." + encodeURIComponent(token));
+    expect(deletes[0].url).not.toContain(encodeURIComponent("{"));
+    expect(calls.some((call) => call.url.includes("/rest/v1/push_tokens"))).toBe(false);
+    expect(householdSignOut).not.toHaveBeenCalled();
+    expect(storage.getItem("a@b.co_nexusPushToken")).toBeNull();
+    expect(storage.getItem("b@b.co_nexusPushToken")).toBe(
+      JSON.stringify({ token: "B-TOKEN", at: 456 }),
+    );
+    expect(storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+    const logoutIndex = calls.findIndex((call) => call.url.includes("/auth/v1/logout"));
+    expect(calls.indexOf(deletes[0])).toBeLessThan(logoutIndex);
+  });
+
+  it("çıkış Android raw token'ını yalnız push_tokens tablosundan bir kez siler", async () => {
+    const backend = fakeBackend();
+    const token = "android:RAW/+=?";
+    const { cloud, calls, storage } = load({
+      config: CONFIG,
+      user: "a@b.co",
+      native: true,
+      platform: "android",
+      handler: backend.handler,
+    });
+    await cloud.signIn("a@b.co", "parola-123");
+    storage.setItem("a@b.co_nexusPushToken", token);
+
+    await cloud.signOut();
+
+    const deletes = calls.filter(
+      (call) => call.url.includes("/rest/v1/push_tokens") && call.method === "DELETE",
+    );
+    expect(deletes).toHaveLength(1);
+    expect(deletes[0].url).toContain("token=eq." + encodeURIComponent(token));
+    expect(calls.some((call) => call.url.includes("/rest/v1/nexus_push_tokens"))).toBe(false);
+    expect(storage.getItem("a@b.co_nexusPushToken")).toBeNull();
+    expect(storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+  });
+
+  it("bulut kapalıyken çıkış ağ çağrısı yapmadan kullanıcı önekli token'ı temizler", async () => {
+    const { cloud, calls, storage } = load({ config: null, user: "a@b.co" });
+    storage.setItem(
+      "a@b.co_nexusCloudSession",
+      JSON.stringify({
+        accessToken: "AT",
+        refreshToken: "RT",
+        expiresAt: Date.now() + 60000,
+        userId: "u1",
+        email: "a@b.co",
+      }),
+    );
+    storage.setItem("a@b.co_nexusPushToken", JSON.stringify({ token: "OFFLINE-TOKEN", at: 123 }));
+
+    await cloud.signOut();
+
+    expect(calls).toEqual([]);
+    expect(storage.getItem("a@b.co_nexusPushToken")).toBeNull();
+    expect(storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+  });
 });
 
 describe("cihaz senkronu ve çevrimdışı dayanıklılık", () => {
@@ -552,12 +630,31 @@ describe("hesap durumu senkronu (profil, ayarlar, sahneler ...)", () => {
       nexusLastRecoveryValue: "a@b.co",
       nexusLastRecoveryMethod: "email",
       nexusPairedDevices: "[]",
+      nexusPushToken: JSON.stringify({ token: "PUSH-SECRET", at: 123 }),
     });
     await cloud.syncState();
     expect([...backend.db.keys()]).toEqual(["nexusUserName"]);
     const sent = JSON.stringify(backend.stateCalls("POST").map((c) => c.body));
     expect(sent).not.toContain("SIR");
+    expect(sent).not.toContain("PUSH-SECRET");
     expect(sent).not.toContain("tok-");
+  });
+
+  it("eski sürümün generic tabloya sızdırdığı push token satırını siler ve yerelde uygulamaz", async () => {
+    const backend = fakeBackend();
+    const local = JSON.stringify({ token: "LOCAL-TOKEN", at: 123 });
+    backend.db.set("nexusPushToken", {
+      value: JSON.stringify({ token: "REMOTE-TOKEN", at: 456 }),
+      updated_at: "2026-10-20T10:00:00.000Z",
+    });
+    const { cloud, storage } = await freshDevice(backend, { nexusPushToken: local });
+
+    const result = await cloud.syncState();
+
+    expect(backend.db.has("nexusPushToken")).toBe(false);
+    expect(storage.getItem("a@b.co_nexusPushToken")).toBe(local);
+    expect(result.removed).toBe(1);
+    expect(result.pulled).toBe(0);
   });
 
   it("cihaza özel aralık ve sunucu üyelik alanları iki yönde de eşitlenmez", async () => {
@@ -1619,6 +1716,22 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
     // Oturum yerinde ve gerçek değeriyle duruyor; saldırgan/bozuk satır geçersiz.
     expect(storage.getItem("ayse@ornek.com_nexusCloudSession")).toContain("at-rt");
     expect(storage.getItem("ayse@ornek.com_nexusPairedDevices")).toBe(null);
+  });
+
+  it("push token realtime durum satırıyla yerelde ASLA üzerine yazılmaz", async () => {
+    const local = JSON.stringify({ token: "LOCAL-TOKEN", at: 123 });
+    const { storage, sock } = await withRealtime((s) =>
+      s.setItem("ayse@ornek.com_nexusPushToken", local),
+    );
+    sock.emit("nexus_user_state", {
+      record: {
+        user_id: "u-rt",
+        key: "nexusPushToken",
+        value: JSON.stringify({ token: "REMOTE-TOKEN", at: 456 }),
+        updated_at: "2026-10-25T10:00:00Z",
+      },
+    });
+    expect(storage.getItem("ayse@ornek.com_nexusPushToken")).toBe(local);
   });
 
   it("cihaz eklemesi ve silmesi eşlenir", async () => {

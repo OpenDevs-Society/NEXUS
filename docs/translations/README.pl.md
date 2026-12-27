@@ -23,8 +23,9 @@ Jedna aplikacja, która rozmawia z Twoimi urządzeniami **bezpośrednio w Twojej
 
 - **Sterowanie przede wszystkim lokalne.** Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant
   oraz Sonoff (DIY) przez lokalne HTTP; TP-Link Kasa i Yeelight przez lokalne TCP;
-  WiZ, LIFX i Govee przez UDP; Wake-on-LAN. Parowanie polega na natychmiastowym wykrywaniu w sieci LAN — bez konta,
-  klucza ani danych serwera dla poszczególnych urządzeń (urządzenia, które ich wymagają, nie są oferowane). Konektory zostały napisane
+  WiZ, LIFX i Govee przez UDP; Wake-on-LAN. Wykrywane urządzenia parują się w sieci LAN bez danych konta dla poszczególnych
+  urządzeń; łączniki konfigurowane ręcznie, takie jak ONVIF, jawnie proszą o adres
+  Device Service URL i wymagane dane logowania. Konektory zostały napisane
   na podstawie publicznej dokumentacji protokołów i przetestowane na symulowanych urządzeniach; **większość nie została jeszcze zweryfikowana
   na prawdziwym sprzęcie** — zobacz [docs/COMPATIBILITY.md](../COMPATIBILITY.md) i pomóż nam zweryfikować Twoje urządzenia.
 - **Aplikacja desktopowa z prawdziwymi automatyzacjami w zasobniku systemowym.** Program dla Windows/Linux uruchamia ten sam
@@ -77,7 +78,7 @@ src/app (single source)                generated copies — never edit by hand
 ├─ www/public/     marketing site (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions + migrations (accounts, billing webhooks, invites)
 ├─ scripts/        build/verify tooling (measure-layout, verify-site, site-*, legal-pdf…)
-├─ packages/       unit-tested modules (vitest: 2,972 tests) — mirror & hygiene guards included
+├─ packages/       unit-tested modules (vitest: 2,978 tests) — mirror & hygiene guards included
 └─ desktop/        Electron main/preload (tray mode, auto-update, automation worker)
 ```
 

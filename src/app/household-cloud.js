@@ -914,9 +914,17 @@
     return savePushToken(raw(PUSH_TOKEN)).then(function () { return true; }, function () { return false; });
   }
 
-  // Çıkış: oturum silinmeden ÖNCE (cloud-sync.js signOut çağırır) token'ı sunucudan sil ve yerelde kapat.
+  // Çıkış: yalnızca Android raw token'ı bu modülün push_tokens tablosundan sil.
+  // Web JSON kaydı ve web/raw kayıtlarının nexus_push_tokens DELETE'i cloud-sync signOut'a aittir;
+  // buradan yanlış tabloya ya da JSON nesnesiyle istek çıkamaz.
   function onSignOut(current) {
-    var token = raw(PUSH_TOKEN);
+    var stored = raw(PUSH_TOKEN);
+    var token = stored;
+    try {
+      var parsed = JSON.parse(stored || "null");
+      if (parsed && typeof parsed === "object") token = "";
+    } catch (e) { /* Android raw token JSON değildir */ }
+    if (nativePlatform() !== "android") token = "";
     try { window.nexusSetItem(PUSH_FLAG, "false"); window.nexusSetItem(PUSH_TOKEN, ""); window.nexusSetItem(PUSH_STATE, "off"); } catch (e) {}
     var c = window.NEXUS_CLOUD;
     if (!token || !current || !current.accessToken || !c || !c.url) return;

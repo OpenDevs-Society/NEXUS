@@ -24,7 +24,7 @@ Cihazlarınızla **doğrudan kendi yerel ağınızda** konuşan tek uygulama —
 
 ## Neden NEXUS
 
-- **Yerel ağ öncelikli kontrol.** Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant ve Sonoff (DIY) yerel HTTP ile; TP-Link Kasa ve Yeelight yerel TCP ile; WiZ, LIFX ve Govee UDP ile; Wake-on-LAN. Eşleştirme, LAN'da anında keşif yapar — cihaz başına hesap, anahtar veya sunucu bilgisi gerekmez (bunları gerektiren cihazlar listelenmez). Bağlayıcılar herkese açık protokol belgelerine göre yazılmış ve benzetilmiş cihazlarla test edilmiştir; **çoğu henüz gerçek donanımda doğrulanmadı** — [docs/COMPATIBILITY.md](../COMPATIBILITY.md) sayfasına bakın ve kendi cihazınızı doğrulamamıza yardım edin.
+- **Yerel ağ öncelikli kontrol.** Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant ve Sonoff (DIY) yerel HTTP ile; TP-Link Kasa ve Yeelight yerel TCP ile; WiZ, LIFX ve Govee UDP ile; Wake-on-LAN. Keşfedilen cihazlar LAN üzerinden cihaz başına hesap bilgisi olmadan eşleşir; ONVIF gibi elle yapılandırılan bağlayıcılar Device Service URL'sini ve gerekiyorsa kimlik bilgilerini açıkça ister. Bağlayıcılar herkese açık protokol belgelerine göre yazılmış ve benzetilmiş cihazlarla test edilmiştir; **çoğu henüz gerçek donanımda doğrulanmadı** — [docs/COMPATIBILITY.md](../COMPATIBILITY.md) sayfasına bakın ve kendi cihazınızı doğrulamamıza yardım edin.
 - **Gerçek tepsi otomasyonlarına sahip masaüstü uygulaması.** Windows/Linux programı, yan menülü aynı arayüzü masaüstü kabuğunda çalıştırır; sistem tepsisinde kalır ve pencere kapalıyken de zamanlanmış ve gün batımı otomasyonlarını yürütür.
 - **Ücretsiz kullanım kotası olan yerleşik yapay zekâ asistanı.** Sohbet, cihaz komutlarını yerel olarak çalıştırır ("salondaki ışıkları kapat", "klimayı 22 dereceye ayarla"); bulut yedeği günlük ücretsiz kredi kotasıyla birden fazla sağlayıcıyı sırayla kullanır (Cloudflare → Groq → Gemini → OpenRouter). Sesli giriş/çıkış API anahtarı veya sunucu gerektirmez: konuşma tanıma ve her dil için konuşma sentezi (68 arayüz dilinin tamamında, tam yerel ayar ve ses eşleşmesiyle; yanlış dilde konuşma olmadan) cihazın kendi seslerini kullanır ([docs/VOICE.md](../VOICE.md)).
 - **Mimariden gelen gizlilik.** Cihaz komutları ağınızdan çıkmaz. Bulut eşitleme isteğe bağlıdır ve yalnızca profil/ayarları saklar — cihaz kimlik bilgilerini asla saklamaz. Bu bilgiler cihazda kalır ve işletim sistemi anahtarlığı / Android Keystore ile şifrelenir.
@@ -63,7 +63,7 @@ src/app (tek kaynak)                 elle düzenlenmeyen üretilmiş kopyalar
 ├─ www/public/     tanıtım sitesi (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions ve geçişler (hesaplar, faturalama webhook'ları, davetler)
 ├─ scripts/        derleme/doğrulama araçları (measure-layout, verify-site, site-*, legal-pdf…)
-├─ packages/       birim testli modüller (vitest: 2,972 test) — ayna ve hijyen korumaları dâhil
+├─ packages/       birim testli modüller (vitest: 2,978 test) — ayna ve hijyen korumaları dâhil
 └─ desktop/        Electron main/preload (tepsi, otomatik güncelleme, otomasyon işçisi)
 ```
 

@@ -551,27 +551,90 @@
     });
   }
 
+  function pushOwnerNames(current) {
+    var canonical = canonicalOwner(current && current.email ? current.email : "");
+    var names = ownerSpellings(canonical);
+    var pointer = String(safeGet(OWNER_POINTER) || "");
+    if (pointer && (!canonical || pointer.toLowerCase() === canonical)) {
+      var known = names.some(function (name) { return name.toLowerCase() === pointer.toLowerCase(); });
+      if (!known) names.push(pointer);
+    }
+    return names;
+  }
+
+  function pushStorageKeys(current, key) {
+    var keys = [];
+    pushOwnerNames(current).forEach(function (name) { keys.push(name + "_" + key); });
+    keys.push(key); // en eski şema: öneksiz tek kayıt
+    return keys;
+  }
+
+  function readPushToken(current) {
+    var keys = pushStorageKeys(current, "nexusPushToken");
+    for (var i = 0; i < keys.length; i++) {
+      var raw = safeGet(keys[i]);
+      if (!raw) continue;
+      var parsed = false;
+      var value = null;
+      try { value = JSON.parse(raw); parsed = true; } catch (e) { /* Android raw token */ }
+      if (parsed) {
+        if (value && typeof value === "object") {
+          // push.js web kaydı: { token, at }. Nesnenin kendisi ASLA token diye gönderilmez.
+          if (typeof value.token === "string" && value.token.trim()) {
+            return { token: value.token.slice(0, 512), web: true };
+          }
+          continue;
+        }
+        if (typeof value === "string" && value) return { token: value.slice(0, 512), web: false };
+        continue;
+      }
+      // household-cloud.js Android kaydı: raw FCM token.
+      return { token: String(raw).slice(0, 512), web: false };
+    }
+    return null;
+  }
+
+  function clearPushStorage(current) {
+    ["nexusPushToken", "nexusPushEnabled", "nexusPushState"].forEach(function (key) {
+      pushStorageKeys(current, key).forEach(function (full) {
+        try { localStorage.removeItem(full); } catch (e) { /* özel mod */ }
+      });
+    });
+  }
+
+  function pushTokenTable(saved) {
+    if (saved.web) return "nexus_push_tokens";
+    try {
+      if (window.Capacitor && typeof window.Capacitor.getPlatform === "function" && String(window.Capacitor.getPlatform()).toLowerCase() === "android") {
+        return "push_tokens";
+      }
+    } catch (e) {}
+    return "nexus_push_tokens";
+  }
+
   function signOut() {
     var current = readSession();
-    // Sunucu bildirimi token'ı oturum silinmeden ÖNCE sunucudan kaldırılır (Aile modülü, yoksa atlanır).
-    try { if (current && window.nexusHouseholdCloud && window.nexusHouseholdCloud.onSignOut) window.nexusHouseholdCloud.onSignOut(current); } catch (e) { /* çıkışı engellemez */ }
-    writeSession(null);
-    rtStop();
-    // Bu cihazın push token'ını bu hesaptan düşür: aynı tarayıcıda başka hesaba
-    // geçilirse eski hesaba giden push bu cihazı uyandırmasın.
-    try {
-      var saved = JSON.parse(localStorage.getItem("nexusPushToken") || "null");
-      if (current && current.accessToken && saved && saved.token) {
-        api("/rest/v1/nexus_push_tokens?token=eq." + encodeURIComponent(saved.token), {
+    var saved = readPushToken(current);
+    // Token'ı oturum silinmeden ÖNCE yakala ve temizle: başka hesaba geçince eski
+    // token okunamasın. DELETE burada merkezileşti; household callback'i ikinci istek atamasın.
+    clearPushStorage(current);
+    var removal = Promise.resolve();
+    if (current && current.accessToken && saved && saved.token && cfg()) {
+      try {
+        removal = api("/rest/v1/" + pushTokenTable(saved) + "?token=eq." + encodeURIComponent(saved.token), {
           method: "DELETE",
           headers: authHeader(current),
-        }).catch(function () { /* best-effort */ });
-      }
-      localStorage.removeItem("nexusPushToken");
-    } catch (e) { /* özel mod */ }
+        }).catch(function () { /* best-effort: yerel çıkış yine tamamlanır */ });
+      } catch (e) { /* çıkışı engellemez */ }
+    }
+    writeSession(null);
+    rtStop();
     if (!current || !cfg()) return Promise.resolve(null);
-    return api("/auth/v1/logout", { method: "POST", headers: { Authorization: "Bearer " + current.accessToken } }).catch(function () {
-      return null;
+    // DELETE yanıtı logout'tan önce gelir; aksi hâlde oturum iptali yetkilendirmeyi düşürebilir.
+    return removal.then(function () {
+      return api("/auth/v1/logout", { method: "POST", headers: { Authorization: "Bearer " + current.accessToken } }).catch(function () {
+        return null;
+      });
     });
   }
 
@@ -876,6 +939,8 @@
     // Yerel hata günlüğü (theme.js): yalnız bu cihazda, kullanıcı kendisi kopyalamadıkça hiçbir yere gitmez.
     nexusErrorLog: 1,
     nexusRemoteHosts: 1,
+    // FCM kayıt token'ı bu cihaza ve hesaba aittir; generic sync/yedek/realtime/import'a girmez.
+    nexusPushToken: 1,
   };
 
   function currentUserKey() {
@@ -982,10 +1047,16 @@
         var local = snapshotState(user);
         var meta = loadMeta(current.userId);
         var remote = {};
-        (rows || []).forEach(function (r) { if (!STATE_EXCLUDE[r.key]) remote[r.key] = r; });
+        var excludedRemote = {};
+        (rows || []).forEach(function (r) {
+          if (!STATE_EXCLUDE[r.key]) remote[r.key] = r;
+          else excludedRemote[r.key] = true;
+        });
         var nowIso = new Date().toISOString();
         var upserts = [];
         var deletes = [];
+        // Eski sürümlerin generic tabloya sızdırdığı push token satırını da temizle.
+        if (excludedRemote.nexusPushToken) deletes.push("nexusPushToken");
         var pulledKeys = [];
         var removedKeys = [];
 

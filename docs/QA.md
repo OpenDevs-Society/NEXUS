@@ -1060,6 +1060,27 @@ Recorded 2026-10-29 against the current `www/` mirror:
 Limits: no real IP camera has been tried. RTSP live view and HTTP Digest-only
 authentication remain unimplemented, and no hardware-verified badge is claimed.
 
+## Push token lifecycle qualification (2026-12-27)
+
+- Final isolated suite: **171 files / 2,978 tests passed**. The focused run was
+  **3 files / 155 tests passed** across `cloud-sync.test.ts`, `backup.test.ts` and
+  `household-cloud.test.ts`; typecheck and the repository `format:check` gate also passed.
+- Tests prove that the per-user web JSON token and Android raw token never enter generic
+  state sync, backup export/import or realtime apply. A token row leaked by an older version
+  into `nexus_user_state` is deleted on the next successful state sync instead of being applied.
+- Web sign-out sends exactly one `nexus_push_tokens` DELETE containing the raw token, not the
+  JSON object; Android sign-out sends exactly one `push_tokens` DELETE and no web-table DELETE.
+  The DELETE completes before logout. Local token material is cleared even when cloud is disabled,
+  and account B's separate record is not reused or removed by account A's sign-out.
+- Guarded marketing build: **923/923 files, 0 differences**; all three protected restores matched.
+  The user-owned root `public/` stayed **61/61 files, 0 differences**, and all five protected user
+  files retained their SHA-256 hashes. SHELL: **144 files / 0 missing / 3,032.3 KiB**, within the
+  3,072 KiB budget; source, www, iOS, Android and desktop stamps match `nexus-shell-fdabb0bcfe47`.
+
+Limits: these are mock storage/REST tests, not hosted Supabase or real FCM delivery qualification.
+Closed-app push still requires the external two-account/phone/browser checks. Already downloaded
+backup files cannot be recalled; newly exported backups exclude the token.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

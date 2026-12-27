@@ -21,6 +21,11 @@ sohbeti bildiriminin) alıcının bildirim merkezine düşmesi.
   RLS: kullanıcı yalnızca kendi satırını yazar/okur/siler).
 - Token kaydı: `src/app/push.js` — oturum açılınca kendini kaydeder, çıkışta
   satır silinir (cloud-sync signOut), 12 günde bir yeniler.
+- Token kullanıcı önekli yerel depoda durur; generic durum senkronu, yedek,
+  realtime ve geri yükleme kapsamı dışındadır. Sign-out web JSON ve Android raw
+  biçimlerini ayırır, doğru tabloya tek DELETE gönderir ve bulut kapalıyken bile
+  yerel token'ı temizler. Eski sürümlerin generic `nexus_user_state` tablosuna
+  yazdığı token satırı sonraki başarılı senkronda silinir.
 - Yapılandırma `cloud-config.js` içindeki `window.NEXUS_FIREBASE`'ten gelir
   (gitignore'da; CI'da `ensure-cloud-config.mjs` ortam değişkenlerinden üretir).
   Değer yoksa push modülü **no-op** — hiçbir ağ çağrısı yok, kanal hata da üretmez.
