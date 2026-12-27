@@ -79,6 +79,10 @@
         nxToggleAuthMode();
         return;
       }
+      if (actionName === "forgot-password") {
+        nxForgotPassword();
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {

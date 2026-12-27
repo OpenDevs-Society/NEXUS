@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,948 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,949 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -556,6 +556,37 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
   `nexus-shell-420b79911c8f`, within the **3072 KiB** budget.
 - Runtime `onerror` and the remaining **7,412 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Forgot password handler CSP slice (2026-12-27)
+
+- The slice removed **476 `onclick="nxForgotPassword()"` attributes**, one on each regular
+  page, and replaced them with `data-nx-action="forgot-password"`. The delegated head listener
+  uses `closest()`, does not call `preventDefault()`, and preserves unknown-action fallthrough.
+  `nxForgotPassword()` and the separate recovery Close button are unchanged.
+- Baseline A/B covered EN `/`, TR `/tr/` and AF `/af/` with controlled auth-modal setup,
+  fixture-routed HTTPS and `probe@example.com`. A real mouse click hit the child `SPAN`.
+  Normal baseline and migrated runs matched in **3/3 scenarios**: prompt opened with the email
+  prefilled, input wrap/cancel state matched, and the existing delegated cancel closed it without
+  confirmation. Strict baseline stayed blocked in **3/3** with **19 load + 0 interaction**
+  violations each; migrated strict worked and matched normal with **18 load + 0 interaction**
+  each. Totals fell **57 → 54**, interaction stayed **0 → 0**, and `auth/v1/recover` requests
+  were **0 in every baseline/migrated, normal/strict scenario** because confirm was never clicked.
+  Machine verification passed with empty behavior, error and network failure arrays.
+- Generated comparison against `5e540064` covered **923/923 files**: **476 changed HTML / 206
+  unchanged HTML**, zero normalized differences, only `assets/site-head.js` as non-HTML change,
+  byte-identical `site.js`, head hash `3b10eced5c`, and remaining debt of **6,936 handlers:
+  5,032 onclick + 1,428 onsubmit + 476 onchange**. A second build produced **0 differences
+  across the 923-file SHA-256 manifest**; the three local files were restored with matching hashes.
+- The targeted run passed **5 files / 31 tests**, and the full suite passed **170 files /
+  2,949 tests**. Smoke passed with **0 notes**. Full `verify-site` exited 0 with **15
+  informational notes / 0 errors**: 13 external GitHub API 403 notes and two known EN/TR hero
+  notes. Header audit passed **340 measurements / 0 findings**. The first build logged an
+  external `/issues?state=all` 403 fallback and the second a `/contributors` 403 fallback; both
+  exited 0 and restore/generated comparisons were clean. Encoding checked **4,047 files / 0
+  errors**; format, typecheck, layout, syntax and diff checks passed. SHELL remained **144 files /
+  3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **6,936 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)

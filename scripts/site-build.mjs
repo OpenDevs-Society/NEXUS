@@ -2780,7 +2780,7 @@ function renderAuthModal(c) {
         <button type="button" class="nx-auth-link" data-nx-action="toggle-auth-mode">
           <span id="nxAuthSwitchPrompt">${isTr ? 'Hesabın yok mu? Yeni Hesap Oluştur' : tx("Don't have an account? Sign up")}</span>
         </button>
-        <button type="button" class="nx-auth-link muted" onclick="nxForgotPassword()">
+        <button type="button" class="nx-auth-link muted" data-nx-action="forgot-password">
           <span>${isTr ? 'Şifremi Unuttum' : tx('Forgot Password?')}</span>
         </button>
       </div>
