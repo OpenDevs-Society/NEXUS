@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **166 files / 2,921 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **167 files / 2,925 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -132,6 +132,22 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
 - Essential offline SHELL: **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**,
   below the 3072 KiB budget; stamp `nexus-shell-420b79911c8f`. Adding every page/runtime
   stylesheet was rejected because its 3077.6 KiB projection exceeded the budget.
+- Generated marketing site style CSP: **682 HTML files across 68 languages** now have
+  **0 style attributes and 0 `<style>` blocks**, down from 10,404 and 613. Four source
+  CSS files mirror to generated assets, all **613 CSS links carry current content
+  hashes**, and `_headers` uses `style-src 'self'`; the script policy is unchanged.
+- Site verification: the new permanent guard passed **4/4 tests**, smoke passed with
+  **0 notes**, and full `verify-site` passed with **2 informational notes / 0 errors**
+  while serving the real CSP header. Direct tracked-original A/B was identical in
+  **17/20 scenarios** with zero CSP, page, or local-request errors. The other three
+  were traced to stale generated text; against a fresh build from the unmodified HEAD
+  generator, the targeted **5/5 scenarios were identical in computed style and geometry**
+  with zero errors. Fresh-HEAD versus migrated current has identical text in all 682
+  HTML files and only the expected 613 HTML changes.
+- Pre-existing generated drift is disclosed separately: **63 index files** changed from
+  `Windows · Linux · Android` to the source-truth `Windows · macOS · Linux · Android`
+  when the required build refreshed stale tracked HTML. This was present between
+  tracked HEAD and a fresh HEAD build, not introduced by the style migration.
 - A post-sync CSS whitespace normalization once left the SW stamp stale; `sw-version`
   correctly caught it. A fresh `node scripts/sync-www.mjs` after the last content edit
   restored the content hash and the full suite passed. The stamp is generated, never
@@ -194,7 +210,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 166 files / **2921/2921** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 167 files / **2925/2925** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

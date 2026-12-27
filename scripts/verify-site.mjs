@@ -248,6 +248,12 @@ for (const [file, cur, saveText] of [
     const h = readFileSync(join(PUB, "_headers"), "utf8");
     check("site: _headers üretimden geliyor (elle kopya değil)", /site-build\.mjs → renderHeaders\(\)/.test(h));
     check("site: CSP frame-src yalnız site", /frame-src 'self'/.test(h) && !h.includes(appOrigin), h.match(/frame-src[^;]*/)?.[0]);
+    const styleDirective = h.match(/style-src\s+([^;]+)/i)?.[1] || "";
+    check(
+      "site: style-src strict (unsafe-inline yok)",
+      styleDirective.includes("'self'") && !styleDirective.includes("'unsafe-inline'"),
+      styleDirective,
+    );
   } else check("site: _headers var", false);
   if (existsSync(join(ROOT, "www", "_headers"))) {
     const a = readFileSync(join(ROOT, "www", "_headers"), "utf8");
@@ -556,10 +562,14 @@ const MIME = {
 };
 let server = null;
 if (!LIVE) {
+const localCsp = readFileSync(join(PUB, "_headers"), "utf8").match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1].trim() || "";
 server = http.createServer(async (req, res) => {
   const send = async (file) => {
     const data = await readFile(file);
-    res.writeHead(200, { "content-type": MIME[extname(file)] || "application/octet-stream" });
+    res.writeHead(200, {
+      "content-type": MIME[extname(file)] || "application/octet-stream",
+      "content-security-policy": localCsp,
+    });
     res.end(data);
   };
   try {
@@ -579,7 +589,7 @@ server = http.createServer(async (req, res) => {
     }
     throw new Error("no candidate");
   } catch {
-    res.writeHead(404, { "content-type": "text/html; charset=utf-8" });
+    res.writeHead(404, { "content-type": "text/html; charset=utf-8", "content-security-policy": localCsp });
     try {
       res.end(await readFile(join(PUB, "404.html")));
     } catch {

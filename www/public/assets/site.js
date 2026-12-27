@@ -569,8 +569,8 @@ function nxSiteAvatarActions(){
   try{ g=localStorage.getItem('nexusUserGoogleAvatar')||''; }catch(e){}
   var rev=document.getElementById('nxAvatarRevertGoogle');
   var rm=document.getElementById('nxAvatarRemove');
-  if(rev) rev.style.display = (g && cur!==g) ? '' : 'none';
-  if(rm) rm.style.display = (cur.indexOf('data:')===0) ? '' : 'none';
+  if(rev) { rev.style.display = (g && cur!==g) ? '' : 'none'; rev.classList.toggle('nx-site-hidden', !(g && cur!==g)); }
+  if(rm) { rm.style.display = (cur.indexOf('data:')===0) ? '' : 'none'; rm.classList.toggle('nx-site-hidden', cur.indexOf('data:')!==0); }
 }
 
 // --- Hesap e-postası değiştirme ----------------------------------------------
