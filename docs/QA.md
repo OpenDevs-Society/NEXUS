@@ -1030,6 +1030,36 @@ Recorded 2026-10-29 against the current `www/` mirror:
      it does not claim that a real iPhone completed pairing. That remains the
      human step below.
 
+## ONVIF snapshot qualification (2026-12-27)
+
+- Final suite: **171 files / 2,972 tests passed**. `packages/web/src/lan-onvif.test.ts`
+  contributes 11 tests for the real SOAP sequence, independent Node SHA-1 digest
+  verification, anonymous and authenticated discovery, profile fallback, same-host and
+  private-LAN URL guards, RTSP/userinfo/sensitive-query rejection, HTTP 401 and SOAP
+  Fault handling, binary JPEG validation, pair-record secret separation, form behavior,
+  and a real loopback HTTP discovery/fetch run.
+- `packages/web/src/camera-snapshot.test.ts` has 7 tests. The new cases prove discovered
+  ONVIF URI preference, fallback to the existing HTTP paths, zero URI resolution or
+  network transport in privacy mode, and no request to a public camera address.
+- `node scripts/verify-onvif-e2e.mjs`: **passed=true** against the actual generated
+  `www/nexus-pair.html` and `www/nexus-multi-video.html`. Chromium completed
+  GetDeviceInformation → GetCapabilities → GetProfiles → GetSnapshotUri, paired exactly
+  one camera, cleared the password input, kept credentials out of the paired record and
+  in the local secret store, rendered a real 2×2 JPEG as a blob, and made **0 new GET**
+  requests after privacy mode was enabled. Page errors and CSP errors were both zero.
+  External services were fixture-blocked; this was a loopback camera, not hardware.
+- `node scripts/ui-audit.mjs --only=pair,multi-video --profiles=phone,desktop --no-shots`:
+  **16 measurements / 0 findings**.
+- Guarded marketing build: **923/923 files, 0 differences**; all three protected generated
+  files restored with matching hashes. The user-owned root `public/` manifest stayed
+  **61/61 files, 0 differences**. ONVIF was deliberately kept out of the supported-device
+  brand list and marketing chips until real-device evidence and limitation copy exist.
+- SHELL: **144 files / 0 missing / 3,031.9 KiB**, within the 3,072 KiB budget; source,
+  www, iOS, Android and desktop stamps match `nexus-shell-157aa2ed8d83`.
+
+Limits: no real IP camera has been tried. RTSP live view and HTTP Digest-only
+authentication remain unimplemented, and no hardware-verified badge is claimed.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

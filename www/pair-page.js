@@ -55,6 +55,7 @@ function normalizeHost(raw) {
 }
 
 var KIND_PROFILE = {
+  camera: { caps: ["camera", "snapshot"], img: "security-indoor-camera.png" },
   light: { caps: ["switch", "brightness"], img: "generic-led-bulb.png" },
   plug: { caps: ["switch", "energy"], img: "generic-smart-plug.png" },
   switch: { caps: ["switch"], img: "control-single-wall-switch.png" },
@@ -132,6 +133,10 @@ function controlSummary(found) {
       ? window.nexusLan.protocolFor(found.protocol)
       : null;
   var supported = (p && p.caps) || [];
+  if (found.protocol === "onvif")
+    return typeof window.nexusT === "function"
+      ? window.nexusT("yerel ağda HTTP anlık görüntü", "HTTP snapshot on the local network")
+      : "yerel ağda HTTP anlık görüntü";
   if (!supported.length) return "bu sürümde kontrol edilemiyor";
   var base =
     found.caps ||
@@ -529,6 +534,118 @@ function connectHaDirect() {
     .then(function () {
       if (btn) btn.disabled = false;
     });
+}
+
+// ONVIF: kullanıcı açıkça Device Service adresini girer; otomatik subnet taramasına SOAP eklenmez.
+function onvifText(tr, en) {
+  return typeof window.nexusT === "function" ? window.nexusT(tr, en) : tr;
+}
+function onvifErrorText(error) {
+  var code = error && error.code;
+  if (code === "auth")
+    return onvifText(
+      "Kamera kimlik bilgilerini reddetti. ONVIF kullanıcı adını ve parolayı kontrol et.",
+      "The camera rejected the credentials. Check the ONVIF username and password.",
+    );
+  if (code === "rtsp-unsupported")
+    return onvifText(
+      "Kamera RTSP adresi verdi. NEXUS burada yalnız HTTP JPEG anlık görüntüyü destekliyor.",
+      "The camera returned RTSP. NEXUS supports only HTTP JPEG snapshots here.",
+    );
+  if (code === "unsafe-url")
+    return onvifText(
+      "Kamera adresi güvenli değil veya yerel ağ dışında. Adreste kullanıcı bilgisi ya da gizli sorgu anahtarı olamaz.",
+      "The camera URL is unsafe or outside the local network. Userinfo and secret query keys are not allowed.",
+    );
+  if (code === "no-crypto")
+    return onvifText(
+      "Bu ortam ONVIF parola doğrulaması için gereken WebCrypto API'sini sağlamıyor.",
+      "This environment does not provide the WebCrypto API required for ONVIF password authentication.",
+    );
+  return onvifText(
+    "ONVIF kamerasına bağlanılamadı. Device Service adresini, ONVIF ayarını ve ağ bağlantısını kontrol et.",
+    "Could not connect to the ONVIF camera. Check the Device Service URL, ONVIF settings, and network connection.",
+  );
+}
+function connectOnvifDirect() {
+  var hostInput = document.getElementById("onvif-direct-host");
+  var userInput = document.getElementById("onvif-direct-username");
+  var passInput = document.getElementById("onvif-direct-password");
+  var status = document.getElementById("onvif-direct-status");
+  var result = document.getElementById("onvif-result");
+  var btn = document.getElementById("onvif-direct-connect-btn");
+  var host = hostInput ? hostInput.value.trim() : "";
+  var username = userInput ? userInput.value : "";
+  var password = passInput ? passInput.value : "";
+  if (status) status.classList.remove("hidden");
+  if (!host) {
+    setCardStatus(status, onvifText("ONVIF Device Service adresini gir.", "Enter the ONVIF Device Service URL."), "error");
+    return;
+  }
+  if (password && !username) {
+    setCardStatus(status, onvifText("Parola için ONVIF kullanıcı adını da gir.", "Enter the ONVIF username as well as the password."), "error");
+    return;
+  }
+  if (!window.nexusLan || !window.nexusLan.onvif || typeof window.nexusLan.onvif.connect !== "function") {
+    setCardStatus(status, onvifText("Bu ortamda yerel bağlantı hazır değil.", "Local connection is unavailable in this environment."), "error");
+    return;
+  }
+  if (btn) btn.disabled = true;
+  if (result) result.innerHTML = "";
+  window.__nexusOnvifDevice = null;
+  setCardStatus(status, onvifText("ONVIF kamerasına bağlanılıyor…", "Connecting to the ONVIF camera…"), "info");
+  window.nexusLan.onvif
+    .connect(host, username, password)
+    .then(function (found) {
+      window.__nexusOnvifDevice = found;
+      if (passInput) passInput.value = "";
+      setCardStatus(
+        status,
+        onvifText("ONVIF kamerası doğrulandı. HTTP anlık görüntüyü ekle.", "ONVIF camera verified. Add its HTTP snapshot."),
+        "ok",
+      );
+      if (result)
+        result.innerHTML =
+          '<button type="button" data-pair-action="add-onvif-device" class="plain-card w-full rounded-2xl border border-slate-100 bg-white px-4 py-3 text-left active:scale-[0.99] dark:border-slate-800 flex items-center gap-3">' +
+          foundImageHtml(found, "device-thumb w-11 h-11") +
+          '<span class="min-w-0 flex-1"><span class="block text-sm font-bold truncate">' +
+          escapeHtml(found.name) +
+          '</span><span class="block text-[11px] text-slate-500 dark:text-slate-300">' +
+          escapeHtml(onvifText("HTTP JPEG anlık görüntü hazır", "HTTP JPEG snapshot ready")) +
+          "</span></span></button>";
+    })
+    .catch(function (error) {
+      setCardStatus(status, onvifErrorText(error), "error");
+    })
+    .then(function () {
+      if (btn) btn.disabled = false;
+    });
+}
+function addOnvifDevice() {
+  var found = window.__nexusOnvifDevice;
+  if (!found) return;
+  var status = document.getElementById("onvif-direct-status");
+  var result = document.getElementById("onvif-result");
+  var passInput = document.getElementById("onvif-direct-password");
+  var isNew = storeFoundDevice(found);
+  window.__nexusOnvifDevice = null;
+  if (passInput) passInput.value = "";
+  if (status) status.classList.remove("hidden");
+  if (!isNew) {
+    setCardStatus(status, onvifText("Bu cihaz zaten ekli.", "This device is already added."), "warn");
+    return;
+  }
+  setCardStatus(status, onvifText("Kamera eklendi.", "Camera added."), "ok");
+  if (result)
+    result.innerHTML =
+      '<div class="rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 px-4 py-4 flex items-center gap-3">' +
+      foundImageHtml(found, "device-thumb w-11 h-11") +
+      '<div class="min-w-0 flex-1"><p class="text-sm font-bold text-emerald-700 dark:text-emerald-400">' +
+      escapeHtml(found.name) +
+      "</p></div>" +
+      homeLinkHtml() +
+      "</div>";
+  if (typeof lucide !== "undefined") lucide.createIcons();
 }
 
 function connectHomeAssistant() {
@@ -1380,6 +1497,12 @@ document.addEventListener("click", function (event) {
       break;
     case "connect-home-assistant":
       connectHomeAssistant();
+      break;
+    case "connect-onvif":
+      connectOnvifDirect();
+      break;
+    case "add-onvif-device":
+      addOnvifDevice();
       break;
     case "add-all-ha-entities":
       addAllHaEntities();

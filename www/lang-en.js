@@ -69,6 +69,10 @@ window.NEXUS_EN = {
       "Add devices from your own server for free and control them on your local network.",
     "Home Assistant adresi": "Home Assistant address",
     "Home Assistant erişim jetonu": "Home Assistant access token",
+    "ONVIF kamera ile bağlan": "Connect an ONVIF camera",
+    "WS-Security digest veya HTTP Basic ile HTTP JPEG anlık görüntü eklenir. RTSP canlı yayın ve HTTP Digest-only desteklenmez; bilgiler yalnızca bu cihazda saklanır.":
+      "Add an HTTP JPEG snapshot with WS-Security digest or HTTP Basic. RTSP live view and HTTP Digest-only cameras are not supported; credentials stay only on this device.",
+    "ONVIF Device Service adresi": "ONVIF Device Service URL",
     "Home Assistant'a Bağlan": "Connect to Home Assistant",
     "Oturum aç": "Sign in",
     "Şifre, e-posta, iki adımlı doğrulama ve hesap silme işlemleri yalnızca kayıtlı hesabınla kullanılabilir.":

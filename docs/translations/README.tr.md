@@ -63,7 +63,7 @@ src/app (tek kaynak)                 elle düzenlenmeyen üretilmiş kopyalar
 ├─ www/public/     tanıtım sitesi (site-content.mjs + site-build.mjs) → nexus-smarthome.pages.dev
 ├─ supabase/       Edge Functions ve geçişler (hesaplar, faturalama webhook'ları, davetler)
 ├─ scripts/        derleme/doğrulama araçları (measure-layout, verify-site, site-*, legal-pdf…)
-├─ packages/       birim testli modüller (vitest: 2,957 test) — ayna ve hijyen korumaları dâhil
+├─ packages/       birim testli modüller (vitest: 2,972 test) — ayna ve hijyen korumaları dâhil
 └─ desktop/        Electron main/preload (tepsi, otomatik güncelleme, otomasyon işçisi)
 ```
 
