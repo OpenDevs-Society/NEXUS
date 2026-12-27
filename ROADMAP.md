@@ -71,7 +71,8 @@ visual review and screen-reader use remain open. See [QA](docs/QA.md) for exact 
 - Automated checks on every change: typecheck, unit and integration tests, format, dependency audit, secret scan, UI states and
   accessibility checks
 - Dedicated tablet / iPad layouts, desktop & tablet category filter tabs, isolated interactive Demo Home preview, and updated 68-language marketing site
-- Turkish README and FAQ translations at [docs/translations](docs/translations/README.tr.md)
+- Turkish [README](docs/translations/README.tr.md) and [FAQ](docs/translations/FAQ.tr.md) translations
+- Polish [README](docs/translations/README.pl.md) and [FAQ](docs/translations/FAQ.pl.md) translations
 - Release checksums (SHA-256) for every platform; build provenance for Android
 
 ## Built, waiting for real-world testing
