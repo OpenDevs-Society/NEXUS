@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,954 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,955 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -790,6 +790,51 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   `nexus-shell-420b79911c8f`, within budget.
 - Runtime `onerror` and the remaining **1,428 onsubmit handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Runtime avatar error fallback CSP slice (2026-12-27)
+
+- The slice replaced the runtime avatar image’s inline `onerror` attribute with an empty
+  `data-nx-avatar-fallback` marker. A capture-phase (`capture = true`) document error listener replaces
+  only marked `IMG` elements with the existing `nxUserSvgIcon`; `error` does not bubble, so capture is
+  required. `src`, `alt`, class, fallback SVG, position inside `button[data-nx-action="open-auth"]` and
+  click bubbling/`closest()` are preserved. Unrelated images are ignored, no `preventDefault()` is added,
+  and the separate `img.onerror=function` property handler in the file-upload path remains unchanged.
+- Normal baseline A/B covered broken and valid avatar URLs in a fake logged-in TR profile with
+  fixture-routed HTTPS; no real backend was contacted. In the broken scenario, normal baseline replaced
+  nav and profile images with the same fallback SVG, a real child `path` click inside the open-auth
+  button opened the modal, and an unrelated broken image without the marker was not replaced. Strict
+  baseline intentionally blocked that fallback and logged **3 load + 1 seed + 1 open-profile**
+  violations. The valid-image scenario preserved the image in every run; strict baseline still logged
+  the inline attribute at seed/open-profile even though no error occurred.
+- Migrated normal and strict preserved the broken fallback DOM byte-for-byte against normal baseline,
+  including child structure, `.dot-online`, open-auth container and modal behavior; the real `path`
+  click still opened the profile. Valid images remained images with `data-nx-avatar-fallback=""` and no
+  inline handler, while unrelated images and error events were unchanged. Normal baseline/migrated and
+  migrated strict/normal comparisons passed in **2/2 scenarios**. Static load totals remained **6 → 6**
+  because the three submit families are still present, while runtime non-load violations fell **4 → 0**.
+  Origin was derived from `afterSeed.url`, encoded origin was replaced first, and independent async
+  requests were sorted by canonical objects. Valid-image projection excluded only intentional runtime
+  attributes/raw HTML; src/class, structure, modal, errors and requests remained mandatory. Machine
+  verification passed with empty failure arrays and two intentional strict differences disclosed.
+- Generated comparison against `f3ec2573` covered **923/923 files**: **478 raw changed files**
+  (476 HTML plus `assets/site-head.js` and `assets/site.js`), 445 unchanged, **476 changed HTML / 206
+  unchanged HTML**, zero normalized differences after normalizing both script hashes, exactly those two
+  non-HTML changes, head hash `a10fdc1c3e`, site.js hash `90319310be`, zero javascript: URLs and zero
+  hash-reference issues. `siteJsIdentical=false` was expected and verified. Static debt remains **1,428
+  onsubmit handlers** in three unique bodies. A second build produced **0 differences across the
+  923-file SHA-256 manifest**; contributors.json, sitemap.xml and cloud-config.js were restored with
+  matching hashes.
+- The targeted run passed **5 files / 37 tests**; the new runtime guard also passed alone with **1
+  passed / 23 skipped**. The full suite passed **170 files / 2,955 tests in 48.90 seconds**. Header audit
+  passed **340 measurements / 0 findings**. Smoke passed with **0 notes**. Full `verify-site` exited 0
+  with **2 informational notes / 0 errors**, only the known EN/TR hero notes; neither build log contained
+  a GitHub 403 warning. Encoding checked **4,047 files / 0 errors**; format, typecheck, layout, syntax
+  and diff checks passed. SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget. Runtime inventory measured **0 inline onerror attributes**,
+  **4 fallback markers**, **0 `this.outerHTML=` strings**, and **2 preserved property handlers** across
+  source and generated files.
+- The remaining **1,428 onsubmit handlers** and external hardware/hosted/human-review items are still
+  open. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)
 

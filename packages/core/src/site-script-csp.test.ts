@@ -912,6 +912,20 @@ describe("generated marketing site static script CSP", () => {
     }
   });
 
+  it("externalizes runtime avatar error fallback while preserving property handlers", () => {
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    const generated = readPub(join("assets", "site.js"));
+    const head = readPub(join("assets", "site-head.js"));
+    for (const content of [source, generated]) {
+      expect(content).toContain("data-nx-avatar-fallback");
+      expect(content).not.toContain("this.outerHTML=");
+      expect(content).toContain("img.onerror=function(){ nxSiteApplyAvatar(raw); };");
+    }
+    expect([...generated.matchAll(/\sonerror\s*=\s*["']/gi)]).toHaveLength(0);
+    expect(head).toMatch(/document\.addEventListener\(\s*"error"/);
+    expect(head).toContain("image.outerHTML = nxUserSvgIcon");
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -1041,6 +1055,8 @@ describe("generated marketing site static script CSP", () => {
     ) {
       const attributes = new Map<string, string>();
       const listeners = new Map<string, Array<(event?: any) => void>>();
+      const listenerCaptures = new Map<string, any[]>();
+      const avatarSvg = '<svg data-test="avatar"></svg>';
       const storageWrites: string[][] = [];
       const faqCalls: any[] = [];
       const closeCalls: string[] = [];
@@ -1072,10 +1088,13 @@ describe("generated marketing site static script CSP", () => {
           documentElement: {
             setAttribute: (name: string, value: string) => attributes.set(name, value),
           },
-          addEventListener: (type: string, callback: () => void) => {
+          addEventListener: (type: string, callback: () => void, options?: any) => {
             const callbacks = listeners.get(type) || [];
             callbacks.push(callback);
             listeners.set(type, callbacks);
+            const captures = listenerCaptures.get(type) || [];
+            captures.push(options);
+            listenerCaptures.set(type, captures);
           },
           getElementById: (id: string) =>
             id === hash.slice(1)
@@ -1106,6 +1125,7 @@ describe("generated marketing site static script CSP", () => {
         nxSiteRevertGoogleAvatar: () => avatarActionCalls.push("revert-google-avatar"),
         nxSiteRemoveAvatar: () => avatarActionCalls.push("remove-avatar"),
         nxSiteAvatarFile: (input: any) => avatarFileCalls.push(input),
+        nxUserSvgIcon: avatarSvg,
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -1132,6 +1152,8 @@ describe("generated marketing site static script CSP", () => {
       return {
         attributes,
         listeners,
+        listenerCaptures,
+        avatarSvg,
         storageWrites,
         faqCalls,
         closeCalls,
@@ -1561,6 +1583,29 @@ describe("generated marketing site static script CSP", () => {
     avatarChange("unknown");
     expect(avatar.avatarFileCalls).toHaveLength(1);
     expect(avatarPrevented).toBe(false);
+
+    const runtimeAvatar = runHead();
+    const errorListeners = runtimeAvatar.listeners.get("error") || [];
+    expect(errorListeners).toHaveLength(1);
+    expect(runtimeAvatar.listenerCaptures.get("error")).toEqual([true]);
+    let errorPrevented = false;
+    const preventError = () => {
+      errorPrevented = true;
+    };
+    const image = {
+      tagName: "IMG",
+      hasAttribute: (name: string) => name === "data-nx-avatar-fallback",
+      outerHTML: "",
+    };
+    errorListeners[0]({ target: image, preventDefault: preventError });
+    expect(image.outerHTML).toBe(runtimeAvatar.avatarSvg);
+    const unrelated = { tagName: "IMG", hasAttribute: () => false, outerHTML: "unchanged" };
+    errorListeners[0]({ target: unrelated, preventDefault: preventError });
+    expect(unrelated.outerHTML).toBe("unchanged");
+    const nonImage = { tagName: "DIV", hasAttribute: () => true, outerHTML: "unchanged" };
+    errorListeners[0]({ target: nonImage, preventDefault: preventError });
+    expect(nonImage.outerHTML).toBe("unchanged");
+    expect(errorPrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

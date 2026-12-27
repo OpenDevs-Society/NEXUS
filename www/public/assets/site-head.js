@@ -164,4 +164,15 @@
       }
     }
   });
+  // Avatar error events do not bubble; capture them before the target.
+  document.addEventListener(
+    "error",
+    function (event) {
+      var image = event.target;
+      if (!image || image.tagName !== "IMG" || !image.hasAttribute("data-nx-avatar-fallback"))
+        return;
+      image.outerHTML = nxUserSvgIcon;
+    },
+    true,
+  );
 })();
