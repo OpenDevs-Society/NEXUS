@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,937 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,939 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -151,9 +151,10 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
 - Generated marketing site static script CSP: **613 executable inline scripts** moved to
   three hashed assets (`site-head.js`, `site-redirect.js`, `site-app-auth.js`). Inline
   scripts fell from **1,565 to 952** and external scripts rose from **1,428 to 2,041**.
-  The script policy is deliberately unchanged: 476 `nxUi` scripts, 476 JSON-LD blocks,
-  **47,260 static inline handlers**, and one runtime `onerror` string in `site.js` remain
-  for separate slices.
+  The script policy is deliberately unchanged. At that phase 476 `nxUi` scripts,
+  **47,260 static inline handlers**, and one runtime `onerror` string in `site.js` remained
+  as executable debt. The 476 JSON-LD blocks are non-executable data blocks, not a CSP
+  migration target.
 - Static-script verification: the new permanent guard passed **6/6 tests** (10/10 with
   the style guard). Against the `7b82a3e7` baseline, **613 HTML files changed and 69 did
   not**; after normalizing only the migrated script tags there were **0 differences**.
@@ -166,8 +167,8 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   API 403 rate limiting. The full suite passed **168 files / 2,931 tests**.
 - Generated marketing site localized `nxUi` CSP: **476 inline scripts** moved to **68
   per-language assets with 476 references and 67 unique bodies**. Inline scripts fell
-  from **952 to 476** (JSON-LD only), external scripts rose from **2,041 to 2,517**, and
-  the script policy and all 47,260 handlers remained unchanged.
+  from **952 to 476** (non-executable JSON-LD data blocks only), external scripts rose from
+  **2,041 to 2,517**, and the script policy and all 47,260 handlers remained unchanged.
 - Localized `nxUi` verification: the new guard passed **4/4 tests** and the targeted
   script/style/translation run passed **17/17**. Against `d1f4ba63`, **476 HTML files
   changed and 206 did not**; normalized differences and inline-versus-external body
@@ -243,6 +244,29 @@ unaffected layouts.
 workflow was not edited and **does not run this browser audit**; no CI browser-audit
 coverage is claimed.
 
+## JSON-LD CSP classification (2026-12-27)
+
+- The active generator produces **476 inline JSON-LD data blocks**, exactly one on each of
+  the 476 regular pages and none on the other 206 HTML files. Independent inventory found
+  **476 unique bodies, 0 JSON parse errors, 0 raw `<` characters and 0 `src` attributes**;
+  every body uses `https://schema.org`. The 2,517 external scripts and 47,260 inline
+  handlers were not changed.
+- A local Chromium probe served the actual EN index JSON-LD under
+  `default-src 'none'; script-src 'self'`: **0 CSP violations, 0 console errors, 0 page
+  errors**, and all six graph nodes parsed. An executable inline-script control was blocked
+  (`executed=false`, one `script-src-elem` violation and one console error), proving the
+  probe could detect a real violation. An external
+  `<script type="application/ld+json" src="/schema.json">` control produced **0 schema
+  requests and an empty DOM data body**. This matches the
+  [HTML data-block rules](https://html.spec.whatwg.org/multipage/scripting.html#data-block):
+  JSON-LD remains inline; external `src` is not a valid migration.
+- Two permanent guards were added to `site-script-csp.test.ts`; its targeted run passed
+  **8/8 tests**. They cover all 476 bodies, page distribution, JSON validity, escaping and
+  the active generator's inline data-block form. The full suite passed **170 files / 2,939
+  tests**, and typecheck passed. No generated HTML or CSP header changed. This was a local
+  browser probe, not a `web-deploy.yml` check; JSON-LD is removed from the executable debt
+  list rather than migrated unnecessarily.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -296,7 +320,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2937/2937** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2939/2939** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
+import { getSiteLanguages } from "../../../scripts/site-content.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const PUB = join(ROOT, "www", "public");
@@ -30,7 +31,7 @@ const readPub = (path: string) => readFileSync(join(PUB, path), "utf8");
 const fileName = (path: string) => path.slice(PUB.length + 1).replaceAll("\\", "/");
 
 describe("generated marketing site static script CSP", () => {
-  it("externalizes 1,089 static scripts and leaves only the measured JSON-LD debt", () => {
+  it("externalizes 1,089 static scripts and isolates non-executable JSON-LD data blocks", () => {
     expect(htmlFiles).toHaveLength(682);
     let inline = 0;
     let external = 0;
@@ -61,6 +62,74 @@ describe("generated marketing site static script CSP", () => {
     expect(jsonLd).toBe(476);
     expect(handlers).toBe(47260);
     expect(offenders).toEqual([]);
+  });
+
+  it("keeps all 476 inline JSON-LD data blocks valid and on the regular pages", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const expectedPaths = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    expect(expectedPaths.size).toBe(476);
+
+    const references = new Map<string, number>();
+    const bodies = new Set<string>();
+    const offenders: string[] = [];
+    let total = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      for (const tag of scriptTags(html)) {
+        if (!/\btype="application\/ld\+json"/i.test(tag.attrs)) {
+          if (!tag.src) offenders.push(`${file}: unexpected executable inline script`);
+          continue;
+        }
+        total++;
+        references.set(file, (references.get(file) || 0) + 1);
+        bodies.add(tag.body);
+        if (tag.src) offenders.push(`${file}: JSON-LD data block must not use external src`);
+        if (tag.body.includes("<")) offenders.push(`${file}: unescaped < in JSON-LD body`);
+        try {
+          const parsed = JSON.parse(tag.body);
+          if (parsed["@context"] !== "https://schema.org")
+            offenders.push(`${file}: wrong JSON-LD @context`);
+          if (
+            parsed["@type"] !== "WebPage" &&
+            (!Array.isArray(parsed["@graph"]) || parsed["@graph"].length === 0)
+          ) {
+            offenders.push(`${file}: JSON-LD has neither a WebPage nor a non-empty @graph`);
+          }
+        } catch (error) {
+          offenders.push(`${file}: invalid JSON-LD: ${error}`);
+        }
+      }
+    }
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const expected = expectedPaths.has(file) ? 1 : 0;
+      if ((references.get(file) || 0) !== expected)
+        offenders.push(`${file}: JSON-LD count ${references.get(file) || 0} != ${expected}`);
+    }
+
+    expect(total).toBe(476);
+    expect(bodies.size).toBe(476);
+    expect(offenders).toEqual([]);
+  });
+
+  it("keeps active JSON-LD generation escaped and inline as required for data blocks", () => {
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).toContain('<script type="application/ld+json">${JSON.stringify(opts.schema)');
+    expect(source).toContain(".replace(/</g, '\\\\u003c')");
+    expect(source).not.toMatch(/<script type="application\/ld\+json"[^>]*\bsrc\s*=/i);
   });
 
   it("mirrors all three script sources and gives every new reference a current content hash", () => {
