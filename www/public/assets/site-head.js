@@ -83,6 +83,14 @@
         nxForgotPassword();
         return;
       }
+      if (actionName === "open-billing") {
+        nxOpenBilling();
+        return;
+      }
+      if (actionName === "cancel-billing") {
+        nxLoadBilling("cancel");
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {

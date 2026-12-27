@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(6936);
+    expect(handlers).toBe(5984);
     expect(offenders).toEqual([]);
   });
 
@@ -538,6 +538,65 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain('data-nx-action="forgot-password"');
   });
 
+  it("removes inline billing handlers while preserving manage and cancel buttons", () => {
+    const pageNames = [
+      "index.html",
+      "about.html",
+      "privacy.html",
+      "terms.html",
+      "refund.html",
+      "code-signing.html",
+      "contribute.html",
+    ];
+    const expectedPages = new Set(
+      getSiteLanguages().flatMap((lang: string) =>
+        pageNames.map((page) => (lang === "en" ? page : `${lang}/${page}`)),
+      ),
+    );
+    const pages = new Map<string, { manage: number; cancel: number }>();
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (
+        html.includes('onclick="nxOpenBilling()') ||
+        html.includes("onclick=\"nxLoadBilling('cancel')\"")
+      )
+        offenders.push(`${file}: inline billing handler remains`);
+      const manage = [
+        ...html.matchAll(
+          /<button\b[^>]*class="nx-account-item"[^>]*data-nx-action="open-billing"[^>]*>/gi,
+        ),
+      ];
+      const cancel = [
+        ...html.matchAll(
+          /<button\b[^>]*id="nxBillingCancel"[^>]*data-nx-action="cancel-billing"[^>]*>/gi,
+        ),
+      ];
+      if (manage.length || cancel.length)
+        pages.set(file, { manage: manage.length, cancel: cancel.length });
+      for (const tag of [...manage, ...cancel].map((match) => match[0])) {
+        if (!/\btype="button"/.test(tag))
+          offenders.push(`${file}: billing native button type changed`);
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: billing button still has an inline handler`);
+      }
+      for (const match of cancel) {
+        if (!/\bclass="[^"]*nx-site-hidden[^"]*"/.test(match[0]))
+          offenders.push(`${file}: billing cancel initial hidden class changed`);
+      }
+    }
+    expect(pages.size).toBe(476);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values()) expect(count).toEqual({ manage: 1, cancel: 1 });
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain('onclick="nxOpenBilling');
+    expect(source).not.toContain("onclick=\"nxLoadBilling('cancel')\"");
+    expect(source).toContain('data-nx-action="open-billing"');
+    expect(source).toContain('data-nx-action="cancel-billing"');
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -676,6 +735,8 @@ describe("generated marketing site static script CSP", () => {
       const passwordCalls: string[] = [];
       const authModeCalls: string[] = [];
       const forgotPasswordCalls: string[] = [];
+      const openBillingCalls: string[] = [];
+      const billingActionCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -712,6 +773,8 @@ describe("generated marketing site static script CSP", () => {
         nxTogglePwVisible: () => passwordCalls.push("toggle"),
         nxToggleAuthMode: () => authModeCalls.push("toggle"),
         nxForgotPassword: () => forgotPasswordCalls.push("open"),
+        nxOpenBilling: () => openBillingCalls.push("open"),
+        nxLoadBilling: (action: string) => billingActionCalls.push(action),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -747,6 +810,8 @@ describe("generated marketing site static script CSP", () => {
         passwordCalls,
         authModeCalls,
         forgotPasswordCalls,
+        openBillingCalls,
+        billingActionCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -999,6 +1064,35 @@ describe("generated marketing site static script CSP", () => {
     forgotPasswordClick("unknown");
     expect(forgotPassword.forgotPasswordCalls).toEqual(["open"]);
     expect(forgotPasswordPrevented).toBe(false);
+
+    const billing = runHead();
+    const billingListeners = billing.listeners.get("click") || [];
+    expect(billingListeners).toHaveLength(1);
+    let billingPrevented = false;
+    const billingClick = (action: string) => {
+      const billingActionElement = {
+        getAttribute: (name: string) => (name === "data-nx-action" ? action : null),
+      };
+      const billingChild = {
+        closest: (selector: string) =>
+          selector === "[data-nx-action]" ? billingActionElement : null,
+      };
+      billingListeners[0]({
+        target: billingChild,
+        preventDefault: () => {
+          billingPrevented = true;
+        },
+      });
+    };
+    billingClick("open-billing");
+    billingClick("cancel-billing");
+    expect(billing.openBillingCalls).toEqual(["open"]);
+    expect(billing.billingActionCalls).toEqual(["cancel"]);
+    expect(billingPrevented).toBe(false);
+    billingClick("unknown");
+    expect(billing.openBillingCalls).toEqual(["open"]);
+    expect(billing.billingActionCalls).toEqual(["cancel"]);
+    expect(billingPrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

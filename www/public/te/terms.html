@@ -2,7 +2,7 @@
 <html lang="te" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=3b10eced5c"></script>
+<script src="/assets/site-head.js?v=0d737c89e4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>సేవా నిబంధనలు — NEXUS</title>
 <meta name="description" content="NEXUS యాప్‌ను మరియు సంబంధిత సేవలను (“సేవలు”) డౌన్‌లోడ్ చేయడం, ఇన్‌స్టాల్ చేయడం లేదా ఉపయోగించడం ద్వారా మీరు ఈ నిబంధనలను అంగీకరిస్తున్నారు. సేవలను NEXUS అందిస్తుంది. సంప్రదింపు: nexus.smarthome.app@gmail.com — NEXUS"/>
@@ -385,7 +385,7 @@
         <div class="nx-offer-inner">
           <p id="nxBillingStatus" class="nx-account-now nx-billing-status"></p>
           <ul id="nxBillingPays" class="nx-offer-list"></ul>
-          <button type="button" id="nxBillingCancel" class="nx-account-upgrade nx-site-hidden" onclick="nxLoadBilling('cancel')">వ్యవధి ముగింపులో రద్దు చేయి</button>
+          <button type="button" id="nxBillingCancel" class="nx-account-upgrade nx-site-hidden" data-nx-action="cancel-billing">వ్యవధి ముగింపులో రద్దు చేయి</button>
         </div>
       </div>
 
@@ -398,7 +398,7 @@
           </span>
           <span class="nx-account-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg></span>
         </a>
-        <button type="button" class="nx-account-item" onclick="nxOpenBilling()">
+        <button type="button" class="nx-account-item" data-nx-action="open-billing">
           <span class="nx-account-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M2 10h20"/></svg></span>
           <span class="nx-account-item-copy">
             <b>సబ్‌స్క్రిప్షన్ నిర్వహించండి</b>

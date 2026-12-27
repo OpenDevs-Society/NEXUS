@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,949 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,950 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -587,6 +587,38 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   errors**; format, typecheck, layout, syntax and diff checks passed. SHELL remained **144 files /
   3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
 - Runtime `onerror` and the remaining **6,936 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Billing account handler CSP slice (2026-12-27)
+
+- The slice removed **952 inline handlers**: 476 `onclick="nxOpenBilling()"` manage buttons and
+  476 `onclick="nxLoadBilling('cancel')"` cancel buttons. They now use `data-nx-action="open-billing"`
+  and `data-nx-action="cancel-billing"` with explicit delegated branches. Existing functions,
+  `closest()` child targeting, native button behavior and unknown-action fallthrough are preserved;
+  no `preventDefault()` was added.
+- Baseline A/B covered EN `/` and TR `/tr/` with a disclosed fake profile/session and
+  `billing.fixture`; no real backend or subscription cancellation was contacted. The test server
+  alone added that fixture origin to `connect-src` after the initial probe proved the repository
+  policy blocked it. Normal baseline and migrated runs matched panel, localized status/date,
+  payments, cancel state, child hits and request logs in **2/2 scenarios**, with exactly **one
+  status + one cancel POST** and zero errors. Strict baseline blocked manage, then used disclosed
+  controlled panel/status setup to isolate cancel: one setup status POST and zero cancel POST.
+  Migrated strict matched normal with one status + one cancel POST. Strict load fell **36 → 32**
+  (18 → 16 per scenario because two handlers were removed), interaction stayed **0 → 0**, and
+  machine behavior/error/request failure arrays were empty.
+- Generated comparison against `2c7e026d` covered **923/923 files**: **476 changed HTML / 206
+  unchanged HTML**, zero normalized differences, only `assets/site-head.js` as non-HTML change,
+  byte-identical `site.js`, head hash `0d737c89e4`, **952 old handlers → 952 actions**, and
+  remaining debt of **5,984 handlers: 4,080 onclick + 1,428 onsubmit + 476 onchange**. A second
+  build produced **0 differences across the 923-file SHA-256 manifest**; local files were restored
+  with matching hashes.
+- The targeted run passed **5 files / 32 tests**, and the full suite passed **170 files /
+  2,950 tests**. Smoke passed with **0 notes**. Full `verify-site` exited 0 with **2 informational
+  notes / 0 errors**, only the known EN/TR hero notes; neither build log contained a GitHub 403
+  warning. Header audit passed **340 measurements / 0 findings**. Encoding checked **4,047 files /
+  0 errors**; format, typecheck, layout, syntax and diff checks passed. SHELL remained **144 files /
+  3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **5,984 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)
