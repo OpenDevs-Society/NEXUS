@@ -64,6 +64,36 @@ describe("generated marketing site static script CSP", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("keeps the generated script policy strict and executable inline debt at zero", () => {
+    const headers = readPub("_headers");
+    const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] || "";
+    const scriptDirective = csp.match(/script-src\s+([^;]+)/i)?.[1].trim() || "";
+    expect(scriptDirective).toBe("'self'");
+    expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/i);
+
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).toMatch(/^\s*"script-src 'self'",$/m);
+    expect(source).not.toMatch(/script-src[^;\n]*'unsafe-inline'/i);
+
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readFileSync(path, "utf8");
+      const handlers = [...html.matchAll(/\s(on[a-zA-Z]+)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/g)];
+      if (handlers.length) offenders.push(`${file}: ${handlers.length} inline handler`);
+      if (/javascript:/i.test(html)) offenders.push(`${file}: javascript: URL`);
+      if (/\ssrcdoc\s*=/i.test(html)) offenders.push(`${file}: srcdoc attribute`);
+      if (
+        /<meta\b[^>]*http-equiv\s*=\s*(?:"Content-Security-Policy"|'Content-Security-Policy'|Content-Security-Policy(?=[\s>]))/i.test(
+          html,
+        )
+      ) {
+        offenders.push(`${file}: meta CSP`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("keeps all 476 inline JSON-LD data blocks valid and on the regular pages", () => {
     const pageNames = [
       "index.html",

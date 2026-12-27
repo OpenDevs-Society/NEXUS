@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,956 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,957 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -882,6 +882,39 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   `script-src 'unsafe-inline'` pending the separate final policy-removal slice; the **476 JSON-LD
   blocks are non-executable data**, not handler debt. External hardware/hosted/human-review items
   remain open, so this is not a whole-project completion claim.
+
+## Final script CSP policy slice (2026-12-27)
+
+- The generated marketing policy is now exactly `script-src 'self'` in both
+  `scripts/site-build.mjs → renderHeaders()` and `www/public/_headers`; `'unsafe-inline'` was removed.
+  Independent audit covered **923 files / 682 HTML pages** and measured **2,517 external scripts**,
+  **476 inline JSON-LD data blocks**, and zero executable inline scripts, quoted or unquoted event
+  handlers, javascript: URLs, srcdoc attributes, meta CSP tags and other offenders. JSON-LD remains
+  non-executable data. The new permanent Vitest guard and `verify-site` check require exact `'self'`.
+- Generated comparison against `dfa01967` covered **923/923 files**: only `_headers` changed, **922
+  files stayed byte-identical**, and **0 changed HTML / 682 unchanged HTML** was measured. Restoring
+  the old directive in the current header produced a byte-for-byte baseline match; normalized
+  differences were **0**. Head hash `fb9637b657` and site.js hash `90319310be` stayed identical. The
+  second build produced **0 differences across the 923-file SHA-256 manifest**; contributors.json,
+  sitemap.xml and cloud-config.js were restored with matching hashes.
+- Actual strict-header browser verification did not rewrite CSP. Submit comparisons matched the
+  previous verified migrated-normal behavior in **3/3 scenarios** and avatar full-row/DOM comparisons
+  in **2/2 scenarios**, with zero CSP, page and console errors. Contact/auth/recovery request counts,
+  native validation, `defaultPrevented`, storage and success DOM were preserved; broken avatar
+  fallback, valid images, unrelated images and modal behavior were preserved. Broken/valid avatar
+  request counts remained **4/2 GET**. Smoke passed with **0 notes** and printed the new exact-self
+  guard. Full `verify-site` exited 0 with **15 informational notes / 0 errors**: **13 external GitHub
+  API 403 notes plus two known EN/TR hero notes**. Build1 logged GitHub 403 for `/issues/comments`
+  and build2 for `/contributors`; both builds exited 0, all three restores matched, and the generated
+  comparison proved that only `_headers` changed.
+- The targeted run passed **5 files / 39 tests** in 28.53 seconds; the full suite passed **170 files
+  / 2,957 tests** in 42.67 seconds. Header audit passed **340 measurements / 0 findings**. Encoding
+  checked **4,047 files / 0 errors**; format, typecheck, layout, syntax and diff checks passed. SHELL
+  remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget.
+- Executable inline script/handler debt in the generated marketing site is **0**, and its script
+  policy no longer allows inline execution. Separate generated architectures and external
+  hardware/hosted/human-review items are not claimed complete by this slice.
 
 ## Release artifacts (2026-12-25)
 
