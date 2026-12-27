@@ -2,7 +2,7 @@
 <html lang="sw" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — Nyumba yako janja, inayodhibitiwa kwenye mtandao wako mwenyewe</title>
 <meta name="description" content="Dhibiti vifaa mahiri kutoka programu moja. Amri huenda moja kwa moja kwenye vifaa kupitia mtandao wa nyumbani. Bure kwa Windows, macOS, Linux na Android."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="Kipindi cha malipo">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           Kila mwezi
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           Kila mwaka
           <span class="save-badge">Okoa 37%</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Akaunti moja, inayofaa kwenye kila kifaa cha NEXUS</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Jaribio la bure — siku 3 kwa mwezi, siku 7 kwa mwaka; ghairi mwishoni mwa kipindi</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="Anza jaribio la bure la siku 3" data-yearly-label="Anza jaribio la bure la siku 7" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="Anza jaribio la bure la siku 3" data-yearly-label="Anza jaribio la bure la siku 7" data-nx-action="open-checkout">
           Anza jaribio la bure la siku 3
         </a>
       </div>

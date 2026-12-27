@@ -2,7 +2,7 @@
 <html lang="ca" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — La teva llar intel·ligent, gestionada a la teva pròpia xarxa</title>
 <meta name="description" content="Controla els dispositius intel·ligents des d’una sola app. Les ordres hi van directament per la xarxa de casa. Gratis per a Windows, macOS, Linux i Android."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="Període de facturació">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           Mensual
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           Anual
           <span class="save-badge">Estalvia un 37%</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Un sol compte, vàlid a tots els dispositius NEXUS</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Prova gratuïta: 3 dies amb el pla mensual, 7 amb l'anual; cancel·la quan acabi el període</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="Comença la prova gratuïta de 3 dies" data-yearly-label="Comença la prova gratuïta de 7 dies" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="Comença la prova gratuïta de 3 dies" data-yearly-label="Comença la prova gratuïta de 7 dies" data-nx-action="open-checkout">
           Comença la prova gratuïta de 3 dies
         </a>
       </div>

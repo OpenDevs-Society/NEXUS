@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,950 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,951 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -619,6 +619,46 @@ password`, unchanged password value, icon HTML **365 → 313 → 365**, unchange
   0 errors**; format, typecheck, layout, syntax and diff checks passed. SHELL remained **144 files /
   3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp `nexus-shell-420b79911c8f`, within budget.
 - Runtime `onerror` and the remaining **5,984 handlers** are still open, as are external
+  hardware/hosted/human-review items. This slice is not a whole-project completion claim.
+
+## Pricing checkout handler CSP slice (2026-12-27)
+
+- The slice removed **204 inline handlers** on the 68 localized index pages: 68
+  `onclick="nxSetBilling('monthly')"`, 68 `onclick="nxSetBilling('yearly')"` and 68
+  `onclick="return nxOpenCheckout(event)"`. They now use `data-nx-action="billing-monthly"`,
+  `data-nx-action="billing-yearly"` and `data-nx-action="open-checkout"` with explicit delegated
+  branches. Existing functions, `closest()` child targeting, native control behavior and
+  unknown-action fallthrough are preserved. The checkout branch passes the **same event** to
+  `nxOpenCheckout(event)` and adds no listener-level `preventDefault()`; the existing function's
+  own cancellation and account gate remain the protection.
+- Baseline A/B covered logged-out EN `/` and fake logged-in TR `/tr/`; external HTTPS was
+  fixture-routed and the specific Whop route returned a local fixture, so no real checkout was
+  contacted. Each run's local origin and its encoded form were canonicalized before comparison,
+  including inside `redirect_url`. Normal baseline and migrated runs matched in **2/2 scenarios**:
+  monthly/yearly classes, price/period/note, CTA text/href/`data-plan`, logged-out monthly
+  restoration, real-mouse child hits and request logs. Logged-out checkout opened auth signup
+  without navigation or a Whop request; logged-in checkout made exactly one yearly fixture GET
+  with email and `redirect_url`. Strict baseline intentionally blocked billing clicks and followed
+  the raw monthly href without the account gate, with **16 load + 0 interaction** violations per
+  scenario. Migrated strict matched migrated normal, with **13 load + 0 interaction** per scenario:
+  totals **32 → 26** and **0 → 0**, zero page errors and zero migrated interaction console errors.
+  The machine verification passed with empty failure arrays and both intentional strict differences
+  disclosed.
+- Generated comparison against `80167bf0` covered **923/923 files**: **477 raw changed files**
+  (476 HTML plus `assets/site-head.js`), 446 unchanged, **476 changed HTML / 206 unchanged HTML**,
+  zero normalized differences, only `assets/site-head.js` as non-HTML change, byte-identical
+  `site.js`, head hash `9fbe8733c1`, zero javascript: URLs and **204 old handlers → 204 actions**.
+  Remaining debt is **5,780 handlers: 3,876 onclick + 1,428 onsubmit + 476 onchange**. A second
+  build produced **0 differences across the 923-file SHA-256 manifest**; contributors.json,
+  sitemap.xml and cloud-config.js were restored with matching hashes.
+- The targeted run passed **5 files / 33 tests**, and the full suite passed **170 files /
+  2,951 tests**. Smoke passed with **0 notes**. Full `verify-site` exited 0 with **2 informational
+  notes / 0 errors**, only the known EN/TR hero notes; neither build log contained a GitHub 403
+  warning. Header audit passed **340 measurements / 0 findings**. Encoding checked **4,047 files /
+  0 errors**; format, typecheck, layout, syntax and diff
+  checks passed. SHELL remained **144 files / 3,080,293 bytes / 3008.1 KiB / 0 missing**, stamp
+  `nexus-shell-420b79911c8f`, within budget.
+- Runtime `onerror` and the remaining **5,780 handlers** are still open, as are external
   hardware/hosted/human-review items. This slice is not a whole-project completion claim.
 
 ## Release artifacts (2026-12-25)

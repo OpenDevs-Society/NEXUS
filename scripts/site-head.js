@@ -91,6 +91,18 @@
         nxLoadBilling("cancel");
         return;
       }
+      if (actionName === "billing-monthly") {
+        nxSetBilling("monthly");
+        return;
+      }
+      if (actionName === "billing-yearly") {
+        nxSetBilling("yearly");
+        return;
+      }
+      if (actionName === "open-checkout") {
+        nxOpenCheckout(event);
+        return;
+      }
     }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {

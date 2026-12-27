@@ -2,7 +2,7 @@
 <html lang="si" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — ඔබේම ජාලය මත කළමනාකරණය කරන ඔබේ ස්මාර්ට් නිවස</title>
 <meta name="description" content="ඔබේ ස්මාර්ට් උපාංග එක් යෙදුමකින් පාලනය කරන්න. විධාන නිවසේ ජාලය හරහා කෙළින්ම උපාංග වෙත යයි. Windows, macOS, Linux සහ Android සඳහා නොමිලේ."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="බිල්පත් කාලය">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           මාසික
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           වාර්ෂික
           <span class="save-badge">37% ඉතිරි කරන්න</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>සෑම NEXUS උපාංගයකම වලංගු එක ගිණුමක්</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>නොමිලේ අත්හදා බැලීම — මාසික සඳහා දින 3ක්, වාර්ෂික සඳහා දින 7ක්; කාල සීමාව අවසානයේ අවලංගු කරන්න</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="දින 3ක නොමිලේ අත්හදා බැලීම අරඹන්න" data-yearly-label="දින 7ක නොමිලේ අත්හදා බැලීම අරඹන්න" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="දින 3ක නොමිලේ අත්හදා බැලීම අරඹන්න" data-yearly-label="දින 7ක නොමිලේ අත්හදා බැලීම අරඹන්න" data-nx-action="open-checkout">
           දින 3ක නොමිලේ අත්හදා බැලීම අරඹන්න
         </a>
       </div>

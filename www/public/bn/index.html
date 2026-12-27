@@ -2,7 +2,7 @@
 <html lang="bn" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — আপনার স্মার্ট হোম, আপনার নিজস্ব নেটওয়ার্কে পরিচালিত</title>
 <meta name="description" content="আপনার স্মার্ট ডিভাইস এক অ্যাপ থেকে চালান। নির্দেশ বাড়ির নেটওয়ার্ক দিয়ে সরাসরি ডিভাইসে যায়। Windows, macOS, Linux ও Android-এ বিনামূল্যে।"/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="বিলিং মেয়াদ">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           মাসিক
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           বার্ষিক
           <span class="save-badge">37% সাশ্রয়</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>একটি অ্যাকাউন্ট, প্রতিটি নেক্সাস ডিভাইসে বৈধ</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>ফ্রি ট্রায়াল — মাসিক ৩ দিন, বার্ষিক ৭ দিন; সময়সীমার শেষে বাতিল করুন</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="৩ দিনের ফ্রি ট্রায়াল শুরু করুন" data-yearly-label="৭ দিনের ফ্রি ট্রায়াল শুরু করুন" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="৩ দিনের ফ্রি ট্রায়াল শুরু করুন" data-yearly-label="৭ দিনের ফ্রি ট্রায়াল শুরু করুন" data-nx-action="open-checkout">
           ৩ দিনের ফ্রি ট্রায়াল শুরু করুন
         </a>
       </div>

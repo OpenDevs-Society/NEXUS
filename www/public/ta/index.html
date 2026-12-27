@@ -2,7 +2,7 @@
 <html lang="ta" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — உங்கள் ஸ்மார்ட் வீடு, உங்கள் சொந்த நெட்வொர்க்கில் நிர்வகிக்கப்படுகிறது</title>
 <meta name="description" content="உங்கள் ஸ்மார்ட் சாதனங்களை ஒரே செயலியில் இயக்குங்கள். கட்டளைகள் வீட்டு நெட்வொர்க் வழியாக நேரடியாகச் செல்லும். Windows, macOS, Linux, Android-இல் இலவசம்."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="கட்டணக் காலம்">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           மாதாந்திரம்
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           ஆண்டுதோறும்
           <span class="save-badge">37% சேமிக்கவும்</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>ஒரே கணக்கு, ஒவ்வொரு NEXUS சாதனத்திலும் செல்லுபடியாகும்</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>இலவச சோதனை — மாதத் திட்டத்திற்கு 3 நாட்கள், ஆண்டுத் திட்டத்திற்கு 7 நாட்கள்; காலத்தின் முடிவில் ரத்து செய்யலாம்</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3 நாள் இலவச சோதனையைத் தொடங்குங்கள்" data-yearly-label="7 நாள் இலவச சோதனையைத் தொடங்குங்கள்" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3 நாள் இலவச சோதனையைத் தொடங்குங்கள்" data-yearly-label="7 நாள் இலவச சோதனையைத் தொடங்குங்கள்" data-nx-action="open-checkout">
           3 நாள் இலவச சோதனையைத் தொடங்குங்கள்
         </a>
       </div>

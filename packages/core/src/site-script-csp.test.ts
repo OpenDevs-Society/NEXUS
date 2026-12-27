@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(5984);
+    expect(handlers).toBe(5780);
     expect(offenders).toEqual([]);
   });
 
@@ -597,6 +597,79 @@ describe("generated marketing site static script CSP", () => {
     expect(source).toContain('data-nx-action="cancel-billing"');
   });
 
+  it("removes inline pricing handlers while preserving billing and checkout controls", () => {
+    const expectedPages = new Set(
+      getSiteLanguages().map((lang: string) =>
+        lang === "en" ? "index.html" : `${lang}/index.html`,
+      ),
+    );
+    const pages = new Map<string, { monthly: number; yearly: number; checkout: number }>();
+    const offenders: string[] = [];
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      if (
+        html.includes("onclick=\"nxSetBilling('monthly')\"") ||
+        html.includes("onclick=\"nxSetBilling('yearly')\"") ||
+        html.includes('onclick="return nxOpenCheckout(event)"')
+      )
+        offenders.push(`${file}: inline pricing handler remains`);
+      const monthly = [
+        ...html.matchAll(
+          /<button\b[^>]*id="billingMonthly"[^>]*data-nx-action="billing-monthly"[^>]*>/gi,
+        ),
+      ];
+      const yearly = [
+        ...html.matchAll(
+          /<button\b[^>]*id="billingYearly"[^>]*data-nx-action="billing-yearly"[^>]*>/gi,
+        ),
+      ];
+      const checkout = [
+        ...html.matchAll(/<a\b[^>]*id="nexusPlusCta"[^>]*data-nx-action="open-checkout"[^>]*>/gi),
+      ];
+      if (monthly.length || yearly.length || checkout.length)
+        pages.set(file, {
+          monthly: monthly.length,
+          yearly: yearly.length,
+          checkout: checkout.length,
+        });
+      for (const tag of [...monthly, ...yearly, ...checkout].map((match) => match[0])) {
+        if (/\son[a-zA-Z]+\s*=/i.test(tag))
+          offenders.push(`${file}: pricing control still has an inline handler`);
+      }
+      if (monthly.length && !/\bclass="billing-btn active"/.test(monthly[0][0]))
+        offenders.push(`${file}: monthly initial active class changed`);
+      for (const match of checkout) {
+        const tag = match[0];
+        for (const attribute of [
+          "href",
+          "data-plan",
+          "data-monthly-plan",
+          "data-yearly-plan",
+          "data-monthly-url",
+          "data-yearly-url",
+          "data-monthly-label",
+          "data-yearly-label",
+        ]) {
+          if (!new RegExp(`\\b${attribute}="[^"]+"`).test(tag))
+            offenders.push(`${file}: checkout ${attribute} changed`);
+        }
+      }
+    }
+    expect(pages.size).toBe(68);
+    expect([...pages.keys()].sort()).toEqual([...expectedPages].sort());
+    for (const count of pages.values())
+      expect(count).toEqual({ monthly: 1, yearly: 1, checkout: 1 });
+    expect(offenders).toEqual([]);
+    const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(source).not.toContain("onclick=\"nxSetBilling('monthly')\"");
+    expect(source).not.toContain("onclick=\"nxSetBilling('yearly')\"");
+    expect(source).not.toContain('onclick="return nxOpenCheckout(event)"');
+    expect(source).toContain('data-nx-action="billing-monthly"');
+    expect(source).toContain('data-nx-action="billing-yearly"');
+    expect(source).toContain('data-nx-action="open-checkout"');
+  });
+
   it("removes inline theme toggles while preserving every theme button", () => {
     const pageNames = [
       "index.html",
@@ -737,6 +810,8 @@ describe("generated marketing site static script CSP", () => {
       const forgotPasswordCalls: string[] = [];
       const openBillingCalls: string[] = [];
       const billingActionCalls: string[] = [];
+      const setBillingCalls: string[] = [];
+      const checkoutCalls: any[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -775,6 +850,8 @@ describe("generated marketing site static script CSP", () => {
         nxForgotPassword: () => forgotPasswordCalls.push("open"),
         nxOpenBilling: () => openBillingCalls.push("open"),
         nxLoadBilling: (action: string) => billingActionCalls.push(action),
+        nxSetBilling: (period: string) => setBillingCalls.push(period),
+        nxOpenCheckout: (event: any) => checkoutCalls.push(event),
         nxCloseContactModal: () => closeCalls.push("contact"),
         nxCloseAuthModal: () => closeCalls.push("auth"),
         nxCloseCheckout: () => closeCalls.push("checkout"),
@@ -812,6 +889,8 @@ describe("generated marketing site static script CSP", () => {
         forgotPasswordCalls,
         openBillingCalls,
         billingActionCalls,
+        setBillingCalls,
+        checkoutCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -1093,6 +1172,39 @@ describe("generated marketing site static script CSP", () => {
     expect(billing.openBillingCalls).toEqual(["open"]);
     expect(billing.billingActionCalls).toEqual(["cancel"]);
     expect(billingPrevented).toBe(false);
+
+    const pricing = runHead();
+    const pricingListeners = pricing.listeners.get("click") || [];
+    expect(pricingListeners).toHaveLength(1);
+    let pricingPrevented = false;
+    const pricingClick = (action: string) => {
+      const pricingActionElement = {
+        getAttribute: (name: string) => (name === "data-nx-action" ? action : null),
+      };
+      const pricingChild = {
+        closest: (selector: string) =>
+          selector === "[data-nx-action]" ? pricingActionElement : null,
+      };
+      const event = {
+        target: pricingChild,
+        preventDefault: () => {
+          pricingPrevented = true;
+        },
+      };
+      pricingListeners[0](event);
+      return event;
+    };
+    pricingClick("billing-monthly");
+    pricingClick("billing-yearly");
+    const checkoutEvent = pricingClick("open-checkout");
+    expect(pricing.setBillingCalls).toEqual(["monthly", "yearly"]);
+    expect(pricing.checkoutCalls).toHaveLength(1);
+    expect(pricing.checkoutCalls[0]).toBe(checkoutEvent);
+    expect(pricingPrevented).toBe(false);
+    pricingClick("unknown");
+    expect(pricing.setBillingCalls).toEqual(["monthly", "yearly"]);
+    expect(pricing.checkoutCalls).toEqual([checkoutEvent]);
+    expect(pricingPrevented).toBe(false);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

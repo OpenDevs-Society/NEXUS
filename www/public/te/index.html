@@ -2,7 +2,7 @@
 <html lang="te" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — మీ స్మార్ట్ హోమ్, మీ స్వంత నెట్వర్క్ లో నిర్వహించబడుతుంది</title>
 <meta name="description" content="మీ స్మార్ట్ పరికరాలను ఒకే యాప్ నుంచి నడపండి. ఆదేశాలు ఇంటి నెట్‌వర్క్ ద్వారా నేరుగా పరికరాలకు చేరతాయి. Windows, macOS, Linux, Android లో ఉచితం."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="బిల్లింగ్ వ్యవధి">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           నెలవారీ
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           వార్షికం
           <span class="save-badge">37% ఆదా చేయండి</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>ఒక అకౌంట్, ప్రతి NEXUS డివైస్‌లో वैధంగా ఉపయోగించవచ్చు</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>ఫ్రీ ట్రయల్ — నెలవారీ 3 రోజులు, వార్షికంగా 7 రోజులు;కాల పరిమితి ముగిసిన తర్వాత రద్దు చేయండి</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3-రోజుల ఫ్రీ ట్రయల్ ప్రారంభించండి" data-yearly-label="7-రోజుల ఫ్రీ ట్రయల్ ప్రారంభించండి" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3-రోజుల ఫ్రీ ట్రయల్ ప్రారంభించండి" data-yearly-label="7-రోజుల ఫ్రీ ట్రయల్ ప్రారంభించండి" data-nx-action="open-checkout">
           3-రోజుల ఫ్రీ ట్రయల్ ప్రారంభించండి
         </a>
       </div>

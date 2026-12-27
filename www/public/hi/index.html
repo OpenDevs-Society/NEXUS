@@ -2,7 +2,7 @@
 <html lang="hi" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — आपका स्मार्ट होम, आपके अपने नेटवर्क पर नियंत्रित</title>
 <meta name="description" content="अपने स्मार्ट डिवाइस एक ही ऐप से चलाएँ। आदेश घर के नेटवर्क से सीधे डिवाइस तक जाते हैं। Windows, macOS, Linux और Android पर मुफ़्त।"/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="बिलिंग अवधि">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           मासिक
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           वार्षिक
           <span class="save-badge">37% बचाएँ</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>एक खाता, हर NEXUS डिवाइस पर मान्य</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>मुफ़्त ट्रायल — मासिक पर 3 दिन, वार्षिक पर 7 दिन; अवधि के अंत में रद्द करें</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3 दिन का मुफ़्त ट्रायल शुरू करें" data-yearly-label="7 दिन का मुफ़्त ट्रायल शुरू करें" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3 दिन का मुफ़्त ट्रायल शुरू करें" data-yearly-label="7 दिन का मुफ़्त ट्रायल शुरू करें" data-nx-action="open-checkout">
           3 दिन का मुफ़्त ट्रायल शुरू करें
         </a>
       </div>

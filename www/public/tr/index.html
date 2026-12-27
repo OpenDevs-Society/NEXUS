@@ -2,7 +2,7 @@
 <html lang="tr" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — Akıllı evin, kendi ağında, senin kontrolünde</title>
 <meta name="description" content="Akıllı ev cihazlarını tek uygulamadan yönet. Komutlar evindeki ağdan doğrudan cihazlarına gider. Windows, macOS, Linux ve Android için ücretsiz."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="Faturalandırma dönemi">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           Aylık
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           Yıllık
           <span class="save-badge">%33 Tasarruf</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Tek hesap, tüm cihazlarında geçerli</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Ücretsiz deneme: yıllıkta 7 gün, aylıkta 3 gün; istediğin zaman iptal</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_fAMBHwTVE0hR2" data-plan="plan_fAMBHwTVE0hR2" data-monthly-plan="plan_fAMBHwTVE0hR2" data-yearly-plan="plan_UEXO1F5mjIgWB" data-monthly-url="https://whop.com/checkout/plan_fAMBHwTVE0hR2" data-yearly-url="https://whop.com/checkout/plan_UEXO1F5mjIgWB" data-monthly-label="3 gün ücretsiz dene" data-yearly-label="7 gün ücretsiz dene" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_fAMBHwTVE0hR2" data-plan="plan_fAMBHwTVE0hR2" data-monthly-plan="plan_fAMBHwTVE0hR2" data-yearly-plan="plan_UEXO1F5mjIgWB" data-monthly-url="https://whop.com/checkout/plan_fAMBHwTVE0hR2" data-yearly-url="https://whop.com/checkout/plan_UEXO1F5mjIgWB" data-monthly-label="3 gün ücretsiz dene" data-yearly-label="7 gün ücretsiz dene" data-nx-action="open-checkout">
           3 gün ücretsiz dene
         </a>
       </div>

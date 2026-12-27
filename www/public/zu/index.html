@@ -2,7 +2,7 @@
 <html lang="zu" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — Ikhaya lakho elihlakaniphile, liphathwe ngenethiwekhi yakho</title>
 <meta name="description" content="Lawula amadivayisi ahlakaniphile nge-app eyodwa. Imiyalo iya ngqo kuwo ngenethiwekhi yasekhaya. Mahhala ku-Windows, macOS, Linux ne-Android."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="Isikhathi sokukhokha">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           Nyanga zonke
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           Unyaka wonke
           <span class="save-badge">Onga 37%</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>I-akhawunti eyodwa, ivumelekile kunoma iyiphi idivayisi ye-NEXUS</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Ukuhlola kwamahhala — izinsuku ezi-3 ngenyanga, izinsuku ezi-7 ngonyaka; khansela ekupheleni kwesikhathi</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="Qala ukuhlola kwamahhala kwezinsuku ezi-3" data-yearly-label="Qala ukuhlola kwamahhala kwezinsuku ezi-7" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="Qala ukuhlola kwamahhala kwezinsuku ezi-3" data-yearly-label="Qala ukuhlola kwamahhala kwezinsuku ezi-7" data-nx-action="open-checkout">
           Qala ukuhlola kwamahhala kwezinsuku ezi-3
         </a>
       </div>

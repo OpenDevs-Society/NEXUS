@@ -2491,10 +2491,10 @@ function renderPricing(c) {
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="${isTr ? 'Faturalandırma dönemi' : tx('Billing period')}">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           ${isTr ? 'Aylık' : tx('Monthly')}
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           ${isTr ? 'Yıllık' : tx('Yearly')}
           <span class="save-badge">${isTr ? `%${save} Tasarruf` : tx('Save {0}%').replace('{0}', save)}</span>
         </button>
@@ -2527,7 +2527,7 @@ function renderPricing(c) {
         <ul>
           ${c.pricing.plans[1].features.map((f) => `<li>${icon('check')}${esc(f)}</li>`).join('\n          ')}
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="${monthlyCheckout}" data-plan="${monthlyCheckout.split('/').pop()}" data-monthly-plan="${monthlyCheckout.split('/').pop()}" data-yearly-plan="${yearlyCheckout.split('/').pop()}" data-monthly-url="${monthlyCheckout}" data-yearly-url="${yearlyCheckout}" data-monthly-label="${esc(c.pricing.plans[1].cta.monthlyLabel || c.pricing.plans[1].cta.label)}" data-yearly-label="${esc(c.pricing.plans[1].cta.yearlyLabel || c.pricing.plans[1].cta.label)}" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="${monthlyCheckout}" data-plan="${monthlyCheckout.split('/').pop()}" data-monthly-plan="${monthlyCheckout.split('/').pop()}" data-yearly-plan="${yearlyCheckout.split('/').pop()}" data-monthly-url="${monthlyCheckout}" data-yearly-url="${yearlyCheckout}" data-monthly-label="${esc(c.pricing.plans[1].cta.monthlyLabel || c.pricing.plans[1].cta.label)}" data-yearly-label="${esc(c.pricing.plans[1].cta.yearlyLabel || c.pricing.plans[1].cta.label)}" data-nx-action="open-checkout">
           ${esc(c.pricing.plans[1].cta.monthlyLabel || c.pricing.plans[1].cta.label)}
         </a>
       </div>

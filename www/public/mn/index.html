@@ -2,7 +2,7 @@
 <html lang="mn" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=0d737c89e4"></script>
+<script src="/assets/site-head.js?v=9fbe8733c1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NEXUS — Таны ухаалаг гэр, өөрийн сүлжээнд удирдагдана</title>
 <meta name="description" content="Ухаалаг төхөөрөмжүүдээ нэг апп-аас удирдаарай. Тушаал гэрийн сүлжээгээр шууд төхөөрөмж рүү очно. Windows, macOS, Linux, Android дээр үнэгүй."/>
@@ -277,10 +277,10 @@
     <!-- Aylık / Yıllık Geçiş Düğmesi -->
     <div class="billing-toggle-wrap rv">
       <div class="billing-toggle" role="group" aria-label="Төлбөрийн хугацаа">
-        <button id="billingMonthly" class="billing-btn active" onclick="nxSetBilling('monthly')">
+        <button id="billingMonthly" class="billing-btn active" data-nx-action="billing-monthly">
           Сараар
         </button>
-        <button id="billingYearly" class="billing-btn" onclick="nxSetBilling('yearly')">
+        <button id="billingYearly" class="billing-btn" data-nx-action="billing-yearly">
           Жилээр
           <span class="save-badge">37% хэмнэх</span>
         </button>
@@ -322,7 +322,7 @@
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Нэг бүртгэл, NEXUS-ийн бүх төхөөрөмж дээр хүчинтэй</li>
           <li><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>Үнэгүй туршилт — сарын төлөвт 3 хоног, жилийн төлөвт 7 хоног; хугацаа дуусахад цуцлах боломжтой</li>
         </ul>
-        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3 хоногийн үнэгүй туршилт эхлүүл" data-yearly-label="7 хоногийн үнэгүй туршилт эхлүүл" onclick="return nxOpenCheckout(event)">
+        <a class="btn btn-primary plan-cta" id="nexusPlusCta" href="https://whop.com/checkout/plan_HIySYESquBqlg" data-plan="plan_HIySYESquBqlg" data-monthly-plan="plan_HIySYESquBqlg" data-yearly-plan="plan_XlA3SacShoiJU" data-monthly-url="https://whop.com/checkout/plan_HIySYESquBqlg" data-yearly-url="https://whop.com/checkout/plan_XlA3SacShoiJU" data-monthly-label="3 хоногийн үнэгүй туршилт эхлүүл" data-yearly-label="7 хоногийн үнэгүй туршилт эхлүүл" data-nx-action="open-checkout">
           3 хоногийн үнэгүй туршилт эхлүүл
         </a>
       </div>
