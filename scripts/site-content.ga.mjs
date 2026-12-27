@@ -132,7 +132,7 @@ export const ga = {
       ]
     ],
     "more": "Rud éigin ar iarraidh? Iarraidh nascóir",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Saor in úsáid. NEXUS+ má theastaíonn uait níos mó",
@@ -369,7 +369,7 @@ export const ga = {
     "accountLinks": [
       [
         "Déan Teagmháil & Tacaíocht Theicniúil",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Nótaí Eisiúna & Pobal",

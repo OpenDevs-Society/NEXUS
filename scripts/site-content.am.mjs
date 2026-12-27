@@ -132,7 +132,7 @@ export const am = {
       ]
     ],
     "more": "የሚጎድል ነገር አለ? አገናኝ ይጠይቁ",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ለመጠቀም ነፃ። ተጨማሪ ሲፈልጉ NEXUS+",
@@ -369,7 +369,7 @@ export const am = {
     "accountLinks": [
       [
         "ያግኙን እና ቴክኒካዊ ድጋፍ",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "የልቀት ማስታወሻዎች እና ማህበረሰብ",

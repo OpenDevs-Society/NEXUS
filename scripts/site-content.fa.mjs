@@ -132,7 +132,7 @@ export const fa = {
       ]
     ],
     "more": "چیزی کم است؟ درخواست اتصال‌دهنده بدهید",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "استفاده رایگان. NEXUS+ وقتی بیشتر می‌خواهید",
@@ -369,7 +369,7 @@ export const fa = {
     "accountLinks": [
       [
         "تماس و پشتیبانی فنی",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "یادداشت‌های انتشار و جامعه",

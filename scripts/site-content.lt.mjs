@@ -132,7 +132,7 @@ export const lt = {
       ]
     ],
     "more": "Ko nors trūksta? Paprašykite jungtuko",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Naudokite nemokamai. NEXUS+, kai norite daugiau",
@@ -369,7 +369,7 @@ export const lt = {
     "accountLinks": [
       [
         "Kontaktai ir techninė pagalba",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Leidimų pastabos ir bendruomenė",

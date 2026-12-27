@@ -132,7 +132,7 @@ export const hy = {
       ]
     ],
     "more": "Ինչ-որ բան բացակայո՞ւմ է։ Խնդրեք միակցիչ",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Օգտագործումն անվճար է։ NEXUS+, երբ ավելին եք ուզում",
@@ -369,7 +369,7 @@ export const hy = {
     "accountLinks": [
       [
         "Կապ և տեխնիկական աջակցություն",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Թողարկման նշումներ և համայնք",

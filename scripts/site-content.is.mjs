@@ -132,7 +132,7 @@ export const is = {
       ]
     ],
     "more": "Eitthvað vantar? Beiðni um tengi",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Ókeypis til notkunar. NEXUS+ þegar þú vilt meira",
@@ -369,7 +369,7 @@ export const is = {
     "accountLinks": [
       [
         "Hafðu samband & Tæknilegur stuðningur",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Útgáfuminningar & Samfélag",

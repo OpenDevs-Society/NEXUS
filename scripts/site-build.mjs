@@ -2611,13 +2611,15 @@ function renderFaq(c) {
 </section>`;
 }
 
-const FOOTER_CONTACT_URLS = new Map([
-  ["javascript:nxOpenContactModal('Technical Support')", 'Technical Support'],
-  ["javascript:nxOpenContactModal('Teknik Destek')", 'Teknik Destek'],
-]);
-function footerContactCategory(href) {
-  if (FOOTER_CONTACT_URLS.has(href)) return FOOTER_CONTACT_URLS.get(href);
-  if (/^javascript:/i.test(href)) throw new Error(`Unsupported javascript: footer URL: ${href}`);
+function footerContactCategory(link) {
+  if (link && typeof link === 'object' && !Array.isArray(link)) {
+    if (Object.keys(link).length === 1 && typeof link.contactCategory === 'string' && link.contactCategory) {
+      return link.contactCategory;
+    }
+    throw new Error('Invalid structured footer contact link');
+  }
+  if (typeof link !== 'string') throw new Error('Invalid footer link');
+  if (/^javascript:/i.test(link)) throw new Error(`Unsupported javascript: footer URL: ${link}`);
   return null;
 }
 

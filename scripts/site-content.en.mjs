@@ -110,7 +110,7 @@ export const en = {
       ],
     ],
     more: "Is your brand missing? Write to us",
-    moreHref: "javascript:nxOpenContactModal('Connector Request')",
+    moreHref: { contactCategory: "Connector Request" },
   },
   pricing: {
     heading: "Free to use. NEXUS+ when you want more",
@@ -303,7 +303,7 @@ export const en = {
     ],
     account: "Customer & Support",
     accountLinks: [
-      ["Contact and Support", "javascript:nxOpenContactModal('Technical Support')"],
+      ["Contact and Support", { contactCategory: "Technical Support" }],
       ["What's New", RELEASES_URL],
       ["Download Apps", "#downloads"],
     ],

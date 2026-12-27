@@ -132,7 +132,7 @@ export const fil = {
       ]
     ],
     "more": "May kulang ba? Humiling ng connector",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Libre gamitin. NEXUS+ kapag gusto mo ng higit pa",
@@ -369,7 +369,7 @@ export const fil = {
     "accountLinks": [
       [
         "Pakikipag-ugnay at Suporta sa Teknikal",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Mga Tala ng Paglabas at Komunidad",

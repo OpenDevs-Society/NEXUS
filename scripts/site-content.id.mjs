@@ -132,7 +132,7 @@ export const id = {
       ]
     ],
     "more": "Ada yang belum ada? Minta konektor",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Gratis digunakan. NEXUS+ bila Anda ingin lebih",
@@ -369,7 +369,7 @@ export const id = {
     "accountLinks": [
       [
         "Kontak & Dukungan Teknis",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Catatan Rilis & Komunitas",

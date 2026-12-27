@@ -132,7 +132,7 @@ export const et = {
       ]
     ],
     "more": "Midagi puudu? Küsi uut liidest",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Tasuta kasutada. NEXUS+, kui tahad rohkem",
@@ -369,7 +369,7 @@ export const et = {
     "accountLinks": [
       [
         "Kontakt ja tehniline tugi",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Väljalaskemärkmed ja kogukond",

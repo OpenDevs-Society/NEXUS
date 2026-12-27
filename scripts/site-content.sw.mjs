@@ -132,7 +132,7 @@ export const sw = {
       ]
     ],
     "more": "Kuna kinachokosekana? Omba kiunganishi",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Bure kutumia. NEXUS+ unapotaka zaidi",
@@ -369,7 +369,7 @@ export const sw = {
     "accountLinks": [
       [
         "Mawasiliano na Msaada wa Kiufundi",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Maelezo ya Toleo na Jumuiya",

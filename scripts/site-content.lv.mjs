@@ -132,7 +132,7 @@ export const lv = {
       ]
     ],
     "more": "Kaut kā trūkst? Pieprasiet savienotāju",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Lietojiet bez maksas. NEXUS+, kad vēlaties vairāk",
@@ -369,7 +369,7 @@ export const lv = {
     "accountLinks": [
       [
         "Kontakti un tehniskais atbalsts",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Laidienu piezīmes un kopiena",

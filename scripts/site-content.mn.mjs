@@ -132,7 +132,7 @@ export const mn = {
       ]
     ],
     "more": "Юм дутаж байна уу? Холбогч хүс",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Ашиглахад үнэгүй. Илүү хэрэгтэй бол NEXUS+",
@@ -369,7 +369,7 @@ export const mn = {
     "accountLinks": [
       [
         "Холбоо барих ба техникийн дэмжлэг",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Хувилбарын тэмдэглэл ба нийгэмлэг",

@@ -132,7 +132,7 @@ export const da = {
       ]
     ],
     "more": "Mangler der noget? Anmod om en konnektor",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Gratis at bruge. NEXUS+, når du vil have mere",
@@ -369,7 +369,7 @@ export const da = {
     "accountLinks": [
       [
         "Kontakt og teknisk support",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Udgivelsesnoter og fællesskab",

@@ -132,7 +132,7 @@ export const bn = {
       ]
     ],
     "more": "কিছু বাদ পড়েছে? একটি সংযোগকারীর অনুরোধ করুন",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ব্যবহার করার জন্য ফ্রি। যদি আপনি আরও চান তাহলে NEXUS+",
@@ -369,7 +369,7 @@ export const bn = {
     "accountLinks": [
       [
         "যোগাযোগ ও প্রযুক্তিগত সহায়তা",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "রিলিজ নোটস ও সম্প্রদায়",

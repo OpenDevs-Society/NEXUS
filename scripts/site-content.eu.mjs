@@ -132,7 +132,7 @@ export const eu = {
       ]
     ],
     "more": "Zerbait falta da? Eskatu konektore bat",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Erabiltzeko doakoa. NEXUS+ gehiago nahi duzunean",
@@ -369,7 +369,7 @@ export const eu = {
     "accountLinks": [
       [
         "Harremana eta laguntza teknikoa",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Bertsio-oharrak eta komunitatea",

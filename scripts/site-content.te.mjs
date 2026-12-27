@@ -132,7 +132,7 @@ export const te = {
       ]
     ],
     "more": "ఏదైనా మిస్ అయ్యిందా? కనెక్టర్ కోసం అభ్యర్థించండి",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "వాడడానికి ఉచితం. మరింత కావాలంటే NEXUS+",
@@ -369,7 +369,7 @@ export const te = {
     "accountLinks": [
       [
         "సంప్రదించండి & సాంకేతిక మద్దతు",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "రిలీజ్ నోట్లు & కమ్యూనిటీ",

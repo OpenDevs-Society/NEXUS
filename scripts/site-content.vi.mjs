@@ -132,7 +132,7 @@ export const vi = {
       ]
     ],
     "more": "Thiếu thiết bị nào? Hãy yêu cầu một trình kết nối",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Dùng miễn phí. NEXUS+ khi bạn cần nhiều hơn",
@@ -369,7 +369,7 @@ export const vi = {
     "accountLinks": [
       [
         "Liên hệ & Hỗ trợ kỹ thuật",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Ghi chú phát hành & Cộng đồng",

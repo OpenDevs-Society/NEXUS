@@ -132,7 +132,7 @@ export const uk = {
       ]
     ],
     "more": "Чогось бракує? Надішліть запит на конектор",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Користування безкоштовне. NEXUS+, коли хочете більше",
@@ -369,7 +369,7 @@ export const uk = {
     "accountLinks": [
       [
         "Контакти та технічна підтримка",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Примітки до релізів і спільнота",

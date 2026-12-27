@@ -132,7 +132,7 @@ export const fi = {
       ]
     ],
     "more": "Jokin puuttuu? Pyydä liitin",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Ilmainen käyttää. NEXUS+, kun haluat enemmän",
@@ -369,7 +369,7 @@ export const fi = {
     "accountLinks": [
       [
         "Yhteystiedot & Tekninen tuki",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Julkaisumuistiot & Yhteisö",

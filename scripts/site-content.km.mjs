@@ -132,7 +132,7 @@ export const km = {
       ]
     ],
     "more": "អ្វីមួយខ្វះ? សូមស្នើរសុំខ្សែភ្ជាប់",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ប្រើប្រាស់ដោយឥតគិតថ្លៃ។ NEXUS+ ប្រើបានពេលអ្នកចង់បានច្រើនទៀត",
@@ -369,7 +369,7 @@ export const km = {
     "accountLinks": [
       [
         "ទំនាក់ទំនង & គាំទ្របច្ចេកទេស",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "ចំណាំចេញ & សហគមន៍",

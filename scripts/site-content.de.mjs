@@ -132,7 +132,7 @@ export const de = {
       ]
     ],
     "more": "Fehlt etwas? Konnektor anfragen",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Kostenlos nutzbar. NEXUS+, wenn du mehr willst",
@@ -369,7 +369,7 @@ export const de = {
     "accountLinks": [
       [
         "Kontakt & technischer Support",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Versionshinweise & Community",

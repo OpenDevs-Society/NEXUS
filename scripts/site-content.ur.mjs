@@ -132,7 +132,7 @@ export const ur = {
       ]
     ],
     "more": "کچھ کمی ہے؟ کنیکٹر کی درخواست کریں",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "استعمال مفت۔ مزید چاہیے تو NEXUS+",
@@ -369,7 +369,7 @@ export const ur = {
     "accountLinks": [
       [
         "رابطہ اور تکنیکی معاونت",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "ریلیز نوٹس اور کمیونٹی",

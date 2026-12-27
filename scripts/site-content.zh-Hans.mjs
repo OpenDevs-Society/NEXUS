@@ -132,7 +132,7 @@ export const zh_Hans = {
       ]
     ],
     "more": "有缺少的设备吗？请求一个连接器",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "免费使用。想要更多可使用 NEXUS+",
@@ -369,7 +369,7 @@ export const zh_Hans = {
     "accountLinks": [
       [
         "联系与技术支持",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "发行说明与社区",

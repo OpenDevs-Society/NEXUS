@@ -132,7 +132,7 @@ export const ja = {
       ]
     ],
     "more": "何か足りない？コネクタをリクエスト",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "無料で利用可能。もっと使いたいときはNEXUS+",
@@ -369,7 +369,7 @@ export const ja = {
     "accountLinks": [
       [
         "お問い合わせ & 技術サポート",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "リリースノート & コミュニティ",

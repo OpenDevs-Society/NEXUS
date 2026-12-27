@@ -132,7 +132,7 @@ export const zu = {
       ]
     ],
     "more": "Kukhona okushodayo? Cela isixhumi",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Mahhala ukusebenzisa. I-NEXUS+ uma ufuna okunye",
@@ -369,7 +369,7 @@ export const zu = {
     "accountLinks": [
       [
         "Xhumana & Ukusekelwa Kwezobuchwepheshe",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Izaziso Zokukhishwa & Umphakathi",

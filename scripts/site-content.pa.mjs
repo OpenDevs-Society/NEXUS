@@ -132,7 +132,7 @@ export const pa = {
       ]
     ],
     "more": "ਕੁਝ ਗੁੰਮ ਹੈ? ਇੱਕ ਕਨੇਕਟਰ ਦੀ ਬੇਨਤੀ ਕਰੋ",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ਵਰਤੋਂ ਲਈ ਮੁਫ਼ਤ। ਜਦੋਂ ਤੁਸੀਂ ਵੱਧ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ NEXUS+",
@@ -369,7 +369,7 @@ export const pa = {
     "accountLinks": [
       [
         "ਸੰਪਰਕ ਅਤੇ ਤਕਨੀਕੀ ਸਹਾਇਤਾ",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "ਰਿਲੀਜ਼ ਨੋਟਸ ਅਤੇ ਸਮੁਦਾਇਕ",

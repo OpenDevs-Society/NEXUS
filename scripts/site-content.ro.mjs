@@ -132,7 +132,7 @@ export const ro = {
       ]
     ],
     "more": "Lipsește ceva? Solicită un conector",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Gratuit de folosit. NEXUS+ când vrei mai mult",
@@ -369,7 +369,7 @@ export const ro = {
     "accountLinks": [
       [
         "Contact și asistență tehnică",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Note de versiune și comunitate",

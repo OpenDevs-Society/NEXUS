@@ -132,7 +132,7 @@ export const kn = {
       ]
     ],
     "more": "ಏನಾದರೂ ಮೂಡಿಲ್ಲವೇ? ಕನೆಕ್ಟರ್ ವಿನಂತಿಸಿ",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ಬಳಕೆ ಮಾಡಲು ಮುಕ್ತ. ಹೆಚ್ಚಿನಕ್ಕಾಗಿ NEXUS+.",
@@ -369,7 +369,7 @@ export const kn = {
     "accountLinks": [
       [
         "ಸಂಪರ್ಕ & ತಾಂತ್ರಿಕ ಬೆಂಬಲ",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "ಮೂಕಗಳ ಟಿಪ್ಪಣಿಗಳು & ಸಮುದಾಯ",

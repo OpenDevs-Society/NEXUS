@@ -132,7 +132,7 @@ export const sq = {
       ]
     ],
     "more": "Diçka mungon? Kërko një lidhës",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Falas për përdorim. NEXUS+ kur dëshiron më shumë",
@@ -369,7 +369,7 @@ export const sq = {
     "accountLinks": [
       [
         "Kontakt & Mbështetje Teknike",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Shënime Për Lirimin & Komuniteti",

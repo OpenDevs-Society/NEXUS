@@ -110,7 +110,7 @@ export const tr = {
       ],
     ],
     more: "Markan listede yok mu? Bize yaz",
-    moreHref: "javascript:nxOpenContactModal('Cihaz & Bağlayıcı İsteği')",
+    moreHref: { contactCategory: "Cihaz & Bağlayıcı İsteği" },
   },
   pricing: {
     heading: "Ücretsiz kullan. Daha fazlasını istersen NEXUS+",
@@ -303,7 +303,7 @@ export const tr = {
     ],
     account: "Müşteri & Destek",
     accountLinks: [
-      ["İletişim ve Destek", "javascript:nxOpenContactModal('Teknik Destek')"],
+      ["İletişim ve Destek", { contactCategory: "Teknik Destek" }],
       ["Yenilikler", RELEASES_URL],
       ["NEXUS'u İndir", "#downloads"],
     ],

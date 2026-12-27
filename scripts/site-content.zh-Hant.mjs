@@ -132,7 +132,7 @@ export const zh_Hant = {
       ]
     ],
     "more": "有遺漏的設備嗎？可申請連接器",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "免費使用。想要更多功能可選擇 NEXUS+",
@@ -369,7 +369,7 @@ export const zh_Hant = {
     "accountLinks": [
       [
         "聯絡與技術支援",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "發行說明與社群",

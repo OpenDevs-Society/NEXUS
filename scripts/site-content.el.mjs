@@ -132,7 +132,7 @@ export const el = {
       ]
     ],
     "more": "Λείπει κάτι; Ζητήστε έναν σύνδεσμο",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Δωρεάν για χρήση. NEXUS+ όταν θέλετε περισσότερα",
@@ -369,7 +369,7 @@ export const el = {
     "accountLinks": [
       [
         "Επικοινωνία & Τεχνική Υποστήριξη",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Σημειώσεις Έκδοσης & Κοινότητα",

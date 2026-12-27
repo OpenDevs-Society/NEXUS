@@ -132,7 +132,7 @@ export const my = {
       ]
     ],
     "more": "တစ်ခုခု လက်ကျန်ရှိနေရင်? ချိတ်ဆက်ကုန်ပစ္စည်း တောင်းပါ",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "အသုံးပြုရန် အခမဲ့။ ပိုမိုလိုအပ်ရင် NEXUS+",
@@ -369,7 +369,7 @@ export const my = {
     "accountLinks": [
       [
         "ဆက်သွယ်ရန်နှင့် နည်းပညာဆိုင်ရာ ထောက်ပံ့မှု",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "ထုတ်ပြန်မှတ်စုများနှင့် အသိုင်းအဝိုင်း",

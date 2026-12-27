@@ -132,7 +132,7 @@ export const ko = {
       ]
     ],
     "more": "빠진 기기가 있나요? 커넥터를 요청하세요",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "무료로 사용하세요. 더 필요할 때는 NEXUS+",
@@ -369,7 +369,7 @@ export const ko = {
     "accountLinks": [
       [
         "문의 및 기술 지원",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "릴리스 노트 및 커뮤니티",

@@ -132,7 +132,7 @@ export const sv = {
       ]
     ],
     "more": "Saknas något? Begär en anslutning",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Gratis att använda. NEXUS+ när du vill ha mer",
@@ -369,7 +369,7 @@ export const sv = {
     "accountLinks": [
       [
         "Kontakt och teknisk support",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Versionsinformation och community",

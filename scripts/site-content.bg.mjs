@@ -132,7 +132,7 @@ export const bg = {
       ]
     ],
     "more": "Липсва нещо? Поискайте конектор",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Безплатно за използване. NEXUS+ когато искате повече",
@@ -369,7 +369,7 @@ export const bg = {
     "accountLinks": [
       [
         "Контакт и техническа поддръжка",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Бележки за изданията и общност",

@@ -132,7 +132,7 @@ export const th = {
       ]
     ],
     "more": "ขาดอะไรไปหรือเปล่า? ขอเพิ่มตัวเชื่อมต่อได้",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ใช้งานฟรี NEXUS+ เมื่อคุณต้องการตัวเลือกเพิ่มเติม",
@@ -369,7 +369,7 @@ export const th = {
     "accountLinks": [
       [
         "ติดต่อ & การสนับสนุนทางเทคนิค",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "บันทึกการปรับปรุง & ชุมชน",

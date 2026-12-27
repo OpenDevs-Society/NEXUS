@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,943 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,944 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -392,6 +392,32 @@ coverage is claimed.
   are still source-cleanup debt. The **9,316 `on*` handlers** and runtime `onerror` string
   also remain; this slice does not declare the whole project CSP-clean.
 
+## Structured contact content CSP slice (2026-12-27)
+
+- Against `c136eeff`, all **136 executable URL strings in 68 content files** became
+  single-key `{ contactCategory }` objects without changing their text. Source category
+  counts are **67 Connector Request + 1 Cihaz & Bağlayıcı İsteği** for `moreHref`, and
+  **67 Technical Support + 1 Teknik Destek** for account contact links. `moreHref` has no
+  active code consumer; `accountLinks` is consumed only by `renderFooter()`. The generator
+  now validates a one-key object with a non-empty string category, preserves ordinary
+  string hrefs, and still rejects legacy javascript: URLs case-insensitively.
+- The decisive preservation check was byte identity, not a normalized approximation:
+  pre-build current versus the 923-file `c136eeff` baseline had **0 differences**; the first
+  structured build also had **0 differences across all 923 SHA-256 manifests**, and a second
+  build produced **0 differences across 923 files**. No generated tracked file changed, so
+  the previous browser evidence applies byte-for-byte and no new browser A/B was necessary.
+  All **68/68 content files passed syntax checks**, and contributors.json, sitemap.xml and
+  cloud-config.js were restored with matching hashes after each build.
+- The targeted run passed **2 files / 16 tests**, and the full suite passed **170 files /
+  2,944 tests**. Smoke passed with **0 notes**; full `verify-site` exited 0 with **2
+  informational notes / 0 errors** (the known EN/TR hero notes). Encoding checked **4,047
+  files / 0 errors**; format, typecheck, layout, syntax and diff checks passed.
+- Current boundary: executable javascript: URL data is **0 in generated HTML and all 68
+  content sources**. The generator retains only its explicit legacy-scheme rejection guard,
+  not an emitted URL allowlist. The **9,316 `on*` handlers**, runtime `onerror`, and external
+  hardware/hosted/human-review items remain open; this is not a whole-project completion
+  claim.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -445,7 +471,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2943/2943** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2944/2944** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |

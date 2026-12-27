@@ -132,7 +132,7 @@ export const gu = {
       ]
     ],
     "more": "કંઈક ચૂકી ગયું? કનેક્ટર માટે વિનંતી કરો",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ઉપયોગ માટે મફત. વધુ જરૂરી હોય ત્યારે NEXUS+",
@@ -369,7 +369,7 @@ export const gu = {
     "accountLinks": [
       [
         "સંપર્ક અને તકનીકી સહાય",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "રિલીઝ નોંધો અને સમુદાય",

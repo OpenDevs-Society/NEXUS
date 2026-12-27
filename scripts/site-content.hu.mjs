@@ -132,7 +132,7 @@ export const hu = {
       ]
     ],
     "more": "Hiányzik valami? Kérj csatlakozót",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Ingyenesen használható. NEXUS+, ha többet szeretnél",
@@ -369,7 +369,7 @@ export const hu = {
     "accountLinks": [
       [
         "Kapcsolat és technikai támogatás",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Kiadási jegyzetek és közösség",

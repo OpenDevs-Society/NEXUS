@@ -132,7 +132,7 @@ export const ms = {
       ]
     ],
     "more": "Ada yang hilang? Minta penyambung",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Percuma untuk digunakan. NEXUS+ apabila anda mahukan lebih",
@@ -369,7 +369,7 @@ export const ms = {
     "accountLinks": [
       [
         "Hubungi & Sokongan Teknikal",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Nota Pelepasan & Komuniti",

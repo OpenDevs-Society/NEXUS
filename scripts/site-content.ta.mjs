@@ -132,7 +132,7 @@ export const ta = {
       ]
     ],
     "more": "ஏதாவது விடுபட்டுள்ளதா? இணைப்பியைக் கோருங்கள்",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "பயன்படுத்த இலவசம். மேலும் வேண்டுமென்றால் NEXUS+",
@@ -369,7 +369,7 @@ export const ta = {
     "accountLinks": [
       [
         "தொடர்பு மற்றும் தொழில்நுட்ப ஆதரவு",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "வெளியீட்டுக் குறிப்புகள் மற்றும் சமூகம்",

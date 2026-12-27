@@ -132,7 +132,7 @@ export const si = {
       ]
     ],
     "more": "යමක් අඩුද? සම්බන්ධකයක් ඉල්ලන්න",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "භාවිතයට නොමිලේ. වැඩි යමක් අවශ්‍ය නම් NEXUS+",
@@ -369,7 +369,7 @@ export const si = {
     "accountLinks": [
       [
         "සම්බන්ධ වන්න සහ තාක්ෂණික සහාය",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "නිකුතු සටහන් සහ ප්‍රජාව",

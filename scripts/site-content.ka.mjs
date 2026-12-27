@@ -132,7 +132,7 @@ export const ka = {
       ]
     ],
     "more": "რაღაც აკლია? მოითხოვეთ კონექტორი",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "გამოყენება თავისუფალია. NEXUS+ როცა გჭირდებათ მეტი",
@@ -369,7 +369,7 @@ export const ka = {
     "accountLinks": [
       [
         "კონტაქტი & ტექნიკური მხარდაჭერა",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "რელიზის შენიშვნები & საზოგადოება",

@@ -132,7 +132,7 @@ export const cs = {
       ]
     ],
     "more": "Něco chybí? Požádejte o konektor",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Zdarma k použití. NEXUS+, když chcete víc",
@@ -369,7 +369,7 @@ export const cs = {
     "accountLinks": [
       [
         "Kontakt a technická podpora",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Poznámky k vydání a komunita",

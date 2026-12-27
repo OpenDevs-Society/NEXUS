@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
-import { getSiteLanguages } from "../../../scripts/site-content.mjs";
+import { getContent, getSiteLanguages } from "../../../scripts/site-content.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const PUB = join(ROOT, "www", "public");
@@ -343,8 +343,64 @@ describe("generated marketing site static script CSP", () => {
     expect(categories.size).toBe(2);
     expect(offenders).toEqual([]);
     const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
-    expect(source).toContain("if (/^javascript:/i.test(href)) throw new Error");
+    expect(source).toContain("if (/^javascript:/i.test(link)) throw new Error");
     expect(source).toContain("if(!a || e.defaultPrevented) return;");
+  });
+
+  it("keeps every content contact link structured with exact categories", () => {
+    const moreCategories = new Map<string, number>();
+    const accountCategories = new Map<string, number>();
+    const offenders: string[] = [];
+    const languages = getSiteLanguages();
+    const checkContact = (
+      lang: string,
+      kind: string,
+      value: any,
+      categories: Map<string, number>,
+    ) => {
+      if (!value || typeof value !== "object" || Array.isArray(value)) {
+        offenders.push(`${lang}: ${kind} is not a structured object`);
+        return;
+      }
+      if (
+        Object.keys(value).length !== 1 ||
+        typeof value.contactCategory !== "string" ||
+        !value.contactCategory
+      ) {
+        offenders.push(`${lang}: ${kind} has an invalid contactCategory`);
+        return;
+      }
+      const category = value.contactCategory as string;
+      categories.set(category, (categories.get(category) || 0) + 1);
+    };
+    for (const lang of languages) {
+      const content = getContent(lang);
+      checkContact(lang, "moreHref", content.integrations?.moreHref, moreCategories);
+      const contactEntries = (content.footer?.accountLinks || []).filter(
+        (entry: any) => entry?.[1] && typeof entry[1] === "object",
+      );
+      if (contactEntries.length !== 1)
+        offenders.push(
+          `${lang}: expected one structured account contact, found ${contactEntries.length}`,
+        );
+      checkContact(lang, "accountLinks", contactEntries[0]?.[1], accountCategories);
+      const source = readFileSync(join(ROOT, "scripts", `site-content.${lang}.mjs`), "utf8");
+      if (/javascript:/i.test(source))
+        offenders.push(`${lang}: executable URL data remains in content`);
+    }
+    expect(languages).toHaveLength(68);
+    expect(Object.fromEntries(moreCategories)).toEqual({
+      "Connector Request": 67,
+      "Cihaz & Bağlayıcı İsteği": 1,
+    });
+    expect(Object.fromEntries(accountCategories)).toEqual({
+      "Technical Support": 67,
+      "Teknik Destek": 1,
+    });
+    expect(offenders).toEqual([]);
+    const generator = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
+    expect(generator).toContain("link.contactCategory");
+    expect(generator).not.toContain("FOOTER_CONTACT_URLS");
   });
 
   it("keeps the migrated inline script templates out of the generator", () => {

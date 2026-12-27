@@ -132,7 +132,7 @@ export const nl = {
       ]
     ],
     "more": "Mis je iets? Vraag een connector aan",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "Gratis te gebruiken. NEXUS+ als je meer wilt",
@@ -369,7 +369,7 @@ export const nl = {
     "accountLinks": [
       [
         "Contact en technische ondersteuning",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "Release-notities en community",

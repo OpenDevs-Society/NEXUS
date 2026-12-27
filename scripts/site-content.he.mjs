@@ -132,7 +132,7 @@ export const he = {
       ]
     ],
     "more": "חסר משהו? בקשו מחבר",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "חינם לשימוש. NEXUS+ כשרוצים עוד",
@@ -369,7 +369,7 @@ export const he = {
     "accountLinks": [
       [
         "יצירת קשר ותמיכה טכנית",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "הערות גרסה וקהילה",

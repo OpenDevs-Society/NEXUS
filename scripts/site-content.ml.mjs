@@ -132,7 +132,7 @@ export const ml = {
       ]
     ],
     "more": "എന്തെങ്കിലും കുറവുണ്ടോ? ഒരു കണക്ടർ അഭ്യർത്ഥിക്കുക",
-    "moreHref": "javascript:nxOpenContactModal('Connector Request')"
+    "moreHref": { contactCategory: "Connector Request" }
   },
   "pricing": {
     "heading": "ഉപയോഗം സൗജന്യം. കൂടുതൽ വേണമെങ്കിൽ NEXUS+",
@@ -369,7 +369,7 @@ export const ml = {
     "accountLinks": [
       [
         "ബന്ധപ്പെടുക & സാങ്കേതിക പിന്തുണ",
-        "javascript:nxOpenContactModal('Technical Support')"
+        { contactCategory: "Technical Support" }
       ],
       [
         "റിലീസ് കുറിപ്പുകളും കമ്മ്യൂണിറ്റിയും",
