@@ -2,7 +2,7 @@
 <html lang="bs" data-theme="light">
 <head>
 <meta charset="utf-8"/>
-<script src="/assets/site-head.js?v=b6a1354923"></script>
+<script src="/assets/site-head.js?v=e319b56c36"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Contribute to NEXUS — NEXUS</title>
 <meta name="description" content="Contribute to NEXUS — NEXUS"/>
@@ -199,9 +199,9 @@
   </div>
 </footer>
 
-<div id="nxContactModal" class="nx-modal-backdrop" onclick="if(event.target===this)nxCloseContactModal()" role="dialog" aria-modal="true" aria-labelledby="nxContactTitle">
+<div id="nxContactModal" class="nx-modal-backdrop" data-nx-close="contact" data-nx-close-self role="dialog" aria-modal="true" aria-labelledby="nxContactTitle">
   <div class="nx-modal-card">
-    <button class="nx-modal-close" onclick="nxCloseContactModal()" aria-label="Zatvori">&times;</button>
+    <button class="nx-modal-close" data-nx-close="contact" aria-label="Zatvori">&times;</button>
     
     <!-- Marka Rozeti & Başlık (Giriş Modülü ile Birebir Marka Kimliği) -->
     <div class="nx-auth-brand-badge">
@@ -244,14 +244,14 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
       <h4>Poruka primljena!</h4>
       <p>Hvala što ste nas kontaktirali. Naš tim će pregledati vašu poruku i uskoro odgovoriti na vašu e-mail adresu.</p>
-      <button type="button" class="btn btn-outline" onclick="nxCloseContactModal()">Zatvori</button>
+      <button type="button" class="btn btn-outline" data-nx-close="contact">Zatvori</button>
     </div>
   </div>
 </div>
 
-<div id="nxAuthModal" class="nx-modal-backdrop" onclick="if(event.target===this)nxCloseAuthModal()" role="dialog" aria-modal="true" aria-labelledby="nxAuthTitle">
+<div id="nxAuthModal" class="nx-modal-backdrop" data-nx-close="auth" data-nx-close-self role="dialog" aria-modal="true" aria-labelledby="nxAuthTitle">
   <div class="nx-modal-card">
-    <button class="nx-modal-close" onclick="nxCloseAuthModal()" aria-label="Zatvori">&times;</button>
+    <button class="nx-modal-close" data-nx-close="auth" aria-label="Zatvori">&times;</button>
     
     <!-- Giriş / Kayıt Görünümü -->
     <div id="nxAuthFormView">
@@ -316,7 +316,7 @@
         </button>
       </form>
       <div class="nx-auth-links">
-        <button type="button" class="nx-auth-link muted" onclick="nxCloseAuthModal()">
+        <button type="button" class="nx-auth-link muted" data-nx-close="auth">
           <span>Zatvori</span>
         </button>
       </div>
@@ -370,7 +370,7 @@
       </div>
 
       <div class="nx-account-menu">
-        <a id="nxProfileUpgrade" class="nx-account-item" href="/bs/#pricing" onclick="nxCloseAuthModal()">
+        <a id="nxProfileUpgrade" class="nx-account-item" href="/bs/#pricing" data-nx-close="auth">
           <span class="nx-account-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v8M8 12h8"/></svg></span>
           <span class="nx-account-item-copy">
             <b>Nadogradi na NEXUS+</b>
@@ -411,14 +411,14 @@
 
   </div>
 </div>
-<div id="nxCheckoutModal" class="nx-modal-backdrop" onclick="if(event.target===this)nxCloseCheckout()" role="dialog" aria-modal="true" aria-label="Plaćanje">
+<div id="nxCheckoutModal" class="nx-modal-backdrop" data-nx-close="checkout" data-nx-close-self role="dialog" aria-modal="true" aria-label="Plaćanje">
   <div class="nx-modal-card nx-checkout-card">
-    <button class="nx-modal-close" onclick="nxCloseCheckout()" aria-label="Zatvori">&times;</button>
+    <button class="nx-modal-close" data-nx-close="checkout" aria-label="Zatvori">&times;</button>
     <div id="nxCheckoutMount" class="nx-checkout-mount"></div>
   </div>
 </div>
 
-<div id="nxCustomDialog" class="nx-dialog-backdrop nx-site-hidden" onclick="if(event.target===this)nxCloseDialog()" role="dialog" aria-modal="true" aria-labelledby="nxDialogTitle">
+<div id="nxCustomDialog" class="nx-dialog-backdrop nx-site-hidden" data-nx-close="dialog" data-nx-close-self role="dialog" aria-modal="true" aria-labelledby="nxDialogTitle">
   <div class="nx-dialog-card">
     <div class="nx-dialog-icon" id="nxDialogIcon"></div>
     <h3 id="nxDialogTitle"></h3>
@@ -427,7 +427,7 @@
       <input type="text" id="nxDialogInput" class="nx-app-input" autocomplete="off">
     </div>
     <div class="nx-dialog-actions">
-      <button type="button" class="btn btn-outline" id="nxDialogCancelBtn" onclick="nxCloseDialog()">Otkaži</button>
+      <button type="button" class="btn btn-outline" id="nxDialogCancelBtn" data-nx-close="dialog">Otkaži</button>
       <button type="button" class="btn btn-primary" id="nxDialogConfirmBtn">U redu</button>
     </div>
   </div>

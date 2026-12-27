@@ -60,7 +60,7 @@ describe("generated marketing site static script CSP", () => {
     expect(external).toBe(2517);
     expect(nxUi).toBe(0);
     expect(jsonLd).toBe(476);
-    expect(handlers).toBe(14552);
+    expect(handlers).toBe(9316);
     expect(offenders).toEqual([]);
   });
 
@@ -229,6 +229,72 @@ describe("generated marketing site static script CSP", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("maps every shared close control to an allowlisted action and preserves native links", () => {
+    const expected: Record<string, { total: number; self: number }> = {
+      contact: { total: 1428, self: 476 },
+      auth: { total: 1904, self: 476 },
+      checkout: { total: 952, self: 476 },
+      dialog: { total: 952, self: 476 },
+    };
+    const actions = new Map<string, { total: number; self: number }>();
+    const pages = new Map<string, { total: number; self: number }>();
+    const offenders: string[] = [];
+    let total = 0;
+    let self = 0;
+    let profileLinks = 0;
+    for (const path of htmlFiles) {
+      const file = fileName(path);
+      const html = readPub(file);
+      const page = { total: 0, self: 0 };
+      for (const match of html.matchAll(/\bdata-nx-close="([^"]+)"(\s+data-nx-close-self)?/g)) {
+        const action = match[1];
+        const isSelf = !!match[2];
+        total++;
+        page.total++;
+        if (isSelf) {
+          self++;
+          page.self++;
+        }
+        const current = actions.get(action) || { total: 0, self: 0 };
+        current.total++;
+        if (isSelf) current.self++;
+        actions.set(action, current);
+        if (!expected[action]) offenders.push(`${file}: unknown close action ${action}`);
+      }
+      if (page.total) pages.set(file, page);
+      const oldHandlers = [
+        ...html.matchAll(
+          /\sonclick="(?:if\(event\.target===this\))?nxClose(?:ContactModal|AuthModal|Checkout|Dialog)\(\)"/g,
+        ),
+      ];
+      if (oldHandlers.length)
+        offenders.push(`${file}: ${oldHandlers.length} old close handlers remain`);
+      const profile = html.match(/<a\b[^>]*id="nxProfileUpgrade"[^>]*>/)?.[0];
+      if (profile) {
+        profileLinks++;
+        if (
+          !/\bhref="[^"]+"/.test(profile) ||
+          !/\bdata-nx-close="auth"/.test(profile) ||
+          /\sonclick\s*=/.test(profile)
+        ) {
+          offenders.push(`${file}: profile upgrade lost native href or close mapping`);
+        }
+      }
+    }
+    expect(total).toBe(5236);
+    expect(self).toBe(1904);
+    expect(pages.size).toBe(476);
+    for (const page of pages.values()) {
+      expect(page.total).toBe(11);
+      expect(page.self).toBe(4);
+    }
+    for (const [action, counts] of Object.entries(expected)) {
+      expect(actions.get(action)).toEqual(counts);
+    }
+    expect(profileLinks).toBe(476);
+    expect(offenders).toEqual([]);
+  });
+
   it("keeps the migrated inline script templates out of the generator", () => {
     const source = readFileSync(join(ROOT, "scripts", "site-build.mjs"), "utf8");
     expect(source).not.toContain("scrollRestoration");
@@ -238,9 +304,11 @@ describe("generated marketing site static script CSP", () => {
     expect(source).not.toContain("var appUrl = 'nexus://auth'");
     expect(source).not.toContain('onclick="nxSetLang');
     expect(source).not.toContain('onclick="nxToggleFaq');
+    expect(source).not.toMatch(/onclick="if\(event\.target===this\)nxClose/);
+    expect(source).not.toMatch(/onclick="nxClose(?:ContactModal|AuthModal|Checkout|Dialog)\(\)"/);
   });
 
-  it("preserves head theme, reload, hash scrolling, and language selection", () => {
+  it("preserves head theme, reload, hash scrolling, language, FAQ, and close controls", () => {
     const runtime = readPub(join("assets", "site-head.js"));
 
     function runHead(
@@ -255,6 +323,7 @@ describe("generated marketing site static script CSP", () => {
       const listeners = new Map<string, Array<(event?: any) => void>>();
       const storageWrites: string[][] = [];
       const faqCalls: any[] = [];
+      const closeCalls: string[] = [];
       const replaceCalls: any[][] = [];
       const scrollCalls: number[][] = [];
       let scrollIntoView = 0;
@@ -285,6 +354,10 @@ describe("generated marketing site static script CSP", () => {
               : null,
         },
         nxToggleFaq: (element: any) => faqCalls.push(element),
+        nxCloseContactModal: () => closeCalls.push("contact"),
+        nxCloseAuthModal: () => closeCalls.push("auth"),
+        nxCloseCheckout: () => closeCalls.push("checkout"),
+        nxCloseDialog: () => closeCalls.push("dialog"),
         localStorage: {
           getItem: () => options.stored ?? null,
           setItem: (key: string, value: string) => storageWrites.push([key, value]),
@@ -309,6 +382,7 @@ describe("generated marketing site static script CSP", () => {
         listeners,
         storageWrites,
         faqCalls,
+        closeCalls,
         replaceCalls,
         scrollCalls,
         history,
@@ -376,6 +450,43 @@ describe("generated marketing site static script CSP", () => {
     expect(faq.faqCalls).toEqual([button]);
     expect(faq.storageWrites).toHaveLength(0);
     expect(prevented).toBe(false);
+
+    const close = runHead();
+    const closeListeners = close.listeners.get("click") || [];
+    expect(closeListeners).toHaveLength(1);
+    const closeElement = (action: string, self: boolean) => {
+      const element: any = {
+        getAttribute: (name: string) => (name === "data-nx-close" ? action : null),
+        hasAttribute: (name: string) => name === "data-nx-close-self" && self,
+      };
+      element.closest = (selector: string) => (selector === "[data-nx-close]" ? element : null);
+      return element;
+    };
+    const authElement = closeElement("auth", false);
+    closeListeners[0]({
+      target: authElement,
+      preventDefault: () => {
+        prevented = true;
+      },
+    });
+    expect(close.closeCalls).toEqual(["auth"]);
+    expect(prevented).toBe(false);
+
+    const contactElement = closeElement("contact", true);
+    closeListeners[0]({ target: contactElement });
+    expect(close.closeCalls).toEqual(["auth", "contact"]);
+
+    const checkoutElement = closeElement("checkout", true);
+    const child = {
+      closest: (selector: string) => (selector === "[data-nx-close]" ? checkoutElement : null),
+    };
+    closeListeners[0]({ target: child });
+    expect(close.closeCalls).toEqual(["auth", "contact"]);
+
+    closeListeners[0]({ target: closeElement("unknown", false) });
+    expect(close.closeCalls).toEqual(["auth", "contact"]);
+    expect(close.faqCalls).toHaveLength(0);
+    expect(close.storageWrites).toHaveLength(0);
   });
 
   it("preserves immediate and 700 ms redirects with a captured target", () => {

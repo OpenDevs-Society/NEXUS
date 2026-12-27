@@ -2646,9 +2646,9 @@ function renderFooter(c) {
 function renderContactModal(c) {
   const isTr = c.lang === 'tr';
   return `
-<div id="nxContactModal" class="nx-modal-backdrop" onclick="if(event.target===this)nxCloseContactModal()" role="dialog" aria-modal="true" aria-labelledby="nxContactTitle">
+<div id="nxContactModal" class="nx-modal-backdrop" data-nx-close="contact" data-nx-close-self role="dialog" aria-modal="true" aria-labelledby="nxContactTitle">
   <div class="nx-modal-card">
-    <button class="nx-modal-close" onclick="nxCloseContactModal()" aria-label="${isTr ? 'Kapat' : tx('Close')}">&times;</button>
+    <button class="nx-modal-close" data-nx-close="contact" aria-label="${isTr ? 'Kapat' : tx('Close')}">&times;</button>
     
     <!-- Marka Rozeti & Başlık (Giriş Modülü ile Birebir Marka Kimliği) -->
     <div class="nx-auth-brand-badge">
@@ -2691,7 +2691,7 @@ function renderContactModal(c) {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
       <h4>${isTr ? 'Mesajınız Başarıyla İletildi!' : tx('Message Received!')}</h4>
       <p>${isTr ? 'Talebiniz ekibimize ulaştı. Belirttiğiniz e-posta adresi üzerinden en kısa sürede sizinle iletişime geçeceğiz.' : tx('Thank you for reaching out. Our team will review your message and reply to your email address shortly.')}</p>
-      <button type="button" class="btn btn-outline" onclick="nxCloseContactModal()">${isTr ? 'Kapat' : tx('Close')}</button>
+      <button type="button" class="btn btn-outline" data-nx-close="contact">${isTr ? 'Kapat' : tx('Close')}</button>
     </div>
   </div>
 </div>`;
@@ -2728,9 +2728,9 @@ function renderAuthModal(c) {
         tx('Cancel at period end'),
       ];
   return `
-<div id="nxAuthModal" class="nx-modal-backdrop" onclick="if(event.target===this)nxCloseAuthModal()" role="dialog" aria-modal="true" aria-labelledby="nxAuthTitle">
+<div id="nxAuthModal" class="nx-modal-backdrop" data-nx-close="auth" data-nx-close-self role="dialog" aria-modal="true" aria-labelledby="nxAuthTitle">
   <div class="nx-modal-card">
-    <button class="nx-modal-close" onclick="nxCloseAuthModal()" aria-label="${isTr ? 'Kapat' : tx('Close')}">&times;</button>
+    <button class="nx-modal-close" data-nx-close="auth" aria-label="${isTr ? 'Kapat' : tx('Close')}">&times;</button>
     
     <!-- Giriş / Kayıt Görünümü -->
     <div id="nxAuthFormView">
@@ -2795,7 +2795,7 @@ function renderAuthModal(c) {
         </button>
       </form>
       <div class="nx-auth-links">
-        <button type="button" class="nx-auth-link muted" onclick="nxCloseAuthModal()">
+        <button type="button" class="nx-auth-link muted" data-nx-close="auth">
           <span>${isTr ? 'Kapat' : tx('Close')}</span>
         </button>
       </div>
@@ -2849,7 +2849,7 @@ function renderAuthModal(c) {
       </div>
 
       <div class="nx-account-menu">
-        <a id="nxProfileUpgrade" class="nx-account-item" href="${c.canonical}#pricing" onclick="nxCloseAuthModal()">
+        <a id="nxProfileUpgrade" class="nx-account-item" href="${c.canonical}#pricing" data-nx-close="auth">
           <span class="nx-account-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v8M8 12h8"/></svg></span>
           <span class="nx-account-item-copy">
             <b>${isTr ? "NEXUS+'a geç" : tx('Upgrade to NEXUS+')}</b>
@@ -2890,9 +2890,9 @@ function renderAuthModal(c) {
 
   </div>
 </div>
-<div id="nxCheckoutModal" class="nx-modal-backdrop" onclick="if(event.target===this)nxCloseCheckout()" role="dialog" aria-modal="true" aria-label="${isTr ? 'Ödeme' : tx('Checkout')}">
+<div id="nxCheckoutModal" class="nx-modal-backdrop" data-nx-close="checkout" data-nx-close-self role="dialog" aria-modal="true" aria-label="${isTr ? 'Ödeme' : tx('Checkout')}">
   <div class="nx-modal-card nx-checkout-card">
-    <button class="nx-modal-close" onclick="nxCloseCheckout()" aria-label="${isTr ? 'Kapat' : tx('Close')}">&times;</button>
+    <button class="nx-modal-close" data-nx-close="checkout" aria-label="${isTr ? 'Kapat' : tx('Close')}">&times;</button>
     <div id="nxCheckoutMount" class="nx-checkout-mount"></div>
   </div>
 </div>`;
@@ -2901,7 +2901,7 @@ function renderAuthModal(c) {
 function renderCustomDialog(c) {
   const isTr = c.lang === 'tr';
   return `
-<div id="nxCustomDialog" class="nx-dialog-backdrop nx-site-hidden" onclick="if(event.target===this)nxCloseDialog()" role="dialog" aria-modal="true" aria-labelledby="nxDialogTitle">
+<div id="nxCustomDialog" class="nx-dialog-backdrop nx-site-hidden" data-nx-close="dialog" data-nx-close-self role="dialog" aria-modal="true" aria-labelledby="nxDialogTitle">
   <div class="nx-dialog-card">
     <div class="nx-dialog-icon" id="nxDialogIcon"></div>
     <h3 id="nxDialogTitle"></h3>
@@ -2910,7 +2910,7 @@ function renderCustomDialog(c) {
       <input type="text" id="nxDialogInput" class="nx-app-input" autocomplete="off">
     </div>
     <div class="nx-dialog-actions">
-      <button type="button" class="btn btn-outline" id="nxDialogCancelBtn" onclick="nxCloseDialog()">${isTr ? 'İptal' : tx('Cancel')}</button>
+      <button type="button" class="btn btn-outline" id="nxDialogCancelBtn" data-nx-close="dialog">${isTr ? 'İptal' : tx('Cancel')}</button>
       <button type="button" class="btn btn-primary" id="nxDialogConfirmBtn">${isTr ? 'Tamam' : tx('OK')}</button>
     </div>
   </div>

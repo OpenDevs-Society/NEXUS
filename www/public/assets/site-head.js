@@ -25,9 +25,32 @@
       });
     }
   } catch (e) {}
-  // Preserve the link's href navigation; only remember the selected language.
+  // Delegate migrated controls without canceling their native behavior.
   document.addEventListener("click", function (event) {
     var target = event.target;
+    var closer = target && target.closest ? target.closest("[data-nx-close]") : null;
+    if (closer) {
+      var action = closer.getAttribute("data-nx-close");
+      var selfOnly = closer.hasAttribute("data-nx-close-self");
+      if (!selfOnly || event.target === closer) {
+        if (action === "contact") {
+          nxCloseContactModal();
+          return;
+        }
+        if (action === "auth") {
+          nxCloseAuthModal();
+          return;
+        }
+        if (action === "checkout") {
+          nxCloseCheckout();
+          return;
+        }
+        if (action === "dialog") {
+          nxCloseDialog();
+          return;
+        }
+      }
+    }
     var faq = target && target.closest ? target.closest(".faq-q") : null;
     if (faq) {
       nxToggleFaq(faq);

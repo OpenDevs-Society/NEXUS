@@ -105,7 +105,7 @@ profiles (132 openings), zero untranslated Turkish text, zero blank screens.
   files**, and **536 runtime stylesheet links** across the 66 NEXUS pages. No HTML
   `<style>` block, markup `style=` attribute, JavaScript template style attribute, or
   runtime `createElement('style')` remains in `src/app`.
-- Final suite: **170 files / 2,941 tests passed**. `node scripts/measure-layout.mjs
+- Final suite: **170 files / 2,942 tests passed**. `node scripts/measure-layout.mjs
 --check` printed `STANDART UYUMLU ✓`.
 - Strict Chromium functional probe: **111/111 checks passed**, covering dynamic cards,
   Today rows, toast, dialog, live region, Demo Home, real undo restoration, light and
@@ -322,6 +322,36 @@ coverage is claimed.
   EN/TR hero informational notes and **0 errors**. The header audit again passed **340
   measurements / 0 findings**. These probes were local, not additional workflow coverage.
 
+## Shared close handler CSP slice (2026-12-27)
+
+- The shared-close slice removed **5,236 inline handlers**: 11 on each of 476 regular pages,
+  comprising seven direct controls and four self-backdrops. Action totals are **1,428 contact,
+  1,904 auth, 952 checkout and 952 dialog**, with **1,904 self-backdrops**. An allowlisted
+  delegated listener maps `data-nx-close` to the four existing close functions; failed
+  self-target checks fall through to other handlers. It uses no generic evaluator and no
+  `preventDefault()`, so the profile upgrade link retains its native href.
+- Setup methods are explicit: contact/auth opened with real mouse input, checkout used a
+  controlled DOM setup because its current production CTA redirects to Whop, and dialog used
+  the public `nxShowPrompt`/`nxShowAlert` functions. Strict runs isolated every opening with
+  function/DOM setup. Normal baseline and migrated runs matched in **8/8 scenarios**: direct
+  and backdrop close worked, card-inside clicks did not close, scroll lock was released and
+  checkout mount was cleared. Strict baseline remained blocked in **8/8**, while migrated
+  close worked in **8/8** and matched its normal final state. Contact’s real-mouse opening
+  scrolled to `-2589px` versus `0px` for function setup; this setup-only difference did not
+  affect the identical final close state.
+- Strict load violations fell from **272 to 184**, exactly **88 = 8 × 11** removed attributes;
+  interaction violations were **0 on both sides**, with **0 new `script-src-elem` violations**.
+  Generated comparison against `b1b37cc7` found **476 changed / 206 unchanged HTML**, zero
+  normalized differences and only `assets/site-head.js` as a non-HTML generated change. A
+  second build produced **0 differences across the 923-file manifest**. The remaining on*
+  debt is **9,316 handlers: 7,412 onclick + 1,428 onsubmit + 476 onchange**. A separate
+  inventory also found **476 `href="javascript:..."` links**, not included in that on* count.
+- The targeted run passed **5 files / 24 tests**, and the full suite passed **170 files /
+  2,942 tests**. Smoke passed with **0 notes**; full `verify-site` passed with the two known
+  EN/TR hero notes and **0 errors**. The header audit completed in a background process with
+  **exit 0 and 340 measurements / 0 findings** after an earlier tool timeout; the timeout was
+  not counted as a test failure.
+
 ## Release artifacts (2026-12-25)
 
 - Android: `android/gradlew.bat assembleRelease` passed for version 1.0.76
@@ -375,7 +405,7 @@ No remote migration, checkout or refund was performed in the local run.
 | Gate                                                                                                                  | Channel               | Last result                              |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
 | Typecheck (`tsc --noEmit`)                                                                                            | `ci.yml` → build      | ✅ clean                                 |
-| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2941/2941** locally     |
+| Unit + integration suite (vitest)                                                                                     | `ci.yml` → build      | ✅ 170 files / **2942/2942** locally     |
 | Mirror & hygiene guards (byte-identity `src/app ↔ www`, 66-screen invariant, no `stitch` residue, no `scripts/` junk) | inside the suite      | ✅                                       |
 | Brand assets (launcher/splash, 26 Android densities + iOS)                                                            | inside the suite      | ✅                                       |
 | Prettier format check                                                                                                 | `ci.yml` → build      | ✅                                       |
