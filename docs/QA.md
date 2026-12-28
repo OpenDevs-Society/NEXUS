@@ -1192,6 +1192,43 @@ assured refresh may need factor discovery again. No physical device, hosted two-
 real TOTP/phone delivery or closed-app push test was performed. Server-side AAL enforcement remains
 the authoritative boundary for direct API calls outside the app.
 
+## Local sign-out and account-deletion qualification (2026-12-28)
+
+- Cloud `signOut()` now clears the active cloud identity instead of silently converting it to
+  local mode; a local-only account keeps its offline user and data. Refresh 400/401/403 revocation
+  uses case-insensitive owner comparison and an in-flight owner guard, so a case-only spelling
+  change is revoked while a genuinely different active local user is preserved.
+- Account deletion is centralized in `cloud.deleteAccount()`: session, token, owner and userId are
+  pinned before REST and revalidated after the response. A cross-tab account switch cannot retarget
+  sign-out or local cleanup. `signOut(expected)` rejects a different account; cleanup carries only
+  verified old/new spellings for the same user, including a same-user email migration. Missing
+  userId aborts before REST because meta/alias cleanup could not be proven.
+- Local cleanup removes only target data, meta/alias and current+legacy credentials. Ambiguous
+  longer-owner prefix collisions are preserved and return `ok=false`; a different active user's
+  session/data/credential survives even when that user signs in during the old user's logout.
+  Storage failure maps to honest `local-cleanup`. Post-dispatch network/generation/MFA/5xx
+  uncertainty maps to `delete-uncertain` in Turkish and English instead of claiming definite failure
+  or success; definitive 4xx responses keep their specific mappings.
+- Regression evidence: targeted deletion/cleanup run **12/12 passed**; final focused gate **4 files /
+  175 tests passed** across MFA fail-closed, cloud sync, repo-source and native freshness. The final
+  isolated actual `pnpm test` passed **173 files / 3,060 tests in 15.21 s**, exit 0. `pnpm typecheck`,
+  `pnpm format:check`, `git diff --check` and the focused QA suite **39/39** passed. Independent
+  review turn 4 proved a cross-account retarget; the redesign and regression tests addressed it, and
+  final review turns 5 and 6 both reported **NO HIGH/MEDIUM SIGN-OUT FINDING**.
+- Guarded build `signout-final2`: **923/923 files / 0 differences**; all three protected restores
+  matched. User-owned root `public/` stayed **61/61 / 0 differences** after build and after smoke;
+  all five protected user-file hashes and all three protected `www/public` hashes stayed unchanged.
+  Site smoke passed with **0 informational notes**. SHELL: **144 files / 3,112,822 bytes / 32,906
+  bytes headroom / 0 missing**, with source, www, iOS, Android and desktop stamps at
+  `nexus-shell-d083096a3be4`.
+
+Limits: these are mocked Supabase/storage/browser tests, not hosted two-account deletion or real
+device storage-permission qualification. `delete-uncertain` intentionally leaves local data in place
+and discloses that the server result is unknown. Missing userId currently uses the safe but generic
+`session-expired` message. The previously recorded LOW cross-tab stale-refresh/session-deletion race
+remains open and is not claimed as fixed. No physical device, hosted family account or closed-app
+cross-tab test was performed; server-side authorization remains the authoritative boundary.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

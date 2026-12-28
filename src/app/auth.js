@@ -228,6 +228,15 @@
         return true;
       });
     },
+    remove: function (email) {
+      var raw = String(email || '').trim();
+      var canonical = raw.toLowerCase();
+      var ok = true;
+      [PW_PREFIX + canonical, LEGACY_PREFIX + raw, LEGACY_PREFIX + canonical].forEach(function (key) {
+        try { localStorage.removeItem(key); } catch (e) { ok = false; }
+      });
+      return ok;
+    },
     // true: doğru, false: yanlış, null: bu e-postayla yerel hesap yok
     verify: function (email, password) {
       var raw = String(email || '').trim();

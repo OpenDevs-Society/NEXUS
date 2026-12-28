@@ -165,6 +165,25 @@
     return ok;
   }
 
+  function sameOwner(a, b) {
+    return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+  }
+
+  function sameAccount(a, b) {
+    if (!a || !b) return false;
+    if (a.userId || b.userId) return !!(a.userId && b.userId && a.userId === b.userId);
+    return sameOwner(a.email, b.email);
+  }
+
+  function clearActiveUser() {
+    try {
+      localStorage.removeItem("nexusCurrentUser");
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   // Oturum belirtecindeki güvence düzeyi (aal). İkinci adım açıksa aal1 oturum
   // uygulamaya alınmaz; kod doğrulanınca Supabase aal2 belirteç verir.
   function jwtClaims(token) {
@@ -266,7 +285,7 @@
     return true;
   }
 
-  function api(path, options) {
+  function api(path, options, onRequest) {
     // Pending sırasında auth/faktör/verify/logout dışındaki hiçbir REST çağrısı gidemez.
     // Bu merkezi kapı timer, visibility, online, pagehide ve logout-öncesi sync yollarını da kapsar.
     var requestGeneration = authGeneration;
@@ -284,6 +303,9 @@
         return Promise.reject(mfaError("mfa_required"));
       }
     }
+    // Hassas akışlar "istek gerçekten gönderildi mi" bilgisiyle belirsiz sunucu
+    // sonucunu erken kapı reddinden ayırabilir. Diğer çağıranlar bu kancayı kullanmaz.
+    if (typeof onRequest === "function") onRequest();
     return fetch(config.url.replace(/\/+$/, "") + path,
       Object.assign({}, options, {
         headers: Object.assign(
@@ -745,11 +767,17 @@
   }
 
   function session() {
+    var owner = activeUser();
     var current = readSession();
     if (!current) return Promise.resolve(null);
     if (Date.now() < current.expiresAt) return Promise.resolve(current);
     return grant(current.refreshToken, true).catch(function (error) {
-      if (error.status === 400 || error.status === 401 || error.status === 403) writeSession(null);
+      if (error.status === 400 || error.status === 401 || error.status === 403) {
+        writeSession(null);
+        // Refresh'i kaybeden bulut hesabı yerel moda düşmesin; fakat refresh uçarken
+        // başka bir yerel hesaba geçen kullanıcının aktif kimliğini asla silme.
+        if (sameOwner(owner, activeUser()) && !clearActiveUser()) mfaPendingMemory = true;
+      }
       return null;
     });
   }
@@ -815,8 +843,16 @@
     return "nexus_push_tokens";
   }
 
-  function signOut() {
+  function signOut(expected) {
+    var owner = activeUser();
     var current = readSession();
+    if (expected && expected.accessToken) {
+      // Hesap silme gibi hassas akışlar oturumu pin'ler. Başka hesap aktifse ne
+      // session ne active user silinir; çağıran kendi hedef temizliğini yine yapabilir.
+      var currentMatches = current ? sameAccount(expected, current) : (!owner || sameOwner(owner, expected.email));
+      var ownerMatches = !owner || sameOwner(owner, expected.email) || !!(current && sameOwner(owner, current.email));
+      if (!currentMatches || !ownerMatches) return Promise.reject(mfaError("mfa_required"));
+    }
     var saved = readPushToken(current);
     // Token'ı oturum silinmeden ÖNCE yakala ve temizle: başka hesaba geçince eski
     // token okunamasın. DELETE burada merkezileşti; household callback'i ikinci istek atamasın.
@@ -831,6 +867,11 @@
       } catch (e) { /* çıkışı engellemez */ }
     }
     if (!writeSession(null)) mfaPendingMemory = true; // silme başarısızsa bu runtime fail-closed kalır
+    // Bulut oturumu olan kimlik signOut sonrası yerel hesaba dönüşemesin. Oturumu hiç
+    // olmayan yerel hesap ise mevcut offline davranışını ve verilerini korur.
+    if (current && current.accessToken && sameOwner(owner, activeUser()) && !clearActiveUser()) {
+      mfaPendingMemory = true;
+    }
     rtStop();
     if (!current || !cfg()) return Promise.resolve(null);
     // DELETE yanıtı logout'tan önce gelir; aksi hâlde oturum iptali yetkilendirmeyi düşürebilir.
@@ -2143,6 +2184,143 @@
     }
   }
 
+  function clearLocalAccountData(current) {
+    var names = [];
+    var canonicalOwners = [];
+    function addName(value) {
+      var raw = String(value || "").trim();
+      if (!raw) return;
+      var canonical = raw.toLowerCase();
+      [raw, canonical].forEach(function (name) {
+        if (names.indexOf(name) === -1) names.push(name);
+      });
+      if (canonicalOwners.indexOf(canonical) === -1) canonicalOwners.push(canonical);
+    }
+    addName(current && current.email);
+    if (current && Array.isArray(current.emails)) current.emails.forEach(addName);
+    if (!names.length) return false;
+    var active = activeUser();
+    var sameActive = !active || canonicalOwners.indexOf(canonicalOwner(active)) !== -1;
+    if (sameActive && active) addName(active); // session canonical, yerel önek kullanıcının yazımı olabilir
+    var ok = true;
+    function remove(key) {
+      try { localStorage.removeItem(key); } catch (e) { ok = false; }
+    }
+
+    // Silme sırasında değişen localStorage indeksini değil, önce alınmış anahtar
+    // listesini kullan. Yalnız doğrulanmış hedef e-postaların yazımlarını temizle.
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var full = localStorage.key(i);
+        if (full) keys.push(full);
+      }
+    } catch (e) {
+      return false;
+    }
+    keys.forEach(function (full) {
+      for (var i = 0; i < names.length; i++) {
+        var prefix = names[i] + "_";
+        if (full.indexOf(prefix) === 0) {
+          var remainder = full.slice(prefix.length);
+          // `<email>_<key>` şemasında daha uzun bir hesap adresi de aynı prefix ile
+          // başlar. Kalan bölümde `_` varsa sahip belirsizdir: başka hesabın verisini
+          // silmek yerine dokunma ve cleanup'ı dürüstçe başarısız say.
+          if (!remainder || remainder.indexOf("_") !== -1) {
+            ok = false;
+            break;
+          }
+          remove(full);
+          break;
+        }
+      }
+    });
+    if (current && current.userId) {
+      remove(META_PREFIX + current.userId);
+      remove(OWNER_ALIAS_PREFIX + current.userId);
+    }
+    if (sameActive) {
+      remove("nexusCurrentUser");
+      remove(OWNER_POINTER);
+      remove(SESSION_KEY);
+      remove(ASSURANCE_KEY);
+      remove("nexusMfaPending");
+      remove("nexusMfaEnrolled");
+      remove("nexusSessionAal");
+    }
+    names.forEach(function (name) {
+      var canonical = name.toLowerCase();
+      if (window.nexusLocalPassword && typeof window.nexusLocalPassword.remove === "function") {
+        try {
+          if (window.nexusLocalPassword.remove(name) === false) ok = false;
+        } catch (e) {
+          ok = false;
+        }
+      } else {
+        // auth.js yüklenmemiş eski/izole sayfalarda da credential orphan bırakma.
+        remove("nexus_pw_" + canonical);
+        remove("nexus_mock_pw_" + name);
+        remove("nexus_mock_pw_" + canonical);
+      }
+    });
+    return ok;
+  }
+
+  function accountDeletionError(code) {
+    var error = new Error(code);
+    error.code = code;
+    return error;
+  }
+
+  function deleteAccount() {
+    var initial = null;
+    var target = null;
+    return session().then(function (current) {
+      if (!current || !current.accessToken) throw accountDeletionError("no-session");
+      var owner = activeUser();
+      // REST'in yeniden mutable storage okuyup başka hesabı silmesini önle: hem dönen
+      // session hem aktif owner hem de api'nin token eşleşmesi aynı hesabı kanıtlamalı.
+      // userId yoksa meta/alias cleanup'ı kanıtlanamaz; sunucu silmeden önce dur.
+      if (!current.email || !current.userId || !sameAccount(current, readSession()) || (owner && !sameOwner(owner, current.email))) {
+        throw accountDeletionError("session-expired");
+      }
+      initial = current;
+      var spelling = owner || current.email;
+      target = { email: spelling, emails: [spelling, current.email], userId: current.userId };
+      var deleteSent = false;
+      return api("/functions/v1/delete-account", {
+        method: "POST",
+        headers: authHeader(current),
+      }, function () { deleteSent = true; }).then(function (out) {
+        var latest = readSession();
+        var active = activeUser();
+        var latestMatches = !latest || sameAccount(initial, latest);
+        var activeMatches = !active || sameOwner(active, initial.email) || sameOwner(active, target.email) ||
+          !!(latest && sameOwner(active, latest.email));
+        // Sunucu silme başarılı olsa bile hesap değiştiyse asla yeni hesabın session/
+        // verisine dokunma. Eski hedefin yerel artıklarını dürüst başarısızlık olarak bildir.
+        if (!latestMatches || !activeMatches) throw accountDeletionError("local-cleanup");
+        if (latest && latest.email) target.emails.push(latest.email);
+        if (active) target.emails.push(active);
+        var logout;
+        try { logout = signOut(initial); } catch (e) { logout = Promise.reject(e); }
+        return Promise.resolve(logout).then(function () {
+          if (!clearLocalAccountData(target)) throw accountDeletionError("local-cleanup");
+          return out || {};
+        }, function () {
+          // Pin koruması reddettiyse cleanup'ın başarılı olduğunu varsayma.
+          throw accountDeletionError("local-cleanup");
+        });
+      }, function (error) {
+        var status = error && typeof error.status === "number" ? error.status : 0;
+        // Gönderim sonrası generation/MFA/network/5xx belirsizdir: sunucu silmiş olabilir.
+        // Kesin 4xx yanıtları ise sayfanın gerçek hata eşlemesine aynen ulaşır.
+        if (deleteSent && (!status || status >= 500)) throw accountDeletionError("delete-uncertain");
+        throw error;
+      });
+    });
+  }
+
   function exportBackup() {
     if (mfaBlocking()) return null;
     var user = currentUserKey();
@@ -2208,6 +2386,8 @@
 
   window.nexusCloud = {
     exportBackup: exportBackup,
+    clearLocalAccountData: clearLocalAccountData,
+    deleteAccount: deleteAccount,
     importBackup: importBackup,
     signInWithGoogle: signInWithGoogle,
     googleAvailable: googleAvailable,

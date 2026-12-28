@@ -681,6 +681,26 @@ describe("Supabase kimlik doğrulama akışı", () => {
       return { promise, resolve };
     }
 
+    function storeSession(
+      env: ReturnType<typeof load>,
+      email: string,
+      userId: string,
+      token: string,
+    ) {
+      const session = {
+        accessToken: token,
+        refreshToken: `ref-${token}`,
+        expiresAt: Date.now() + 3600000,
+        userId,
+        email,
+      };
+      env.storage.setItem(`${email}_nexusCloudSession`, JSON.stringify(session));
+      env.storage.setItem("nexusCloudSessionOwner", email.toLowerCase());
+      env.storage.setItem("nexusCurrentUser", email);
+      env.storage.setItem("nexusMfaAssuredToken", token); // diğer sekmedeki giriş de MFA'yı tamamladı
+      return session;
+    }
+
     it("malformed, wrong-user and identity-less factor bodies never become no-MFA", async () => {
       const bodies: unknown[] = [
         { id: "u1", factors: {} },
@@ -1028,6 +1048,368 @@ describe("Supabase kimlik doğrulama akışı", () => {
         accountError = error;
       }
       expect(accountError).toMatchObject({ code: "mfa_required" });
+    });
+
+    it("cloud signOut clears the active user but local-only signOut preserves it", async () => {
+      const cloudEnv = load({
+        config: CONFIG,
+        user: "a@b.co",
+        handler: () => passwordPayload,
+      });
+      await cloudEnv.cloud.signIn("a@b.co", "parola");
+      await cloudEnv.cloud.signOut();
+      expect(cloudEnv.storage.getItem("nexusCurrentUser")).toBeNull();
+
+      const localEnv = load({ config: null, user: "local@b.co" });
+      localEnv.storage.setItem("local@b.co_nexusTheme", "dark");
+      await localEnv.cloud.signOut();
+      expect(localEnv.storage.getItem("nexusCurrentUser")).toBe("local@b.co");
+      expect(localEnv.storage.getItem("local@b.co_nexusTheme")).toBe("dark");
+    });
+
+    it("refresh revocation clears the active cloud user instead of converting to local mode", async () => {
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.url.includes("grant_type=refresh_token")) {
+            return Promise.resolve(http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      await expect(env.cloud.session()).resolves.toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+      expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+    });
+
+    it("refresh revocation never clears a different active local user", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() => http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      await refreshStarted.promise;
+      env.storage.setItem("nexusCurrentUser", "local@b.co");
+      releaseRefresh.resolve();
+      await expect(pending).resolves.toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("local@b.co");
+    });
+
+    it("account deletion cleanup removes only the target local data and credentials", () => {
+      const env = load({ config: null, user: "Ensar@Gmail.com" });
+      env.storage.setItem("Ensar@Gmail.com_nexusTheme", "dark");
+      env.storage.setItem("ensar@gmail.com_nexusPairedDevices", "[]");
+      env.storage.setItem("other@b.co_nexusTheme", "light");
+      env.storage.setItem("nexusCloudMeta:u1", "{}");
+      env.storage.setItem("nexusOwnerAlias:u1", "ensar@gmail.com");
+      env.storage.setItem("nexus_pw_ensar@gmail.com", "v2:salt:hash");
+      const removePassword = vi.fn(() => true);
+      env.win.nexusLocalPassword = { remove: removePassword };
+
+      const ok = env.cloud.clearLocalAccountData({
+        email: "ensar@gmail.com",
+        userId: "u1",
+      });
+
+      expect(ok).toBe(true);
+      expect(env.storage.getItem("Ensar@Gmail.com_nexusTheme")).toBeNull();
+      expect(env.storage.getItem("ensar@gmail.com_nexusPairedDevices")).toBeNull();
+      expect(env.storage.getItem("other@b.co_nexusTheme")).toBe("light");
+      expect(env.storage.getItem("nexusCloudMeta:u1")).toBeNull();
+      expect(env.storage.getItem("nexusOwnerAlias:u1")).toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+      expect(removePassword).toHaveBeenCalledWith("ensar@gmail.com");
+    });
+
+    it("account cleanup reports storage failure and preserves a different active user", () => {
+      const env = load({ config: null, user: "other@b.co" });
+      env.storage.setItem("a@b.co_nexusTheme", "dark");
+      env.storage.setItem("other@b.co_nexusTheme", "light");
+      env.storage.setItem("nexusCloudSessionOwner", "other@b.co");
+      env.win.nexusLocalPassword = { remove: vi.fn(() => true) };
+      const removeItem = env.storage.removeItem;
+      env.storage.removeItem = (key: string) => {
+        if (key === "a@b.co_nexusTheme") throw new Error("storage denied");
+        removeItem(key);
+      };
+
+      const ok = env.cloud.clearLocalAccountData({ email: "a@b.co", userId: "u1" });
+
+      expect(ok).toBe(false);
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("other@b.co");
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("other@b.co");
+      expect(env.storage.getItem("other@b.co_nexusTheme")).toBe("light");
+    });
+
+    it("account cleanup never wipes a longer owner-prefix collision", () => {
+      const env = load({ config: null, user: "ann@example.com" });
+      env.storage.setItem("ann@example.com_nexusTheme", "dark");
+      env.storage.setItem(
+        "ann@example.com_x.org_nexusLanSecrets",
+        JSON.stringify({ important: "OTHER-ACCOUNT" }),
+      );
+      env.win.nexusLocalPassword = { remove: vi.fn(() => true) };
+
+      const ok = env.cloud.clearLocalAccountData({ email: "ann@example.com", userId: "u1" });
+
+      expect(ok).toBe(false); // belirsiz anahtar silinmez; başarı yalanı söylenmez
+      expect(env.storage.getItem("ann@example.com_nexusTheme")).toBeNull();
+      expect(env.storage.getItem("ann@example.com_x.org_nexusLanSecrets")).toBe(
+        JSON.stringify({ important: "OTHER-ACCOUNT" }),
+      );
+    });
+
+    it("refresh revocation treats a case-only owner change as the same cloud user", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() => http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      await refreshStarted.promise;
+      env.storage.setItem("nexusCurrentUser", "A@B.CO");
+      releaseRefresh.resolve();
+      await expect(pending).resolves.toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+    });
+
+    it("account cleanup works after signOut with the captured owner spelling", async () => {
+      const env = load({ config: null, user: "Ensar@Gmail.com" });
+      const session = {
+        accessToken: "tok-1",
+        refreshToken: "ref-1",
+        expiresAt: Date.now() + 3600000,
+        userId: "u1",
+        email: "ensar@gmail.com",
+      };
+      env.storage.setItem("Ensar@Gmail.com_nexusCloudSession", JSON.stringify(session));
+      env.storage.setItem("nexusCloudSessionOwner", "ensar@gmail.com");
+      env.storage.setItem("nexusMfaAssuredToken", "tok-1");
+      env.storage.setItem("Ensar@Gmail.com_nexusTheme", "dark");
+      env.win.nexusLocalPassword = { remove: vi.fn(() => true) };
+      const deleteTarget = {
+        email: env.storage.getItem("nexusCurrentUser") || session.email,
+        userId: session.userId,
+      };
+
+      await env.cloud.signOut();
+      expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+      expect(env.cloud.clearLocalAccountData(deleteTarget)).toBe(true);
+      expect(env.storage.getItem("Ensar@Gmail.com_nexusTheme")).toBeNull();
+    });
+
+    it("account deletion never retargets a different active user after the REST response", async () => {
+      const deleteStarted = deferred();
+      const releaseDelete = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("/functions/v1/delete-account")) {
+            deleteStarted.resolve();
+            return releaseDelete.promise.then(() => http({ deleted: true }));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      env.storage.setItem("a@b.co_nexusTheme", "dark");
+      env.storage.setItem("b@b.co_nexusTheme", "light");
+      env.storage.setItem("nexus_pw_b@b.co", "v2:salt:hash-b");
+
+      const pending = env.cloud.deleteAccount();
+      const settled = expect(pending).rejects.toMatchObject({ code: "local-cleanup" });
+      await deleteStarted.promise;
+      // Diğer sekme B yazdı fakat storage event task'ı henüz bu sekmeye ulaşmadı.
+      storeSession(env, "b@b.co", "u2", "tok-b");
+      releaseDelete.resolve();
+      await settled;
+
+      const request = env.calls.find((call) => call.url.includes("/functions/v1/delete-account"));
+      expect(request?.headers.Authorization).toBe("Bearer tok-1");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("b@b.co");
+      expect(env.storage.getItem("b@b.co_nexusCloudSession")).not.toBeNull();
+      expect(env.storage.getItem("b@b.co_nexusTheme")).toBe("light");
+      expect(env.storage.getItem("nexus_pw_b@b.co")).toBe("v2:salt:hash-b");
+      expect(env.storage.getItem("a@b.co_nexusTheme")).toBe("dark");
+    });
+
+    it("account cleanup stays pinned to the deleted user when another account signs in during logout", async () => {
+      const logoutStarted = deferred();
+      const releaseLogout = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("/functions/v1/delete-account")) {
+            return Promise.resolve(http({ deleted: true }));
+          }
+          if (call.url.includes("/auth/v1/logout")) {
+            logoutStarted.resolve();
+            return releaseLogout.promise.then(() => http({}));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      env.storage.setItem("a@b.co_nexusTheme", "dark");
+      env.storage.setItem("b@b.co_nexusTheme", "light");
+      env.storage.setItem("nexus_pw_a@b.co", "v2:salt:hash-a");
+      env.storage.setItem("nexus_pw_b@b.co", "v2:salt:hash-b");
+
+      const pending = env.cloud.deleteAccount();
+      await logoutStarted.promise;
+      storeSession(env, "b@b.co", "u2", "tok-b");
+      releaseLogout.resolve();
+      await expect(pending).resolves.toEqual({ deleted: true });
+
+      expect(env.storage.getItem("a@b.co_nexusTheme")).toBeNull();
+      expect(env.storage.getItem("nexus_pw_a@b.co")).toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("b@b.co");
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("b@b.co");
+      expect(env.storage.getItem("b@b.co_nexusCloudSession")).not.toBeNull();
+      expect(env.storage.getItem("b@b.co_nexusTheme")).toBe("light");
+      expect(env.storage.getItem("nexus_pw_b@b.co")).toBe("v2:salt:hash-b");
+    });
+
+    it("account deletion cleans both owner spellings after a same-user email migration", async () => {
+      const deleteStarted = deferred();
+      const releaseDelete = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("/functions/v1/delete-account")) {
+            deleteStarted.resolve();
+            return releaseDelete.promise.then(() => http({ deleted: true }));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      env.storage.setItem("nexusCurrentUser", "A@B.CO");
+      env.storage.setItem("A@B.CO_nexusTheme", "dark-old");
+      env.storage.setItem("nexus_pw_a@b.co", "v2:salt:hash-a");
+      env.storage.setItem("nexusCloudMeta:u1", "{}");
+      env.storage.setItem("nexusOwnerAlias:u1", "a@b.co");
+
+      const pending = env.cloud.deleteAccount();
+      await deleteStarted.promise;
+      storeSession(env, "new@b.co", "u1", "tok-2");
+      env.storage.setItem("nexusCurrentUser", "New@B.CO");
+      env.storage.setItem("New@B.CO_nexusTheme", "dark-new");
+      env.storage.setItem("nexus_pw_new@b.co", "v2:salt:hash-new");
+      releaseDelete.resolve();
+      await expect(pending).resolves.toEqual({ deleted: true });
+
+      expect(env.storage.getItem("A@B.CO_nexusTheme")).toBeNull();
+      expect(env.storage.getItem("New@B.CO_nexusTheme")).toBeNull();
+      expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+      expect(env.storage.getItem("new@b.co_nexusCloudSession")).toBeNull();
+      expect(env.storage.getItem("nexus_pw_a@b.co")).toBeNull();
+      expect(env.storage.getItem("nexus_pw_new@b.co")).toBeNull();
+      expect(env.storage.getItem("nexusCloudMeta:u1")).toBeNull();
+      expect(env.storage.getItem("nexusOwnerAlias:u1")).toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+    });
+
+    it("account deletion aborts before REST when the session has no user id", async () => {
+      const env = load({ config: CONFIG, user: "a@b.co", handler: () => passwordPayload });
+      storeSession(env, "a@b.co", "u1", "tok-1");
+      const raw = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      delete raw.userId;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(raw));
+      env.storage.setItem("a@b.co_nexusTheme", "dark");
+
+      await expect(env.cloud.deleteAccount()).rejects.toMatchObject({ code: "session-expired" });
+      expect(env.calls.some((call) => call.url.includes("/functions/v1/delete-account"))).toBe(
+        false,
+      );
+      expect(env.storage.getItem("a@b.co_nexusTheme")).toBe("dark");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("a@b.co");
+    });
+
+    it("an invalidated response after delete dispatch is uncertain and never wipes either user", async () => {
+      const deleteStarted = deferred();
+      const releaseDelete = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("/functions/v1/delete-account")) {
+            deleteStarted.resolve();
+            return releaseDelete.promise.then(() => http({ deleted: true }));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      env.storage.setItem("a@b.co_nexusTheme", "dark");
+      env.storage.setItem("b@b.co_nexusTheme", "light");
+
+      const pending = env.cloud.deleteAccount();
+      const settled = expect(pending).rejects.toMatchObject({ code: "delete-uncertain" });
+      await deleteStarted.promise;
+      storeSession(env, "b@b.co", "u2", "tok-b");
+      env.storage.removeItem("nexusMfaAssuredToken"); // B henüz MFA'yı tamamlamadı; response gate kapanır
+      releaseDelete.resolve();
+      await settled;
+
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("b@b.co");
+      expect(env.storage.getItem("b@b.co_nexusCloudSession")).not.toBeNull();
+      expect(env.storage.getItem("b@b.co_nexusTheme")).toBe("light");
+      expect(env.storage.getItem("a@b.co_nexusTheme")).toBe("dark");
+      expect(env.calls.some((call) => call.url.includes("/auth/v1/logout"))).toBe(false);
     });
 
     it("assurance and MFA markers stay out of backup export/import and backup is gated", () => {
@@ -2318,12 +2700,13 @@ describe("oturum alan adları: sayfalar camelCase okur", () => {
     expect(offending).toEqual([]);
   });
 
-  it("hesap silme akışı cloud-sync'in kendi session API'sini kullanır", () => {
+  it("hesap silme akışı cloud-sync'in kendi owner-pinli API'sini kullanır", () => {
     const src = ["nexus-account-security.html", "nexus-account-security-page.js"]
       .map((file) => readFileSync(join(REPO_ROOT, "src", "app", file), "utf8"))
       .join("\n");
-    expect(src).toContain("nexusCloud.session()");
-    expect(src).toContain("session.accessToken");
+    expect(src).toContain("cloud.deleteAccount()");
+    expect(CLOUD_SYNC).toContain("function deleteAccount()");
+    expect(CLOUD_SYNC).toContain("sameAccount(current, readSession())");
   });
 
   it("paketlerin hepsi aynı cloud-sync kodunu taşır (üç platform tek kaynak)", () => {

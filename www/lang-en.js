@@ -845,6 +845,10 @@ window.NEXUS_EN = {
       "To remove NEXUS data on this device, Settings → Sign out is enough; there is no cloud account.",
     "Hesap silme fonksiyonu henüz dağıtılmadı. Şimdilik çıkış yapabilirsin.":
       "The server-side account deletion isn't deployed yet. You can sign out for now.",
+    "Sunucu hesabı silindi ancak bu cihazdaki veriler temizlenemedi. Lütfen cihaz depolama izinlerini kontrol edin.":
+      "The server account was deleted, but data on this device could not be cleared. Check device storage permissions.",
+    "Silme isteği gönderildi ancak sunucu sonucu doğrulanamadı. Hesap silinmiş olabilir; tekrar denemeden önce hesabla oturum açmayı dene.":
+      "The delete request was sent but the server result could not be verified. The account may have been deleted; try signing in before retrying.",
     "Oturumun süresi dolmuş. Yeniden giriş yapıp tekrar dene.":
       "Your session has expired. Sign in again and retry.",
     "Hesap silinemedi. Bağlantını kontrol edip tekrar dene.":

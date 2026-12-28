@@ -557,39 +557,34 @@
         // deniyordu (KVKK/GDPR self-servis silme çalışmıyordu). cloud-sync'in kendi API'si
         // hem anahtar yazımlarını dener hem de süresi dolmuş belirteci tazeler.
         var cloud = window.nexusCloud;
-        var session = window.nexusCloud ? await window.nexusCloud.session() : null;
         var cfg = window.NEXUS_CLOUD || null;
-        if (session && session.accessToken && cfg && cfg.url) {
-          if (!cloud || typeof cloud.rest !== 'function') throw new Error('server');
-          var out;
-          try {
-            // Raw fetch yerine merkezi rest/api kapısı: pending, signOut generation ve
-            // eski token yanıtları hesap silme sonucunu da sahte başarıya dönüştüremez.
-            out = await cloud.rest('/functions/v1/delete-account', { method: 'POST' }) || {};
-          } catch (err) {
-            if (err && err.status === 404) throw new Error('function-missing');
-            if (err && err.status === 409) throw new Error('owned-household');
-            if (err && (err.status === 401 || err.status === 403)) throw new Error('session-expired');
-            throw err;
-          }
-          // Hesap sunucuda silindi: cihazdaki oturum kaydı da bırakılmaz.
-          try { await cloud.signOut(); } catch (e) {}
-          if (out.hadSubscription) {
-            showSecurityToast('Hesap silindi. Aboneliğini Whop hesabından iptal etmeyi unutma.', false);
-          } else {
-            showSecurityToast('Hesabın ve verilerin silindi.', false);
-          }
-          setTimeout(function () { location.href = 'index.html'; }, 1600);
-          return;
+        if (!cloud || !cfg || !cfg.url) throw new Error('no-session');
+        if (typeof cloud.deleteAccount !== 'function') throw new Error('server');
+        var out;
+        try {
+          // Token, owner ve cleanup hedefi cloud-sync içinde aynı hesaba pin'lenir;
+          // sayfa await sonrası mutable storage'dan yeni bir silme hedefi kurmaz.
+          out = await cloud.deleteAccount() || {};
+        } catch (err) {
+          if (err && err.status === 404) throw new Error('function-missing');
+          if (err && err.status === 409) throw new Error('owned-household');
+          if (err && (err.status === 401 || err.status === 403)) throw new Error('session-expired');
+          throw err;
         }
-        throw new Error('no-session');
+        if (out.hadSubscription) {
+          showSecurityToast('Hesap silindi. Aboneliğini Whop hesabından iptal etmeyi unutma.', false);
+        } else {
+          showSecurityToast('Hesabın ve verilerin silindi.', false);
+        }
+        setTimeout(function () { location.href = 'index.html'; }, 1600);
+        return;
       } catch (err) {
         // Dürüst geri dönüş: sunucu fonksiyonu dağıtılmamışsa sahte başarı gösterilmez
         btn.disabled = false;
         btn.dataset.stage = '';
         btn.textContent = 'Hesabımı Sil';
         var reason = String(err && err.message || '');
-        var messages = { 'no-session': 'Bu cihazdaki NEXUS verilerini silmek için Ayarlar → Çıkış Yap yeterli; bulut hesabı yok.', 'function-missing': 'Hesap silme fonksiyonu henüz dağıtılmadı. Şimdilik çıkış yapabilirsin.', 'owned-household': 'Önce oluşturduğun aile evini sil veya sahipliğini devret, sonra tekrar dene.', 'session-expired': 'Oturumun süresi dolmuş. Yeniden giriş yapıp tekrar dene.' };
+        var messages = { 'no-session': 'Bu cihazdaki NEXUS verilerini silmek için Ayarlar → Çıkış Yap yeterli; bulut hesabı yok.', 'function-missing': 'Hesap silme fonksiyonu henüz dağıtılmadı. Şimdilik çıkış yapabilirsin.', 'owned-household': 'Önce oluşturduğun aile evini sil veya sahipliğini devret, sonra tekrar dene.', 'local-cleanup': 'Sunucu hesabı silindi ancak bu cihazdaki veriler temizlenemedi. Lütfen cihaz depolama izinlerini kontrol edin.', 'delete-uncertain': 'Silme isteği gönderildi ancak sunucu sonucu doğrulanamadı. Hesap silinmiş olabilir; tekrar denemeden önce hesabla oturum açmayı dene.', 'session-expired': 'Oturumun süresi dolmuş. Yeniden giriş yapıp tekrar dene.' };
         showSecurityToast(messages[reason] || (err instanceof TypeError ? 'Hesap silinemedi. Bağlantını kontrol edip tekrar dene.' : 'Hesap silinemedi. Lütfen biraz sonra tekrar dene.'), reason !== 'no-session');
       }
     };

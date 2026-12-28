@@ -9,6 +9,7 @@ const LOGIN_HTML = readFileSync(join(APP, "nexus-login.html"), "utf8");
 const REGISTER = readFileSync(join(APP, "nexus-register-oauth.js"), "utf8");
 const REGISTER_PAGE = readFileSync(join(APP, "nexus-register-page.js"), "utf8");
 const ACCOUNT_SECURITY = readFileSync(join(APP, "nexus-account-security-page.js"), "utf8");
+const CLOUD_SYNC = readFileSync(join(APP, "cloud-sync.js"), "utf8");
 const AUTH = readFileSync(join(APP, "auth.js"), "utf8");
 
 function makeStorage() {
@@ -194,7 +195,7 @@ function registerPageHarness(needs: () => Promise<boolean>) {
   return { storage, elements, cloud, syncAll, replace, fns };
 }
 
-function runHomeAuthGuard(storage: ReturnType<typeof makeStorage>) {
+function runAuthGuardWindow(storage: ReturnType<typeof makeStorage>): any {
   const replace = vi.fn();
   const win: Record<string, unknown> = {
     Capacitor: { isNativePlatform: () => true },
@@ -205,7 +206,11 @@ function runHomeAuthGuard(storage: ReturnType<typeof makeStorage>) {
   win.parent = win;
   const load = new Function("window", "document", "localStorage", "sessionStorage", AUTH);
   load(win, {}, storage, makeStorage());
-  return replace;
+  return win;
+}
+
+function runHomeAuthGuard(storage: ReturnType<typeof makeStorage>) {
+  return runAuthGuardWindow(storage).location.replace;
 }
 
 async function flushPromises() {
@@ -335,9 +340,45 @@ describe("MFA factor lookup fails closed", () => {
     expect(harness.replace).toHaveBeenCalledWith("nexus-home.html");
   });
 
-  it("account deletion uses the central MFA/generation-gated REST path", () => {
-    expect(ACCOUNT_SECURITY).toContain("cloud.rest('/functions/v1/delete-account'");
+  it("account deletion uses the pinned central API and proves local cleanup before success", () => {
+    expect(ACCOUNT_SECURITY).toContain("cloud.deleteAccount()");
+    expect(ACCOUNT_SECURITY).toContain("'local-cleanup'");
+    expect(ACCOUNT_SECURITY).toContain("'delete-uncertain'");
     expect(ACCOUNT_SECURITY).not.toMatch(/fetch\(cfg\.url[\s\S]{0,120}delete-account/);
+    expect(CLOUD_SYNC).toContain('api("/functions/v1/delete-account"');
+    expect(CLOUD_SYNC).toContain("if (deleteSent");
+    expect(CLOUD_SYNC).toContain("signOut(initial)");
+    expect(CLOUD_SYNC).toContain("clearLocalAccountData(target)");
+  });
+
+  it("account deletion pins its target before REST and revalidates the owner after the response", () => {
+    const start = CLOUD_SYNC.indexOf("function deleteAccount()");
+    const target = CLOUD_SYNC.indexOf("target = { email: spelling", start);
+    const request = CLOUD_SYNC.indexOf('api("/functions/v1/delete-account"', start);
+    const revalidate = CLOUD_SYNC.indexOf("var latestMatches", request);
+    const cleanup = CLOUD_SYNC.indexOf("clearLocalAccountData(target)", revalidate);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(target).toBeGreaterThan(start);
+    expect(request).toBeGreaterThan(target);
+    expect(revalidate).toBeGreaterThan(request);
+    expect(cleanup).toBeGreaterThan(revalidate);
+    expect(CLOUD_SYNC).toContain("sameAccount(initial, latest)");
+    expect(ACCOUNT_SECURITY).not.toContain("deleteTarget");
+  });
+
+  it("local password removal clears current and legacy credentials only for the target", () => {
+    const storage = makeStorage();
+    storage.setItem("nexus_pw_a@b.co", "v2:salt:hash");
+    storage.setItem("nexus_mock_pw_A@B.co", "legacy-raw");
+    storage.setItem("nexus_mock_pw_a@b.co", "legacy-canonical");
+    storage.setItem("nexus_pw_other@b.co", "v2:salt:other");
+    const win = runAuthGuardWindow(storage);
+
+    expect(win.nexusLocalPassword.remove("A@B.co")).toBe(true);
+    expect(storage.getItem("nexus_pw_a@b.co")).toBeNull();
+    expect(storage.getItem("nexus_mock_pw_A@B.co")).toBeNull();
+    expect(storage.getItem("nexus_mock_pw_a@b.co")).toBeNull();
+    expect(storage.getItem("nexus_pw_other@b.co")).toBe("v2:salt:other");
   });
 
   it("unknown pending state does not claim that an MFA form is available", () => {
@@ -368,6 +409,15 @@ describe("MFA factor lookup fails closed", () => {
 
     const replace = runHomeAuthGuard(storage);
     expect(replace).toHaveBeenCalledWith("nexus-login.html");
+  });
+
+  it("auth guard sends a cleared cloud user to login instead of local home", () => {
+    const storage = makeStorage();
+    storage.setItem("nexusEverLoggedIn", "1");
+
+    const replace = runHomeAuthGuard(storage);
+    expect(replace).toHaveBeenCalledWith("nexus-login.html");
+    expect(replace).not.toHaveBeenCalledWith("nexus-home.html");
   });
 
   it("auth guard reload blocks missing or mismatched exact-token assurance", () => {
