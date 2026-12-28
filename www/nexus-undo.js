@@ -10,8 +10,10 @@
  *   • Koleksiyon anahtarlarında eski değerden "saf çıkarma" tespit edilirse — yeni
  *     dizi eskinin sırayı koruyan alt kümesi, yani yalnızca eleman silinmişse —
  *     silinen değer saklanır ve ekranın altında "Geri al" çubuğu çıkar.
- *   • Geri al: eski değer depoya geri yazılır, nexusUndoApplied olayı duyurulur ve
- *     ekran (dinleyicisi olayı iptal etmedikçe) güncel veriyle yeniden yüklenir.
+ *   • Geri al: koleksiyon hâlâ silme sonrasındaki değerle aynıysa eski değer depoya
+ *     geri yazılır, nexusUndoApplied olayı duyurulur ve ekran (dinleyicisi olayı
+ *     iptal etmedikçe) güncel veriyle yeniden yüklenir. Araya yeni yazım/hesap değiştiyse
+ *     bayat snapshot yazılmaz; yazım ve sahip okuması doğrulanmadan başarı event'i atılmaz.
  *
  * Bilinçli sınırlar:
  *   • Sıralama değişiklikleri, toplu temizleme (dizi tamamen boşalırsa) ve salt
@@ -94,6 +96,7 @@
   // Nesne haritaları için: aynı değerlerle anahtar alt kümesi mi?
   function pureKeyRemoval(oldObj, newObj) {
     var gone = 0, k;
+    if (Object.keys(newObj).length === 0) return 0; // dizi gibi haritada da toplu temizleme Geri al doğurmaz
     for (k in oldObj) {
       if (!Object.prototype.hasOwnProperty.call(oldObj, k)) continue;
       if (!Object.prototype.hasOwnProperty.call(newObj, k)) gone++;
@@ -131,9 +134,24 @@
     pending = null;
   }
 
-  function showBar(label, oldRaw, key, countAtArm) {
+  function readRaw(key) {
+    return typeof window.nexusGetItem === "function" ? window.nexusGetItem(key) : localStorage.getItem(key);
+  }
+
+  function ownerMark() {
+    try {
+      var raw = readRaw("nexusCurrentUser");
+      return typeof raw === "string" && raw ? raw : "guest";
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function showBar(label, oldRaw, key, countAtArm, afterRaw) {
     dismiss();
-    pending = { key: key, raw: oldRaw, countAtArm: countAtArm };
+    var owner = ownerMark();
+    if (owner === null) return; // sahip doğrulanamıyorsa çapraz hesap snapshot'ı asla arm edilemez
+    pending = { key: key, raw: oldRaw, afterRaw: afterRaw, countAtArm: countAtArm, owner: owner };
 
     bar = document.createElement("div");
     bar.className = "nx-undo";
@@ -152,12 +170,37 @@
     btn.addEventListener("click", function () {
       var snap = pending;
       if (!snap) return;
+      var currentRaw = null;
+      var currentOwner = ownerMark();
+      try {
+        currentRaw = readRaw(snap.key);
+      } catch (e) { /* okunamayan koleksiyonu körlemesine eski snapshot'la ezme */ }
+      if (currentOwner === null || currentOwner !== snap.owner || typeof currentRaw !== "string" || currentRaw !== snap.afterRaw) {
+        // başka sekme/ekran veri yazdı veya aktif hesap değişti: eski snapshot'ı
+        // mevcut kolektife/hesaba yazmak veri silerdi veya çapraz hesap enjeksiyonu olurdu.
+        dismiss();
+        if (window.nexusFeedback && window.nexusFeedback.announce) {
+          window.nexusFeedback.announce(T("Geri alma bayat; yeni değişiklikler korundu.", "Undo is stale; newer changes were preserved."), { tone: "status" });
+        }
+        return;
+      }
       dismiss();
       restoring = true;
       try {
         base.call(window, snap.key, snap.raw);
-      } catch (e) { /* geri yazım başarısızsa ekran olduğu gibi kalır */ }
+      } catch (e) { /* aşağıdaki okuma gerçek sonucu doğrular; başarısızlık başarı sayılmaz */ }
       restoring = false;
+      var restoredRaw = null;
+      var restoredOwner = ownerMark();
+      try {
+        restoredRaw = readRaw(snap.key);
+      } catch (e) { /* doğrulanamayan yazım başarı duyurusu alamaz */ }
+      if (restoredOwner === null || restoredOwner !== snap.owner || restoredRaw !== snap.raw) {
+        if (window.nexusFeedback && window.nexusFeedback.announce) {
+          window.nexusFeedback.announce(T("Geri alma yazılamadı; değişiklikler korundu.", "Undo could not be written; your changes were preserved."), { tone: "status" });
+        }
+        return;
+      }
       if (window.nexusFeedback && window.nexusFeedback.announce) {
         window.nexusFeedback.announce(T("Geri alındı.", "Restored."), { tone: "status" });
       }
@@ -214,7 +257,7 @@
       gone = pureKeyRemoval(oldV, newV);
       if (gone) label = gone + " " + meta.cok + " " + T("kaldırıldı.", "removed.");
     }
-    if (gone && label) { showBar(label, oldRaw, key, sizeOf(newV)); return; }
+    if (gone && label) { showBar(label, oldRaw, key, sizeOf(newV), String(value)); return; }
     if (!gone) {
       // Silme sonrası ekranlar aynı anahtara DURUM yazımı yapabilir (anahtarın
       // açık/kapalı bilgisi gibi) — bu yazım çubuğu öldürmemeli. Çubuğu yalnızca

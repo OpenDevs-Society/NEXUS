@@ -1229,6 +1229,37 @@ and discloses that the server result is unknown. Missing userId currently uses t
 remains open and is not claimed as fixed. No physical device, hosted family account or closed-app
 cross-tab test was performed; server-side authorization remains the authoritative boundary.
 
+## Stale Undo and cross-account snapshot qualification (2026-12-28)
+
+- Undo no longer writes a whole pre-delete snapshot blindly. The exact post-delete raw value and
+  owner marker are captured when the bar arms; clicking requires the same owner and exact current
+  raw value. A concurrent array/object addition, modification, removal, semantically-equal rewrite,
+  account switch or storage-read failure dismisses stale Undo without a write, success announcement,
+  `nexusUndoApplied` event or reload. Object-map bulk clear now follows the documented no-Undo limit.
+- Restore success is verified by re-reading both owner and written raw value. A failed or unverifiable
+  write produces an honest failure announcement and no applied event/reload. Ordinary unchanged Undo
+  still restores the deleted value and emits one applied event.
+- Regression evidence: the initial suite proved **3 failures / 1 pass** on the old whole-snapshot
+  behavior. Review then exposed write-failure false success and an owner-switch injection with
+  identical JSON; three more tests proved those cases red before their fixes. Final suite: **7/7
+  passed**, including owner-prefixed storage and injectable write failure. Independent review turns
+  7 and 8 both reported **NO HIGH/MEDIUM UNDO FINDING** and verified the earlier lows closed.
+- Final focused gate: **5 files / 182 tests passed** across Undo, MFA fail-closed, cloud sync,
+  repo-source and native freshness. The isolated actual `pnpm test` passed **174 files / 3,067 tests
+  in 60.58 s**, exit 0. `pnpm typecheck`, `pnpm format:check`, `git diff --check` and focused QA
+  **39/39** passed.
+- Guarded build `undo-final`: **923/923 files / 0 differences**; all three protected restores matched.
+  Root `public/` stayed **61/61 / 0 differences** after build and smoke; all five user-file and three
+  `www/public` protected hashes stayed unchanged. Smoke passed with **0 informational notes**. SHELL:
+  **144 files / 3,115,056 bytes / 30,672 bytes headroom / 0 missing**, all stamps
+  `nexus-shell-c39b7fca6893`.
+
+Limits: this is mocked DOM/storage evidence, not a real closed-app cross-tab browser qualification.
+Undo remains non-persistent and expires after six seconds. A different process can still commit
+between the synchronous gate reads and restore write (a microsecond localStorage TOCTOU); post-write
+verification suppresses false success but cannot make localStorage atomic or roll back that write.
+This is the same known cross-tab limitation class, narrowed rather than claimed eliminated.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
