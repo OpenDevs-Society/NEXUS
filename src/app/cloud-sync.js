@@ -773,10 +773,28 @@
     if (Date.now() < current.expiresAt) return Promise.resolve(current);
     return grant(current.refreshToken, true).catch(function (error) {
       if (error.status === 400 || error.status === 401 || error.status === 403) {
-        writeSession(null);
-        // Refresh'i kaybeden bulut hesabı yerel moda düşmesin; fakat refresh uçarken
-        // başka bir yerel hesaba geçen kullanıcının aktif kimliğini asla silme.
-        if (sameOwner(owner, activeUser()) && !clearActiveUser()) mfaPendingMemory = true;
+        var expectedOwner = owner || current.email || String(safeGet(OWNER_POINTER) || "");
+        var liveOwner = activeUser();
+        var pointer = String(safeGet(OWNER_POINTER) || "");
+        var stored = readSession();
+        var ownerUnchanged = (!liveOwner || sameOwner(liveOwner, expectedOwner)) &&
+          (!pointer || sameOwner(pointer, expectedOwner));
+        var sameStoredSession = stored && sameAccount(current, stored) &&
+          stored.accessToken === current.accessToken &&
+          String(stored.refreshToken || "") === String(current.refreshToken || "");
+        // Yanıt storage event'inden önce geldiyse live storage yeni hesabı/yeni token'ı
+        // gösterebilir. Yalnız hâlâ aynı sahip, pointer, hesap ve token çifti duruyorsa
+        // revoke et; aksi hâlde yeni session/marker'lara dokunma, eski continuation null kalsın.
+        if (ownerUnchanged && sameStoredSession) {
+          if (!writeSession(null)) mfaPendingMemory = true;
+          // Refresh'i kaybeden bulut hesabı yerel moda düşmesin; farklı aktif hesap korunur.
+          if (sameOwner(expectedOwner, activeUser()) && !clearActiveUser()) mfaPendingMemory = true;
+        } else {
+          // Revoke atlandıysa bile bu sekmedeki kardeş auth istekleri eski generation'da
+          // kalıp yeni session'ı ezmesin. Shared storage/marker'lara burada dokunma.
+          authGeneration++;
+          rtStop();
+        }
       }
       return null;
     });

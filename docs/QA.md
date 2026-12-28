@@ -1260,6 +1260,39 @@ between the synchronous gate reads and restore write (a microsecond localStorage
 verification suppresses false success but cannot make localStorage atomic or roll back that write.
 This is the same known cross-tab limitation class, narrowed rather than claimed eliminated.
 
+## Refresh revocation and sibling invalidation qualification (2026-12-28)
+
+- Refresh 400/401/403 now revokes only when the live owner, owner pointer, account and both
+  access/refresh tokens still match the refresh that failed. A response-first cross-account write,
+  pointer-only mid-sign-in or same-user token rotation therefore preserves the newer session and
+  shared MFA markers. The old continuation returns `null` fail-closed. Approved revocation uses the
+  validated expected owner for active-user cleanup; write failure keeps the runtime MFA barrier.
+- Skipping revocation performs no shared-storage write. It increments only the local
+  `authGeneration` and stops local realtime, so sibling refresh/OAuth/factor continuations cannot
+  subsequently overwrite the newer session or reach `revokeUnverifiedSession` through that stale
+  chain. Legitimate revocation, case-only owners, ownerless pointer fallback and event-first
+  generation invalidation remain covered.
+- Regression evidence: three response-first tests failed before the first fix. Independent review
+  then proved a sibling-request generation gap; two-flight assured-refresh, ownerless transition,
+  refresh-token-only rotation and write-failure tests were added before the correction. Final
+  targeted run: **11/11 passed**. Independent final review turn 11 reported **NO HIGH/MEDIUM
+  REFRESH-REVOCATION FINDING**.
+- Final focused gate: **5 files / 189 tests passed**. The isolated actual `pnpm test` passed **174
+  files / 3,074 tests in 74.14 s**, exit 0. `pnpm typecheck`, `pnpm format:check`, `git diff --check`
+  and focused QA **39/39** passed.
+- Guarded build `refresh-final`: **923/923 files / 0 differences**; all three protected restores
+  matched. Root `public/` stayed **61/61 / 0 differences** after build and smoke; all five user-file
+  and three `www/public` protected hashes stayed unchanged. Smoke passed with **0 informational
+  notes**. `cloud-sync.js` is not in the precache SHELL list, so the stamp correctly remained
+  `nexus-shell-c39b7fca6893`: **144 files / 3,115,056 bytes / 30,672 bytes headroom / 0 missing**.
+
+Limits: mocked storage cannot reproduce real browser task scheduling or the microsecond
+cross-process TOCTOU between live reads and revocation writes. Skip invalidates sibling requests in
+that tab, so a legitimate same-user retry may be required (fail-closed availability). On an account
+switch the old dead owner key can remain orphaned rather than risking deletion of the new owner's
+session. Direct asynchronous `revokeUnverifiedSession` callers still need independent response-first
+tests; the broader race class is not claimed closed by this slice.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

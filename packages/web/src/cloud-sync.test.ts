@@ -1121,6 +1121,281 @@ describe("Supabase kimlik doğrulama akışı", () => {
       expect(env.storage.getItem("nexusCurrentUser")).toBe("local@b.co");
     });
 
+    it("stale refresh revocation preserves a different user's response-first session and markers", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() => http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      await refreshStarted.promise;
+      storeSession(env, "b@b.co", "u2", "tok-b"); // storage event henüz işlenmedi
+      env.storage.setItem("b@b.co_nexusTheme", "light");
+      env.storage.setItem("nexus_pw_b@b.co", "v2:salt:hash-b");
+      env.storage.setItem("nexusMfaEnrolled", "1");
+      env.storage.setItem("nexusSessionAal", "aal1");
+      env.storage.setItem("nexusMfaPending", "1");
+      releaseRefresh.resolve();
+      await expect(pending).resolves.toBeNull();
+
+      expect(JSON.parse(env.storage.getItem("b@b.co_nexusCloudSession") || "{}").accessToken).toBe(
+        "tok-b",
+      );
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("b@b.co");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("b@b.co");
+      expect(env.storage.getItem("b@b.co_nexusTheme")).toBe("light");
+      expect(env.storage.getItem("nexus_pw_b@b.co")).toBe("v2:salt:hash-b");
+      expect(env.storage.getItem("nexusMfaEnrolled")).toBe("1");
+      expect(env.storage.getItem("nexusSessionAal")).toBe("aal1");
+      expect(env.storage.getItem("nexusMfaPending")).toBe("1");
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBe("tok-b");
+    });
+
+    it("stale refresh revocation never follows a different user's pointer during mid-sign-in", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() => http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      await refreshStarted.promise;
+      storeSession(env, "b@b.co", "u2", "tok-b");
+      env.storage.setItem("nexusCurrentUser", "a@b.co"); // pointer B, active user henüz A
+      releaseRefresh.resolve();
+      await expect(pending).resolves.toBeNull();
+
+      expect(JSON.parse(env.storage.getItem("b@b.co_nexusCloudSession") || "{}").accessToken).toBe(
+        "tok-b",
+      );
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("b@b.co");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("a@b.co");
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBe("tok-b");
+    });
+
+    it("stale refresh revocation preserves a newer same-user rotated session", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() => http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      await refreshStarted.promise;
+      storeSession(env, "a@b.co", "u1", "tok-2"); // aynı userId, yeni token rotation
+      releaseRefresh.resolve();
+      await expect(pending).resolves.toBeNull(); // eski continuation fail-closed kalır
+
+      expect(JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}").accessToken).toBe(
+        "tok-2",
+      );
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("a@b.co");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("a@b.co");
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBe("tok-2");
+    });
+
+    it("skipped revocation invalidates an assured sibling refresh before it can overwrite the new user", async () => {
+      const firstStarted = deferred();
+      const secondStarted = deferred();
+      const firstRelease = deferred();
+      const secondRelease = deferred();
+      let refreshIndex = 0;
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("grant_type=refresh_token")) {
+            const index = refreshIndex++;
+            if (index === 0) {
+              firstStarted.resolve();
+              return firstRelease.promise.then(() => http({ message: "expired" }, 401));
+            }
+            secondStarted.resolve();
+            return secondRelease.promise.then(() =>
+              http({
+                access_token: "tok-a2",
+                refresh_token: "ref-a2",
+                expires_in: 3600,
+                user: { id: "u1", email: "a@b.co" },
+              }),
+            );
+          }
+          if (call.url.endsWith("/auth/v1/user"))
+            return Promise.resolve(http({ id: "u1", factors: [] }));
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+      env.calls.length = 0;
+
+      const first = env.cloud.session();
+      await firstStarted.promise;
+      const second = env.cloud.session(); // aynı generation'da assured sibling refresh
+      await secondStarted.promise;
+      storeSession(env, "b@b.co", "u2", "tok-b");
+      env.storage.setItem("nexusMfaEnrolled", "1");
+      env.storage.setItem("nexusSessionAal", "aal1");
+      env.storage.setItem("nexusMfaPending", "1");
+      firstRelease.resolve();
+      await expect(first).resolves.toBeNull();
+      secondRelease.resolve();
+      await expect(second).resolves.toBeNull(); // session() hatayı null'a çevirir; write engellenmeli
+
+      expect(JSON.parse(env.storage.getItem("b@b.co_nexusCloudSession") || "{}").accessToken).toBe(
+        "tok-b",
+      );
+      expect(JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}").accessToken).toBe(
+        "tok-1",
+      );
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("b@b.co");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("b@b.co");
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBe("tok-b");
+      expect(env.storage.getItem("nexusMfaEnrolled")).toBe("1");
+      expect(env.storage.getItem("nexusSessionAal")).toBe("aal1");
+      expect(env.storage.getItem("nexusMfaPending")).toBe("1");
+      expect(env.calls.some((call) => call.url.endsWith("/auth/v1/user"))).toBe(false);
+    });
+
+    it("ownerless pointer fallback clears a same-owner active user that appears during refresh", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() => http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      storeSession(env, "a@b.co", "u1", "tok-1");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+      env.storage.removeItem("nexusCurrentUser");
+
+      const pending = env.cloud.session();
+      await refreshStarted.promise;
+      env.storage.setItem("nexusCurrentUser", "a@b.co");
+      releaseRefresh.resolve();
+      await expect(pending).resolves.toBeNull();
+
+      expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBeNull();
+    });
+
+    it("refresh-token-only rotation is enough to preserve the newer stored session", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() => http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola"); // tok-1 / ref-1
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      await refreshStarted.promise;
+      storeSession(env, "a@b.co", "u1", "tok-1"); // aynı access token, ref-tok-1 farklı refresh token
+      releaseRefresh.resolve();
+      await expect(pending).resolves.toBeNull();
+
+      const stored = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      expect(stored.accessToken).toBe("tok-1");
+      expect(stored.refreshToken).toBe("ref-tok-1");
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("a@b.co");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("a@b.co");
+    });
+
+    it("refresh revocation write failure keeps the runtime fail-closed", async () => {
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password"))
+            return Promise.resolve(http(passwordPayload));
+          if (call.url.includes("grant_type=refresh_token")) {
+            return Promise.resolve(http({ message: "expired" }, 401));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+      const removeItem = env.storage.removeItem;
+      env.storage.removeItem = (key: string) => {
+        if (key === "a@b.co_nexusCloudSession") throw new Error("storage denied");
+        removeItem(key);
+      };
+
+      await expect(env.cloud.session()).resolves.toBeNull();
+      await expect(env.cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+    });
+
     it("account deletion cleanup removes only the target local data and credentials", () => {
       const env = load({ config: null, user: "Ensar@Gmail.com" });
       env.storage.setItem("Ensar@Gmail.com_nexusTheme", "dark");
