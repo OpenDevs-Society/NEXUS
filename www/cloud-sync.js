@@ -21,6 +21,11 @@
   var ASSURANCE_KEY = "nexusMfaAssuredToken";
   var mfaPendingMemory = false;
   var authGeneration = 0;
+  // Bir kez response-first/çakışma kanıtı görülürse signOut da fail-closed kalır.
+  var authWriteConflict = false;
+  // Rollback/adopt failure sonrası revokeUnverifiedSession restore edilmiş before-image'ı
+  // tekrar silmesin. Ordinary initial-write failure bu bayrağı kurmaz.
+  var authPreserveSession = false;
 
   function cfg() {
     var c = window.NEXUS_CLOUD;
@@ -40,6 +45,7 @@
   // (regresyon testi: packages/web/src/cloud-sync.test.ts).
 
   var OWNER_POINTER = "nexusCloudSessionOwner";
+  var OWNER_ALIAS_PREFIX = "nexusOwnerAlias:";
 
   function safeGet(key) {
     try {
@@ -93,51 +99,387 @@
   // Aktif kullanıcı yazımı ile kanonik yazım YALNIZCA büyük/küçük harften farklıysa o
   // önek altındaki kayıtlar kanoniğe taşınır; cihazların ve ayarların görünmez kalması
   // veri kaybı gibi görünüyordu. Farklı bir adrese taşımaya asla kalkışmaz.
-  function adoptSpelling(canonical) {
+  function adoptSpelling(canonical, userId, journal) {
     var active = activeUser();
     if (!active || active === canonical || active.toLowerCase() !== canonical) return 0;
+    if (ownerAliasConflict(userId, [active, canonical])) return -1;
     var from = active + "_";
     var to = canonical + "_";
     var keys = [];
+    var records = [];
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var full = localStorage.key(i);
-        if (full && full.indexOf(from) === 0) keys.push(full);
+        if (!full) continue;
+        var remainder = ownerKeyRemainder(full, active);
+        if (remainder === null) continue;
+        if (!remainder || remainder.indexOf("_") !== -1) return -1;
+        var exactSource = full.slice(0, from.length) === from;
+        var exactTarget = full.slice(0, to.length) === to;
+        // Aktif ve canonical yazım dışındaki üçüncü varyantı sessizce yok sayma.
+        if (!exactSource && !exactTarget) return -1;
+        if (exactSource) keys.push(full);
+      }
+      // Read-preflight: okuma hatası veya farklı target değeri hiçbir yazmayı başlatmaz.
+      for (var j = 0; j < keys.length; j++) {
+        var sourceKey = keys[j];
+        var targetKey = to + sourceKey.slice(from.length);
+        var sourceValue = localStorage.getItem(sourceKey);
+        var targetValue = localStorage.getItem(targetKey);
+        if (sourceValue === null) return -1;
+        if (targetValue !== null && targetValue !== sourceValue) return -1;
+        records.push({ sourceKey: sourceKey, targetKey: targetKey, sourceValue: sourceValue, targetValue: targetValue });
       }
     } catch (e) {
-      return 0;
+      return -1;
     }
-    var moved = 0;
-    keys.forEach(function (full) {
-      var target = to + full.slice(from.length);
-      try {
-        if (safeGet(target) === null) {
-          localStorage.setItem(target, safeGet(full));
-          moved++;
+    var committed = commitOwnerMigration(records, [], "nexusCurrentUser", canonical, journal);
+    // 0 yalnız case-only migration olmaması demektir; başarılı migration'ı cleanup'ın
+    // source-null image'ini tanıması için 1 olarak bildir.
+    return committed < 0 ? -1 : 1;
+  }
+
+  // Bir prefix'i yazmadan/taşımadan önce hem alias hem session proof'unu strict oku.
+  // Session kaydı olmayan bir hesabın alias'ı da, alias'ı olmayan çatışan session'ı da
+  // veri kaybına yol açabilir. Okuma/parse hatası asla "kayıt yok" sayılmaz.
+  function ownerAliasConflict(userId, owners) {
+    var canonicalOwners = [];
+    (owners || []).forEach(function (owner) {
+      var canonical = String(owner || "").trim().toLowerCase();
+      if (canonical && canonicalOwners.indexOf(canonical) === -1) canonicalOwners.push(canonical);
+    });
+    if (!canonicalOwners.length) return false;
+    var sessionSuffix = "_" + SESSION_KEY;
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (!key) continue;
+        if (key.indexOf(OWNER_ALIAS_PREFIX) === 0) {
+          keys.push({ key: key, alias: true });
+        } else if (key.length > sessionSuffix.length && key.slice(-sessionSuffix.length) === sessionSuffix) {
+          var owner = key.slice(0, key.length - sessionSuffix.length).toLowerCase();
+          if (canonicalOwners.indexOf(owner) !== -1) keys.push({ key: key, alias: false });
         }
-        localStorage.removeItem(full);
-      } catch (e) { /* kota dolu: kalan kayıt eski önekinde durur, sonraki girişte yeniden denenir */ }
+      }
+      for (var j = 0; j < keys.length; j++) {
+        var item = keys[j];
+        var raw = localStorage.getItem(item.key);
+        if (item.alias) {
+          var aliasOwner = String(raw || "").trim().toLowerCase();
+          if (canonicalOwners.indexOf(aliasOwner) === -1) continue;
+          var aliasUser = item.key.slice(OWNER_ALIAS_PREFIX.length);
+          if (!userId || !aliasUser || aliasUser !== String(userId)) return true;
+          continue;
+        }
+        // Relevant session key vanished or became unreadable during the check: fail closed.
+        if (raw === null) return true;
+        var parsed = JSON.parse(raw);
+        if (!parsed || !parsed.accessToken) return true;
+        if (parsed.userId || userId) {
+          if (!parsed.userId || !userId || parsed.userId !== String(userId)) return true;
+        } else if (String(parsed.email || "").trim().toLowerCase() !== item.key.slice(0, item.key.length - sessionSuffix.length).toLowerCase()) {
+          return true;
+        }
+      }
+      return false;
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function authOwnerAliasConflict(operation, candidate, allowAccountSwitch) {
+    if (!candidate || !candidate.email) return false;
+    var current = operation && operation.session;
+    var sameActive = sameOwner(candidate.email || "", operation && operation.owner || "");
+    var sameCurrent = !!(current && sameAccount(candidate, current));
+    var owners = [canonicalOwner(candidate.email || "")];
+    // Gerçek hesap değişiminde eski prefix taşınmaz; fakat aynı hesabın refresh/re-auth'i
+    // ve case-only yazımı eski prefix'i de kapsar. Target alias her durumda kontrol edilir.
+    if (!allowAccountSwitch || sameActive || sameCurrent) {
+      owners.push(operation && operation.owner, operation && operation.pointer);
+      if (current) owners.push(current.email);
+    }
+    return ownerAliasConflict(candidate.userId, owners);
+  }
+
+  function legacySessionConflict(session, current) {
+    var raw;
+    try { raw = localStorage.getItem(SESSION_KEY); } catch (e) { return true; }
+    if (raw === null) return false;
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch (e) { return true; }
+    if (!parsed || !parsed.accessToken) return true;
+    // Yeni login aynı account'i kanıtlayabilir; null write/signOut ise yalnız
+    // capture edilen exact session image'ini silebilir. Kimliksiz kayıt asla silinmez.
+    if (session) return !sameAccount(session, parsed);
+    return !current || !sameOperationSession(current, parsed);
+  }
+
+  function writeSessionGuard(session, canonical, active, pointer, allowAccountSwitch) {
+    var current = readSession();
+    if (legacySessionConflict(session, current)) return false;
+    if (session && authOwnerAliasConflict({
+      owner: active,
+      pointer: pointer,
+      session: current,
+    }, session, allowAccountSwitch)) return false;
+    var records = readOperationSessions({ owner: active, pointer: session ? canonical : pointer });
+    if (!records.ok) return false;
+    if (session) {
+      // Yazma/overwrite yalnız candidate canonical prefix'indeki kayıtları target alır.
+      return !records.sessions.some(function (entry) {
+        var current = entry.session;
+        var keyOwner = entry.key.slice(0, entry.key.length - SESSION_KEY.length - 1).toLowerCase();
+        var target = keyOwner === canonical || !current.email || canonicalOwner(current.email) === canonical;
+        return target && !sameAccount(session, current);
+      });
+    }
+    // Null write active+pointer altındaki bütün case-variant kayıtları silebilir.
+    // Hepsi readSession'ın capture ettiği image'in aynısı değilse destructive delete yapma.
+    if (records.sessions.length && !current) return false;
+    return records.sessions.every(function (entry) {
+      return current && sameOperationSession(current, entry.session);
+    });
+  }
+
+  function restoreMfaMarkerImage(fingerprint, pending) {
+    if (fingerprint === null) {
+      mfaPendingMemory = true;
+      return false;
+    }
+    try {
+      var pairs = JSON.parse(fingerprint);
+      if (!Array.isArray(pairs)) throw new Error("marker image");
+      pairs.forEach(function (pair) {
+        if (!Array.isArray(pair) || pair.length !== 2) throw new Error("marker image");
+        if (pair[1] === null) localStorage.removeItem(pair[0]);
+        else localStorage.setItem(pair[0], pair[1]);
+      });
+      mfaPendingMemory = !!pending;
+      return true;
+    } catch (e) {
+      mfaPendingMemory = true;
+      return false;
+    }
+  }
+
+  function authBarrier(conflict) {
+    if (conflict) authWriteConflict = true;
+    authGeneration++;
+    // Memory bariyeri storage yazılamasa bile bu runtime'ı kapatır; shared marker
+    // yeni runtime'ın local-mode başarı raporlamasını engeller.
+    setMfaPending(true);
+  }
+
+  function journalAuthWrite(journal, key, before, after) {
+    if (!journal) return null;
+    var record = { key: key, before: before, after: after, handled: false, completed: false };
+    journal.records.push(record);
+    return record;
+  }
+
+  function writeStorageImage(key, value, expected, state, journal) {
+    var current;
+    try { current = localStorage.getItem(key); } catch (e) {
+      state.conflict = true;
+      return false;
+    }
+    if (current !== expected) {
+      state.conflict = true;
+      return false;
+    }
+    if (current === value) {
+      var noOpRecord = journalAuthWrite(journal, key, current, value);
+      if (noOpRecord) noOpRecord.completed = true;
+      return true;
+    }
+    // Kaydı yazmadan ÖNCE ekle: setItem throw etse bile yazım belirsizse rollback denesin.
+    var writeRecord = journalAuthWrite(journal, key, current, value);
+    try { localStorage.setItem(key, value); } catch (e) {
+      state.failed = true;
+      return false;
+    }
+    try { current = localStorage.getItem(key); } catch (e) {
+      state.conflict = true;
+      return false;
+    }
+    if (current !== value) {
+      state.conflict = true;
+      return false;
+    }
+    if (writeRecord) writeRecord.completed = true;
+    return true;
+  }
+
+  function authJournalHasCompletedWrite(journal) {
+    var records = journal && Array.isArray(journal.records) ? journal.records : [];
+    return records.some(function (record) { return record.completed; });
+  }
+
+  function authJournalHasLiveImage(journal) {
+    var records = journal && Array.isArray(journal.records) ? journal.records : [];
+    for (var i = 0; i < records.length; i++) {
+      var current;
+      try { current = localStorage.getItem(records[i].key); } catch (e) { return true; }
+      if (current !== records[i].before) return true;
+    }
+    return false;
+  }
+
+  function rollbackAuthJournal(journal) {
+    var conflict = false;
+    var records = journal && Array.isArray(journal.records) ? journal.records : [];
+    for (var i = records.length - 1; i >= 0; i--) {
+      var record = records[i];
+      if (record.handled) continue; // iç migration rollback'ı tek sahibi zaten üstlendi
+      try {
+        var current = localStorage.getItem(record.key);
+        if (current !== record.after) {
+          // Yazı hiç gerçekleşmediyse before hâlâ duruyor. Farklı current değer
+          // response-first'tir; rollback onu ezmek yerine conflict bildirir.
+          if (current === record.before) continue;
+          conflict = true;
+          continue;
+        }
+        if (record.before === record.after) continue;
+        if (record.before === null) localStorage.removeItem(record.key);
+        else localStorage.setItem(record.key, record.before);
+        if (localStorage.getItem(record.key) !== record.before) conflict = true;
+      } catch (e) {
+        conflict = true;
+      }
+    }
+    return conflict;
+  }
+
+  function captureSessionWriteImage(active, pointer, canonical, session, current) {
+    var keys = [SESSION_KEY, OWNER_POINTER, "nexusCurrentUser"];
+    var owners = [active, pointer, canonical, session && session.email, current && current.email];
+    owners.forEach(function (owner) {
+      var raw = String(owner || "").trim();
+      var lower = raw.toLowerCase();
+      [raw, lower].forEach(function (name) {
+        if (name) {
+          var key = name + "_" + SESSION_KEY;
+          if (keys.indexOf(key) === -1) keys.push(key);
+        }
+      });
     });
     try {
-      localStorage.setItem("nexusCurrentUser", canonical);
-    } catch (e) { /* özel mod */ }
-    return moved;
+      var suffix = "_" + SESSION_KEY;
+      // Mevcut bütün case-variant'ları da before-image'a al; sonradan oluşan bir
+      // anahtar image'de yoksa cleanup onu asla proven saymayacak.
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.length > suffix.length && key.slice(-suffix.length) === suffix && keys.indexOf(key) === -1) {
+          keys.push(key);
+        }
+      }
+      var image = {};
+      keys.forEach(function (name) { image[name] = localStorage.getItem(name); });
+      return image;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function removeSessionImageKey(key, image, state, allowMovedSource, journal) {
+    if (!Object.prototype.hasOwnProperty.call(image, key)) {
+      state.conflict = true;
+      return false;
+    }
+    var current;
+    try { current = localStorage.getItem(key); } catch (e) {
+      state.conflict = true;
+      return false;
+    }
+    if (current !== image[key]) {
+      // Aynı operation'ın az önce sildiği anahtar common cleanup'ta tekrar gezilebilir.
+      if (current === null && state.removed[key]) return true;
+      // adoptSpelling'ın kendi journal'ı source'u taşımışsa null beklenen sondur.
+      // Global legacy kaydı için bu istisna yok; response-first silme/yazma conflict'tir.
+      if (allowMovedSource && key !== SESSION_KEY && current === null && image[key] !== null) return true;
+      state.conflict = true;
+      return false;
+    }
+    var removeRecord = journalAuthWrite(journal, key, current, null);
+    try {
+      localStorage.removeItem(key);
+      state.removed[key] = true;
+      if (localStorage.getItem(key) !== null) {
+        state.conflict = true;
+        return false;
+      }
+      if (removeRecord) removeRecord.completed = true;
+      return true;
+    } catch (e) {
+      state.failed = true;
+      return false;
+    }
   }
 
   // Oturum, sahibinin e-postasıyla anahtarlanır. Giriş sırasında aktif kullanıcı henüz
   // ayarlanmamış olabilir; eskiden bu yüzden oturum "guest_" altına düşüp senkron hiç
   // çalışmıyordu.
-  function writeSession(session) {
+  function writeSession(session, allowAccountSwitch, journal, expectedOperation) {
+    if (session) authPreserveSession = false;
+    // Null revocation, async öncesi capture edilen hesaba pin'lenir; response-first B
+    // state'ini güncel current sanıp silmez.
+    if (!session && expectedOperation && !authStorageMatches(expectedOperation)) {
+      authBarrier(true);
+      return false;
+    }
+    var active;
+    var pointer;
+    var currentBefore;
+    try {
+      active = String(localStorage.getItem("nexusCurrentUser") || "").trim();
+      if (active === "guest") active = "";
+      pointer = String(localStorage.getItem(OWNER_POINTER) || "");
+      currentBefore = readSession();
+    } catch (e) {
+      authBarrier(true);
+      return false;
+    }
+    var canonical = String((session && session.email) || active || "").trim().toLowerCase() || "guest";
+    // Cleanup'ın sileceği her kaydın exact raw image'ini guard'dan önce capture et.
+    var image = captureSessionWriteImage(active, pointer, canonical, session, currentBefore);
+    // Herhangi bir marker/session mutation'dan ÖNCE duplicate-account ve read-error gate'i.
+    if (!image || !writeSessionGuard(session, canonical, active, pointer, allowAccountSwitch) ||
+      (!session && expectedOperation && (!authStorageMatches(expectedOperation) ||
+        !sameOperationSession(currentBefore, expectedOperation.session)))) {
+      authBarrier(true);
+      return false;
+    }
+    var markerBefore = mfaMarkerFingerprint();
+    var pendingBefore = mfaPendingMemory;
     authGeneration++; // gecikmiş refresh/OAuth response'ı eski session'ı geri yazamasın
     clearMfaAssurance();
-    var canonical = canonicalOwner(session && session.email ? session.email : activeUser()) || "guest";
     var canonicalKey = canonical + "_" + SESSION_KEY;
+    var state = { conflict: false, failed: false, removed: {} };
+    var adopted = false;
+    var preserveFailure = false;
     var ok = true;
     try {
       if (session) {
-        adoptSpelling(canonical);
-        localStorage.setItem(canonicalKey, JSON.stringify(session));
-        localStorage.setItem(OWNER_POINTER, canonical);
+        var adoptResult = adoptSpelling(canonical, session.userId, journal);
+        if (adoptResult < 0) {
+          // Rollback sonrasında common cleanup ve candidate marker yazısı çalışmaz.
+          ok = false;
+          state.failed = true;
+          preserveFailure = true;
+        } else {
+          adopted = adoptResult > 0;
+          // Case-only adopt target'ı kendi journal'ı ile oluşturdu; candidate write'ın
+          // beklediği image bu başarılı migration sonrası exact raw değerdir.
+          if (adopted) image[canonicalKey] = localStorage.getItem(canonicalKey);
+          if (!writeStorageImage(canonicalKey, JSON.stringify(session), image[canonicalKey], state, journal)) {
+            ok = false;
+          } else if (!writeStorageImage(OWNER_POINTER, canonical, image[OWNER_POINTER], state, journal)) {
+            ok = false;
+          }
+        }
       } else {
         // Active user yoksa veya e-posta değişmişse yalnız canonical anahtarı silmek
         // pointer'ın gösterdiği gerçek oturumu orphan bırakırdı. İkisini de temizle.
@@ -146,23 +488,48 @@
         if (owners.indexOf(canonical) === -1) owners.push(canonical);
         var knownPointer = owners.some(function (name) { return name.toLowerCase() === pointed.toLowerCase(); });
         if (pointed && !knownPointer) owners.push(pointed);
-        owners.forEach(function (name) { localStorage.removeItem(name + "_" + SESSION_KEY); });
-        localStorage.removeItem(OWNER_POINTER);
+        var removalKeys = sessionKeysForOwners(owners);
+        for (var r = 0; r < removalKeys.length; r++) {
+          if (!removeSessionImageKey(removalKeys[r], image, state, false, journal)) break;
+        }
+        if (!state.conflict && !state.failed) {
+          removeSessionImageKey(OWNER_POINTER, image, state, false, journal);
+        }
       }
       // Aynı sahibin diğer yazımlarında kalmış oturum kayıtları temizlenir: yarım kalan
-      // girişler ikinci bir hesap gibi davranmasın.
-      ownerSpellings(canonical).forEach(function (name) {
-        var key = name + "_" + SESSION_KEY;
-        if (key !== canonicalKey) localStorage.removeItem(key);
-      });
-      localStorage.removeItem(SESSION_KEY); // en eski şema: öneksiz tek kayıt
+      // girişler ikinci bir hesap gibi davranmasın. Her silme öncesi current raw image
+      // guard captures'ı ile karşılaştırılır; response-first replacement korunur.
+      if (ok && !state.conflict && !state.failed) {
+        var cleanupKeys = sessionKeysForOwners(ownerSpellings(canonical));
+        for (var c = 0; c < cleanupKeys.length; c++) {
+          if (cleanupKeys[c] === canonicalKey) continue;
+          if (!removeSessionImageKey(cleanupKeys[c], image, state, adopted, journal)) break;
+        }
+      }
+      if (ok && !state.conflict && !state.failed) {
+        removeSessionImageKey(SESSION_KEY, image, state, false, journal); // en eski şema
+      }
     } catch (e) {
-      ok = false; // çağıran success döndürmesin; storage hatası fail-closed revoke edilir
-    } finally {
-      // Marker temizliği önceki storage hatası yüzünden atlanamaz; aksi hâlde signOut pending'i yaşatır.
-      noteAssurance(session);
+      ok = false;
+      state.failed = true; // çağıran success döndürmesin; storage hatası fail-closed
     }
-    return ok;
+    if (state.conflict || state.failed) ok = false;
+    if (session && (state.conflict || adopted)) preserveFailure = true;
+    if (preserveFailure) authPreserveSession = true;
+    if (!ok) {
+      if (session || state.conflict) {
+        // Aday token'ın assurance'ını ve common cleanup'ı failure path'te uygulama.
+        restoreMfaMarkerImage(markerBefore, pendingBefore);
+        authBarrier(preserveFailure || state.conflict);
+      } else {
+        // Null write'ın ordinary storage hatasında eski signOut davranışı korunur:
+        // marker temizliği atlanmaz. Comparison conflict yukarıdaki dala girer.
+        noteAssurance(session);
+      }
+      return false;
+    }
+    noteAssurance(session);
+    return true;
   }
 
   function sameOwner(a, b) {
@@ -172,7 +539,10 @@
   function sameAccount(a, b) {
     if (!a || !b) return false;
     if (a.userId || b.userId) return !!(a.userId && b.userId && a.userId === b.userId);
-    return sameOwner(a.email, b.email);
+    var aEmail = String(a.email || "").trim();
+    var bEmail = String(b.email || "").trim();
+    // Empty email is not identity proof; two identity-less tokens must never compare equal.
+    return !!(aEmail && bEmail && sameOwner(aEmail, bEmail));
   }
 
   function clearActiveUser() {
@@ -251,13 +621,408 @@
     try { return localStorage.getItem(ASSURANCE_KEY) === session.accessToken; } catch (e) { return false; }
   }
 
-  function revokeUnverifiedSession() {
-    // Pending yazılamıyorsa reload'da kanıt kalmaz; AAL1 local oturumu bilerek kapat.
-    writeSession(null);
-    try { localStorage.removeItem("nexusCurrentUser"); } catch (e) { /* özel mod */ }
+  var MFA_DISCOVERY_KEY = "nexusMfaDiscovery";
+  var MFA_DISCOVERY_OP_PREFIX = "nexusMfaDiscoveryOp_";
+  var MFA_DISCOVERY_TTL_MS = 5 * 60 * 1000;
+  var MFA_DISCOVERY_REQUEST_MS = 30 * 1000;
+  var mfaDiscoveryCounter = 0;
+  var mfaDiscoveryLastAt = 0;
+
+  function sessionKeysForOwners(owners) {
+    var keys = [];
+    var canonicalOwners = [];
+    (owners || []).forEach(function (owner) {
+      var raw = String(owner || "").trim();
+      var canonical = raw.toLowerCase();
+      if (canonical && canonicalOwners.indexOf(canonical) === -1) canonicalOwners.push(canonical);
+      // Absent expected keys de fingerprint'te kalsın; sonradan oluşan varyant yakalansın.
+      [raw, canonical].forEach(function (name) {
+        if (name) {
+          var key = name + "_" + SESSION_KEY;
+          if (keys.indexOf(key) === -1) keys.push(key);
+        }
+      });
+    });
+    var suffix = "_" + SESSION_KEY;
+    for (var i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (!key || key.length <= suffix.length || key.slice(-suffix.length) !== suffix) continue;
+      var owner = key.slice(0, key.length - suffix.length).toLowerCase();
+      if (canonicalOwners.indexOf(owner) !== -1 && keys.indexOf(key) === -1) keys.push(key);
+    }
+    return keys;
+  }
+
+  function authOperationKeys(operation) {
+    return sessionKeysForOwners([operation.pointer, operation.owner]);
+  }
+
+  function authSessionFingerprint(operation) {
+    try {
+      var keys = authOperationKeys(operation);
+      if (keys.indexOf(SESSION_KEY) === -1) keys.push(SESSION_KEY);
+      keys.sort();
+      return JSON.stringify(keys.map(function (key) { return [key, localStorage.getItem(key)]; }));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function captureAuthOperation(current) {
+    var operation = {
+      owner: activeUser(),
+      pointer: String(safeGet(OWNER_POINTER) || ""),
+      session: current || null,
+      exactSession: false,
+      sessionFingerprint: null,
+    };
+    // readSession aktif owner/pointer uyuşmazlığında pointer kaydını bilinçli olarak
+    // yok sayar. Ham parmak izi o "gizli" kaydı da kapsar; rotasyon gözden kaçamaz.
+    operation.sessionFingerprint = authSessionFingerprint(operation);
+    return operation;
+  }
+
+  function sameOperationSession(a, b) {
+    if (!a || !b) return !a && !b;
+    return sameAccount(a, b) && a.accessToken === b.accessToken && a.refreshToken === b.refreshToken;
+  }
+
+  function readOperationSessions(operation) {
+    var keys;
+    try { keys = authOperationKeys(operation); } catch (e) { return { ok: false, sessions: [] }; }
+    var sessions = [];
+    for (var i = 0; i < keys.length; i++) {
+      var raw;
+      try { raw = localStorage.getItem(keys[i]); } catch (e) { return { ok: false, sessions: [] }; }
+      if (raw === null) continue;
+      try {
+        var parsed = JSON.parse(raw);
+        if (!parsed || !parsed.accessToken) return { ok: false, sessions: [] };
+        sessions.push({ key: keys[i], session: parsed });
+      } catch (e) {
+        return { ok: false, sessions: [] };
+      }
+    }
+    return { ok: true, sessions: sessions };
+  }
+
+  function operationSessionsMatch(operation, expected) {
+    var result = readOperationSessions(operation);
+    if (!result.ok) return false;
+    if (!expected) return result.sessions.length === 0;
+    if (!result.sessions.length) return false;
+    var previous = operation.previousSession;
+    var provenMigration = previous && expected && sameAccount(previous, expected);
+    // Her kayıt ya yeni image'in aynısı ya da aynı account'in kanıtlanmış eski owner
+    // image'i olmalı. İkisi de değilse post-write kontrolü de cross-account yazıyı reddeder.
+    return result.sessions.every(function (entry) {
+      var session = entry.session;
+      if (sameOperationSession(expected, session)) return true;
+      return provenMigration && sameOwner(session.email || "", operation.previousOwner) &&
+        sameOperationSession(previous, session);
+    });
+  }
+
+  function authStorageMatches(operation) {
+    if (!operation) return false;
+    var liveOwner;
+    var livePointer;
+    try {
+      // Güvenlik kararı safeGet'in null'unu "kayıt yok" gibi yorumlayamaz.
+      liveOwner = String(localStorage.getItem("nexusCurrentUser") || "").trim();
+      if (liveOwner === "guest") liveOwner = "";
+      livePointer = String(localStorage.getItem(OWNER_POINTER) || "");
+    } catch (e) {
+      return false;
+    }
+    if (!sameOwner(operation.owner, liveOwner) || !sameOwner(operation.pointer, livePointer)) return false;
+    if (operation.exactSession) {
+      return operationSessionsMatch(operation, operation.session);
+    }
+    return operation.sessionFingerprint !== null &&
+      authSessionFingerprint(operation) === operation.sessionFingerprint &&
+      sameOperationSession(operation.session, readSession());
+  }
+
+  function authAfterWriteOperation(operation, session, owner) {
+    return {
+      owner: owner === undefined ? operation.owner : owner,
+      pointer: String((session && session.email) || operation.pointer || operation.owner || ""),
+      session: session || null,
+      exactSession: true,
+      sessionFingerprint: null,
+      previousSession: operation.session,
+      previousOwner: operation.owner,
+    };
+  }
+
+  function authAmbiguousOwner(operation) {
+    var owner = String(operation && operation.owner || "").trim();
+    var pointer = String(operation && operation.pointer || "").trim();
+    return !!(owner && pointer && !sameOwner(owner, pointer));
+  }
+
+  function authPointerConflict(operation, candidate, allowAccountSwitch) {
+    if (authOwnerAliasConflict(operation, candidate, allowAccountSwitch)) return true;
+    if (legacySessionConflict(candidate, operation && operation.session)) return true;
+    var ambiguous = authAmbiguousOwner(operation);
+    // Canonically equal owner/pointer da case-variant duplicate barındırabilir; her
+    // durumda owner+pointer kayıtlarının tamamını oku. Hata asla "kayıt yok" anlamına gelmez.
+    var records = readOperationSessions(operation);
+    if (!records.ok) return true;
+    if (!candidate) return ambiguous;
+    if (!records.sessions.length) {
+      return ambiguous && !sameOwner(candidate.email || "", operation.pointer);
+    }
+    if (!allowAccountSwitch || sameOwner(candidate.email || "", operation.owner || "")) {
+      // Refresh/TOTP/MFA ve aynı active owner'ın re-auth'i switch değildir: kaynak
+      // prefix'teki her kayıt adayla aynı account olmalı; marker cleanup öncesi bu şart.
+      return records.sessions.some(function (entry) { return !sameAccount(candidate, entry.session); });
+    }
+    // Kullanıcı açıkça farklı bir active owner'a geçiyorsa canonical account-switch kuralları;
+    // fakat writeSession'ın overwrite edeceği canonical prefix'te farklı account olamaz.
+    var candidateOwner = canonicalOwner(candidate.email || "");
+    return records.sessions.some(function (entry) {
+      var session = entry.session;
+      var keyOwner = entry.key.slice(0, entry.key.length - SESSION_KEY.length - 1).toLowerCase();
+      var recordOwner = canonicalOwner(session.email || "");
+      var target = keyOwner === candidateOwner || !session.email || recordOwner === candidateOwner;
+      return candidateOwner && target && !sameAccount(candidate, session);
+    });
+  }
+
+  function authRevocationConflict(operation) {
+    if (legacySessionConflict(null, operation && operation.session)) return true;
+    var records = readOperationSessions(operation);
+    if (!records.ok) return true;
+    if (!operation.session) return records.sessions.length > 0;
+    // Destructive delete bütün case-variant kayıtları ancak hepsi capture edilen image'in
+    // aynısıysa yapar; alternate rotation/account kaydı varsa yalnızca local barrier kurar.
+    return records.sessions.some(function (entry) {
+      return !sameOperationSession(operation.session, entry.session);
+    });
+  }
+
+  function mfaMarkerFingerprint() {
+    var keys = [ASSURANCE_KEY, "nexusMfaPending", "nexusMfaEnrolled", "nexusSessionAal", MFA_DISCOVERY_KEY];
+    try {
+      return JSON.stringify(keys.map(function (key) { return [key, localStorage.getItem(key)]; }));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function mfaDiscoveryRegistryFingerprint() {
+    try {
+      var records = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf(MFA_DISCOVERY_OP_PREFIX) === 0) {
+          records.push([key, localStorage.getItem(key)]);
+        }
+      }
+      records.sort(function (a, b) { return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0); });
+      return JSON.stringify(records);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function captureMfaOperation(current, discovery) {
+    var operation = captureAuthOperation(current);
+    operation.mfaMarkers = mfaMarkerFingerprint();
+    operation.discovery = discovery || null;
+    operation.discoveryRegistry = mfaDiscoveryRegistryFingerprint();
+    return operation;
+  }
+
+  function mfaStorageMatches(operation) {
+    return authStorageMatches(operation) && operation.mfaMarkers !== null &&
+      mfaMarkerFingerprint() === operation.mfaMarkers &&
+      operation.discoveryRegistry !== null &&
+      mfaDiscoveryRegistryFingerprint() === operation.discoveryRegistry;
+  }
+
+  function advanceMfaOperation(operation, current, key, expectedValue) {
+    // Yalnızca kendi senkron marker yazımızdan sonra çağrılır. Tam olarak bir anahtar
+    // beklediğimiz değere dönüşmeli; nonce ve operation registry dâhil her şey aynı kalmalı.
+    if (!authStorageMatches(operation) || operation.discoveryRegistry === null ||
+      mfaDiscoveryRegistryFingerprint() !== operation.discoveryRegistry) return null;
+    var before = JSON.parse(operation.mfaMarkers || "null");
+    var after = JSON.parse(mfaMarkerFingerprint() || "null");
+    if (!Array.isArray(before) || !Array.isArray(after) || before.length !== after.length) return null;
+    for (var i = 0; i < before.length; i++) {
+      var name = before[i][0];
+      var expected = name === key ? expectedValue : before[i][1];
+      if (after[i][0] !== name || after[i][1] !== expected) return null;
+    }
+    return captureMfaOperation(current, operation.discovery);
+  }
+
+  function mfaDiscoveryNonce() {
+    try {
+      if (typeof window !== "undefined" && window.crypto && typeof window.crypto.getRandomValues === "function") {
+        var values = new Uint32Array(4);
+        window.crypto.getRandomValues(values);
+        return values.join(":");
+      }
+    } catch (e) { /* aşağıdır yalnızca uniqueness fallback'i; OAuth state değildir */ }
+    mfaDiscoveryCounter++;
+    return String(Date.now()) + ":" + String(mfaDiscoveryCounter) + ":" + String(Math.random()).slice(2);
+  }
+
+  function mfaDiscoveryTime() {
+    var now = Date.now();
+    if (now <= mfaDiscoveryLastAt) now = mfaDiscoveryLastAt + 1;
+    mfaDiscoveryLastAt = now;
+    return now;
+  }
+
+  function pruneMfaDiscoveries() {
+    var now = Date.now();
+    var expired = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (!key || key.indexOf(MFA_DISCOVERY_OP_PREFIX) !== 0) continue;
+        var record = JSON.parse(localStorage.getItem(key) || "null");
+        if (!record || typeof record.started !== "number") continue;
+        var at = record.completed || record.started;
+        if (now - at > MFA_DISCOVERY_TTL_MS) expired.push(key);
+      }
+      expired.forEach(function (key) { localStorage.removeItem(key); });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeMfaDiscovery(current) {
+    var id = mfaDiscoveryNonce();
+    var record = {
+      id: id,
+      key: MFA_DISCOVERY_OP_PREFIX + id,
+      owner: canonicalOwner(current.email || activeUser()),
+      userId: current.userId || "",
+      tokenHash: hashOf(String(current.accessToken || "")),
+      started: mfaDiscoveryTime(),
+      completed: 0,
+    };
+    try {
+      if (!pruneMfaDiscoveries()) return null;
+      localStorage.setItem(record.key, JSON.stringify(record));
+      localStorage.setItem(MFA_DISCOVERY_KEY, id);
+      authGeneration++;
+      return record;
+    } catch (e) {
+      try { localStorage.removeItem(record.key); } catch (ignored) {}
+      return null;
+    }
+  }
+
+  function mfaDiscoveryConflict(discovery) {
+    if (!discovery) return true;
+    var now = Date.now();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (!key || key.indexOf(MFA_DISCOVERY_OP_PREFIX) !== 0 || key === discovery.key) continue;
+        var record = JSON.parse(localStorage.getItem(key) || "null");
+        if (!record || typeof record.started !== "number") return true;
+        if (record.owner !== discovery.owner || record.userId !== discovery.userId ||
+          record.tokenHash !== discovery.tokenHash) continue;
+        if (record.completed) {
+          if (now - record.completed > MFA_DISCOVERY_TTL_MS) continue;
+          if (record.completed >= discovery.started) return true;
+        } else {
+          // Süresi dolmuş active kayıt bile fail-closed conflict sayılır; sessizce
+          // yok sayılıp eski bir verified yanıtın bariyeri kaldırmasına izin verilmez.
+          return true;
+        }
+      }
+      return false;
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function completeMfaDiscovery(discovery) {
+    if (!discovery) return;
+    try {
+      var record = JSON.parse(localStorage.getItem(discovery.key) || "null") || discovery;
+      record.completed = mfaDiscoveryTime();
+      localStorage.setItem(discovery.key, JSON.stringify(record));
+    } catch (e) { /* tombstone yazılamadı; marker/nonce before-image yine fail-closed */ }
+  }
+
+  function listFactorsForDiscovery(current) {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        reject(mfaError("mfa_required"));
+      }, MFA_DISCOVERY_REQUEST_MS);
+      listFactors(current).then(function (factors) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(factors);
+      }, function (error) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(error);
+      });
+    });
+  }
+
+  function staleAuthOperation() {
+    // Response-first cross-tab yazıda storage event henüz koşmamış olabilir.
+    // Eski operation yalnızca bu runtime'ı geçersiz kılar; canlı shared state'e dokunmaz.
+    authGeneration += 1;
+    rtStop();
+    mfaPendingMemory = true;
+    return mfaError("mfa_required");
+  }
+
+  function failMfaOperation(operation, current) {
+    // Aynı session identity'si hâlâ kanıtlanıyorsa paylaşılan bariyeri de fail-closed
+    // tut. B/A2 veya belirsiz pointer durumunda hiçbir shared yazma yapma.
+    if (operation && authStorageMatches(operation) && !authAmbiguousOwner(operation) &&
+      !authPointerConflict(operation, current)) {
+      clearMfaAssurance();
+      setMfaPending(true);
+    }
+    return staleAuthOperation();
+  }
+
+  function revokeUnverifiedSession(operation) {
+    // Adopt/rollback failure before-image'i zaten restore etti; revoke'ın ikinci bir
+    // destructive cleanup yapması restore edilmiş meşru oturumu da silerdi.
+    if (authPreserveSession) {
+      authPreserveSession = false;
+      staleAuthOperation();
+      return false;
+    }
+    // owner ve pointer farklı hesapları gösterirken writeSession(null) ikisini birden
+    // silebilir. Bu belirsiz durumda destructive cleanup asla yapılmaz.
+    if (authAmbiguousOwner(operation) || authRevocationConflict(operation) || !authStorageMatches(operation)) {
+      staleAuthOperation();
+      return false;
+    }
+    // Pending yazılamıyorsa reload'da kanıt kalmaz; aynı AAL1 local oturumu bilerek kapat.
+    if (!writeSession(null, false, null, operation)) {
+      staleAuthOperation();
+      return false;
+    }
+    if (sameOwner(operation.owner, activeUser())) {
+      try { localStorage.removeItem("nexusCurrentUser"); } catch (e) { /* özel mod */ }
+    }
     // Silme de hata verdiyse eski owner pointer bu runtime'da REST'e devam edemesin.
     // Yeni ve başarılı bir faktör sonucu setMfaPending(false) ile bu kilidi açar.
     mfaPendingMemory = true;
+    return true;
   }
 
   function authHeader(current) {
@@ -398,6 +1163,9 @@
   function grant(idToken, refresh) {
     var generation = authGeneration;
     var previous = refresh ? readSession() : null;
+    // Parola grant'ı re-auth için önceki session'ı semantic olarak kullanmasa da
+    // before-image canlı oturumu capture etmeli; aksi hâlde meşru re-auth stale sayılır.
+    var operation = captureAuthOperation(readSession());
     var previousOwner = canonicalOwner(previous && previous.email ? previous.email : "");
     var wasAssured = refresh && hasMfaAssurance(previous);
     return api("/auth/v1/token?grant_type=" + (refresh ? "refresh_token" : "password"), {
@@ -406,22 +1174,49 @@
     }).then(function (data) {
       if (generation !== authGeneration) throw mfaError("mfa_required");
       var session = sessionFrom(data, (idToken && idToken.email) || (previous && previous.email) || "");
-      // Refresh token başka bir kullanıcıya ait bir oturum döndürürse eski oturumu
-      // koruyup devam etmek yerine yerel kimlik durumunu da revoke et.
-      if (refresh && previous && session.userId !== previous.userId) throw mfaStorageFailure();
+      // Refresh token başka bir kullanıcıya ait bir oturum döndürürse yalnız before-image
+      // hâlâ canlıysa revoke et; response-first yeni kullanıcıyı silme.
+      if (refresh && previous && session.userId !== previous.userId) throw mfaStorageFailure(operation);
       if (!session.name && previous && previous.name) session.name = previous.name;
       if (!session.avatar && previous && previous.avatar) session.avatar = previous.avatar;
-      if (!writeSession(session)) throw mfaStorageFailure();
+      if (authPointerConflict(operation, session, !refresh)) throw staleAuthOperation();
+      if (!authStorageMatches(operation)) throw staleAuthOperation();
       var nextOwner = canonicalOwner(session.email || "");
+      // E-posta migration'ında veri çatışmasını yeni session/marker yazmadan önce reddet.
+      if (refresh && previousOwner && nextOwner && previousOwner !== nextOwner &&
+        !ownerMigrationPreflight(previousOwner, nextOwner, session.userId)) {
+        throw staleAuthOperation();
+      }
+      var grantJournal = { records: [] };
+      var grantMarkerBefore = mfaMarkerFingerprint();
+      var grantPendingBefore = mfaPendingMemory;
+      if (!writeSession(session, !refresh, grantJournal)) {
+        // Initial write hiç canlı image bırakmadıysa legacy revoke davranışı korunur.
+        // Candidate yazıldıysa veya eski hesap varsa revoke yerine owned rollback + barrier.
+        if (operation.session || authJournalHasLiveImage(grantJournal) || authJournalHasCompletedWrite(grantJournal)) {
+          rollbackAuthJournal(grantJournal);
+          restoreMfaMarkerImage(grantMarkerBefore, grantPendingBefore);
+          authPreserveSession = true;
+          authBarrier(true);
+          throw mfaError("mfa_required");
+        }
+        throw mfaStorageFailure(operation);
+      }
+      var committed = authAfterWriteOperation(operation, session);
       if (refresh && previousOwner && nextOwner && previousOwner !== nextOwner) {
         // Sunucu aynı user id için yeni doğrulanmış e-postayı bildirdi. Yeni session
         // yazıldıktan sonra eski öneki taşı ve active owner'ı değiştir; aksi hâlde
         // readSession eski token'ı görüp yeni assurance'ı yanlış oturuma uygular.
         try {
-          migrateOwner(previousOwner, nextOwner);
-          localStorage.setItem("nexusCurrentUser", session.email);
+          if (!authStorageMatches(committed)) throw new Error("grant committed image conflict");
+          var migrated = migrateOwner(previousOwner, nextOwner, session.userId, grantJournal);
+          if (migrated < 0) throw new Error("grant migration conflict");
         } catch (e) {
-          throw mfaStorageFailure();
+          rollbackAuthJournal(grantJournal);
+          restoreMfaMarkerImage(grantMarkerBefore, grantPendingBefore);
+          authPreserveSession = true;
+          authBarrier(true);
+          throw mfaError("mfa_required");
         }
       }
       if (refresh && wasAssured) {
@@ -451,9 +1246,8 @@
     return error;
   }
 
-  function mfaStorageFailure() {
-    revokeUnverifiedSession();
-    return mfaError("mfa_storage");
+  function mfaStorageFailure(operation) {
+    return revokeUnverifiedSession(operation) ? mfaError("mfa_storage") : mfaError("mfa_required");
   }
 
   // Hesaba dili yazar. Supabase mektup şablonu bu alana bakıp yalnız o dili gönderir.
@@ -520,19 +1314,37 @@
     var current = explicitCurrent || readSession();
     if (!current || !current.accessToken) return Promise.resolve(false);
     var generation = authGeneration;
+    var operation = captureAuthOperation(current);
+    if (authPointerConflict(operation, current)) return Promise.reject(staleAuthOperation());
     if ((jwtClaims(current.accessToken).aal || "aal1") === "aal2") {
-      if (!assureSession(current)) return Promise.reject(mfaStorageFailure());
-      if (!setMfaPending(false) || mfaBlocking()) return Promise.reject(mfaStorageFailure());
+      if (!authStorageMatches(operation)) return Promise.reject(staleAuthOperation());
+      if (!assureSession(current)) return Promise.reject(mfaStorageFailure(operation));
+      if (!authStorageMatches(operation)) return Promise.reject(staleAuthOperation());
+      if (!setMfaPending(false) || mfaBlocking()) return Promise.reject(mfaStorageFailure(operation));
       return Promise.resolve(false);
     }
     // Faktör durumu bilinmeden AAL1 oturum uygulamaya girmez. Sorgu hata verirse pending
     // bilerek kalır; başarılı ve tanınmış boş liste aşağıda temizler.
-    if (!setMfaPending(true)) return Promise.reject(mfaStorageFailure());
+    if (!authStorageMatches(operation)) return Promise.reject(staleAuthOperation());
+    if (!setMfaPending(true)) return Promise.reject(mfaStorageFailure(operation));
     clearMfaAssurance();
-    return listFactors(current).then(function (factors) {
+    if (!authStorageMatches(operation)) return Promise.reject(staleAuthOperation());
+    var discovery = writeMfaDiscovery(current);
+    if (!discovery) return Promise.reject(mfaStorageFailure(operation));
+    generation = authGeneration;
+    var mfaOperation = captureMfaOperation(current, discovery);
+    function advanceMfa(key, expectedValue) {
+      var next = advanceMfaOperation(mfaOperation, current, key, expectedValue);
+      if (!next) throw failMfaOperation(mfaOperation, current);
+      mfaOperation = next;
+    }
+    return listFactorsForDiscovery(current).then(function (factors) {
       // signOut/yeni giriş/cross-tab session olayı bu sorgu uçarken olduysa eski
       // faktör yanıtı yeni oturumun pending veya assurance durumunu değiştiremez.
-      if (generation !== authGeneration) throw mfaError("mfa_required");
+      if (generation !== authGeneration) throw failMfaOperation(mfaOperation, current);
+      // Session parmak izine ek olarak marker after-image'i de karşılaştır. Discovery
+      // nonce'u değerleri aynı kalan daha yeni bir factor sonucunu bile geçersiz kılar.
+      if (!mfaStorageMatches(mfaOperation)) throw failMfaOperation(mfaOperation, current);
       var malformed = factors.some(function (factor) {
         return !factor || typeof factor !== "object" || !factor.id ||
           !(factor.factor_type || factor.factorType) || !factor.status;
@@ -544,14 +1356,35 @@
       if (verified.length && !totp.length) throw mfaError("mfa_unsupported");
       var on = totp.length > 0;
       if (on) {
-        try { localStorage.setItem("nexusMfaEnrolled", "1"); } catch (e) { throw mfaStorageFailure(); }
-        if (!setMfaPending(true)) throw mfaStorageFailure();
+        try { localStorage.setItem("nexusMfaEnrolled", "1"); } catch (e) { throw mfaStorageFailure(mfaOperation); }
+        advanceMfa("nexusMfaEnrolled", "1");
+        if (!setMfaPending(true)) throw mfaStorageFailure(mfaOperation);
+        advanceMfa("nexusMfaPending", "1");
       } else {
-        try { localStorage.removeItem("nexusMfaEnrolled"); } catch (e) { throw mfaStorageFailure(); }
-        if (!assureSession(current)) throw mfaStorageFailure();
-        if (!setMfaPending(false) || mfaBlocking()) throw mfaStorageFailure();
+        // Başka bir discovery aynı session için aktifse veya bu operation sırasında
+        // tamamlandıysa boş yanıt barrier'ı kaldıramaz; server işleme sırası bilinemez.
+        if (mfaDiscoveryConflict(discovery)) throw failMfaOperation(mfaOperation, current);
+        try { localStorage.removeItem("nexusMfaEnrolled"); } catch (e) { throw mfaStorageFailure(mfaOperation); }
+        advanceMfa("nexusMfaEnrolled", null);
+        if (!assureSession(current)) throw mfaStorageFailure(mfaOperation);
+        advanceMfa(ASSURANCE_KEY, current.accessToken);
+        if (!setMfaPending(false)) throw mfaStorageFailure(mfaOperation);
+        advanceMfa("nexusMfaPending", null);
+        if (!mfaStorageMatches(mfaOperation)) throw failMfaOperation(mfaOperation, current);
+        if (mfaBlocking()) throw mfaStorageFailure(mfaOperation);
       }
       return on;
+    }, function (error) {
+      // api'nin response-body generation kapısı da dahil her stale factor sonucu
+      // aynı session için pending bariyerini korur; plain rejection fail-open olamaz.
+      if (error && error.code === "mfa_required") throw failMfaOperation(mfaOperation, current);
+      throw error;
+    }).then(function (value) {
+      completeMfaDiscovery(discovery);
+      return value;
+    }, function (error) {
+      completeMfaDiscovery(discovery);
+      throw error;
     });
   }
 
@@ -578,6 +1411,8 @@
     var current = readSession();
     if (!current) return Promise.reject(new Error("bulut oturumu yok"));
     var generation = authGeneration;
+    var operation = captureAuthOperation(current);
+    if (authPointerConflict(operation, current)) return Promise.reject(staleAuthOperation());
     var digits = String(code || "").replace(/\s/g, "");
     var pick = factorId ? Promise.resolve(factorId) : listFactors(current).then(function (factors) {
       var chosen = verifiedTotp(factors)[0] || factors.filter(function (factor) {
@@ -587,13 +1422,13 @@
       return chosen.id;
     });
     return pick.then(function (id) {
-      if (generation !== authGeneration) throw mfaError("mfa_required");
+      if (generation !== authGeneration || !authStorageMatches(operation)) throw staleAuthOperation();
       return api("/auth/v1/factors/" + encodeURIComponent(id) + "/challenge", {
         method: "POST",
         headers: authHeader(current),
         body: "{}",
       }).then(function (challenge) {
-        if (generation !== authGeneration) throw mfaError("mfa_required");
+        if (generation !== authGeneration || !authStorageMatches(operation)) throw staleAuthOperation();
         return api("/auth/v1/factors/" + encodeURIComponent(id) + "/verify", {
           method: "POST",
           headers: authHeader(current),
@@ -601,17 +1436,20 @@
         });
       });
     }).then(function (data) {
-      if (generation !== authGeneration) throw mfaError("mfa_required");
+      if (generation !== authGeneration || !authStorageMatches(operation)) throw staleAuthOperation();
       if (!data || !data.access_token) throw new Error("kod doğrulanamadı");
       var previous = readSession() || current;
       var session = sessionFrom(data, (previous && previous.email) || "");
       if (previous.userId && session.userId !== previous.userId) throw mfaError("mfa_required");
       if (!session.name && previous && previous.name) session.name = previous.name;
       if (!session.avatar && previous && previous.avatar) session.avatar = previous.avatar;
-      if (!writeSession(session)) throw mfaStorageFailure();
-      if (!assureSession(session)) throw mfaStorageFailure();
-      try { localStorage.setItem("nexusMfaEnrolled", "1"); } catch (e) { throw mfaStorageFailure(); }
-      if (!setMfaPending(false) || mfaBlocking()) throw mfaStorageFailure();
+      if (authPointerConflict(operation, session)) throw staleAuthOperation();
+      if (!writeSession(session)) throw mfaStorageFailure(operation);
+      var committed = authAfterWriteOperation(operation, session);
+      if (!authStorageMatches(committed)) throw staleAuthOperation();
+      if (!assureSession(session)) throw mfaStorageFailure(committed);
+      try { localStorage.setItem("nexusMfaEnrolled", "1"); } catch (e) { throw mfaStorageFailure(committed); }
+      if (!setMfaPending(false) || mfaBlocking()) throw mfaStorageFailure(committed);
       return session;
     });
   }
@@ -786,9 +1624,12 @@
         // gösterebilir. Yalnız hâlâ aynı sahip, pointer, hesap ve token çifti duruyorsa
         // revoke et; aksi hâlde yeni session/marker'lara dokunma, eski continuation null kalsın.
         if (ownerUnchanged && sameStoredSession) {
-          if (!writeSession(null)) mfaPendingMemory = true;
-          // Refresh'i kaybeden bulut hesabı yerel moda düşmesin; farklı aktif hesap korunur.
-          if (sameOwner(expectedOwner, activeUser()) && !clearActiveUser()) mfaPendingMemory = true;
+          // stored read'i ile null write arasındaki response-first B state'ini de pin'le.
+          var revocationOperation = captureAuthOperation(stored);
+          var revoked = writeSession(null, false, null, revocationOperation);
+          if (!revoked) mfaPendingMemory = true;
+          // Refresh'i kaybeden bulut hesabı yerel moda düşmesin; guard reddiyse active user da silinmez.
+          if (revoked && sameOwner(expectedOwner, activeUser()) && !clearActiveUser()) mfaPendingMemory = true;
         } else {
           // Revoke atlandıysa bile bu sekmedeki kardeş auth istekleri eski generation'da
           // kalıp yeni session'ı ezmesin. Shared storage/marker'lara burada dokunma.
@@ -871,6 +1712,11 @@
       var ownerMatches = !owner || sameOwner(owner, expected.email) || !!(current && sameOwner(owner, current.email));
       if (!currentMatches || !ownerMatches) return Promise.reject(mfaError("mfa_required"));
     }
+    var operation = captureAuthOperation(current);
+    // Push token ve local cleanup'tan önce de duplicate/read-error gate'i uygula.
+    if (authRevocationConflict(operation) || !authStorageMatches(operation)) {
+      return Promise.reject(staleAuthOperation());
+    }
     var saved = readPushToken(current);
     // Token'ı oturum silinmeden ÖNCE yakala ve temizle: başka hesaba geçince eski
     // token okunamasın. DELETE burada merkezileşti; household callback'i ikinci istek atamasın.
@@ -884,10 +1730,16 @@
         }).catch(function () { /* best-effort: yerel çıkış yine tamamlanır */ });
       } catch (e) { /* çıkışı engellemez */ }
     }
-    if (!writeSession(null)) mfaPendingMemory = true; // silme başarısızsa bu runtime fail-closed kalır
+    var sessionRemoved = writeSession(null, false, null, operation);
+    if (!sessionRemoved) {
+      mfaPendingMemory = true; // silme başarısızsa bu runtime fail-closed kalır
+      // Response-first/comparison conflict ordinary storage failure'dan farklıdır:
+      // korunan replacement varken çıkışı başarı gibi tamamlama.
+      if (authWriteConflict) return Promise.reject(mfaError("mfa_required"));
+    }
     // Bulut oturumu olan kimlik signOut sonrası yerel hesaba dönüşemesin. Oturumu hiç
     // olmayan yerel hesap ise mevcut offline davranışını ve verilerini korur.
-    if (current && current.accessToken && sameOwner(owner, activeUser()) && !clearActiveUser()) {
+    if (sessionRemoved && current && current.accessToken && sameOwner(owner, activeUser()) && !clearActiveUser()) {
       mfaPendingMemory = true;
     }
     rtStop();
@@ -1175,7 +2027,6 @@
   var META_PREFIX = "nexusCloudMeta:";
   // Hesap başına, bu cihazda son senkronun yapıldığı e-posta öneki. E-posta adresi
   // değişip doğrulama bağlantısı onaylanınca yerel durum bu işaretten yeni adrese taşınır.
-  var OWNER_ALIAS_PREFIX = "nexusOwnerAlias:";
   var MAX_VALUE = 600000;
   // Cihaz listesi ayrı tabloda; oturum/şifre/kurtarma bilgileri buluta HİÇ gitmez.
   var STATE_EXCLUDE = {
@@ -1237,19 +2088,43 @@
     try { localStorage.setItem(META_PREFIX + userId, JSON.stringify(meta)); } catch (e) { /* kota dolu: sonraki turda yeniden hesaplanır */ }
   }
 
-  function snapshotState(user) {
+  function stateImageFingerprint(state) {
+    if (!state) return null;
+    return JSON.stringify(Object.keys(state).sort().map(function (key) { return [key, state[key]]; }));
+  }
+
+  function snapshotState(user, strict) {
     var prefix = user + "_";
+    var foldedPrefix = prefix.toLowerCase();
     var out = {};
-    for (var i = 0; i < localStorage.length; i++) {
-      var full = localStorage.key(i);
-      if (!full || full.indexOf(prefix) !== 0) continue;
-      var key = full.slice(prefix.length);
-      if (!key || STATE_EXCLUDE[key] || key.length > 120) continue;
-      var value = localStorage.getItem(full);
-      if (value == null || value.length > MAX_VALUE) continue;
-      out[key] = value;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var full = localStorage.key(i);
+        if (!full || full.length < prefix.length || full.slice(0, prefix.length).toLowerCase() !== foldedPrefix) continue;
+        var key = full.slice(prefix.length);
+        var exactOwner = full.slice(0, prefix.length) === prefix;
+        // Case-variant or `<email>_<key>` remainder with `_` can belong to another
+        // owner. Strict sync aborts before meta/remote mutation; export skips it.
+        if (!exactOwner || !key || key.indexOf("_") !== -1) {
+          if (strict) return null;
+          continue;
+        }
+        if (STATE_EXCLUDE[key]) continue;
+        if (key.length > 120) {
+          if (strict) return null;
+          continue;
+        }
+        var value = localStorage.getItem(full);
+        if (value == null || value.length > MAX_VALUE) {
+          if (strict) return null;
+          continue;
+        }
+        out[key] = value;
+      }
+      return out;
+    } catch (e) {
+      return strict ? null : out;
     }
-    return out;
   }
 
   // Hesap e-postası değişip doğrulama bağlantısı onaylanınca, yerel depodaki
@@ -1258,29 +2133,284 @@
   // sahneleri/ayarları silerdi. Oturum belirteci sunucudan gelmiş ve yeni adresi
   // doğrulamıştır; başka hesabın öneki bu yüzden asla taşınmaz. Eski oturum kaydı
   // da düşer: okuma her seferinde eski belirteci bulup yeniden tazelemesin.
-  function migrateOwner(oldOwner, newOwner) {
-    if (!oldOwner || !newOwner || oldOwner === newOwner) return 0;
-    var from = oldOwner + "_";
-    var to = newOwner + "_";
-    var staleSession = from + SESSION_KEY;
-    var newSession = to + SESSION_KEY;
-    var moved = 0;
-    for (var i = localStorage.length - 1; i >= 0; i--) {
-      var full = localStorage.key(i);
-      if (!full || full.indexOf(from) !== 0 || full === staleSession) continue;
-      var target = to + full.slice(from.length);
-      try {
-        if (safeGet(target) === null) {
-          localStorage.setItem(target, safeGet(full));
-          moved++;
+  function ownerKeyRemainder(key, owner) {
+    var prefix = String(owner || "") + "_";
+    if (!owner || key.length < prefix.length) return null;
+    if (key.slice(0, prefix.length).toLowerCase() !== prefix.toLowerCase()) return null;
+    return key.slice(prefix.length);
+  }
+
+  function ownerMigrationGroup(groups, remainder, create) {
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].remainder === remainder) return groups[i];
+    }
+    if (!create) return null;
+    var group = { remainder: remainder, records: [] };
+    groups.push(group);
+    return group;
+  }
+
+  // Migration planı hiçbir yazma yapmaz. Böylece grant yeni session yazmadan önce de
+  // aynı proof/değer kontrollerini çalıştırabilir; migrateOwner planı yeniden doğrular.
+  function buildOwnerMigrationPlan(oldOwner, newOwner, userId, allowMissingTargetSession) {
+    oldOwner = String(oldOwner || "").trim();
+    newOwner = String(newOwner || "").trim();
+    var empty = { noop: true, records: [], sessionRecords: [], newSessionValue: null };
+    if (!oldOwner || !newOwner) return empty;
+    if (ownerAliasConflict(userId, [oldOwner, newOwner])) return null;
+    // Case-only alias/active spelling, adoptSpelling dışında başarılı noop sayılmaz;
+    // aksi hâlde kaynak anahtarlar atlanıp alias overwrite/remote DELETE oluşabilir.
+    if (oldOwner.toLowerCase() === newOwner.toLowerCase()) return oldOwner === newOwner ? empty : null;
+    var sourceGroups = [];
+    var targetGroups = [];
+    var plan = { noop: false, records: [], sessionRecords: [], newSessionValue: null };
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (!key) continue;
+        var sourceRemainder = ownerKeyRemainder(key, oldOwner);
+        if (sourceRemainder !== null) {
+          // `<email>_<key>` şemasında kalan `_` daha uzun bir owner address olabilir.
+          if (!sourceRemainder || sourceRemainder.indexOf("_") !== -1) return null;
+          ownerMigrationGroup(sourceGroups, sourceRemainder, true).records.push({ key: key, value: null });
         }
-        localStorage.removeItem(full);
-      } catch (e) { /* kota dolu: kalan kayıtlar sonraki senkron turunda taşınır */ }
+        var targetRemainder = ownerKeyRemainder(key, newOwner);
+        if (targetRemainder !== null) {
+          if (!targetRemainder || targetRemainder.indexOf("_") !== -1) return null;
+          ownerMigrationGroup(targetGroups, targetRemainder, true).records.push({ key: key, value: null });
+        }
+      }
+      // Bütün source/target değerlerini commit'ten önce strict oku. safeGet burada
+      // read error'ı absent gibi gösterip mevcut veriyi ezebilir.
+      var groups = [sourceGroups, targetGroups];
+      for (var g = 0; g < groups.length; g++) {
+        for (var j = 0; j < groups[g].length; j++) {
+          var records = groups[g][j].records;
+          for (var r = 0; r < records.length; r++) {
+            records[r].value = localStorage.getItem(records[r].key);
+            if (records[r].value === null) return null;
+          }
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    // Target yalnızca tek ve tam canonical yazımda olabilir. Aksi hâlde snapshot
+    // başka bir case-variant'ı görüp remote DELETE üretebilir.
+    for (var t = 0; t < targetGroups.length; t++) {
+      var targetGroup = targetGroups[t];
+      if (targetGroup.records.length !== 1) return null;
+      if (targetGroup.records[0].key !== newOwner + "_" + targetGroup.remainder) return null;
+      if (targetGroup.remainder === SESSION_KEY) plan.newSessionValue = targetGroup.records[0].value;
+    }
+    for (var s = 0; s < sourceGroups.length; s++) {
+      var sourceGroup = sourceGroups[s];
+      // Aynı remainder'ın birden fazla case-variant'ı belirsizdir; birini seçip
+      // diğerini sessizce silmek yerine fail-closed kal.
+      if (sourceGroup.records.length !== 1) return null;
+      var sourceRecord = sourceGroup.records[0];
+      var targetMatch = ownerMigrationGroup(targetGroups, sourceGroup.remainder, false);
+      if (sourceGroup.remainder === SESSION_KEY) {
+        // Eski token'ı yeni token'ın üzerine yazma. Target session yoksa veri taşıma
+        // da başlamasın; aksi hâlde active owner değişir ve session/data stranding oluşur.
+        if (plan.newSessionValue !== null) plan.sessionRecords.push(sourceRecord);
+        else if (!allowMissingTargetSession) return null;
+        continue;
+      }
+      if (targetMatch) {
+        // Farklı değerleri asla source silerek "çözme"; aynı değer duplicate temizliğidir.
+        if (sourceRecord.value !== targetMatch.records[0].value) return null;
+        plan.records.push({
+          sourceKey: sourceRecord.key,
+          targetKey: null,
+          sourceValue: sourceRecord.value,
+          targetValue: targetMatch.records[0].value,
+        });
+      } else {
+        var targetKey = newOwner + "_" + sourceGroup.remainder;
+        var targetValue;
+        try { targetValue = localStorage.getItem(targetKey); } catch (e) { return null; }
+        if (targetValue !== null) return null;
+        plan.records.push({
+          sourceKey: sourceRecord.key,
+          targetKey: targetKey,
+          sourceValue: sourceRecord.value,
+          targetValue: null,
+        });
+      }
+    }
+    return plan;
+  }
+
+  function ownerMigrationPreflight(oldOwner, newOwner, userId) {
+    // Grant hemen ardından target session'ı yazacak; gerçek migrateOwner yeniden
+    // planlayıp target session yoksa reddeder. Bu istisna yalnızca preflight içindir.
+    return buildOwnerMigrationPlan(oldOwner, newOwner, userId, true) !== null;
+  }
+
+  function commitOwnerMigration(records, sessionRecords, finalKey, finalValue, authJournal) {
+    var journal = [];
+    var moved = 0;
+    function ownAuthWrite(key, before, after) {
+      return journalAuthWrite(authJournal, key, before, after);
     }
     try {
-      if (safeGet(newSession)) localStorage.removeItem(staleSession);
-    } catch (e) { /* özel mod */ }
-    return moved;
+      if (finalKey) {
+        journal.push({
+          finalKey: finalKey,
+          finalOldValue: localStorage.getItem(finalKey),
+          finalWritten: false,
+          finalValue: finalValue,
+          finalAuthRecord: null,
+        });
+      }
+      // Plan ile commit arasındaki response-first yazıları successful path'te de reddet.
+      for (var p = 0; p < records.length; p++) {
+        if (localStorage.getItem(records[p].sourceKey) !== records[p].sourceValue ||
+          (records[p].targetKey !== null && localStorage.getItem(records[p].targetKey) !== records[p].targetValue)) {
+          throw new Error("migration image conflict");
+        }
+      }
+      for (var ps = 0; ps < sessionRecords.length; ps++) {
+        if (localStorage.getItem(sessionRecords[ps].key) !== sessionRecords[ps].value) {
+          throw new Error("migration session image conflict");
+        }
+      }
+      for (var i = 0; i < records.length; i++) {
+        var record = records[i];
+        var entry = {
+          sourceKey: record.sourceKey,
+          sourceValue: record.sourceValue,
+          targetKey: record.targetKey,
+          targetValue: record.targetValue,
+          targetWritten: false,
+          sourceRemoved: false,
+          targetAuthRecord: null,
+          sourceAuthRecord: null,
+        };
+        journal.push(entry);
+        // Her yazma/silme öncesi plan image'ini yeniden kanıtla; başarılı commit de
+        // response-first target/source değerini ezemesin.
+        if (localStorage.getItem(record.sourceKey) !== record.sourceValue ||
+          (record.targetKey !== null && localStorage.getItem(record.targetKey) !== record.targetValue)) {
+          throw new Error("migration image conflict");
+        }
+        if (record.targetKey !== null && record.targetValue === null) {
+          // Flag'i yazmadan önce kur: hata sonrası yazım belirsizse de rollback denesin.
+          entry.targetWritten = true;
+          entry.targetAuthRecord = ownAuthWrite(record.targetKey, record.targetValue, record.sourceValue);
+          localStorage.setItem(record.targetKey, record.sourceValue);
+          if (localStorage.getItem(record.targetKey) !== record.sourceValue) {
+            throw new Error("migration target response conflict");
+          }
+          moved++;
+        }
+        if (localStorage.getItem(record.sourceKey) !== record.sourceValue ||
+          (record.targetKey !== null && localStorage.getItem(record.targetKey) !==
+            (entry.targetWritten ? record.sourceValue : record.targetValue))) {
+          throw new Error("migration source image conflict");
+        }
+        entry.sourceRemoved = true;
+        entry.sourceAuthRecord = ownAuthWrite(record.sourceKey, record.sourceValue, null);
+        localStorage.removeItem(record.sourceKey);
+        if (localStorage.getItem(record.sourceKey) !== null) {
+          throw new Error("migration source response conflict");
+        }
+      }
+      for (var j = 0; j < sessionRecords.length; j++) {
+        var sessionRecord = sessionRecords[j];
+        var sessionEntry = {
+          sourceKey: sessionRecord.key,
+          sourceValue: sessionRecord.value,
+          targetKey: null,
+          targetValue: null,
+          targetWritten: false,
+          sourceRemoved: true,
+          sourceAuthRecord: null,
+        };
+        journal.push(sessionEntry);
+        if (localStorage.getItem(sessionRecord.key) !== sessionRecord.value) {
+          throw new Error("migration session image conflict");
+        }
+        sessionEntry.sourceAuthRecord = ownAuthWrite(sessionRecord.key, sessionRecord.value, null);
+        localStorage.removeItem(sessionRecord.key);
+        if (localStorage.getItem(sessionRecord.key) !== null) {
+          throw new Error("migration session response conflict");
+        }
+      }
+      if (finalKey && journal[0].finalOldValue !== finalValue) {
+        if (localStorage.getItem(finalKey) !== journal[0].finalOldValue) {
+          throw new Error("migration final image conflict");
+        }
+        journal[0].finalWritten = true;
+        journal[0].finalAuthRecord = ownAuthWrite(finalKey, journal[0].finalOldValue, finalValue);
+        localStorage.setItem(finalKey, finalValue);
+        if (localStorage.getItem(finalKey) !== finalValue) {
+          throw new Error("migration final response conflict");
+        }
+      }
+      return moved;
+    } catch (e) {
+      // Her auth kaydı kendi iç rollback adımı başarılıysa veya response-first conflict
+      // korunuyorsa handled olur. Restore yazısı throw ederse handled kurulmaz; outer pass
+      // transient hatayı bir kez retry edebilir, başarılı restore sonrası yeni delete'i ezemez.
+      var conflict = false;
+      for (var k = journal.length - 1; k >= 0; k--) {
+        var item = journal[k];
+        try {
+          if (item.finalKey) {
+            if (item.finalWritten) {
+              var finalCurrent = localStorage.getItem(item.finalKey);
+              if (finalCurrent === item.finalValue) {
+                if (item.finalOldValue === null) localStorage.removeItem(item.finalKey);
+                else if (finalCurrent !== item.finalOldValue) localStorage.setItem(item.finalKey, item.finalOldValue);
+              } else if (finalCurrent !== item.finalOldValue) {
+                conflict = true;
+              }
+              // before image zaten current ise de outer'ın daha sonraki yeni delete'i
+              // geri almasını engellemek için bu kayıt iç pass'te kapatılır.
+              if (item.finalAuthRecord) item.finalAuthRecord.handled = true;
+            }
+            continue;
+          }
+          if (item.sourceRemoved) {
+            var sourceCurrent = localStorage.getItem(item.sourceKey);
+            if (sourceCurrent === null) {
+              localStorage.setItem(item.sourceKey, item.sourceValue);
+            } else if (sourceCurrent !== item.sourceValue) {
+              conflict = true;
+            }
+            if (item.sourceAuthRecord) item.sourceAuthRecord.handled = true;
+          }
+          if (item.targetWritten) {
+            var targetCurrent = localStorage.getItem(item.targetKey);
+            if (targetCurrent === item.sourceValue) {
+              if (item.targetValue === null) localStorage.removeItem(item.targetKey);
+              else if (targetCurrent !== item.targetValue) localStorage.setItem(item.targetKey, item.targetValue);
+            } else if (targetCurrent !== item.targetValue) {
+              conflict = true;
+            }
+            if (item.targetAuthRecord) item.targetAuthRecord.handled = true;
+          }
+        } catch (ignored) {
+          // Hata alan kaydın handled ataması yapılmadı; outer retry hâlâ mümkün.
+          conflict = true;
+        }
+      }
+      // Rollback yazımı da başarısız olabilir; atomic localStorage vaadi yok. Her
+      // durumda shared bariyer kurulur, çağıran asla başarı raporlamaz.
+      authBarrier(true);
+      return -1;
+    }
+  }
+
+  function migrateOwner(oldOwner, newOwner, userId, journal) {
+    var plan = buildOwnerMigrationPlan(oldOwner, newOwner, userId);
+    if (!plan) return -1;
+    if (plan.noop) return 0;
+    // Active-owner write de aynı journal'ın parçası; ayrı bir final write stranding
+    // ve fresh-runtime false-success üretmesin.
+    return commitOwnerMigration(plan.records, plan.sessionRecords, "nexusCurrentUser", newOwner, journal);
   }
 
   function chunk(list, size) {
@@ -1311,13 +2441,29 @@
       var fresh = canonicalOwner(current.email || "");
       var activeCanonical = canonicalOwner(user);
       var alias = "";
-      try { alias = String(safeGet(OWNER_ALIAS_PREFIX + current.userId) || ""); } catch (e) {}
+      try { alias = String(localStorage.getItem(OWNER_ALIAS_PREFIX + current.userId) || ""); } catch (e) {
+        throw mfaError("mfa_required");
+      }
+      // Taşımadan önce kaynak ve hedefteki bütün alias'ları strict oku. Session kaydı
+      // olmayan başka hesabın verisi bu kontrol olmadan yeni öneke karışabilirdi.
+      if (ownerAliasConflict(current.userId, [activeCanonical, fresh, alias])) {
+        throw mfaError("mfa_required");
+      }
+      var ownerChanged = false;
       if (fresh && fresh !== activeCanonical) {
-        migrateOwner(activeCanonical, fresh);
-        try { localStorage.setItem("nexusCurrentUser", current.email); } catch (e) { /* özel mod */ }
-        user = fresh;
+        if (migrateOwner(activeCanonical, fresh, current.userId) < 0) throw mfaError("mfa_required");
+        ownerChanged = true;
       } else if (fresh && alias && alias !== fresh) {
-        migrateOwner(alias, fresh);
+        if (migrateOwner(alias, fresh, current.userId) < 0) throw mfaError("mfa_required");
+        ownerChanged = true;
+      }
+      // Migration olmayan raw/canonical ayrılığı snapshot'ı yanlış prefix'e götürür;
+      // remote DELETE üretmek yerine hiçbir yazma/REST olmadan fail-closed kal.
+      if (!ownerChanged && fresh && user !== fresh) throw mfaError("mfa_required");
+      if (ownerChanged) {
+        // migrateOwner active-owner write'i aynı journal içinde tamamladı; ayrı bir
+        // final write burada stranding/false-success penceresi açmasın.
+        user = fresh;
       }
       // Owner migration'dan sonra kontrol et: doğrulanmış e-posta değişiminde active
       // owner ve session pointer artık aynı kayıtı gösterir; eski token ile karşılaştırma yapma.
@@ -1325,9 +2471,42 @@
       var headers = { Authorization: "Bearer " + current.accessToken };
       return api("/rest/v1/nexus_user_state?select=key,value,updated_at&user_id=eq." + encodeURIComponent(current.userId) + "&limit=5000", { headers: headers }).then(function (rows) {
         if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
-        try { localStorage.setItem(OWNER_ALIAS_PREFIX + current.userId, canonicalOwner(user)); } catch (e) { /* özel mod */ }
+        var local = snapshotState(user, true);
+        if (!local) {
+          authBarrier(true);
+          throw mfaError("mfa_required");
+        }
         var prefix = user + "_";
-        var local = snapshotState(user);
+        var mutationFingerprint = stateImageFingerprint(local);
+        function assertMutationImage() {
+          var latest = snapshotState(user, true);
+          if (!latest || stateImageFingerprint(latest) !== mutationFingerprint) {
+            authBarrier(true);
+            throw mfaError("mfa_required");
+          }
+        }
+        function writeLocalImage(key, value) {
+          assertMutationImage();
+          localStorage.setItem(prefix + key, value);
+          var latest = snapshotState(user, true);
+          if (!latest || latest[key] !== value) {
+            authBarrier(true);
+            throw mfaError("mfa_required");
+          }
+          mutationFingerprint = stateImageFingerprint(latest);
+        }
+        function removeLocalImage(key) {
+          assertMutationImage();
+          localStorage.removeItem(prefix + key);
+          var latest = snapshotState(user, true);
+          if (!latest || latest[key] !== undefined) {
+            authBarrier(true);
+            throw mfaError("mfa_required");
+          }
+          mutationFingerprint = stateImageFingerprint(latest);
+        }
+        // Alias ancak snapshot'ın aynı owner image'ini kanıtlamasından sonra yazılır.
+        try { localStorage.setItem(OWNER_ALIAS_PREFIX + current.userId, canonicalOwner(user)); } catch (e) { /* özel mod */ }
         var meta = loadMeta(current.userId);
         var remote = {};
         var excludedRemote = {};
@@ -1349,7 +2528,7 @@
           var lv = local[key];
           if (lv === undefined) {
             if (m) { deletes.push(key); return; } // daha önce senkrondu, yerelde silindi
-            localStorage.setItem(prefix + key, r.value); // yeni cihaz / geri yükleme
+            writeLocalImage(key, r.value); // yeni cihaz / geri yükleme
             meta[key] = { h: hashOf(r.value), t: r.updated_at };
             pulledKeys.push(key);
             return;
@@ -1362,7 +2541,7 @@
           else if (localChanged && remoteChanged) takeRemote = Date.parse(r.updated_at) > Date.parse((m && m.c) || nowIso);
           else takeRemote = remoteChanged && !localChanged;
           if (takeRemote) {
-            localStorage.setItem(prefix + key, r.value);
+            writeLocalImage(key, r.value);
             meta[key] = { h: hashOf(r.value), t: r.updated_at };
             pulledKeys.push(key);
           } else {
@@ -1375,7 +2554,7 @@
           var m = meta[key];
           if (m && hashOf(local[key]) === m.h) {
             // uzaktan silinmiş ve yerelde değişmemiş: bu cihazdan da kaldır
-            localStorage.removeItem(prefix + key);
+            removeLocalImage(key);
             delete meta[key];
             removedKeys.push(key);
             return;
@@ -1383,11 +2562,30 @@
           upserts.push(key);
         });
 
+        // Local mutation'lar bittikten sonra remote işlerin bağlı olduğu exact image'i
+        // dondur. Snapshot'tan DELETE/POST'a kadar oluşan her varyant fail-closed olur.
+        var syncImage = snapshotState(user, true);
+        var syncImageFingerprint = stateImageFingerprint(syncImage);
+        if (!syncImage || syncImageFingerprint === null || syncImageFingerprint !== mutationFingerprint) {
+          // Guarded local write yoksa bile meta okuması sırasında eklenen bir key
+          // baseline'a absorbed edilip remote DELETE planını meşrulaştıramasın.
+          authBarrier(true);
+          throw mfaError("mfa_required");
+        }
+        function assertSyncImage() {
+          var latest = snapshotState(user, true);
+          if (!latest || stateImageFingerprint(latest) !== syncImageFingerprint) {
+            authBarrier(true);
+            throw mfaError("mfa_required");
+          }
+        }
+
         var work = Promise.resolve();
         if (deletes.length) {
           chunk(deletes, 50).forEach(function (part) {
             var list = part.map(function (k) { return '"' + k.replace(/"/g, "") + '"'; }).join(",");
             work = work.then(function () {
+              assertSyncImage();
               return api("/rest/v1/nexus_user_state?user_id=eq." + encodeURIComponent(current.userId) + "&key=in.(" + encodeURIComponent(list) + ")", { method: "DELETE", headers: headers });
             });
           });
@@ -1402,6 +2600,7 @@
               return { user_id: current.userId, key: k, value: local[k], updated_at: nowIso };
             });
             work = work.then(function () {
+              assertSyncImage();
               return api("/rest/v1/nexus_user_state", {
                 method: "POST",
                 headers: Object.assign({}, headers, { Prefer: "resolution=merge-duplicates" }),
@@ -1415,6 +2614,7 @@
         }
         return work.then(function () {
           if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
+          assertSyncImage();
           // Yerelde değişip henüz gönderilemeyenlerin değişim zamanını ilk görüldüğü an olarak tut.
           Object.keys(local).forEach(function (k) {
             if (meta[k] && hashOf(local[k]) !== meta[k].h && !meta[k].c) meta[k].c = nowIso;
@@ -1492,11 +2692,18 @@
         rtStop();
         return;
       }
-      if (event.key === ASSURANCE_KEY) {
+      if (event.key === MFA_DISCOVERY_KEY || event.key.indexOf(MFA_DISCOVERY_OP_PREFIX) === 0) {
+        authGeneration++;
+        rtStop();
+        return;
+      }
+      if (event.key === ASSURANCE_KEY || event.key === "nexusMfaPending" ||
+        event.key === "nexusMfaEnrolled" || event.key === "nexusSessionAal") {
+        // Marker-only factor sonucu da uçan eski auth continuation'ını geçersiz kılmalı.
+        authGeneration++;
         if (mfaBlocking()) rtStop();
         return;
       }
-      if (event.key === "nexusMfaPending" && mfaBlocking()) rtStop();
     });
   }
 
@@ -2073,6 +3280,7 @@
     var refresh = p.get("refresh_token") || "";
     var expires = parseInt(p.get("expires_in") || "3600", 10);
     var generation = authGeneration;
+    var operation = captureAuthOperation(readSession());
     if (!explicitHash && typeof history !== "undefined" && history.replaceState) {
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -2089,9 +3297,42 @@
         avatar: avatar,
       };
       if (generation !== authGeneration) throw mfaError("mfa_required");
-      // Oturum, kullanıcının kendi anahtar önekiyle yazılsın diye önce aktif kullanıcı ayarlanır.
-      if (user.email) localStorage.setItem("nexusCurrentUser", user.email);
-      if (!writeSession(s)) throw mfaStorageFailure();
+      // nexusCurrentUser tek başına storage event generation artırmaz; before-image
+      // response-first hesap değişimini ve aynı kullanıcının token rotasyonunu da yakalar.
+      if (authPointerConflict(operation, s, true)) throw staleAuthOperation();
+      if (!authStorageMatches(operation)) throw staleAuthOperation();
+      // Yalnız bu OAuth operasyonunun gerçekten yazmayı denediği kayıtlar journal'a girer.
+      // Full-storage diff rollback'i response-first başka hesap verisini silebilirdi.
+      var oauthJournal = { records: [] };
+      var oauthMarkerBefore = mfaMarkerFingerprint();
+      var oauthPendingBefore = mfaPendingMemory;
+      if (!writeSession(s, true, oauthJournal)) {
+        rollbackAuthJournal(oauthJournal);
+        restoreMfaMarkerImage(oauthMarkerBefore, oauthPendingBefore);
+        authPreserveSession = true;
+        authBarrier(true);
+        throw mfaError("mfa_required");
+      }
+      var committed = authAfterWriteOperation(operation, s, user.email || operation.owner);
+      var oauthFinalState = { conflict: false, failed: false };
+      var oauthFinalOwner = user.email ? canonicalOwner(user.email) : undefined;
+      try {
+        if (oauthFinalOwner !== undefined) {
+          var finalBefore = localStorage.getItem("nexusCurrentUser");
+          if (!writeStorageImage("nexusCurrentUser", oauthFinalOwner, finalBefore, oauthFinalState, oauthJournal)) {
+            throw new Error("oauth final image conflict");
+          }
+        }
+        if (!authStorageMatches(committed)) throw new Error("oauth committed image conflict");
+      } catch (e) {
+        // Her journal kaydının after image'i hâlâ current ise before'a döner; farklı
+        // response-first değer korunur. İlgisiz storage anahtarları journal'da yoktur.
+        rollbackAuthJournal(oauthJournal);
+        restoreMfaMarkerImage(oauthMarkerBefore, oauthPendingBefore);
+        authPreserveSession = true;
+        authBarrier(true);
+        throw mfaError("mfa_required");
+      }
       if (avatar && typeof nexusGetItem === "function" && typeof nexusSetItem === "function") {
         try {
           if (!nexusGetItem("nexusGoogleAvatar")) nexusSetItem("nexusGoogleAvatar", avatar);
@@ -2260,7 +3501,8 @@
     if (sameActive) {
       remove("nexusCurrentUser");
       remove(OWNER_POINTER);
-      remove(SESSION_KEY);
+      if (legacySessionConflict(current, current)) ok = false;
+      else remove(SESSION_KEY);
       remove(ASSURANCE_KEY);
       remove("nexusMfaPending");
       remove("nexusMfaEnrolled");

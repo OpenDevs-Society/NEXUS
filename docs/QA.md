@@ -1293,6 +1293,45 @@ switch the old dead owner key can remain orphaned rather than risking deletion o
 session. Direct asynchronous `revokeUnverifiedSession` callers still need independent response-first
 tests; the broader race class is not claimed closed by this slice.
 
+## Owned auth rollback and stale-write qualification (2026-12-28)
+
+- Session, owner-migration, OAuth and grant writes now use operation-owned auth journals with exact
+  before/after images. Rollback touches only records owned by the failed operation, preserves
+  response-first values and reports conflicts instead of deleting unrelated account data. Migration
+  records are marked handled individually: a successful internal restore is not rolled back twice,
+  while a failed restore remains eligible for one outer retry. Byte-identical no-op writes are
+  journaled as completed, so they cannot bypass the fresh-runtime MFA barrier through legacy
+  revocation; the legacy initial-write failure path remains covered.
+- Null revocation accepts the captured expected operation, owner migration revalidates source,
+  target and final images, and `syncState` revalidates its strict local fingerprint before remote
+  DELETE, POST and final metadata writes. Exact-key additions cannot be absorbed into a DELETE
+  baseline. Identity-less records no longer compare as the same account, and ambiguous or invalid
+  owner snapshots are rejected before mutation.
+- Regression evidence includes response-first cross-account writes, pointer-write and final-proof
+  failures, duplicate rollback, transient restore failure, no-op candidate writes, stale exact-key
+  snapshots and remote DELETE revalidation. The final auth file passed **190/190**. Independent
+  final review turn 28 and migration review turn 8 both reported **CLEAN — all scoped checks pass
+  in the current code** for the newest per-record handled/retry design.
+- Final gates: focused five-file run **236/236 passed**; isolated QA **39/39 passed**; full isolated
+  suite **174 files / 3,121 tests passed in 86.40 s**, exit 0. `pnpm typecheck`,
+  `pnpm format:check` and `git diff --check` passed.
+- Guarded build `revoke-final`: **923/923 files / 0 differences**; all three protected restores
+  matched. Root `public/` stayed **61/61 / 0 differences** after build and smoke; all five user-file
+  and three `www/public` protected hashes stayed unchanged. Smoke passed with **0 informational
+  notes**. SHELL: **144 files / 3,115,056 bytes / 30,672 bytes headroom / 0 missing**, all stamps
+  `nexus-shell-c39b7fca6893`.
+
+Limits: these are mocked DOM/storage tests, not real browser cross-tab task-scheduling or
+hosted/cross-device qualification. localStorage provides no atomic compare-and-set or
+compare-and-delete; a noncooperating writer inside one individual storage call remains a residual
+TOCTOU limit, and response-first uncertainty inside that call cannot always be detected after the
+intended value overwrites it. Rollback is best-effort and rollback writes can fail. Requests already
+issued cannot be recalled, and a post-response local barrier cannot undo a remote DELETE. Fail-closed
+behavior can require a legitimate retry, including in a fresh runtime. Discovery retention/TTL and
+suspended-process assumptions remain; discovery records are not OAuth state. Provider-OAuth
+state/login-CSRF binding and hosted email-bearer confirmation remain open work, not claimed as
+qualified by this slice.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
