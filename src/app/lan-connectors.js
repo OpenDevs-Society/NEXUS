@@ -4294,7 +4294,30 @@
     }
     return /(?:E(?:CONNREFUSED|CONNRESET|CONNABORTED|NOTFOUND|HOSTUNREACH|HOSTDOWN|NETUNREACH|NETDOWN|NETRESET|TIMEDOUT|AI_AGAIN|PIPE)|UND_ERR_CONNECT_TIMEOUT|fetch failed|failed to fetch|network error|network request failed|network connection|network is unreachable|network unavailable|network lost|network socket disconnected|timeout|timed out|zaman aşımı|ulaşılamadı|ulaşılamıyor|bağlantı (?:kurulamadı|reddedildi|koptu|kapandı|kaybedildi)|connection (?:refused|reset|closed|failed|lost|timeout)|socket (?:closed|error|hang up)|host unreachable)/i.test(message);
   }
-  function withRemote(device, run) {
+  // Yazma komutunda "transport hatası" tek başına tekrar kanıtı değildir: yanıt kaybolduysa cihaz
+  // komutu uygulamış olabilir. Bilinen belirsiz sonuç her zaman kazanır; remoteWriteSafe yalnızca
+  // bunun dışında kalan hatayı request'in hiç gönderilmediği kesin pre-send hatası olarak sınıflar.
+  function definiteWriteTransportFailure(err) {
+    if (!err || err.remoteTransport === false) return false;
+    if (typeof err.status === "number" && err.status >= 100 && err.status <= 599) return false;
+    if (err.name === "SyntaxError" || err.name === "AbortError" || err.name === "TimeoutError") return false;
+    var code = String(err.code || "").toUpperCase();
+    if (/^(?:E(?:CONNRESET|CONNABORTED|TIMEDOUT|PIPE|NETRESET)|UND_ERR_(?:CONNECT_TIMEOUT|SOCKET)|TIMEOUT|CONNECTION_CLOSED|CONNECTION_RESET)$/.test(code)) return false;
+    var message = String(err.message || "");
+    if (/(?:timeout|timed out|zaman aşımı|connection (?:reset|closed|lost|timeout)|socket (?:closed|hang up)|fetch failed|failed to fetch|network error|network request failed)/i.test(message)) return false;
+    if (err.remoteWriteSafe === true) return true;
+    if (/^(?:ECONNREFUSED|ENOTFOUND|EHOSTUNREACH|EHOSTDOWN|ENETUNREACH|ENETDOWN|EAI_AGAIN)$/.test(code)) return true;
+    return /(?:connection refused|bağlantı reddedildi|host unreachable|host not found|network is unreachable|network unavailable|name or service not known|nodename nor servname)/i.test(message);
+  }
+  function uncertainWriteError(cause) {
+    var err = new Error("Yazma komutunun cihazda uygulanıp uygulanmadığı belirsiz. Belirsiz hata sonrası otomatik tekrar yapılmadı; cihaz durumunu kontrol edip gerekirse elle tekrar deneyin.");
+    err.name = "WriteUncertainError";
+    err.code = "WRITE_UNCERTAIN";
+    err.cause = cause;
+    return err;
+  }
+
+  function withRemote(device, run, write) {
     migrateRecordSecrets();
     device = withSecrets(device);
     return Promise.resolve()
@@ -4302,14 +4325,20 @@
         return run(device);
       })
       .catch(function (err) {
+        var definite = write && definiteWriteTransportFailure(err);
+        if (!isTransportFailure(err) && !definite) throw err;
+        if (write && !definite) throw uncertainWriteError(err);
         var r = device && device.host ? remoteMap()[device.host] : null;
-        if (!r || r === device.host || !isTransportFailure(err)) throw err;
+        if (!r || r === device.host) throw err;
         return Promise.resolve()
           .then(function () {
             return run(Object.assign({}, device, { host: r }));
           })
-          .catch(function () {
-            throw err;
+          .catch(function (remoteErr) {
+            if (!write) throw err;
+            if (isTransportFailure(remoteErr) && !definiteWriteTransportFailure(remoteErr))
+              throw uncertainWriteError(remoteErr);
+            throw remoteErr;
           });
       });
   }
@@ -4396,7 +4425,7 @@
           }
           return res;
         });
-      });
+      }, true);
     },
     remoteHosts: { get: remoteMap, set: setRemoteHost, normalize: normalizeRemoteHost },
   };

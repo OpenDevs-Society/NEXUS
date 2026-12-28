@@ -1423,6 +1423,38 @@ translation review remain external blockers. localStorage has no atomic cross-pr
 compare-and-delete, rollback writes can fail, and fail-closed behavior can require a legitimate
 retry. No fleet-wide flawless claim is made by this slice.
 
+## Backup credential and ambiguous LAN write qualification (2026-12-28)
+
+- Backup import and export now normalize camelCase credential keys and cover the actual connector
+  inventory, including ONVIF/Tapo/MQTT/Hue/Tuya fields, `haToken`, local/API tokens and secret
+  wrappers. Public device metadata such as `tuyaId`, `tuyaVersion`, `tuyaMap`, `productKey`,
+  `userId`, `userMetadata`, `snapshotUri` and `brightnessMax` is preserved. URL-like device fields
+  also remove userinfo, sensitive query parameters and fragments while retaining safe parameters.
+  An unparseable URL value is omitted fail-closed instead of being copied verbatim; this intentionally
+  drops legacy junk under URL-like keys as well, while valid URLs and array entries survive.
+- LAN writes no longer repeat a non-idempotent command after an ambiguous outcome. Only a proven
+  pre-send failure can use remote fallback; timeout, abort, reset/closed and unproven transport
+  errors return `WRITE_UNCERTAIN` with the original cause. An ambiguous remote result is not hidden
+  under the local error, and remote HTTP/definite errors are surfaced honestly. `remoteWriteSafe`
+  cannot override a known ambiguous result. Salt-okunur read fallback and definite pre-send write
+  fallback remain intact.
+- The credential-key, credential-URL, malformed-URL and local/remote write-timeout regressions were
+  proven red before their fixes. Independent backup and write reviews subsequently reported no
+  HIGH/MEDIUM findings and verified each reported LOW as closed. An external adapter that falsely
+  attaches `remoteWriteSafe` to a contradictory error remains an explicit trust boundary; no in-repo
+  adapter sets that flag.
+- Final local evidence: six affected test files **270/270**; full isolated suite **176 files / 3,178
+  tests in 37.57 s**, exit 0; mobile Chromium E2E **13/13**. `pnpm typecheck`, `pnpm format:check`
+  and `git diff --check` passed. Guarded verification exited 0: build **923/923 files /
+  differenceCount 0**; root `public/` **61/61 / differenceCount 0** after build and smoke; all eight
+  protected hashes `True`; smoke **0 informational notes**. SHELL: **144 files / 3,117,270 bytes /
+  28,458 bytes headroom / 0 missing**, stamp `nexus-shell-4ff5dd17c002`.
+
+Limits: these are mocked storage/HTTP/browser regressions, not real-camera, LAN-device or VPN
+qualification. Secret detection covers the actual connector credential shapes and URL credentials;
+arbitrary user-authored free text is not inferred to be a secret. Real hardware and external hosted
+qualification remain open, and no fleet-wide flawless claim is made by this slice.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

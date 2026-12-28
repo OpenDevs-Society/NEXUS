@@ -3683,18 +3683,72 @@
   // sonra bu cihazlar için sır yeniden girilir (ekran bunu söyler, başarı sahte gösterilmez).
   var BACKUP_APP = "nexus-backup";
   var BACKUP_VERSION = 1;
-  var SECRETISH = /(secret|token|passw|apikey|api_key|localkey|local_key|username|credential)/i;
+  var SECRETISH = /(secret|token|passw|api_?key|local_?key|user_?name|credential|auth_?key|access_?key|private_?key|tuya_?key|(?:^|_)(?:user|pass)$)/i;
 
-  function stripSecrets(value) {
-    if (Array.isArray(value)) return value.map(stripSecrets);
+  function normalizedKey(key) {
+    return String(key).replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+  }
+
+  function secretKey(key) {
+    return SECRETISH.test(normalizedKey(key));
+  }
+
+  var SECRET_URL_KEY = /^(auth|authorization|jwt|pin|pwd|passcode|passphrase|session|sessionid|session_id|sig|signature|ticket)$/i;
+  function secretUrlKey(key) {
+    var normalized = normalizedKey(key);
+    return SECRETISH.test(normalized) || SECRET_URL_KEY.test(normalized) ||
+      /(?:^|_)(?:key|pass|password|passwd|pwd|token|secret)$/.test(normalized);
+  }
+
+  function urlKey(key) {
+    return /(?:^|_)(?:url|uri|host|endpoint)s?$/.test(normalizedKey(key));
+  }
+
+  function stripUrlSecrets(value) {
+    if (typeof value !== "string" || !value.trim()) return value;
+    var candidate = value.trim();
+    if (/^\/\//.test(candidate)) candidate = "http:" + candidate;
+    else if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(candidate)) candidate = "http://" + candidate;
+    var url;
+    try { url = new URL(candidate); } catch (e) { return undefined; }
+    var changed = false;
+    if (url.username || url.password) {
+      url.username = "";
+      url.password = "";
+      changed = true;
+    }
+    var sensitive = [];
+    url.searchParams.forEach(function (_, key) {
+      if (secretUrlKey(key) && sensitive.indexOf(key) === -1) sensitive.push(key);
+    });
+    sensitive.forEach(function (key) {
+      url.searchParams.delete(key);
+      changed = true;
+    });
+    // Fragment HTTP isteğine gitmez; kamera URL'lerinde belirteç taşıyabilen bu bölümü yedekte tutma.
+    if (url.hash) { url.hash = ""; changed = true; }
+    return changed ? url.href : value;
+  }
+
+  function stripSecrets(value, parentKey) {
+    if (Array.isArray(value)) {
+      var items = [];
+      value.forEach(function (item) {
+        var clean = stripSecrets(item, parentKey);
+        if (clean !== undefined) items.push(clean);
+      });
+      return items;
+    }
     if (value && typeof value === "object") {
       var out = {};
       Object.keys(value).forEach(function (k) {
-        if (!SECRETISH.test(k)) out[k] = stripSecrets(value[k]);
+        if (secretKey(k)) return;
+        var clean = stripSecrets(value[k], k);
+        if (clean !== undefined) out[k] = clean;
       });
       return out;
     }
-    return value;
+    return parentKey && urlKey(parentKey) ? stripUrlSecrets(value) : value;
   }
 
   function readDeviceList(user) {

@@ -3704,6 +3704,277 @@ describe("Supabase kimlik doğrulama akışı", () => {
       ).toMatchObject({ ok: false, code: "mfa_required" });
     });
 
+    it("backup import strips real connector credentials but preserves non-secret device metadata", () => {
+      const env = load({ config: null, user: "a@b.co" });
+      const imported = env.cloud.importBackup({
+        app: "nexus-backup",
+        version: 1,
+        keys: {},
+        devices: [
+          {
+            name: "Camera",
+            host: "http://192.168.1.50",
+            protocol: "onvif",
+            onvifUser: "onvif-user-secret",
+            onvifPass: "onvif-pass-secret",
+            tapoUser: "tapo-user-secret",
+            tapoPass: "tapo-pass-secret",
+            mqttUser: "mqtt-user-secret",
+            mqttPass: "mqtt-pass-secret",
+            hueUser: "hue-user-secret",
+            tuyaKey: "tuya-key-secret",
+            haToken: "ha-token-secret",
+            localKey: "local-key-secret",
+            apiToken: "api-token-secret",
+            secret: { onvifUser: "wrapper-user-secret", onvifPass: "wrapper-pass-secret" },
+            lanSecret: {
+              mqttUser: "wrapper-mqtt-user-secret",
+              mqttPass: "wrapper-mqtt-pass-secret",
+            },
+            tuyaId: "public-device-id",
+            tuyaVersion: "3.4",
+            tuyaMap: { switch: "1" },
+            productKey: "public-product-key",
+            userId: "public-user-id",
+            userMetadata: { full_name: "Camera" },
+            options: {
+              snapshotUri: "http://192.168.1.50/snapshot.jpg",
+              onvifUser: "nested-user-secret",
+              onvifPass: "nested-pass-secret",
+              account: { username: "account-user-secret", password: "account-pass-secret" },
+              brightnessMax: 255,
+            },
+          },
+        ],
+      });
+
+      expect(imported).toMatchObject({ ok: true, devices: 1 });
+      const stored = JSON.parse(env.storage.getItem("a@b.co_nexusPairedDevices") || "[]")[0];
+      expect(stored).toMatchObject({
+        name: "Camera",
+        host: "http://192.168.1.50",
+        protocol: "onvif",
+        tuyaId: "public-device-id",
+        tuyaVersion: "3.4",
+        tuyaMap: { switch: "1" },
+        productKey: "public-product-key",
+        userId: "public-user-id",
+        userMetadata: { full_name: "Camera" },
+        options: {
+          snapshotUri: "http://192.168.1.50/snapshot.jpg",
+          brightnessMax: 255,
+        },
+      });
+      const serialized = JSON.stringify(stored);
+      for (const key of [
+        "onvifUser",
+        "onvifPass",
+        "tapoUser",
+        "tapoPass",
+        "mqttUser",
+        "mqttPass",
+        "hueUser",
+        "tuyaKey",
+        "haToken",
+        "localKey",
+        "apiToken",
+        "secret",
+        "lanSecret",
+        "username",
+        "password",
+      ]) {
+        expect(serialized).not.toContain(`"${key}"`);
+      }
+      for (const secret of [
+        "onvif-user-secret",
+        "onvif-pass-secret",
+        "tapo-user-secret",
+        "tapo-pass-secret",
+        "mqtt-user-secret",
+        "mqtt-pass-secret",
+        "hue-user-secret",
+        "tuya-key-secret",
+        "ha-token-secret",
+        "local-key-secret",
+        "api-token-secret",
+        "wrapper-user-secret",
+        "wrapper-pass-secret",
+        "wrapper-mqtt-user-secret",
+        "wrapper-mqtt-pass-secret",
+        "account-user-secret",
+        "account-pass-secret",
+        "nested-user-secret",
+        "nested-pass-secret",
+      ]) {
+        expect(serialized).not.toContain(secret);
+      }
+    });
+
+    it("backup export strips credentials from legacy device records", () => {
+      const env = load({ config: null, user: "a@b.co" });
+      env.storage.setItem(
+        "a@b.co_nexusPairedDevices",
+        JSON.stringify([
+          {
+            name: "Legacy camera",
+            host: "http://legacy-url-user:legacy-url-pass@192.168.1.60/onvif/device_service",
+            protocol: "onvif",
+            onvifUser: "legacy-user-secret",
+            onvifPass: "legacy-pass-secret",
+            tapoUser: "legacy-tapo-user",
+            tapoPass: "legacy-tapo-pass",
+            mqttUser: "legacy-mqtt-user",
+            mqttPass: "legacy-mqtt-pass",
+            hueUser: "legacy-hue-user",
+            tuyaKey: "legacy-tuya-key",
+            haToken: "legacy-ha-token",
+            options: {
+              snapshotUri:
+                "http://legacy-url-user:legacy-url-pass@192.168.1.60/snapshot.jpg?password=legacy-query-pass&channel=1",
+              mediaUrl:
+                "http://192.168.1.60/onvif/media?access_token=legacy-media-token&profile=main",
+              onvifUser: "legacy-nested-user-secret",
+              onvifPass: "legacy-nested-pass-secret",
+            },
+          },
+        ]),
+      );
+
+      const backup = env.cloud.exportBackup();
+      expect(backup.devices).toEqual([
+        {
+          name: "Legacy camera",
+          host: "http://192.168.1.60/onvif/device_service",
+          protocol: "onvif",
+          options: {
+            snapshotUri: "http://192.168.1.60/snapshot.jpg?channel=1",
+            mediaUrl: "http://192.168.1.60/onvif/media?profile=main",
+          },
+        },
+      ]);
+      const serialized = JSON.stringify(backup);
+      for (const secret of [
+        "legacy-user-secret",
+        "legacy-pass-secret",
+        "legacy-tapo-user",
+        "legacy-tapo-pass",
+        "legacy-mqtt-user",
+        "legacy-mqtt-pass",
+        "legacy-hue-user",
+        "legacy-tuya-key",
+        "legacy-ha-token",
+        "legacy-nested-user-secret",
+        "legacy-nested-pass-secret",
+        "legacy-url-user",
+        "legacy-url-pass",
+        "legacy-query-pass",
+        "legacy-media-token",
+      ]) {
+        expect(serialized).not.toContain(secret);
+      }
+    });
+
+    it("backup import sanitizes credential-bearing URLs and preserves safe query metadata", () => {
+      const env = load({ config: null, user: "a@b.co" });
+      const imported = env.cloud.importBackup({
+        app: "nexus-backup",
+        version: 1,
+        keys: {},
+        devices: [
+          {
+            name: "URL camera",
+            host: "http://import-user:import-pass@192.168.1.61/onvif/device_service",
+            protocol: "onvif",
+            options: {
+              snapshotUri:
+                "http://import-user:import-pass@192.168.1.61/snapshot.jpg?pwd=import-query-pass&channel=2",
+              mediaUrl:
+                "http://192.168.1.61/onvif/media?access_token=import-media-token&profile=main",
+              safeUri: "http://192.168.1.61/snapshot.jpg?channel=2&resolution=640",
+            },
+          },
+        ],
+      });
+
+      expect(imported).toMatchObject({ ok: true, devices: 1 });
+      const stored = JSON.parse(env.storage.getItem("a@b.co_nexusPairedDevices") || "[]")[0];
+      expect(stored).toEqual({
+        name: "URL camera",
+        host: "http://192.168.1.61/onvif/device_service",
+        protocol: "onvif",
+        options: {
+          snapshotUri: "http://192.168.1.61/snapshot.jpg?channel=2",
+          mediaUrl: "http://192.168.1.61/onvif/media?profile=main",
+          safeUri: "http://192.168.1.61/snapshot.jpg?channel=2&resolution=640",
+        },
+      });
+      const serialized = JSON.stringify(stored);
+      for (const secret of [
+        "import-user",
+        "import-pass",
+        "import-query-pass",
+        "import-media-token",
+      ]) {
+        expect(serialized).not.toContain(secret);
+      }
+    });
+
+    it("backup import and export omit unparseable credential-bearing URL values", () => {
+      const env = load({ config: null, user: "a@b.co" });
+      const imported = env.cloud.importBackup({
+        app: "nexus-backup",
+        version: 1,
+        keys: {},
+        devices: [
+          {
+            name: "Malformed URL camera",
+            host: "http://ZZuser:ZZpass@192.168.1.50:99999/x",
+            protocol: "onvif",
+            options: {
+              snapshotUri: [
+                "http://192.168.1.50:abc/snapshot?password=ZZq3&channel=3",
+                "http://192.168.1.50/snapshot.jpg?channel=3",
+              ],
+              mediaUrl: "//ZZuser:ZZpass@192.168.1.50:99999/m?access_token=ZZq&profile=main",
+            },
+          },
+        ],
+      });
+
+      expect(imported).toMatchObject({ ok: true, devices: 1 });
+      const stored = JSON.parse(env.storage.getItem("a@b.co_nexusPairedDevices") || "[]")[0];
+      expect(stored).toEqual({
+        name: "Malformed URL camera",
+        protocol: "onvif",
+        options: { snapshotUri: ["http://192.168.1.50/snapshot.jpg?channel=3"] },
+      });
+      expect(JSON.stringify(stored)).not.toMatch(/ZZuser|ZZpass|ZZq3|ZZq/);
+
+      env.storage.setItem(
+        "a@b.co_nexusPairedDevices",
+        JSON.stringify([
+          {
+            name: "Legacy malformed",
+            host: "ZZuser:ZZpass@192.168.1.60:99999/x",
+            protocol: "onvif",
+            options: {
+              mediaUrl: "http://192.168.1.60:abc/m?access_token=ZZq2&profile=main",
+              snapshotUri: "http://192.168.1.60/snapshot.jpg?channel=4",
+            },
+          },
+        ]),
+      );
+      const backup = env.cloud.exportBackup();
+      expect(backup.devices).toEqual([
+        {
+          name: "Legacy malformed",
+          protocol: "onvif",
+          options: { snapshotUri: "http://192.168.1.60/snapshot.jpg?channel=4" },
+        },
+      ]);
+      expect(JSON.stringify(backup)).not.toMatch(/ZZuser|ZZpass|ZZq2|ZZq/);
+    });
+
     it("generic state sync neither applies nor uploads the assurance marker", async () => {
       const env = load({
         config: CONFIG,

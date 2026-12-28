@@ -184,4 +184,127 @@ describe("uzak erişim adresi", () => {
     await expect(t.lan.read(DEVICE)).rejects.toBe(localError);
     expect(t.hits).toHaveLength(2);
   });
+
+  it("belirsiz yerel yazma timeout'unda komut uzak adrese otomatik yeniden gönderilmez", async () => {
+    const applied: string[] = [];
+    const localError = Object.assign(new Error("response timeout"), { name: "TimeoutError" });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) {
+        applied.push("local-write-applied-before-timeout");
+        return Promise.reject(localError);
+      }
+      applied.push("remote-write-applied");
+      return Promise.resolve({ status: 200, text: "{}" });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+
+    await expect(t.lan.write(DEVICE, "switch", true)).rejects.toMatchObject({
+      code: "WRITE_UNCERTAIN",
+    });
+    expect(t.hits.map((hit) => hit.url)).toEqual(["http://192.168.1.50/relay/0?turn=on"]);
+    expect(applied).toEqual(["local-write-applied-before-timeout"]);
+  });
+
+  it("kesin bağlantı reddinde yazma için uzak adres fallback'i korunur", async () => {
+    const applied: string[] = [];
+    const localError = Object.assign(new Error("connect refused"), { code: "ECONNREFUSED" });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.reject(localError);
+      applied.push("remote-write-applied");
+      return Promise.resolve({ status: 200, text: "{}" });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+
+    await expect(t.lan.write(DEVICE, "switch", true)).resolves.toMatchObject({ status: 200 });
+    expect(t.hits.map((hit) => hit.url)).toEqual([
+      "http://192.168.1.50/relay/0?turn=on",
+      "http://100.64.0.5/relay/0?turn=on",
+    ]);
+    expect(applied).toEqual(["remote-write-applied"]);
+  });
+
+  it("uzak yazma timeout'u da belirsiz sonuç döndürür ve ilk hatayı gizlemez", async () => {
+    const applied: string[] = [];
+    const localError = Object.assign(new Error("connect refused"), { code: "ECONNREFUSED" });
+    const remoteError = Object.assign(new Error("remote response timeout"), {
+      name: "TimeoutError",
+    });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.reject(localError);
+      applied.push("remote-write-applied-before-timeout");
+      return Promise.reject(remoteError);
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+
+    await expect(t.lan.write(DEVICE, "switch", true)).rejects.toMatchObject({
+      code: "WRITE_UNCERTAIN",
+      cause: remoteError,
+    });
+    expect(t.hits).toHaveLength(2);
+    expect(applied).toEqual(["remote-write-applied-before-timeout"]);
+  });
+
+  it("salt-okunur timeout fallback'i yazma koruması yüzünden devre dışı kalmaz", async () => {
+    const localError = Object.assign(new Error("read timeout"), { name: "TimeoutError" });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.reject(localError);
+      return Promise.resolve({ status: 200, text: JSON.stringify({ relays: [{ ison: true }] }) });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+
+    await expect(t.lan.read(DEVICE)).resolves.toMatchObject({ switch: true });
+    expect(t.hits).toHaveLength(2);
+  });
+
+  it("remoteWriteSafe kanıtı sınıflanamayan pre-send hatasında fallback'i açar", async () => {
+    const localError = Object.assign(new Error("proxy: request not sent"), {
+      remoteWriteSafe: true,
+    });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.reject(localError);
+      return Promise.resolve({ status: 200, text: "{}" });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+
+    await expect(t.lan.write(DEVICE, "switch", true)).resolves.toMatchObject({ status: 200 });
+    expect(t.hits).toHaveLength(2);
+  });
+
+  it("remoteWriteSafe bilinen belirsiz timeout'u fallback kanıtına dönüştüremez", async () => {
+    const applied: string[] = [];
+    const localError = Object.assign(new Error("response timeout"), {
+      name: "TimeoutError",
+      remoteWriteSafe: true,
+    });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) {
+        applied.push("local-write-applied-before-timeout");
+        return Promise.reject(localError);
+      }
+      applied.push("remote-write-must-not-run");
+      return Promise.resolve({ status: 200, text: "{}" });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+
+    await expect(t.lan.write(DEVICE, "switch", true)).rejects.toMatchObject({
+      code: "WRITE_UNCERTAIN",
+    });
+    expect(t.hits).toHaveLength(1);
+    expect(applied).toEqual(["local-write-applied-before-timeout"]);
+  });
+
+  it("kesin yerel hatadan sonraki remote HTTP hatası yerel hatanın altında gizlenmez", async () => {
+    const localError = Object.assign(new Error("connect refused"), { code: "ECONNREFUSED" });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.reject(localError);
+      return Promise.resolve({ status: 500, text: "remote rejected" });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+
+    await expect(t.lan.write(DEVICE, "switch", true)).rejects.toMatchObject({
+      code: "http",
+      status: 500,
+    });
+    expect(t.hits).toHaveLength(2);
+  });
 });
