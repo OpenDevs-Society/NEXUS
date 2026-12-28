@@ -58,9 +58,9 @@
           return;
         } catch (e) { /* bozuk kayıt varsa yok say */ }
       }
-      if (nexusGetItem('nexusNotif_quietEnabled') === 'true') {
-        var qs = nexusGetItem('nexusNotif_quietStart') || '23:00';
-        var qe = nexusGetItem('nexusNotif_quietEnd') || '07:30';
+      if (nexusGetItem('nexusInstantNotif:quietEnabled') === 'true') {
+        var qs = nexusGetItem('nexusInstantNotif:quietStart') || '23:00';
+        var qe = nexusGetItem('nexusInstantNotif:quietEnd') || '07:30';
         el.textContent = (window.nexusT ? nexusT('Sessiz Saatler', 'Quiet hours') : 'Sessiz Saatler') + ': ' + qs + ' – ' + qe;
         el.classList.remove('hidden');
       }

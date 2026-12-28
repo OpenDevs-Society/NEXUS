@@ -182,6 +182,48 @@ describe("yedekten geri yükleme", () => {
     expect(JSON.stringify(list)).not.toContain("hunter2");
   });
 
+  it("canlı quiet-hours anahtarları round-trip olur; belirsiz underscore anahtarı import edilmez", () => {
+    const source = load("source@ornek.com");
+    source.storage.setItem("source@ornek.com_nexusInstantNotif:quietEnabled", "true");
+    source.storage.setItem("source@ornek.com_nexusInstantNotif:quietStart", "22:15");
+    source.storage.setItem("source@ornek.com_nexusInstantNotif:quietEnd", "06:45");
+    source.storage.setItem("source@ornek.com_nexusNotif_quietEnabled", "true");
+
+    const exported = source.cloud.exportBackup();
+    expect(exported.keys).toMatchObject({
+      "nexusInstantNotif:quietEnabled": "true",
+      "nexusInstantNotif:quietStart": "22:15",
+      "nexusInstantNotif:quietEnd": "06:45",
+    });
+    expect(exported.keys).not.toHaveProperty("nexusNotif_quietEnabled");
+
+    const target = load("target@ornek.com");
+    const restored = target.cloud.importBackup({
+      app: "nexus-backup",
+      version: 1,
+      keys: {
+        ...exported.keys,
+        nexusNotif_quietEnabled: "true",
+        a_b: "1",
+      },
+      devices: [],
+    });
+
+    expect(restored).toMatchObject({ ok: true, keys: 3 });
+    expect(target.storage.getItem("target@ornek.com_nexusInstantNotif:quietEnabled")).toBe("true");
+    expect(target.storage.getItem("target@ornek.com_nexusInstantNotif:quietStart")).toBe("22:15");
+    expect(target.storage.getItem("target@ornek.com_nexusInstantNotif:quietEnd")).toBe("06:45");
+    expect(target.storage.getItem("target@ornek.com_nexusNotif_quietEnabled")).toBeNull();
+    expect(target.storage.getItem("target@ornek.com_a_b")).toBeNull();
+
+    expect(
+      target.cloud.clearLocalAccountData({ email: "target@ornek.com", userId: "u-target" }),
+    ).toBe(true);
+    expect(target.storage.getItem("target@ornek.com_nexusInstantNotif:quietEnabled")).toBeNull();
+    expect(target.storage.getItem("target@ornek.com_nexusInstantNotif:quietStart")).toBeNull();
+    expect(target.storage.getItem("target@ornek.com_nexusInstantNotif:quietEnd")).toBeNull();
+  });
+
   it("oturum yokken geri yükleme reddedilir", () => {
     const { cloud, storage } = load("guest");
     storage.removeItem("nexusCurrentUser");

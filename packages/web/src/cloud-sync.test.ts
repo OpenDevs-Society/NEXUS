@@ -2260,6 +2260,7 @@ describe("Supabase kimlik doğrulama akışı", () => {
       env.storage.setItem("nexusCloudSessionOwner", "b@b.co");
       env.storage.setItem("nexusMfaAssuredToken", "tok-u1");
       env.storage.setItem("a@b.co_nexusDarkMode", "true");
+      env.storage.setItem("a@b.co_nexusInstantNotif:quietEnabled", "true");
       env.storage.setItem(
         "nexusCloudMeta:u1",
         JSON.stringify({
@@ -2270,6 +2271,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
       await expect(env.cloud.syncState()).resolves.toMatchObject({ removed: 0 });
       expect(env.storage.getItem("a@b.co_nexusDarkMode")).toBeNull();
       expect(env.storage.getItem("b@b.co_nexusDarkMode")).toBe("true");
+      expect(env.storage.getItem("a@b.co_nexusInstantNotif:quietEnabled")).toBeNull();
+      expect(env.storage.getItem("b@b.co_nexusInstantNotif:quietEnabled")).toBe("true");
       expect(env.storage.getItem("nexusCurrentUser")).toBe("b@b.co");
       expect(env.storage.getItem("nexusOwnerAlias:u1")).toBe("b@b.co");
       expect(env.calls.some((call) => call.method === "DELETE")).toBe(false);
@@ -3438,6 +3441,20 @@ describe("Supabase kimlik doğrulama akışı", () => {
       );
     });
 
+    it("account cleanup and strict snapshot never claim a quiet-key owner collision", () => {
+      const env = load({ config: null, user: "a@b.co" });
+      const full = "a@b.co_nexusNotif_quietEnabled";
+      env.storage.setItem(full, "OTHER-ACCOUNT");
+      env.win.nexusLocalPassword = { remove: vi.fn(() => true) };
+
+      expect(env.cloud._internal.snapshotState("a@b.co", true)).toBeNull();
+      expect(env.cloud.exportBackup().keys).not.toHaveProperty("nexusNotif_quietEnabled");
+      const ok = env.cloud.clearLocalAccountData({ email: "a@b.co", userId: "u1" });
+
+      expect(ok).toBe(false);
+      expect(env.storage.getItem(full)).toBe("OTHER-ACCOUNT");
+    });
+
     it("refresh revocation treats a case-only owner change as the same cloud user", async () => {
       const refreshStarted = deferred();
       const releaseRefresh = deferred();
@@ -4311,6 +4328,36 @@ describe("hesap durumu senkronu (profil, ayarlar, sahneler ...)", () => {
     expect(storage.getItem("a@b.co_nexusUserName")).toBe("Ayşe");
     expect(storage.getItem("a@b.co_nexusDarkMode")).toBe("true");
     expect(JSON.parse(storage.getItem("a@b.co_nexusHousehold") || "[]")[0].n).toBe("Mehmet");
+  });
+
+  it("belirsiz underscore remote satırını yazmaz veya silmez; colon quiet-key normal senkron olur", async () => {
+    const backend = fakeBackend();
+    const iso = "2026-12-28T00:00:00.000Z";
+    backend.db.set("nexusNotif_quietEnabled", { value: "true", updated_at: iso });
+    backend.db.set("nexusInstantNotif:quietEnabled", { value: "true", updated_at: iso });
+    const { cloud, storage } = await freshDevice(backend);
+
+    const result = await cloud.syncState();
+
+    expect(result.pulled).toBe(1);
+    expect(storage.getItem("a@b.co_nexusNotif_quietEnabled")).toBeNull();
+    expect(storage.getItem("a@b.co_nexusInstantNotif:quietEnabled")).toBe("true");
+    expect(backend.db.has("nexusNotif_quietEnabled")).toBe(true);
+    expect(backend.stateCalls("DELETE")).toHaveLength(0);
+    expect(storage.getItem("nexusMfaPending")).toBeNull();
+  });
+
+  it("legacy yerel underscore anahtarı strict sync ve export dışında fail-closed kalır", async () => {
+    const backend = fakeBackend();
+    const { cloud, storage } = await freshDevice(backend, { nexusNotif_quietEnabled: "true" });
+
+    const exported = cloud.exportBackup();
+    expect(exported.keys).not.toHaveProperty("nexusNotif_quietEnabled");
+    await expect(cloud.syncState()).rejects.toMatchObject({ code: "mfa_required" });
+    expect(storage.getItem("nexusMfaPending")).toBe("1");
+    expect(storage.getItem("a@b.co_nexusNotif_quietEnabled")).toBe("true");
+    expect(backend.stateCalls("POST")).toHaveLength(0);
+    expect(backend.stateCalls("DELETE")).toHaveLength(0);
   });
 
   it("oturum, şifre ve kurtarma bilgileri ile cihaz listesi bu tabloya HİÇ gönderilmez", async () => {
@@ -5859,6 +5906,33 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
       },
     });
     expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBe("gece");
+  });
+
+  it("belirsiz underscore realtime satırını yazmaz; colon quiet-key uygulanır", async () => {
+    const { storage, sock } = await withRealtime();
+
+    sock.emit("nexus_user_state", {
+      record: {
+        user_id: "u-rt",
+        key: "nexusNotif_quietEnabled",
+        value: "true",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+    expect(storage.getItem("ayse@ornek.com_nexusNotif_quietEnabled")).toBeNull();
+
+    sock.emit("nexus_user_state", {
+      record: {
+        user_id: "u-rt",
+        key: "nexusInstantNotif:quietEnabled",
+        value: "true",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+    expect(storage.getItem("ayse@ornek.com_nexusInstantNotif:quietEnabled")).toBe("true");
+    const meta = JSON.parse(storage.getItem("nexusCloudMeta:u-rt") || "{}");
+    expect(meta).not.toHaveProperty("nexusNotif_quietEnabled");
+    expect(meta).toHaveProperty("nexusInstantNotif:quietEnabled");
   });
 
   it("oturum ve cihaz anahtarı durum tablosundan ASLA üzerine yazılmaz", async () => {

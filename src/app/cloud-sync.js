@@ -2107,6 +2107,10 @@
     return JSON.stringify(Object.keys(state).sort().map(function (key) { return [key, state[key]]; }));
   }
 
+  function ambiguousStateKey(key) {
+    return typeof key !== "string" || !key || key.indexOf("_") !== -1;
+  }
+
   function snapshotState(user, strict) {
     var prefix = user + "_";
     var foldedPrefix = prefix.toLowerCase();
@@ -2525,6 +2529,8 @@
         var remote = {};
         var excludedRemote = {};
         (rows || []).forEach(function (r) {
+          // Belirsiz sahip şeması üretebilecek uzak anahtarı image/meta/DELETE planına alma.
+          if (!r || ambiguousStateKey(r.key)) return;
           if (!STATE_EXCLUDE[r.key]) remote[r.key] = r;
           else excludedRemote[r.key] = true;
         });
@@ -2727,7 +2733,7 @@
   function applyRemoteState(row) {
     if (mfaBlocking()) return false;
     var user = currentUserKey();
-    if (!user || !row || !row.key || STATE_EXCLUDE[row.key]) return false;
+    if (!user || !row || ambiguousStateKey(row.key) || STATE_EXCLUDE[row.key]) return false;
     var full = user + "_" + row.key;
     if (localStorage.getItem(full) === row.value) return false;
     try {
@@ -3925,7 +3931,7 @@
     var IMPORT_SKIP = { nexusUserEmail: 1, nexusEngineBeat: 1, nexusCloudSessionOwner: 1 };
     Object.keys(data.keys).forEach(function (k) {
       var v = data.keys[k];
-      if (!k || k.length > 120 || STATE_EXCLUDE[k] || IMPORT_SKIP[k] || typeof v !== "string" || v.length > MAX_VALUE) return;
+      if (ambiguousStateKey(k) || k.length > 120 || STATE_EXCLUDE[k] || IMPORT_SKIP[k] || typeof v !== "string" || v.length > MAX_VALUE) return;
       try {
         localStorage.setItem(user + "_" + k, v);
         keys++;

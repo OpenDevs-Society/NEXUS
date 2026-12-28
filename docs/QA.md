@@ -1455,6 +1455,36 @@ qualification. Secret detection covers the actual connector credential shapes an
 arbitrary user-authored free text is not inferred to be a secret. Real hardware and external hosted
 qualification remain open, and no fleet-wide flawless claim is made by this slice.
 
+## Quiet-hours keys and ambiguous state-key injection qualification (2026-12-28)
+
+- The DND schedule summary now reads the live `nexusInstantNotif:quietEnabled` / `quietStart` /
+  `quietEnd` family used by Instant Notifications and `notify.js`. The dead `nexusNotif_*` reader is
+  gone, and an explicit `nexusDndSchedule` still takes precedence over shared quiet hours.
+- A shared `ambiguousStateKey` guard now rejects non-string, empty and underscore-containing key names
+  at the three injection boundaries: backup import, realtime `applyRemoteState` and the `syncState`
+  remote-row filter. Rejected remote rows never enter the local image, metadata or remote DELETE plan;
+  import counts only accepted writes. Underscore-free colon keys continue through sync, realtime,
+  export/import, account cleanup and owner migration.
+- Existing owner-ambiguity defenses were not weakened. A legacy local underscore record still makes
+  strict sync fail closed, is omitted from export and is preserved by ambiguous-owner cleanup. The
+  quiet-key owner-collision regression proves that cleanup cannot claim the longer-owner record.
+- The new DND/import/remote/realtime regressions were proven red together (**5 failed / 220 passed**)
+  before the fix. Independent review reported **CLEAN at HIGH/MEDIUM** for the changed slice. After
+  LF normalization and mirror/native sync, six affected files passed **429/429**; the full isolated
+  suite passed **177 files / 3,186 tests in 31.03 s**, and mobile Chromium E2E passed **13/13**.
+  `pnpm typecheck`, `pnpm format:check` and `git diff --check` passed.
+- Guarded verification exited 0: build **923/923 files / differenceCount 0**; root `public/`
+  **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`; smoke
+  **0 informational notes**. SHELL: **144 files / 3,117,290 bytes / 28,438 bytes headroom /
+  0 missing**, stamp `nexus-shell-191a946ad084`.
+
+Limits: this slice does not claim general underscore ownership. The pre-existing reverse `<owner>_<key>`
+name-parse case — a longer owner accepting an underscore-free remainder of the same physical key — still
+requires userId-bound ownership proof or a schema migration; a name-only allowlist is not safe. Review
+also recorded pre-existing realtime `row.user_id` session-binding and DELETE `old_record` handling as
+separate local follow-up work, not as fixed by this slice. Real Supabase Realtime/RLS behavior and
+real-device qualification remain external, and no fleet-wide flawless claim is made here.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
