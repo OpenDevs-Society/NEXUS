@@ -56,6 +56,9 @@ importers:
       '@capacitor/cli':
         specifier: ^8.6.0
         version: 8.7.1
+      '@capacitor/ios':
+        specifier: ^8.6.0
+        version: 8.7.2(@capacitor/core@8.7.2)
       '@homebridge/hap-client':
         specifier: ^5.6.0
         version: 5.6.0
@@ -390,6 +393,11 @@ packages:
     resolution: {integrity: sha512-LT31GtZfV54ZsWEJXNZzdU7tlKbE8rnjPAW+gM/zJQOHK8UTmbHpZJD74S7TkH4RVs5ycKxWI8sZL3MeMEJhIQ==}
     peerDependencies:
       '@capacitor/core': '>=8.0.0'
+
+  '@capacitor/ios@8.7.2':
+    resolution: {integrity: sha512-N4xZ+yfH97ASNHBj7FzDlnDlKzQ9PPuoJ/8xNlCe79LtseIeQVwg31nxftYvV/6VNC8LbbBo89smoPTpnj4qig==}
+    peerDependencies:
+      '@capacitor/core': ^8.7.0
 
   '@capacitor/local-notifications@8.3.2':
     resolution: {integrity: sha512-hTb0meLMTqsIzGRNAnA3m5Vg6DDZnIw6sYpVH30BvicYrWsfSmmxMnvprasL6n3D120aCOOx+dhON0vPLAQPsA==}
@@ -2714,6 +2722,10 @@ snapshots:
     dependencies:
       '@capacitor/core': 8.7.2
       '@capacitor/synapse': 1.0.4
+
+  '@capacitor/ios@8.7.2(@capacitor/core@8.7.2)':
+    dependencies:
+      '@capacitor/core': 8.7.2
 
   '@capacitor/local-notifications@8.3.2(@capacitor/core@8.7.2)':
     dependencies:

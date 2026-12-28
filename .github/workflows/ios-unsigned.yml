@@ -42,20 +42,13 @@ jobs:
       - name: Bağımlılıklar
         run: pnpm install --frozen-lockfile
 
-      # Web varlıkları ve config.xml depoda tutulmaz; Capacitor derlemeden önce üretir.
-      - name: Web varlıklarını iOS projesine kopyala
+      # Web varlıkları ve gitignore'lu config dosyaları depoda tutulmaz; Capacitor bunları ve
+      # tracked SPM metadata'sını güncel kilitten üretir.
+      - name: Web varlıklarını ve native metadata'yı üret
         run: |
           node scripts/sync-www.mjs
-          pnpm exec cap copy ios
-
-      # Package.swift pnpm'in sürüme bağlı yolunu (.pnpm/...@capacitor+core@X) yazıyor; kilit dosyası farklı bir
-      # core sürümü çözünce o klasör yok ve xcodebuild paketi bulamıyor (ilk koşu). Doğrudan bağımlılığın sabit
-      # sembolik bağlantısına çevrilir.
-      - name: Swift paket yolunu sabitle
-        run: |
-          sed -i '' -E 's#node_modules/\.pnpm/@capacitor\+geolocation@[^"]*/node_modules/@capacitor/geolocation#node_modules/@capacitor/geolocation#' ios/App/CapApp-SPM/Package.swift
-          test -d ios/App/CapApp-SPM/../../../node_modules/@capacitor/geolocation || { echo "::error::geolocation paketi yok"; exit 1; }
-          grep -n "CapacitorGeolocation" ios/App/CapApp-SPM/Package.swift
+          pnpm exec cap sync ios
+          node scripts/prune-native-marketing.mjs ios
 
       - name: İmzasız derleme
         run: |

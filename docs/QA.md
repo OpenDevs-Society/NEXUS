@@ -1114,6 +1114,51 @@ Limits: remote fallback is verified with mocked transports, not a real VPN or ph
 Location accuracy is verified with Capacitor mocks, not real GPS hardware. Closed-app/background
 geofencing remains unimplemented; the guard applies only while the mobile app is open.
 
+## Capacitor native freshness and test reliability qualification (2026-12-28)
+
+- `@capacitor/ios` is now a direct resolvable dev dependency (`^8.6.0`; the frozen lock selects
+  8.7.2). Real `cap sync` regenerated six Android Gradle paths and the iOS SPM manifest:
+  capacitor-swift-pm exact 8.7.2 plus App, Browser, Geolocation, Local Notifications and Push
+  Notifications. `sync:native` uses copy+update for both platforms, so a clean checkout generates
+  ignored config/plugin/Cordova outputs instead of relying on stale pnpm directories or a
+  Geolocation-only `sed` patch. Android and iOS release workflows regenerate and prune before
+  packaging.
+- The new **9-test** freshness suite compares tracked metadata with installed packages and checks
+  generated iOS classes when present. Two spawned-fixture tests prove that prune removes only exact
+  nested `public/public` directories, preserves root `public/`, similar-prefix directories and
+  required native files, and fails on missing native output without touching root `public/`.
+  The focused suite passed **9/9 in main and 9/9 in the clean checkout**.
+- Main `:app:clean :app:assembleDebug --no-daemon`: exit 0, **BUILD SUCCESSFUL in 4m; 155 tasks /
+  38 executed / 117 up-to-date**. APK **42,954,856 bytes**, SHA-256
+  `ED09D15947A6C4DBEE3A0567C80F27B5D3D27B44C6D884ED6B356533A50634C0`; direct ZIP inspection found
+  **1,263 entries / 706 public assets / 0 nested marketing entries**, with `cloud-config.js`
+  present. An earlier incremental no-op build was rejected as evidence; the accepted clean build
+  independently reproduced the same deterministic hash.
+- Clean archive frozen install and `:app:clean :app:assembleDebug --no-daemon`: exit 0, **BUILD
+  SUCCESSFUL in 7m 26s; 154 tasks / 153 executed / 1 up-to-date**. Old Core 8.7.1 and App 8.1.2
+  directories were absent; iOS 8.7.2 was present. APK **42,951,841 bytes**, SHA-256
+  `8F3A5A76308A62E9D1B07A2B5AA77E5259675B4E4A3A588ACDA23EED0A4BF351`; direct ZIP inspection found
+  **1,262 entries / 705 public assets / 0 nested marketing entries**. The one-asset difference from
+  main is the intentionally absent gitignored `cloud-config.js`; no credentials were copied into
+  the clean archive.
+- Two full-suite runs with default worker concurrency exposed a separate local reliability defect:
+  resource contention caused **3 and then 5 timeout failures** (2997/3000 and 2995/3000). A
+  background bounded attempt also encountered worker-start/timeouts and one load-sensitive
+  performance assertion.
+  Every implicated file passed in isolation (**69/69**, then **58/58**), including the performance
+  case. `vitest.config.ts` now preserves isolation but caps `maxWorkers` at **4**. With no competing
+  heavy work, the final foreground actual `pnpm test` passed **172 files / 3,000 tests in 70.17 s**.
+- Final `pnpm typecheck` and `pnpm format:check` passed. Changed-file audit covered **11 files / 2
+  Markdown files / 0 broken links / 0 encoding failures**. Guarded marketing build was **923/923
+  files / 0 differences** with all three protected restores matching; root `public/` stayed **61/61
+  / 0 differences**, all five protected user-file hashes stayed unchanged, and site smoke passed
+  with **0 informational notes**. SHELL remained **144 files / 3,108,473 bytes / 3,035.6 KiB /
+  37,255 bytes headroom / 0 missing**, with every stamp at `nexus-shell-f9b6f37eb254`.
+
+Limits: Android builds are Windows/Gradle evidence, not physical-device qualification. No Xcode
+build ran on Windows and the modified iOS workflow has not run on macOS. Real iPhone/SPM, push,
+GPS and connector hardware qualification remain open.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

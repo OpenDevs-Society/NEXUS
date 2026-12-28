@@ -158,6 +158,12 @@ published site bundle for `service_role` leaks before deploying
   Android `assets/public`) are never hand-edited; the `www/` app mirrors are
   committed as the Capacitor source of truth, but must stay byte-identical to
   `src/app` (guard test above).
+- After Capacitor dependency changes, regenerate native assets and metadata with `pnpm sync:native`
+  (`cap sync android` + `cap sync ios`). The freshness suite compares tracked Gradle/SPM
+  paths with the installed lockfile packages; release workflows use `cap sync` so gitignored
+  config/plugin JSON is regenerated too rather than patched with `sed`. The native sync/prune
+  step removes only the accidental nested marketing `public/public` copy and verifies required
+  native config, Cordova and plugin files before packaging.
 - `scripts/` holds real tooling plus Playwright/CDP verification scripts
   (`verify-*.mjs`). One-off probes (`tmp-*.mjs`), logs and binaries are
   forbidden — the guard test fails the suite if they accumulate.

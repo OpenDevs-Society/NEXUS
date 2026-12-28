@@ -64,6 +64,7 @@ jobs:
           node scripts/ensure-cloud-config.mjs
           node scripts/sync-www.mjs
           pnpm exec cap sync android
+          node scripts/prune-native-marketing.mjs android
       # Firebase istemci yapılandırması depoda YOKTUR (.gitignore). GOOGLE_SERVICES_JSON secret'ı varsa
       # derleme öncesi dosyaya yazılır; yoksa APK push'suz derlenir (google-services eklentisi atlanır).
       - name: Firebase yapılandırması (varsa)
