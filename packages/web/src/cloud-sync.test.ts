@@ -141,6 +141,26 @@ afterEach(() => {
 
 const CONFIG = { url: "https://example.supabase.co", anonKey: "anon-key-123" };
 
+function oauthJwt(sub: string, claims: Record<string, unknown> = {}) {
+  const payload = Buffer.from(JSON.stringify({ sub, ...claims }), "utf8").toString("base64url");
+  return `header.${payload}.signature`;
+}
+
+function seedOAuthState(storage: ReturnType<typeof makeStorage>, state = "state-1") {
+  storage.setItem("nexusOAuthState", JSON.stringify({ value: state, at: Date.now() }));
+}
+
+function oauthHash(token: string, state?: string, type = "") {
+  const params = new URLSearchParams({
+    access_token: token,
+    refresh_token: "ref-oauth",
+    expires_in: "3600",
+  });
+  if (type) params.set("type", type);
+  if (state) params.set("nx_state", state);
+  return `#${params.toString()}`;
+}
+
 describe("bulut yapılandırması yokken yerel mod", () => {
   it("devre dışıysa hiçbir ağ çağrısı yapmaz ve patlamaz", async () => {
     const { cloud, calls } = load({ config: null });
@@ -1537,9 +1557,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
         },
       });
       await env.cloud.signIn("a@b.co", "parola");
-      const pending = env.cloud.completeOAuthFromHash(
-        "#access_token=tok-oauth&refresh_token=ref-oauth&expires_in=3600",
-      );
+      seedOAuthState(env.storage, "state-1");
+      const pending = env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u2"), "state-1"));
       const settled = expect(pending).rejects.toMatchObject({ code: "mfa_required" });
       await userStarted.promise;
       storeSession(env, "b@b.co", "u2", "tok-b");
@@ -1702,9 +1721,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
           return Promise.resolve(http({}));
         },
       });
-      const pending = env.cloud.completeOAuthFromHash(
-        "#access_token=tok-a&refresh_token=ref-a&expires_in=3600",
-      );
+      seedOAuthState(env.storage, "state-1");
+      const pending = env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1"));
       const outcome = pending.then(
         () => null,
         (error: unknown) => error,
@@ -1864,9 +1882,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
       env.storage.setItem("nexusSessionAal", "aal1");
       env.storage.setItem("nexusMfaPending", "1");
       const bBefore = env.storage.getItem("b@b.co_nexusCloudSession");
-      const pending = env.cloud.completeOAuthFromHash(
-        "#access_token=tok-u3&refresh_token=ref-u3&expires_in=3600",
-      );
+      seedOAuthState(env.storage, "state-1");
+      const pending = env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u3"), "state-1"));
       const outcome = pending.then(
         () => null,
         (error: unknown) => error,
@@ -1934,8 +1951,9 @@ describe("Supabase kimlik doğrulama akışı", () => {
       const upperBefore = env.storage.getItem("B@B.co_nexusCloudSession");
       const lowerBefore = env.storage.getItem("b@b.co_nexusCloudSession");
 
+      seedOAuthState(env.storage, "state-1");
       const outcome = await env.cloud
-        .completeOAuthFromHash("#access_token=tok-u2-new&refresh_token=ref-u2-new&expires_in=3600")
+        .completeOAuthFromHash(oauthHash(oauthJwt("u2"), "state-1"))
         .then(
           () => null,
           (error: unknown) => error,
@@ -2491,7 +2509,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
         assure: false,
         user: "a@b.co",
         fetchOverride: (call) => {
-          if (call.url.endsWith("/auth/v1/user")) return Promise.resolve(http({}));
+          if (call.url.endsWith("/auth/v1/user"))
+            return Promise.resolve(http({ id: "u1", email: "a@b.co", user_metadata: {} }));
           return Promise.resolve(http({}));
         },
       });
@@ -2502,9 +2521,10 @@ describe("Supabase kimlik doğrulama akışı", () => {
       );
       env.storage.setItem("nexusMfaAssuredToken", "old-assurance");
       const legacyBefore = env.storage.getItem("nexusCloudSession");
+      seedOAuthState(env.storage, "state-1");
 
       await expect(
-        env.cloud.completeOAuthFromHash("#access_token=A&refresh_token=RA&expires_in=3600"),
+        env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1")),
       ).rejects.toMatchObject({ code: "mfa_required" });
       expect(env.storage.getItem("nexusCloudSession")).toBe(legacyBefore);
       expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
@@ -3066,8 +3086,9 @@ describe("Supabase kimlik doğrulama akışı", () => {
         setItem(key, value);
       };
 
+      seedOAuthState(env.storage, "state-1");
       await expect(
-        env.cloud.completeOAuthFromHash("#access_token=new-b&refresh_token=ref-b&expires_in=3600"),
+        env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u2"), "state-1")),
       ).rejects.toMatchObject({ code: expect.stringMatching(/^mfa_/) });
       expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBe(oldA);
       expect(env.storage.getItem("b@b.co_nexusCloudSession")).toBeNull();
@@ -3101,10 +3122,9 @@ describe("Supabase kimlik doğrulama akışı", () => {
         setItem(key, value);
       };
 
+      seedOAuthState(env.storage, "state-1");
       await expect(
-        env.cloud.completeOAuthFromHash(
-          "#access_token=tok-oauth&refresh_token=ref-oauth&expires_in=3600",
-        ),
+        env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u2"), "state-1")),
       ).rejects.toMatchObject({ code: expect.stringMatching(/^mfa_/) });
       const entries = [...env.storage._map.entries()];
       const fresh = load({ config: CONFIG, assure: false });
@@ -3137,6 +3157,7 @@ describe("Supabase kimlik doğrulama akışı", () => {
       env.storage.setItem("nexusCloudSessionOwner", "a@b.co");
       const setItem = env.storage.setItem;
       const getItem = env.storage.getItem;
+      const oauthToken = oauthJwt("u2");
       let candidateWritten = false;
       let injected = false;
       let failPointer = true;
@@ -3146,7 +3167,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
           throw new Error("quota");
         }
         setItem(key, value);
-        if (key === "b@b.co_nexusCloudSession" && value.includes("new-b")) candidateWritten = true;
+        if (key === "b@b.co_nexusCloudSession" && value.includes(oauthToken))
+          candidateWritten = true;
       };
       env.storage.getItem = (key: string) => {
         const value = getItem(key);
@@ -3157,8 +3179,9 @@ describe("Supabase kimlik doğrulama akışı", () => {
         return value;
       };
 
+      seedOAuthState(env.storage, "state-1");
       await expect(
-        env.cloud.completeOAuthFromHash("#access_token=new-b&refresh_token=ref-b&expires_in=3600"),
+        env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u2"), "state-1")),
       ).rejects.toMatchObject({ code: expect.stringMatching(/^mfa_/) });
       expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBe(oldA);
       expect(env.storage.getItem("b@b.co_nexusCloudSession")).toBeNull();
@@ -4319,9 +4342,9 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     expect(auth.pathname).toBe("/auth/v1/authorize");
     expect(auth.searchParams.get("provider")).toBe("google");
     // Supabase yalnız site alan adına dönüşe izin verir; doğrudan özel şema kullanılmaz.
-    expect(auth.searchParams.get("redirect_to")).toBe(
-      "https://nexus-smarthome.pages.dev/app-auth.html",
-    );
+    const back = new URL(String(auth.searchParams.get("redirect_to")));
+    expect(back.origin + back.pathname).toBe("https://nexus-smarthome.pages.dev/app-auth.html");
+    expect(back.searchParams.get("nx_state")).toBeTruthy();
   });
 
   it("mobil uygulamada Browser eklentisi yoksa düğme gösterilmez", () => {
@@ -4423,6 +4446,463 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     } finally {
       delete (globalThis as Record<string, unknown>).location;
     }
+  });
+});
+
+describe("OAuth state ve bearer bağlama", () => {
+  it("Google girişi kriptografik state üretir ve redirect_to içine bağlar", () => {
+    const open = vi.fn().mockResolvedValue(undefined);
+    const env = load({
+      config: CONFIG,
+      native: true,
+      plugins: {
+        Browser: { open },
+        App: { addListener: vi.fn(), getLaunchUrl: vi.fn().mockResolvedValue(null) },
+      },
+    });
+
+    env.cloud.signInWithGoogle();
+
+    expect(open).toHaveBeenCalledTimes(1);
+    const auth = new URL(String(open.mock.calls[0][0].url));
+    const back = new URL(String(auth.searchParams.get("redirect_to")));
+    const state = back.searchParams.get("nx_state") || "";
+    expect(state).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(JSON.parse(env.storage.getItem("nexusOAuthState") || "{}")).toMatchObject({
+      value: state,
+    });
+  });
+
+  it("state olmadan provider callback oturum yazmaz ve ağ çağrısı yapmaz", async () => {
+    const env = load({ config: CONFIG });
+
+    await expect(env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1")))).rejects.toMatchObject({
+      code: "oauth_state_invalid",
+    });
+    expect(env.calls).toHaveLength(0);
+    expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+  });
+
+  it("yanlış state reddedilir ve saklanan state tek kullanımlık olarak tüketilir", async () => {
+    const env = load({ config: CONFIG });
+    seedOAuthState(env.storage, "state-1");
+
+    await expect(
+      env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-2")),
+    ).rejects.toMatchObject({ code: "oauth_state_invalid" });
+    expect(env.calls).toHaveLength(0);
+    expect(env.storage.getItem("nexusOAuthState")).toBeNull();
+    expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+  });
+
+  it("geçerli state bir kez çalışır; replay reddedilir", async () => {
+    const env = load({
+      config: CONFIG,
+      handler: () => ({ id: "u1", email: "a@b.co", user_metadata: {} }),
+    });
+    seedOAuthState(env.storage, "state-1");
+    const callback = oauthHash(oauthJwt("u1"), "state-1");
+
+    await expect(env.cloud.completeOAuthFromHash(callback)).resolves.toMatchObject({
+      userId: "u1",
+    });
+    expect(env.calls).toHaveLength(1);
+    await expect(env.cloud.completeOAuthFromHash(callback)).rejects.toMatchObject({
+      code: "oauth_state_invalid",
+    });
+    expect(env.calls).toHaveLength(1);
+  });
+
+  it("sunucu user.id JWT sub ile eşleşmezse oturum yazılmaz", async () => {
+    const env = load({
+      config: CONFIG,
+      handler: () => ({ id: "u2", email: "b@b.co", user_metadata: {} }),
+    });
+    seedOAuthState(env.storage, "state-1");
+
+    await expect(
+      env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1")),
+    ).rejects.toMatchObject({ code: "oauth_identity_mismatch" });
+    expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+    expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+  });
+
+  it("state-less magic link ancak açık kullanıcı onayıyla oturum açar", async () => {
+    const declined = load({ config: CONFIG });
+    const confirmDecline = vi.fn(() => false);
+    declined.win.confirm = confirmDecline;
+
+    await expect(
+      declined.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), undefined, "magiclink")),
+    ).resolves.toBeNull();
+    expect(confirmDecline).toHaveBeenCalledTimes(1);
+    expect(declined.calls).toHaveLength(0);
+    expect(declined.storage.getItem("nexusCloudSession")).toBeNull();
+
+    const accepted = load({
+      config: CONFIG,
+      handler: () => ({ id: "u1", email: "a@b.co", user_metadata: {} }),
+    });
+    const confirmAccept = vi.fn(() => true);
+    accepted.win.confirm = confirmAccept;
+    await expect(
+      accepted.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), undefined, "magiclink")),
+    ).resolves.toMatchObject({ userId: "u1" });
+    expect(confirmAccept).toHaveBeenCalledTimes(1);
+    expect(accepted.calls).toHaveLength(1);
+  });
+
+  it("query ve fragment state çakışması reddedilir; ilgisiz parametreler korunur", async () => {
+    const replaceState = vi.fn();
+    const token = oauthJwt("u1");
+    (globalThis as Record<string, unknown>).location = {
+      protocol: "https:",
+      origin: "https://app.example",
+      pathname: "/nexus-login.html",
+      search: "?keep=query&nx_state=query-state",
+      hash: `#access_token=${encodeURIComponent(token)}&refresh_token=ref&nx_state=fragment-state&keep=fragment`,
+    };
+    (globalThis as Record<string, unknown>).history = { replaceState };
+    try {
+      const env = load({ config: CONFIG });
+      seedOAuthState(env.storage, "query-state");
+
+      await expect(env.cloud.completeOAuthFromHash()).rejects.toMatchObject({
+        code: "oauth_state_invalid",
+      });
+      expect(env.calls).toHaveLength(0);
+      expect(replaceState).toHaveBeenCalledWith(
+        null,
+        "",
+        "/nexus-login.html?keep=query#keep=fragment",
+      );
+      expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+      delete (globalThis as Record<string, unknown>).history;
+    }
+  });
+
+  it("Android relay query ve fragment alanlarını birleştirir", () => {
+    const listeners: Record<string, (event: { url: string }) => void> = {};
+    const replace = vi.fn();
+    (globalThis as Record<string, unknown>).location = { replace, pathname: "/index.html" };
+    try {
+      load({
+        config: CONFIG,
+        native: true,
+        plugins: {
+          Browser: { open: vi.fn(), close: vi.fn().mockResolvedValue(undefined) },
+          App: {
+            addListener: (name: string, fn: (event: { url: string }) => void) => {
+              listeners[name] = fn;
+              return Promise.resolve();
+            },
+            getLaunchUrl: vi.fn().mockResolvedValue(null),
+          },
+        },
+      });
+
+      listeners.appUrlOpen({
+        url: "nexus://auth?nx_state=state-1&keep=query#access_token=tok&keep=fragment",
+      });
+      expect(replace).toHaveBeenCalledWith(
+        "nexus-login.html?oauth=1#nx_state=state-1&keep=query&access_token=tok&keep=fragment",
+      );
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+    }
+  });
+
+  it("invite oturum yazmadan parola kurulumuna yönlenir ve recovery ayrı kalır", async () => {
+    const token = oauthJwt("u1");
+    const replace = vi.fn();
+    (globalThis as Record<string, unknown>).location = {
+      protocol: "https:",
+      origin: "https://app.example",
+      pathname: "/nexus-login.html",
+      search: "",
+      hash: oauthHash(token, undefined, "invite"),
+      replace,
+    };
+    (globalThis as Record<string, unknown>).history = { replaceState: vi.fn() };
+    try {
+      const env = load({
+        config: CONFIG,
+        handler: () => ({ id: "u1", email: "a@b.co", user_metadata: {} }),
+      });
+      env.win.confirm = vi.fn(() => true);
+      await expect(env.cloud.completeOAuthFromHash()).resolves.toBeNull();
+      expect(replace).toHaveBeenCalledTimes(1);
+      const inviteTarget = String(replace.mock.calls[0][0]);
+      expect(inviteTarget).toContain("nexus-forgot-password.html#");
+      expect(inviteTarget).toContain("access_token=");
+      expect(inviteTarget).toContain("type=invite");
+      expect(inviteTarget).not.toContain("refresh_token");
+      expect(env.calls).toHaveLength(1);
+      expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+
+      (globalThis as Record<string, unknown>).location = {
+        pathname: "/nexus-forgot-password.html",
+        search: "",
+        hash: oauthHash(token, undefined, "invite"),
+      };
+      expect(env.cloud.recoveryTokenFromHash()).toBe(token);
+
+      (globalThis as Record<string, unknown>).location = {
+        pathname: "/nexus-forgot-password.html",
+        search: "",
+        hash: oauthHash(token, undefined, "recovery"),
+      };
+      expect(env.cloud.recoveryTokenFromHash()).toBe(token);
+
+      replace.mockClear();
+      (globalThis as Record<string, unknown>).location = {
+        protocol: "https:",
+        origin: "https://app.example",
+        pathname: "/nexus-login.html",
+        search: "",
+        hash: oauthHash(token, undefined, "recovery"),
+        replace,
+      };
+      await expect(env.cloud.completeOAuthFromHash()).resolves.toBeNull();
+      expect(replace).toHaveBeenCalledTimes(1);
+      expect(String(replace.mock.calls[0][0])).toContain("type=recovery");
+      expect(env.calls).toHaveLength(2);
+      expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+      delete (globalThis as Record<string, unknown>).history;
+    }
+  });
+});
+
+describe("OAuth callback giriş penceresi ve parola kurulumu", () => {
+  it("cleanup sırasında response-first yazılan B before-image içine absorbe edilemez", async () => {
+    const env = load({
+      config: CONFIG,
+      handler: (call) =>
+        call.url.includes("grant_type=password")
+          ? {
+              access_token: "tok-a",
+              refresh_token: "ref-a",
+              expires_in: 3600,
+              user: { id: "u1", email: "a@b.co" },
+            }
+          : { id: "u1", email: "a@b.co", user_metadata: {} },
+    });
+    await env.cloud.signIn("a@b.co", "parola");
+    const token = oauthJwt("u1");
+    seedOAuthState(env.storage, "state-1");
+    (globalThis as Record<string, unknown>).location = {
+      protocol: "https:",
+      origin: "https://app.example",
+      pathname: "/nexus-login.html",
+      search: "?keep=query",
+      hash: oauthHash(token, "state-1"),
+    };
+    (globalThis as Record<string, unknown>).history = {
+      replaceState: vi.fn(() => {
+        env.storage.setItem(
+          "b@b.co_nexusCloudSession",
+          JSON.stringify({
+            accessToken: "tok-b",
+            refreshToken: "ref-b",
+            expiresAt: Date.now() + 3600000,
+            userId: "u2",
+            email: "b@b.co",
+          }),
+        );
+        env.storage.setItem("nexusCloudSessionOwner", "b@b.co");
+        env.storage.setItem("nexusCurrentUser", "b@b.co");
+        env.storage.setItem("nexusMfaAssuredToken", "tok-b");
+      }),
+    };
+    try {
+      await expect(env.cloud.completeOAuthFromHash()).rejects.toMatchObject({
+        code: "mfa_required",
+      });
+      expect(JSON.parse(env.storage.getItem("b@b.co_nexusCloudSession") || "{}").accessToken).toBe(
+        "tok-b",
+      );
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBe("b@b.co");
+      expect(env.storage.getItem("nexusCurrentUser")).toBe("b@b.co");
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+      delete (globalThis as Record<string, unknown>).history;
+    }
+  });
+
+  it("state-less invite onay reddedilirse parola kurulumuna token taşımaz", async () => {
+    const token = oauthJwt("u1");
+    const replace = vi.fn();
+    (globalThis as Record<string, unknown>).location = {
+      protocol: "https:",
+      origin: "https://app.example",
+      pathname: "/nexus-login.html",
+      search: "",
+      hash: oauthHash(token, undefined, "invite"),
+      replace,
+    };
+    (globalThis as Record<string, unknown>).history = { replaceState: vi.fn() };
+    try {
+      const env = load({ config: CONFIG });
+      env.win.confirm = vi.fn(() => false);
+      await expect(env.cloud.completeOAuthFromHash()).resolves.toBeNull();
+      expect(env.win.confirm).toHaveBeenCalledTimes(1);
+      expect(replace).not.toHaveBeenCalled();
+      expect(env.calls).toHaveLength(0);
+      expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+      delete (globalThis as Record<string, unknown>).history;
+    }
+  });
+
+  it("invite exact Bearer'ı doğrular ve token'ı yalnız fragment'te parola kurulumuna taşır", async () => {
+    const token = oauthJwt("u1");
+    const replace = vi.fn();
+    (globalThis as Record<string, unknown>).location = {
+      protocol: "https:",
+      origin: "https://app.example",
+      pathname: "/nexus-login.html",
+      search: `?access_token=${encodeURIComponent(token)}&refresh_token=ref&keep=query`,
+      hash: "#type=invite&keep=fragment",
+      replace,
+    };
+    (globalThis as Record<string, unknown>).history = { replaceState: vi.fn() };
+    try {
+      const env = load({
+        config: CONFIG,
+        handler: () => ({ id: "u1", email: "a@b.co", user_metadata: {} }),
+      });
+      env.win.confirm = vi.fn(() => true);
+      await expect(env.cloud.completeOAuthFromHash()).resolves.toBeNull();
+      expect(env.win.confirm).toHaveBeenCalledTimes(1);
+      expect(env.calls).toHaveLength(1);
+      expect(env.calls[0].method).toBe("GET");
+      expect(env.calls[0].headers.Authorization).toBe(`Bearer ${token}`);
+      expect(replace).toHaveBeenCalledTimes(1);
+      const target = String(replace.mock.calls[0][0]);
+      const query = target.slice(0, target.indexOf("#"));
+      const fragment = target.slice(target.indexOf("#"));
+      expect(query).toBe("nexus-forgot-password.html?keep=query");
+      expect(fragment).toContain(`access_token=${encodeURIComponent(token)}`);
+      expect(fragment).toContain("type=invite");
+      expect(fragment).toContain("keep=fragment");
+      expect(target).not.toContain("refresh_token");
+      expect(target).not.toContain("nx_state");
+      expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+      delete (globalThis as Record<string, unknown>).history;
+    }
+  });
+
+  it("invite sub/user.id uyumsuzluğunda parola kurulumuna yönlenmez", async () => {
+    const token = oauthJwt("u1");
+    const replace = vi.fn();
+    (globalThis as Record<string, unknown>).location = {
+      protocol: "https:",
+      origin: "https://app.example",
+      pathname: "/nexus-login.html",
+      search: "",
+      hash: oauthHash(token, undefined, "invite"),
+      replace,
+    };
+    (globalThis as Record<string, unknown>).history = { replaceState: vi.fn() };
+    try {
+      const env = load({
+        config: CONFIG,
+        handler: () => ({ id: "u2", email: "b@b.co", user_metadata: {} }),
+      });
+      env.win.confirm = vi.fn(() => true);
+      await expect(env.cloud.completeOAuthFromHash()).rejects.toMatchObject({
+        code: "oauth_identity_mismatch",
+      });
+      expect(replace).not.toHaveBeenCalled();
+      expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+      delete (globalThis as Record<string, unknown>).history;
+    }
+  });
+
+  it("recovery/invite parola PUT öncesi exact Bearer ve sub kullanıcıyı sunucuda doğrular", async () => {
+    const token = oauthJwt("u1");
+    const valid = load({
+      config: CONFIG,
+      handler: (call) =>
+        call.method === "GET"
+          ? { id: "u1", email: "a@b.co", user_metadata: {} }
+          : { id: "u1", email: "a@b.co" },
+    });
+    await expect(
+      valid.cloud.setPasswordWithRecoveryToken(token, "yeni-sifre-1"),
+    ).resolves.toMatchObject({ id: "u1" });
+    expect(valid.calls.map((call) => call.method)).toEqual(["GET", "PUT"]);
+    expect(valid.calls[0].headers.Authorization).toBe(`Bearer ${token}`);
+    expect(valid.calls[1].headers.Authorization).toBe(`Bearer ${token}`);
+
+    const mismatch = load({
+      config: CONFIG,
+      handler: () => ({ id: "u2", email: "b@b.co", user_metadata: {} }),
+    });
+    await expect(
+      mismatch.cloud.setPasswordWithRecoveryToken(token, "yeni-sifre-1"),
+    ).rejects.toMatchObject({ code: "oauth_identity_mismatch" });
+    expect(mismatch.calls.map((call) => call.method)).toEqual(["GET"]);
+  });
+
+  it("state-less recovery açık onay ve server doğrulaması olmadan parola kurulumuna yönlenmez", async () => {
+    const token = oauthJwt("u1");
+    const replace = vi.fn();
+    (globalThis as Record<string, unknown>).location = {
+      protocol: "https:",
+      origin: "https://app.example",
+      pathname: "/nexus-login.html",
+      search: "",
+      hash: oauthHash(token, undefined, "recovery"),
+      replace,
+    };
+    (globalThis as Record<string, unknown>).history = { replaceState: vi.fn() };
+    try {
+      const declined = load({ config: CONFIG });
+      declined.win.confirm = vi.fn(() => false);
+      await expect(declined.cloud.completeOAuthFromHash()).resolves.toBeNull();
+      expect(declined.win.confirm).toHaveBeenCalledTimes(1);
+      expect(replace).not.toHaveBeenCalled();
+      expect(declined.calls).toHaveLength(0);
+
+      const accepted = load({
+        config: CONFIG,
+        handler: () => ({ id: "u1", email: "a@b.co", user_metadata: {} }),
+      });
+      accepted.win.confirm = vi.fn(() => true);
+      await expect(accepted.cloud.completeOAuthFromHash()).resolves.toBeNull();
+      expect(accepted.win.confirm).toHaveBeenCalledTimes(1);
+      expect(accepted.calls).toHaveLength(1);
+      expect(accepted.calls[0].headers.Authorization).toBe(`Bearer ${token}`);
+      expect(replace).toHaveBeenCalledTimes(1);
+      expect(String(replace.mock.calls[0][0])).toContain("type=recovery");
+      expect(accepted.storage.getItem("nexusCloudSession")).toBeNull();
+    } finally {
+      delete (globalThis as Record<string, unknown>).location;
+      delete (globalThis as Record<string, unknown>).history;
+    }
+  });
+
+  it("süresi dolmuş state callback'i ağ çağrısı yapmadan reddeder", async () => {
+    const env = load({ config: CONFIG });
+    env.storage.setItem(
+      "nexusOAuthState",
+      JSON.stringify({ value: "state-1", at: Date.now() - 11 * 60 * 1000 }),
+    );
+    await expect(
+      env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1")),
+    ).rejects.toMatchObject({ code: "oauth_state_invalid" });
+    expect(env.calls).toHaveLength(0);
+    expect(env.storage.getItem("nexusOAuthState")).toBeNull();
   });
 });
 

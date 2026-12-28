@@ -1145,24 +1145,65 @@ ipcMain.handle("desktop:settings:set", (_e, patch) => {
 // böylece tarayıcıda kayıtlı olan mevcut Google hesapları doğrudan görünür.
 // Dönüşte yerel loopback sunucusu belirteci alıp masaüstü penceresine aktarır.
 let loopbackServer = null;
+let pendingOAuthState = "";
 function oauthTokenFrom(targetUrl) {
   if (!targetUrl || typeof targetUrl !== "string") return "";
   const hashIdx = targetUrl.indexOf("#");
-  const hash = hashIdx !== -1 ? targetUrl.slice(hashIdx + 1) : "";
-  if (/access_token=|error=/.test(hash)) return hash;
-  try {
-    const u = new URL(targetUrl);
-    if (u.searchParams.get("access_token") || u.searchParams.get("error")) return u.search.slice(1);
-  } catch {
-    /* adres parçalanamadı */
+  const queryIdx = targetUrl.indexOf("?");
+  let query = "";
+  let hash = "";
+  if (targetUrl.charAt(0) === "#") {
+    hash = targetUrl.slice(1);
+  } else if (targetUrl.charAt(0) === "?") {
+    query = targetUrl.slice(1, hashIdx !== -1 ? hashIdx : targetUrl.length);
+    hash = hashIdx !== -1 ? targetUrl.slice(hashIdx + 1) : "";
+  } else if (hashIdx !== -1 || queryIdx !== -1) {
+    query = queryIdx !== -1 ? targetUrl.slice(queryIdx + 1, hashIdx !== -1 ? hashIdx : targetUrl.length) : "";
+    hash = hashIdx !== -1 ? targetUrl.slice(hashIdx + 1) : "";
+  } else {
+    hash = targetUrl;
   }
-  return "";
+  const raw = query && hash ? `${query}&${hash}` : query || hash;
+  return /(access_token|error)=/.test(raw) ? raw : "";
+}
+function oauthStateFromAuthorize(authUrl) {
+  try {
+    const authorize = new URL(authUrl);
+    const redirect = new URL(authorize.searchParams.get("redirect_to") || "");
+    return redirect.searchParams.get("nx_state") || "";
+  } catch {
+    return "";
+  }
+}
+function oauthLoopbackRedirect(port, state) {
+  return `http://127.0.0.1:${port}/oauth-callback${state ? `?nx_state=${encodeURIComponent(state)}` : ""}`;
+}
+function oauthLoopbackRequestAllowed(host, origin, port) {
+  const expected = `127.0.0.1:${port}`;
+  return host === expected && (!origin || origin === `http://${expected}`);
 }
 function deliverOAuth(hash) {
-  if (win && !win.isDestroyed() && hash) win.webContents.send("oauth:success", hash);
+  if (!win || win.isDestroyed() || !hash) return false;
+  const raw = oauthTokenFrom(String(hash));
+  if (!raw) return false;
+  const params = new URLSearchParams(raw);
+  const type = (params.get("type") || "").toLowerCase();
+  const states = [...new Set(params.getAll("nx_state"))];
+  const statelessType = ["signup", "magiclink", "email", "email_change", "invite", "recovery"].includes(type);
+  const callbackState = states.length === 1 ? states[0] : "";
+  if (states.length > 1 || callbackState || !statelessType) {
+    const expected = pendingOAuthState;
+    pendingOAuthState = "";
+    if (states.length > 1 || !expected || !callbackState || callbackState !== expected) return false;
+  }
+  // Stateless e-posta/recovery yalnız renderer'daki explicit confirmation + server
+  // identity doğrulamasına gider; provider token relabel'i main process'te muaf sayılmaz.
+  win.webContents.send("oauth:success", raw);
+  return true;
 }
 function startGoogleAuth(customUrl) {
   const authUrl = customUrl || "";
+  pendingOAuthState = authUrl ? oauthStateFromAuthorize(authUrl) : "";
   if (!authUrl || !win || win.isDestroyed()) return;
 
   if (loopbackServer) {
@@ -1175,24 +1216,28 @@ function startGoogleAuth(customUrl) {
   const http = require("http");
   loopbackServer = http.createServer((req, res) => {
     const reqUrl = req.url || "";
+    const address = loopbackServer ? loopbackServer.address() : null;
+    const port = address && typeof address === "object" ? address.port : 0;
+    const origin = req.headers.origin || "";
+    if (!oauthLoopbackRequestAllowed(req.headers.host, origin, port)) {
+      res.writeHead(403, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ ok: false, delivered: false }));
+      return;
+    }
 
     // 2. Adım: Tarayıcıdaki JavaScript hash belirtecini buraya GET ile iletir
     if (reqUrl.startsWith("/__oauth_token?")) {
       const hash = reqUrl.slice("/__oauth_token?".length);
       const token = oauthTokenFrom(String(hash).startsWith("#") ? hash : "#" + hash);
-      res.writeHead(200, {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-      });
-      if (token) {
-        deliverOAuth(token);
-        if (win && !win.isDestroyed()) {
-          win.show();
-          win.focus();
-          if (typeof win.flashFrame === "function") win.flashFrame(true);
-        }
+      const delivered = token ? deliverOAuth(token) : false;
+      // Same-origin loopback fetch CORS başlığı istemez; cross-origin Origin/Host reddedilir.
+      res.writeHead(200, { "Content-Type": "application/json" });
+      if (delivered && win && !win.isDestroyed()) {
+        win.show();
+        win.focus();
+        if (typeof win.flashFrame === "function") win.flashFrame(true);
       }
-      res.end(JSON.stringify({ ok: true, delivered: Boolean(token) }));
+      res.end(JSON.stringify({ ok: true, delivered }));
       setTimeout(() => {
         if (loopbackServer) {
           try {
@@ -1573,8 +1618,18 @@ function startGoogleAuth(customUrl) {
         if (hint) hint.textContent = "";
       }
 
-      var raw = (location.hash ? location.hash.slice(1) : "") || (location.search ? location.search.slice(1) : "");
-      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      var raw = [location.search ? location.search.slice(1) : "", location.hash ? location.hash.slice(1) : ""].filter(function (value) { return !!value; }).join("&");
+      try {
+        var authKeys = ["access_token", "refresh_token", "expires_in", "expires_at", "token_type", "provider_token", "provider_refresh_token", "type", "code", "error", "error_code", "error_description", "nx_state"];
+        function cleanLoopback(rawValue) {
+          var params = new URLSearchParams(rawValue);
+          authKeys.forEach(function (key) { params.delete(key); });
+          return params.toString();
+        }
+        var cleanQuery = cleanLoopback(location.search ? location.search.slice(1) : "");
+        var cleanHash = cleanLoopback(location.hash ? location.hash.slice(1) : "");
+        history.replaceState(null, "", location.pathname + (cleanQuery ? "?" + cleanQuery : "") + (cleanHash ? "#" + cleanHash : ""));
+      } catch (e) {}
       if (!raw) {
         fail(L.errNoTokenT, L.errNoTokenM);
         return;
@@ -1612,7 +1667,7 @@ function startGoogleAuth(customUrl) {
 
   loopbackServer.listen(0, "127.0.0.1", () => {
     const port = loopbackServer.address().port;
-    const redirectUrl = `http://127.0.0.1:${port}/oauth-callback`;
+    const redirectUrl = oauthLoopbackRedirect(port, pendingOAuthState);
 
     let targetUrl = authUrl;
     try {
@@ -1643,6 +1698,9 @@ function startGoogleAuth(customUrl) {
 
 ipcMain.handle("auth:google", async (_e, customUrl) => {
   startGoogleAuth(customUrl);
+});
+ipcMain.on("oauth:popup-hash", (_e, hash) => {
+  deliverOAuth(hash);
 });
 
 // ---------- Uygulama içeriği: nexus://app/... → paketlenmiş dosyalar ----------

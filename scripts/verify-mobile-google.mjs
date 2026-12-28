@@ -11,18 +11,24 @@ import { chromium } from "playwright";
 
 const PORT = 4864;
 const MIME = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-  ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml",
-  ".png": "image/png", ".webmanifest": "application/manifest+json",
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webmanifest": "application/manifest+json",
 };
+const WWW_ROOT = join(process.cwd(), "www");
 const server = http.createServer(async (req, res) => {
   try {
     const p = decodeURIComponent((req.url || "/").split("?")[0]).replace(/^\//, "") || "index.html";
-    const f = insideRoot(process.cwd(), p);
+    const f = insideRoot(WWW_ROOT, p);
+    const body = await readFile(f);
     res.writeHead(200, { "content-type": MIME[extname(f)] || "application/octet-stream" });
-    res.end(await readFile(f));
+    res.end(body);
   } catch {
-    res.writeHead(404);
+    if (!res.headersSent) res.writeHead(404);
     res.end("not found");
   }
 });
@@ -72,10 +78,16 @@ await page.route(/https:\/\/[a-z0-9]+\.supabase\.co\/.*/i, (route) => {
   return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
 });
 
-let pass = 0, fail = 0;
+let pass = 0,
+  fail = 0;
 const check = (name, ok, detail = "") => {
-  if (ok) { pass++; console.log("PASS", name); }
-  else { fail++; console.log("FAIL", name, detail); }
+  if (ok) {
+    pass++;
+    console.log("PASS", name);
+  } else {
+    fail++;
+    console.log("FAIL", name, detail);
+  }
 };
 
 await page.goto(`http://127.0.0.1:${PORT}/nexus-login.html`, { waitUntil: "load" });
@@ -91,26 +103,93 @@ await page.click("#google-login-btn");
 await page.waitForTimeout(200);
 const opened = await page.evaluate(() => window.__opened);
 const auth = new URL(opened || "about:blank");
-check("Browser opens Supabase authorize", auth.hostname.endsWith(".supabase.co") && auth.pathname === "/auth/v1/authorize", opened);
+check(
+  "Browser opens Supabase authorize",
+  auth.hostname.endsWith(".supabase.co") && auth.pathname === "/auth/v1/authorize",
+  opened,
+);
 check("provider is google", auth.searchParams.get("provider") === "google", opened);
-check("redirect returns to site relay", auth.searchParams.get("redirect_to") === "https://nexus-smarthome.pages.dev/app-auth.html", opened);
+const redirect = new URL(auth.searchParams.get("redirect_to") || "about:blank");
+check(
+  "redirect returns to site relay",
+  redirect.origin + redirect.pathname === "https://nexus-smarthome.pages.dev/app-auth.html",
+  opened,
+);
+const firstState = redirect.searchParams.get("nx_state") || "";
+check(
+  "authorize redirect carries cryptographic state",
+  /^[A-Za-z0-9_-]{43}$/.test(firstState),
+  opened,
+);
+const accessToken = `header.${Buffer.from(JSON.stringify({ sub: "u-e2e", email: "e2e@nexus.local" })).toString("base64url")}.signature`;
 
-await page.evaluate(() => {
-  window.__listeners.appUrlOpen({
-    url: "nexus://auth#access_token=fake-access&refresh_token=fake-refresh&expires_in=3600",
-  });
-});
+// Önce yanlış state: token geçerli biçimde olsa bile session yazılmamalı ve state tüketilmeli.
+await page.evaluate(
+  ({ accessToken }) => {
+    window.__listeners.appUrlOpen({
+      url: `nexus://auth?nx_state=tampered-state#access_token=${encodeURIComponent(accessToken)}&refresh_token=fake-refresh&expires_in=3600`,
+    });
+  },
+  { accessToken },
+);
+await page.waitForTimeout(700);
+const tampered = await page.evaluate(() => ({
+  path: location.pathname,
+  user: localStorage.getItem("nexusCurrentUser") || "",
+  state: localStorage.getItem("nexusOAuthState") || "",
+  session: localStorage.getItem("nexusCloudSession") || "",
+}));
+check(
+  "tampered state cannot establish a session",
+  /nexus-login\.html$/.test(tampered.path) && !tampered.user && !tampered.session,
+  JSON.stringify(tampered),
+);
+check("tampered callback consumes the pending state", !tampered.state, JSON.stringify(tampered));
+
+// Yeni bir flow başlatıp query'deki state + hash'teki bearer'ı birlikte relay edelim.
+await page.click("#google-login-btn");
+await page.waitForTimeout(200);
+const reopened = await page.evaluate(() => window.__opened);
+const secondAuth = new URL(reopened || "about:blank");
+const secondRedirect = new URL(secondAuth.searchParams.get("redirect_to") || "about:blank");
+const secondState = secondRedirect.searchParams.get("nx_state") || "";
+check(
+  "retry creates a fresh state",
+  /^[A-Za-z0-9_-]{43}$/.test(secondState) && secondState !== firstState,
+  reopened,
+);
+await page.evaluate(
+  ({ accessToken, secondState }) => {
+    window.__listeners.appUrlOpen({
+      url: `nexus://auth?nx_state=${encodeURIComponent(secondState)}&keep=query#access_token=${encodeURIComponent(accessToken)}&refresh_token=fake-refresh&expires_in=3600&keep=fragment`,
+    });
+  },
+  { accessToken, secondState },
+);
 await page.waitForURL("**/nexus-home.html", { timeout: 10000 }).catch(() => {});
 await page.waitForTimeout(500);
 const result = await page.evaluate(() => {
   const user = localStorage.getItem("nexusCurrentUser") || "";
   let session = null;
-  try { session = JSON.parse(localStorage.getItem(user + "_nexusCloudSession") || "null"); } catch (e) {}
-  return { path: location.pathname, user, token: session && session.accessToken, hash: location.hash };
+  try {
+    session = JSON.parse(localStorage.getItem(user + "_nexusCloudSession") || "null");
+  } catch (e) {}
+  return {
+    path: location.pathname,
+    user,
+    token: session && session.accessToken,
+    hash: location.hash,
+    state: localStorage.getItem("nexusOAuthState") || "",
+  };
 });
-check("lands on home after deep link", /nexus-home\.html$/.test(result.path), JSON.stringify(result));
+check(
+  "lands on home after deep link",
+  /nexus-home\.html$/.test(result.path),
+  JSON.stringify(result),
+);
 check("session user set", result.user === "e2e@nexus.local", JSON.stringify(result));
-check("session token stored", result.token === "fake-access", JSON.stringify(result));
+check("session token stored", result.token === accessToken, JSON.stringify(result));
+check("successful callback consumes state", !result.state, JSON.stringify(result));
 
 await browser.close();
 server.close();

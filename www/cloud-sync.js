@@ -19,6 +19,8 @@
   var QUEUE_KEY = "nexusCloudPendingOps";
   var DEVICE_KEY = "nexusPairedDevices";
   var ASSURANCE_KEY = "nexusMfaAssuredToken";
+  var OAUTH_STATE_KEY = "nexusOAuthState";
+  var OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
   var mfaPendingMemory = false;
   var authGeneration = 0;
   // Bir kez response-first/çakışma kanıtı görülürse signOut da fail-closed kalır.
@@ -1539,6 +1541,17 @@
     });
   }
 
+  // Out-of-band recovery/invite token'ı parola yazmadan ÖNCE exact Bearer olarak
+  // sunucuda doğrulanır; JWT sub yalnız dönen user.id ile cross-check edilir.
+  function setPasswordWithRecoveryToken(accessToken, password) {
+    var generation = authGeneration;
+    var operation = captureAuthOperation(readSession());
+    return oauthUserForToken(accessToken).then(function () {
+      if (generation !== authGeneration || !authStorageMatches(operation)) throw staleAuthOperation();
+      return setPasswordWithToken(accessToken, password);
+    });
+  }
+
   // Oturum açıkken şifre değiştirir: önce mevcut şifre doğrulanır.
   function changePassword(currentPassword, nextPassword) {
     var current = readSession();
@@ -2031,6 +2044,7 @@
   // Cihaz listesi ayrı tabloda; oturum/şifre/kurtarma bilgileri buluta HİÇ gitmez.
   var STATE_EXCLUDE = {
     nexusCloudSession: 1,
+    nexusOAuthState: 1,
     nexusMfaAssuredToken: 1,
     nexusMfaPending: 1,
     nexusMfaEnrolled: 1,
@@ -3220,36 +3234,193 @@
     window.addEventListener("pagehide", function () { try { syncState(); } catch (e) { /* kapanırken en iyi çaba */ } });
   }
 
-  // Google ile giriş: Supabase yetkilendirme adresine yönlendirir, dönüşte oturum URL'den alınır.
+  function oauthError(code, message) {
+    var error = new Error(message || code);
+    error.code = code;
+    return error;
+  }
+
+  function oauthRandomState() {
+    try {
+      var cryptoObj = (typeof window !== "undefined" && window.crypto) ||
+        (typeof crypto !== "undefined" ? crypto : null);
+      if (!cryptoObj || typeof cryptoObj.getRandomValues !== "function" || typeof btoa !== "function") return "";
+      var bytes = new Uint8Array(32);
+      cryptoObj.getRandomValues(bytes);
+      var binary = "";
+      for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function storeOAuthState(state) {
+    if (!state) return false;
+    var raw = JSON.stringify({ value: state, at: Date.now() });
+    try {
+      localStorage.setItem(OAUTH_STATE_KEY, raw);
+      return localStorage.getItem(OAUTH_STATE_KEY) === raw;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Callback girişinde await ÖNCESİ synchronous read+remove: aynı state iki continuation
+  // tarafından kullanılamaz. Cross-process localStorage atomikliği ayrı bilinen sınırdır.
+  function consumeOAuthState(expected) {
+    var raw = null;
+    try {
+      raw = localStorage.getItem(OAUTH_STATE_KEY);
+      localStorage.removeItem(OAUTH_STATE_KEY);
+    } catch (e) {
+      return false;
+    }
+    if (!raw || !expected) return false;
+    try {
+      var record = JSON.parse(raw);
+      var at = record && Number(record.at);
+      var age = Date.now() - at;
+      return !!(record && typeof record.value === "string" && record.value === expected &&
+        isFinite(at) && age >= 0 && age <= OAUTH_STATE_TTL_MS);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function oauthUrlWithState(url, state) {
+    var value = String(url || "");
+    var hashIdx = value.indexOf("#");
+    var hash = hashIdx >= 0 ? value.slice(hashIdx) : "";
+    var base = hashIdx >= 0 ? value.slice(0, hashIdx) : value;
+    var queryIdx = base.indexOf("?");
+    var path = queryIdx >= 0 ? base.slice(0, queryIdx) : base;
+    var params = new URLSearchParams(queryIdx >= 0 ? base.slice(queryIdx + 1) : "");
+    params.delete("nx_state");
+    params.append("nx_state", state);
+    return path + "?" + params.toString() + hash;
+  }
+
+  // Google ile giriş: state, bu tarayıcı/app flow'unu callback'e kriptografik olarak bağlar.
   function signInWithGoogle() {
     var c = cfg();
-    if (!c || !googleAvailable()) return;
+    if (!c || !googleAvailable()) return false;
+    var state = oauthRandomState();
+    if (!state || !storeOAuthState(state)) return false;
     var back = isWebOrigin()
       ? location.href.split("#")[0]
       : (isNativeApp() ? NATIVE_AUTH_REDIRECT : (webBase() + "/"));
+    back = oauthUrlWithState(back, state);
     var authUrl = c.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(back);
     // Masaüstü penceresi siteye gitmez. Google, uygulamanın kendi penceresinde açılır.
     if (isDesktopApp()) {
-      if (window.nexusDesktop && typeof window.nexusDesktop.googleLogin === "function") window.nexusDesktop.googleLogin(authUrl);
-      return;
+      if (window.nexusDesktop && typeof window.nexusDesktop.googleLogin === "function") {
+        window.nexusDesktop.googleLogin(authUrl);
+        return true;
+      }
+      return false;
     }
     // Mobil WebView'de Google oturum açmaya izin vermez; sistem tarayıcısı (Custom Tab) açılır.
     if (isNativeApp()) {
       var Browser = nativeBrowser();
-      if (!Browser) return;
+      if (!Browser) return false;
       try {
         Browser.open({ url: authUrl }).catch(function () {
           // Tarayıcı açılamadı: çağıran ekran hatayı kullanıcıya gösterebilir.
         });
-      } catch (e) {}
-      return;
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
     location.href = authUrl;
+    return true;
   }
 
   function hashParams() {
     var h = location.hash || "";
     return h.length > 1 ? new URLSearchParams(h.slice(1)) : null;
+  }
+
+  var OAUTH_CALLBACK_KEYS = {
+    access_token: 1, refresh_token: 1, expires_in: 1, expires_at: 1,
+    token_type: 1, provider_token: 1, provider_refresh_token: 1,
+    type: 1, code: 1, error: 1, error_code: 1, error_description: 1,
+    nx_state: 1,
+  };
+  var OAUTH_SECURITY_KEYS = [
+    "access_token", "refresh_token", "expires_in", "expires_at", "token_type", "type", "code",
+    "error", "error_code", "error_description", "provider_token", "provider_refresh_token", "nx_state",
+  ];
+
+  function oauthUnique(values) {
+    var out = [];
+    for (var i = 0; i < values.length; i++) {
+      if (out.indexOf(values[i]) === -1) out.push(values[i]);
+    }
+    return out;
+  }
+
+  function readOAuthCallback(explicitHash) {
+    var queryRaw = "";
+    var hashRaw = "";
+    if (explicitHash !== undefined && explicitHash !== null && String(explicitHash)) {
+      var value = String(explicitHash);
+      var hashIdx = value.indexOf("#");
+      var queryIdx = value.indexOf("?");
+      if (value.charAt(0) === "#") {
+        hashRaw = value.slice(1);
+      } else if (value.charAt(0) === "?") {
+        queryRaw = value.slice(1, hashIdx >= 0 ? hashIdx : value.length);
+        hashRaw = hashIdx >= 0 ? value.slice(hashIdx + 1) : "";
+      } else if (hashIdx >= 0 || queryIdx >= 0) {
+        queryRaw = queryIdx >= 0 ? value.slice(queryIdx + 1, hashIdx >= 0 ? hashIdx : value.length) : "";
+        hashRaw = hashIdx >= 0 ? value.slice(hashIdx + 1) : "";
+      } else {
+        hashRaw = value;
+      }
+    } else if (typeof location !== "undefined") {
+      queryRaw = String(location.search || "").replace(/^\?/, "");
+      hashRaw = String(location.hash || "").replace(/^#/, "");
+    }
+    var query = new URLSearchParams(queryRaw);
+    var hash = new URLSearchParams(hashRaw);
+    for (var i = 0; i < OAUTH_SECURITY_KEYS.length; i++) {
+      var key = OAUTH_SECURITY_KEYS[i];
+      var queryValues = query.getAll(key);
+      var hashValues = hash.getAll(key);
+      var conflict = oauthUnique(queryValues).length > 1 || oauthUnique(hashValues).length > 1 ||
+        (!!queryValues.length && !!hashValues.length && oauthUnique(queryValues.concat(hashValues)).length > 1);
+      if (conflict) {
+        throw oauthError(key === "nx_state" ? "oauth_state_invalid" : "oauth_callback_invalid",
+          "Conflicting OAuth callback parameters");
+      }
+    }
+    var merged = new URLSearchParams(queryRaw);
+    hash.forEach(function (value, key) {
+      if (!merged.has(key)) merged.append(key, value);
+    });
+    return { params: merged, query: query, hash: hash };
+  }
+
+  function cleanOAuthComponent(raw, onlyState) {
+    var params = new URLSearchParams(String(raw || "").replace(/^[?#]/, ""));
+    if (onlyState) {
+      params.delete("nx_state");
+    } else {
+      Object.keys(OAUTH_CALLBACK_KEYS).forEach(function (key) { params.delete(key); });
+    }
+    return params.toString();
+  }
+
+  function cleanOAuthLocation(onlyState) {
+    if (typeof location === "undefined" || typeof history === "undefined" || !history.replaceState) return;
+    try {
+      var search = cleanOAuthComponent(location.search, onlyState);
+      var hash = cleanOAuthComponent(location.hash, onlyState);
+      history.replaceState(null, "", String(location.pathname || "") +
+        (search ? "?" + search : "") + (hash ? "#" + hash : ""));
+    } catch (e) {}
   }
 
   // Bağlantıdaki hata (süresi dolmuş şifre sıfırlama bağlantısı gibi); varsa metin döner.
@@ -3263,28 +3434,120 @@
     return text.replace(/\+/g, " ");
   }
 
-  // Şifre sıfırlama bağlantısından dönüldüyse geçici belirteci verir (oturum AÇMAZ).
+  // Recovery ve invite yalnız geçici belirteç verir (oturum AÇMAZ). Invite buradan
+  // zorunlu parola kurulumuna gider; kabul edildi diye sessizce session yazılmaz.
   function recoveryTokenFromHash() {
     var p = hashParams();
-    if (!p || p.get("type") !== "recovery" || !p.get("access_token")) return null;
+    var type = p && String(p.get("type") || "").toLowerCase();
+    if (!p || (type !== "recovery" && type !== "invite") || !p.get("access_token")) return null;
     var token = p.get("access_token");
-    history.replaceState(null, "", location.pathname + location.search);
+    cleanOAuthLocation(false);
     return token;
   }
 
-  // Google / e-posta doğrulama bağlantısı dönüşü: belirteçlerden oturum kurar.
+  function redirectOAuthPasswordSetup(callback, explicitHash) {
+    if (typeof location === "undefined" || typeof location.replace !== "function") return false;
+    var queryRaw = explicitHash ? callback.query.toString() : String(location.search || "").replace(/^\?/, "");
+    // Query string/request-line loglarına bearer sızmasın: auth alanları query'den çıkarılır.
+    var search = cleanOAuthComponent(queryRaw, false);
+    var hash = new URLSearchParams();
+    callback.hash.forEach(function (value, key) {
+      if (!OAUTH_CALLBACK_KEYS[key]) hash.append(key, value);
+    });
+    // Token query'den geldiyse bile yalnız fragment'e, refresh/provider token'ı olmadan taşınır.
+    hash.set("access_token", callback.params.get("access_token") || "");
+    var type = callback.params.get("type") || "";
+    if (type) hash.set("type", type);
+    var fragment = hash.toString();
+    location.replace("nexus-forgot-password.html" + (search ? "?" + search : "") +
+      (fragment ? "#" + fragment : ""));
+    return true;
+  }
+
+  function oauthUserForToken(access) {
+    return api("/auth/v1/user", { headers: { Authorization: "Bearer " + access } }).then(function (user) {
+      // Unsigned decode yalnız cross-check'tir; proof exact Bearer'ın server GET sonucudur.
+      var claims = jwtClaims(access);
+      if (!user || !user.id || !claims.sub || claims.sub !== user.id) {
+        throw oauthError("oauth_identity_mismatch", "Bearer token identity does not match the server user");
+      }
+      return user;
+    });
+  }
+
+  // Google / e-posta doğrulama bağlantısı dönüşü. Provider flow state zorunludur;
+  // state-less e-posta bearer'ı ancak açık kullanıcı onayıyla session'a çevrilebilir.
   function completeOAuthFromHash(explicitHash) {
-    var p = explicitHash ? new URLSearchParams(explicitHash.replace(/^#/, "")) : hashParams();
-    if (!p || !p.get("access_token") || p.get("type") === "recovery") return Promise.resolve(null);
+    var callback;
+    try {
+      callback = readOAuthCallback(explicitHash);
+    } catch (e) {
+      if (e && e.code === "oauth_state_invalid") consumeOAuthState("");
+      if (!explicitHash) cleanOAuthLocation(false);
+      return Promise.reject(e);
+    }
+    var p = callback.params;
+    if (!p.get("access_token")) {
+      if (p.get("error") || p.get("nx_state")) {
+        consumeOAuthState(p.get("nx_state") || "");
+        if (!explicitHash) cleanOAuthLocation(false);
+      }
+      return Promise.resolve(null);
+    }
+    // Before-image callback entry'de alınır; state/confirm/history cleanup sırasında
+    // response-first başka hesap gelirse aşağıdaki pre-dispatch kontrolü onu absorb etmez.
+    var generation = authGeneration;
+    var operation = captureAuthOperation(readSession());
     var access = p.get("access_token");
     var refresh = p.get("refresh_token") || "";
     var expires = parseInt(p.get("expires_in") || "3600", 10);
-    var generation = authGeneration;
-    var operation = captureAuthOperation(readSession());
-    if (!explicitHash && typeof history !== "undefined" && history.replaceState) {
-      history.replaceState(null, "", location.pathname + location.search);
+    var type = String(p.get("type") || "").toLowerCase();
+    var callbackState = p.get("nx_state") || "";
+    var emailType = ["signup", "magiclink", "email", "email_change", "invite", "recovery"].indexOf(type) >= 0;
+    if (callbackState || !emailType) {
+      // Provider ve bilinmeyen type state'siz kabul edilmez. Read+remove karşılaştırmadan
+      // önce olur; mismatch/replay de saklanan state'i tüketir.
+      if (!consumeOAuthState(callbackState)) {
+        if (!explicitHash) cleanOAuthLocation(false);
+        return Promise.reject(oauthError("oauth_state_invalid", "OAuth state is invalid or already used"));
+      }
+    } else {
+      // Type yalnız başına provider token'ı muaf tutmaz: relabel edilmiş Google token'ı da
+      // bu explicit confirmation kapısından geçer. Confirm yoksa/reddedilirse fail-closed.
+      var message = type === "invite"
+        ? "Bu davet bağlantısı doğrulanıp zorunlu parola kurulumunu açacak. Devam etmek istiyor musunuz?"
+        : (type === "recovery"
+          ? "Bu bağlantı doğrulanıp parola sıfırlama ekranını açacak. Bu sıfırlamayı siz istediniz ve devam etmek istiyor musunuz?"
+          : (type === "email_change"
+            ? "Bu bağlantı e-posta adresi değişikliğini onaylayıp NEXUS'ta yeni bir oturum açacak. Devam etmek istiyor musunuz?"
+            : "Bu e-posta bağlantısı NEXUS'ta yeni bir oturum açacak. Bu bağlantıyı siz istediniz ve devam etmek istiyor musunuz?"));
+      var confirmed = false;
+      try {
+        confirmed = typeof window.confirm === "function" && window.confirm(message) === true;
+      } catch (e) {
+        confirmed = false;
+      }
+      if (!confirmed) {
+        if (!explicitHash) cleanOAuthLocation(false);
+        return Promise.resolve(null);
+      }
     }
-    return api("/auth/v1/user", { headers: { Authorization: "Bearer " + access } }).then(function (user) {
+    if (!explicitHash) cleanOAuthLocation(false);
+    if (generation !== authGeneration || !authStorageMatches(operation)) {
+      return Promise.reject(staleAuthOperation());
+    }
+    if (type === "invite" || type === "recovery") {
+      // İkisi de state'siz/out-of-band kalabilir; ancak relabel edilmiş provider token'ı
+      // açık onay + exact Bearer server doğrulaması olmadan parola akışına taşınmaz.
+      return oauthUserForToken(access).then(function () {
+        if (generation !== authGeneration || !authStorageMatches(operation)) throw staleAuthOperation();
+        if (!redirectOAuthPasswordSetup(callback, explicitHash)) {
+          throw oauthError("oauth_password_setup_failed", "Password setup could not be opened");
+        }
+        return null;
+      });
+    }
+    return oauthUserForToken(access).then(function (user) {
       var meta = user.user_metadata || {};
       var avatar = meta.avatar_url || meta.picture || "";
       var s = {
@@ -3350,12 +3613,12 @@
     if (!url || typeof url !== "string") return "";
     if (!/^nexus:\/\/auth(?:[/?#]|$)/i.test(url)) return "";
     var hashIdx = url.indexOf("#");
-    var hash = hashIdx !== -1 ? url.slice(hashIdx) : "";
-    if (!hash) {
-      var qIdx = url.indexOf("?");
-      if (qIdx !== -1) hash = "#" + url.slice(qIdx + 1);
-    }
-    return /(access_token|error)=/.test(hash) ? hash : "";
+    var queryIdx = url.indexOf("?");
+    var query = queryIdx !== -1 ? url.slice(queryIdx + 1, hashIdx !== -1 ? hashIdx : url.length) : "";
+    var hash = hashIdx !== -1 ? url.slice(hashIdx + 1) : "";
+    // Query+hash birlikte taşınır; duplicate nx_state değerleri ezilmez, callback çakışmayı görür.
+    var raw = query && hash ? query + "&" + hash : (query || hash);
+    return /(access_token|error)=/.test(raw) ? "#" + raw : "";
   }
 
   // Siri / Kestirmeler: nexus://run/<kayıt kimliği> uygulamayı açar ve o Tıkla ve Çalıştır kaydını ana ekranda
@@ -3657,6 +3920,7 @@
     hashError: hashError,
     recover: recover,
     setPasswordWithToken: setPasswordWithToken,
+    setPasswordWithRecoveryToken: setPasswordWithRecoveryToken,
     changePassword: changePassword,
     passwordStatus: passwordStatus,
     setPasswordWithSession: setPasswordWithSession,

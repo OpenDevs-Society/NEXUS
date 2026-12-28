@@ -1332,6 +1332,48 @@ suspended-process assumptions remain; discovery records are not OAuth state. Pro
 state/login-CSRF binding and hosted email-bearer confirmation remain open work, not claimed as
 qualified by this slice.
 
+## OAuth state, bearer binding and Desktop relay qualification (2026-12-28)
+
+- Provider Google flow now uses 32-byte cryptographic `nx_state`, a ten-minute TTL and synchronous
+  read+remove consumption before any await. Missing, wrong, expired and replayed state fails closed.
+  Query and fragment parameters are merged without dropping duplicates; conflicting security
+  parameters are rejected and cleanup removes auth/state keys while preserving unrelated parameters.
+  Callback entry captures generation and the auth before-image, then revalidates them after cleanup,
+  before dispatch and after password-setup validation so response-first account data is not absorbed.
+- Every bearer session write requires exact-token `GET /auth/v1/user` and JWT `sub === user.id`.
+  Stateless signup/magiclink/email/email_change callbacks require explicit user confirmation; type
+  labels alone never exempt a relabeled provider token. Invite and recovery remain session-free,
+  require confirmation and server identity validation before password setup, carry the access token
+  only in the fragment, and validate the exact bearer again before the password PUT.
+- Android relay preserves query+hash state. Desktop carries the same state through loopback,
+  deep-link/open-url, second-instance, navigation/window-open and the previously unwired popup IPC.
+  Main-process delivery consumes its pending state once; loopback requires the exact Host/Origin
+  pair and no longer emits `Access-Control-Allow-Origin: *`.
+- Regressions were proven red before fixes for state/replay/sub mismatch, pre-capture response-first
+  B writes, invite/recovery confirmation and token hygiene, and Desktop relay. Independent reviews
+  found the initial pre-capture, invite and Desktop gaps; final OAuth review turn 7 and MFA review
+  turn 30 reported **CLEAN — all scoped checks pass in the current code**.
+- Final evidence: auth **206/206**; Desktop OAuth **8/8**, including mock-handler Origin 403,
+  valid delivery and replay rejection; focused ten-file gate **308/308**; isolated QA **39/39**;
+  full isolated suite **175 files / 3,145 tests in 39.16 s**, exit 0. Mobile E2E on the expected
+  **Chromium 1260 passed 13/13**, including tampered state, fresh-state retry and query+hash relay.
+  `pnpm typecheck`, `pnpm format:check` and `git diff --check` passed.
+- Guarded build `revoke-final`: **923/923 files / 0 differences**; all three protected restores
+  matched. Root `public/` stayed **61/61 / 0 differences** after build and smoke; all five user-file
+  and three `www/public` protected hashes stayed unchanged. Smoke passed with **0 informational
+  notes**. SHELL: **144 files / 3,115,056 bytes / 30,672 bytes headroom / 0 missing**, all stamps
+  `nexus-shell-10ee1ddfd109`.
+
+Limits: state consumption is synchronous within the runtime, but localStorage still has no
+cross-process atomic compare-and-delete; a noncooperating writer inside one storage call remains a
+residual TOCTOU limit. Confirmation, storage and loopback tests are mocks, not real hosted
+cross-tab/device qualification or a real Electron/OS protocol-registration test. Android `nexus://`
+remains an unverified custom scheme, and the protected APK was not rebuilt or installed by this
+slice. Fail-closed behavior can require a legitimate retry. Hosted `scripts/site-build.mjs` still
+needs its separate state + server-validation change; Supabase redirect allow-list tolerance for
+appended `?nx_state=` and real hosted email/provider callback shapes remain external qualification
+blockers. No fleet-wide flawless claim is made by this slice.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

@@ -1862,6 +1862,16 @@ describe("generated marketing site static script CSP", () => {
     );
     expect(query.elements.get("download-link").href).toBe("/#downloads");
 
+    const merged = runAppAuth({
+      language: "en-US",
+      search: "?nx_state=query-state&keep=query",
+      hash: "#access_token=fake-access&refresh_token=fake-refresh&nx_state=fragment-state&keep=fragment",
+    });
+    expect(merged.elements.get("open-app").href).toBe(
+      "nexus://auth#nx_state=query-state&keep=query&access_token=fake-access&refresh_token=fake-refresh&nx_state=fragment-state&keep=fragment",
+    );
+    expect(merged.historyCalls).toEqual([[null, "", "/app-auth.html?keep=query#keep=fragment"]]);
+
     const failure = runAppAuth({
       language: "en-US",
       hash: "#error=access_denied&error_description=Expired%20link",

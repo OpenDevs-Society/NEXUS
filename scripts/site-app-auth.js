@@ -24,15 +24,28 @@
 
   var hash = location.hash && location.hash.length > 1 ? location.hash.slice(1) : "";
   var query = location.search && location.search.length > 1 ? location.search.slice(1) : "";
-  var raw = hash || query;
+  // nx_state query'de, bearer hash'te gelebilir; birini düşürmek login-CSRF koruması kırardı.
+  // Duplicate değerler de korunur ki uygulama çakışan state'i reddedebilsin.
+  var raw = query && hash ? query + "&" + hash : (query || hash);
   var params = new URLSearchParams(raw);
   var hasToken = !!(params.get("access_token") && params.get("refresh_token"));
   var error = params.get("error") || "";
   var appUrl = "nexus://auth" + (raw ? "#" + raw : "");
 
-  // Belirteçleri tarayıcı geçmişinde bırakma; adres çubuğu temiz kalsın.
+  // Belirteçleri tarayıcı geçmişinde bırakma; ilgisiz query/hash parametrelerini koru.
   try {
-    history.replaceState(null, "", location.pathname);
+    var authKeys = ["access_token", "refresh_token", "expires_in", "expires_at", "token_type",
+      "provider_token", "provider_refresh_token", "type", "code", "error", "error_code",
+      "error_description", "nx_state"];
+    function clean(rawValue) {
+      var cleanParams = new URLSearchParams(rawValue);
+      authKeys.forEach(function (key) { cleanParams.delete(key); });
+      return cleanParams.toString();
+    }
+    var cleanQuery = clean(query);
+    var cleanHash = clean(hash);
+    history.replaceState(null, "", location.pathname + (cleanQuery ? "?" + cleanQuery : "") +
+      (cleanHash ? "#" + cleanHash : ""));
   } catch (e) {}
 
   if (hasToken) {

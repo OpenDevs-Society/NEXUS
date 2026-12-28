@@ -49,7 +49,7 @@ var recoveryToken = null;
       if (a !== b) { showForgotToast('Şifreler eşleşmiyor.', true); return; }
       var btn = document.getElementById('save-password-btn');
       btn.disabled = true;
-      window.nexusCloud.setPasswordWithToken(recoveryToken, a).then(function () {
+      window.nexusCloud.setPasswordWithRecoveryToken(recoveryToken, a).then(function () {
         recoveryToken = null;
         showForgotToast('Şifren güncellendi. Şimdi giriş yapabilirsin.', false, true);
         setTimeout(function () { window.location.href = 'nexus-login.html'; }, 1400);
