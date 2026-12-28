@@ -13,7 +13,14 @@ const UI = readFileSync(resolve(ROOT, "src/app/location-trigger.js"), "utf8");
 
 const HOME = { lat: 41.0, lon: 29.0 };
 // ~1 derece enlem ≈ 111 km; 0.001 derece ≈ 111 m.
-const at = (metersNorth: number) => ({
+type Position = {
+  coords: { latitude: number; longitude: number; accuracy?: number };
+};
+
+const at = (metersNorth: number, accuracy = 5): Position => ({
+  coords: { latitude: HOME.lat + metersNorth / 111195, longitude: HOME.lon, accuracy },
+});
+const withoutAccuracy = (metersNorth: number): Position => ({
   coords: { latitude: HOME.lat + metersNorth / 111195, longitude: HOME.lon },
 });
 
@@ -23,7 +30,7 @@ function setup(opts: {
   home?: boolean;
   event?: string;
   radius?: number;
-  positions: Array<{ coords: { latitude: number; longitude: number } } | "fail">;
+  positions: Array<Position | "fail">;
 }) {
   const store = new Map<string, string>();
   if (opts.home !== false) store.set("nexusWeatherCoords", JSON.stringify(HOME));
@@ -111,6 +118,44 @@ describe("konum tetikleyicisi", () => {
     await t.engine.watchLocation(true);
     expect(await t.engine.watchLocation(true)).toBe(1); // 250 m < 300 m
     expect(await t.engine.watchLocation(true)).toBe(0); // 'arrive' ayrılışta çalışmaz
+  });
+
+  it("belirsiz doğruluk locLast durumunu değiştirmez; sonraki kesin iç konumu arrive tetikler", async () => {
+    const t = setup({ positions: [at(2000), at(100, 100), at(50)] });
+    expect(await t.engine.watchLocation(true)).toBe(0); // kesin dışarı
+    expect(await t.engine.watchLocation(true)).toBe(0); // 100 m ± 100 m: yarıçap belirsiz
+    expect(t.ranScenes).toEqual([]);
+    expect(await t.engine.watchLocation(true)).toBe(1); // önceki kesin durum hâlâ dışarı
+    expect(t.ranScenes).toEqual(["evde"]);
+  });
+
+  it("belirsiz dış konumu leave tetiklemez ve önceki iç durumu korur", async () => {
+    const t = setup({ event: "leave", positions: [at(50), at(200, 100), at(2000)] });
+    expect(await t.engine.watchLocation(true)).toBe(0); // kesin içeride: başlangıç
+    expect(await t.engine.watchLocation(true)).toBe(0); // 200 m ± 100 m: 150 m sınırı belirsiz
+    expect(t.ranScenes).toEqual([]);
+    expect(await t.engine.watchLocation(true)).toBe(1); // kesin dışarı: önceki durum hâlâ içeride
+    expect(t.ranScenes).toEqual(["evde"]);
+  });
+
+  it("eksik, sıfır, negatif, NaN ve sonsuz accuracy belirsizdir ve tanı yalnızca bir kez yazılır", async () => {
+    const t = setup({
+      positions: [
+        at(2000),
+        withoutAccuracy(50),
+        at(50, 0),
+        at(50, -5),
+        at(50, NaN),
+        at(50, Infinity),
+        at(50),
+      ],
+    });
+    expect(await t.engine.watchLocation(true)).toBe(0);
+    for (let i = 0; i < 5; i++) expect(await t.engine.watchLocation(true)).toBe(0);
+    expect(t.ranScenes).toEqual([]);
+    expect(t.events().filter((e) => e.detail.includes("doğruluğu"))).toHaveLength(1);
+    expect(await t.engine.watchLocation(true)).toBe(1);
+    expect(t.ranScenes).toEqual(["evde"]);
   });
 
   it("mobil değilse, izin yoksa, ev konumu yoksa ya da konum okunamıyorsa tetiklemez ve nedenini yazar", async () => {

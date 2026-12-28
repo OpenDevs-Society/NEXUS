@@ -107,9 +107,16 @@
       });
   }
 
+  function httpStatusError(status) {
+    var e = new Error("http " + status);
+    e.code = "http";
+    e.status = status;
+    return e;
+  }
+
   function getJson(url, timeoutMs) {
     return request({ url: url, timeoutMs: timeoutMs }).then(function (res) {
-      if (res.status < 200 || res.status >= 300) throw new Error("http " + res.status);
+      if (res.status < 200 || res.status >= 300) throw httpStatusError(res.status);
       return JSON.parse(res.text);
     });
   }
@@ -121,7 +128,7 @@
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },
     }).then(function (res) {
-      if (res.status < 200 || res.status >= 300) throw new Error("http " + res.status);
+      if (res.status < 200 || res.status >= 300) throw httpStatusError(res.status);
       try {
         return JSON.parse(res.text);
       } catch (e) {
@@ -4225,7 +4232,8 @@
 
   // --- Uzak erişim adresi (isteğe bağlı) ---------------------------------------------------------------
   // Evin dışındayken (VPN / port yönlendirme) bir cihaza ya da hub'a (Hue köprüsü, Home Assistant) başka bir
-  // adresten ulaşılıyorsa, yerel adres yanıt vermediğinde BU adres denenir. Eşleme yalnızca bu cihazda
+  // adresten ulaşılıyorsa, yalnızca yerel bağlantı/taşıma hatasında BU adres denenir; HTTP, kimlik,
+  // protokol ve ayrıştırma hatalarında ikinci istek atılmaz. Eşleme yalnızca bu cihazda
   // ("nexusRemoteHosts": { yerelHost: uzakHost }) tutulur, buluta gitmez. İkisi de başarısızsa ilk (yerel)
   // hata döner: yanıt veren bir adres yoksa asla "başarılı" gösterilmez.
   var REMOTE_KEY = "nexusRemoteHosts";
@@ -4253,7 +4261,7 @@
     if (remote === "" || remote == null) delete map[localHost];
     else {
       var n = normalizeRemoteHost(remote);
-      if (!n) return false;
+      if (!n || lanAddressError(n)) return false;
       map[localHost] = n;
     }
     try {
@@ -4265,6 +4273,27 @@
       return false;
     }
   }
+  // Uzak adres yalnızca gerçek taşıma/bağlantı hatasında denenir. HTTP yanıtı, kimlik doğrulama,
+  // protokol veya ayrıştırma hatası yerel cihazdan geldiğinde ikinci istek atılmaz; özellikle yazma
+  // komutu çoğaltılmaz ve uzak cihaza beklenmeyen kimlik bilgisi gönderilmez. Bilinmeyen hatalar da
+  // güvenlik açısından yeniden denenmez. Köprü adaptörleri açıkça remoteTransport=true işaretleyebilir.
+  function isTransportFailure(err) {
+    if (!err) return false;
+    if (err.remoteTransport === false) return false;
+    if (typeof err.status === "number" && err.status >= 100 && err.status <= 599) return false;
+    if (err.name === "SyntaxError") return false;
+    if (err.remoteTransport === true) return true;
+    if (err.name === "AbortError" || err.name === "TimeoutError") return true;
+    var code = String(err.code || "").toUpperCase();
+    var message = String(err.message || "");
+    if (code) {
+      var transportCode = /^(?:E(?:CONNREFUSED|CONNRESET|CONNABORTED|NOTFOUND|HOSTUNREACH|HOSTDOWN|NETUNREACH|NETDOWN|NETRESET|TIMEDOUT|AI_AGAIN|PIPE)|UND_ERR_(?:CONNECT_TIMEOUT|SOCKET|CONNECT)|TIMEOUT|NETWORK_ERROR|FETCH_FAILED|CONNECTION_CLOSED|CONNECTION_RESET|ABORT_ERR)$/.test(code);
+      // MQTT'nin uygulama yanıtı beklerken verdiği timeout, bağlantı kurulamaması değildir.
+      if (code === "TIMEOUT" && /(?:yanıt|response|broker|mqtt)/i.test(message)) return false;
+      return transportCode;
+    }
+    return /(?:E(?:CONNREFUSED|CONNRESET|CONNABORTED|NOTFOUND|HOSTUNREACH|HOSTDOWN|NETUNREACH|NETDOWN|NETRESET|TIMEDOUT|AI_AGAIN|PIPE)|UND_ERR_CONNECT_TIMEOUT|fetch failed|failed to fetch|network error|network request failed|network connection|network is unreachable|network unavailable|network lost|network socket disconnected|timeout|timed out|zaman aşımı|ulaşılamadı|ulaşılamıyor|bağlantı (?:kurulamadı|reddedildi|koptu|kapandı|kaybedildi)|connection (?:refused|reset|closed|failed|lost|timeout)|socket (?:closed|error|hang up)|host unreachable)/i.test(message);
+  }
   function withRemote(device, run) {
     migrateRecordSecrets();
     device = withSecrets(device);
@@ -4273,12 +4302,16 @@
         return run(device);
       })
       .catch(function (err) {
-      var r = device && device.host ? remoteMap()[device.host] : null;
-      if (!r || r === device.host) throw err;
-      return Promise.resolve().then(function () { return run(Object.assign({}, device, { host: r })); }).catch(function () {
-        throw err;
+        var r = device && device.host ? remoteMap()[device.host] : null;
+        if (!r || r === device.host || !isTransportFailure(err)) throw err;
+        return Promise.resolve()
+          .then(function () {
+            return run(Object.assign({}, device, { host: r }));
+          })
+          .catch(function () {
+            throw err;
+          });
       });
-    });
   }
 
   window.nexusLan = {
@@ -4359,7 +4392,7 @@
       return withRemote(device, function (d) {
         return Promise.resolve(p.write(d, capability, value)).then(function (res) {
           if (res && typeof res.status === "number" && (res.status < 200 || res.status >= 300)) {
-            throw new Error("http " + res.status);
+            throw httpStatusError(res.status);
           }
           return res;
         });

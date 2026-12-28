@@ -643,8 +643,9 @@
   // trigger = { type:'location', event:'arrive'|'leave', radius:<metre> }. Merkez, kullanıcının seçtiği ev konumudur
   // (nexusWeatherCoords). YALNIZCA mobil uygulamada (Capacitor Geolocation) ve uygulama AÇIKKEN çalışır: arka plan
   // konumu (ACCESS_BACKGROUND_LOCATION) istenmez. İzin yoksa, ev konumu seçilmemişse ya da konum okunamıyorsa hiçbir
-  // şey tetiklenmez ve nedeni olay günlüğüne bir kez yazılır (uydurma konum yok). İlk okuma yalnız başlangıç durumudur;
-  // "dışarıdan içeriye" geçişte arrive, "içeriden dışarıya" geçişte leave çalışır. İzin istemek yalnız arayüzün
+  // şey tetiklenmez ve nedeni olay günlüğüne bir kez yazılır (uydurma konum yok). GPS accuracy hata payı
+  // yarıçap sınırını belirsizleştirirse önceki durum korunur ve otomasyon çalışmaz. İlk kesin okuma yalnız
+  // başlangıç durumudur; "dışarıdan içeriye" geçişte arrive, "içeriden dışarıya" geçişte leave çalışır. İzin istemek yalnız arayüzün
   // işidir (nexus-skills.html), motor asla izin penceresi açmaz.
   var LOC_EVERY_MS = 60 * 1000;
   var locLast = {};
@@ -726,11 +727,24 @@
             var c = pos && pos.coords;
             if (!c || !isFinite(c.latitude) || !isFinite(c.longitude)) return 0;
             var d = distanceM(home, { lat: c.latitude, lon: c.longitude });
+            var accuracy = c.accuracy;
+            var accuracyKnown = typeof accuracy === "number" && isFinite(accuracy) && accuracy > 0;
             var fired = 0;
+            var uncertainRules = [];
             rules.forEach(function (a) {
               var radius = Number(a.trigger.radius);
               if (!isFinite(radius) || radius < 50) radius = 150;
-              var inside = d <= radius;
+              var inside = null;
+              if (accuracyKnown) {
+                if (d + accuracy <= radius) inside = true;
+                else if (d - accuracy > radius) inside = false;
+              }
+              // Ölçüm hata payı yarıçapı geçiyorsa konum belirsizdir: önceki kesin durumu
+              // bozmayız ve arrive/leave otomasyonunu çalıştırmayız.
+              if (inside === null) {
+                uncertainRules.push(a);
+                return;
+              }
               var before = locLast[a.id];
               locLast[a.id] = inside;
               if (before === undefined || before === inside) return;
@@ -739,6 +753,13 @@
                 fired++;
               }
             });
+            if (uncertainRules.length)
+              noteOnce(
+                uncertainRules,
+                "accuracy",
+                "Konum doğruluğu belirsiz; otomasyon tetiklenmedi.",
+                "Location accuracy is uncertain; automation was not triggered.",
+              );
             return fired;
           });
       })

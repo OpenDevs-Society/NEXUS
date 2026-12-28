@@ -1081,6 +1081,39 @@ Limits: these are mock storage/REST tests, not hosted Supabase or real FCM deliv
 Closed-app push still requires the external two-account/phone/browser checks. Already downloaded
 backup files cannot be recalled; newly exported backups exclude the token.
 
+## Remote fallback and location accuracy qualification (2026-12-27)
+
+- `packages/web/src/lan-remote-host.test.ts` now has **15 tests**. Local HTTP 401/403/404/500,
+  authentication, malformed JSON and unclassified protocol failures produce zero remote requests;
+  a local HTTP 500 write produces exactly one write request. Genuine connection failure still uses
+  the remote read fallback, and if both targets fail the original local error object is preserved.
+  Public remote input returns `false` without writing a mapping; private/VPN `100.64.0.5` remains valid.
+  The focused connector regression run passed **6 files / 78 tests**.
+- `packages/web/src/location-trigger.test.ts` now has **9 tests** with realistic accuracy values.
+  Certain inside means `distance + accuracy <= radius`; certain outside means
+  `distance - accuracy > radius`. Every other result, including missing, zero, negative, NaN or
+  infinite accuracy, leaves `locLast` unchanged and fires no automation. A diagnostic is recorded
+  once per affected rule per day. Accurate arrive and leave crossings still fire exactly once.
+- The first unrestricted parallel run before mirror synchronization had **6 failures**: four stale
+  mirror assertions and two resource timeouts. These were not counted as passes. After
+  `node scripts/sync-www.mjs`, the same three files passed **73/73** in isolation. The final actual
+  `pnpm test` then passed **171 files / 2,991 tests** in **58.02 s**; `pnpm typecheck` and
+  `pnpm format:check` also passed.
+- Guarded marketing build: **923/923 files, 0 differences**; all three protected restores matched.
+  The user-owned root `public/` stayed **61/61 files, 0 differences**, and all five protected user
+  files retained their SHA-256 hashes. SHELL: **144 files / 3,108,473 bytes / 3,035.6 KiB /
+  37,255 bytes headroom / 0 missing**; source, www, iOS, Android and desktop stamps match
+  `nexus-shell-f9b6f37eb254`.
+- Site smoke passed with **0 informational notes**. The header audit initially could not start because
+  Playwright 1.66.1 expects a Chromium 1260 binary that is not installed. A background run of the
+  unchanged audit script with a process-local executable override to the existing Chromium 1259 then
+  completed with exit 0: **340 measurements / 0 findings**, with empty `probeErrors` and
+  `displayIssues`. This is evidence from Chromium 1259, not the expected 1260 binary.
+
+Limits: remote fallback is verified with mocked transports, not a real VPN or physical device.
+Location accuracy is verified with Capacitor mocks, not real GPS hardware. Closed-app/background
+geofencing remains unimplemented; the guard applies only while the mobile app is open.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

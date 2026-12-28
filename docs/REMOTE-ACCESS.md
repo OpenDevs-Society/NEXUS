@@ -14,15 +14,18 @@ behaves as it does at home: same device addresses, no extra setting.
 - There is no "hub" server that the phone connects to. The desktop app and the phone app each talk to
   the devices themselves ([ARCHITECTURE.md](ARCHITECTURE.md)).
 - **Local-address guard.** Commands are only sent to local addresses: `localhost`, `10.x.x.x`,
-  `172.16–31.x.x`, `192.168.x.x`, `169.254.x.x`, IPv6 `fc00::/7` / `fe80::/10`, and names ending in
-  `.local` (the app layer also accepts `.lan`, `.home`, `.internal`, `.home.arpa`). Anything else
+  `172.16–31.x.x`, `192.168.x.x`, `169.254.x.x`, VPN/CGNAT `100.64–127.x.x`, IPv6 `fc00::/7` /
+  `fe80::/10`, and names ending in `.local` (the app layer also accepts `.lan`, `.home`, `.internal`,
+  `.home.arpa`). Anything else
   is refused with a "not a local network address" error. The desktop app enforces the same rule
   again on its side (`isPrivateHost` in `desktop/main.cjs`), so a public address can never be
   reached by a command.
 - **Consequence for VPNs:** the VPN has to carry your **home subnet** (e.g. `192.168.1.0/24`) so the
   devices' existing local IPs keep working (a *subnet router* / site-to-site style setup). Reaching
-  devices by a VPN-internal address does not work: Tailscale's `100.x.y.z` addresses and `*.ts.net`
-  names are not in the allowed list above and will be refused.
+  devices by a VPN-internal address does not work automatically: Tailscale's `100.64.0.0/10` addresses
+  are accepted by the app guard, but other `100.x.y.z` addresses and public `*.ts.net` names are refused.
+  A subnet router remains the simplest option because existing paired `192.168.x.y` addresses keep working
+  without per-device mappings.
 
 ## Option A — Tailscale subnet router (easiest)
 
@@ -71,10 +74,13 @@ opening any port.
 ## What does not work remotely (honest limits)
 
 - **Remote address (optional).** Settings → Remote Access Address lets you give a paired device or hub (Hue bridge,
-  Home Assistant) a second address, for example a Tailscale 100.x address or a forwarded port. NEXUS tries the local
-  address first and uses the remote one only when the local one does not answer; if neither answers it reports the failure.
-  Only private/VPN ranges (including 100.64.0.0/10) are accepted, never public addresses. The mapping stays on the device
-  and is not synced or backed up. Not verified against a real VPN yet.
+  Home Assistant) a second address, for example a Tailscale 100.64–127.x address. NEXUS tries the local address first
+  and uses the remote one only for a positively identified transport failure (connection refusal, DNS/network failure,
+  or connection timeout). HTTP 401/403/404/500, authentication, protocol and malformed-response errors are returned
+  from the local attempt without a second request; unknown errors also do not retry. This prevents duplicate writes and
+  unexpected credential presentation. If neither address answers, the original local error is reported. Only private/VPN
+  ranges (including 100.64.0.0/10) are validated and accepted before the mapping is saved, never public addresses. The
+  mapping stays on the device and is not synced or backed up. Not verified against a real VPN yet.
 - **UDP/TCP devices only work from the desktop app.** WiZ, LIFX and Govee (UDP) and Kasa, Yeelight and local Tuya (TCP) go
   through the desktop app's network bridge; the phone app has HTTP only and reports these as
   unsupported. Remote control of such devices from the phone is therefore not possible, VPN or not.

@@ -30,6 +30,29 @@ function setup(reachable: string[]) {
   return { lan: win.nexusLan, hits, store };
 }
 
+function setupResponder(
+  responder: (o: {
+    url: string;
+    method?: string;
+    body?: string;
+  }) => Promise<{ status: number; text: string }>,
+) {
+  const store = new Map<string, string>();
+  const hits: Array<{ url: string; method?: string; body?: string }> = [];
+  const win: any = {
+    nexusGetItem: (k: string) => store.get(k) ?? null,
+    nexusSetItem: (k: string, v: string) => void store.set(k, v),
+    nexusDesktop: {
+      http: (o: { url: string; method?: string; body?: string }) => {
+        hits.push(o);
+        return responder(o);
+      },
+    },
+  };
+  new Function("window", "fetch", CONNECTORS)(win, () => Promise.reject(new Error("fetch yok")));
+  return { lan: win.nexusLan, hits, store };
+}
+
 const DEVICE = {
   id: "d1",
   host: "http://192.168.1.50",
@@ -79,5 +102,86 @@ describe("uzak erişim adresi", () => {
     const t = setup([]);
     t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
     await expect(t.lan.read(DEVICE)).rejects.toThrow();
+  });
+
+  it("genel uzak adres kaydedilmez; VPN adresi kabul edilir", () => {
+    const t = setup([]);
+    expect(t.lan.remoteHosts.set(DEVICE.host, "https://nas.example.com")).toBe(false);
+    expect(t.store.has("nexusRemoteHosts")).toBe(false);
+    expect(t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5:8123")).toBe(true);
+    expect(JSON.parse(t.store.get("nexusRemoteHosts")!)).toEqual({
+      [DEVICE.host]: "http://100.64.0.5:8123",
+    });
+  });
+
+  for (const status of [401, 403, 404, 500]) {
+    it(`yerel HTTP ${status} yanıtında uzak adrese ikinci istek gitmez`, async () => {
+      const t = setupResponder((o) => {
+        if (o.url.startsWith(DEVICE.host))
+          return Promise.resolve({
+            status,
+            text: status === 401 || status === 403 ? "auth" : "error",
+          });
+        return Promise.resolve({ status: 200, text: JSON.stringify({ relays: [{ ison: true }] }) });
+      });
+      t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+      await expect(t.lan.read(DEVICE)).rejects.toThrow(`http ${status}`);
+      expect(t.hits).toHaveLength(1);
+      expect(t.hits[0].url.startsWith(DEVICE.host)).toBe(true);
+    });
+  }
+
+  it("yerel yazma HTTP 500 olduğunda komut uzak adrese yeniden gönderilmez", async () => {
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.resolve({ status: 500, text: "error" });
+      return Promise.resolve({ status: 200, text: "{}" });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+    await expect(t.lan.write(DEVICE, "switch", true)).rejects.toThrow("http 500");
+    expect(t.hits).toHaveLength(1);
+    expect(t.hits[0].url.startsWith(DEVICE.host)).toBe(true);
+  });
+
+  it("bozuk JSON protokol hatası sayılır ve uzak adres denenmez", async () => {
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.resolve({ status: 200, text: "not-json" });
+      return Promise.resolve({ status: 200, text: JSON.stringify({ relays: [{ ison: true }] }) });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+    await expect(t.lan.read(DEVICE)).rejects.toThrow();
+    expect(t.hits).toHaveLength(1);
+  });
+
+  it("kimlik doğrulama hatası uzak adrese kimlik bilgisi yeniden göndermez", async () => {
+    const localError = Object.assign(new Error("Jeton geçersiz"), { code: "auth" });
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.reject(localError);
+      return Promise.resolve({ status: 200, text: JSON.stringify({ relays: [{ ison: true }] }) });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+    await expect(t.lan.read(DEVICE)).rejects.toBe(localError);
+    expect(t.hits).toHaveLength(1);
+  });
+
+  it("sınıflandırılamayan protokol hatasında varsayılan olarak yeniden deneme yapılmaz", async () => {
+    const localError = new Error("cihaz komutu uygulanamadı");
+    const t = setupResponder((o) => {
+      if (o.url.startsWith(DEVICE.host)) return Promise.reject(localError);
+      return Promise.resolve({ status: 200, text: JSON.stringify({ relays: [{ ison: true }] }) });
+    });
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+    await expect(t.lan.read(DEVICE)).rejects.toBe(localError);
+    expect(t.hits).toHaveLength(1);
+  });
+
+  it("iki adres de bağlantı hatası verirse ilk yerel hata korunur", async () => {
+    const localError = new Error("yerel bağlantı reddedildi");
+    const remoteError = new Error("uzak bağlantı reddedildi");
+    const t = setupResponder((o) =>
+      Promise.reject(o.url.startsWith(DEVICE.host) ? localError : remoteError),
+    );
+    t.lan.remoteHosts.set(DEVICE.host, "100.64.0.5");
+    await expect(t.lan.read(DEVICE)).rejects.toBe(localError);
+    expect(t.hits).toHaveLength(2);
   });
 });
