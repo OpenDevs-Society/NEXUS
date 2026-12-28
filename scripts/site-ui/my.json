@@ -202,5 +202,17 @@
   "New Device Request": "ကိရိယာ တောင်းဆိုရန်",
   "Added through Home Assistant": "Home Assistant မှ ထည့်သည်များ",
   "Verify file": "ဖိုင်စစ်ဆေးရန်",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "ဤဘရောက်ဇာတွင် လုံခြုံသော လက်မှတ်ထိုးဝင်ခြင်းကို စတင်၍ မရပါ။ ကျေးဇူးပြု၍ ထပ်ကြိုးစားပါ။",
+  "The account session changed in another tab. Please try again.": "အခြားတက်ဘ်တစ်ခုတွင် အကောင့် စက်ရှင် ပြောင်းလဲသွားပါသည်။ ကျေးဇူးပြု၍ ထပ်ကြိုးစားပါ။",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "လင့်ခ်ကို လိပ်စာဘားမှ ဖယ်ရှား၍ မရသောကြောင့် စက်ရှင် မဖွင့်လိုက်ပါ။ စာမျက်နှာကို ပြန်တင်ပြီး ထပ်ကြိုးစားပါ။",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "စကားဝှက် အပ်ဒိတ် ရလဒ်ကို အတည်ပြု၍ မရပါ။ စကားဝှက်အသစ်ဖြင့် လက်မှတ်ထိုးဝင်ကြည့်ပါ။ စကားဝှက်အဟောင်း အလုပ်လုပ်နေသေးလျှင် လင့်ခ်အသစ် တောင်းဆိုပါ။",
+  "The sign-in link could not be validated. Please try again.": "လက်မှတ်ထိုးဝင် လင့်ခ်ကို စစ်ဆေး၍ မရပါ။ ကျေးဇူးပြု၍ ထပ်ကြိုးစားပါ။",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "ဤအီးမေးလ် လင့်ခ်ကို စစ်ဆေးပြီး NEXUS အကောင့် လုပ်ဆောင်ချက်ကို ဖွင့်ပါမည်။ သင်သည် ဤလင့်ခ်ကို တောင်းဆိုခဲ့ပြီး ဆက်လက်လုပ်ဆောင်လိုပါသလား။",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "ဤဖိတ်ခေါ်ချက် လင့်ခ်ကို စစ်ဆေးပြီး လိုအပ်သော စကားဝှက် သတ်မှတ်ခြင်းကို ဖွင့်ပါမည်။ ဆက်လက်လုပ်ဆောင်လိုပါသလား။",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "ဤလင့်ခ်ကို စစ်ဆေးပြီး စကားဝှက် ပြန်လည်သတ်မှတ်ခြင်းကို ဖွင့်ပါမည်။ သင်သည် ဤပြန်လည်သတ်မှတ်ခြင်းကို တောင်းဆိုခဲ့ပြီး ဆက်လက်လုပ်ဆောင်လိုပါသလား။",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "ဤလင့်ခ်သည် အီးမေးလ် ပြောင်းလဲမှုကို အတည်ပြုပြီး NEXUS စက်ရှင်အသစ်ကို ဖွင့်ပါမည်။ ဆက်လက်လုပ်ဆောင်လိုပါသလား။",
+  "This sign-in link is invalid, expired or already used. Please try again.": "ဤလက်မှတ်ထိုးဝင် လင့်ခ်သည် မမှန်ကန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် အသုံးပြုပြီးသား ဖြစ်သည်။ ကျေးဇူးပြု၍ ထပ်ကြိုးစားပါ။",
+  "Your email is verified and you are signed in.": "သင့်အီးမေးလ်ကို အတည်ပြုပြီးပါပြီ။ သင်သည် လက်မှတ်ထိုးဝင်ပြီးပါပြီ။",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "သင့်စကားဝှက်ကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။ သို့သော် စက်ရှင်ကို ဖွင့်၍ မရပါ။ ကျေးဇူးပြု၍ သင့်စကားဝှက်အသစ်ဖြင့် လက်မှတ်ထိုးဝင်ပါ။"
 }

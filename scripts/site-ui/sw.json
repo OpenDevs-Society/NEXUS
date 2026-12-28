@@ -202,5 +202,17 @@
   "New Device Request": "Omba kifaa",
   "Added through Home Assistant": "Huongezwa kupitia Home Assistant",
   "Verify file": "Thibitisha faili",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Kuingia salama hakuweza kuanzishwa katika kivinjari hiki. Tafadhali jaribu tena.",
+  "The account session changed in another tab. Please try again.": "Kipindi cha akaunti kilibadilika kwenye kichupo kingine. Tafadhali jaribu tena.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Kiungo hakikuondolewa kwenye upau wa anwani, kwa hiyo hakikufunguliwa kipindi. Pakia upya ukurasa kisha jaribu tena.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Matokeo ya kusasisha nenosiri hayakuweza kuthibitishwa. Jaribu kuingia kwa nenosiri jipya; ikiwa nenosiri la zamani bado linafanya kazi, omba kiungo kipya.",
+  "The sign-in link could not be validated. Please try again.": "Kiungo cha kuingia hakikuweza kuthibitishwa. Tafadhali jaribu tena.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Kiungo hiki cha barua pepe kitathibitishwa na kufungua hatua ya akaunti ya NEXUS. Je, ulomba kiungo hiki na unataka kuendelea?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Kiungo hiki cha mwaliko kitathibitishwa na kufungua usanidi wa nenosiri unaohitajika. Je, unataka kuendelea?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Kiungo hiki kitathibitishwa na kufungua kuweka upya nenosiri. Je, ulomba kuweka upya huku na unataka kuendelea?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Kiungo hiki kitathibitisha mabadiliko ya barua pepe na kufungua kipindi kipya cha NEXUS. Je, unataka kuendelea?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Kiungo hiki cha kuingia si halali, kimeisha muda wake au kimeshatumika. Tafadhali jaribu tena.",
+  "Your email is verified and you are signed in.": "Barua pepe yako imethibitishwa na umeingia.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Nenosiri lako limesasishwa, lakini kipindi hakikuweza kufunguliwa. Tafadhali ingia kwa nenosiri lako jipya."
 }

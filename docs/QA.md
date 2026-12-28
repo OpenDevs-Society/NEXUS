@@ -1369,10 +1369,59 @@ cross-process atomic compare-and-delete; a noncooperating writer inside one stor
 residual TOCTOU limit. Confirmation, storage and loopback tests are mocks, not real hosted
 cross-tab/device qualification or a real Electron/OS protocol-registration test. Android `nexus://`
 remains an unverified custom scheme, and the protected APK was not rebuilt or installed by this
-slice. Fail-closed behavior can require a legitimate retry. Hosted `scripts/site-build.mjs` still
-needs its separate state + server-validation change; Supabase redirect allow-list tolerance for
-appended `?nx_state=` and real hosted email/provider callback shapes remain external qualification
-blockers. No fleet-wide flawless claim is made by this slice.
+slice. Fail-closed behavior can require a legitimate retry. The separate hosted bundle is covered
+in the next section; Supabase redirect allow-list tolerance for appended `?nx_state=` and real
+hosted email/provider callback shapes remain external qualification blockers. No fleet-wide
+flawless claim is made by this slice.
+
+## Hosted site OAuth, recovery and community-language qualification (2026-12-28)
+
+- The separate `scripts/site-build.mjs` bundle now has its own `nexusSiteOAuthState` flow: 32-byte
+  cryptographic `nx_state`, ten-minute TTL and synchronous read+remove before any await. Ordinary
+  marketing URL parameters are not treated as OAuth callbacks. Query+fragment security conflicts
+  are rejected, unrelated parameters survive cleanup, and a failed history cleanup aborts before
+  any server request or session write.
+- Callback entry captures the hosted session/profile before-image and revalidates it after
+  confirmation, cleanup and asynchronous server responses. Every hosted session write — provider
+  callback, password grant and post-recovery setup — goes through the same guarded writer and
+  requires exact-Bearer `GET /auth/v1/user` with JWT `sub === user.id`. Unsigned JWT data is only a
+  cross-check; server identity supplies `userId`, email and metadata. Journal rollback is
+  best-effort and preserves newer values when their image no longer matches.
+- Stateless signup/magiclink/email/email_change/invite/recovery callbacks require explicit
+  confirmation, including relabeled provider tokens. Invite/recovery writes no session before the
+  required password setup. Recovery validates with GET before the password PUT and again before
+  the session write. A confirmed password update followed by session-validation failure is reported
+  honestly as “password updated, session not opened”; an unconfirmed PUT result is also distinct.
+  Both recovery-email senders now check `res.ok` instead of claiming success on HTTP errors.
+- Stateless error URLs no longer burn a pending provider state, and raw `error` /
+  `error_description` text is never reflected into the genuine NEXUS dialog. State-bearing error
+  callbacks still validate and synchronously consume state. Twelve new UI keys were added to all
+  66 community dictionaries; `node scripts/check-site-ui.mjs --all` passed **66/66**. Native-speaker
+  review of the new translations remains a human qualification item.
+- Regressions were proven red before fixes for missing/replayed/expired state, unsigned identity,
+  query conflicts, response-first account images, invite/recovery ordering, ordinary-URL false
+  positives, cleanup failure, recovery-email HTTP errors and attacker-controlled error text.
+  Independent hosted review turn 9 reported **CLEAN at HIGH/MEDIUM** and identified the error-URL
+  LOW issue; after that fix, turn 10 reported **CLEAN** with non-vacuous regressions and no adjacent
+  regression. The previously documented localStorage compare-and-set/journal race remains a LOW
+  platform residual, not a claim of atomic cross-process storage.
+- Final evidence: hosted OAuth **22/22**; focused nine-file site gate **81/81**; auth **206/206**,
+  Desktop OAuth **8/8** and isolated QA **39/39** (**253/253** together); full isolated suite
+  **176 files / 3,167 tests in 30.10 s**, exit 0; mobile Chromium E2E **13/13**. `pnpm typecheck`,
+  `pnpm format:check` and `git diff --check` passed. Changed-file encoding/link audits passed after
+  LF normalization.
+- Final guarded verification exited 0: build **923/923 files / differenceCount 0**; root `public/`
+  **61/61 / differenceCount 0** after both build and smoke; all eight protected hashes `True`;
+  smoke **0 informational notes**. SHELL remained **144 files / 3,115,056 bytes / 30,672 bytes
+  headroom / 0 missing**, stamp `nexus-shell-10ee1ddfd109`.
+
+Limits: these are generated-artifact VM tests and mocked REST/storage/browser checks, not real
+hosted Supabase, cross-tab browser scheduling or device qualification. Hosted flows remain
+implicit-only; an externally initiated PKCE `?code=` flow is not implemented. Supabase redirect
+allow-list tolerance for appended `?nx_state=`, real email/provider callback shapes and native
+translation review remain external blockers. localStorage has no atomic cross-process
+compare-and-delete, rollback writes can fail, and fail-closed behavior can require a legitimate
+retry. No fleet-wide flawless claim is made by this slice.
 
 ## Requires a human (cannot be faked — house rule number 1)
 

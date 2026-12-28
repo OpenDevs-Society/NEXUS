@@ -202,5 +202,17 @@
   "New Device Request": "ಸಾಧನ ಕೋರಿ",
   "Added through Home Assistant": "Home Assistant ಮೂಲಕ ಸೇರುವವು",
   "Verify file": "ಫೈಲ್ ಪರಿಶೀಲಿಸಿ",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತ ಸೈನ್-ಇನ್ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "The account session changed in another tab. Please try again.": "ಖಾತೆ ಸೆಷನ್ ಮತ್ತೊಂದು ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಬದಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "ಲಿಂಕ್ ಅನ್ನು ವಿಳಾಸ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಯಾವುದೇ ಸೆಷನ್ ತೆರೆಯಲಾಗಿಲ್ಲ. ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಣದ ಫಲಿತಾಂಶವನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿ; ಹಳೆಯ ಪಾಸ್‌ವರ್ಡ್ ಇನ್ನೂ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದರೆ, ಹೊಸ ಲಿಂಕ್ ಅನ್ನು ವಿನಂತಿಸಿ.",
+  "The sign-in link could not be validated. Please try again.": "ಸೈನ್-ಇನ್ ಲಿಂಕ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "ಈ ಇಮೇಲ್ ಲಿಂಕ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ ಮತ್ತು NEXUS ಖಾತೆ ಕ್ರಿಯೆಯನ್ನು ತೆರೆಯುತ್ತದೆ. ನೀವು ಈ ಲಿಂಕ್ ಅನ್ನು ವಿನಂತಿಸಿದ್ದೀರಾ ಮತ್ತು ಮುಂದುವರಿಯಲು ಬಯಸುವಿರಾ?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "ಈ ಆಹ್ವಾನ ಲಿಂಕ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಅಗತ್ಯವಿರುವ ಪಾಸ್‌ವರ್ಡ್ ಸೆಟಪ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ. ನೀವು ಮುಂದುವರಿಯಲು ಬಯಸುವಿರಾ?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "ಈ ಲಿಂಕ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವಿಕೆಯನ್ನು ತೆರೆಯುತ್ತದೆ. ನೀವು ಈ ಮರುಹೊಂದಿಸುವಿಕೆಯನ್ನು ವಿನಂತಿಸಿದ್ದೀರಾ ಮತ್ತು ಮುಂದುವರಿಯಲು ಬಯಸುವಿರಾ?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "ಈ ಲಿಂಕ್ ಇಮೇಲ್ ಬದಲಾವಣೆಯನ್ನು ದೃಢೀಕರಿಸುತ್ತದೆ ಮತ್ತು ಹೊಸ NEXUS ಸೆಷನ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ. ನೀವು ಮುಂದುವರಿಯಲು ಬಯಸುವಿರಾ?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "ಈ ಸೈನ್-ಇನ್ ಲಿಂಕ್ ಅಮಾನ್ಯವಾಗಿದೆ, ಅವಧಿ ಮೀರಿದೆ ಅಥವಾ ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "Your email is verified and you are signed in.": "ನಿಮ್ಮ ಇಮೇಲ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಮತ್ತು ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ, ಆದರೆ ಸೆಷನ್ ಅನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ."
 }

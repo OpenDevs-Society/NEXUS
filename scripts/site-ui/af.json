@@ -202,5 +202,17 @@
   "New Device Request": "Versoek ’n toestel",
   "Added through Home Assistant": "Bygevoeg deur Home Assistant",
   "Verify file": "Verifieer lêer",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Veilige aanmelding kon nie in hierdie blaaier begin word nie. Probeer asseblief weer.",
+  "The account session changed in another tab. Please try again.": "Die rekeningsessie het in ’n ander oortjie verander. Probeer asseblief weer.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Die skakel kon nie uit die adresbalk verwyder word nie, so geen sessie is oopgemaak nie. Herlaai die bladsy en probeer weer.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Die resultaat van die wagwoordopdatering kon nie bevestig word nie. Probeer met die nuwe wagwoord in teken; as die ou wagwoord steeds werk, versoek ’n nuwe skakel.",
+  "The sign-in link could not be validated. Please try again.": "Die aanmeldingsskakel kon nie gevalideer word nie. Probeer asseblief weer.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Hierdie e-possakel sal gevalideer word en ’n NEXUS-rekeningaksie oopmaak. Het jy hierdie skakel aangevra en wil jy voortgaan?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Hierdie uitnodigingsskakel sal gevalideer word en die vereiste wagwoordopstelling oopmaak. Wil jy voortgaan?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Hierdie skakel sal gevalideer word en wagwoordterugstelling oopmaak. Het jy hierdie terugstelling aangevra en wil jy voortgaan?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Hierdie skakel sal die e-posverandering bevestig en ’n nuwe NEXUS-sessie oopmaak. Wil jy voortgaan?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Hierdie aanmeldingsskakel is ongeldig, verval of reeds gebruik. Probeer asseblief weer.",
+  "Your email is verified and you are signed in.": "Jou e-pos is geverifieer en jy is ingeteken.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Jou wagwoord is opgedateer, maar die sessie kon nie oopgemaak word nie. Teken asseblief met jou nuwe wagwoord in."
 }

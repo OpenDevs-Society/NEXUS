@@ -202,5 +202,17 @@
   "New Device Request": "درخواست دستگاه",
   "Added through Home Assistant": "از راه Home Assistant افزوده می‌شود",
   "Verify file": "بررسی فایل",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "ورود امن در این مرورگر آغاز نشد. لطفاً دوباره تلاش کنید.",
+  "The account session changed in another tab. Please try again.": "نشست حساب در زبانه دیگر تغییر کرد. لطفاً دوباره تلاش کنید.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "پیوند از نوار نشانی حذف نشد، بنابراین هیچ نشستی باز نشد. صفحه را تازه‌سازی کنید و دوباره تلاش کنید.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "نتیجه به‌روزرسانی رمز عبور تأیید نشد. با رمز عبور جدید وارد شوید؛ اگر رمز عبور قدیمی هنوز کار می‌کند، پیوند تازه‌ای درخواست کنید.",
+  "The sign-in link could not be validated. Please try again.": "پیوند ورود تأیید نشد. لطفاً دوباره تلاش کنید.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "این پیوند ایمیل تأیید خواهد شد و یک کنش حساب NEXUS را باز می‌کند. آیا این پیوند را درخواست کرده‌اید و می‌خواهید ادامه دهید؟",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "این پیوند دعوت تأیید خواهد شد و تنظیم رمز عبور لازم را باز می‌کند. آیا می‌خواهید ادامه دهید؟",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "این پیوند تأیید خواهد شد و بازنشانی رمز عبور را باز می‌کند. آیا این بازنشانی را درخواست کرده‌اید و می‌خواهید ادامه دهید؟",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "این پیوند تغییر ایمیل را تأیید می‌کند و نشست تازه NEXUS را باز می‌کند. آیا می‌خواهید ادامه دهید؟",
+  "This sign-in link is invalid, expired or already used. Please try again.": "این پیوند ورود نامعتبر است، منقضی شده یا پیش‌تر استفاده شده است. لطفاً دوباره تلاش کنید.",
+  "Your email is verified and you are signed in.": "ایمیل شما تأیید شد و وارد شدید.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "رمز عبور شما به‌روزرسانی شد، اما نشست باز نشد. لطفاً با رمز عبور جدید خود وارد شوید."
 }

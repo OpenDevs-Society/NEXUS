@@ -202,5 +202,17 @@
   "New Device Request": "Zgłoś urządzenie",
   "Added through Home Assistant": "Dodawane przez Home Assistant",
   "Verify file": "Sprawdź plik",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Bezpieczne logowanie nie mogło zostać uruchomione w tej przeglądarce. Spróbuj ponownie.",
+  "The account session changed in another tab. Please try again.": "Sesja konta zmieniła się w innej karcie. Spróbuj ponownie.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Nie udało się usunąć linku z paska adresu, więc sesja nie została otwarta. Odśwież stronę i spróbuj ponownie.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Nie udało się potwierdzić wyniku aktualizacji hasła. Spróbuj zalogować się nowym hasłem; jeśli stare hasło nadal działa, poproś o nowy link.",
+  "The sign-in link could not be validated. Please try again.": "Nie udało się zweryfikować linku logowania. Spróbuj ponownie.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Ten link z e-maila zostanie zweryfikowany i otworzy akcję konta NEXUS. Czy ten link pochodzi od Ciebie i chcesz kontynuować?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Ten link z zaproszeniem zostanie zweryfikowany i otworzy wymagane ustawienie hasła. Czy chcesz kontynuować?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Ten link zostanie zweryfikowany i otworzy resetowanie hasła. Czy prośba o ten reset pochodzi od Ciebie i chcesz kontynuować?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Ten link potwierdzi zmianę adresu e-mail i otworzy nową sesję NEXUS. Czy chcesz kontynuować?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Ten link logowania jest nieprawidłowy, wygasł lub został już użyty. Spróbuj ponownie.",
+  "Your email is verified and you are signed in.": "Twój e-mail został zweryfikowany i jesteś zalogowany.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Twoje hasło zostało zaktualizowane, ale sesja nie mogła zostać otwarta. Zaloguj się nowym hasłem."
 }

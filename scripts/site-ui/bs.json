@@ -202,5 +202,17 @@
   "New Device Request": "Zatraži uređaj",
   "Added through Home Assistant": "Dodaju se preko Home Assistanta",
   "Verify file": "Provjeri datoteku",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Sigurna prijava nije mogla biti pokrenuta u ovom pretraživaču. Pokušajte ponovo.",
+  "The account session changed in another tab. Please try again.": "Sesija računa promijenjena je u drugoj kartici. Pokušajte ponovo.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Link nije mogao biti uklonjen iz adresne trake, pa sesija nije otvorena. Ponovo učitajte stranicu i pokušajte ponovo.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Rezultat ažuriranja lozinke nije mogao biti potvrđen. Pokušajte se prijaviti novom lozinkom; ako stara lozinka i dalje radi, zatražite novi link.",
+  "The sign-in link could not be validated. Please try again.": "Link za prijavu nije mogao biti validiran. Pokušajte ponovo.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Ovaj e-mail link će biti validiran i otvorit će NEXUS radnju računa. Jeste li zatražili ovaj link i želite li nastaviti?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Ovaj link za pozivnicu će biti validiran i otvorit će potrebno postavljanje lozinke. Želite li nastaviti?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Ovaj link će biti validiran i otvorit će reset lozinke. Jeste li zatražili ovaj reset i želite li nastaviti?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Ovaj link će potvrditi promjenu e-maila i otvoriti novu NEXUS sesiju. Želite li nastaviti?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Ovaj link za prijavu je nevažeći, istekao je ili je već korišten. Pokušajte ponovo.",
+  "Your email is verified and you are signed in.": "Vaš e-mail je potvrđen i prijavljeni ste.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Vaša lozinka je ažurirana, ali sesija nije mogla biti otvorena. Prijavite se svojom novom lozinkom."
 }

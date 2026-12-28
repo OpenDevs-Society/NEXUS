@@ -202,5 +202,17 @@
   "New Device Request": "اطلب جهازًا",
   "Added through Home Assistant": "تُضاف عبر Home Assistant",
   "Verify file": "تحقّق من الملف",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "تعذر بدء تسجيل الدخول الآمن في هذا المتصفح. يرجى المحاولة مرة أخرى.",
+  "The account session changed in another tab. Please try again.": "تغيّرت جلسة الحساب في علامة تبويب أخرى. يرجى المحاولة مرة أخرى.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "تعذر حذف الرابط من شريط العنوان، لذلك لم يتم فتح أي جلسة. أعد تحميل الصفحة وحاول مرة أخرى.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "تعذر تأكيد نتيجة تحديث كلمة المرور. حاول تسجيل الدخول بكلمة المرور الجديدة، وإذا كانت كلمة المرور القديمة لا تزال تعمل، فاطلب رابطًا جديدًا.",
+  "The sign-in link could not be validated. Please try again.": "تعذر التحقق من رابط تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "سيتم التحقق من رابط البريد الإلكتروني هذا وفتح إجراء حساب NEXUS. هل طلبت هذا الرابط وهل تريد المتابعة؟",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "سيتم التحقق من رابط الدعوة هذا وفتح إعداد كلمة المرور المطلوب. هل تريد المتابعة؟",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "سيتم التحقق من هذا الرابط وفتح إعادة تعيين كلمة المرور. هل طلبت إعادة التعيين هذه وهل تريد المتابعة؟",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "سيؤكد هذا الرابط تغيير البريد الإلكتروني ويفتح جلسة NEXUS جديدة. هل تريد المتابعة؟",
+  "This sign-in link is invalid, expired or already used. Please try again.": "رابط تسجيل الدخول هذا غير صالح أو منتهي الصلاحية أو مستخدم بالفعل. يرجى المحاولة مرة أخرى.",
+  "Your email is verified and you are signed in.": "تم التحقق من بريدك الإلكتروني وتم تسجيل دخولك.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "تم تحديث كلمة المرور الخاصة بك، ولكن تعذر فتح الجلسة. يرجى تسجيل الدخول بكلمة المرور الجديدة."
 }

@@ -202,5 +202,17 @@
   "New Device Request": "Biðja um tæki",
   "Added through Home Assistant": "Bætt við um Home Assistant",
   "Verify file": "Staðfesta skrá",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Ekki tókst að hefja örugga innskráningu í þessum vafra. Reyndu aftur.",
+  "The account session changed in another tab. Please try again.": "Lota reikningsins breyttist í öðrum flipa. Reyndu aftur.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Ekki tókst að fjarlægja tengilinn úr vistfangastikunni, svo engin lota var opnuð. Endurhladdu síðuna og reyndu aftur.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Ekki tókst að staðfesta niðurstöðu lykilorðsuppfærslu. Reyndu að skrá þig inn með nýja lykilorðinu; ef gamla lykilorðið virkar enn, biddu um nýjan tengil.",
+  "The sign-in link could not be validated. Please try again.": "Ekki tókst að sannreyna innskráningartengilinn. Reyndu aftur.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Þessi tölvupóststengill verður sannreyndur og opnar aðgerð á NEXUS-reikningi. Baðstu um þennan tengil og viltu halda áfram?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Þessi boðtengill verður sannreyndur og opnar nauðsynlega uppsetningu lykilorðs. Viltu halda áfram?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Þessi tengill verður sannreyndur og opnar endurstillingu lykilorðs. Baðstu um þessa endurstillingu og viltu halda áfram?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Þessi tengill staðfestir breytingu á tölvupósti og opnar nýja NEXUS-lotu. Viltu halda áfram?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Þessi innskráningartengill er ógildur, útrunninn eða þegar notaður. Reyndu aftur.",
+  "Your email is verified and you are signed in.": "Tölvupósturinn þinn er staðfestur og þú ert skráð(ur) inn.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Lykilorðið þitt var uppfært, en ekki tókst að opna lotu. Skráðu þig inn með nýja lykilorðinu."
 }

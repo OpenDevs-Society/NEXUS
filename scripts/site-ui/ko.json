@@ -202,5 +202,17 @@
   "New Device Request": "기기 요청",
   "Added through Home Assistant": "Home Assistant로 추가",
   "Verify file": "파일 확인",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "이 브라우저에서 보안 로그인을 시작할 수 없습니다. 다시 시도하세요.",
+  "The account session changed in another tab. Please try again.": "다른 탭에서 계정 세션이 변경되었습니다. 다시 시도하세요.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "주소 표시줄에서 링크를 제거할 수 없어 세션이 열리지 않았습니다. 페이지를 새로고침하고 다시 시도하세요.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "비밀번호 변경 결과를 확인할 수 없습니다. 새 비밀번호로 로그인해 보세요. 이전 비밀번호가 여전히 작동하면 새 링크를 요청하세요.",
+  "The sign-in link could not be validated. Please try again.": "로그인 링크를 검증할 수 없습니다. 다시 시도하세요.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "이 이메일 링크는 검증되어 NEXUS 계정 작업을 엽니다. 이 링크를 요청하셨으며 계속하시겠습니까?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "이 초대 링크는 검증되어 필수 비밀번호 설정을 엽니다. 계속하시겠습니까?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "이 링크는 검증되어 비밀번호 재설정을 엽니다. 이 재설정을 요청하셨으며 계속하시겠습니까?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "이 링크는 이메일 변경을 확인하고 새 NEXUS 세션을 엽니다. 계속하시겠습니까?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "이 로그인 링크는 유효하지 않거나 만료되었거나 이미 사용되었습니다. 다시 시도하세요.",
+  "Your email is verified and you are signed in.": "이메일이 확인되었으며 로그인되었습니다.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "비밀번호가 변경되었지만 세션을 열 수 없습니다. 새 비밀번호로 로그인하세요."
 }

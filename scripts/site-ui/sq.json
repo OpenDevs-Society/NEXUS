@@ -202,5 +202,17 @@
   "New Device Request": "Kërko një pajisje",
   "Added through Home Assistant": "Shtohen përmes Home Assistant",
   "Verify file": "Verifiko skedarin",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Identifikimi i sigurt nuk mund të fillohej në këtë shfletues. Provoni përsëri.",
+  "The account session changed in another tab. Please try again.": "Sesioni i llogarisë ndryshoi në një skedë tjetër. Provoni përsëri.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Lidhja nuk mund të hiqej nga shiriti i adresës, ndaj nuk u hap asnjë sesion. Ringarkoni faqen dhe provoni përsëri.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Rezultati i përditësimit të fjalëkalimit nuk mund të konfirmohej. Provoni të identifikoheni me fjalëkalimin e ri; nëse fjalëkalimi i vjetër ende funksionon, kërkoni një lidhje të re.",
+  "The sign-in link could not be validated. Please try again.": "Lidhja e identifikimit nuk mund të validohej. Provoni përsëri.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Kjo lidhje emaili do të validohet dhe do të hapë një veprim të llogarisë NEXUS. A e keni kërkuar këtë lidhje dhe doni të vazhdoni?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Kjo lidhje ftese do të validohet dhe do të hapë konfigurimin e detyrueshëm të fjalëkalimit. Doni të vazhdoni?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Kjo lidhje do të validohet dhe do të hapë rivendosjen e fjalëkalimit. A e keni kërkuar këtë rivendosje dhe doni të vazhdoni?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Kjo lidhje do të konfirmojë ndryshimin e emailit dhe do të hapë një sesion të ri NEXUS. Doni të vazhdoni?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Kjo lidhje identifikimi është e pavlefshme, e skaduar ose e përdorur tashmë. Provoni përsëri.",
+  "Your email is verified and you are signed in.": "Emaili juaj është verifikuar dhe jeni identifikuar.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Fjalëkalimi juaj u përditësua, por sesioni nuk mund të hapej. Identifikohuni me fjalëkalimin tuaj të ri."
 }

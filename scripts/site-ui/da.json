@@ -202,5 +202,17 @@
   "New Device Request": "Ønsk en enhed",
   "Added through Home Assistant": "Tilføjes via Home Assistant",
   "Verify file": "Kontrollér filen",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Sikker login kunne ikke startes i denne browser. Prøv igen.",
+  "The account session changed in another tab. Please try again.": "Sessionen for din konto er ændret i en anden fane. Prøv igen.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Linket kunne ikke fjernes fra adresselinjen, så der blev ikke åbnet en session. Genindlæs siden, og prøv igen.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Resultatet af opdateringen af adgangskoden kunne ikke bekræftes. Prøv at logge ind med den nye adgangskode; hvis den gamle adgangskode stadig virker, så anmod om et nyt link.",
+  "The sign-in link could not be validated. Please try again.": "Login-linket kunne ikke valideres. Prøv igen.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Dette e-mail-link vil blive valideret og åbne en NEXUS-kontohandling. Har du anmodet om dette link, og vil du fortsætte?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Dette invitationslink vil blive valideret og åbne den krævede opsætning af adgangskode. Vil du fortsætte?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Dette link vil blive valideret og åbne nulstilling af adgangskoden. Har du anmodet om denne nulstilling, og vil du fortsætte?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Dette link vil bekræfte ændringen af e-mailen og åbne en ny NEXUS-session. Vil du fortsætte?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Dette login-link er ugyldigt, udløbet eller allerede brugt. Prøv igen.",
+  "Your email is verified and you are signed in.": "Din e-mail er bekræftet, og du er logget ind.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Din adgangskode er opdateret, men sessionen kunne ikke åbnes. Log ind med din nye adgangskode."
 }

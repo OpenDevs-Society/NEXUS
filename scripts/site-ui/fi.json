@@ -202,5 +202,17 @@
   "New Device Request": "Pyydä laitetta",
   "Added through Home Assistant": "Lisätään Home Assistantin kautta",
   "Verify file": "Tarkista tiedosto",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Suojattua kirjautumista ei voitu aloittaa tässä selaimessa. Yritä uudelleen.",
+  "The account session changed in another tab. Please try again.": "Tilin istunto muuttui toisessa välilehdessä. Yritä uudelleen.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Linkkiä ei voitu poistaa osoiteriviltä, joten istuntoa ei avattu. Lataa sivu uudelleen ja yritä uudelleen.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Salasanan päivityksen tulosta ei voitu vahvistaa. Kokeile kirjautua uudella salasanalla; jos vanha salasana vielä toimii, pyydä uusi linkki.",
+  "The sign-in link could not be validated. Please try again.": "Kirjautumislinkkiä ei voitu vahvistaa. Yritä uudelleen.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Tämä sähköpostilinkki vahvistetaan ja se avaa NEXUS-tilin toiminnon. Pyysitkö tätä linkkiä ja haluatko jatkaa?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Tämä kutsulinkki vahvistetaan ja se avaa vaaditun salasanan asettamisen. Haluatko jatkaa?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Tämä linkki vahvistetaan ja se avaa salasanan palautuksen. Pyysitkö tämän palautuksen ja haluatko jatkaa?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Tämä linkki vahvistaa sähköpostiosoitteen vaihdon ja avaa uuden NEXUS-istunnon. Haluatko jatkaa?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Tämä kirjautumislinkki on virheellinen, vanhentunut tai jo käytetty. Yritä uudelleen.",
+  "Your email is verified and you are signed in.": "Sähköpostisi on vahvistettu ja olet kirjautunut sisään.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Salasanasi päivitettiin, mutta istuntoa ei voitu avata. Kirjaudu sisään uudella salasanallasi."
 }

@@ -202,5 +202,17 @@
   "New Device Request": "ഉപകരണം ആവശ്യപ്പെടുക",
   "Added through Home Assistant": "Home Assistant വഴി ചേർക്കുന്നവ",
   "Verify file": "ഫയൽ പരിശോധിക്കുക",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "ഈ ബ്രൗസറിൽ സുരക്ഷിത സൈൻ ഇൻ ആരംഭിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+  "The account session changed in another tab. Please try again.": "മറ്റൊരു ടാബിൽ അക്കൗണ്ട് സെഷൻ മാറി. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "വിലാസ ബാറിൽ നിന്ന് ലിങ്ക് നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല, അതിനാൽ സെഷൻ തുറന്നില്ല. പേജ് റീലോഡ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "പാസ്‌വേഡ് അപ്ഡേറ്റ് ഫലം സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. പുതിയ പാസ്‌വേഡ് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യാൻ ശ്രമിക്കുക; പഴയ പാസ്‌വേഡ് ഇപ്പോഴും പ്രവർത്തിക്കുന്നുവെങ്കിൽ, പുതിയ ലിങ്ക് അഭ്യർത്ഥിക്കുക.",
+  "The sign-in link could not be validated. Please try again.": "സൈൻ ഇൻ ലിങ്ക് സാധൂകരിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "ഈ ഇമെയിൽ ലിങ്ക് സാധൂകരിക്കുകയും ഒരു NEXUS അക്കൗണ്ട് പ്രവർത്തനം തുറക്കുകയും ചെയ്യും. നിങ്ങൾ ഈ ലിങ്ക് അഭ്യർത്ഥിച്ചതാണോ, തുടരാൻ ആഗ്രഹിക്കുന്നുവോ?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "ഈ ഇൻവിറ്റേഷൻ ലിങ്ക് സാധൂകരിക്കുകയും ആവശ്യമായ പാസ്‌വേഡ് സജ്ജീകരണം തുറക്കുകയും ചെയ്യും. തുടരാൻ ആഗ്രഹിക്കുന്നുവോ?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "ഈ ലിങ്ക് സാധൂകരിക്കുകയും പാസ്‌വേഡ് റീസെറ്റ് തുറക്കുകയും ചെയ്യും. നിങ്ങൾ ഈ റീസെറ്റ് അഭ്യർത്ഥിച്ചതാണോ, തുടരാൻ ആഗ്രഹിക്കുന്നുവോ?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "ഈ ലിങ്ക് ഇമെയിൽ മാറ്റം സ്ഥിരീകരിക്കുകയും ഒരു പുതിയ NEXUS സെഷൻ തുറക്കുകയും ചെയ്യും. തുടരാൻ ആഗ്രഹിക്കുന്നുവോ?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "ഈ സൈൻ ഇൻ ലിങ്ക് അസാധുവാണ്, കാലാവധി കഴിഞ്ഞു അല്ലെങ്കിൽ ഇതിനകം ഉപയോഗിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+  "Your email is verified and you are signed in.": "നിങ്ങളുടെ ഇമെയിൽ സ്ഥിരീകരിച്ചു, നിങ്ങൾ സൈൻ ഇൻ ചെയ്തിരിക്കുന്നു.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "നിങ്ങളുടെ പാസ്‌വേഡ് അപ്ഡേറ്റ് ചെയ്തു, എന്നാൽ സെഷൻ തുറക്കാൻ കഴിഞ്ഞില്ല. ദയവായി പുതിയ പാസ്‌വേഡ് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക."
 }

@@ -202,5 +202,17 @@
   "New Device Request": "పరికరం కోరండి",
   "Added through Home Assistant": "Home Assistant ద్వారా చేర్చేవి",
   "Verify file": "ఫైల్ తనిఖీ చేయండి",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "ఈ బ్రౌజర్‌లో సురక్షిత సైన్ ఇన్ ప్రారంభం కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.",
+  "The account session changed in another tab. Please try again.": "ఖాతా సెషన్ మరో ట్యాబ్‌లో మారింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "లింక్‌ను చిరునామా పట్టీ నుండి తొలగించలేకపోయాము, కాబట్టి సెషన్ తెరవబడలేదు. పేజీని రీలోడ్ చేసి మళ్లీ ప్రయత్నించండి.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "పాస్‌వర్డ్ నవీకరణ ఫలితాన్ని నిర్ధారించలేకపోయాము. కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయడానికి ప్రయత్నించండి; పాత పాస్‌వర్డ్ ఇంకా పనిచేస్తుంటే, కొత్త లింక్‌ను అభ్యర్థించండి.",
+  "The sign-in link could not be validated. Please try again.": "సైన్ ఇన్ లింక్‌ను ధృవీకరించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "ఈ ఈమెయిల్ లింక్ ధృవీకరించబడుతుంది మరియు NEXUS ఖాతా చర్యను తెరుస్తుంది. మీరు ఈ లింక్‌ను అభ్యర్థించారా మరియు కొనసాగాలనుకుంటున్నారా?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "ఈ ఆహ్వాన లింక్ ధృవీకరించబడుతుంది మరియు అవసరమైన పాస్‌వర్డ్ సెటప్‌ను తెరుస్తుంది. మీరు కొనసాగాలనుకుంటున్నారా?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "ఈ లింక్ ధృవీకరించబడుతుంది మరియు పాస్‌వర్డ్ రీసెట్‌ను తెరుస్తుంది. మీరు ఈ రీసెట్‌ను అభ్యర్థించారా మరియు కొనసాగాలనుకుంటున్నారా?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "ఈ లింక్ ఈమెయిల్ మార్పును నిర్ధారిస్తుంది మరియు కొత్త NEXUS సెషన్‌ను తెరుస్తుంది. మీరు కొనసాగాలనుకుంటున్నారా?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "ఈ సైన్ ఇన్ లింక్ చెల్లదు, గడువు ముగిసింది లేదా ఇప్పటికే ఉపయోగించబడింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
+  "Your email is verified and you are signed in.": "మీ ఈమెయిల్ ధృవీకరించబడింది మరియు మీరు సైన్ ఇన్ చేశారు.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "మీ పాస్‌వర్డ్ నవీకరించబడింది, కానీ సెషన్ తెరవబడలేదు. దయచేసి మీ కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి."
 }

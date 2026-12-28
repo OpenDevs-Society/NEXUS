@@ -202,5 +202,17 @@
   "New Device Request": "Apparaat aanvragen",
   "Added through Home Assistant": "Toegevoegd via Home Assistant",
   "Verify file": "Bestand controleren",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Beveiligd aanmelden kon niet worden gestart in deze browser. Probeer het opnieuw.",
+  "The account session changed in another tab. Please try again.": "De accountsessie is in een ander tabblad gewijzigd. Probeer het opnieuw.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "De link kon niet uit de adresbalk worden verwijderd, dus er is geen sessie geopend. Vernieuw de pagina en probeer het opnieuw.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Het resultaat van de wachtwoordupdate kon niet worden bevestigd. Probeer in te loggen met je nieuwe wachtwoord; als je oude wachtwoord nog werkt, vraag dan een nieuwe link aan.",
+  "The sign-in link could not be validated. Please try again.": "De aanmeldlink kon niet worden gevalideerd. Probeer het opnieuw.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Deze e-maillink wordt gevalideerd en opent een NEXUS-accountactie. Heb je deze link aangevraagd en wil je doorgaan?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Deze uitnodigingslink wordt gevalideerd en opent de verplichte wachtwoordinstelling. Wil je doorgaan?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Deze link wordt gevalideerd en opent het resetten van je wachtwoord. Heb je deze reset aangevraagd en wil je doorgaan?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Deze link bevestigt de wijziging van je e-mailadres en opent een nieuwe NEXUS-sessie. Wil je doorgaan?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Deze aanmeldlink is ongeldig, verlopen of al gebruikt. Probeer het opnieuw.",
+  "Your email is verified and you are signed in.": "Je e-mailadres is geverifieerd en je bent ingelogd.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Je wachtwoord is bijgewerkt, maar de sessie kon niet worden geopend. Log in met je nieuwe wachtwoord."
 }

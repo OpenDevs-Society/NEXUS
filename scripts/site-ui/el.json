@@ -202,5 +202,17 @@
   "New Device Request": "Αίτημα συσκευής",
   "Added through Home Assistant": "Προστίθενται μέσω Home Assistant",
   "Verify file": "Επαλήθευση αρχείου",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Η ασφαλής σύνδεση δεν μπόρεσε να ξεκινήσει σε αυτό το πρόγραμμα περιήγησης. Δοκιμάστε ξανά.",
+  "The account session changed in another tab. Please try again.": "Η συνεδρία του λογαριασμού άλλαξε σε άλλη καρτέλα. Δοκιμάστε ξανά.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Ο σύνδεσμος δεν μπόρεσε να αφαιρεθεί από τη γραμμή διεύθυνσης, οπότε δεν άνοιξε καμία συνεδρία. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Το αποτέλεσμα της ενημέρωσης του κωδικού δεν μπόρεσε να επιβεβαιωθεί. Δοκιμάστε να συνδεθείτε με τον νέο κωδικό. Αν ο παλιός κωδικός εξακολουθεί να λειτουργεί, ζητήστε νέο σύνδεσμο.",
+  "The sign-in link could not be validated. Please try again.": "Ο σύνδεσμος σύνδεσης δεν μπόρεσε να επαληθευτεί. Δοκιμάστε ξανά.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Αυτός ο σύνδεσμος email θα επαληθευτεί και θα ανοίξει μια ενέργεια λογαριασμού NEXUS. Ζητήσατε αυτόν τον σύνδεσμο και θέλετε να συνεχίσετε;",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Αυτός ο σύνδεσμος πρόσκλησης θα επαληθευτεί και θα ανοίξει την απαιτούμενη ρύθμιση κωδικού. Θέλετε να συνεχίσετε;",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Αυτός ο σύνδεσμος θα επαληθευτεί και θα ανοίξει την επαναφορά κωδικού. Ζητήσατε αυτή την επαναφορά και θέλετε να συνεχίσετε;",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Αυτός ο σύνδεσμος θα επιβεβαιώσει την αλλαγή email και θα ανοίξει μια νέα συνεδρία NEXUS. Θέλετε να συνεχίσετε;",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Αυτός ο σύνδεσμος σύνδεσης είναι άκυρος, έχει λήξει ή έχει ήδη χρησιμοποιηθεί. Δοκιμάστε ξανά.",
+  "Your email is verified and you are signed in.": "Το email σας επαληθεύτηκε και έχετε συνδεθεί.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Ο κωδικός σας ενημερώθηκε, αλλά η συνεδρία δεν μπόρεσε να ανοίξει. Συνδεθείτε με τον νέο σας κωδικό."
 }

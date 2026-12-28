@@ -202,5 +202,17 @@
   "New Device Request": "Zahtevaj napravo",
   "Added through Home Assistant": "Dodane prek Home Assistanta",
   "Verify file": "Preveri datoteko",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Varen prijav ni bilo mogoče zagnati v tem brskalniku. Poskusite znova.",
+  "The account session changed in another tab. Please try again.": "Seja računa se je spremenila v drugem zavihku. Poskusite znova.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Povezave ni bilo mogoče odstraniti iz naslovne vrstice, zato seja ni bila odprta. Osvežite stran in poskusite znova.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Rezultata posodobitve gesla ni bilo mogoče potrditi. Poskusite se prijaviti z novim geslom; če staro geslo še deluje, zahtevajte novo povezavo.",
+  "The sign-in link could not be validated. Please try again.": "Prijavne povezave ni bilo mogoče preveriti. Poskusite znova.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Ta e-poštna povezava bo preverjena in bo odprla dejanje računa NEXUS. Ste zahtevali to povezavo in želite nadaljevati?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Ta vabilna povezava bo preverjena in bo odprla zahtevano nastavitev gesla. Želite nadaljevati?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Ta povezava bo preverjena in bo odprla ponastavitev gesla. Ste zahtevali to ponastavitev in želite nadaljevati?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Ta povezava bo potrdila spremembo e-poštnega naslova in odprla novo sejo NEXUS. Želite nadaljevati?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Ta prijavna povezava je neveljavna, potekla ali že uporabljena. Poskusite znova.",
+  "Your email is verified and you are signed in.": "Vaš e-poštni naslov je preverjen in ste prijavljeni.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Vaše geslo je bilo posodobljeno, vendar seje ni bilo mogoče odpreti. Prijavite se z novim geslom."
 }

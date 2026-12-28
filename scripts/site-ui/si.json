@@ -202,5 +202,17 @@
   "New Device Request": "උපාංගයක් ඉල්ලන්න",
   "Added through Home Assistant": "Home Assistant හරහා එක් වන",
   "Verify file": "ගොනුව පරීක්ෂා කරන්න",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "ආරක්ෂිත පිවිසීම මෙම බ්‍රවුසරයේ ආරම්භ කළ නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.",
+  "The account session changed in another tab. Please try again.": "ගිණුමේ සැසිය වෙනත් ටැබයක වෙනස් වී ඇත. කරුණාකර නැවත උත්සාහ කරන්න.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "සබැඳිය ලිපින තීරුවෙන් ඉවත් කළ නොහැකි වූ බැවින් සැසියක් විවෘත වූයේ නැත. පිටුව නැවත පටවා නැවත උත්සාහ කරන්න.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "මුරපද යාවත්කාලීන කිරීමේ ප්‍රතිඵලය තහවුරු කළ නොහැකි විය. නව මුරපදය සමඟ පිවිසීමට උත්සාහ කරන්න; පැරණි මුරපදය තවදුරටත් ක්‍රියා කරන්නේ නම්, නව සබැඳියක් ඉල්ලන්න.",
+  "The sign-in link could not be validated. Please try again.": "පිවිසීමේ සබැඳිය වලංගු කළ නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "මෙම ඊමේල් සබැඳිය වලංගු කර NEXUS ගිණුම් ක්‍රියාවක් විවෘත කරයි. ඔබ මෙම සබැඳිය ඉල්ලුවා ද සහ දිගටම කරගෙන යාමට කැමති ද?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "මෙම ආරාධනා සබැඳිය වලංගු කර අවශ්‍ය මුරපද සැකසුම විවෘත කරයි. දිගටම කරගෙන යාමට කැමති ද?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "මෙම සබැඳිය වලංගු කර මුරපදය යළි සැකසීම විවෘත කරයි. ඔබ මෙම යළි සැකසීම ඉල්ලුවා ද සහ දිගටම කරගෙන යාමට කැමති ද?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "මෙම සබැඳිය ඊමේල් වෙනස් කිරීම තහවුරු කර නව NEXUS සැසියක් විවෘත කරයි. දිගටම කරගෙන යාමට කැමති ද?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "මෙම පිවිසීමේ සබැඳිය වලංගු නැත, කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. කරුණාකර නැවත උත්සාහ කරන්න.",
+  "Your email is verified and you are signed in.": "ඔබේ ඊමේල් ලිපිනය තහවුරු කර ඇති අතර ඔබ පිවිස ඇත.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "ඔබේ මුරපදය යාවත්කාලීන කරන ලදි, නමුත් සැසිය විවෘත කළ නොහැකි විය. කරුණාකර ඔබේ නව මුරපදය සමඟ පිවිසෙන්න."
 }

@@ -202,5 +202,17 @@
   "New Device Request": "उपकरण अनुरोध",
   "Added through Home Assistant": "Home Assistant बाट जोडिने",
   "Verify file": "फाइल जाँच्नुहोस्",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "यो ब्राउजरमा सुरक्षित साइन इन सुरु हुन सकेन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "The account session changed in another tab. Please try again.": "अर्को ट्याबमा खाता सत्र परिवर्तन भयो। कृपया फेरि प्रयास गर्नुहोस्।",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "लिङ्क ठेगाना पट्टीबाट हटाउन सकिएन, त्यसैले कुनै सत्र खुल्न सकेन। पृष्ठ पुनः लोड गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "पासवर्ड अपडेटको नतिजा पुष्टि हुन सकेन। नयाँ पासवर्डले साइन इन गर्ने प्रयास गर्नुहोस्; पुरानो पासवर्ड अझै चल्छ भने, नयाँ लिङ्क माग्नुहोस्।",
+  "The sign-in link could not be validated. Please try again.": "साइन इन लिङ्क मान्य गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "यो इमेल लिङ्क मान्य गरिनेछ र NEXUS खाता कार्य खोल्नेछ। के तपाईंले यो लिङ्क माग्नुभयो र जारी राख्न चाहनुहुन्छ?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "यो निमन्त्रणा लिङ्क मान्य गरिनेछ र आवश्यक पासवर्ड सेटअप खोल्नेछ। के तपाईं जारी राख्न चाहनुहुन्छ?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "यो लिङ्क मान्य गरिनेछ र पासवर्ड रिसेट खोल्नेछ। के तपाईंले यो रिसेट माग्नुभयो र जारी राख्न चाहनुहुन्छ?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "यो लिङ्कले इमेल परिवर्तन पुष्टि गर्नेछ र नयाँ NEXUS सत्र खोल्नेछ। के तपाईं जारी राख्न चाहनुहुन्छ?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "यो साइन इन लिङ्क अमान्य छ, म्याद सकिएको छ वा पहिले नै प्रयोग भइसकेको छ। कृपया फेरि प्रयास गर्नुहोस्।",
+  "Your email is verified and you are signed in.": "तपाईंको इमेल प्रमाणित भयो र तपाईं साइन इन हुनुभयो।",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "तपाईंको पासवर्ड अपडेट भयो, तर सत्र खोल्न सकिएन। कृपया आफ्नो नयाँ पासवर्डले साइन इन गर्नुहोस्।"
 }

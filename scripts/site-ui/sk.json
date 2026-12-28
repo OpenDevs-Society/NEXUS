@@ -202,5 +202,17 @@
   "New Device Request": "Požiadať o zariadenie",
   "Added through Home Assistant": "Pridané cez Home Assistant",
   "Verify file": "Overiť súbor",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Bezpečné prihlásenie sa nepodarilo spustiť v tomto prehliadači. Skúste to znova.",
+  "The account session changed in another tab. Please try again.": "Relácia účtu sa zmenila na inej karte. Skúste to znova.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Odkaz sa nepodarilo odstrániť z adresného riadka, takže relácia nebola otvorená. Obnovte stránku a skúste to znova.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Výsledok aktualizácie hesla sa nepodarilo potvrdiť. Skúste sa prihlásiť novým heslom; ak staré heslo stále funguje, vyžiadajte si nový odkaz.",
+  "The sign-in link could not be validated. Please try again.": "Odkaz na prihlásenie sa nepodarilo overiť. Skúste to znova.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Tento odkaz z e-mailu bude overený a otvorí akciu účtu NEXUS. Vyžiadali ste si tento odkaz a chcete pokračovať?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Tento pozývací odkaz bude overený a otvorí povinné nastavenie hesla. Chcete pokračovať?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Tento odkaz bude overený a otvorí obnovenie hesla. Vyžiadali ste si toto obnovenie a chcete pokračovať?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Tento odkaz potvrdí zmenu e-mailovej adresy a otvorí novú reláciu NEXUS. Chcete pokračovať?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Tento odkaz na prihlásenie je neplatný, vypršaný alebo už použitý. Skúste to znova.",
+  "Your email is verified and you are signed in.": "Váš e-mail bol overený a ste prihlásený.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Vaše heslo bolo aktualizované, ale reláciu sa nepodarilo otvoriť. Prihláste sa novým heslom."
 }

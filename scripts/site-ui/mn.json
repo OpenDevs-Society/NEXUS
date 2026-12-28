@@ -202,5 +202,17 @@
   "New Device Request": "Төхөөрөмж хүсэх",
   "Added through Home Assistant": "Home Assistant-аар нэмэгддэг",
   "Verify file": "Файл шалгах",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Энэ хөтөч дээр аюулгүй нэвтрэлт эхлүүлж чадсангүй. Дахин оролдоно уу.",
+  "The account session changed in another tab. Please try again.": "Бүртгэлийн сесс өөр табд өөрчлөгдлөө. Дахин оролдоно уу.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Холбоосыг хаягийн мөрнөөс арилгаж чадсангүй, тиймээс сесс нээгдсэнгүй. Хуудсыг дахин ачааллаж, дахин оролдоно уу.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Нууц үг шинэчлэх үр дүнг баталж чадсангүй. Шинэ нууц үгээр нэвтрэхийг оролдоно уу; хуучин нууц үг хэвээр ажиллаж байвал шинэ холбоос хүснэ үү.",
+  "The sign-in link could not be validated. Please try again.": "Нэвтрэх холбоосыг баталгаажуулж чадсангүй. Дахин оролдоно уу.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Энэ имэйл холбоос баталгаажиж, NEXUS бүртгэлийн үйлдлийг нээнэ. Та энэ холбоосыг хүссэн бөгөөд үргэлжлүүлэхийг хүсэж байна уу?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Энэ урилгын холбоос баталгаажиж, шаардлагатай нууц үг тохируулыг нээнэ. Үргэлжлүүлэхийг хүсэж байна уу?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Энэ холбоос баталгаажиж, нууц үг сэргээхийг нээнэ. Та энэ сэргээлтийг хүссэн бөгөөд үргэлжлүүлэхийг хүсэж байна уу?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Энэ холбоос имэйл өөрчлөлтийг баталж, шинэ NEXUS сесс нээнэ. Үргэлжлүүлэхийг хүсэж байна уу?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Энэ нэвтрэх холбоос хүчингүй, хугацаа нь дууссан эсвэл аль хэдийн ашигласан байна. Дахин оролдоно уу.",
+  "Your email is verified and you are signed in.": "Таны имэйл батлагдаж, та нэвтэрлээ.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Таны нууц үг шинэчлэгдлээ, гэхдээ сесс нээж чадсангүй. Шинэ нууц үгээрээ нэвтэрнэ үү."
 }

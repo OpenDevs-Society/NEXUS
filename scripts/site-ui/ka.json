@@ -202,5 +202,17 @@
   "New Device Request": "მოწყობილობის მოთხოვნა",
   "Added through Home Assistant": "ემატება Home Assistant-ით",
   "Verify file": "ფაილის შემოწმება",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "უსაფრთხო შესვლა ვერ დაიწყო ამ ბრაუზერში. გთხოვთ, სცადოთ ხელახლა.",
+  "The account session changed in another tab. Please try again.": "ანგარიშის სესია შეიცვალა სხვა ჩანართში. გთხოვთ, სცადოთ ხელახლა.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "ბმულის მისამართის ზოლიდან წაშლა ვერ მოხერხდა, ამიტომ სესია არ გაიხსნა. გადატვირთეთ გვერდი და სცადეთ ხელახლა.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "პაროლის განახლების შედეგის დადასტურება ვერ მოხერხდა. სცადეთ შესვლა ახალი პაროლით; თუ ძველი პაროლი ჯერ კიდევ მუშაობს, მოითხოვეთ ახალი ბმული.",
+  "The sign-in link could not be validated. Please try again.": "შესვლის ბმულის შემოწმება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "ეს ელფოსტის ბმული შემოწმდება და გახსნის NEXUS ანგარიშის მოქმედებას. თქვენ მოითხოვეთ ეს ბმული და გსურთ გაგრძელება?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "ეს მოწვევის ბმული შემოწმდება და გახსნის პაროლის საჭირო დაყენებას. გსურთ გაგრძელება?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "ეს ბმული შემოწმდება და გახსნის პაროლის აღდგენას. თქვენ მოითხოვეთ ეს აღდგენა და გსურთ გაგრძელება?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "ეს ბმული დაადასტურებს ელფოსტის შეცვლას და გახსნის ახალ NEXUS სესიას. გსურთ გაგრძელება?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "ეს შესვლის ბმული არასწორია, ვადა გაუვიდა ან უკვე გამოყენებულია. გთხოვთ, სცადოთ ხელახლა.",
+  "Your email is verified and you are signed in.": "თქვენი ელფოსტა დადასტურებულია და თქვენ შესული ხართ.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "თქვენი პაროლი განახლდა, მაგრამ სესიის გახსნა ვერ მოხერხდა. გთხოვთ, შეხვიდეთ ახალი პაროლით."
 }

@@ -202,5 +202,17 @@
   "New Device Request": "Minta perangkat",
   "Added through Home Assistant": "Ditambahkan lewat Home Assistant",
   "Verify file": "Periksa berkas",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Proses masuk aman tidak dapat dimulai di browser ini. Silakan coba lagi.",
+  "The account session changed in another tab. Please try again.": "Sesi akun berubah di tab lain. Silakan coba lagi.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Tautan tidak dapat dihapus dari bilah alamat, jadi tidak ada sesi yang dibuka. Muat ulang halaman dan coba lagi.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Hasil pembaruan kata sandi tidak dapat dikonfirmasi. Coba masuk dengan kata sandi baru; jika kata sandi lama masih berfungsi, minta tautan baru.",
+  "The sign-in link could not be validated. Please try again.": "Tautan masuk tidak dapat divalidasi. Silakan coba lagi.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Tautan email ini akan divalidasi dan membuka tindakan akun NEXUS. Apakah Anda meminta tautan ini dan ingin melanjutkan?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Tautan undangan ini akan divalidasi dan membuka pengaturan kata sandi yang diperlukan. Apakah Anda ingin melanjutkan?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Tautan ini akan divalidasi dan membuka atur ulang kata sandi. Apakah Anda meminta atur ulang ini dan ingin melanjutkan?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Tautan ini akan mengonfirmasi perubahan email dan membuka sesi NEXUS baru. Apakah Anda ingin melanjutkan?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Tautan masuk ini tidak valid, kedaluwarsa, atau sudah digunakan. Silakan coba lagi.",
+  "Your email is verified and you are signed in.": "Email Anda telah diverifikasi dan Anda sudah masuk.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Kata sandi Anda telah diperbarui, tetapi sesi tidak dapat dibuka. Silakan masuk dengan kata sandi baru Anda."
 }

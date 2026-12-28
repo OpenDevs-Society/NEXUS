@@ -202,5 +202,17 @@
   "New Device Request": "Minta peranti",
   "Added through Home Assistant": "Ditambah melalui Home Assistant",
   "Verify file": "Sahkan fail",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Log masuk selamat tidak dapat dimulakan dalam pelayar ini. Sila cuba lagi.",
+  "The account session changed in another tab. Please try again.": "Sesi akaun berubah di tab lain. Sila cuba lagi.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Pautan tidak dapat dialih keluar dari bar alamat, jadi tiada sesi dibuka. Muat semula halaman dan cuba lagi.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Keputusan kemas kini kata laluan tidak dapat disahkan. Cuba log masuk dengan kata laluan baharu; jika kata laluan lama masih berfungsi, minta pautan baharu.",
+  "The sign-in link could not be validated. Please try again.": "Pautan log masuk tidak dapat disahkan. Sila cuba lagi.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Pautan e-mel ini akan disahkan dan membuka tindakan akaun NEXUS. Adakah anda meminta pautan ini dan ingin meneruskan?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Pautan jemputan ini akan disahkan dan membuka persediaan kata laluan yang diperlukan. Adakah anda ingin meneruskan?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Pautan ini akan disahkan dan membuka tetapan semula kata laluan. Adakah anda meminta tetapan semula ini dan ingin meneruskan?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Pautan ini akan mengesahkan perubahan e-mel dan membuka sesi NEXUS baharu. Adakah anda ingin meneruskan?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Pautan log masuk ini tidak sah, telah tamat tempoh atau sudah digunakan. Sila cuba lagi.",
+  "Your email is verified and you are signed in.": "E-mel anda telah disahkan dan anda telah log masuk.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Kata laluan anda telah dikemas kini, tetapi sesi tidak dapat dibuka. Sila log masuk dengan kata laluan baharu anda."
 }

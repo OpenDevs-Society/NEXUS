@@ -202,5 +202,17 @@
   "New Device Request": "Požádat o zařízení",
   "Added through Home Assistant": "Přidáno přes Home Assistant",
   "Verify file": "Ověřit soubor",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Bezpečné přihlášení se nepodařilo v tomto prohlížeči spustit. Zkuste to prosím znovu.",
+  "The account session changed in another tab. Please try again.": "Relace účtu se změnila na jiné kartě. Zkuste to prosím znovu.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Odkaz se nepodařilo odebrat z adresního řádku, takže nebyla otevřena žádná relace. Obnovte stránku a zkuste to znovu.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Výsledek aktualizace hesla se nepodařilo potvrdit. Zkuste se přihlásit novým heslem; pokud staré heslo stále funguje, požádejte o nový odkaz.",
+  "The sign-in link could not be validated. Please try again.": "Přihlašovací odkaz se nepodařilo ověřit. Zkuste to prosím znovu.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Tento e-mailový odkaz bude ověřen a otevře akci účtu NEXUS. Požádali jste o tento odkaz a chcete pokračovat?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Tento pozvánkový odkaz bude ověřen a otevře požadované nastavení hesla. Chcete pokračovat?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Tento odkaz bude ověřen a otevře obnovení hesla. Požádali jste o toto obnovení a chcete pokračovat?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Tento odkaz potvrdí změnu e-mailu a otevře novou relaci NEXUS. Chcete pokračovat?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Tento přihlašovací odkaz je neplatný, vypršel nebo již byl použit. Zkuste to prosím znovu.",
+  "Your email is verified and you are signed in.": "Váš e-mail je ověřen a jste přihlášeni.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Vaše heslo bylo aktualizováno, ale relaci se nepodařilo otevřít. Přihlaste se prosím svým novým heslem."
 }

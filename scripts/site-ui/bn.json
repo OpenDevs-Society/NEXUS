@@ -202,5 +202,17 @@
   "New Device Request": "ডিভাইসের অনুরোধ",
   "Added through Home Assistant": "Home Assistant দিয়ে যোগ হয়",
   "Verify file": "ফাইল যাচাই করুন",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "এই ব্রাউজারে নিরাপদ সাইন ইন শুরু করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "The account session changed in another tab. Please try again.": "অন্য একটি ট্যাবে অ্যাকাউন্ট সেশন পরিবর্তিত হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "লিংকটি অ্যাড্রেস বার থেকে সরানো যায়নি, তাই কোনো সেশন খোলা হয়নি। পৃষ্ঠাটি রিলোড করুন এবং আবার চেষ্টা করুন।",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "পাসওয়ার্ড আপডেটের ফলাফল নিশ্চিত করা যায়নি। নতুন পাসওয়ার্ড দিয়ে সাইন ইন করার চেষ্টা করুন; পুরনো পাসওয়ার্ডটি এখনো কাজ করলে, একটি নতুন লিংকের অনুরোধ করুন।",
+  "The sign-in link could not be validated. Please try again.": "সাইন ইন লিংকটি যাচাই করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "এই ইমেইল লিংকটি যাচাই করা হবে এবং একটি NEXUS অ্যাকাউন্ট অ্যাকশন খুলবে। আপনি কি এই লিংকটি অনুরোধ করেছিলেন এবং চালিয়ে যেতে চান?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "এই আমন্ত্রণ লিংকটি যাচাই করা হবে এবং প্রয়োজনীয় পাসওয়ার্ড সেটআপ খুলবে। আপনি কি চালিয়ে যেতে চান?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "এই লিংকটি যাচাই করা হবে এবং পাসওয়ার্ড রিসেট খুলবে। আপনি কি এই রিসেটের অনুরোধ করেছিলেন এবং চালিয়ে যেতে চান?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "এই লিংকটি ইমেইল পরিবর্তন নিশ্চিত করবে এবং একটি নতুন NEXUS সেশন খুলবে। আপনি কি চালিয়ে যেতে চান?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "এই সাইন ইন লিংকটি অবৈধ, মেয়াদোত্তীর্ণ বা ইতিমধ্যে ব্যবহৃত। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "Your email is verified and you are signed in.": "আপনার ইমেইল যাচাই করা হয়েছে এবং আপনি সাইন ইন করেছেন।",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "আপনার পাসওয়ার্ড আপডেট হয়েছে, কিন্তু সেশনটি খোলা যায়নি। অনুগ্রহ করে আপনার নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
 }

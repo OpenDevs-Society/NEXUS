@@ -202,5 +202,17 @@
   "New Device Request": "בקשת מכשיר",
   "Added through Home Assistant": "מתווספים דרך Home Assistant",
   "Verify file": "אימות הקובץ",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "לא ניתן היה להתחיל כניסה מאובטחת בדפדפן זה. נסו שוב.",
+  "The account session changed in another tab. Please try again.": "ההפעלה של החשבון השתנתה בכרטיסייה אחרת. נסו שוב.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "לא ניתן היה להסיר את הקישור משורת הכתובת, ולכן לא נפתחה הפעלה. טענו את הדף מחדש ונסו שוב.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "לא ניתן היה לאשר את תוצאת עדכון הסיסמה. נסו להיכנס עם הסיסמה החדשה; אם הסיסמה הישנה עדיין פועלת, בקשו קישור חדש.",
+  "The sign-in link could not be validated. Please try again.": "לא ניתן היה לאמת את קישור הכניסה. נסו שוב.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "קישור האימייל הזה יאומת ויפתח פעולת חשבון NEXUS. האם ביקשתם קישור זה וברצונכם להמשיך?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "קישור ההזמנה הזה יאומת ויפתח את הגדרת הסיסמה הנדרשת. האם ברצונכם להמשיך?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "קישור זה יאומת ויפתח איפוס סיסמה. האם ביקשתם איפוס זה וברצונכם להמשיך?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "קישור זה יאשר את שינוי האימייל ויפתח הפעלת NEXUS חדשה. האם ברצונכם להמשיך?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "קישור הכניסה הזה אינו תקף, פג תוקפו או שכבר נעשה בו שימוש. נסו שוב.",
+  "Your email is verified and you are signed in.": "האימייל שלך אומת ונכנסת לחשבון.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "הסיסמה שלך עודכנה, אך לא ניתן היה לפתוח את ההפעלה. היכנסו עם הסיסמה החדשה שלך."
 }

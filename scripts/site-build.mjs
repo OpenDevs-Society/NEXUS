@@ -1043,12 +1043,13 @@ function nxSendPasswordReset(){
   var SUPABASE_URL=nxCloudConfig().url;
   var SUPABASE_KEY=nxCloudConfig().anonKey;
   if(!SUPABASE_URL||!SUPABASE_KEY){nxAuthUnavailable();return;}
-  fetch(SUPABASE_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(window.location.origin+window.location.pathname),{
+  return fetch(SUPABASE_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(window.location.origin+window.location.pathname),{
     method:'POST',
     headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
     body:JSON.stringify({email:user})
   })
-  .then(function(){
+  .then(function(res){
+    if(!res.ok)throw new Error('Recovery email rejected');
     nxShowAlert(
       isTr ? 'Şifre sıfırlama bağlantısı e-posta adresinize gönderildi ('+user+').' : nxU('Password reset link sent to your email ({0}).').replace('{0}',user),
       isTr ? 'Bağlantı Gönderildi' : nxU('Reset Link Sent'),
@@ -1070,7 +1071,7 @@ function nxCloseAuthModal(){
   var recoveryView=document.getElementById('nxAuthRecoveryView');
   if(recoveryView && recoveryView.style.display!=='none'){
     recoveryView.style.display='none';
-    nxRecoveryToken=null;nxRecoveryRefresh=null;nxRecoveryEmail='';
+    nxRecoveryToken=null;nxRecoveryRefresh=null;nxRecoveryEmail='';nxRecoveryImage=null;nxRecoveryUserId='';
   }
   m.classList.remove('open');
   setTimeout(function(){
@@ -1116,11 +1117,302 @@ function nxTogglePwVisible(){
   }
 }
 
+// Hosted site OAuth: app/Desktop akışından ayrı bu paket için de aynı fail-closed kuralları.
+// JWT decode yalnızca cross-check'tir; oturum/parola yazmanın kanıtı exact Bearer GET sonucudur.
+function nxOAuthError(code,message){
+  var error=new Error(message||code);
+  error.code=code;
+  return error;
+}
+function nxOAuthRandomState(){
+  try{
+    var cryptoObj=(typeof window!=='undefined'&&window.crypto)||(typeof crypto!=='undefined'?crypto:null);
+    if(!cryptoObj||typeof cryptoObj.getRandomValues!=='function'||typeof btoa!=='function')return '';
+    var bytes=new Uint8Array(32);
+    cryptoObj.getRandomValues(bytes);
+    var binary='';
+    for(var i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+    return btoa(binary).split('+').join('-').split('/').join('_').replace(/=+$/,'');
+  }catch(e){return '';}
+}
+function nxOAuthStoreState(state){
+  if(!state)return false;
+  var raw=JSON.stringify({value:state,at:Date.now()});
+  try{
+    localStorage.setItem('nexusSiteOAuthState',raw);
+    return localStorage.getItem('nexusSiteOAuthState')===raw;
+  }catch(e){return false;}
+}
+// await ÖNCESİ synchronous read+remove: mismatch/replay de saklanan state'i tüketir.
+function nxOAuthConsumeState(expected){
+  var raw=null;
+  try{
+    raw=localStorage.getItem('nexusSiteOAuthState');
+    localStorage.removeItem('nexusSiteOAuthState');
+  }catch(e){return false;}
+  if(!raw||!expected)return false;
+  try{
+    var record=JSON.parse(raw);
+    var at=record&&Number(record.at);
+    var age=Date.now()-at;
+    return !!(record&&typeof record.value==='string'&&record.value===expected&&isFinite(at)&&age>=0&&age<=600000);
+  }catch(e){return false;}
+}
+function nxOAuthUrlWithState(url,state){
+  var value=String(url||'');
+  var hashIdx=value.indexOf('#');
+  var hash=hashIdx>=0?value.slice(hashIdx):'';
+  var base=hashIdx>=0?value.slice(0,hashIdx):value;
+  var queryIdx=base.indexOf('?');
+  var path=queryIdx>=0?base.slice(0,queryIdx):base;
+  var params=new URLSearchParams(queryIdx>=0?base.slice(queryIdx+1):'');
+  params.delete('nx_state');
+  params.append('nx_state',state);
+  return path+'?'+params.toString()+hash;
+}
+function nxOAuthCallbackKeys(){
+  return {
+    access_token:1,refresh_token:1,expires_in:1,expires_at:1,token_type:1,
+    provider_token:1,provider_refresh_token:1,type:1,code:1,error:1,error_code:1,
+    error_description:1,nx_state:1
+  };
+}
+function nxOAuthSecurityKeys(){
+  return ['access_token','refresh_token','expires_in','expires_at','token_type','type','code','error','error_code','error_description','provider_token','provider_refresh_token','nx_state'];
+}
+function nxOAuthUnique(values){
+  var out=[];
+  for(var i=0;i<values.length;i++)if(out.indexOf(values[i])===-1)out.push(values[i]);
+  return out;
+}
+function nxOAuthCallbackPresent(){
+  // site.js her pazarlama sayfasında çalışır: sıradan type/code parametreleri OAuth sayılmaz.
+  var markers=['access_token','error','error_description','error_code','nx_state'];
+  var query=new URLSearchParams(String(window.location.search||'').replace(/^[?]/,''));
+  var hash=new URLSearchParams(String(window.location.hash||'').replace(/^#/,''));
+  for(var i=0;i<markers.length;i++){
+    if(query.getAll(markers[i]).length||hash.getAll(markers[i]).length)return true;
+  }
+  return false;
+}
+function nxOAuthReadCallback(){
+  var queryRaw=String(window.location.search||'').replace(/^[?]/,'');
+  var hashRaw=String(window.location.hash||'').replace(/^#/,'');
+  var query=new URLSearchParams(queryRaw);
+  var hash=new URLSearchParams(hashRaw);
+  var keys=nxOAuthSecurityKeys();
+  for(var i=0;i<keys.length;i++){
+    var key=keys[i];
+    var values=query.getAll(key).concat(hash.getAll(key));
+    if(nxOAuthUnique(values).length>1){
+      throw nxOAuthError(key==='nx_state'?'oauth_state_invalid':'oauth_callback_invalid','Conflicting OAuth callback parameters');
+    }
+  }
+  var merged=new URLSearchParams(queryRaw);
+  hash.forEach(function(value,key){merged.append(key,value);});
+  return {params:merged,query:query,hash:hash};
+}
+function nxOAuthCleanComponent(raw){
+  var params=new URLSearchParams(String(raw||'').replace(/^[?#]/,''));
+  var keys=nxOAuthCallbackKeys();
+  Object.keys(keys).forEach(function(key){params.delete(key);});
+  return params.toString();
+}
+function nxOAuthCleanLocation(){
+  if(typeof history==='undefined'||!history.replaceState)return null;
+  try{
+    var search=nxOAuthCleanComponent(window.location.search);
+    var hash=nxOAuthCleanComponent(window.location.hash);
+    var url=String(window.location.pathname||'/')+(search?'?'+search:'')+(hash?'#'+hash:'');
+    history.replaceState(null,'',url);
+    return url;
+  }catch(e){return null;}
+}
+function nxOAuthCaptureImage(){
+  var keys=['nexusCurrentUser','nexus_cloud_session','nexusUserName','nexusUserAvatar'];
+  var image=[];
+  try{
+    for(var i=0;i<keys.length;i++)image.push({key:keys[i],value:localStorage.getItem(keys[i])});
+    return image;
+  }catch(e){return null;}
+}
+function nxOAuthImageMatches(image){
+  if(!image)return false;
+  try{
+    for(var i=0;i<image.length;i++){
+      if(localStorage.getItem(image[i].key)!==image[i].value)return false;
+    }
+    return true;
+  }catch(e){return false;}
+}
+function nxOAuthUserForToken(access,cfg){
+  if(!access||!cfg||!cfg.url||!cfg.anonKey)return Promise.reject(nxOAuthError('oauth_identity_mismatch','OAuth cloud configuration is missing'));
+  return fetch(cfg.url+'/auth/v1/user',{
+    method:'GET',
+    headers:{'apikey':cfg.anonKey,'Authorization':'Bearer '+access,'Accept':'application/json'}
+  }).then(function(res){
+    return res.json().catch(function(){return {};}).then(function(user){
+      if(!res.ok||!user||!user.id)throw nxOAuthError('oauth_identity_mismatch','Bearer token was not accepted by the server');
+      var claims=nxDecodeJwt(access);
+      if(!claims||!claims.sub||String(claims.sub)!==String(user.id)){
+        throw nxOAuthError('oauth_identity_mismatch','Bearer token identity does not match the server user');
+      }
+      return user;
+    });
+  });
+}
+// Önce entry image hâlâ güncel mi diye bakar; yazma hatasında yalnız kendi journal kayıtlarını
+// best-effort geri alır. localStorage compare-and-set atomikliği ayrı bilinen platform sınırıdır.
+function nxOAuthWriteSession(user,access,refresh,image,fallbackEmail){
+  if(!nxOAuthImageMatches(image))throw nxOAuthError('oauth_state_conflict','OAuth session changed before the write');
+  var meta=(user&&user.user_metadata)||{};
+  var email=String((user&&user.email)||fallbackEmail||'');
+  var name=String(meta.full_name||meta.name||'');
+  var avatar=String(meta.avatar_url||meta.picture||'');
+  var session=JSON.stringify({accessToken:access,refreshToken:refresh||'',userId:user.id,email:email});
+  var writes=[
+    {key:'nexusCurrentUser',value:email||null},
+    {key:'nexusUserName',value:name?nxFixMojibake(name):null},
+    {key:'nexusUserAvatar',value:avatar||null},
+    {key:'nexus_cloud_session',value:session}
+  ];
+  var journal=[];
+  try{
+    for(var i=0;i<writes.length;i++){
+      var item=writes[i];
+      var record={key:item.key,before:localStorage.getItem(item.key),after:null};
+      record.after=record.before;
+      journal.push(record);
+      if(item.value===null)localStorage.removeItem(item.key);
+      else localStorage.setItem(item.key,item.value);
+      record.after=localStorage.getItem(item.key);
+      if(record.after!==item.value)throw nxOAuthError('oauth_storage_conflict','OAuth storage write could not be verified');
+    }
+  }catch(error){
+    for(var j=journal.length-1;j>=0;j--){
+      var entry=journal[j];
+      try{
+        if(localStorage.getItem(entry.key)!==entry.after)continue;
+        if(entry.before===null)localStorage.removeItem(entry.key);
+        else localStorage.setItem(entry.key,entry.before);
+      }catch(ignore){}
+    }
+    throw error;
+  }
+  return JSON.parse(session);
+}
+function nxOAuthConfirm(type){
+  var isTr=document.documentElement.lang==='tr';
+  var message=isTr?'Bu e-posta bağlantısı doğrulanıp NEXUS hesabınızda işlem açacak. Bu bağlantıyı siz istediniz ve devam etmek istiyor musunuz?':nxU('This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?');
+  if(type==='invite')message=isTr?'Bu davet bağlantısı doğrulanıp zorunlu parola kurulumunu açacak. Devam etmek istiyor musunuz?':nxU('This invite link will be validated and open the required password setup. Do you want to continue?');
+  else if(type==='recovery')message=isTr?'Bu bağlantı doğrulanıp parola sıfırlama ekranını açacak. Bu sıfırlamayı siz istediniz ve devam etmek istiyor musunuz?':nxU('This link will be validated and open password reset. Did you request this reset and do you want to continue?');
+  else if(type==='email_change')message=isTr?'Bu bağlantı e-posta adresi değişikliğini onaylayıp NEXUS hesabında yeni bir oturum açacak. Devam etmek istiyor musunuz?':nxU('This link will confirm the email change and open a new NEXUS session. Do you want to continue?');
+  try{return typeof window.confirm==='function'&&window.confirm(message)===true;}catch(e){return false;}
+}
+function nxOAuthShowError(error){
+  var isTr=document.documentElement.lang==='tr';
+  var code=String((error&&error.code)||'');
+  var message=isTr?'Oturum bağlantısı doğrulanamadı. Lütfen yeniden deneyin.':nxU('The sign-in link could not be validated. Please try again.');
+  if(code==='oauth_state_invalid'||code==='oauth_identity_mismatch')message=isTr?'Oturum bağlantısı geçersiz, süresi dolmuş veya zaten kullanılmış. Yeniden deneyin.':nxU('This sign-in link is invalid, expired or already used. Please try again.');
+  else if(code==='oauth_state_conflict'||code==='oauth_storage_conflict')message=isTr?'Hesap oturumu başka bir sekmede değişti. Lütfen tekrar deneyin.':nxU('The account session changed in another tab. Please try again.');
+  else if(code==='oauth_cleanup_failed')message=isTr?'Bağlantı adres çubuğundan temizlenemedi; oturum açılmadı. Sayfayı yenileyip tekrar deneyin.':nxU('The link could not be removed from the address bar, so no session was opened. Reload the page and try again.');
+  nxShowAlert(message,isTr?'Hata':nxU('Error'),'warning');
+}
+function nxHandleOAuthCallback(){
+  // Before-image state/confirm/cleanup ÖNCESİ entry'de alınır; response-first yeni hesap absorb edilmez.
+  var image=nxOAuthCaptureImage();
+  if(!nxOAuthCallbackPresent())return Promise.resolve(null);
+  var callback;
+  try{callback=nxOAuthReadCallback();}catch(error){
+    nxOAuthConsumeState('');
+    nxOAuthCleanLocation();
+    nxOAuthShowError(error);
+    return Promise.resolve(null);
+  }
+  var params=callback.params;
+  if(!image){
+    nxOAuthCleanLocation();
+    nxOAuthShowError(nxOAuthError('oauth_storage_conflict','OAuth storage is unavailable'));
+    return Promise.resolve(null);
+  }
+  var access=params.get('access_token')||'';
+  if(!access){
+    var callbackState=params.get('nx_state')||'';
+    var hasError=!!(params.get('error_description')||params.get('error')||params.get('error_code'));
+    if(callbackState&&!nxOAuthConsumeState(callbackState)){
+      nxOAuthCleanLocation();
+      nxOAuthShowError(nxOAuthError('oauth_state_invalid','OAuth error state is invalid or already used'));
+      return Promise.resolve(null);
+    }
+    // State'siz hata pending provider state'i yakmaz; ham error metni genuine NEXUS dialogunda
+    // saldırgan metni olarak yansıtılmaz. Yalnız lokalize genel hata gösterilir.
+    nxOAuthCleanLocation();
+    if(hasError||callbackState)nxOAuthShowError(nxOAuthError(hasError?'oauth_callback_invalid':'oauth_state_invalid','OAuth callback returned an error'));
+    return Promise.resolve(null);
+  }
+  var type=String(params.get('type')||'').toLowerCase();
+  var state=params.get('nx_state')||'';
+  var refresh=params.get('refresh_token')||'';
+  var stateless=['signup','magiclink','email','email_change','invite','recovery'].indexOf(type)>=0;
+  if(state||!stateless){
+    // Provider/no-type/unknown type state'siz kabul edilmez; consume karşılaştırmadan önce remove yapar.
+    if(!nxOAuthConsumeState(state)){
+      nxOAuthCleanLocation();
+      nxOAuthShowError(nxOAuthError('oauth_state_invalid','OAuth state is invalid or already used'));
+      return Promise.resolve(null);
+    }
+  }else if(!nxOAuthConfirm(type)){
+    // Relabel edilmiş provider token'ı da type etiketiyle muaf tutulmaz; confirm zorunludur.
+    nxOAuthCleanLocation();
+    return Promise.resolve(null);
+  }
+  var cleaned=nxOAuthCleanLocation();
+  if(cleaned===null){
+    nxOAuthShowError(nxOAuthError('oauth_cleanup_failed','OAuth callback URL could not be cleaned'));
+    return Promise.resolve(null);
+  }
+  if(!nxOAuthImageMatches(image)){
+    nxOAuthShowError(nxOAuthError('oauth_state_conflict','OAuth session changed during callback cleanup'));
+    return Promise.resolve(null);
+  }
+  var cfg=nxCloudConfig();
+  if(!cfg.url||!cfg.anonKey){nxAuthUnavailable();return Promise.resolve(null);}
+  if(type==='invite'||type==='recovery'){
+    // Davet/kurtarma session YAZMAZ; exact Bearer GET + sub cross-check sonrası zorunlu parola formu açar.
+    return nxOAuthUserForToken(access,cfg).then(function(user){
+      if(!nxOAuthImageMatches(image))throw nxOAuthError('oauth_state_conflict','OAuth session changed during validation');
+      nxRecoveryToken=access;
+      nxRecoveryRefresh=refresh;
+      nxRecoveryEmail=String(user.email||'');
+      nxRecoveryImage=image;
+      nxRecoveryUserId=String(user.id);
+      nxShowRecovery();
+      return null;
+    }).catch(function(error){nxOAuthShowError(error);return null;});
+  }
+  return nxOAuthUserForToken(access,cfg).then(function(user){
+    if(!nxOAuthImageMatches(image))throw nxOAuthError('oauth_state_conflict','OAuth session changed during validation');
+    nxOAuthWriteSession(user,access,refresh,image,'');
+    nxUpdateNavAuth();
+    if(type==='signup'||type==='magiclink'||type==='email'||type==='email_change'){
+      var isTr=document.documentElement.lang==='tr';
+      nxShowAlert(isTr?'E-posta adresiniz doğrulandı ve giriş yapıldı.':nxU('Your email is verified and you are signed in.'),isTr?'Giriş Yapıldı':nxU('Sign In'),'success');
+    }
+    return user;
+  }).catch(function(error){nxOAuthShowError(error);return null;});
+}
+
 function nxGoogleLogin(){
-  var SUPABASE_URL=nxCloudConfig().url;
-  if(!SUPABASE_URL){nxAuthUnavailable();return;}
-  var redir=window.location.origin + window.location.pathname;
-  window.location.href = SUPABASE_URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redir);
+  var cfg=nxCloudConfig();
+  if(!cfg.url||!cfg.anonKey){nxAuthUnavailable();return;}
+  var state=nxOAuthRandomState();
+  if(!state||!nxOAuthStoreState(state)){
+    var isTr=document.documentElement.lang==='tr';
+    nxShowAlert(isTr?'Güvenli oturum bu tarayıcıda başlatılamadı. Lütfen tekrar deneyin.':nxU('Secure sign-in could not be started in this browser. Please try again.'),isTr?'Hata':nxU('Error'),'warning');
+    return;
+  }
+  var redir=nxOAuthUrlWithState(window.location.origin+window.location.pathname,state);
+  window.location.href=cfg.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redir);
 }
 
 function nxForgotPassword(){
@@ -1136,12 +1428,13 @@ function nxForgotPassword(){
       var SUPABASE_URL=nxCloudConfig().url;
       var SUPABASE_KEY=nxCloudConfig().anonKey;
       if(!SUPABASE_URL||!SUPABASE_KEY){if(alertEl){alertEl.textContent=nxAuthUnavailableMsg();alertEl.style.display='block';}return;}
-      fetch(SUPABASE_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(window.location.origin+window.location.pathname),{
+      return fetch(SUPABASE_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(window.location.origin+window.location.pathname),{
         method:'POST',
         headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
         body:JSON.stringify({email:inputEmail})
       })
-      .then(function(){
+      .then(function(res){
+        if(!res.ok)throw new Error('Recovery email rejected');
         nxShowAlert(
           isTr ? 'Şifre sıfırlama bağlantısı e-posta adresinize gönderildi ('+inputEmail+').' : nxU('Password reset link sent to your email ({0}).').replace('{0}',inputEmail),
           isTr ? 'Bağlantı Gönderildi' : nxU('Reset Link Sent'),
@@ -1165,6 +1458,8 @@ function nxForgotPassword(){
 var nxRecoveryToken=null;
 var nxRecoveryRefresh=null;
 var nxRecoveryEmail='';
+var nxRecoveryImage=null;
+var nxRecoveryUserId='';
 
 function nxShowRecovery(){
   var m=document.getElementById('nxAuthModal');
@@ -1194,49 +1489,58 @@ function nxSubmitRecovery(e){
   var btn=document.getElementById('nxRecoverySubmitBtn');
   var alertEl=document.getElementById('nxRecoveryAlert');
   var cfg=nxCloudConfig();
+  var token=nxRecoveryToken;
+  var refresh=nxRecoveryRefresh;
+  var image=nxRecoveryImage||nxOAuthCaptureImage();
+  var expectedUserId=String(nxRecoveryUserId||'');
 
   function fail(msg){
     if(alertEl){alertEl.textContent=msg;alertEl.style.display='block';}
   }
-  if(!nxRecoveryToken){fail(isTr?'Sıfırlama bağlantısı geçersiz. Yeni bir bağlantı isteyin.':nxU('This reset link is invalid. Please request a new one.'));return;}
+  if(!token){fail(isTr?'Sıfırlama bağlantısı geçersiz. Yeni bir bağlantı isteyin.':nxU('This reset link is invalid. Please request a new one.'));return;}
   if(a.length<6){fail(isTr?'Şifre en az 6 karakter olmalıdır.':nxU('Password must be at least 6 characters.'));return;}
   if(a!==b){fail(isTr?'Şifreler eşleşmiyor.':nxU('Passwords do not match.'));return;}
   if(!cfg.url||!cfg.anonKey){fail(nxAuthUnavailableMsg());return;}
+  if(!image){fail(isTr?'Oturum depolaması okunamıyor. Bağlantıyı yeniden açın.':nxU('The sign-in link could not be validated. Please try again.'));return;}
 
   var origText=btn?btn.innerHTML:'';
   if(btn){btn.disabled=true;btn.innerHTML=isTr?'Kaydediliyor…':nxU('Saving…');}
   if(alertEl)alertEl.style.display='none';
+  var validatedUser=null;
+  var putAttempted=false;
+  var putRejected=false;
+  var passwordUpdated=false;
 
-  fetch(cfg.url+'/auth/v1/user',{
-    method:'PUT',
-    headers:{
-      'apikey':cfg.anonKey,
-      'Authorization':'Bearer '+nxRecoveryToken,
-      'Content-Type':'application/json'
-    },
-    body:JSON.stringify({password:a})
+  // Parola PUT ÖNCESİ exact Bearer GET + sub cross-check; session yazmadan ÖNCE PUT sonrası yeniden GET.
+  return nxOAuthUserForToken(token,cfg).then(function(user){
+    validatedUser=user;
+    if(!nxOAuthImageMatches(image))throw nxOAuthError('oauth_state_conflict','Recovery session changed before password write');
+    putAttempted=true;
+    return fetch(cfg.url+'/auth/v1/user',{
+      method:'PUT',
+      headers:{
+        'apikey':cfg.anonKey,
+        'Authorization':'Bearer '+token,
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({password:a})
+    });
   })
   .then(function(res){
-    return res.json().then(function(data){
-      if(!res.ok){
-        throw new Error(data.msg||data.message||data.error_description||(isTr?'Şifre kaydedilemedi.':nxU('Could not save the password.')));
-      }
+    if(res.ok)passwordUpdated=true;
+    else putRejected=true;
+    return res.json().catch(function(){return {};}).then(function(data){
+      if(!res.ok)throw new Error(data.msg||data.message||data.error_description||(isTr?'Şifre kaydedilemedi.':nxU('Could not save the password.')));
       return data;
     });
   })
-  .then(function(data){
+  .then(function(){return nxOAuthUserForToken(token,cfg);})
+  .then(function(user){
+    if(validatedUser&&String(user.id)!==String(validatedUser.id))throw nxOAuthError('oauth_identity_mismatch','Recovery identity changed during password setup');
+    if(expectedUserId&&String(user.id)!==expectedUserId)throw nxOAuthError('oauth_identity_mismatch','Recovery identity does not match the validated callback');
+    nxOAuthWriteSession(user,token,refresh,image,nxRecoveryEmail);
     if(btn){btn.disabled=false;btn.innerHTML=origText;}
-    var email=(data&&data.email)||nxRecoveryEmail;
-    try{
-      if(email)localStorage.setItem('nexusCurrentUser',email);
-      localStorage.setItem('nexus_cloud_session',JSON.stringify({
-        accessToken:nxRecoveryToken,
-        refreshToken:nxRecoveryRefresh,
-        userId:(data&&data.id)||null,
-        email:email
-      }));
-    }catch(err){}
-    nxRecoveryToken=null;nxRecoveryRefresh=null;nxRecoveryEmail='';
+    nxRecoveryToken=null;nxRecoveryRefresh=null;nxRecoveryEmail='';nxRecoveryImage=null;nxRecoveryUserId='';
     nxCloseAuthModal();
     nxUpdateNavAuth();
     nxShowAlert(
@@ -1244,18 +1548,32 @@ function nxSubmitRecovery(e){
       isTr?'Şifre Güncellendi':nxU('Password Updated'),
       'success'
     );
+    return user;
   })
   .catch(function(err){
     if(btn){btn.disabled=false;btn.innerHTML=origText;}
+    if(passwordUpdated){
+      fail(isTr?'Şifreniz güncellendi; ancak oturum açılamadı. Lütfen yeni şifrenizle giriş yapın.':nxU('Your password was updated, but the session could not be opened. Please sign in with your new password.'));
+      return null;
+    }
+    if(putAttempted&&!putRejected){
+      fail(isTr?'Şifre güncellemesinin sonucu doğrulanamadı. Yeni şifrenizle giriş yapmayı deneyin; eski şifreniz hâlâ çalışıyorsa yeni bir bağlantı isteyin.':nxU('The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.'));
+      return null;
+    }
+    var code=String((err&&err.code)||'');
     var msg=String((err&&err.message)||'');
-    if(/expired|invalid|jwt/i.test(msg))msg=isTr?'Bağlantının süresi dolmuş. Yeni bir sıfırlama bağlantısı isteyin.':nxU('This link has expired. Please request a new reset link.');
+    if(code==='oauth_state_conflict'||code==='oauth_storage_conflict')msg=isTr?'Hesap oturumu başka bir sekmede değişti. Bağlantıyı yeniden açıp tekrar deneyin.':nxU('The account session changed in another tab. Please try again.');
+    else if(code==='oauth_identity_mismatch')msg=isTr?'Bağlantı sunucudaki hesapla eşleşmiyor. Yeni bir bağlantı isteyin.':nxU('This sign-in link is invalid, expired or already used. Please try again.');
+    else if(/expired|invalid|jwt/i.test(msg))msg=isTr?'Bağlantının süresi dolmuş. Yeni bir sıfırlama bağlantısı isteyin.':nxU('This link has expired. Please request a new reset link.');
     else if(/same|different/i.test(msg))msg=isTr?'Yeni şifre eskisinden farklı olmalı.':nxU('The new password must be different from the old one.');
     fail(msg||(isTr?'Şifre kaydedilemedi.':nxU('Could not save the password.')));
+    return null;
   });
 }
 
 function nxSubmitAuth(e){
   e.preventDefault();
+  var image=nxOAuthCaptureImage();
   var isTr=document.documentElement.lang==='tr';
   var email=(document.getElementById('nxAuthEmail').value||'').trim();
   var pass=document.getElementById('nxAuthPassword').value||'';
@@ -1269,8 +1587,9 @@ function nxSubmitAuth(e){
   btn.innerHTML=isTr?'İşleniyor…':nxU('Processing…');
   if(alertEl)alertEl.style.display='none';
 
-  var SUPABASE_URL=nxCloudConfig().url;
-  var SUPABASE_KEY=nxCloudConfig().anonKey;
+  var cfg=nxCloudConfig();
+  var SUPABASE_URL=cfg.url;
+  var SUPABASE_KEY=cfg.anonKey;
   if(!SUPABASE_URL||!SUPABASE_KEY){
     btn.disabled=false;btn.innerHTML=origText;
     if(alertEl){alertEl.textContent=nxAuthUnavailableMsg();alertEl.style.display='block';}
@@ -1281,7 +1600,7 @@ function nxSubmitAuth(e){
     ? SUPABASE_URL+'/auth/v1/signup?redirect_to='+encodeURIComponent(window.location.origin+window.location.pathname)
     : SUPABASE_URL+'/auth/v1/token?grant_type=password';
 
-  fetch(endpoint,{
+  return fetch(endpoint,{
     method:'POST',
     headers:{
       'apikey':SUPABASE_KEY,
@@ -1290,53 +1609,44 @@ function nxSubmitAuth(e){
     body:JSON.stringify({email:email,password:pass})
   })
   .then(function(res){
-    return res.json().then(function(data){
-      if(!res.ok){
-        throw new Error(data.error_description||data.msg||data.message||'İşlem başarısız');
-      }
+    return res.json().catch(function(){return {};}).then(function(data){
+      if(!res.ok)throw new Error(data.error_description||data.msg||data.message||'İşlem başarısız');
       return data;
     });
   })
   .then(function(data){
-    btn.disabled=false;
-    btn.innerHTML=origText;
-    var userEmail=(data.user&&data.user.email)||email;
     if(!data.access_token){
       /* E-posta doğrulaması açık: oturum yok. Kullanıcıyı giriş yapmış gibi
          göstermek yanıltıcıydı; doğrulama bağlantısına yönlendiriyoruz. */
+      btn.disabled=false;btn.innerHTML=origText;
       nxShowAlert(
         isTr ? 'Kayıt alındı. Giriş yapabilmek için e-posta adresinize gönderilen doğrulama bağlantısına tıklayın.' : nxU('Account created. Click the verification link we sent to your email to sign in.'),
         isTr ? 'E-postanızı Kontrol Edin' : nxU('Check Your Email'),
         'success'
       );
-      return;
+      return null;
     }
-    try{
-      localStorage.setItem('nexusCurrentUser',userEmail);
-      if(data.user && data.user.user_metadata){
-        if(data.user.user_metadata.avatar_url || data.user.user_metadata.picture){
-          localStorage.setItem('nexusUserAvatar', data.user.user_metadata.avatar_url || data.user.user_metadata.picture);
-        }
-        if(data.user.user_metadata.full_name || data.user.user_metadata.name){
-          localStorage.setItem('nexusUserName', nxFixMojibake(data.user.user_metadata.full_name || data.user.user_metadata.name));
-        }
-      }
-      localStorage.setItem('nexus_cloud_session',JSON.stringify({
-        accessToken:data.access_token,
-        refreshToken:data.refresh_token,
-        userId:data.user?data.user.id:null,
-        email:userEmail
-      }));
-    }catch(e){}
-    nxUpdateNavAuth();
-    nxOpenAuthModal();
+    if(!image)throw nxOAuthError('oauth_storage_conflict','OAuth storage is unavailable');
+    // Grant yanıtı tek başına yerel session kanıtı değildir: exact Bearer GET + sub cross-check.
+    return nxOAuthUserForToken(data.access_token,cfg).then(function(user){
+      nxOAuthWriteSession(user,data.access_token,data.refresh_token||'',image,email);
+      btn.disabled=false;btn.innerHTML=origText;
+      nxUpdateNavAuth();
+      nxOpenAuthModal();
+      return user;
+    });
   })
   .catch(function(err){
     btn.disabled=false;
     btn.innerHTML=origText;
     if(alertEl){
-      var msg=err.message||'';
-      if(/invalid login credentials/i.test(msg)){
+      var code=String((err&&err.code)||'');
+      var msg=String((err&&err.message)||'');
+      if(code==='oauth_state_conflict'||code==='oauth_storage_conflict'){
+        msg=isTr?'Hesap oturumu başka bir sekmede değişti. Lütfen tekrar deneyin.':nxU('The account session changed in another tab. Please try again.');
+      }else if(code==='oauth_identity_mismatch'){
+        msg=isTr?'Oturum belirteci sunucudaki hesapla eşleşmiyor. Lütfen tekrar giriş yapın.':nxU('This sign-in link is invalid, expired or already used. Please try again.');
+      }else if(/invalid login credentials/i.test(msg)){
         msg=isTr?'E-posta adresi veya şifre hatalı.':nxU('Invalid email or password.');
       }else if(/already registered/i.test(msg)){
         msg=isTr?'Bu e-posta adresi zaten kayıtlı. Lütfen giriş yapın.':nxU('This email is already registered. Please sign in.');
@@ -1346,6 +1656,7 @@ function nxSubmitAuth(e){
       alertEl.textContent=msg;
       alertEl.style.display='block';
     }
+    return null;
   });
 }
 
@@ -1723,78 +2034,11 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   nxStartShotTimer();
 
-  /* OAuth / Google girişi, e-posta doğrulama ve şifre sıfırlama dönüşleri.
-     Supabase implicit akışı belirteçleri hash içinde döndürür:
-       • type=recovery → yeni şifre görünümü açılır (token oturum sayılmaz)
-       • type=signup/email → e-posta doğrulandı, oturum açılır
-       • error/error_description → süresi dolmuş bağlantı bildirimi
-     Hash her durumda temizlenir; belirteç adres çubuğunda kalmaz. */
-  var nxHashParams=null;
-  if(window.location.hash && window.location.hash.length>1){
-    try{nxHashParams=new URLSearchParams(window.location.hash.substring(1));}catch(e){nxHashParams=null;}
-  }
-  if(nxHashParams){
-    var nxHashError=nxHashParams.get('error_description')||nxHashParams.get('error');
-    if(nxHashError){
-      var nxHashIsTr=document.documentElement.lang==='tr';
-      var nxHashErrText=String(nxHashError).replace(/\\+/g,' ');
-      try{nxHashErrText=decodeURIComponent(nxHashErrText);}catch(e){}
-      nxShowAlert(
-        /expired|invalid/i.test(nxHashErrText)
-          ? (nxHashIsTr?'Bağlantının süresi dolmuş ya da geçersiz. Yeni bir bağlantı isteyin.':'This link has expired or is invalid. Please request a new one.')
-          : nxHashErrText,
-        nxHashIsTr?'Bağlantı Hatası':'Link Error',
-        'warning'
-      );
-      history.replaceState(null,null,window.location.pathname+window.location.search);
-    }else if(nxHashParams.get('access_token')){
-      var nxHashToken=nxHashParams.get('access_token');
-      var nxHashType=nxHashParams.get('type')||'';
-      var nxHashRefresh=nxHashParams.get('refresh_token');
-      var nxPayload=nxDecodeJwt(nxHashToken);
-      var nxUserEmail=nxPayload.email||'kullanici@nexus';
-      var nxMeta=nxPayload.user_metadata||{};
-      if(nxHashType==='recovery'){
-        nxRecoveryToken=nxHashToken;
-        nxRecoveryRefresh=nxHashRefresh;
-        nxRecoveryEmail=nxUserEmail;
-        nxShowRecovery();
-      }else{
-        try{
-          localStorage.setItem('nexusCurrentUser',nxUserEmail);
-          if(nxMeta.avatar_url || nxMeta.picture){
-            localStorage.setItem('nexusUserAvatar', nxMeta.avatar_url || nxMeta.picture);
-          }
-          if(nxMeta.full_name || nxMeta.name){
-            localStorage.setItem('nexusUserName', nxFixMojibake(nxMeta.full_name || nxMeta.name));
-          }
-          localStorage.setItem('nexus_cloud_session',JSON.stringify({
-            accessToken:nxHashToken,
-            refreshToken:nxHashRefresh,
-            userId:nxPayload.sub,
-            email:nxUserEmail
-          }));
-        }catch(e){}
-        nxUpdateNavAuth();
-        if(nxHashType==='invite'){
-          var nxInviteIsTr=document.documentElement.lang==='tr';
-          nxShowAlert(
-            nxInviteIsTr?'Davet kabul edildi — NEXUS hesabın hazır. Artık uygulama ve programla aynı hesapla giriş yapabilirsin.':'Invite accepted — your NEXUS account is ready. Sign in with the same account in the app and the desktop program.',
-            nxInviteIsTr?'Davet Kabul Edildi':'Invite Accepted',
-            'success'
-          );
-        }else if(nxHashType==='signup' || nxHashType==='email'){
-          var nxSignupIsTr=document.documentElement.lang==='tr';
-          nxShowAlert(
-            nxSignupIsTr?'E-posta adresiniz doğrulandı ve giriş yapıldı.':'Your email is verified and you are signed in.',
-            nxSignupIsTr?'E-posta Doğrulandı':'Email Verified',
-            'success'
-          );
-        }
-      }
-      history.replaceState(null,null,window.location.pathname+window.location.search);
-    }
-  }
+  /* OAuth / Google, e-posta, davet ve kurtarma dönüşleri.
+     Query+hash birlikte okunur; state, explicit confirmation ve exact Bearer server
+     doğrulaması nxHandleOAuthCallback içinde zorunludur. Auth anahtarları temizlenirken
+     unrelated query/hash parametreleri korunur; invite/recovery session yazmaz. */
+  nxHandleOAuthCallback();
 
   // Whop Ödeme Dönüşü Kontrolü (Success / Cancel / Failed)
   try {

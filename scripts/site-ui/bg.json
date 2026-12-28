@@ -202,5 +202,17 @@
   "New Device Request": "Заявка за устройство",
   "Added through Home Assistant": "Добавени чрез Home Assistant",
   "Verify file": "Провери файла",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "Сигурното влизане не можа да бъде стартирано в този браузър. Моля, опитайте отново.",
+  "The account session changed in another tab. Please try again.": "Сесията на профила се промени в друг раздел. Моля, опитайте отново.",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "Връзката не можа да бъде премахната от адресната лента, затова не беше отворена сесия. Презаредете страницата и опитайте отново.",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "Резултатът от обновяването на паролата не можа да бъде потвърден. Опитайте да влезете с новата парола; ако старата парола все още работи, поискайте нова връзка.",
+  "The sign-in link could not be validated. Please try again.": "Връзката за влизане не можа да бъде валидирана. Моля, опитайте отново.",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "Тази имейл връзка ще бъде валидирана и ще отвори действие с профила в NEXUS. Поискахте ли тази връзка и искате ли да продължите?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "Тази връзка за покана ще бъде валидирана и ще отвори необходимата настройка на парола. Искате ли да продължите?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "Тази връзка ще бъде валидирана и ще отвори нулирането на паролата. Поискахте ли това нулиране и искате ли да продължите?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "Тази връзка ще потвърди смяната на имейла и ще отвори нова сесия в NEXUS. Искате ли да продължите?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "Тази връзка за влизане е невалидна, изтекла или вече използвана. Моля, опитайте отново.",
+  "Your email is verified and you are signed in.": "Имейлът ви е потвърден и вече сте влезли.",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "Паролата ви беше обновена, но сесията не можа да бъде отворена. Моля, влезте с новата си парола."
 }

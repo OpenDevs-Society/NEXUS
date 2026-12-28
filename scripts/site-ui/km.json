@@ -202,5 +202,17 @@
   "New Device Request": "ស្នើសុំឧបករណ៍",
   "Added through Home Assistant": "បន្ថែមតាម Home Assistant",
   "Verify file": "ផ្ទៀងផ្ទាត់ឯកសារ",
-  "Full name": "Full name"
+  "Full name": "Full name",
+  "Secure sign-in could not be started in this browser. Please try again.": "ការចូលដោយសុវត្ថិភាពមិនអាចចាប់ផ្តើមក្នុងកម្មវិធីរុករកនេះទេ។ សូមព្យាយាមម្តងទៀត។",
+  "The account session changed in another tab. Please try again.": "សម័យគណនីត្រូវបានផ្លាស់ប្តូរនៅផ្ទាំងផ្សេង។ សូមព្យាយាមម្តងទៀត។",
+  "The link could not be removed from the address bar, so no session was opened. Reload the page and try again.": "មិនអាចយកតំណចេញពីរបារអាសយដ្ឋានបានទេ ដូច្នេះគ្មានសម័យត្រូវបានបើកទេ។ សូមផ្ទុកទំព័រឡើងវិញ ហើយព្យាយាមម្តងទៀត។",
+  "The password update result could not be confirmed. Try signing in with the new password; if the old password still works, request a new link.": "មិនអាចបញ្ជាក់លទ្ធផលនៃការធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់បានទេ។ សូមសាកល្បងចូលជាមួយពាក្យសម្ងាត់ថ្មី ប្រសិនបើពាក្យសម្ងាត់ចាស់នៅតែដំណើរការ សូមស្នើតំណថ្មី។",
+  "The sign-in link could not be validated. Please try again.": "មិនអាចផ្ទៀងផ្ទាត់តំណចូលបានទេ។ សូមព្យាយាមម្តងទៀត។",
+  "This email link will be validated and open a NEXUS account action. Did you request this link and do you want to continue?": "តំណអ៊ីមេលនេះនឹងត្រូវបានផ្ទៀងផ្ទាត់ ហើយនឹងបើកសកម្មភាពគណនី NEXUS។ តើអ្នកបានស្នើតំណនេះហើយ តើអ្នកចង់បន្តទេ?",
+  "This invite link will be validated and open the required password setup. Do you want to continue?": "តំណអញ្ជើញនេះនឹងត្រូវបានផ្ទៀងផ្ទាត់ ហើយនឹងបើកការរៀបចំពាក្យសម្ងាត់ដែលត្រូវការ។ តើអ្នកចង់បន្តទេ?",
+  "This link will be validated and open password reset. Did you request this reset and do you want to continue?": "តំណនេះនឹងត្រូវបានផ្ទៀងផ្ទាត់ ហើយនឹងបើកការកំណត់ពាក្យសម្ងាត់ឡើងវិញ។ តើអ្នកបានស្នើការកំណត់ឡើងវិញនេះហើយ តើអ្នកចង់បន្តទេ?",
+  "This link will confirm the email change and open a new NEXUS session. Do you want to continue?": "តំណនេះនឹងបញ្ជាក់ការផ្លាស់ប្តូរអ៊ីមេល ហើយនឹងបើកសម័យ NEXUS ថ្មី។ តើអ្នកចង់បន្តទេ?",
+  "This sign-in link is invalid, expired or already used. Please try again.": "តំណចូលនេះមិនត្រឹមត្រូវ ផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។ សូមព្យាយាមម្តងទៀត។",
+  "Your email is verified and you are signed in.": "អ៊ីមេលរបស់អ្នកត្រូវបានផ្ទៀងផ្ទាត់ហើយ អ្នកបានចូលរួចរាល់។",
+  "Your password was updated, but the session could not be opened. Please sign in with your new password.": "ពាក្យសម្ងាត់របស់អ្នកត្រូវបានធ្វើបច្ចុប្បន្នភាព ប៉ុន្តែមិនអាចបើកសម័យបានទេ។ សូមចូលជាមួយពាក្យសម្ងាត់ថ្មីរបស់អ្នក។"
 }
