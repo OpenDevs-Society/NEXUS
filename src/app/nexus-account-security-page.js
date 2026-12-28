@@ -556,20 +556,24 @@
         // hiç bulunmadığı için silme isteği gönderilmiyor, bulut kullanıcısına "hesabın yok"
         // deniyordu (KVKK/GDPR self-servis silme çalışmıyordu). cloud-sync'in kendi API'si
         // hem anahtar yazımlarını dener hem de süresi dolmuş belirteci tazeler.
+        var cloud = window.nexusCloud;
         var session = window.nexusCloud ? await window.nexusCloud.session() : null;
         var cfg = window.NEXUS_CLOUD || null;
         if (session && session.accessToken && cfg && cfg.url) {
-          var res = await fetch(cfg.url.replace(/\/$/, '') + '/functions/v1/delete-account', {
-            method: 'POST',
-            headers: { Authorization: 'Bearer ' + session.accessToken },
-          });
-          if (res.status === 404) throw new Error('function-missing');
-          if (res.status === 409) throw new Error('owned-household');
-          if (res.status === 401 || res.status === 403) throw new Error('session-expired');
-          if (!res.ok) throw new Error('server');
-          var out = await res.json().catch(function () { return {}; });
+          if (!cloud || typeof cloud.rest !== 'function') throw new Error('server');
+          var out;
+          try {
+            // Raw fetch yerine merkezi rest/api kapısı: pending, signOut generation ve
+            // eski token yanıtları hesap silme sonucunu da sahte başarıya dönüştüremez.
+            out = await cloud.rest('/functions/v1/delete-account', { method: 'POST' }) || {};
+          } catch (err) {
+            if (err && err.status === 404) throw new Error('function-missing');
+            if (err && err.status === 409) throw new Error('owned-household');
+            if (err && (err.status === 401 || err.status === 403)) throw new Error('session-expired');
+            throw err;
+          }
           // Hesap sunucuda silindi: cihazdaki oturum kaydı da bırakılmaz.
-          if (window.nexusCloud) { try { await window.nexusCloud.signOut(); } catch (e) {} }
+          try { await cloud.signOut(); } catch (e) {}
           if (out.hadSubscription) {
             showSecurityToast('Hesap silindi. Aboneliğini Whop hesabından iptal etmeyi unutma.', false);
           } else {

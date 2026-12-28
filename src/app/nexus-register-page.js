@@ -79,8 +79,19 @@ function doRegister() {
         localStorage.setItem('nexusCurrentUser', result.session.email || email);
         nexusSetItem('nexusUserName', name);
         nexusSetItem('nexusUserEmail', result.session.email || email);
-        return window.nexusCloud.syncAll().catch(function () {}).then(function () {
-          window.location.replace('nexus-home.html');
+        return window.nexusCloud.needsSecondFactor().then(function (needs) {
+          if (needs) {
+            // Yeni hesapta doğrulanmış TOTP varsa AAL1 ile eve gitme; aynı doğrulama
+            // ekranı kodu tamamlayıp oturumu AAL2'ye yükseltecek.
+            window.location.replace('nexus-login.html');
+            return;
+          }
+          return window.nexusCloud.syncAll().catch(function (error) {
+            if (error && error.code === 'mfa_required') throw error;
+          }).then(function () {
+            window.nexusCloud.assertMfaClear(result.session);
+            window.location.replace('nexus-home.html');
+          });
         });
       }).catch(function (error) {
         if (submit) submit.disabled = false;

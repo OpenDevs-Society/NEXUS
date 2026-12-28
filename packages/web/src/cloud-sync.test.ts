@@ -44,11 +44,27 @@ function load(options: {
   platform?: string;
   /** Capacitor eklentileri (Browser, App...). */
   plugins?: Record<string, unknown>;
+  /** Legacy sync fixture'ında signIn sonrası kesin no-MFA sonucu simüle eder; MFA testleri false geçer. */
+  assure?: boolean;
+  /** Deterministic deferred-response tests; called after the request has been recorded. */
+  fetchOverride?: (call: Call) => Promise<{
+    ok: boolean;
+    status: number;
+    text: () => Promise<string>;
+  }>;
+  /** Install a small window event target for cross-tab storage-event tests. */
+  windowEvents?: boolean;
 }) {
   const calls: Call[] = [];
   const storage = makeStorage();
+  const windowListeners: Record<string, Array<(event: unknown) => void>> = {};
   if (options.user) storage.setItem("nexusCurrentUser", options.user);
   const win: Record<string, unknown> = { localStorage: storage };
+  if (options.windowEvents) {
+    win.addEventListener = (type: string, listener: (event: unknown) => void) => {
+      (windowListeners[type] || (windowListeners[type] = [])).push(listener);
+    };
+  }
   if (options.WebSocket) win.WebSocket = options.WebSocket;
   if (options.native) {
     win.Capacitor = {
@@ -78,6 +94,7 @@ function load(options: {
       body: (init && init.body) ?? null,
     };
     calls.push(call);
+    if (options.fetchOverride) return options.fetchOverride(call);
     const responder = options.handler
       ? () => options.handler!(call)
       : (options.responders || []).shift();
@@ -94,7 +111,28 @@ function load(options: {
 
   (globalThis as Record<string, unknown>).localStorage = storage;
   new Function("window", "fetch", CLOUD_SYNC)(win, fetchStub);
-  return { cloud: (win as { nexusCloud: any }).nexusCloud, calls, storage, win };
+  const cloud = (win as { nexusCloud: any }).nexusCloud;
+  if (options.assure !== false) {
+    const signIn = cloud.signIn.bind(cloud);
+    cloud.signIn = async (email: string, password: string) => {
+      const session = await signIn(email, password);
+      if (session && session.accessToken) {
+        // Yalnız legacy sync fixture'ı: dedicated MFA testleri assure:false ile gerçek akışı kullanır.
+        storage.setItem("nexusMfaAssuredToken", session.accessToken);
+        storage.removeItem("nexusMfaPending");
+        storage.removeItem("nexusMfaEnrolled");
+      }
+      return session;
+    };
+  }
+  return {
+    cloud,
+    calls,
+    storage,
+    win,
+    emitWindow: (type: string, event: unknown) =>
+      (windowListeners[type] || []).forEach((listener) => listener(event)),
+  };
 }
 
 afterEach(() => {
@@ -261,6 +299,7 @@ describe("Supabase kimlik doğrulama akışı", () => {
     const aal2 = `hdr.${Buffer.from(JSON.stringify({ aal: "aal2" })).toString("base64url")}.sig`;
     const { cloud, calls, storage } = load({
       config: CONFIG,
+      assure: false,
       user: "a@b.co",
       handler: (call) => {
         if (call.url.includes("grant_type=password")) {
@@ -306,22 +345,766 @@ describe("Supabase kimlik doğrulama akışı", () => {
     expect(calls.some((c) => c.method === "GET" && c.url.endsWith("/auth/v1/user"))).toBe(true);
     expect(storage.getItem("nexusMfaPending")).toBe("1");
     expect(storage.getItem("nexusMfaEnrolled")).toBe("1");
-    const enrolled = await cloud.enrollTotp();
-    expect(enrolled.id).toBe("fac-new");
-    const enrollCall = calls.find(
-      (call) => call.method === "POST" && call.url.endsWith("/auth/v1/factors"),
-    );
-    expect(JSON.parse(String(enrollCall?.body))).toMatchObject({
-      factor_type: "totp",
-      issuer: "NEXUS",
-    });
-    const session = await cloud.verifyTotp("123456", "fac-new");
+    // Pending AAL1 yeni faktör kaydedemez: çalınmış parolayla saldırgan kendi
+    // TOTP'ini ekleyip verify ederek AAL2'ye yükseltemez. Mevcut faktörün kodu ise çalışır.
+    await expect(cloud.enrollTotp()).rejects.toMatchObject({ code: "mfa_required" });
+    expect(
+      calls.some((call) => call.method === "POST" && call.url.endsWith("/auth/v1/factors")),
+    ).toBe(false);
+    const session = await cloud.verifyTotp("123456", "fac-1");
     expect(session.accessToken).toBe(aal2);
     expect(storage.getItem("nexusSessionAal")).toBe("aal2");
     expect(storage.getItem("nexusMfaPending")).toBeNull();
     const verifyCall = calls.find((call) => call.url.endsWith("/verify"));
     expect(JSON.parse(String(verifyCall?.body))).toEqual({ challenge_id: "ch-1", code: "123456" });
     await expect(cloud.needsSecondFactor()).resolves.toBe(false);
+  });
+
+  it("AAL1 faktör sorgusu hata verdiğinde pending kalır ve MFA varsayılmaz", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      assure: false,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (call.method === "GET" && call.url.endsWith("/auth/v1/user")) {
+          return { status: 500, body: { message: "factor lookup failed" } };
+        }
+        return { body: {} };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+
+    await expect(cloud.needsSecondFactor()).rejects.toThrow("factor lookup failed");
+    expect(storage.getItem("nexusMfaPending")).toBe("1");
+    expect(storage.getItem("nexusMfaEnrolled")).toBeNull();
+    expect(storage.getItem("nexusSessionAal")).toBe("aal1");
+  });
+
+  it("başarılı boş faktör yanıtı unknown pending durumunu temizler", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      assure: false,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (call.method === "GET" && call.url.endsWith("/auth/v1/user")) {
+          return { body: { id: "u1", factors: [] } };
+        }
+        return { body: {} };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+    storage.setItem("nexusMfaPending", "1");
+
+    await expect(cloud.needsSecondFactor()).resolves.toBe(false);
+    expect(storage.getItem("nexusMfaPending")).toBeNull();
+    expect(storage.getItem("nexusMfaEnrolled")).toBeNull();
+  });
+
+  it("kimlikli GoTrue kullanıcı gövdesinde factors alanı yoksa no-MFA akışı sürer", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      assure: false,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (call.method === "GET" && call.url.endsWith("/auth/v1/user")) {
+          return { body: { id: "u1", email: "a@b.co" } };
+        }
+        return { body: [] };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+
+    await expect(cloud.needsSecondFactor()).resolves.toBe(false);
+    expect(storage.getItem("nexusMfaPending")).toBeNull();
+    expect(storage.getItem("nexusMfaEnrolled")).toBeNull();
+  });
+
+  it("HTTP 200 içindeki tanınmayan faktör gövdesi no-MFA sayılmaz", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      assure: false,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (call.method === "GET" && call.url.endsWith("/auth/v1/user")) return { body: {} };
+        return { body: [] };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+
+    await expect(cloud.needsSecondFactor()).rejects.toMatchObject({
+      code: "mfa_factor_response",
+    });
+    expect(storage.getItem("nexusMfaPending")).toBe("1");
+  });
+
+  it("verified phone faktörü desteklenmeyen MFA olarak fail-closed kalır", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      assure: false,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (call.method === "GET" && call.url.endsWith("/auth/v1/user")) {
+          return {
+            body: {
+              id: "u1",
+              factors: [{ id: "phone-1", factor_type: "phone", status: "verified" }],
+            },
+          };
+        }
+        return { body: [] };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+
+    await expect(cloud.needsSecondFactor()).rejects.toMatchObject({
+      code: "mfa_unsupported",
+    });
+    expect(storage.getItem("nexusMfaPending")).toBe("1");
+    expect(storage.getItem("nexusMfaEnrolled")).toBeNull();
+  });
+
+  it("pending yazılamazsa AAL1 local oturumu revoke edilir ve faktör ağı çağrılmaz", async () => {
+    const { cloud, calls, storage } = load({
+      config: CONFIG,
+      assure: false,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        return { body: { factors: [] } };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+    const setItem = storage.setItem;
+    storage.setItem = (key: string, value: unknown) => {
+      if (key === "nexusMfaPending") throw new Error("quota");
+      setItem(key, String(value));
+    };
+    calls.length = 0;
+
+    await expect(cloud.needsSecondFactor()).rejects.toMatchObject({ code: "mfa_storage" });
+    expect(storage.getItem("nexusCurrentUser")).toBeNull();
+    expect(storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+    expect(calls.some((call) => call.url.endsWith("/auth/v1/user"))).toBe(false);
+    await expect(cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+    expect(calls).toHaveLength(0);
+  });
+
+  it("signOut önceki storage hatasına rağmen MFA marker temizliğini atlamaz", async () => {
+    const { cloud, storage } = load({
+      config: CONFIG,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        return { body: {} };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+    storage.setItem("nexusMfaPending", "1");
+    storage.setItem("nexusMfaEnrolled", "1");
+    const removeItem = storage.removeItem;
+    let failOnce = true;
+    storage.removeItem = (key: string) => {
+      if (failOnce && key === "a@b.co_nexusCloudSession") {
+        failOnce = false;
+        throw new Error("storage failure");
+      }
+      removeItem(key);
+    };
+
+    await cloud.signOut();
+    expect(storage.getItem("nexusMfaPending")).toBeNull();
+    expect(storage.getItem("nexusSessionAal")).toBeNull();
+  });
+
+  it("pending merkezi REST ve syncAll barrier'ını kaçırmaz", async () => {
+    const { cloud, calls, storage } = load({
+      config: CONFIG,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        return { body: [] };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+    calls.length = 0;
+    storage.setItem("nexusMfaPending", "1");
+
+    await expect(cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+    await expect(cloud.rest("/rest/v1/nexus_user_state?select=key")).rejects.toMatchObject({
+      code: "mfa_required",
+    });
+    expect(calls).toHaveLength(0);
+  });
+
+  it("MFA marker okuma hatası sync barrier'ı fail-open yapmaz", async () => {
+    const { cloud, calls, storage } = load({
+      config: CONFIG,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        return { body: [] };
+      },
+    });
+    await cloud.signIn("a@b.co", "parola");
+    calls.length = 0;
+    storage.getItem = () => {
+      throw new Error("storage denied");
+    };
+
+    await expect(cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+    expect(calls).toHaveLength(0);
+  });
+
+  it("sync başlamışken pending oluşursa sonraki device write ağı görmez", async () => {
+    let storage!: ReturnType<typeof makeStorage>;
+    const loaded = load({
+      config: CONFIG,
+      user: "a@b.co",
+      handler: (call) => {
+        if (call.url.includes("grant_type=password")) {
+          return {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          };
+        }
+        if (call.method === "GET" && call.url.includes("nexus_devices")) {
+          storage.setItem("nexusMfaPending", "1");
+          return { body: [] };
+        }
+        return { body: [] };
+      },
+    });
+    storage = loaded.storage;
+    await loaded.cloud.signIn("a@b.co", "parola");
+    (loaded.win.nexusSetItem as (key: string, value: string) => void)(
+      "nexusPairedDevices",
+      JSON.stringify([{ id: "lamp-1", name: "Lamba", host: "192.168.1.9" }]),
+    );
+    loaded.calls.length = 0;
+
+    await expect(loaded.cloud.syncNow()).rejects.toMatchObject({ code: "mfa_required" });
+    expect(loaded.calls).toHaveLength(1);
+    expect(loaded.calls[0].method).toBe("GET");
+  });
+
+  describe("MFA oturum yaşam döngüsü bypass regresyonları", () => {
+    const passwordPayload = {
+      access_token: "tok-1",
+      refresh_token: "ref-1",
+      expires_in: 3600,
+      user: { id: "u1", email: "a@b.co" },
+    };
+
+    function http(body: unknown, status = 200) {
+      return {
+        ok: status >= 200 && status < 300,
+        status,
+        text: () => Promise.resolve(JSON.stringify(body)),
+      };
+    }
+
+    function deferred() {
+      let resolve!: () => void;
+      const promise = new Promise<void>((r) => {
+        resolve = r;
+      });
+      return { promise, resolve };
+    }
+
+    it("malformed, wrong-user and identity-less factor bodies never become no-MFA", async () => {
+      const bodies: unknown[] = [
+        { id: "u1", factors: {} },
+        { id: "u2", factors: [] },
+        { factors: [] },
+        [],
+      ];
+      for (const body of bodies) {
+        const env = load({
+          config: CONFIG,
+          assure: false,
+          user: "a@b.co",
+          handler: (call) =>
+            call.url.includes("grant_type=password") ? passwordPayload : { body },
+        });
+        await env.cloud.signIn("a@b.co", "parola");
+        await expect(env.cloud.needsSecondFactor()).rejects.toMatchObject({
+          code: "mfa_factor_response",
+        });
+        expect(env.storage.getItem("nexusMfaPending")).toBe("1");
+        expect(env.storage.getItem("nexusMfaAssuredToken")).toBeNull();
+      }
+    });
+
+    it("initial session-write failure revokes local state and keeps the runtime barrier", async () => {
+      const env = load({
+        config: CONFIG,
+        assure: false,
+        user: "a@b.co",
+        handler: () => passwordPayload,
+      });
+      const setItem = env.storage.setItem;
+      env.storage.setItem = (key: string, value: string) => {
+        if (key === "a@b.co_nexusCloudSession") throw new Error("quota");
+        setItem(key, value);
+      };
+
+      await expect(env.cloud.signIn("a@b.co", "parola")).rejects.toMatchObject({
+        code: "mfa_storage",
+      });
+      expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBeNull();
+      expect(env.storage.getItem("nexusCurrentUser")).toBeNull();
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBeNull();
+      await expect(env.cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+      expect(env.calls.some((call) => call.url.includes("/rest/v1/"))).toBe(false);
+    });
+
+    it("deferred refresh cannot restore a session after signOut", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() =>
+              http({
+                access_token: "tok-2",
+                refresh_token: "ref-2",
+                expires_in: 3600,
+                user: { id: "u1", email: "a@b.co" },
+              }),
+            );
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      const settled = expect(pending).resolves.toBeNull();
+      await refreshStarted.promise;
+      await env.cloud.signOut();
+      releaseRefresh.resolve();
+      await settled;
+
+      expect(env.storage.getItem("a@b.co_nexusCloudSession")).toBeNull();
+      expect(env.storage.getItem("nexusCloudSessionOwner")).toBeNull();
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBeNull();
+      expect([...env.storage._map.values()].join(" ")).not.toContain("tok-2");
+    });
+
+    it("cross-tab session event invalidates a deferred refresh generation", async () => {
+      const refreshStarted = deferred();
+      const releaseRefresh = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        windowEvents: true,
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.url.includes("grant_type=refresh_token")) {
+            refreshStarted.resolve();
+            return releaseRefresh.promise.then(() =>
+              http({
+                access_token: "tok-2",
+                refresh_token: "ref-2",
+                expires_in: 3600,
+                user: { id: "u1", email: "a@b.co" },
+              }),
+            );
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const stale = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      stale.expiresAt = 0;
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(stale));
+
+      const pending = env.cloud.session();
+      const settled = expect(pending).resolves.toBeNull();
+      await refreshStarted.promise;
+      env.emitWindow("storage", { key: "a@b.co_nexusCloudSession", newValue: null });
+      releaseRefresh.resolve();
+      await settled;
+
+      const stored = JSON.parse(env.storage.getItem("a@b.co_nexusCloudSession") || "{}");
+      expect(stored.accessToken).toBe("tok-1");
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBeNull();
+      await expect(env.cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+    });
+
+    it("pending while a device response body is read prevents local writes and later POSTs", async () => {
+      const reading = deferred();
+      const releaseBody = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.method === "GET" && call.url.includes("nexus_devices")) {
+            return Promise.resolve({
+              ok: true,
+              status: 200,
+              text: () => {
+                reading.resolve();
+                return releaseBody.promise.then(() => JSON.stringify([]));
+              },
+            });
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      (env.win.nexusSetItem as (key: string, value: string) => void)(
+        "nexusPairedDevices",
+        JSON.stringify([{ id: "lamp-1", name: "Lamba", host: "192.168.1.9" }]),
+      );
+      const before = env.storage.getItem("a@b.co_nexusPairedDevices");
+      env.calls.length = 0;
+
+      const pending = env.cloud.syncNow();
+      const settled = expect(pending).rejects.toMatchObject({ code: "mfa_required" });
+      await reading.promise;
+      env.storage.setItem("nexusMfaPending", "1");
+      releaseBody.resolve();
+      await settled;
+
+      expect(env.storage.getItem("a@b.co_nexusPairedDevices")).toBe(before);
+      expect(env.calls).toHaveLength(1);
+      expect(env.calls[0].method).toBe("GET");
+    });
+
+    it("pending at the final entitlement response rejects syncAll before family continuation", async () => {
+      const reading = deferred();
+      const releaseBody = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.url.includes("nexus_entitlements")) {
+            return Promise.resolve({
+              ok: true,
+              status: 200,
+              text: () => {
+                reading.resolve();
+                return releaseBody.promise.then(() => JSON.stringify([]));
+              },
+            });
+          }
+          if (call.method === "GET" && call.url.includes("nexus_devices")) {
+            return Promise.resolve(http([]));
+          }
+          if (call.method === "GET" && call.url.includes("nexus_user_state")) {
+            return Promise.resolve(http([]));
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      env.calls.length = 0;
+
+      const pending = env.cloud.syncAll();
+      const settled = expect(pending).rejects.toMatchObject({ code: "mfa_required" });
+      await reading.promise;
+      const beforePending = env.calls.length;
+      env.storage.setItem("nexusMfaPending", "1");
+      releaseBody.resolve();
+      await settled;
+
+      expect(env.calls).toHaveLength(beforePending);
+      expect(env.calls.some((call) => call.url.includes("nexus_family_status"))).toBe(false);
+    });
+
+    it("pending blocks password writes and factor deletion but not factor discovery", async () => {
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        handler: (call) => {
+          if (call.url.includes("grant_type=password")) return passwordPayload;
+          if (call.method === "GET" && call.url.endsWith("/auth/v1/user")) {
+            return {
+              body: {
+                id: "u1",
+                factors: [{ id: "fac-1", factor_type: "totp", status: "verified" }],
+              },
+            };
+          }
+          return { body: {} };
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      env.storage.setItem("nexusMfaPending", "1");
+      env.calls.length = 0;
+
+      await expect(env.cloud.setPasswordWithSession("yeni-sifre-1")).rejects.toMatchObject({
+        code: "mfa_required",
+      });
+      await expect(env.cloud.unenrollTotp("fac-1")).rejects.toMatchObject({
+        code: "mfa_required",
+      });
+
+      expect(
+        env.calls.some((call) => call.method === "GET" && call.url.endsWith("/auth/v1/user")),
+      ).toBe(true);
+      expect(env.calls.some((call) => call.method === "PUT" || call.method === "DELETE")).toBe(
+        false,
+      );
+      expect(env.storage.getItem("nexusMfaPending")).toBe("1");
+    });
+
+    it("signOut invalidates an in-flight REST response and its subsequent upserts", async () => {
+      const reading = deferred();
+      const releaseBody = deferred();
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        fetchOverride: (call) => {
+          if (call.url.includes("grant_type=password")) {
+            return Promise.resolve(http(passwordPayload));
+          }
+          if (call.method === "GET" && call.url.includes("nexus_user_state")) {
+            return Promise.resolve({
+              ok: true,
+              status: 200,
+              text: () => {
+                reading.resolve();
+                return releaseBody.promise.then(() =>
+                  JSON.stringify([
+                    {
+                      key: "nexusTheme",
+                      value: "dark",
+                      updated_at: "2026-12-28T00:00:00.000Z",
+                    },
+                  ]),
+                );
+              },
+            });
+          }
+          return Promise.resolve(http({}));
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      env.calls.length = 0;
+
+      const pending = env.cloud.syncState();
+      const settled = expect(pending).rejects.toMatchObject({ code: "mfa_required" });
+      await reading.promise;
+      await env.cloud.signOut();
+      releaseBody.resolve();
+      await settled;
+
+      expect(env.storage.getItem("a@b.co_nexusTheme")).toBeNull();
+      expect(
+        env.calls.some((call) => call.method === "POST" && call.url.includes("nexus_user_state")),
+      ).toBe(false);
+    });
+
+    it("signOut invalidates no-REST continuation and expected-session navigation", async () => {
+      const env = load({ config: null, user: "a@b.co" });
+      const initial = {
+        accessToken: "tok-1",
+        refreshToken: "ref-1",
+        expiresAt: Date.now() + 3600000,
+        userId: "u1",
+        email: "a@b.co",
+      };
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(initial));
+      env.storage.setItem("nexusCloudSessionOwner", "a@b.co");
+      env.storage.setItem("nexusMfaAssuredToken", "tok-1");
+
+      const pending = env.cloud.syncAll();
+      const settled = expect(pending).rejects.toMatchObject({ code: "mfa_required" });
+      await env.cloud.signOut();
+      await settled;
+
+      let navigationError: unknown;
+      try {
+        env.cloud.assertMfaClear(initial);
+      } catch (error) {
+        navigationError = error;
+      }
+      expect(navigationError).toMatchObject({ code: "mfa_required" });
+
+      // Aynı user id'nin meşru refresh'i continuation'ı geçersiz saymaz.
+      const refreshed = { ...initial, accessToken: "tok-2", refreshToken: "ref-2" };
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(refreshed));
+      env.storage.setItem("nexusCloudSessionOwner", "a@b.co");
+      env.storage.setItem("nexusMfaAssuredToken", "tok-2");
+      expect(() => env.cloud.assertMfaClear(initial)).not.toThrow();
+
+      const otherUser = { ...refreshed, accessToken: "tok-3", userId: "u2" };
+      env.storage.setItem("a@b.co_nexusCloudSession", JSON.stringify(otherUser));
+      env.storage.setItem("nexusMfaAssuredToken", "tok-3");
+      let accountError: unknown;
+      try {
+        env.cloud.assertMfaClear(initial);
+      } catch (error) {
+        accountError = error;
+      }
+      expect(accountError).toMatchObject({ code: "mfa_required" });
+    });
+
+    it("assurance and MFA markers stay out of backup export/import and backup is gated", () => {
+      const env = load({ config: null, user: "a@b.co" });
+      env.storage.setItem("nexusMfaAssuredToken", "secret-token");
+      env.storage.setItem("a@b.co_nexusMfaAssuredToken", "leak");
+      env.storage.setItem("a@b.co_nexusTheme", "dark");
+
+      const backup = env.cloud.exportBackup();
+      expect(backup.keys.nexusTheme).toBe("dark");
+      expect(backup.keys.nexusMfaAssuredToken).toBeUndefined();
+      expect(JSON.stringify(backup)).not.toContain("secret-token");
+      expect(JSON.stringify(backup)).not.toContain("leak");
+
+      env.storage.removeItem("a@b.co_nexusMfaAssuredToken");
+      const imported = env.cloud.importBackup({
+        app: "nexus-backup",
+        version: 1,
+        keys: {
+          nexusMfaAssuredToken: "attacker",
+          nexusMfaPending: "1",
+          nexusMfaEnrolled: "1",
+          nexusSessionAal: "aal2",
+          nexusTheme: "light",
+        },
+        devices: [],
+      });
+      expect(imported).toMatchObject({ ok: true, keys: 1 });
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBe("secret-token");
+      expect(env.storage.getItem("nexusMfaPending")).toBeNull();
+      expect(env.storage.getItem("a@b.co_nexusMfaAssuredToken")).toBeNull();
+      expect(env.storage.getItem("a@b.co_nexusMfaPending")).toBeNull();
+      expect(env.storage.getItem("a@b.co_nexusTheme")).toBe("light");
+
+      env.storage.setItem("nexusMfaPending", "1");
+      expect(env.cloud.exportBackup()).toBeNull();
+      expect(
+        env.cloud.importBackup({ app: "nexus-backup", version: 1, keys: {}, devices: [] }),
+      ).toMatchObject({ ok: false, code: "mfa_required" });
+    });
+
+    it("generic state sync neither applies nor uploads the assurance marker", async () => {
+      const env = load({
+        config: CONFIG,
+        user: "a@b.co",
+        handler: (call) => {
+          if (call.url.includes("grant_type=password")) return passwordPayload;
+          if (call.method === "GET" && call.url.includes("nexus_user_state")) {
+            return {
+              body: [
+                {
+                  key: "nexusMfaAssuredToken",
+                  value: "attacker",
+                  updated_at: "2026-12-28T00:00:00.000Z",
+                },
+              ],
+            };
+          }
+          return { body: [] };
+        },
+      });
+      await env.cloud.signIn("a@b.co", "parola");
+      const assured = env.storage.getItem("nexusMfaAssuredToken");
+      env.calls.length = 0;
+
+      await env.cloud.syncState();
+
+      expect(env.storage.getItem("nexusMfaAssuredToken")).toBe(assured);
+      expect(env.storage.getItem("a@b.co_nexusMfaAssuredToken")).toBeNull();
+      const uploads = JSON.stringify(
+        env.calls
+          .filter((call) => call.method === "POST" && call.url.includes("nexus_user_state"))
+          .map((call) => call.body),
+      );
+      expect(uploads).not.toContain("attacker");
+      expect(uploads).not.toContain(String(assured));
+    });
   });
 
   it("süresi dolmuş oturum refresh_token ile yenilenir", async () => {
@@ -341,6 +1124,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
           expires_in: 3600,
           user: { id: "u1", email: "a@b.co" },
         }),
+        // Assured refresh yeni token için faktör/AAL sonucunu yeniden kanıtlar.
+        () => ({ body: { id: "u1", factors: [] } }),
       ],
     });
     await cloud.signIn("a@b.co", "parola");
@@ -809,9 +1594,12 @@ describe("hesap akışları (kayıt, şifre sıfırlama, şifre değiştirme)", 
     const sent = calls.slice(before);
     expect(sent[0].url).toContain("grant_type=password");
     expect(JSON.parse(String(sent[0].body)).password).toBe("parola-123");
-    expect(sent[1].method).toBe("PUT");
-    expect(JSON.parse(String(sent[1].body)).password).toBe("yeni-sifre-9");
-    expect(sent[1].headers.Authorization).toMatch(/^Bearer tok-/);
+    // Yeni parola token'ı eski assurance'ı devralmaz; hassas PUT öncesi faktör sonucu kanıtlanır.
+    expect(sent[1].method).toBe("GET");
+    expect(sent[1].url).toContain("/auth/v1/user");
+    expect(sent[2].method).toBe("PUT");
+    expect(JSON.parse(String(sent[2].body)).password).toBe("yeni-sifre-9");
+    expect(sent[2].headers.Authorization).toMatch(/^Bearer tok-/);
   });
 
   it("e-posta değiştirme: yeni adres tek PUT /auth/v1/user isteğiyle gönderilir, şifre istenmez", async () => {
@@ -1625,12 +2413,16 @@ const rtHandler = (call: Call) => {
   return { body: [] };
 };
 
-async function withRealtime(seed?: (storage: ReturnType<typeof makeStorage>) => void) {
+async function withRealtime(
+  seed?: (storage: ReturnType<typeof makeStorage>) => void,
+  windowEvents = false,
+) {
   const sockets: FakeSocket[] = [];
   const loaded = load({
     config: RT_CONFIG,
     user: "ayse@ornek.com",
     handler: rtHandler,
+    windowEvents,
     WebSocket: class extends FakeSocket {
       constructor(url: string) {
         super(url);
@@ -1779,6 +2571,77 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
     expect(sock.closed).toBe(1);
     expect(cloud.realtimeActive()).toBe(false);
     expect(sockets.length).toBe(1);
+  });
+
+  it("pending varken realtime soketi açılmaz", async () => {
+    const { sockets } = await withRealtime((storage) => storage.setItem("nexusMfaPending", "1"));
+    expect(sockets).toHaveLength(0);
+  });
+
+  it("signOut session() continuation'ın eski soket açmasını generation ile engeller", async () => {
+    let constructed = 0;
+    class CountingSocket extends FakeSocket {
+      constructor(url: string) {
+        super(url);
+        constructed++;
+      }
+    }
+    const { cloud } = load({
+      config: RT_CONFIG,
+      user: "ayse@ornek.com",
+      handler: rtHandler,
+      WebSocket: CountingSocket,
+    });
+    await cloud.signIn("ayse@ornek.com", "sifre123");
+
+    cloud.startRealtime();
+    await cloud.signOut();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(constructed).toBe(0);
+    expect(cloud.realtimeActive()).toBe(false);
+  });
+
+  it("cross-tab session ve assurance olayları soketi kapatır ve REST bariyerini kurar", async () => {
+    const sessionTab = await withRealtime(undefined, true);
+    expect(sessionTab.cloud.realtimeActive()).toBe(true);
+    sessionTab.emitWindow("storage", {
+      key: "ayse@ornek.com_nexusCloudSession",
+      newValue: null,
+    });
+    expect(sessionTab.sock.closed).toBe(1);
+    expect(sessionTab.cloud.realtimeActive()).toBe(false);
+    expect(sessionTab.storage.getItem("nexusMfaAssuredToken")).toBeNull();
+    await expect(sessionTab.cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+
+    const assuranceTab = await withRealtime(undefined, true);
+    expect(assuranceTab.cloud.realtimeActive()).toBe(true);
+    assuranceTab.storage.removeItem("nexusMfaAssuredToken");
+    assuranceTab.emitWindow("storage", {
+      key: "nexusMfaAssuredToken",
+      newValue: null,
+    });
+    expect(assuranceTab.sock.closed).toBe(1);
+    expect(assuranceTab.cloud.realtimeActive()).toBe(false);
+    await expect(assuranceTab.cloud.syncAll()).rejects.toMatchObject({ code: "mfa_required" });
+  });
+
+  it("realtime MFA/assurance satırlarını yerelde ASLA uygulamaz", async () => {
+    const { storage, sock } = await withRealtime();
+    const assured = storage.getItem("nexusMfaAssuredToken");
+    for (const key of [
+      "nexusMfaAssuredToken",
+      "nexusMfaPending",
+      "nexusMfaEnrolled",
+      "nexusSessionAal",
+    ]) {
+      sock.emit("nexus_user_state", {
+        record: { user_id: "u-rt", key, value: "attacker", updated_at: "2026-12-28T00:00:00Z" },
+      });
+    }
+    expect(storage.getItem("nexusMfaAssuredToken")).toBe(assured);
+    expect(storage.getItem("nexusMfaPending")).toBeNull();
+    expect(storage.getItem("ayse@ornek.com_nexusMfaAssuredToken")).toBeNull();
+    expect(storage.getItem("ayse@ornek.com_nexusMfaPending")).toBeNull();
   });
 
   it("bilinmeyen tablo ve bozuk mesaj sessizce yutulur (senkron yoklama ile sürer)", async () => {

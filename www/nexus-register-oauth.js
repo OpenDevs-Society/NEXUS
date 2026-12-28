@@ -42,11 +42,10 @@ function googleLogin() {
           window.location.replace('nexus-login.html');
           return;
         }
-        return cloud.syncAll().catch(function () {}).then(function () {
-          window.location.replace('nexus-home.html');
-        });
-      }, function () {
-        return cloud.syncAll().catch(function () {}).then(function () {
+        return cloud.syncAll().catch(function (error) {
+          if (error && error.code === 'mfa_required') throw error;
+        }).then(function () {
+          cloud.assertMfaClear(session);
           window.location.replace('nexus-home.html');
         });
       });
@@ -75,7 +74,9 @@ function googleLogin() {
       cloud.completeOAuthFromHash().then(function (session) {
         if (!session) return;
         return finishGoogleSession(session);
-      }).catch(function () {});
+      }).catch(function (err) {
+        showRegisterOAuthError('Giriş yapılamadı: ' + ((err && err.message) || err));
+      });
     }
 
     processCurrentHash();

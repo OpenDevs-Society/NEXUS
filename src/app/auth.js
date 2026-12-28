@@ -47,9 +47,36 @@
     try { return localStorage.getItem(EVER_LOGGED_IN_KEY) === '1'; } catch (e) { return false; }
   }
 
+  function cloudSessionAssured(user) {
+    try {
+      var canonical = String(user || '').trim().toLowerCase();
+      var pointer = String(localStorage.getItem('nexusCloudSessionOwner') || '');
+      var keys = [];
+      // Başka hesaba ait pointer, yeni bir yerel hesabın cloud oturumu gibi okunamaz.
+      if (pointer && (!canonical || pointer.toLowerCase() === canonical)) keys.push(pointer + '_nexusCloudSession');
+      if (user) keys.push(user + '_nexusCloudSession');
+      if (canonical && canonical !== user) keys.push(canonical + '_nexusCloudSession');
+      keys.push('nexusCloudSession'); // en eski şema; sahibi bilinmiyorsa fail-closed okunur
+      for (var i = 0; i < keys.length; i++) {
+        var raw = localStorage.getItem(keys[i]);
+        if (!raw) continue;
+        var session = JSON.parse(raw);
+        if (!session || !session.accessToken) return false;
+        return localStorage.getItem('nexusMfaAssuredToken') === session.accessToken;
+      }
+      return true; // yerel hesap: cloud session yok, MFA barrier'ı uygulanmaz
+    } catch (e) {
+      return false;
+    }
+  }
+
   // Yönlendirme (Auth Guard) Mantığı
   function enforceAuth() {
-    const user = localStorage.getItem(CURRENT_USER_KEY);
+    let user = null;
+    try { user = localStorage.getItem(CURRENT_USER_KEY); } catch (e) {
+      if (!isPublicPage) window.location.replace('nexus-login.html');
+      return;
+    }
 
     if (isPreviewMode) {
       if (isPublicPage || page === 'index.html' || page === 'index' || page === '') {
@@ -68,7 +95,11 @@
     try {
       mfaPending = localStorage.getItem('nexusMfaPending') === '1'
         || (localStorage.getItem('nexusMfaEnrolled') === '1' && localStorage.getItem('nexusSessionAal') === 'aal1');
-    } catch (e) { /* özel mod */ }
+    } catch (e) { mfaPending = true; }
+    if (!cloudSessionAssured(user)) {
+      mfaPending = true;
+      try { localStorage.setItem('nexusMfaPending', '1'); } catch (e) { /* storage hatasında memory guard aşağıda */ }
+    }
     if (mfaPending) {
       if (page !== 'nexus-login.html' && page !== 'nexus-login') {
         window.location.replace('nexus-login.html');

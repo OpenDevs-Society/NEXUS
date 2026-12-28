@@ -1159,6 +1159,39 @@ Limits: Android builds are Windows/Gradle evidence, not physical-device qualific
 build ran on Windows and the modified iOS workflow has not run on macOS. Real iPhone/SPM, push,
 GPS and connector hardware qualification remain open.
 
+## MFA fail-closed and session lifecycle qualification (2026-12-28)
+
+- Cloud login, OAuth and both registration paths now require a definitive factor result before
+  sync or home navigation, and recheck the barrier immediately before navigation. Factor lookup
+  accepts only an identified same-user GoTrue response; malformed, identity-less and wrong-user
+  bodies never count as no-MFA. Verified phone/other non-TOTP factors remain unsupported and
+  fail closed. Pending AAL1 cannot enroll a new factor, delete a factor, change password/email or
+  use ordinary REST/realtime/backup paths; existing-factor challenge/verify and logout remain available.
+- Exact-token assurance is reload-safe and excluded from generic sync, realtime and backup
+  export/import. Refresh re-proves AAL/factor state instead of transferring the old token's
+  assurance. Auth generation invalidates deferred password/refresh/OAuth/TOTP responses after
+  sign-out or a cross-tab session event; central REST generation/token checks also stop old
+  in-flight responses and follow-up writes. Verified email-change refresh migrates the owner first.
+  Operation-scoped session checks also reject no-REST continuations after sign-out or account
+  switch while allowing the same user's legitimate refresh.
+- Regression evidence: focused gate **4 files / 159 tests passed** across MFA fail-closed,
+  cloud sync, repo-source and native freshness. The final isolated actual `pnpm test` passed
+  **173 files / 3,044 tests in 63.60 s**. `pnpm typecheck`, `pnpm format:check` and
+  `git diff --check` passed. Tests cover malformed/wrong-user factors, storage-write failure,
+  deferred refresh after sign-out/cross-tab events, pending during response-body reads, auth
+  write/delete attempts, REST invalidation, backup gates and exact-assurance reload behavior.
+- Guarded marketing build: **923/923 files / 0 differences**; all three protected restores matched.
+  User-owned root `public/` stayed **61/61 / 0 differences** before/after build and after smoke;
+  all five protected user-file SHA-256 hashes stayed unchanged. Site smoke passed with **0
+  informational notes**. SHELL: **144 files / 3,111,989 bytes / 33,739 bytes headroom / 0 missing**;
+  source, www, iOS, Android and desktop stamps match `nexus-shell-b3211bd5d950`.
+
+Limits: these are mocked Supabase/storage/browser tests, not hosted MFA qualification. Existing
+unverified sessions may need one new factor-proof cycle after the assurance migration, and an
+assured refresh may need factor discovery again. No physical device, hosted two-account identity,
+real TOTP/phone delivery or closed-app push test was performed. Server-side AAL enforcement remains
+the authoritative boundary for direct API calls outside the app.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

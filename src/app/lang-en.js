@@ -776,6 +776,15 @@ window.NEXUS_EN = {
     "Kod hatalı ya da süresi geçti. Telefonunun saati otomatik ayarlı değilse kodlar tutmaz; saati otomatiğe alıp yenilenen kodu bir kez dene.":
       "The code is wrong or has expired. Codes do not match if your phone's clock is not set automatically; switch it to automatic and try the refreshed code once.",
     "Kod doğrulanamadı.": "The code could not be verified.",
+    "İkinci adım doğrulaması gerekiyor.": "Second-factor verification is required.",
+    "Oturum güvenli şekilde kapatıldı. Lütfen tekrar giriş yapın.":
+      "The session was closed safely. Please sign in again.",
+    "Faktör listesi doğrulanamadı. Lütfen tekrar dene.":
+      "We could not verify the factor list. Please try again.",
+    "Bu hesap desteklenmeyen bir ikinci adım yöntemi kullanıyor. Giriş engellendi.":
+      "This account uses an unsupported second-factor method. Sign-in was blocked.",
+    "İkinci adım durumu doğrulanamadı. Lütfen tekrar dene.":
+      "We could not verify the second-factor status. Please try again.",
     "İşlem tamamlanamadı.": "The action could not be completed.",
     "İki adımlı doğrulama açık.": "Two-step verification is on.",
     "İki adımlı doğrulama kapatıldı.": "Two-step verification is off.",

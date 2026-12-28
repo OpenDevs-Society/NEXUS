@@ -68,7 +68,9 @@ function googleLogin() {
         cloud.completeOAuthFromHash().then(function (session) {
           if (!session) return;
           return afterCloudSession(session);
-        }).catch(function () {});
+        }).catch(function (err) {
+          showOAuthError('Giriş yapılamadı: ' + ((err && err.message) || err));
+        });
       }
 
       processCurrentHash();
@@ -148,12 +150,15 @@ lucide.createIcons();
     if (fields) fields.classList.remove('hidden');
     var err = document.getElementById('mfa-error');
     if (err) err.classList.add('hidden');
-    try { localStorage.removeItem('nexusMfaPending'); } catch (e) {}
+    // Cancel yalnızca görünümü değiştirir; pending faktör sonucu veya signOut gelene kadar kalır.
   }
 
   function enterApp(session) {
     rememberLocalUser((session && session.email) || '');
-    return window.nexusCloud.syncAll().catch(function () {}).then(function () {
+    return window.nexusCloud.syncAll().catch(function (error) {
+      if (error && error.code === 'mfa_required') throw error;
+    }).then(function () {
+      window.nexusCloud.assertMfaClear(session);
       if (session && session.name && !nexusGetItem('nexusUserName')) nexusSetItem('nexusUserName', session.name);
       if (session && session.avatar) {
         try {
@@ -172,9 +177,6 @@ lucide.createIcons();
         showMfaStep();
         return;
       }
-      return enterApp(session);
-    }, function (error) {
-      if (localStorage.getItem('nexusMfaEnrolled') === '1') throw error;
       return enterApp(session);
     });
   }
@@ -282,7 +284,20 @@ lucide.createIcons();
   }
 
   try {
-    if (localStorage.getItem('nexusMfaPending') === '1') showMfaStep();
+    if (localStorage.getItem('nexusMfaPending') === '1') {
+      if (localStorage.getItem('nexusMfaEnrolled') === '1') {
+        showMfaStep();
+      } else {
+        var pendingError = document.getElementById('login-error');
+        if (pendingError) {
+          pendingError.textContent = window.nexusT ? window.nexusT(
+            'İkinci adım durumu doğrulanamadı. Lütfen tekrar dene.',
+            'We could not verify the second-factor status. Please try again.'
+          ) : 'İkinci adım durumu doğrulanamadı. Lütfen tekrar dene.';
+          pendingError.classList.remove('hidden');
+        }
+      }
+    }
   } catch (e) { /* özel mod */ }
 
 

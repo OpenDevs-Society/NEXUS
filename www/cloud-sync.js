@@ -18,6 +18,9 @@
   var SESSION_KEY = "nexusCloudSession";
   var QUEUE_KEY = "nexusCloudPendingOps";
   var DEVICE_KEY = "nexusPairedDevices";
+  var ASSURANCE_KEY = "nexusMfaAssuredToken";
+  var mfaPendingMemory = false;
+  var authGeneration = 0;
 
   function cfg() {
     var c = window.NEXUS_CLOUD;
@@ -125,15 +128,25 @@
   // ayarlanmamış olabilir; eskiden bu yüzden oturum "guest_" altına düşüp senkron hiç
   // çalışmıyordu.
   function writeSession(session) {
+    authGeneration++; // gecikmiş refresh/OAuth response'ı eski session'ı geri yazamasın
+    clearMfaAssurance();
     var canonical = canonicalOwner(session && session.email ? session.email : activeUser()) || "guest";
     var canonicalKey = canonical + "_" + SESSION_KEY;
+    var ok = true;
     try {
       if (session) {
         adoptSpelling(canonical);
         localStorage.setItem(canonicalKey, JSON.stringify(session));
         localStorage.setItem(OWNER_POINTER, canonical);
       } else {
-        localStorage.removeItem(canonicalKey);
+        // Active user yoksa veya e-posta değişmişse yalnız canonical anahtarı silmek
+        // pointer'ın gösterdiği gerçek oturumu orphan bırakırdı. İkisini de temizle.
+        var pointed = String(localStorage.getItem(OWNER_POINTER) || "");
+        var owners = ownerSpellings(canonical);
+        if (owners.indexOf(canonical) === -1) owners.push(canonical);
+        var knownPointer = owners.some(function (name) { return name.toLowerCase() === pointed.toLowerCase(); });
+        if (pointed && !knownPointer) owners.push(pointed);
+        owners.forEach(function (name) { localStorage.removeItem(name + "_" + SESSION_KEY); });
         localStorage.removeItem(OWNER_POINTER);
       }
       // Aynı sahibin diğer yazımlarında kalmış oturum kayıtları temizlenir: yarım kalan
@@ -143,8 +156,13 @@
         if (key !== canonicalKey) localStorage.removeItem(key);
       });
       localStorage.removeItem(SESSION_KEY); // en eski şema: öneksiz tek kayıt
+    } catch (e) {
+      ok = false; // çağıran success döndürmesin; storage hatası fail-closed revoke edilir
+    } finally {
+      // Marker temizliği önceki storage hatası yüzünden atlanamaz; aksi hâlde signOut pending'i yaşatır.
       noteAssurance(session);
-    } catch (e) { /* kota dolu / özel mod */ }
+    }
+    return ok;
   }
 
   // Oturum belirtecindeki güvence düzeyi (aal). İkinci adım açıksa aal1 oturum
@@ -162,17 +180,65 @@
   }
 
   function noteAssurance(session) {
-    try {
-      if (!session || !session.accessToken) {
+    if (!session || !session.accessToken) {
+      try {
         localStorage.removeItem("nexusSessionAal");
-        localStorage.removeItem("nexusMfaPending");
-        return;
-      }
-      var aal = jwtClaims(session.accessToken).aal || "aal1";
-      localStorage.setItem("nexusSessionAal", aal);
-      if (aal === "aal2") localStorage.removeItem("nexusMfaPending");
-      else if (localStorage.getItem("nexusMfaEnrolled") === "1") localStorage.setItem("nexusMfaPending", "1");
-    } catch (e) { /* özel mod */ }
+        localStorage.removeItem("nexusMfaEnrolled");
+      } catch (e) { /* özel mod */ }
+      clearMfaAssurance();
+      setMfaPending(false);
+      return;
+    }
+    var aal = jwtClaims(session.accessToken).aal || "aal1";
+    try { localStorage.setItem("nexusSessionAal", aal); } catch (e) { /* özel mod */ }
+    if (aal === "aal2") {
+      setMfaPending(false);
+      return;
+    }
+    var enrolled = true; // okuma hatasında fail-open yerine fail-closed
+    try { enrolled = localStorage.getItem("nexusMfaEnrolled") === "1"; } catch (e) { /* özel mod */ }
+    if (enrolled) setMfaPending(true);
+  }
+
+  function setMfaPending(on) {
+    mfaPendingMemory = !!on;
+    if (on && typeof rt !== "undefined" && rt) rtStop();
+    try {
+      if (on) localStorage.setItem("nexusMfaPending", "1");
+      else localStorage.removeItem("nexusMfaPending");
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function clearMfaAssurance() {
+    try { localStorage.removeItem(ASSURANCE_KEY); } catch (e) { /* özel mod */ }
+  }
+
+  function assureSession(session) {
+    if (!session || !session.accessToken) return false;
+    try {
+      // Token zaten aynı origin'deki session kaydında durur; bu marker sync/yedek dışında tutulur.
+      localStorage.setItem(ASSURANCE_KEY, session.accessToken);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function hasMfaAssurance(session) {
+    if (!session || !session.accessToken) return false;
+    try { return localStorage.getItem(ASSURANCE_KEY) === session.accessToken; } catch (e) { return false; }
+  }
+
+  function revokeUnverifiedSession() {
+    // Pending yazılamıyorsa reload'da kanıt kalmaz; AAL1 local oturumu bilerek kapat.
+    writeSession(null);
+    try { localStorage.removeItem("nexusCurrentUser"); } catch (e) { /* özel mod */ }
+    // Silme de hata verdiyse eski owner pointer bu runtime'da REST'e devam edemesin.
+    // Yeni ve başarılı bir faktör sonucu setMfaPending(false) ile bu kilidi açar.
+    mfaPendingMemory = true;
   }
 
   function authHeader(current) {
@@ -184,9 +250,40 @@
     return now + (data.expires_in || 3600) * 1000 - 60 * 1000; // 60 sn pay
   }
 
+  function mfaRestBlocked(path, options) {
+    if (!mfaBlocking()) return false;
+    if (path.indexOf("/auth/v1/") !== 0) return true;
+    // Auth öneki tek başına izin demek değildir: pending AAL1 ile parola/e-posta
+    // değiştirme veya MFA faktörünü silme ucu çağrılamaz. Yalnız oturumu kuran,
+    // faktörü okuyan/doğrulayan ve çıkış yapan dar alt küme açıktır.
+    var method = String((options && options.method) || "GET").toUpperCase();
+    if (method === "POST" && path.indexOf("/auth/v1/token?grant_type=") === 0) return false;
+    if (method === "GET" && path === "/auth/v1/user") return false;
+    if (method === "POST" && path === "/auth/v1/logout") return false;
+    // Yeni faktör kaydı pending sırasında asla meşru değil: çalınmış parola
+    // ile saldırgan kendi TOTP'ini ekleyip verify ederek AAL2 alamaz.
+    if (method === "POST" && /^\/auth\/v1\/factors\/[^/]+\/(challenge|verify)$/.test(path)) return false;
+    return true;
+  }
+
   function api(path, options) {
+    // Pending sırasında auth/faktör/verify/logout dışındaki hiçbir REST çağrısı gidemez.
+    // Bu merkezi kapı timer, visibility, online, pagehide ve logout-öncesi sync yollarını da kapsar.
+    var requestGeneration = authGeneration;
+    var authPath = path.indexOf("/auth/v1/") === 0;
+    if (mfaRestBlocked(path, options)) return Promise.reject(mfaError("mfa_required"));
     var config = cfg();
     if (!config) return Promise.reject(new Error("bulut yapılandırması yok"));
+    if (!authPath) {
+      // signOut sonrası mfaBlocking false olabilir; eski chain'in capture edilmiş JWT'siyle
+      // yeni POST atmasını oturum/token eşleşmesiyle engelle. Uçan yanıt generation ile düşer.
+      var requestSession = readSession();
+      var requestHeaders = (options && options.headers) || {};
+      var authorization = requestHeaders.Authorization || requestHeaders.authorization || "";
+      if (!requestSession || !requestSession.accessToken || authorization !== "Bearer " + requestSession.accessToken) {
+        return Promise.reject(mfaError("mfa_required"));
+      }
+    }
     return fetch(config.url.replace(/\/+$/, "") + path,
       Object.assign({}, options, {
         headers: Object.assign(
@@ -196,6 +293,10 @@
       }),
     ).then(function (res) {
       return res.text().then(function (text) {
+        // İstek uçarken signOut/yeni giriş/cross-tab event olduysa eski response
+        // çağırana uygulanamaz; pending oluştuysa body yine okunup parse edilmez.
+        if (requestGeneration !== authGeneration) throw mfaError("mfa_required");
+        if (mfaRestBlocked(path, options)) throw mfaError("mfa_required");
         var body = text ? JSON.parse(text) : {};
         if (!res.ok) {
           var error = new Error((body && (body.error_description || body.msg || body.message || body.error)) || ("http " + res.status));
@@ -273,15 +374,39 @@
   }
 
   function grant(idToken, refresh) {
+    var generation = authGeneration;
+    var previous = refresh ? readSession() : null;
+    var previousOwner = canonicalOwner(previous && previous.email ? previous.email : "");
+    var wasAssured = refresh && hasMfaAssurance(previous);
     return api("/auth/v1/token?grant_type=" + (refresh ? "refresh_token" : "password"), {
       method: "POST",
       body: JSON.stringify(refresh ? { refresh_token: idToken } : { email: idToken.email, password: idToken.password }),
     }).then(function (data) {
-      var previous = refresh ? readSession() : null;
+      if (generation !== authGeneration) throw mfaError("mfa_required");
       var session = sessionFrom(data, (idToken && idToken.email) || (previous && previous.email) || "");
+      // Refresh token başka bir kullanıcıya ait bir oturum döndürürse eski oturumu
+      // koruyup devam etmek yerine yerel kimlik durumunu da revoke et.
+      if (refresh && previous && session.userId !== previous.userId) throw mfaStorageFailure();
       if (!session.name && previous && previous.name) session.name = previous.name;
       if (!session.avatar && previous && previous.avatar) session.avatar = previous.avatar;
-      writeSession(session);
+      if (!writeSession(session)) throw mfaStorageFailure();
+      var nextOwner = canonicalOwner(session.email || "");
+      if (refresh && previousOwner && nextOwner && previousOwner !== nextOwner) {
+        // Sunucu aynı user id için yeni doğrulanmış e-postayı bildirdi. Yeni session
+        // yazıldıktan sonra eski öneki taşı ve active owner'ı değiştir; aksi hâlde
+        // readSession eski token'ı görüp yeni assurance'ı yanlış oturuma uygular.
+        try {
+          migrateOwner(previousOwner, nextOwner);
+          localStorage.setItem("nexusCurrentUser", session.email);
+        } catch (e) {
+          throw mfaStorageFailure();
+        }
+      }
+      if (refresh && wasAssured) {
+        // Assurance eski token'a aitti; yeni token'a körlemesine taşıma. Aynı kullanıcı
+        // için faktör/AAL sonucunu yeniden kanıtla; TOTP çıkarsa pending bariyeri kalır.
+        return needsSecondFactor(session).then(function () { return session; });
+      }
       return session;
     });
   }
@@ -289,6 +414,24 @@
   function accountLang() {
     var lang = (typeof window !== "undefined" && window.nexusLang) || "tr";
     return lang === "en" ? "en" : "tr";
+  }
+
+  function mfaError(code) {
+    var messages = {
+      mfa_required: ["İkinci adım doğrulaması gerekiyor.", "Second-factor verification is required."],
+      mfa_storage: ["Oturum güvenli şekilde kapatıldı. Lütfen tekrar giriş yapın.", "The session was closed safely. Please sign in again."],
+      mfa_factor_response: ["Faktör listesi doğrulanamadı. Lütfen tekrar dene.", "We could not verify the factor list. Please try again."],
+      mfa_unsupported: ["Bu hesap desteklenmeyen bir ikinci adım yöntemi kullanıyor. Giriş engellendi.", "This account uses an unsupported second-factor method. Sign-in was blocked."],
+    };
+    var pair = messages[code] || messages.mfa_required;
+    var error = new Error(accountLang() === "en" ? pair[1] : pair[0]);
+    error.code = code;
+    return error;
+  }
+
+  function mfaStorageFailure() {
+    revokeUnverifiedSession();
+    return mfaError("mfa_storage");
   }
 
   // Hesaba dili yazar. Supabase mektup şablonu bu alana bakıp yalnız o dili gönderir.
@@ -314,45 +457,78 @@
 
   // İki adımlı doğrulama: Supabase Auth TOTP (kimlik uygulaması). Yerel parola
   // özeti ikinci adım sayılmaz; faktör yoksa "açık" denmez.
-  function listFactors() {
-    var current = readSession();
+  function listFactors(explicitCurrent) {
+    var current = explicitCurrent || readSession();
     if (!current) return Promise.resolve([]);
     // Supabase Auth (GoTrue) faktörleri ayrı bir GET ucundan vermez: /auth/v1/factors yalnızca kayıt (POST) ile
     // challenge/verify/silme içindir. Faktör listesi kullanıcı kaydında gelir (supabase-js mfa.listFactors da böyle okur).
     return api("/auth/v1/user", { headers: authHeader(current) }).then(function (body) {
-      if (body && Array.isArray(body.factors)) return body.factors;
-      if (Array.isArray(body)) return body;
-      if (body && Array.isArray(body.all)) return body.all;
-      if (body && Array.isArray(body.totp)) return body.totp.concat(body.phone || []);
+      // Bu uç kimliği doğrulanmış GoTrue kullanıcı kaydını döndürür. Kimliksiz bir
+      // {} / [] / {factors:[]} yanıtı "MFA yok" kanıtı değildir; yanlış kullanıcıya
+      // ait bir yanıt da asla mevcut oturumun faktör durumu sayılmaz.
+      if (!body || typeof body !== "object" || Array.isArray(body) ||
+        typeof body.id !== "string" || !body.id || !current.userId || body.id !== current.userId) {
+        throw mfaError("mfa_factor_response");
+      }
+      var fields = ["factors", "all", "totp", "phone"];
+      for (var i = 0; i < fields.length; i++) {
+        if (Object.prototype.hasOwnProperty.call(body, fields[i]) && !Array.isArray(body[fields[i]])) {
+          throw mfaError("mfa_factor_response");
+        }
+      }
+      if (Array.isArray(body.factors)) return body.factors;
+      if (Array.isArray(body.all)) return body.all;
+      if (Array.isArray(body.totp)) {
+        return body.totp.concat(Array.isArray(body.phone) ? body.phone : []);
+      }
+      if (Array.isArray(body.phone)) return body.phone;
+      // Kimlikli GoTrue kullanıcı kaydında faktör alanı yoksa meşru no-factor yanıtıdır.
       return [];
     });
   }
 
   function verifiedTotp(factors) {
     return (factors || []).filter(function (factor) {
-      var type = factor.factor_type || factor.factorType;
+      var type = factor && (factor.factor_type || factor.factorType);
       return type === "totp" && factor.status === "verified";
     });
   }
 
-  function needsSecondFactor() {
-    var current = readSession();
+  function needsSecondFactor(explicitCurrent) {
+    var current = explicitCurrent || readSession();
     if (!current || !current.accessToken) return Promise.resolve(false);
+    var generation = authGeneration;
     if ((jwtClaims(current.accessToken).aal || "aal1") === "aal2") {
-      try { localStorage.removeItem("nexusMfaPending"); } catch (e) { /* özel mod */ }
+      if (!assureSession(current)) return Promise.reject(mfaStorageFailure());
+      if (!setMfaPending(false) || mfaBlocking()) return Promise.reject(mfaStorageFailure());
       return Promise.resolve(false);
     }
-    return listFactors().then(function (factors) {
-      var on = verifiedTotp(factors).length > 0;
-      try {
-        if (on) {
-          localStorage.setItem("nexusMfaEnrolled", "1");
-          localStorage.setItem("nexusMfaPending", "1");
-        } else {
-          localStorage.removeItem("nexusMfaEnrolled");
-          localStorage.removeItem("nexusMfaPending");
-        }
-      } catch (e) { /* özel mod */ }
+    // Faktör durumu bilinmeden AAL1 oturum uygulamaya girmez. Sorgu hata verirse pending
+    // bilerek kalır; başarılı ve tanınmış boş liste aşağıda temizler.
+    if (!setMfaPending(true)) return Promise.reject(mfaStorageFailure());
+    clearMfaAssurance();
+    return listFactors(current).then(function (factors) {
+      // signOut/yeni giriş/cross-tab session olayı bu sorgu uçarken olduysa eski
+      // faktör yanıtı yeni oturumun pending veya assurance durumunu değiştiremez.
+      if (generation !== authGeneration) throw mfaError("mfa_required");
+      var malformed = factors.some(function (factor) {
+        return !factor || typeof factor !== "object" || !factor.id ||
+          !(factor.factor_type || factor.factorType) || !factor.status;
+      });
+      if (malformed) throw mfaError("mfa_factor_response");
+      var verified = factors.filter(function (factor) { return factor.status === "verified"; });
+      var totp = verifiedTotp(factors);
+      // Telefon/desteklenmeyen faktör de MFA'dır; boş liste gibi yorumlanıp pending temizlenemez.
+      if (verified.length && !totp.length) throw mfaError("mfa_unsupported");
+      var on = totp.length > 0;
+      if (on) {
+        try { localStorage.setItem("nexusMfaEnrolled", "1"); } catch (e) { throw mfaStorageFailure(); }
+        if (!setMfaPending(true)) throw mfaStorageFailure();
+      } else {
+        try { localStorage.removeItem("nexusMfaEnrolled"); } catch (e) { throw mfaStorageFailure(); }
+        if (!assureSession(current)) throw mfaStorageFailure();
+        if (!setMfaPending(false) || mfaBlocking()) throw mfaStorageFailure();
+      }
       return on;
     });
   }
@@ -379,8 +555,9 @@
   function verifyTotp(code, factorId) {
     var current = readSession();
     if (!current) return Promise.reject(new Error("bulut oturumu yok"));
+    var generation = authGeneration;
     var digits = String(code || "").replace(/\s/g, "");
-    var pick = factorId ? Promise.resolve(factorId) : listFactors().then(function (factors) {
+    var pick = factorId ? Promise.resolve(factorId) : listFactors(current).then(function (factors) {
       var chosen = verifiedTotp(factors)[0] || factors.filter(function (factor) {
         return (factor.factor_type || factor.factorType) === "totp";
       })[0];
@@ -388,24 +565,31 @@
       return chosen.id;
     });
     return pick.then(function (id) {
+      if (generation !== authGeneration) throw mfaError("mfa_required");
       return api("/auth/v1/factors/" + encodeURIComponent(id) + "/challenge", {
         method: "POST",
-        headers: authHeader(readSession() || current),
+        headers: authHeader(current),
         body: "{}",
       }).then(function (challenge) {
+        if (generation !== authGeneration) throw mfaError("mfa_required");
         return api("/auth/v1/factors/" + encodeURIComponent(id) + "/verify", {
           method: "POST",
-          headers: authHeader(readSession() || current),
+          headers: authHeader(current),
           body: JSON.stringify({ challenge_id: challenge.id, code: digits }),
         });
       });
     }).then(function (data) {
+      if (generation !== authGeneration) throw mfaError("mfa_required");
       if (!data || !data.access_token) throw new Error("kod doğrulanamadı");
-      var previous = readSession();
-      try { localStorage.setItem("nexusMfaEnrolled", "1"); } catch (e) { /* özel mod */ }
+      var previous = readSession() || current;
       var session = sessionFrom(data, (previous && previous.email) || "");
+      if (previous.userId && session.userId !== previous.userId) throw mfaError("mfa_required");
       if (!session.name && previous && previous.name) session.name = previous.name;
-      writeSession(session);
+      if (!session.avatar && previous && previous.avatar) session.avatar = previous.avatar;
+      if (!writeSession(session)) throw mfaStorageFailure();
+      if (!assureSession(session)) throw mfaStorageFailure();
+      try { localStorage.setItem("nexusMfaEnrolled", "1"); } catch (e) { throw mfaStorageFailure(); }
+      if (!setMfaPending(false) || mfaBlocking()) throw mfaStorageFailure();
       return session;
     });
   }
@@ -420,7 +604,10 @@
   }
 
   function unenrollTotp(onlyId) {
-    return listFactors().then(function (factors) {
+    var generation = authGeneration;
+    var current = readSession();
+    if (!current) return Promise.reject(new Error("bulut oturumu yok"));
+    return listFactors(current).then(function (factors) {
       var totp = factors.filter(function (factor) {
         if ((factor.factor_type || factor.factorType) !== "totp") return false;
         // onlyId verilince durum fark etmeksizin o faktörü sil (AAL2 sonrası doğrulanmış
@@ -429,19 +616,27 @@
         return true;
       });
       return totp.reduce(function (chain, factor) {
-        return chain.then(function () { return unenrollFactor(factor.id); });
+        return chain.then(function () {
+          if (generation !== authGeneration) throw mfaError("mfa_required");
+          return unenrollFactor(factor.id);
+        });
       }, Promise.resolve());
     }).then(function () {
-      // onlyId ile de olsa tüm faktörler kaldırılıyorsa localStorage'ı temizle.
-      // (kapatma akışında onlyId ile çağrılır ve MFA kayıt durumu sıfırlanmalıdır.)
-      try {
-        localStorage.removeItem("nexusMfaEnrolled");
-        localStorage.removeItem("nexusMfaPending");
-      } catch (e) { /* özel mod */ }
-      if (onlyId) return readSession();
-      var current = readSession();
-      if (current && current.refreshToken) return grant(current.refreshToken, true).catch(function () { return current; });
-      return current;
+      if (generation !== authGeneration) throw mfaError("mfa_required");
+      var latest = readSession();
+      if (!latest) return null;
+      var refreshed = !onlyId && latest.refreshToken
+        ? grant(latest.refreshToken, true)
+        : Promise.resolve(latest);
+      return refreshed.then(function (session) {
+        if (!session) return null;
+        // Marker'ları doğrudan silmek yerine sunucudaki güncel faktör durumunu yeniden
+        // kanıtla. AAL1 pending iken silme zaten merkezi auth allowlist'inde engellenir.
+        return needsSecondFactor(session).then(function (needs) {
+          if (needs) throw mfaError("mfa_required");
+          return readSession() || session;
+        });
+      });
     });
   }
 
@@ -458,7 +653,10 @@
       if (created && created.access_token) {
         return grant({ email: email, password: password }).then(
           function (session) { return { session: session, needsConfirmation: false }; },
-          function () { return { session: null, needsConfirmation: true }; },
+          function (error) {
+            if (error && /^mfa_/.test(String(error.code || ""))) throw error;
+            return { session: null, needsConfirmation: true };
+          },
         );
       }
       return { session: null, needsConfirmation: true };
@@ -486,7 +684,12 @@
     var current = readSession();
     if (!current || !current.email) return Promise.reject(new Error("oturum yok"));
     return grant({ email: current.email, password: currentPassword }).then(function (fresh) {
-      return setPasswordWithToken(fresh.accessToken, nextPassword);
+      // Parola grant'ı yeni bir token yazar ve eski assurance'ı temizler. Hassas PUT
+      // öncesinde no-MFA/AAL2 sonucunu yeniden kanıtla; TOTP varsa AAL1 ile yazma.
+      return needsSecondFactor(fresh).then(function (needs) {
+        if (needs) throw mfaError("mfa_required");
+        return setPasswordWithToken(fresh.accessToken, nextPassword);
+      });
     });
   }
 
@@ -627,7 +830,7 @@
         }).catch(function () { /* best-effort: yerel çıkış yine tamamlanır */ });
       } catch (e) { /* çıkışı engellemez */ }
     }
-    writeSession(null);
+    if (!writeSession(null)) mfaPendingMemory = true; // silme başarısızsa bu runtime fail-closed kalır
     rtStop();
     if (!current || !cfg()) return Promise.resolve(null);
     // DELETE yanıtı logout'tan önce gelir; aksi hâlde oturum iptali yetkilendirmeyi düşürebilir.
@@ -810,6 +1013,8 @@
   }
 
   function syncNow() {
+    var initialSession = readSession();
+    if (mfaBlocking()) return Promise.reject(mfaError("mfa_required"));
     var store = window.nexusGetItem ? window.nexusGetItem(DEVICE_KEY) : localStorage.getItem(DEVICE_KEY);
     var local = [];
     try {
@@ -824,6 +1029,7 @@
     }
 
     return pullDevices().then(function (remote) {
+      if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
       var staleIds = remote.filter(isUnconnected).map(function (d) { return d.id; });
       var remoteConnected = remote.filter(function (d) { return !isUnconnected(d); });
       var merged = mergeDevices(localConnected, remoteConnected);
@@ -833,6 +1039,7 @@
       return removeRemoteDevices(staleIds).then(function () {
         return pushDevices(merged);
       }).then(function (result) {
+        if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
         return { count: merged.length, pushed: result.pushed, remoteCount: remote.length, changed: changed };
       });
     });
@@ -868,9 +1075,12 @@
   }
 
   function flushQueue() {
+    var initialSession = readSession();
+    if (mfaBlocking()) return Promise.reject(mfaError("mfa_required"));
     var pending = queue();
     if (!pending.length || !enabled()) return Promise.resolve({ flushed: pending.length });
     return syncNow().then(function () {
+      if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
       clearQueue();
       return { flushed: pending.length };
     });
@@ -911,6 +1121,10 @@
   // Cihaz listesi ayrı tabloda; oturum/şifre/kurtarma bilgileri buluta HİÇ gitmez.
   var STATE_EXCLUDE = {
     nexusCloudSession: 1,
+    nexusMfaAssuredToken: 1,
+    nexusMfaPending: 1,
+    nexusMfaEnrolled: 1,
+    nexusSessionAal: 1,
     nexusCloudMeta: 1,
     nexusUserPassword: 1,
     nexusLastRecoveryValue: 1,
@@ -1019,12 +1233,18 @@
   var stateRunning = null;
 
   function syncState() {
+    if (mfaBlocking()) return Promise.reject(mfaError("mfa_required"));
     if (!enabled()) return Promise.resolve({ pulled: 0, pushed: 0, removed: 0 });
     if (stateRunning) return stateRunning;
     var user = currentUserKey();
     if (!user) return Promise.resolve({ pulled: 0, pushed: 0, removed: 0 });
+    var initialSession = readSession();
     stateRunning = session().then(function (current) {
-      if (!current) return { pulled: 0, pushed: 0, removed: 0 };
+      if (!sessionContinuationValid(initialSession)) throw mfaError("mfa_required");
+      if (!current) {
+        if (mfaBlocking()) throw mfaError("mfa_required");
+        return { pulled: 0, pushed: 0, removed: 0 };
+      }
       // Hesap e-postası değişmişse (doğrulama bağlantısı onaylandı) yerel durum yeni
       // adrese taşınır. İki yol vardır: (1) bu cihazda oturum hâlâ eski adreste durur,
       // belirteç yenilenince sunucu yeni adresi bildirir; (2) kullanıcı yeni adresle
@@ -1040,8 +1260,12 @@
       } else if (fresh && alias && alias !== fresh) {
         migrateOwner(alias, fresh);
       }
+      // Owner migration'dan sonra kontrol et: doğrulanmış e-posta değişiminde active
+      // owner ve session pointer artık aynı kayıtı gösterir; eski token ile karşılaştırma yapma.
+      if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
       var headers = { Authorization: "Bearer " + current.accessToken };
       return api("/rest/v1/nexus_user_state?select=key,value,updated_at&user_id=eq." + encodeURIComponent(current.userId) + "&limit=5000", { headers: headers }).then(function (rows) {
+        if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
         try { localStorage.setItem(OWNER_ALIAS_PREFIX + current.userId, canonicalOwner(user)); } catch (e) { /* özel mod */ }
         var prefix = user + "_";
         var local = snapshotState(user);
@@ -1108,7 +1332,10 @@
               return api("/rest/v1/nexus_user_state?user_id=eq." + encodeURIComponent(current.userId) + "&key=in.(" + encodeURIComponent(list) + ")", { method: "DELETE", headers: headers });
             });
           });
-          work = work.then(function () { deletes.forEach(function (k) { delete meta[k]; }); });
+          work = work.then(function () {
+            if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
+            deletes.forEach(function (k) { delete meta[k]; });
+          });
         }
         if (upserts.length) {
           chunk(upserts, 40).forEach(function (part) {
@@ -1122,11 +1349,13 @@
                 body: JSON.stringify(body),
               });
             }).then(function () {
+              if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
               part.forEach(function (k) { meta[k] = { h: hashOf(local[k]), t: nowIso }; });
             });
           });
         }
         return work.then(function () {
+          if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
           // Yerelde değişip henüz gönderilemeyenlerin değişim zamanını ilk görüldüğü an olarak tut.
           Object.keys(local).forEach(function (k) {
             if (meta[k] && hashOf(local[k]) !== meta[k].h && !meta[k].c) meta[k].c = nowIso;
@@ -1156,7 +1385,7 @@
   // — nexus_user_state, nexus_devices ve nexus_entitlements supabase_realtime
   // yayınına eklenmezse abone olunur ama hiçbir değişiklik ulaşmaz.
 
-  var rt = { socket: null, topic: "realtime:nexus-hesap", ref: 0, tries: 0, heartbeat: null, reconnect: null };
+  var rt = { socket: null, topic: "realtime:nexus-hesap", ref: 0, tries: 0, heartbeat: null, reconnect: null, generation: 0 };
 
   function tenantFromUrl() {
     var c = cfg();
@@ -1185,6 +1414,7 @@
   }
 
   function rtStop() {
+    rt.generation++; // session() bekleyen eski continuation'lar artık socket açamaz
     if (rt.heartbeat) { clearInterval(rt.heartbeat); rt.heartbeat = null; }
     if (rt.reconnect) { clearTimeout(rt.reconnect); rt.reconnect = null; }
     var s = rt.socket;
@@ -1192,10 +1422,30 @@
     if (s) { try { s.onopen = s.onmessage = s.onerror = s.onclose = null; s.close(); } catch (e) { /* zaten kapalı */ } }
   }
 
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("storage", function (event) {
+      if (!event || !event.key) return;
+      var sessionSuffix = "_" + SESSION_KEY;
+      if (event.key === OWNER_POINTER || event.key === SESSION_KEY ||
+        (event.key.length >= sessionSuffix.length && event.key.slice(-sessionSuffix.length) === sessionSuffix)) {
+        authGeneration++;
+        clearMfaAssurance();
+        rtStop();
+        return;
+      }
+      if (event.key === ASSURANCE_KEY) {
+        if (mfaBlocking()) rtStop();
+        return;
+      }
+      if (event.key === "nexusMfaPending" && mfaBlocking()) rtStop();
+    });
+  }
+
   // Uzakta değişen bir hesap durumu anahtarını yerelde uygular.
   // Kendi yazmamız geri dönebilir (postgres_changes kendine de gider): değer aynıysa
   // hiçbir şey yapmayız, böylece kendi yankımız ekranı titretmez.
   function applyRemoteState(row) {
+    if (mfaBlocking()) return false;
     var user = currentUserKey();
     if (!user || !row || !row.key || STATE_EXCLUDE[row.key]) return false;
     var full = user + "_" + row.key;
@@ -1214,6 +1464,7 @@
   }
 
   function applyRemoteDevice(row, removed) {
+    if (mfaBlocking()) return false;
     var store = window.nexusGetItem ? window.nexusGetItem(DEVICE_KEY) : localStorage.getItem(DEVICE_KEY);
     var local = [];
     try { local = JSON.parse(store || "[]"); } catch (e) { local = []; }
@@ -1276,6 +1527,7 @@
   function handleRealtimeMessage(raw) {
     var msg;
     try { msg = JSON.parse(raw); } catch (e) { return; }
+    if (mfaBlocking()) return;
     if (!msg || msg.topic !== rt.topic) return;
     if (msg.event !== "postgres_changes") return;
     var data = (msg.payload && msg.payload.data) || {};
@@ -1307,15 +1559,21 @@
   }
 
   function startRealtime() {
+    if (mfaBlocking()) { rtStop(); return; }
     if (!enabled() || !currentUserKey()) return;
     var WS = typeof window === "undefined" ? null : window.WebSocket;
     if (!WS || rt.socket) return;
+    var generation = rt.generation;
     session().then(function (current) {
-      if (!current || rt.socket) return;
+      if (!current || rt.socket || generation !== rt.generation || mfaBlocking()) return;
       var socket;
       try { socket = new WS(realtimeUrl()); } catch (e) { return; }
       rt.socket = socket;
       socket.onopen = function () {
+        if (generation !== rt.generation || mfaBlocking()) {
+          if (rt.socket === socket) rtStop();
+          return;
+        }
         rt.tries = 0;
         rtSend("phx_join", {
           config: {
@@ -1558,15 +1816,22 @@
   }
 
   function pullEntitlement() {
+    if (mfaBlocking()) return Promise.reject(mfaError("mfa_required"));
     var owner = activeUser();
     var skipped = { active: false, plan: "none", skipped: true };
     if (!enabled()) return Promise.resolve({ active: false, plan: "none", skipped: true });
+    var initialSession = readSession();
     return session().then(function (current) {
-      if (!current || owner !== activeUser()) return skipped;
+      if (mfaBlocking()) throw mfaError("mfa_required");
+      if (owner !== activeUser()) return skipped;
+      if (!sessionContinuationValid(initialSession)) throw mfaError("mfa_required");
+      if (!current) return skipped;
       return api("/rest/v1/nexus_entitlements?select=plan,status,currency,cancel_at_period_end,period_end,past_due_at&limit=1", {
         headers: { Authorization: "Bearer " + current.accessToken },
       }).then(function (rows) {
+        if (mfaBlocking()) throw mfaError("mfa_required");
         if (owner !== activeUser()) return skipped;
+        if (!sessionContinuationValid(initialSession)) throw mfaError("mfa_required");
         var applied = applyEntitlement(rows && rows[0]);
         if (applied.active) return applied;
         // Aile üyesi: kendi satırı yok; ev sahibinin Aile yetkisi RPC ile sorulur (arayüz durumu).
@@ -1575,7 +1840,9 @@
           headers: { Authorization: "Bearer " + current.accessToken },
           body: "{}",
         }).then(function (isFamily) {
+          if (mfaBlocking()) throw mfaError("mfa_required");
           if (owner !== activeUser()) return skipped;
+          if (!sessionContinuationValid(initialSession)) throw mfaError("mfa_required");
           if (isFamily === true) {
             if (window.nexusSetItem) {
               window.nexusSetItem("nexusPlusPlan", "Aile");
@@ -1584,16 +1851,28 @@
             return { active: true, plan: "Aile", family: true };
           }
           return applied;
-        }).catch(function () { return applied; });
+        }).catch(function (error) {
+          if (error && error.code === "mfa_required") throw error;
+          return applied;
+        });
       });
     });
   }
 
   // Cihaz listesi + hesap durumu + abonelik birlikte.
   function syncAll() {
-    return syncNow().catch(function () { return { changed: false }; }).then(function (devices) {
+    var initialSession = readSession();
+    if (mfaBlocking()) return Promise.reject(mfaError("mfa_required"));
+    return syncNow().catch(function (error) {
+      if (error && error.code === "mfa_required") throw error;
+      return { changed: false };
+    }).then(function (devices) {
       return syncState().then(function (state) {
-        return pullEntitlement().catch(function () { return null; }).then(function (plan) {
+        return pullEntitlement().catch(function (error) {
+          if (error && error.code === "mfa_required") throw error;
+          return null;
+        }).then(function (plan) {
+          if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
           return { devices: devices, state: state, plan: plan, changed: !!(devices && devices.changed) || state.pulled > 0 || state.removed > 0 };
         });
       });
@@ -1602,7 +1881,33 @@
 
   // Giriş yapılmış oturumda arka planda eşitler: açılışta, düzenli aralıkla, görünür olunca, çevrimiçi olunca.
   function mfaBlocking() {
-    try { return localStorage.getItem("nexusMfaPending") === "1"; } catch (e) { return false; }
+    if (mfaPendingMemory) return true;
+    try {
+      if (localStorage.getItem("nexusMfaPending") === "1") return true;
+      if (localStorage.getItem("nexusMfaEnrolled") === "1" &&
+        localStorage.getItem("nexusSessionAal") === "aal1") return true;
+      var current = readSession();
+      // Assurance yalnız kesin faktör sonucu/AAL2 sonrası yazılır; eski veya yeni her token
+      // varsayılan block kalır. Pending marker silinse bile bu kontrol reload'da da geçerlidir.
+      return !!(current && current.accessToken && !hasMfaAssurance(current));
+    } catch (e) {
+      return true; // marker okunamıyorsa senkron ve uygulama erişimi fail-closed kalır
+    }
+  }
+
+  function sessionContinuationValid(initial) {
+    if (!initial || !initial.accessToken) return true; // yerel mod / bulut oturumu yoktu
+    var latest = readSession();
+    if (!latest || !latest.accessToken) return false; // signOut/revoke devamı başarı sayamaz
+    if (initial.userId || latest.userId) return initial.userId === latest.userId;
+    return canonicalOwner(initial.email || "") === canonicalOwner(latest.email || "");
+  }
+
+  function assertMfaClear(expectedSession) {
+    // Pending marker signOut ile temizlense bile operasyonun başladığı oturum
+    // kaybolduysa eski login/sync continuation'ı ana sayfaya gidemez. Aynı user id'nin
+    // meşru refresh'i ve e-posta değişimi geçerlidir; hesap değişimi reddedilir.
+    if (mfaBlocking() || !sessionContinuationValid(expectedSession)) throw mfaError("mfa_required");
   }
 
   // Düzenli eşitleme aralığı sabittir (kullanıcıya ayar olarak sunulmaz).
@@ -1708,6 +2013,7 @@
     var access = p.get("access_token");
     var refresh = p.get("refresh_token") || "";
     var expires = parseInt(p.get("expires_in") || "3600", 10);
+    var generation = authGeneration;
     if (!explicitHash && typeof history !== "undefined" && history.replaceState) {
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -1723,9 +2029,10 @@
         name: meta.full_name || meta.name || "",
         avatar: avatar,
       };
+      if (generation !== authGeneration) throw mfaError("mfa_required");
       // Oturum, kullanıcının kendi anahtar önekiyle yazılsın diye önce aktif kullanıcı ayarlanır.
       if (user.email) localStorage.setItem("nexusCurrentUser", user.email);
-      writeSession(s);
+      if (!writeSession(s)) throw mfaStorageFailure();
       if (avatar && typeof nexusGetItem === "function" && typeof nexusSetItem === "function") {
         try {
           if (!nexusGetItem("nexusGoogleAvatar")) nexusSetItem("nexusGoogleAvatar", avatar);
@@ -1837,6 +2144,7 @@
   }
 
   function exportBackup() {
+    if (mfaBlocking()) return null;
     var user = currentUserKey();
     if (!user) return null;
     return {
@@ -1849,6 +2157,10 @@
   }
 
   function importBackup(data) {
+    if (mfaBlocking()) {
+      var blocked = mfaError("mfa_required");
+      return { ok: false, code: blocked.code, error: blocked.message };
+    }
     var user = currentUserKey();
     if (!user) return { ok: false, error: "Önce hesabınla giriş yap." };
     if (!data || data.app !== BACKUP_APP || data.version !== BACKUP_VERSION || !data.keys || typeof data.keys !== "object" || Array.isArray(data.keys) || (data.devices !== undefined && !Array.isArray(data.devices)))
@@ -1921,6 +2233,7 @@
     signOut: signOut,
     session: session,
     syncAll: syncAll,
+    assertMfaClear: assertMfaClear,
     syncState: syncState,
     pullEntitlement: pullEntitlement,
     checkoutUrl: checkoutUrl,
