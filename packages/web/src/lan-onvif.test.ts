@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 /**
  * ONVIF HTTP snapshot: recorded SOAP envelopes + real loopback HTTP.
  * These are protocol tests, NOT real-camera certification. RTSP live view and
- * HTTP Digest-only authentication are intentionally outside this vertical slice.
+ * SOAP/RTSP Digest are outside this slice; JPEG GET HTTP Digest is covered below.
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const SOURCE = readFileSync(resolve(ROOT, "src/app/lan-connectors.js"), "utf8");
@@ -18,7 +18,10 @@ const PAIR_SOURCE = readFileSync(resolve(ROOT, "src/app/pair-page.js"), "utf8");
 const b64encode = (value: string) => Buffer.from(value, "binary").toString("base64");
 const b64decode = (value: string) => Buffer.from(value, "base64").toString("binary");
 
-function load(handler: (opts: any) => any = () => ({ status: 404, text: "" })) {
+function load(
+  handler: (opts: any) => any = () => ({ status: 404, text: "" }),
+  cryptoImpl: any = webcrypto,
+) {
   const calls: any[] = [];
   const store = new Map<string, string>();
   const win: any = {
@@ -34,14 +37,14 @@ function load(handler: (opts: any) => any = () => ({ status: 404, text: "" })) {
   new Function("window", "fetch", "crypto", "btoa", "atob", SOURCE)(
     win,
     () => Promise.reject(new Error("fetch yok")),
-    webcrypto,
+    cryptoImpl,
     b64encode,
     b64decode,
   );
   return { lan: win.nexusLan, calls, store, win };
 }
 
-function loadFetch(fetchImpl: typeof fetch) {
+function loadFetch(fetchImpl: typeof fetch, cryptoImpl: any = webcrypto) {
   const store = new Map<string, string>();
   const win: any = {
     nexusGetItem: (key: string) => store.get(key) ?? null,
@@ -50,7 +53,7 @@ function loadFetch(fetchImpl: typeof fetch) {
   new Function("window", "fetch", "crypto", "btoa", "atob", SOURCE)(
     win,
     fetchImpl,
-    webcrypto,
+    cryptoImpl,
     b64encode,
     b64decode,
   );
@@ -540,5 +543,578 @@ describe("ONVIF real loopback HTTP", () => {
       `Basic ${Buffer.from("user:pass").toString("base64")}`,
     );
     expect(JSON.stringify(paired)).not.toContain('"onvifPass"');
+  });
+});
+
+describe("ONVIF JPEG HTTP Digest", () => {
+  const origin = "http://192.168.1.80";
+  const uri = "/snapshot.jpg?channel=1&quality=high";
+  const safeUrl = `${origin}${uri}`;
+  const nonce = "dcd98b7102dd2f0e8b11d0f600bfb0c093";
+  const opaque = "5ccc069c403ebaf9f0171e9517f40e41";
+  const realm = "testrealm@host.com";
+
+  function cryptoSequence() {
+    let next = 0;
+    return {
+      subtle: webcrypto.subtle,
+      getRandomValues: (array: Uint8Array) => {
+        for (let index = 0; index < array.length; index++) array[index] = next++ & 0xff;
+        return array;
+      },
+    };
+  }
+
+  function seedCredentials(store: Map<string, string>) {
+    store.set(
+      "nexusLanSecrets",
+      JSON.stringify({ cam1: { onvifUser: "user", onvifPass: "pass" } }),
+    );
+  }
+
+  function device() {
+    return { id: "cam1", protocol: "onvif", host: origin };
+  }
+
+  function jpeg() {
+    return {
+      status: 200,
+      bytes: [0xff, 0xd8, 0xff, 0xd9],
+      headers: { "content-type": "image/jpeg" },
+    };
+  }
+
+  function challenge(algorithm = "MD5") {
+    return `Digest realm="${realm}", nonce="${nonce}", qop="auth", opaque="${opaque}", algorithm=${algorithm}`;
+  }
+
+  function params(header: string) {
+    const out: Record<string, string> = {};
+    const re = /([A-Za-z][A-Za-z0-9_-]*)\s*=\s*("(?:\\.|[^"])*"|[^,\s]+)/g;
+    for (const match of header.matchAll(re)) {
+      let value = match[2];
+      if (value.startsWith('"')) value = value.slice(1, -1).replace(/\\(.)/g, "$1");
+      out[match[1].toLowerCase()] = value;
+    }
+    return out;
+  }
+
+  function expectedDigest(
+    nodeAlgorithm: string,
+    options: {
+      username?: string;
+      password?: string;
+      realm?: string;
+      nonce?: string;
+      uri?: string;
+      cnonce: string;
+      nc?: string;
+      encoding?: "utf8" | "latin1";
+    },
+  ) {
+    const hash = (value: string) =>
+      createHash(nodeAlgorithm)
+        .update(
+          options.encoding === "latin1" ? Buffer.from(value, "latin1") : Buffer.from(value, "utf8"),
+        )
+        .digest("hex");
+    const ha1 = hash(
+      `${options.username || "user"}:${options.realm || realm}:${options.password || "pass"}`,
+    );
+    const ha2 = hash(`GET:${options.uri || uri}`);
+    return hash(
+      `${ha1}:${options.nonce || nonce}:${options.nc || "00000001"}:${options.cnonce}:auth:${ha2}`,
+    );
+  }
+
+  it("matches RFC 1321 vectors and deterministic random Node MD5 cross-checks", () => {
+    const { lan } = load();
+    const md5 = lan.internals.onvifMd5;
+    const vectors = [
+      ["", "d41d8cd98f00b204e9800998ecf8427e"],
+      ["a", "0cc175b9c0f1b6a831c399e269772661"],
+      ["abc", "900150983cd24fb0d6963f7d28e17f72"],
+      ["message digest", "f96b697d7cb7938d525a2f31aaf161d0"],
+      ["abcdefghijklmnopqrstuvwxyz", "c3fcd3d76192e4007dfb496cca67e13b"],
+      [
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+        "d174ab98d277d9f5a5611c2c9f419d9f",
+      ],
+      [
+        "12345678901234567890123456789012345678901234567890123456789012345678901234567890",
+        "57edf4a22be3c955ac49da2e2107b67a",
+      ],
+    ];
+    for (const [value, expected] of vectors) expect(md5(value)).toBe(expected);
+    expect(md5("✓")).toBe(createHash("md5").update("✓", "utf8").digest("hex"));
+
+    let state = 0x12345678;
+    const random = () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state & 0xff;
+    };
+    for (const length of [0, 1, 2, 3, 7, 55, 56, 57, 63, 64, 65, 119, 120, 121, 1000]) {
+      const bytes = Uint8Array.from({ length }, random);
+      expect(md5(bytes)).toBe(createHash("md5").update(Buffer.from(bytes)).digest("hex"));
+    }
+    for (let sample = 0; sample < 40; sample++) {
+      const bytes = Uint8Array.from({ length: 17 + sample * 3 }, random);
+      expect(md5(bytes)).toBe(createHash("md5").update(Buffer.from(bytes)).digest("hex"));
+    }
+  });
+
+  it("parses one Digest challenge and rejects malformed, duplicate or unsupported challenges", () => {
+    const { lan } = load();
+    const parse = lan.internals.onvifDigestChallenge;
+    expect(
+      parse(
+        `Basic realm="basic", Digest realm="${realm}", nonce="${nonce}", qop="auth,auth-int", opaque="${opaque}", algorithm=MD5, charset=UTF-8`,
+      ),
+    ).toMatchObject({
+      realm,
+      nonce,
+      qop: "auth",
+      opaque,
+      algorithm: "MD5",
+      algorithmSpecified: true,
+    });
+    expect(
+      parse(`Digest realm = "${realm}", nonce = "${nonce}", qop = "auth", algorithm = MD5`),
+    ).toMatchObject({ realm, nonce, qop: "auth", algorithm: "MD5", algorithmSpecified: true });
+    expect(
+      parse(`Digest realm="${realm}", nonce="${nonce}", qop="auth", charset=ISO-8859-1`),
+    ).toMatchObject({ charset: "ISO-8859-1", charsetSpecified: true });
+
+    const codeOf = (header: string) => {
+      try {
+        parse(header);
+        return "";
+      } catch (error: any) {
+        return error.code;
+      }
+    };
+    const rejected: Array<[string, string]> = [
+      [`Digest realm="${realm}", qop="auth"`, "auth"],
+      [`Digest realm="${realm}", nonce="${nonce}"`, "digest-unsupported"],
+      [`Digest realm="${realm}", nonce="${nonce}", qop="auth-int"`, "digest-unsupported"],
+      [
+        `Digest realm="${realm}", nonce="${nonce}", qop="auth", algorithm=MD5-sess`,
+        "digest-unsupported",
+      ],
+      [
+        `Digest realm="${realm}", nonce="${nonce}", qop="auth", algorithm=SHA-512-256`,
+        "digest-unsupported",
+      ],
+      [
+        `Digest realm="${realm}", nonce="${nonce}", qop="auth", algorithm = SHA-512-256`,
+        "digest-unsupported",
+      ],
+      [
+        `Digest realm="${realm}", nonce="${nonce}", qop="auth", algorithm = MD5-sess`,
+        "digest-unsupported",
+      ],
+      [
+        `Digest realm="${realm}", nonce="${nonce}", qop="auth", algorithm=ſHA-256`,
+        "digest-unsupported",
+      ],
+      [`Digest realm="${realm}", nonce="${nonce}", qop="auth", algorithm=""`, "digest-unsupported"],
+      [`Digest realm="${realm}",\r\nnonce="${nonce}", qop="auth"`, "auth"],
+      [`Digest realm="${realm}", nonce="good", qop="auth", nonce = "evil"`, "auth"],
+      [
+        `Digest realm="${realm}", nonce="${nonce}", qop="auth", charset=UTF-16`,
+        "digest-unsupported",
+      ],
+      [`Digest realm="${realm}", nonce="one", nonce="two", qop="auth"`, "auth"],
+      [
+        `Digest realm="one", nonce="one", qop="auth", Digest realm="two", nonce="two", qop="auth"`,
+        "auth",
+      ],
+      [`Digest realm="${realm}", nonce="bad\r\nX-Evil: yes", qop="auth"`, "auth"],
+      [`Digest realm="${realm}", nonce="unterminated, qop="auth"`, "auth"],
+    ];
+    for (const [header, code] of rejected) expect(codeOf(header)).toBe(code);
+  });
+
+  it.each([
+    { algorithm: "MD5", nodeAlgorithm: "md5" },
+    { algorithm: "SHA-256", nodeAlgorithm: "sha256" },
+  ])(
+    "retries one identical JPEG GET with independent $algorithm Digest proof",
+    async ({ algorithm, nodeAlgorithm }) => {
+      const { lan, calls, store } = load(() => {
+        if (calls.length === 1)
+          return { status: 401, headers: { "WWW-Authenticate": challenge(algorithm) } };
+        return jpeg();
+      }, cryptoSequence());
+      seedCredentials(store);
+
+      const result = await lan.onvif.fetchSnapshot(device(), safeUrl);
+
+      expect(Array.from(result.bytes)).toEqual([0xff, 0xd8, 0xff, 0xd9]);
+      expect(calls).toHaveLength(2);
+      expect(calls[0].url).toBe(safeUrl);
+      expect(calls[0].redirect).toBeUndefined();
+      expect(calls[0].disableRedirects).toBeUndefined();
+      expect(calls[1].url).toBe(safeUrl);
+      expect(calls[1].method).toBe("GET");
+      expect(calls[1].binary).toBe(true);
+      expect(calls[1].timeoutMs).toBe(calls[0].timeoutMs);
+      expect(calls[1].redirect).toBe("manual");
+      expect(calls[1].disableRedirects).toBe(true);
+      expect(calls[0].headers.Authorization).toMatch(/^Basic /);
+      const authorization = calls[1].headers.Authorization;
+      expect(authorization).toMatch(/^Digest /);
+      expect(authorization).not.toContain("Basic");
+      const fields = params(authorization);
+      const cnonce = "000102030405060708090a0b0c0d0e0f";
+      expect(fields).toMatchObject({
+        username: "user",
+        realm,
+        nonce,
+        uri,
+        qop: "auth",
+        nc: "00000001",
+        cnonce,
+        opaque,
+        algorithm,
+      });
+      expect(fields.response).toMatch(/^[0-9a-f]+$/);
+      expect(fields.response).toBe(expectedDigest(nodeAlgorithm, { cnonce }));
+    },
+  );
+
+  it("uses a fresh cryptographic cnonce for each independent challenge", async () => {
+    let request = 0;
+    const { lan, calls, store } = load(() => {
+      request++;
+      return request % 2 === 1
+        ? { status: 401, headers: { "WWW-Authenticate": challenge() } }
+        : jpeg();
+    }, cryptoSequence());
+    seedCredentials(store);
+
+    await lan.onvif.fetchSnapshot(device(), safeUrl);
+    await lan.onvif.fetchSnapshot(device(), safeUrl);
+
+    expect(calls).toHaveLength(4);
+    const first = params(calls[1].headers.Authorization).cnonce;
+    const second = params(calls[3].headers.Authorization).cnonce;
+    expect(first).toBe("000102030405060708090a0b0c0d0e0f");
+    expect(second).toBe("101112131415161718191a1b1c1d1e1f");
+    expect(second).not.toBe(first);
+  });
+
+  it("never performs a second retry when the Digest response is also 401", async () => {
+    const { lan, calls, store } = load(
+      () => ({ status: 401, headers: { "WWW-Authenticate": challenge() } }),
+      cryptoSequence(),
+    );
+    seedCredentials(store);
+
+    await expect(lan.onvif.fetchSnapshot(device(), safeUrl)).rejects.toMatchObject({
+      code: "auth",
+      status: 401,
+    });
+    expect(calls).toHaveLength(2);
+    expect(calls[0].url).toBe(safeUrl);
+    expect(calls[1].url).toBe(safeUrl);
+    expect(calls[1].headers.Authorization).toMatch(/^Digest /);
+  });
+
+  it("does not retry Basic-only, malformed, unsupported or credentialsiz challenges", async () => {
+    const cases = [
+      { header: 'Basic realm="basic"', credentials: true, code: "auth" },
+      { header: challenge("SHA-512-256"), credentials: true, code: "digest-unsupported" },
+      { header: `Digest realm="${realm}", qop="auth"`, credentials: true, code: "auth" },
+      { header: challenge(), credentials: false, code: "auth" },
+    ];
+    for (const item of cases) {
+      const { lan, calls, store } = load(() => ({
+        status: 401,
+        headers: { "WWW-Authenticate": item.header },
+      }));
+      if (item.credentials) seedCredentials(store);
+      await expect(lan.onvif.fetchSnapshot(device(), safeUrl)).rejects.toMatchObject({
+        code: item.code,
+      });
+      expect(calls).toHaveLength(1);
+    }
+  });
+
+  it("proves Digest retry through real loopback fetch with an independent Node verifier", async () => {
+    const requests: Array<{ method: string; url: string; authorization: string }> = [];
+    const loopNonce = "loopback-nonce-0123456789";
+    const loopRealm = "loopback";
+    const server = createServer((req, res) => {
+      const authorization = String(req.headers.authorization || "");
+      requests.push({
+        method: req.method || "",
+        url: req.url || "",
+        authorization,
+      });
+      if (!authorization.startsWith("Digest ")) {
+        res.writeHead(401, {
+          "WWW-Authenticate": `Digest realm="${loopRealm}", nonce="${loopNonce}", qop="auth", algorithm=MD5`,
+        });
+        res.end();
+        return;
+      }
+      const fields = params(authorization);
+      const expected = expectedDigest("md5", {
+        realm: loopRealm,
+        nonce: loopNonce,
+        uri: req.url || "",
+        cnonce: fields.cnonce,
+        nc: fields.nc,
+      });
+      if (fields.response !== expected || fields.uri !== req.url || fields.nc !== "00000001") {
+        res.writeHead(401);
+        res.end();
+        return;
+      }
+      res.writeHead(200, { "content-type": "image/jpeg" });
+      res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+    });
+    await new Promise<void>((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+    const loopOrigin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    running.push({
+      close: () =>
+        new Promise<void>((resolveClose, rejectClose) => {
+          server.close((error) => (error ? rejectClose(error) : resolveClose()));
+          server.closeAllConnections();
+        }),
+    });
+    const { lan, store } = loadFetch(fetch, cryptoSequence());
+    store.set(
+      "nexusLanSecrets",
+      JSON.stringify({ cam1: { onvifUser: "user", onvifPass: "pass" } }),
+    );
+    const loopDevice = {
+      id: "cam1",
+      protocol: "onvif",
+      host: loopOrigin,
+      options: { snapshotUri: `${loopOrigin}/snapshot.jpg?channel=1` },
+    };
+
+    const image = await lan.onvif.fetchSnapshot(loopDevice, loopDevice.options.snapshotUri);
+
+    expect(Array.from(image.bytes)).toEqual([0xff, 0xd8, 0xff, 0xd9]);
+    expect(requests).toHaveLength(2);
+    expect(requests.map((request) => request.method)).toEqual(["GET", "GET"]);
+    expect(requests[0].url).toBe(requests[1].url);
+    expect(requests[0].authorization).toMatch(/^Basic /);
+    expect(requests[1].authorization).toMatch(/^Digest /);
+  });
+
+  it.each([
+    { label: "default", suffix: "" },
+    { label: "legacy", suffix: ", charset=ISO-8859-1" },
+    { label: "UTF-8", suffix: ", charset=UTF-8" },
+  ])("rejects non-ASCII credentials for $label charset before retry", async ({ suffix }) => {
+    const header = `Digest realm="r", nonce="n", qop="auth", algorithm=MD5${suffix}`;
+    const { lan, calls, store } = load(() => {
+      if (calls.length === 1) return { status: 401, headers: { "WWW-Authenticate": header } };
+      return jpeg();
+    }, cryptoSequence());
+    store.set("nexusLanSecrets", JSON.stringify({ cam1: { onvifUser: "uä", onvifPass: "pä" } }));
+
+    await expect(lan.onvif.fetchSnapshot(device(), safeUrl)).rejects.toMatchObject({
+      code: "digest-unsupported",
+    });
+    expect(calls).toHaveLength(1);
+  });
+
+  it.each([
+    { label: "default", suffix: "" },
+    { label: "UTF-8", suffix: ", charset=UTF-8" },
+  ])("rejects non-ASCII opaque for $label charset before retry", async ({ suffix }) => {
+    const header = `Digest realm="r", nonce="n", qop="auth", opaque="✓", algorithm=MD5${suffix}`;
+    const { lan, calls, store } = load(() => {
+      if (calls.length === 1) return { status: 401, headers: { "WWW-Authenticate": header } };
+      return jpeg();
+    }, cryptoSequence());
+    seedCredentials(store);
+
+    await expect(lan.onvif.fetchSnapshot(device(), safeUrl)).rejects.toMatchObject({
+      code: "digest-unsupported",
+    });
+    expect(calls).toHaveLength(1);
+  });
+
+  it("preserves ASCII Digest credentials with explicit UTF-8", async () => {
+    const header = `${challenge()}, charset=UTF-8`;
+    const { lan, calls, store } = load(() => {
+      if (calls.length === 1) return { status: 401, headers: { "WWW-Authenticate": header } };
+      return jpeg();
+    }, cryptoSequence());
+    seedCredentials(store);
+
+    await lan.onvif.fetchSnapshot(device(), safeUrl);
+
+    expect(calls).toHaveLength(2);
+    const fields = params(calls[1].headers.Authorization);
+    expect(fields.response).toBe(
+      expectedDigest("md5", { cnonce: fields.cnonce, encoding: "utf8" }),
+    );
+  });
+
+  it("passes disableRedirects to the native HTTP plugin on the Digest retry", async () => {
+    const calls: any[] = [];
+    const store = new Map<string, string>();
+    const win: any = {
+      nexusGetItem: (key: string) => store.get(key) ?? null,
+      nexusSetItem: (key: string, value: string) => void store.set(key, String(value)),
+      Capacitor: {
+        isNativePlatform: () => true,
+        Plugins: {
+          Http: {
+            request: (opts: any) => {
+              calls.push(opts);
+              return Promise.resolve(
+                calls.length === 1
+                  ? { status: 401, headers: { "WWW-Authenticate": challenge() } }
+                  : jpeg(),
+              );
+            },
+          },
+        },
+      },
+    };
+    new Function("window", "fetch", "crypto", "btoa", "atob", SOURCE)(
+      win,
+      () => Promise.reject(new Error("fetch yok")),
+      webcrypto,
+      b64encode,
+      b64decode,
+    );
+    seedCredentials(store);
+
+    await win.nexusLan.onvif.fetchSnapshot(device(), safeUrl);
+
+    expect(calls).toHaveLength(2);
+    expect(calls[0].disableRedirects).toBeUndefined();
+    expect(calls[1].url).toBe(safeUrl);
+    expect(calls[1].disableRedirects).toBe(true);
+  });
+
+  it("does not follow a redirect after the Digest retry through real fetch", async () => {
+    const requests: Array<{ url: string; authorization: string }> = [];
+    const server = createServer((req, res) => {
+      const authorization = String(req.headers.authorization || "");
+      requests.push({ url: req.url || "", authorization });
+      if (req.url === "/other") {
+        res.writeHead(200, { "content-type": "image/jpeg" });
+        res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+        return;
+      }
+      if (!authorization.startsWith("Digest ")) {
+        res.writeHead(401, { "WWW-Authenticate": challenge() });
+        res.end();
+        return;
+      }
+      res.writeHead(302, { Location: "/other" });
+      res.end();
+    });
+    await new Promise<void>((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+    const loopOrigin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    running.push({
+      close: () =>
+        new Promise<void>((resolveClose, rejectClose) => {
+          server.close((error) => (error ? rejectClose(error) : resolveClose()));
+          server.closeAllConnections();
+        }),
+    });
+    const { lan, store } = loadFetch(fetch, cryptoSequence());
+    seedCredentials(store);
+    const loopDevice = { id: "cam1", protocol: "onvif", host: loopOrigin };
+
+    await expect(
+      lan.onvif.fetchSnapshot(loopDevice, `${loopOrigin}/snapshot.jpg?channel=1&quality=high`),
+    ).rejects.toMatchObject({ code: "http" });
+
+    expect(requests).toHaveLength(2);
+    expect(requests.some((request) => request.url === "/other")).toBe(false);
+  });
+
+  it("preserves the pre-existing initial Basic redirect behavior", async () => {
+    const requests: Array<{ url: string; authorization: string }> = [];
+    const server = createServer((req, res) => {
+      const authorization = String(req.headers.authorization || "");
+      requests.push({ url: req.url || "", authorization });
+      if (req.url === "/other") {
+        res.writeHead(200, { "content-type": "image/jpeg" });
+        res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+        return;
+      }
+      res.writeHead(302, { Location: "/other" });
+      res.end();
+    });
+    await new Promise<void>((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+    const loopOrigin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    running.push({
+      close: () =>
+        new Promise<void>((resolveClose, rejectClose) => {
+          server.close((error) => (error ? rejectClose(error) : resolveClose()));
+          server.closeAllConnections();
+        }),
+    });
+    const { lan, store } = loadFetch(fetch, cryptoSequence());
+    seedCredentials(store);
+    const loopDevice = { id: "cam1", protocol: "onvif", host: loopOrigin };
+
+    const image = await lan.onvif.fetchSnapshot(
+      loopDevice,
+      `${loopOrigin}/snapshot.jpg?channel=1&quality=high`,
+    );
+
+    expect(Array.from(image.bytes)).toEqual([0xff, 0xd8, 0xff, 0xd9]);
+    expect(requests.map((request) => request.url)).toEqual([
+      "/snapshot.jpg?channel=1&quality=high",
+      "/other",
+    ]);
+    expect(requests[0].authorization).toMatch(/^Basic /);
+  });
+
+  it("preserves a bare trailing query delimiter in Digest URI and wire path", async () => {
+    const requests: Array<{ url: string; authorization: string }> = [];
+    const server = createServer((req, res) => {
+      const authorization = String(req.headers.authorization || "");
+      requests.push({ url: req.url || "", authorization });
+      if (!authorization.startsWith("Digest ")) {
+        res.writeHead(401, { "WWW-Authenticate": challenge() });
+        res.end();
+        return;
+      }
+      const fields = params(authorization);
+      const expected = expectedDigest("md5", {
+        uri: req.url || "",
+        cnonce: fields.cnonce,
+        nc: fields.nc,
+      });
+      if (fields.uri !== req.url || fields.response !== expected) {
+        res.writeHead(401);
+        res.end();
+        return;
+      }
+      res.writeHead(200, { "content-type": "image/jpeg" });
+      res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+    });
+    await new Promise<void>((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+    const loopOrigin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    running.push({
+      close: () =>
+        new Promise<void>((resolveClose, rejectClose) => {
+          server.close((error) => (error ? rejectClose(error) : resolveClose()));
+          server.closeAllConnections();
+        }),
+    });
+    const { lan, store } = loadFetch(fetch, cryptoSequence());
+    seedCredentials(store);
+    const loopDevice = { id: "cam1", protocol: "onvif", host: loopOrigin };
+
+    const image = await lan.onvif.fetchSnapshot(loopDevice, `${loopOrigin}/snapshot.jpg?`);
+
+    expect(Array.from(image.bytes)).toEqual([0xff, 0xd8, 0xff, 0xd9]);
+    expect(requests.map((request) => request.url)).toEqual(["/snapshot.jpg?", "/snapshot.jpg?"]);
   });
 });

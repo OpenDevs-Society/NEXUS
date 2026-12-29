@@ -3709,6 +3709,263 @@
     for (var i = 0; i < keys.length; i++) if (keys[i].toLowerCase() === name.toLowerCase()) return headers[keys[i]] || "";
     return "";
   }
+  // RFC 1321 MD5, yalniz ONVIF HTTP Digest icin. WebCrypto MD5 sunmadigi icin pure JS.
+  var ONVIF_MD5_K = [
+    0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
+    0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821,
+    0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8,
+    0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a,
+    0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70,
+    0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665,
+    0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+    0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391,
+  ];
+  var ONVIF_MD5_S = [
+    7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+    5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+    4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+    6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+  ];
+  function onvifMd5(input) {
+    var bytes = typeof input === "string" ? strBytes(input) : toU8(input);
+    var total = Math.ceil((bytes.length + 9) / 64) * 64;
+    var data = new Uint8Array(total);
+    data.set(bytes);
+    data[bytes.length] = 0x80;
+    var bitLength = bytes.length * 8;
+    var low = bitLength >>> 0;
+    var high = Math.floor(bitLength / 4294967296) >>> 0;
+    for (var n = 0; n < 4; n++) {
+      data[total - 8 + n] = (low >>> (8 * n)) & 255;
+      data[total - 4 + n] = (high >>> (8 * n)) & 255;
+    }
+    var A = 0x67452301, B = 0xefcdab89, C = 0x98badcfe, D = 0x10325476;
+    for (var offset = 0; offset < total; offset += 64) {
+      var words = [];
+      for (var w = 0; w < 16; w++) {
+        var at = offset + w * 4;
+        words[w] = (data[at] | (data[at + 1] << 8) | (data[at + 2] << 16) | (data[at + 3] << 24)) >>> 0;
+      }
+      var a0 = A, b0 = B, c0 = C, d0 = D;
+      for (var i = 0; i < 64; i++) {
+        var f, g;
+        if (i < 16) { f = (B & C) | (~B & D); g = i; }
+        else if (i < 32) { f = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+        else if (i < 48) { f = B ^ C ^ D; g = (3 * i + 5) % 16; }
+        else { f = C ^ (B | ~D); g = (7 * i) % 16; }
+        var previousD = D;
+        var sum = (A + f + ONVIF_MD5_K[i] + words[g]) >>> 0;
+        var shift = ONVIF_MD5_S[i];
+        var rotated = (sum << shift) | (sum >>> (32 - shift));
+        D = C;
+        C = B;
+        B = (B + rotated) >>> 0;
+        A = previousD;
+      }
+      A = (A + a0) >>> 0;
+      B = (B + b0) >>> 0;
+      C = (C + c0) >>> 0;
+      D = (D + d0) >>> 0;
+    }
+    var output = new Uint8Array(16), state = [A, B, C, D];
+    for (var word = 0; word < 4; word++) {
+      for (var byte = 0; byte < 4; byte++) output[word * 4 + byte] = (state[word] >>> (8 * byte)) & 255;
+    }
+    return toHex(output);
+  }
+
+  function onvifDigestError(message, unsupported) {
+    return onvifError(message, unsupported ? "digest-unsupported" : "auth", 401);
+  }
+  function onvifDigestSafeText(value, allowEmpty) {
+    if (typeof value !== "string" || (!allowEmpty && !value)) return false;
+    for (var i = 0; i < value.length; i++) {
+      var code = value.charCodeAt(i);
+      if (code <= 0x1f || code === 0x7f) return false;
+      if (code >= 0xd800 && code <= 0xdbff) {
+        if (i + 1 >= value.length) return false;
+        var next = value.charCodeAt(++i);
+        if (next < 0xdc00 || next > 0xdfff) return false;
+      } else if (code >= 0xdc00 && code <= 0xdfff) return false;
+    }
+    return true;
+  }
+  function onvifDigestSegments(text) {
+    var out = [], start = 0, quoted = false, escaped = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (escaped) { escaped = false; continue; }
+      if (quoted && ch === "\\") { escaped = true; continue; }
+      if (ch === '"') { quoted = !quoted; continue; }
+      if (ch === "," && !quoted) { out.push(text.slice(start, i)); start = i + 1; }
+    }
+    if (quoted || escaped) throw onvifDigestError("ONVIF Digest challenge tırnağı kapalı değil.", false);
+    out.push(text.slice(start));
+    return out;
+  }
+  function onvifDigestValue(raw) {
+    var value = String(raw || "").trim();
+    if (!value) throw onvifDigestError("ONVIF Digest parametresi boş.", false);
+    if (value.charAt(0) === '"') {
+      if (value.length < 2 || value.charAt(value.length - 1) !== '"')
+        throw onvifDigestError("ONVIF Digest quoted-string geçersiz.", false);
+      var inner = value.slice(1, -1), out = "", escaped = false;
+      for (var i = 0; i < inner.length; i++) {
+        var ch = inner.charAt(i);
+        if (escaped) { out += ch; escaped = false; }
+        else if (ch === "\\") escaped = true;
+        else if (ch === '"') throw onvifDigestError("ONVIF Digest quoted-string geçersiz.", false);
+        else out += ch;
+      }
+      if (escaped || !onvifDigestSafeText(out, true))
+        throw onvifDigestError("ONVIF Digest metni güvensiz.", false);
+      return out;
+    }
+    if (!/^[^\s",]+$/.test(value) || !onvifDigestSafeText(value, true))
+      throw onvifDigestError("ONVIF Digest token geçersiz.", false);
+    return value;
+  }
+  function onvifDigestChallenge(header) {
+    var raw = String(header || "");
+    if (!onvifDigestSafeText(raw, true)) throw onvifDigestError("ONVIF Digest header kontrol karakteri içeriyor.", false);
+    var text = raw.trim();
+    if (!text) return null;
+    var segments = onvifDigestSegments(text), challenges = [], current = null;
+    for (var i = 0; i < segments.length; i++) {
+      var part = segments[i].trim();
+      if (!part) throw onvifDigestError("ONVIF Digest challenge boş bölüm içeriyor.", false);
+      var parameter = /^[A-Za-z][A-Za-z0-9_-]*\s*=/.exec(part);
+      if (parameter && current) { current.parts.push(part); continue; }
+      var scheme = /^([A-Za-z][A-Za-z0-9+.-]*)(?:\s+([\s\S]*))?$/.exec(part);
+      if (scheme && scheme[2] && scheme[2].indexOf("=") !== -1) {
+        current = { scheme: scheme[1].toLowerCase(), parts: [scheme[2]] };
+        challenges.push(current);
+      } else if (current) current.parts.push(part);
+      else throw onvifDigestError("ONVIF Digest challenge şeması geçersiz.", false);
+    }
+    var digests = challenges.filter(function (item) { return item.scheme === "digest"; });
+    if (!digests.length) return null;
+    if (digests.length !== 1) throw onvifDigestError("Birden fazla Digest challenge belirsiz.", false);
+    var params = {};
+    var parts = digests[0].parts;
+    for (var p = 0; p < parts.length; p++) {
+      var match = /^([A-Za-z][A-Za-z0-9_-]*)\s*=\s*([\s\S]+)$/.exec(parts[p]);
+      if (!match) throw onvifDigestError("ONVIF Digest parametresi geçersiz.", false);
+      var name = match[1].toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(params, name))
+        throw onvifDigestError("ONVIF Digest parametresi yineleniyor: " + name, false);
+      params[name] = onvifDigestValue(match[2]);
+    }
+    if (!onvifDigestSafeText(params.realm, false) || !onvifDigestSafeText(params.nonce, false))
+      throw onvifDigestError("ONVIF Digest realm ve nonce zorunlu.", false);
+    if (Object.prototype.hasOwnProperty.call(params, "opaque") && !onvifDigestSafeText(params.opaque, true))
+      throw onvifDigestError("ONVIF Digest opaque güvensiz.", false);
+    if (!params.qop) throw onvifDigestError("ONVIF Digest qop=auth gerekli.", true);
+    var qops = params.qop.split(",").map(function (item) { return item.trim().toLowerCase(); });
+    if (qops.indexOf("auth") === -1) throw onvifDigestError("ONVIF Digest yalnız qop=auth desteklenir.", true);
+    var algorithmSpecified = Object.prototype.hasOwnProperty.call(params, "algorithm");
+    if (algorithmSpecified && (!params.algorithm || !/^[A-Za-z0-9-]+$/.test(params.algorithm)))
+      throw onvifDigestError("ONVIF Digest algoritması geçersiz.", true);
+    var algorithm = algorithmSpecified ? params.algorithm.toUpperCase() : "MD5";
+    if (algorithm !== "MD5" && algorithm !== "SHA-256")
+      throw onvifDigestError("ONVIF Digest algoritması desteklenmiyor.", true);
+    var charsetSpecified = Object.prototype.hasOwnProperty.call(params, "charset");
+    var charset = charsetSpecified ? params.charset.toUpperCase() : "ISO-8859-1";
+    if (charsetSpecified && (!params.charset || !/^[A-Za-z0-9-]+$/.test(params.charset) ||
+      (charset !== "UTF-8" && charset !== "ISO-8859-1"))) {
+      throw onvifDigestError("ONVIF Digest charset desteklenmiyor.", true);
+    }
+    var userhashSpecified = Object.prototype.hasOwnProperty.call(params, "userhash");
+    if (userhashSpecified && (!params.userhash || params.userhash.toLowerCase() !== "false"))
+      throw onvifDigestError("ONVIF Digest userhash desteklenmiyor.", true);
+    return {
+      realm: params.realm,
+      nonce: params.nonce,
+      qop: "auth",
+      opaque: params.opaque || "",
+      opaqueSpecified: Object.prototype.hasOwnProperty.call(params, "opaque"),
+      algorithm: algorithm,
+      algorithmSpecified: algorithmSpecified,
+      charset: charset,
+      charsetSpecified: charsetSpecified,
+    };
+  }
+  function onvifDigestQuote(value) {
+    if (!onvifDigestSafeText(value, true)) throw onvifDigestError("ONVIF Digest başlık metni güvensiz.", false);
+    return '"' + value.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+  }
+  function onvifDigestBytes(value, charset) {
+    value = String(value);
+    if (charset !== "UTF-8" && charset !== "ISO-8859-1")
+      throw onvifDigestError("ONVIF Digest charset desteklenmiyor.", true);
+    // Bu JPEG dilimi transportlar arası wire encoding varsayımı yapmaz: yalnız ASCII alt kümesi.
+    // Non-ASCII credential/challenge/header metni sessizce UTF-8 veya Latin-1 sayılmaz.
+    var out = new Uint8Array(value.length);
+    for (var i = 0; i < value.length; i++) {
+      var code = value.charCodeAt(i);
+      if (code > 0x7f) throw onvifDigestError("ONVIF Digest bu dilimde yalnız ASCII metin desteklenir.", true);
+      out[i] = code;
+    }
+    return out;
+  }
+  function onvifDigestAuthorization(creds, challenge, method, safeUrl, cnonce) {
+    var charset = (challenge && challenge.charset) || "ISO-8859-1";
+    if (!creds || !onvifDigestSafeText(creds.username, false) ||
+      !onvifDigestSafeText(creds.password, true) || !challenge || challenge.qop !== "auth" ||
+      !onvifDigestSafeText(challenge.realm, false) || !onvifDigestSafeText(challenge.nonce, false) ||
+      (challenge.algorithm !== "MD5" && challenge.algorithm !== "SHA-256") ||
+      (charset !== "UTF-8" && charset !== "ISO-8859-1") ||
+      !/^[0-9a-f]{32}$/.test(String(cnonce || ""))) {
+      return Promise.reject(onvifDigestError("ONVIF Digest authorization girdisi geçersiz.", false));
+    }
+    if (method !== "GET") return Promise.reject(onvifDigestError("ONVIF Digest yalnız JPEG GET içindir.", true));
+    var url;
+    try { url = new URL(safeUrl); } catch (e) { return Promise.reject(onvifError("ONVIF adresi geçersiz.", "unsafe-url")); }
+    if ((url.protocol !== "http:" && url.protocol !== "https:") || url.hash || url.username || url.password) {
+      return Promise.reject(onvifError("ONVIF adresi güvensiz.", "unsafe-url"));
+    }
+    var uri = url.href.slice(url.origin.length);
+    if (uri.charAt(0) !== "/" || !onvifDigestSafeText(uri, false)) {
+      return Promise.reject(onvifDigestError("ONVIF Digest URI güvensiz.", false));
+    }
+    try {
+      onvifDigestBytes(creds.username, charset);
+      onvifDigestBytes(creds.password, charset);
+      onvifDigestBytes(challenge.realm, charset);
+      onvifDigestBytes(challenge.nonce, charset);
+      onvifDigestBytes(uri, charset);
+      if (challenge.opaqueSpecified) onvifDigestBytes(challenge.opaque, charset);
+    } catch (e) {
+      return Promise.reject(e);
+    }
+    function hash(value) {
+      var bytes;
+      try { bytes = onvifDigestBytes(value, charset); } catch (e) { return Promise.reject(e); }
+      if (challenge.algorithm === "MD5") return Promise.resolve(onvifMd5(bytes));
+      return sha256(bytes).then(function (digested) { return toHex(digested); });
+    }
+    var ha1Input = creds.username + ":" + challenge.realm + ":" + creds.password;
+    var ha2Input = method + ":" + uri;
+    return Promise.all([hash(ha1Input), hash(ha2Input)]).then(function (hashes) {
+      var input = hashes[0] + ":" + challenge.nonce + ":00000001:" + cnonce + ":auth:" + hashes[1];
+      return hash(input).then(function (response) {
+        var parts = [
+          "Digest username=" + onvifDigestQuote(creds.username),
+          "realm=" + onvifDigestQuote(challenge.realm),
+          "nonce=" + onvifDigestQuote(challenge.nonce),
+          "uri=" + onvifDigestQuote(uri),
+          "qop=auth",
+          "nc=00000001",
+          "cnonce=" + onvifDigestQuote(cnonce),
+          "response=" + onvifDigestQuote(response),
+        ];
+        if (challenge.opaqueSpecified) parts.push("opaque=" + onvifDigestQuote(challenge.opaque));
+        if (challenge.algorithmSpecified) parts.push("algorithm=" + challenge.algorithm);
+        return parts.join(", ");
+      });
+    });
+  }
+
   function onvifBinaryResult(res) {
     if (!res || typeof res.status !== "number" || res.status < 200 || res.status >= 300) {
       var status = res && res.status;
@@ -3744,32 +4001,55 @@
       creds = onvifCredentials(device);
       if (creds.password && !creds.username) throw onvifError("ONVIF kullanıcı adı gerekli.", "auth");
     } catch (e) { return Promise.reject(e); }
+    var activeTimer = null;
+    function clearActiveTimer() {
+      if (activeTimer) clearTimeout(activeTimer);
+      activeTimer = null;
+    }
+    function requestOnce(headers, digestRetry) {
+      clearActiveTimer();
+      var opts = { url: safeUrl, method: "GET", headers: headers, timeoutMs: 8000, binary: true };
+      if (digestRetry) { opts.redirect = "manual"; opts.disableRedirects = true; }
+      if (transport) return transport(opts);
+      var desk = desktopBridge();
+      if (desk) return desk.http(opts);
+      var plugin = nativeHttpPlugin();
+      if (plugin) {
+        var pluginOpts = {
+          method: "GET",
+          url: safeUrl,
+          headers: headers,
+          connectTimeout: 8000,
+          readTimeout: 8000,
+          responseType: "blob",
+        };
+        if (digestRetry) pluginOpts.disableRedirects = true;
+        return plugin.request(pluginOpts);
+      }
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      activeTimer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+      var fetchOpts = {
+        method: "GET",
+        headers: headers,
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined,
+      };
+      if (digestRetry) fetchOpts.redirect = "manual";
+      return fetch(safeUrl, fetchOpts);
+    }
     var headers = { Accept: "image/jpeg" };
     var authorization = onvifBasic(creds);
     if (authorization) headers.Authorization = authorization;
-    var opts = { url: safeUrl, method: "GET", headers: headers, timeoutMs: 8000, binary: true };
-    if (transport) return Promise.resolve(transport(opts)).then(onvifBinaryResult);
-    var desk = desktopBridge();
-    if (desk) return desk.http(opts).then(onvifBinaryResult);
-    var plugin = nativeHttpPlugin();
-    if (plugin) {
-      return plugin.request({
-        method: "GET",
-        url: safeUrl,
-        headers: headers,
-        connectTimeout: 8000,
-        readTimeout: 8000,
-        responseType: "blob",
+    return Promise.resolve().then(function () { return requestOnce(headers); }).then(function (res) {
+      if (!res || res.status !== 401 || !creds.username) return onvifBinaryResult(res);
+      var challenge = onvifDigestChallenge(onvifHeader(res.headers, "www-authenticate"));
+      if (!challenge) return onvifBinaryResult(res);
+      var cnonce = toHex(randomBytes(16));
+      return onvifDigestAuthorization(creds, challenge, "GET", safeUrl, cnonce).then(function (digestAuthorization) {
+        // İlk Basic denemesi sonrasında yalniz bir Digest retry; ikinci yanıt asla tekrar retry edilmez.
+        return requestOnce({ Accept: "image/jpeg", Authorization: digestAuthorization }, true);
       }).then(onvifBinaryResult);
-    }
-    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
-    return fetch(safeUrl, {
-      method: "GET",
-      headers: headers,
-      cache: "no-store",
-      signal: controller ? controller.signal : undefined,
-    }).then(onvifBinaryResult).finally(function () { if (timer) clearTimeout(timer); });
+    }).finally(clearActiveTimer);
   }
   var onvif = {
     id: "onvif",
@@ -4388,6 +4668,7 @@
     internals: {
       aesEcbEncrypt: aesEcbEncrypt, aesEcbDecrypt: aesEcbDecrypt, crc32: crc32, tuyaEncode: tuyaEncode, tuyaDecode: tuyaDecode, tuyaParseBroadcast: tuyaParseBroadcast,
       klapDerive: klapDerive, klapAuthHash: klapAuthHash, rsaPkcs1Decrypt: rsaPkcs1Decrypt, tuyaHsv: tuyaHsv, tuyaMapFromDps: tuyaMapFromDps,
+      onvifMd5: onvifMd5, onvifDigestChallenge: onvifDigestChallenge, onvifDigestAuthorization: onvifDigestAuthorization,
     },
     hue: { pair: hue.pair, lights: hue.lights },
     homeassistant: { entities: homeassistant.entities },

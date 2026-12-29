@@ -1617,6 +1617,56 @@ version handling, a remote V2 migration/RLS/realtime contract and independent ow
 attestation. Current artifacts do not contain sufficient legacy-claim proof, so claim remains
 disabled. No fleet-wide flawless claim is made here.
 
+## ONVIF JPEG GET HTTP Digest qualification (2026-12-29)
+
+- JPEG snapshot GET now supports one challenge-driven HTTP Digest retry in addition to the
+  existing Basic behavior. An initial 401 with one valid Digest challenge and a username causes
+  exactly one retry to the identical validated `safeUrl`, with method GET, a fresh
+  cryptographic 16-byte cnonce and `nc=00000001`. The second response goes directly to the
+  normal JPEG/status validator; a second 401 or redirect never causes another retry. SOAP
+  WS-Security and discovery are unchanged. SOAP Digest, RTSP, nonce caching/preemptive Digest,
+  `auth-int`, `-sess` and SHA-512-256 remain outside this slice.
+- `onvifMd5` is a pure-JS RFC 1321 implementation; SHA-256 uses the existing WebCrypto helper.
+  Tests cover the mandatory RFC MD5 vectors, deterministic random byte strings and padding
+  boundaries against Node `createHash("md5")`, plus independent MD5/SHA-256 HA1/HA2/response
+  calculations. A separate temp script also passed 268 MD5/default-algorithm/quoted-escape
+  checks. Challenge parsing covers Basic+Digest lists, quoted commas/escapes, spaced `name =
+value`, duplicate parameters, multiple Digest challenges, raw control characters, empty or
+  non-ASCII algorithms, realm/nonce/qop/opaque and charset/userhash validation.
+- The Digest URI is the exact `url.href` substring after `url.origin`, not a reconstruction from
+  `pathname + search`. HA2 and the emitted `uri` therefore preserve ordinary path+query and a
+  bare trailing `?`, matching the fetch wire path. Real loopback tests independently verify the
+  response with Node, including `/snapshot.jpg?` where both wire requests retain the delimiter.
+- **Compatibility limit:** this JPEG Digest slice intentionally supports only ASCII credentials,
+  challenge values and emitted header text. Non-ASCII username, password, realm, nonce, URI or
+  opaque is rejected with `digest-unsupported` before the Digest retry for default, ISO-8859-1
+  and explicit UTF-8 challenges. This fail-closed subset avoids silently guessing Latin-1 versus
+  UTF-8 or emitting transport-dependent Unicode header bytes; it is not a claim of full Unicode
+  support. ASCII with explicit UTF-8 remains covered.
+- Redirect handling is deliberately split. The initial Basic request keeps its pre-existing
+  redirect behavior, proven by a real loopback 302 followed by a valid JPEG. Only the Digest
+  retry receives `redirect: "manual"` / `disableRedirects: true` (and fetch `redirect:
+"manual"`), so its 302 cannot create a third wire request. Electron’s existing `node:http`
+  bridge does not follow redirects and required no change. Initial Basic redirect following is a
+  preserved compatibility behavior, not a new security boundary.
+- Independent review turns 2–4 were **NOT CLEAN** and identified parser fail-open cases,
+  charset/header wire ambiguity, redirect behavior and the bare-query mismatch; delivery was
+  withheld while each received a red regression and fix. Turn 5 reported **overall CLEAN**, with
+  no HIGH/MEDIUM finding. Final focused Digest tests passed **18/18**, all ONVIF tests including
+  old Basic/SOAP passed **29/29**, the full isolated suite passed **177 files / 3,229 tests in
+  41.10 s**, exit 0, and mobile Chromium E2E passed **13/13**. `node --check`, typecheck,
+  format, diff and explicit encoding/link audits passed.
+- Guarded verification exited 0: build **923/923 files / differenceCount 0**; root `public/`
+  **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`; smoke
+  **0 informational notes**. SHELL: **144 files / 3,131,822 bytes / 13,906 bytes headroom /
+  0 missing**, stamp `nexus-shell-181623838e35` on src/www and all native mirrors.
+
+Limits: these are mocked transports plus real loopback HTTP, not physical-camera certification.
+Real-camera Digest interoperability, native/custom-transport wire behavior and delayed-body
+timeout behavior remain external qualification items; equivalent bare-query wire tests for those
+transports are not claimed. Non-ASCII Digest credentials are intentionally unavailable after the
+initial Basic request. No fleet-wide flawless claim is made here.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
