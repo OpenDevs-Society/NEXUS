@@ -1524,6 +1524,50 @@ fail-closed behavior. The separate reverse `<owner>_<key>` name-parse ownership 
 requires userId-bound proof or schema migration. localStorage cross-process atomic
 compare-and-delete remains a platform residual. No fleet-wide flawless claim is made by this slice.
 
+## Strict-V1 reverse-parse ownership quarantine (2026-12-29)
+
+- A physical V1 key such as `a@b.co_nexusnotif_quietEnabled` can be parsed both as owner
+  `a@b.co` plus `nexusNotif_quietEnabled` and as owner `a@b.co_nexusnotif` plus
+  `quietEnabled`. The new `ownerKeyParseCount` / `ambiguousPhysicalStateKey` guards reject
+  every multi-parse generic-state key instead of choosing an owner by name. The guards cover
+  strict snapshot/export, backup import, account cleanup, owner spelling/migration, sync remote
+  rows and local image writes/removals, and realtime apply/remove. Session, device and push
+  records excluded from generic state retain their existing handling.
+- Strict direct snapshots return `null` and non-strict export skips an ambiguous key. The six
+  `syncState` snapshot/image reads use the explicit `"sync"` mode: a reverse-parse violation
+  rejects with `code: "state_quarantined"`, preserves the local value, and produces no MFA
+  pending state, assured-token change, remote POST or remote DELETE. This closed the review's
+  M1 legitimate-underscore-owner login-lockout regression without reporting dishonest success.
+  The older logical-underscore attack path still returns `null`, calls `authBarrier(true)` and
+  throws `mfa_required`; its behavior was not weakened. Storage failures still follow that old
+  null/barrier path rather than being mislabeled as quarantine.
+- Four regressions were proven red before the guards: local strict/export/import/cleanup claim,
+  remote-row application, realtime UPDATE/DELETE mutation, and the M1 availability regression.
+  The first M1 fix attempt also remained red because the broad snapshot catch converted the new
+  error to `null`; a code-specific rethrow fixed that proven defect. Focused reverse-owner tests
+  then passed **4/4**, and the complete cloud-sync file passed **232/232** after `sync-www` and
+  `sync:native`; native prune removed exactly **923** generated marketing files per shell.
+- Independent review turn 2 found HIGH CLEAN but MEDIUM M1, so the slice was not delivered.
+  After the fix, independent turn 3 reported **overall CLEAN**, with no HIGH/MEDIUM finding,
+  M1 explicitly closed, all six sync image calls checked, mid-sync rejection honest, and the old
+  logical-underscore barrier preserved. The full isolated suite passed **177 files / 3,204 tests
+  in 119.16 s**, exit 0; mobile Chromium E2E passed **13/13**. `node --check`,
+  `pnpm typecheck`, `pnpm format:check`, explicit changed-file encoding/link audit and
+  `git --no-pager diff --check` passed.
+- Guarded verification exited 0: build **923/923 files / differenceCount 0**; root `public/`
+  **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`; smoke
+  **0 informational notes**. SHELL: **144 files / 3,117,290 bytes / 28,438 bytes headroom /
+  0 missing**, stamp `nexus-shell-191a946ad084`.
+
+Limits: this is a security-first strict-V1 quarantine, not completion of the owner-schema
+migration. Legitimate legacy keys with multiple possible owner parses intentionally remain
+unavailable to generic sync until a UID-bound V2 schema and evidence-gated legacy claim are
+implemented; persistent quarantine can retry silently on the existing auto-sync schedule.
+Remote `user_id`, socket uid, backup possession or first-read/login order is not treated as
+independent ownership proof. These are mocked storage/HTTP/WebSocket regressions, not hosted
+Supabase/RLS or real cross-device qualification. localStorage cross-process atomic
+compare-and-delete remains a platform residual. No fleet-wide flawless claim is made here.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

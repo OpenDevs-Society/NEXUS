@@ -115,7 +115,7 @@
         if (!full) continue;
         var remainder = ownerKeyRemainder(full, active);
         if (remainder === null) continue;
-        if (!remainder || remainder.indexOf("_") !== -1) return -1;
+        if (ownerKeyParseCount(full) !== 1 || !remainder || remainder.indexOf("_") !== -1) return -1;
         var exactSource = full.slice(0, from.length) === from;
         var exactTarget = full.slice(0, to.length) === to;
         // Aktif ve canonical yazım dışındaki üçüncü varyantı sessizce yok sayma.
@@ -2111,6 +2111,13 @@
     return typeof key !== "string" || !key || key.indexOf("_") !== -1;
   }
 
+  function stateQuarantineError(key) {
+    var error = new Error("Belirsiz yerel durum anahtarı sahip göçü gerektiriyor: " + key);
+    error.code = "state_quarantined";
+    error.key = key;
+    return error;
+  }
+
   function snapshotState(user, strict) {
     var prefix = user + "_";
     var foldedPrefix = prefix.toLowerCase();
@@ -2128,6 +2135,13 @@
           continue;
         }
         if (STATE_EXCLUDE[key]) continue;
+        // Reverse parse: owner içindeki `_` da ikinci bir sahip adayı üretir.
+        // Excluded session/device/push kayıtları bu generic-state karantinasına girmez.
+        if (ownerKeyParseCount(full) !== 1) {
+          if (strict === "sync") throw stateQuarantineError(key);
+          if (strict) return null;
+          continue;
+        }
         if (key.length > 120) {
           if (strict) return null;
           continue;
@@ -2141,6 +2155,7 @@
       }
       return out;
     } catch (e) {
+      if (e && e.code === "state_quarantined") throw e;
       return strict ? null : out;
     }
   }
@@ -2151,6 +2166,22 @@
   // sahneleri/ayarları silerdi. Oturum belirteci sunucudan gelmiş ve yeni adresi
   // doğrulamıştır; başka hesabın öneki bu yüzden asla taşınmaz. Eski oturum kaydı
   // da düşer: okuma her seferinde eski belirteci bulup yeniden tazelemesin.
+  // V1 "<owner>_<key>" fiziksel anahtarının kaç geçerli owner/remainder ayrımı var?
+  // Birden fazlaysa aktif remainder underscore içermese bile sahip kanıtı yoktur.
+  function ownerKeyParseCount(key) {
+    var value = String(key || "");
+    var count = 0;
+    for (var i = 1; i < value.length - 1; i++) {
+      if (value.charAt(i) === "_") count++;
+    }
+    return count;
+  }
+
+  function ambiguousPhysicalStateKey(owner, key) {
+    if (typeof owner !== "string" || !owner || typeof key !== "string" || !key) return true;
+    return ownerKeyParseCount(owner + "_" + key) !== 1;
+  }
+
   function ownerKeyRemainder(key, owner) {
     var prefix = String(owner || "") + "_";
     if (!owner || key.length < prefix.length) return null;
@@ -2189,12 +2220,12 @@
         var sourceRemainder = ownerKeyRemainder(key, oldOwner);
         if (sourceRemainder !== null) {
           // `<email>_<key>` şemasında kalan `_` daha uzun bir owner address olabilir.
-          if (!sourceRemainder || sourceRemainder.indexOf("_") !== -1) return null;
+          if (ownerKeyParseCount(key) !== 1 || !sourceRemainder || sourceRemainder.indexOf("_") !== -1) return null;
           ownerMigrationGroup(sourceGroups, sourceRemainder, true).records.push({ key: key, value: null });
         }
         var targetRemainder = ownerKeyRemainder(key, newOwner);
         if (targetRemainder !== null) {
-          if (!targetRemainder || targetRemainder.indexOf("_") !== -1) return null;
+          if (ownerKeyParseCount(key) !== 1 || !targetRemainder || targetRemainder.indexOf("_") !== -1) return null;
           ownerMigrationGroup(targetGroups, targetRemainder, true).records.push({ key: key, value: null });
         }
       }
@@ -2489,7 +2520,7 @@
       var headers = { Authorization: "Bearer " + current.accessToken };
       return api("/rest/v1/nexus_user_state?select=key,value,updated_at&user_id=eq." + encodeURIComponent(current.userId) + "&limit=5000", { headers: headers }).then(function (rows) {
         if (!sessionContinuationValid(initialSession) || mfaBlocking()) throw mfaError("mfa_required");
-        var local = snapshotState(user, true);
+        var local = snapshotState(user, "sync");
         if (!local) {
           authBarrier(true);
           throw mfaError("mfa_required");
@@ -2497,16 +2528,17 @@
         var prefix = user + "_";
         var mutationFingerprint = stateImageFingerprint(local);
         function assertMutationImage() {
-          var latest = snapshotState(user, true);
+          var latest = snapshotState(user, "sync");
           if (!latest || stateImageFingerprint(latest) !== mutationFingerprint) {
             authBarrier(true);
             throw mfaError("mfa_required");
           }
         }
         function writeLocalImage(key, value) {
+          if (ambiguousPhysicalStateKey(user, key)) { authBarrier(true); throw mfaError("mfa_required"); }
           assertMutationImage();
           localStorage.setItem(prefix + key, value);
-          var latest = snapshotState(user, true);
+          var latest = snapshotState(user, "sync");
           if (!latest || latest[key] !== value) {
             authBarrier(true);
             throw mfaError("mfa_required");
@@ -2514,9 +2546,10 @@
           mutationFingerprint = stateImageFingerprint(latest);
         }
         function removeLocalImage(key) {
+          if (ambiguousPhysicalStateKey(user, key)) { authBarrier(true); throw mfaError("mfa_required"); }
           assertMutationImage();
           localStorage.removeItem(prefix + key);
-          var latest = snapshotState(user, true);
+          var latest = snapshotState(user, "sync");
           if (!latest || latest[key] !== undefined) {
             authBarrier(true);
             throw mfaError("mfa_required");
@@ -2531,8 +2564,10 @@
         (rows || []).forEach(function (r) {
           // Belirsiz sahip şeması üretebilecek uzak anahtarı image/meta/DELETE planına alma.
           if (!r || ambiguousStateKey(r.key)) return;
-          if (!STATE_EXCLUDE[r.key]) remote[r.key] = r;
-          else excludedRemote[r.key] = true;
+          if (STATE_EXCLUDE[r.key]) { excludedRemote[r.key] = true; return; }
+          // Uzak uid satırı, belirsiz V1 fiziksel anahtarının yerel sahip kanıtı değildir.
+          if (ambiguousPhysicalStateKey(user, r.key)) return;
+          remote[r.key] = r;
         });
         var nowIso = new Date().toISOString();
         var upserts = [];
@@ -2584,7 +2619,7 @@
 
         // Local mutation'lar bittikten sonra remote işlerin bağlı olduğu exact image'i
         // dondur. Snapshot'tan DELETE/POST'a kadar oluşan her varyant fail-closed olur.
-        var syncImage = snapshotState(user, true);
+        var syncImage = snapshotState(user, "sync");
         var syncImageFingerprint = stateImageFingerprint(syncImage);
         if (!syncImage || syncImageFingerprint === null || syncImageFingerprint !== mutationFingerprint) {
           // Guarded local write yoksa bile meta okuması sırasında eklenen bir key
@@ -2593,7 +2628,7 @@
           throw mfaError("mfa_required");
         }
         function assertSyncImage() {
-          var latest = snapshotState(user, true);
+          var latest = snapshotState(user, "sync");
           if (!latest || stateImageFingerprint(latest) !== syncImageFingerprint) {
             authBarrier(true);
             throw mfaError("mfa_required");
@@ -2751,7 +2786,8 @@
 
   function remoteStateOwner(row, creationUid) {
     var owner = remoteRealtimeUser(row, creationUid);
-    if (!owner || ambiguousStateKey(row.key) || STATE_EXCLUDE[row.key]) return null;
+    if (!owner || ambiguousStateKey(row.key) || STATE_EXCLUDE[row.key] ||
+      ambiguousPhysicalStateKey(owner.user, row.key)) return null;
     return owner;
   }
 
@@ -3904,7 +3940,7 @@
           // `<email>_<key>` şemasında daha uzun bir hesap adresi de aynı prefix ile
           // başlar. Kalan bölümde `_` varsa sahip belirsizdir: başka hesabın verisini
           // silmek yerine dokunma ve cleanup'ı dürüstçe başarısız say.
-          if (!remainder || remainder.indexOf("_") !== -1) {
+          if (ownerKeyParseCount(full) !== 1 || !remainder || remainder.indexOf("_") !== -1) {
             ok = false;
             break;
           }
@@ -4027,7 +4063,7 @@
     var IMPORT_SKIP = { nexusUserEmail: 1, nexusEngineBeat: 1, nexusCloudSessionOwner: 1 };
     Object.keys(data.keys).forEach(function (k) {
       var v = data.keys[k];
-      if (ambiguousStateKey(k) || k.length > 120 || STATE_EXCLUDE[k] || IMPORT_SKIP[k] || typeof v !== "string" || v.length > MAX_VALUE) return;
+      if (ambiguousStateKey(k) || ambiguousPhysicalStateKey(user, k) || k.length > 120 || STATE_EXCLUDE[k] || IMPORT_SKIP[k] || typeof v !== "string" || v.length > MAX_VALUE) return;
       try {
         localStorage.setItem(user + "_" + k, v);
         keys++;

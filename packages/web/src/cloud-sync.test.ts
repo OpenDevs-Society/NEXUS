@@ -3455,6 +3455,44 @@ describe("Supabase kimlik doğrulama akışı", () => {
       expect(env.storage.getItem(full)).toBe("OTHER-ACCOUNT");
     });
 
+    it("reverse owner parse cannot claim, export, import or clean a multi-parse legacy key", () => {
+      const owner = "a@b.co_nexusnotif";
+      const full = "a@b.co_nexusnotif_quietEnabled";
+      const importFull = "a@b.co_nexusnotif_quietStart";
+      const env = load({ config: null, user: owner });
+      env.storage.setItem(full, "OTHER-ACCOUNT");
+      env.win.nexusLocalPassword = { remove: vi.fn(() => true) };
+
+      const strict = env.cloud._internal.snapshotState(owner, true);
+      const exported = env.cloud.exportBackup();
+      const imported = env.cloud.importBackup({
+        app: "nexus-backup",
+        version: 1,
+        keys: { quietStart: "IMPORT-ATTACK" },
+        devices: [],
+      });
+      const afterImport = env.storage.getItem(importFull);
+      const ok = env.cloud.clearLocalAccountData({ email: owner, userId: "u-long" });
+
+      expect({
+        strict,
+        exportedQuietKey: Object.prototype.hasOwnProperty.call(exported.keys, "quietEnabled"),
+        importedKeys: imported.keys,
+        afterImport,
+        ok,
+        remaining: env.storage.getItem(full),
+        remainingImport: env.storage.getItem(importFull),
+      }).toEqual({
+        strict: null,
+        exportedQuietKey: false,
+        importedKeys: 0,
+        afterImport: null,
+        ok: false,
+        remaining: "OTHER-ACCOUNT",
+        remainingImport: null,
+      });
+    });
+
     it("refresh revocation treats a case-only owner change as the same cloud user", async () => {
       const refreshStarted = deferred();
       const releaseRefresh = deferred();
@@ -4356,6 +4394,41 @@ describe("hesap durumu senkronu (profil, ayarlar, sahneler ...)", () => {
     await expect(cloud.syncState()).rejects.toMatchObject({ code: "mfa_required" });
     expect(storage.getItem("nexusMfaPending")).toBe("1");
     expect(storage.getItem("a@b.co_nexusNotif_quietEnabled")).toBe("true");
+    expect(backend.stateCalls("POST")).toHaveLength(0);
+    expect(backend.stateCalls("DELETE")).toHaveLength(0);
+  });
+
+  it("reverse owner parse remote row cannot create local state or remote writes", async () => {
+    const owner = "a@b.co_nexusnotif";
+    const full = "a@b.co_nexusnotif_quietEnabled";
+    const backend = fakeBackend();
+    backend.db.set("quietEnabled", { value: "REMOTE-ATTACK", updated_at: "2026-12-29T00:00:00Z" });
+    const env = load({ config: CONFIG, user: owner, handler: backend.handler });
+    await env.cloud.signIn(owner, "parola-123");
+
+    const result = await env.cloud.syncState();
+
+    expect(result.pulled).toBe(0);
+    expect(env.storage.getItem(full)).toBeNull();
+    expect(backend.stateCalls("POST")).toHaveLength(0);
+    expect(backend.stateCalls("DELETE")).toHaveLength(0);
+    expect(env.storage.getItem("nexusMfaPending")).toBeNull();
+  });
+
+  it("reverse owner local quarantine state_quarantined der ama MFA lockout ve remote yazma üretmez", async () => {
+    const owner = "a@b.co_nexusnotif";
+    const full = "a@b.co_nexusnotif_quietEnabled";
+    const backend = fakeBackend();
+    const env = load({ config: CONFIG, user: owner, handler: backend.handler });
+    await env.cloud.signIn(owner, "parola-123");
+    env.storage.setItem(full, "LOCAL-KEEP");
+    const assured = env.storage.getItem("nexusMfaAssuredToken");
+
+    await expect(env.cloud.syncState()).rejects.toMatchObject({ code: "state_quarantined" });
+
+    expect(env.storage.getItem(full)).toBe("LOCAL-KEEP");
+    expect(env.storage.getItem("nexusMfaPending")).toBeNull();
+    expect(env.storage.getItem("nexusMfaAssuredToken")).toBe(assured);
     expect(backend.stateCalls("POST")).toHaveLength(0);
     expect(backend.stateCalls("DELETE")).toHaveLength(0);
   });
@@ -5860,6 +5933,42 @@ async function withRealtime(
   return { ...loaded, sock, sockets };
 }
 
+async function withOwnerRealtime(
+  owner: string,
+  uid: string,
+  seed?: (storage: ReturnType<typeof makeStorage>) => void,
+) {
+  const sockets: FakeSocket[] = [];
+  const loaded = load({
+    config: RT_CONFIG,
+    user: owner,
+    handler: (call: Call) => {
+      if (call.url.includes("/auth/v1/token")) {
+        return {
+          access_token: `at-${uid}`,
+          refresh_token: `rt-${uid}`,
+          expires_in: 3600,
+          user: { id: uid, email: owner },
+        };
+      }
+      return { body: [] };
+    },
+    WebSocket: class extends FakeSocket {
+      constructor(url: string) {
+        super(url);
+        sockets.push(this);
+      }
+    },
+  });
+  await loaded.cloud.signIn(owner, "sifre123");
+  if (seed) seed(loaded.storage);
+  loaded.cloud.startRealtime();
+  await new Promise((r) => setTimeout(r, 0));
+  const sock = sockets[sockets.length - 1];
+  if (sock) sock.open();
+  return { ...loaded, sock, sockets };
+}
+
 async function withSwitchableRealtime() {
   const sockets: FakeSocket[] = [];
   const handler = (call: Call) => {
@@ -6109,6 +6218,40 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
     const meta = JSON.parse(storage.getItem("nexusCloudMeta:u-rt") || "{}");
     expect(meta).not.toHaveProperty("nexusNotif_quietEnabled");
     expect(meta).toHaveProperty("nexusInstantNotif:quietEnabled");
+  });
+
+  it("reverse owner parse realtime UPDATE ve DELETE yerel kanıtı değiştiremez", async () => {
+    const owner = "a@b.co_nexusnotif";
+    const full = "a@b.co_nexusnotif_quietEnabled";
+    const { storage, sock } = await withOwnerRealtime(owner, "u-long", (s) => {
+      s.setItem(full, "LOCAL-KEEP");
+      s.setItem(
+        "nexusCloudMeta:u-long",
+        JSON.stringify({ quietEnabled: { h: "keep", t: "2026-12-28T00:00:00Z" } }),
+      );
+    });
+    const metaBefore = storage.getItem("nexusCloudMeta:u-long");
+
+    sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
+      record: {
+        user_id: "u-long",
+        key: "quietEnabled",
+        value: "REMOTE-ATTACK",
+        updated_at: "2026-12-29T00:00:00Z",
+      },
+    });
+    const afterUpdate = storage.getItem(full);
+    sock.emit("nexus_user_state", {
+      event_type: "DELETE",
+      old_record: { user_id: "u-long", key: "quietEnabled", value: "LOCAL-KEEP" },
+    });
+
+    expect({
+      afterUpdate,
+      afterDelete: storage.getItem(full),
+      meta: storage.getItem("nexusCloudMeta:u-long"),
+    }).toEqual({ afterUpdate: "LOCAL-KEEP", afterDelete: "LOCAL-KEEP", meta: metaBefore });
   });
 
   it("oturum ve cihaz anahtarı durum tablosundan ASLA üzerine yazılmaz", async () => {
