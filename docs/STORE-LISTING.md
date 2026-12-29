@@ -88,7 +88,7 @@ ACCOUNT AND PRIVACY
 You need a free NEXUS account to use the app. Device passwords and tokens are stored encrypted with Windows data protection on your PC and are not uploaded. See the privacy policy for what your account stores.
 
 FREE AND PAID
-Local device control is free, with no device limit, and includes daily NEXUS AI credits. NEXUS AI and account sync need an internet connection. An optional NEXUS+ subscription adds more AI credits and cloud connections; it is sold on our website through a third-party payment provider, not through Microsoft Store. Current prices are on the website.
+Local device control is free, with no device limit, and includes daily NEXUS AI credits. NEXUS AI and account sync need an internet connection. NEXUS AI replies are written by generative AI, and you can report any reply from inside the app. An optional NEXUS+ subscription adds more AI credits and cloud connections; it is sold on our website through a third-party payment provider, not through Microsoft Store. Current prices are on the website.
 ```
 
 ### Product features (max 20, 200 characters each)
@@ -170,7 +170,7 @@ HESAP VE GİZLİLİK
 Uygulamayı kullanmak için ücretsiz bir NEXUS hesabı gerekir. Cihaz şifreleri ve anahtarları bilgisayarınızda Windows veri korumasıyla şifreli saklanır ve yüklenmez. Hesabınızda nelerin tutulduğunu gizlilik politikasında görebilirsiniz.
 
 ÜCRETSİZ VE ÜCRETLİ
-Yerel cihaz kontrolü ücretsizdir, cihaz sınırı yoktur ve günlük NEXUS AI kredisi içerir. NEXUS AI ve hesap eşitlemesi internet ister. İsteğe bağlı NEXUS+ aboneliği daha fazla AI kredisi ve bulut bağlantıları ekler; Microsoft Store üzerinden değil, web sitemizde üçüncü taraf bir ödeme sağlayıcısı aracılığıyla satılır. Güncel fiyatlar web sitesindedir.
+Yerel cihaz kontrolü ücretsizdir, cihaz sınırı yoktur ve günlük NEXUS AI kredisi içerir. NEXUS AI ve hesap eşitlemesi internet ister. NEXUS AI yanıtlarını üretken yapay zekâ yazar; herhangi bir yanıtı uygulamanın içinden bildirebilirsiniz. İsteğe bağlı NEXUS+ aboneliği daha fazla AI kredisi ve bulut bağlantıları ekler; Microsoft Store üzerinden değil, web sitemizde üçüncü taraf bir ödeme sağlayıcısı aracılığıyla satılır. Güncel fiyatlar web sitesindedir.
 ```
 
 ### Ürün özellikleri (en fazla 20 madde, her biri 200 karakter)
