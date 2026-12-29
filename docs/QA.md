@@ -1657,11 +1657,11 @@ disabled. No fleet-wide flawless claim is made here.
   explicit three-file encoding/link audits and five-way mirror SHA-256 equality passed. Independent
   turn-5 review reported **overall CLEAN**, with no HIGH/MEDIUM finding; test artifacts were reported
   evidence because the reviewer's execution tools were denied.
-- Review LOW residuals are recorded rather than hidden: the new projector uses `async`/`await`, so
-  `cloud-sync.js` now requires ES2017 parsing (old ES6-only engines are not claimed); the projector
-  verifies under repository-default limits and must receive limit propagation if limits later become
-  a security boundary; default UID/physical-key caps and attestation-count limits remain unwired
-  product decisions; and V1/V2 length-semantics divergence must be resolved before dual-read.
+- Review LOW residuals at this slice were recorded rather than hidden: the new projector uses
+  `async`/`await`, so `cloud-sync.js` now requires ES2017 parsing (old ES6-only engines are not
+  claimed); **the projector's repository-default-limit residual is superseded by A1 below**;
+  default UID/physical-key caps and attestation-count limits remain unwired product decisions; and
+  V1/V2 length-semantics divergence must be resolved before dual-read.
 - Guarded build and final verification exited 0: build **923/923 files / differenceCount 0**; root
   `public/` **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`;
   smoke **0 informational notes**. SHELL remains **144 files / 3,132,194 bytes / 13,534 bytes
@@ -1830,14 +1830,14 @@ initial Basic request. No fleet-wide flawless claim is made here.
 
 ## Owner-schema A0 atomic-cutover manifest — repo-local only (2026-12-29)
 
-- A0 adds `docs/OWNER-SCHEMA-CUTOVER.md` and
-  `packages/web/src/owner-schema-cutover-plan.test.ts`; it changes no `src/app`, `www`, live SQL,
-  or delete-account function file. The manifest pins base head
-  `8d95096bd2b13c9ab589229495bd935f4ebcb463`, 26 touch-point entries with eight required fields,
-  19 rollout/rollback steps, and SHA-256 baselines for both migrations, both delete-account files,
-  `app-version.js`, and both cloud-sync mirrors. Missing entries/fields/steps, invalid statuses,
-  hash mismatches, live V2 enablement references, authenticated V2 DML grants, and V1 policy/grant
-  changes fail closed.
+- At A0 delivery (base `8d95096bd2b13c9ab589229495bd935f4ebcb463`), A0 added
+  `docs/OWNER-SCHEMA-CUTOVER.md` and `packages/web/src/owner-schema-cutover-plan.test.ts` and
+  changed no `src/app`, `www`, live SQL, or delete-account function file. The A0 manifest pinned
+  that base, 26 touch-point entries with eight required fields, 19 rollout/rollback steps, and
+  SHA-256 baselines for both migrations, both delete-account files, `app-version.js`, and both
+  cloud-sync mirrors. Missing entries/fields/steps, invalid statuses, hash mismatches, live V2
+  enablement references, authenticated V2 DML grants, and V1 policy/grant changes fail closed.
+  A1 later updated the current base and cloud-sync hashes as documented below; this is A0 history.
 - The conformance tests exercise the real production helpers through a minimal cloud-sync loader:
   a V1-only old client still reads `user@example.com_nexusTheme`; ambiguous reverse parse throws
   `state_quarantined` without changing the stored value; identical values with two independently
@@ -1881,6 +1881,68 @@ the client gate stays unwired. Inventory coverage is not exhaustive proof: about
 pages, language dictionaries only by structure spot-check, and inline/root/www copies were outside
 the original scope. Unclassified direct access blocks cutover; a machine audit is required before
 B. No hosted qualification, live cutover, or fleet-wide flawless claim is made here.
+
+## Owner-schema A1 unwired projector limit propagation — live cutover/claim disabled (2026-12-29)
+
+- Base is `b36d1daadb42894b1427bc2e4c392d49a80c3668`. The only production delta is
+  `projectStateV2CommittedReceipt(input, digest, limits)`: the existing shallow input/image guard
+  still returns `invalid_input` first, an explicit `stateV2ReadLimits` guard returns
+  `invalid_limits` second, and the original profile is forwarded as the final argument to
+  `verifyStateV2Tombstone`. Canonical tuple, receipt shape, `_internal` export, plan/parse/verify
+  logic, claim/gate helpers, and every live router/writer/reader/realtime/backup/cleanup path are
+  unchanged. Required www/native sync exited 0 and pruning removed exactly **923** generated
+  marketing files for Android and **923** for iOS. All five cloud-sync mirrors (src, www, desktop,
+  Android, iOS) have SHA-256
+  `f680ed3477373f69d290524b26254984d6fff1bd6ff1fcbf414a00d34f87a083`. Native mirrors are
+  gitignored and are not falsely claimed as CI-tracked baseline files; tracked src/www rows are
+  mandatory and the local five-mirror hash/no-live-call audit covers the native copies.
+- Two-argument, explicit-`undefined`, and explicit repository-default calls produce identical
+  canonical input and receipts. An exact six-cap ASCII profile succeeds; tightening UID, logical
+  key, value, source key, physical key, or journal key by one independently returns the expected
+  `key_too_large`/`value_too_large` with zero digest calls. Null, array, unknown, negative,
+  fractional, `NaN`, and infinite profiles fail closed. Precedence pins shallow `invalid_input`
+  before `invalid_limits`, and `invalid_limits` before malformed-operation or digest errors.
+  Handcrafted otherwise-consistent 121-code-point-key and 600001-code-point-value fixtures prove
+  that attempts to loosen the repository maxima to 1000/700000 still fail. UID/physical overflow
+  performs zero `TextEncoder` constructions; invalid-profile/journal overflow performs zero
+  `JSON.stringify` calls; every rejection performs zero digest calls.
+- Initial A1 red evidence was **0 passed / 3 failed / 257 pending** because the old projector
+  ignored the third argument; focused green passed **3/3**. Mutation evidence then failed as
+  intended: removing forwarding produced **1 passed / 2 failed**, removing the explicit guard
+  produced **2 passed / 1 failed**, and removing both repository clamps produced **2 passed / 1
+  failed** with both over-repository cases aggregated. The verified production hash was restored
+  after every mutation. Final focused cloud-sync plus A0 conformance passed **267/267**
+  (`C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-v2-a1-focused-tripwire-matrix-green.json`).
+- The A0 manifest now records A0 history versus the narrow A1 delta, base/head
+  `b36d1daa…`, `A1-READY` only for `PROJECTOR-LIMITS`, and recomputed tracked hashes. Its mirror
+  tripwire allows only the fully anchored projector definition and `_internal` exposure lines,
+  with exact identifier occurrence counts and an eight-mutation matrix. Turn 13 reported **CLEAN**
+  with one aliased-reference LOW; its red regression was **6/1**. Turn 14 found a same-line
+  definition-suffix LOW; the expanded matrix was red **6/1** with exactly `mutation-0` and
+  `mutation-1` missed. Turn 15 reported **overall CLEAN with no HIGH/MEDIUM/LOW finding**, independently
+  recomputed all mirror/baseline hashes, and mechanically rechecked projector behavior and every
+  mutation. Reviewer execution tools were denied, so vitest/typecheck/format results are reported
+  artifacts; validator, hash, projector, and mutation checks were independently reproduced.
+- The direct isolated full suite exited **0** with **179 files / 3,266 tests in 92.22 s**
+  (`C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-v2-a1-full-suite-direct.log`). Mobile
+  Chromium E2E passed **13/13**, exit 0
+  (`C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-v2-a1-mobile-e2e.log`). Typecheck, format,
+  node syntax, diff, explicit encoding/link audits, and five-way mirror equality passed.
+- Pre-QA guarded build and final verification exited 0: build **923/923 files / differenceCount 0**;
+  root `public/` **61/61 / differenceCount 0** after build and smoke; all eight protected hashes
+  `True`; smoke **0 informational notes**. SHELL remains **144 files / 3,132,194 bytes / 13,534
+  bytes headroom / 0 missing**, stamp `nexus-shell-0dabaa9e4fd4` on src/www and all native mirrors.
+  Evidence logs are `C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-v2-a1-guarded-build-pre-qa.log`
+  and `C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-v2-a1-final-verify-pre-qa.log`.
+
+Limits: the projector remains pure, optional-profile, and `_internal`-only with zero live callers.
+The canonical receipt does **not** bind which profile was used; every future live plan/copy/
+tombstone/projector call must receive the same required profile before cutover. No universal UID,
+physical-key, attestation-count, or evidence-byte cap was invented. ES2017 parsing, V1 UTF-16 versus
+V2 code-point semantics, exact recovery images, and hosted/owner recovery policy remain open. B
+atomic all-writer cutover requires separate explicit user approval; C disposable hosted Supabase
+qualification and owner policy decisions remain open. No hosted qualification, live cutover, or
+fleet-wide flawless claim is made here.
 
 ## Requires a human (cannot be faked — house rule number 1)
 

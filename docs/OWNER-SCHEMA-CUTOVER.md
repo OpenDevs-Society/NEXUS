@@ -1,15 +1,18 @@
-# NEXUS owner-schema atomic cutover manifest (A0 plan — not enabled)
+# NEXUS owner-schema atomic cutover manifest (A0/A1 repo-local — not enabled)
 
-Base-Head: 8d95096bd2b13c9ab589229495bd935f4ebcb463
+Base-Head: b36d1daadb42894b1427bc2e4c392d49a80c3668
 
-Bu belge yalnızca repo-local A0 planı ve conformance test girdiğidir. Live router, V2
-okuma/yazma/silme/abone olma, authenticated V2 DML grant, V1 read-only policy, legacy claim,
-client-gate enforcement veya Supabase deploy içermez. User choices: separate V2 namespace,
+A0 history: base `8d95096bd2b13c9ab589229495bd935f4ebcb463`; A0 yalnızca manifest, conformance
+testi ve QA notu ekledi. A1 current delta: yalnız unwired projector limit-profile propagation ve
+mirror/test/doc değişiklikleri. Bu belge repo-local plan ve conformance test girdiğidir. Live
+router, V2 okuma/yazma/silme/abone olma, authenticated V2 DML grant, V1 read-only policy, legacy
+claim, client-gate enforcement veya Supabase deploy içermez. User choices: separate V2 namespace,
 legacy claim disabled, client gate unwired.
 
 ## Status and authorization boundary
 
 - **A0-READY:** Repo-local doküman/test/pure helper hazırlığı; live davranış değiştirmez.
+- **A1-READY:** Reviewed repo-local pure helper delta'sı hazır; unwired kalır ve live cutover enablement değildir.
 - **B-DEFERRED:** Live davranış veya deployment değiştirir; yeni açık user onayı gerekir.
 - **C-REQUIRED:** Owner policy veya disposable hosted staging kanıtı gerekir; lokal mock ile
   kapatılamaz.
@@ -230,13 +233,13 @@ legacy claim disabled, client gate unwired.
 ### PROJECTOR-LIMITS
 
 - Entry: `projectStateV2CommittedReceipt` ve plan/parse/verify limit profile propagation.
-- Current: Unwired projector repository default limitlerle verify eder; limits parametresi yok.
+- Current: Unwired projector optional üçüncü `limits` argümanını tombstone verify'e iletir; omitted/undefined repository default'larını korur.
 - Classification: Pure post-commit projection probe.
-- Identity: Exact operation/images re-verification; digest ownership proof değil.
-- Behavior: Read/write/delete/realtime/backup/cleanup live çağrı yok; A1 aynı strict profile'ı plan/parse/verify/projector boyunca propagate edebilir; receipt deletion authorization değil.
-- Limits: Optional profile ve default-limit residual dokümante edilir; receipt raw data içermez.
-- Coexistence: Tighter-profile mutation testleri.
-- Status: A0-READY
+- Identity: Exact operation/images re-verification; digest ownership proof değil; canonical hash/receipt profile'i bağlamaz.
+- Behavior: Read/write/delete/realtime/backup/cleanup live çağrı yok; plan/parse/verify/projector aynı strict profile'ı kabul eder; receipt deletion authorization değil.
+- Limits: Tighten-only profile 120/600000 repository maksimlarını gevşetemez; universal UID/physical-key cap yok; future live caller aynı required profile'ı kullanmadan cutover yok.
+- Coexistence: Default/undefined compatibility, six exact-boundary, invalid-profile precedence, early-allocation/digest, mutation ve five-mirror hash/no-live-call audit'leri.
+- Status: A1-READY
 
 ### CLAIM
 
@@ -304,11 +307,13 @@ legacy claim disabled, client gate unwired.
 - Coexistence: Cross-user/anon/rollback/old-client staging testleri.
 - Status: C-REQUIRED
 
-## Current-tree baseline (A0)
+## Current-tree baseline (A1)
 
-A0 yalnızca bu dosyayı, testini ve QA notunu ekler. Aşağıdaki hash'ler live behavior'ın bu
-plan sırasında değişmediğini makinece kontrol eder. Future approved changes require manifest and
-baseline review; hash mismatch fails closed.
+A0 history yukarıdaki kendi base'inde yalnız manifest/test/QA ekledi. A1 current delta yalnız
+unwired projector signature/guard/limits forwarding ve synchronized mirror'lardır. Aşağıdaki
+tracked hash'ler reviewed A1 delta dışındaki live behavior değişimini makinece kontrol eder.
+Gitignored native mirror'lar CI baseline'ına değil, local five-mirror hash/no-live-call audit'e
+tabidir. Future approved changes require manifest and baseline review; hash mismatch fails closed.
 
 | File                                                             | SHA-256                                                            |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------ |
@@ -317,8 +322,8 @@ baseline review; hash mismatch fails closed.
 | `supabase/functions/delete-account/logic.ts`                     | `19ddf2eb678019b411990d38ee962f401c562a840d0de2d8c8338593246f943f` |
 | `supabase/functions/delete-account/index.ts`                     | `59f4ff15bca17f3e2d390abd391dc1e85776cb97a10ddf2bc06e0ac5270e161a` |
 | `src/app/app-version.js`                                         | `8ecb18cec39e141247cd59a12af881bb467398876dae83857d5456b4cc1785cf` |
-| `src/app/cloud-sync.js`                                          | `bcdaa6ae0d7273ccc743f99713c26320db9815621436120449c0f5743c01067f` |
-| `www/cloud-sync.js`                                              | `bcdaa6ae0d7273ccc743f99713c26320db9815621436120449c0f5743c01067f` |
+| `src/app/cloud-sync.js`                                          | `f680ed3477373f69d290524b26254984d6fff1bd6ff1fcbf414a00d34f87a083` |
+| `www/cloud-sync.js`                                              | `f680ed3477373f69d290524b26254984d6fff1bd6ff1fcbf414a00d34f87a083` |
 
 ## Release runbook (B-DEFERRED)
 
@@ -365,9 +370,11 @@ ve restore-before-policy ihlalleri reddedilir.
   taradı; HTML script order yalnız 10 temsilci sayfada, lang dictionary'ler yapı spot-check ile,
   inline script/root/www kopyaları ise orijinal kapsam dışında kaldı. Bu manifest exhaustive proof
   iddiası taşımaz. B onayından önce kalan direct access'lerin machine audit'i zorunludur.
-- A0 live `src/app/**`, live SQL veya delete-account deployment değiştirmez. V2 read/write/claim/
-  subscription, minimum version, trust root, automatic migration/claim, universal caps veya yeni
-  remote key format içermez. Wrapper-only/per-file cutover kabul edilmez.
+- A0 live `src/app/**`, live SQL veya delete-account deployment değiştirmedi. A1 yalnızca unwired
+  `_internal` projector limit guard/forwarding ve synchronized mirror'ları değiştirir; live router/
+  writer/reader/realtime/backup/import/cleanup çağrısı yok. V2 read/write/claim/subscription,
+  minimum version, trust root, automatic migration/claim, universal caps veya yeni remote key format
+  içermez. Wrapper-only/per-file cutover kabul edilmez.
 - Hosted RLS/grant/cascade/realtime/delete/rollback kanıtları bu belgedeki `HOSTED-QA` kaydı,
   runbook'lar ve `docs/QA.md` limitleri içinde C-required olarak açık kalır. Legacy claim ve client
   gate disabled kalır.

@@ -5811,9 +5811,14 @@ describe("oturum alan adları: sayfalar camelCase okur", () => {
     expect(CLOUD_SYNC).toContain("sameAccount(current, readSession())");
   });
 
-  it("paketlerin hepsi aynı cloud-sync kodunu taşır (üç platform tek kaynak)", () => {
+  it("paketlerin hepsi aynı cloud-sync kodunu taşır (tüm mirror'lar tek kaynak)", () => {
     const root = readFileSync(join(REPO_ROOT, "src", "app", "cloud-sync.js"), "utf8");
-    for (const copy of ["www", "desktop/app", "android/app/src/main/assets/public"]) {
+    for (const copy of [
+      "www",
+      "desktop/app",
+      "android/app/src/main/assets/public",
+      "ios/App/App/public",
+    ]) {
       const file = join(REPO_ROOT, copy, "cloud-sync.js");
       if (!existsSync(file)) continue;
       expect(readFileSync(file, "utf8")).toBe(root);
@@ -7354,6 +7359,261 @@ describe("V2 owner-schema pure helpers (live path kapalı)", () => {
         image(operation.journalKey, operation.journalValue),
       ),
     ).toEqual({ ok: false, code: "copy_unproven" });
+  });
+
+  it("post-commit projector limit profili default'u korur ve exact boundary'leri uygular", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const { operation, input } = projectionFixture(api);
+    const canonicalInputs: string[] = [];
+    const digest = (value: string) => {
+      canonicalInputs.push(value);
+      return sha256(value);
+    };
+    const defaultResult = await api.projectStateV2CommittedReceipt(input, digest);
+    const undefinedResult = await api.projectStateV2CommittedReceipt(input, digest, undefined);
+    const explicitDefaultResult = await api.projectStateV2CommittedReceipt(input, digest, {
+      maxLogicalKeyCodePoints: 120,
+      maxValueCodePoints: 600000,
+    });
+
+    expect(defaultResult).toMatchObject({ ok: true, code: "projection_ready" });
+    expect(undefinedResult).toEqual(defaultResult);
+    expect(explicitDefaultResult).toEqual(defaultResult);
+    expect(new Set(canonicalInputs).size).toBe(1);
+
+    const exactLimits = {
+      maxUidCodePoints: operation.uid.length,
+      maxLogicalKeyCodePoints: operation.key.length,
+      maxValueCodePoints: operation.sourceBefore.length,
+      maxSourceKeyLength: operation.sourceKey.length,
+      maxPhysicalKeyLength: operation.targetKey.length,
+      maxJournalKeyLength: operation.journalKey.length,
+    };
+    expect(await api.projectStateV2CommittedReceipt(input, digest, exactLimits)).toEqual(
+      defaultResult,
+    );
+    expect(canonicalInputs).toHaveLength(4);
+
+    const cases = [
+      ["maxUidCodePoints", "key_too_large"],
+      ["maxLogicalKeyCodePoints", "key_too_large"],
+      ["maxValueCodePoints", "value_too_large"],
+      ["maxSourceKeyLength", "key_too_large"],
+      ["maxPhysicalKeyLength", "key_too_large"],
+      ["maxJournalKeyLength", "key_too_large"],
+    ] as const;
+    for (const [name, code] of cases) {
+      let digestCalls = 0;
+      const result = await api.projectStateV2CommittedReceipt(
+        input,
+        () => {
+          digestCalls++;
+          return "a".repeat(64);
+        },
+        { ...exactLimits, [name]: exactLimits[name] - 1 },
+      );
+      expect(result, name).toEqual({ ok: false, code });
+      expect(digestCalls, name).toBe(0);
+    }
+  });
+
+  it("post-commit projector limit profili önceliği ve repository clampleri fail-closed", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const { operation, input } = projectionFixture(api);
+    const invalidProfiles: unknown[] = [
+      null,
+      [],
+      { unknownLimit: 1 },
+      { maxValueCodePoints: -1 },
+      { maxValueCodePoints: 1.5 },
+      { maxValueCodePoints: NaN },
+      { maxValueCodePoints: Infinity },
+    ];
+    for (const limits of invalidProfiles) {
+      let digestCalls = 0;
+      const result = await api.projectStateV2CommittedReceipt(
+        input,
+        () => {
+          digestCalls++;
+          return "a".repeat(64);
+        },
+        limits,
+      );
+      expect(result).toEqual({ ok: false, code: "invalid_limits" });
+      expect(digestCalls).toBe(0);
+    }
+
+    let precedenceDigestCalls = 0;
+    const precedenceDigest = () => {
+      precedenceDigestCalls++;
+      return "a".repeat(64);
+    };
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        { operation, copyProof: input.copyProof },
+        precedenceDigest,
+        { unknownLimit: 1 },
+      ),
+    ).toEqual({ ok: false, code: "invalid_input" });
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        { ...input, operation: { ...operation, sourceBefore: null } },
+        precedenceDigest,
+        { unknownLimit: 1 },
+      ),
+    ).toEqual({ ok: false, code: "invalid_limits" });
+    expect(await api.projectStateV2CommittedReceipt(input, null, { unknownLimit: 1 })).toEqual({
+      ok: false,
+      code: "invalid_limits",
+    });
+    expect(precedenceDigestCalls).toBe(0);
+
+    const hex = (value: string) =>
+      Array.from(new TextEncoder().encode(value), (byte) =>
+        byte.toString(16).padStart(2, "0"),
+      ).join("");
+    const rebuilt = (key: string, value: string) => {
+      const targetKey = `nexusStateV2:${hex(operation.uid)}:${hex(key)}`;
+      const journalKey = `nexusStateV2Journal:${targetKey.slice("nexusStateV2:".length)}`;
+      const nextOperation = {
+        ...operation,
+        key,
+        sourceBefore: value,
+        targetKey,
+        journalKey,
+        journalValue: JSON.stringify({
+          v: 2,
+          uid: operation.uid,
+          key,
+          sourceKey: operation.sourceKey,
+          targetKey,
+          sourceBefore: value,
+          targetBefore: operation.targetBefore,
+        }),
+      };
+      return {
+        operation: nextOperation,
+        copyProof: {
+          ...input.copyProof,
+          targetKey,
+          sourceBefore: value,
+          journalValue: nextOperation.journalValue,
+        },
+        sourceImage: image(operation.sourceKey, null),
+        targetImage: image(targetKey, value),
+        journalImage: image(journalKey, nextOperation.journalValue),
+      };
+    };
+    const overRepositoryCases = [
+      [
+        rebuilt("x".repeat(121), operation.sourceBefore),
+        { maxLogicalKeyCodePoints: 1000 },
+        "key_too_large",
+      ],
+      [
+        rebuilt(operation.key, "x".repeat(600001)),
+        { maxValueCodePoints: 700000 },
+        "value_too_large",
+      ],
+    ] as const;
+    const missedRepositoryClamps: Array<{
+      code: string;
+      result: unknown;
+      digestCalls: number;
+    }> = [];
+    for (const [fixture, limits, code] of overRepositoryCases) {
+      let digestCalls = 0;
+      const result = await api.projectStateV2CommittedReceipt(
+        fixture,
+        () => {
+          digestCalls++;
+          return "a".repeat(64);
+        },
+        limits,
+      );
+      if (result.ok !== false || result.code !== code || digestCalls !== 0) {
+        missedRepositoryClamps.push({ code, result, digestCalls });
+      }
+    }
+    expect(missedRepositoryClamps).toEqual([]);
+  });
+
+  it("post-commit projector limit reddi allocation ve digest öncesi durur", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const { operation, input } = projectionFixture(api);
+    const globals = globalThis as Record<string, unknown>;
+    const originalEncoder = globals.TextEncoder;
+    let encoderCalls = 0;
+    let encoderDigestCalls = 0;
+    let uidResult: unknown;
+    let physicalResult: unknown;
+    let encoderThrown: unknown;
+    const encoderDigest = () => {
+      encoderDigestCalls++;
+      return "a".repeat(64);
+    };
+
+    try {
+      globals.TextEncoder = class {
+        constructor() {
+          encoderCalls++;
+          throw new Error("unexpected TextEncoder allocation");
+        }
+      };
+      try {
+        uidResult = await api.projectStateV2CommittedReceipt(input, encoderDigest, {
+          maxUidCodePoints: operation.uid.length - 1,
+        });
+        physicalResult = await api.projectStateV2CommittedReceipt(input, encoderDigest, {
+          maxPhysicalKeyLength: operation.targetKey.length - 1,
+        });
+      } catch (error) {
+        encoderThrown = error;
+      }
+    } finally {
+      globals.TextEncoder = originalEncoder;
+    }
+
+    expect(encoderThrown).toBeUndefined();
+    expect(uidResult).toEqual({ ok: false, code: "key_too_large" });
+    expect(physicalResult).toEqual({ ok: false, code: "key_too_large" });
+    expect(encoderCalls).toBe(0);
+    expect(encoderDigestCalls).toBe(0);
+
+    const originalStringify = JSON.stringify;
+    let serializeCalls = 0;
+    let jsonDigestCalls = 0;
+    let invalidResult: unknown;
+    let journalResult: unknown;
+    let jsonThrown: unknown;
+    const jsonDigest = () => {
+      jsonDigestCalls++;
+      return "a".repeat(64);
+    };
+    try {
+      JSON.stringify = (() => {
+        serializeCalls++;
+        throw new Error("unexpected JSON serialization");
+      }) as typeof JSON.stringify;
+      try {
+        invalidResult = await api.projectStateV2CommittedReceipt(input, jsonDigest, {
+          unknownLimit: 1,
+        });
+        journalResult = await api.projectStateV2CommittedReceipt(input, jsonDigest, {
+          maxJournalKeyLength: operation.journalKey.length - 1,
+        });
+      } catch (error) {
+        jsonThrown = error;
+      }
+    } finally {
+      JSON.stringify = originalStringify;
+    }
+
+    expect(jsonThrown).toBeUndefined();
+    expect(invalidResult).toEqual({ ok: false, code: "invalid_limits" });
+    expect(journalResult).toEqual({ ok: false, code: "key_too_large" });
+    expect(serializeCalls).toBe(0);
+    expect(jsonDigestCalls).toBe(0);
   });
 
   it("post-commit projector verified tuple için yalnızca hash receipt üretir", async () => {

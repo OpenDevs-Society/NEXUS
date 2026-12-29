@@ -2461,19 +2461,21 @@
       typeof image.key === "string" && (image.value === null || typeof image.value === "string");
   }
 
-  async function projectStateV2CommittedReceipt(input, digest) {
+  async function projectStateV2CommittedReceipt(input, digest, limits) {
     if (!input || typeof input !== "object" || Array.isArray(input) ||
       !validStateV2ProjectionImage(input.sourceImage) ||
       !validStateV2ProjectionImage(input.targetImage) ||
       !validStateV2ProjectionImage(input.journalImage)) {
       return { ok: false, code: "invalid_input" };
     }
+    if (!stateV2ReadLimits(limits)) return { ok: false, code: "invalid_limits" };
     var verified = verifyStateV2Tombstone(
       input.operation,
       input.copyProof,
       input.sourceImage,
       input.targetImage,
-      input.journalImage
+      input.journalImage,
+      limits
     );
     if (!verified || verified.ok !== true || verified.code !== "tombstoned") {
       return { ok: false, code: verified && verified.code ? verified.code : "invalid_operation" };

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const MANIFEST_PATH = join(REPO_ROOT, "docs", "OWNER-SCHEMA-CUTOVER.md");
-const BASE_HEAD = "8d95096bd2b13c9ab589229495bd935f4ebcb463";
+const BASE_HEAD = "b36d1daadb42894b1427bc2e4c392d49a80c3668";
 const manifest = existsSync(MANIFEST_PATH) ? readFileSync(MANIFEST_PATH, "utf8") : "";
 const CLOUD_SOURCE = readFileSync(join(REPO_ROOT, "src", "app", "cloud-sync.js"), "utf8");
 
@@ -117,7 +117,9 @@ function validateManifest(markdown: string) {
       if (!body.includes(`- ${field}:`)) errors.push(`${id}:${field}`);
     }
     const status = /- Status: ([^\n]+)/.exec(body)?.[1].trim() ?? "";
-    if (!/^(A0-READY|B-DEFERRED|C-REQUIRED)$/.test(status)) errors.push(`${id}:Status`);
+    if (!/^(A0-READY|A1-READY|B-DEFERRED|C-REQUIRED)$/.test(status)) {
+      errors.push(`${id}:Status`);
+    }
   }
   for (const step of REQUIRED_RUNBOOK_STEPS) {
     if (!markdown.includes(`\`${step}\``)) errors.push(`runbook:${step}`);
@@ -141,6 +143,31 @@ function validateBaseline(markdown: string) {
       .update(readFileSync(join(REPO_ROOT, file)))
       .digest("hex");
     if (actual !== expected) errors.push(`hash:${file}`);
+  }
+  return errors;
+}
+
+function projectorReferenceErrors(source: string) {
+  const definition = /^async function projectStateV2CommittedReceipt\([^)]*\) \{$/;
+  const exposure = /^projectStateV2CommittedReceipt: projectStateV2CommittedReceipt,$/;
+  const lines = source
+    .split(/\r?\n/)
+    .filter((line) => line.includes("projectStateV2CommittedReceipt"));
+  const errors: string[] = [];
+  if (lines.length !== 2) errors.push(`projector-reference-line-count:${lines.length}`);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const isDefinition = definition.test(trimmed);
+    const isExposure = exposure.test(trimmed);
+    if (!isDefinition && !isExposure) {
+      errors.push(`projector-reference:${trimmed}`);
+      continue;
+    }
+    const occurrences = trimmed.split("projectStateV2CommittedReceipt").length - 1;
+    const expected = isDefinition ? 1 : 2;
+    if (occurrences !== expected) {
+      errors.push(`projector-reference-occurrences:${occurrences}`);
+    }
   }
   return errors;
 }
@@ -285,6 +312,8 @@ describe("owner-schema A0 cutover manifest and rollout guards", () => {
     expect(validateManifest(missingIdentity)).toContain("AUTH-WRAPPERS:Identity");
     const enabled = text.replace("- Status: B-DEFERRED", "- Status: ENABLED");
     expect(validateManifest(enabled)).toContain("AUTH-WRAPPERS:Status");
+    const invalidA1 = text.replace("- Status: A1-READY", "- Status: ENABLED");
+    expect(validateManifest(invalidA1)).toContain("PROJECTOR-LIMITS:Status");
     for (const step of REQUIRED_RUNBOOK_STEPS) {
       const mutated = text.split(`\`${step}\``).join("");
       expect(validateManifest(mutated)).toContain(`runbook:${step}`);
@@ -298,6 +327,11 @@ describe("owner-schema A0 cutover manifest and rollout guards", () => {
       `$1${"0".repeat(64)}$2`,
     );
     expect(validateBaseline(mutated)).toContain("hash:src/app/app-version.js");
+    const mutatedCloud = text.replace(
+      /(`src\/app\/cloud-sync\.js`\s*\|\s*`)[0-9a-f]{64}(`\s*\|)/,
+      `$1${"0".repeat(64)}$2`,
+    );
+    expect(validateBaseline(mutatedCloud)).toContain("hash:src/app/cloud-sync.js");
 
     for (const root of [join(REPO_ROOT, "src", "app"), join(REPO_ROOT, "www")]) {
       for (const file of readdirSync(root).filter((name) => name.endsWith(".js"))) {
@@ -308,6 +342,56 @@ describe("owner-schema A0 cutover manifest and rollout guards", () => {
         );
       }
     }
+    const cloudMirrors = [
+      { file: "src/app/cloud-sync.js", required: true },
+      { file: "www/cloud-sync.js", required: true },
+      { file: "desktop/app/cloud-sync.js", required: false },
+      { file: "android/app/src/main/assets/public/cloud-sync.js", required: false },
+      { file: "ios/App/App/public/cloud-sync.js", required: false },
+    ];
+    for (const { file, required } of cloudMirrors) {
+      const path = join(REPO_ROOT, file);
+      const present = existsSync(path);
+      expect(present || !required, `missing tracked cloud-sync mirror: ${file}`).toBe(true);
+      if (!present) continue;
+      const source = readFileSync(path, "utf8");
+      expect(projectorReferenceErrors(source), `projector references: ${file}`).toEqual([]);
+    }
+    const definitionLine =
+      "  async function projectStateV2CommittedReceipt(input, digest, limits) {";
+    const exposureLine = "      projectStateV2CommittedReceipt: projectStateV2CommittedReceipt,";
+    const projectorMutations = [
+      CLOUD_SOURCE.replace(
+        definitionLine,
+        `${definitionLine} projectStateV2CommittedReceipt(input, digest);`,
+      ),
+      CLOUD_SOURCE.replace(
+        definitionLine,
+        `${definitionLine} aliasedProjector = projectStateV2CommittedReceipt;`,
+      ),
+      CLOUD_SOURCE.replace(
+        exposureLine,
+        `${exposureLine} projectStateV2CommittedReceipt(input, digest);`,
+      ),
+      CLOUD_SOURCE.replace(
+        definitionLine,
+        "  const aliasedProjector = projectStateV2CommittedReceipt;\n" +
+          "  aliasedProjector(input, digest);\n" +
+          definitionLine,
+      ),
+      CLOUD_SOURCE.replace(
+        definitionLine,
+        `  // projectStateV2CommittedReceipt\n${definitionLine}`,
+      ),
+      CLOUD_SOURCE.replace(exposureLine, ""),
+      CLOUD_SOURCE.replace(definitionLine, ""),
+      CLOUD_SOURCE.replace(exposureLine, `${exposureLine}\n${exposureLine}`),
+    ];
+    expect(projectorMutations.every((mutated) => mutated !== CLOUD_SOURCE)).toBe(true);
+    const missedProjectorMutations = projectorMutations.flatMap((mutated, index) =>
+      projectorReferenceErrors(mutated).length === 0 ? [`mutation-${index}`] : [],
+    );
+    expect(missedProjectorMutations).toEqual([]);
     for (const file of readdirSync(join(REPO_ROOT, "supabase", "migrations"))) {
       if (!file.endsWith(".sql") || file === "0002_nexus_user_state.sql") continue;
       const path = join(REPO_ROOT, "supabase", "migrations", file);
