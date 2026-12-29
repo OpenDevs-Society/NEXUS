@@ -2664,7 +2664,7 @@
   // — nexus_user_state, nexus_devices ve nexus_entitlements supabase_realtime
   // yayınına eklenmezse abone olunur ama hiçbir değişiklik ulaşmaz.
 
-  var rt = { socket: null, topic: "realtime:nexus-hesap", ref: 0, tries: 0, heartbeat: null, reconnect: null, generation: 0 };
+  var rt = { socket: null, userId: "", topic: "realtime:nexus-hesap", ref: 0, tries: 0, heartbeat: null, reconnect: null, generation: 0 };
 
   function tenantFromUrl() {
     var c = cfg();
@@ -2694,11 +2694,19 @@
 
   function rtStop() {
     rt.generation++; // session() bekleyen eski continuation'lar artık socket açamaz
+    rt.userId = "";
     if (rt.heartbeat) { clearInterval(rt.heartbeat); rt.heartbeat = null; }
     if (rt.reconnect) { clearTimeout(rt.reconnect); rt.reconnect = null; }
     var s = rt.socket;
     rt.socket = null;
     if (s) { try { s.onopen = s.onmessage = s.onerror = s.onclose = null; s.close(); } catch (e) { /* zaten kapalı */ } }
+  }
+
+  // Her handler kendi socket/generation/creation-uid kaynağına pin'lenir. Doğal kapanış
+  // onmessage'i kaldırmasa bile queued eski callback yeni socket'in uid kanıtını kullanamaz.
+  function realtimeHandlerCurrent(source) {
+    return !!source && rt.socket === source.socket &&
+      rt.generation === source.generation && rt.userId === source.userId;
   }
 
   if (typeof window !== "undefined" && window.addEventListener) {
@@ -2727,21 +2735,61 @@
     });
   }
 
+  // Realtime satırı yalnızca socket'i açan validated userId ve güncel session userId ile
+  // aynı olduğunda uygulanır. Subscription filtresi/RLS tek başına yerel sahip kanıtı değildir.
+  function remoteRealtimeUser(row, creationUid) {
+    if (mfaBlocking()) return null;
+    var user = currentUserKey();
+    if (!user || !row) return null;
+    var current = readSession();
+    var currentUid = String(current && current.userId || "");
+    var uid = String(row.user_id || "");
+    var socketUid = String(creationUid || "");
+    if (!currentUid || currentUid !== uid || socketUid !== uid || rt.userId !== socketUid) return null;
+    return { user: user, uid: uid };
+  }
+
+  function remoteStateOwner(row, creationUid) {
+    var owner = remoteRealtimeUser(row, creationUid);
+    if (!owner || ambiguousStateKey(row.key) || STATE_EXCLUDE[row.key]) return null;
+    return owner;
+  }
+
   // Uzakta değişen bir hesap durumu anahtarını yerelde uygular.
   // Kendi yazmamız geri dönebilir (postgres_changes kendine de gider): değer aynıysa
   // hiçbir şey yapmayız, böylece kendi yankımız ekranı titretmez.
-  function applyRemoteState(row) {
-    if (mfaBlocking()) return false;
-    var user = currentUserKey();
-    if (!user || !row || ambiguousStateKey(row.key) || STATE_EXCLUDE[row.key]) return false;
-    var full = user + "_" + row.key;
+  function applyRemoteState(row, creationUid) {
+    var owner = remoteStateOwner(row, creationUid);
+    if (!owner) return false;
+    var full = owner.user + "_" + row.key;
     if (localStorage.getItem(full) === row.value) return false;
     try {
       localStorage.setItem(full, row.value);
-      var uid = row.user_id || "";
-      var meta = loadMeta(uid);
+      var meta = loadMeta(owner.uid);
       meta[row.key] = { h: hashOf(String(row.value || "")), t: row.updated_at || new Date().toISOString() };
-      if (uid) saveMeta(uid, meta);
+      saveMeta(owner.uid, meta);
+    } catch (e) {
+      return false;
+    }
+    announceRemoteChange({ key: row.key, table: "nexus_user_state" });
+    return true;
+  }
+
+  function removeRemoteState(row, creationUid) {
+    var owner = remoteStateOwner(row, creationUid);
+    if (!owner) return false;
+    var full = owner.user + "_" + row.key;
+    var existed;
+    try { existed = localStorage.getItem(full) !== null; } catch (e) { return false; }
+    var meta = loadMeta(owner.uid);
+    var hadMeta = !!meta[row.key];
+    if (!existed && !hadMeta) return false;
+    try {
+      if (existed) localStorage.removeItem(full);
+      if (hadMeta) {
+        delete meta[row.key];
+        saveMeta(owner.uid, meta);
+      }
     } catch (e) {
       return false;
     }
@@ -2810,7 +2858,8 @@
     }, 400);
   }
 
-  function handleRealtimeMessage(raw) {
+  function handleRealtimeMessage(raw, source) {
+    if (!realtimeHandlerCurrent(source)) return;
     var msg;
     try { msg = JSON.parse(raw); } catch (e) { return; }
     if (mfaBlocking()) return;
@@ -2818,8 +2867,31 @@
     if (msg.event !== "postgres_changes") return;
     var data = (msg.payload && msg.payload.data) || {};
     var table = data.table || "";
-    if (table === "nexus_user_state") { applyRemoteState(data.record || data.old_record); return; }
-    if (table === "nexus_devices") { applyRemoteDevice(data.record || data.old_record, data.event_type === "DELETE"); return; }
+    if (table === "nexus_user_state") {
+      var stateEvent = String(data.event_type || "").toUpperCase();
+      var stateAlias = String(data.type || "").toUpperCase();
+      // type tek başına operation kanıtı değildir; varsa event_type ile birebir aynı olmalı.
+      if (Object.prototype.hasOwnProperty.call(data, "type") && stateAlias !== stateEvent) return;
+      if (stateEvent === "DELETE") { removeRemoteState(data.old_record || data.record, source.userId); return; }
+      // Operasyon açıkça INSERT/UPDATE değilse frame yok sayılır; eski record-only
+      // relay'ler immediate apply yerine mevcut 45 saniyelik yoklama ile eşitlenir.
+      if (stateEvent !== "INSERT" && stateEvent !== "UPDATE") return;
+      if (data.record) applyRemoteState(data.record, source.userId);
+      return;
+    }
+    if (table === "nexus_devices") {
+      var deviceEvent = String(data.event_type || "").toUpperCase();
+      var deviceAlias = String(data.type || "").toUpperCase();
+      if (Object.prototype.hasOwnProperty.call(data, "type") && deviceAlias !== deviceEvent) return;
+      var deviceRow = data.old_record || data.record;
+      if (deviceEvent === "DELETE") {
+        if (remoteRealtimeUser(deviceRow, source.userId)) applyRemoteDevice(deviceRow, true);
+        return;
+      }
+      if (deviceEvent !== "INSERT" && deviceEvent !== "UPDATE") return;
+      if (data.record && remoteRealtimeUser(data.record, source.userId)) applyRemoteDevice(data.record, false);
+      return;
+    }
     if (table === "nexus_entitlements") { pullEntitlement().catch(function () {}); return; }
     if (/^household/.test(table) || table === "households") {
       // Aile modülü (household-cloud.js) dinler; olay yoksa yoklama ve ekran açılışı yeterli.
@@ -2848,15 +2920,27 @@
     if (mfaBlocking()) { rtStop(); return; }
     if (!enabled() || !currentUserKey()) return;
     var WS = typeof window === "undefined" ? null : window.WebSocket;
-    if (!WS || rt.socket) return;
+    if (!WS) return;
     var generation = rt.generation;
     session().then(function (current) {
-      if (!current || rt.socket || generation !== rt.generation || mfaBlocking()) return;
+      if (!current || !current.userId || generation !== rt.generation || mfaBlocking()) return;
+      var uid = String(current.userId);
+      if (rt.socket) {
+        // Aynı uid'nin sağlıklı soketi korunur; hesap değiştiyse eski soket asla
+        // yeni session'ın realtime kanıtı olarak kullanılmaz.
+        if (rt.userId === uid) return;
+        rtStop();
+        generation = rt.generation;
+      }
+      if (generation !== rt.generation || rt.socket || mfaBlocking()) return;
+      if (rt.reconnect) { clearTimeout(rt.reconnect); rt.reconnect = null; }
       var socket;
       try { socket = new WS(realtimeUrl()); } catch (e) { return; }
+      var source = { socket: socket, generation: generation, userId: uid };
+      rt.userId = uid;
       rt.socket = socket;
       socket.onopen = function () {
-        if (generation !== rt.generation || mfaBlocking()) {
+        if (!realtimeHandlerCurrent(source) || mfaBlocking()) {
           if (rt.socket === socket) rtStop();
           return;
         }
@@ -2865,8 +2949,8 @@
           config: {
             broadcast: { ack: false, self: false },
             postgres_changes: [
-              { event: "*", schema: "public", table: "nexus_user_state", filter: "user_id=eq." + current.userId },
-              { event: "*", schema: "public", table: "nexus_devices", filter: "user_id=eq." + current.userId },
+              { event: "*", schema: "public", table: "nexus_user_state", filter: "user_id=eq." + uid },
+              { event: "*", schema: "public", table: "nexus_devices", filter: "user_id=eq." + uid },
               { event: "*", schema: "public", table: "nexus_entitlements", filter: "email=eq." + String(current.email || "").toLowerCase() },
               // Aile: süzgeç yok — RLS yalnızca bu hesabın üyesi olduğu evlerin satırlarını iletir.
               { event: "*", schema: "public", table: "households" },
@@ -2880,21 +2964,33 @@
         });
         if (rt.heartbeat) clearInterval(rt.heartbeat);
         rt.heartbeat = setInterval(function () {
+          if (!realtimeHandlerCurrent(source)) return;
           if (!rtSend("heartbeat", { presence: {}, user_profile: {} })) {
             clearInterval(rt.heartbeat);
             rt.heartbeat = null;
           }
         }, 25000);
       };
-      socket.onmessage = function (ev) { handleRealtimeMessage(ev && ev.data); };
+      socket.onmessage = function (ev) { handleRealtimeMessage(ev && ev.data, source); };
       socket.onerror = function () { /* kapanışta yeniden bağlanma planlanır */ };
       socket.onclose = function () {
-        if (rt.socket === socket) rt.socket = null;
+        // Eski socket'in geç kalmış onclose'u yeni socket'in heartbeat/reconnect
+        // durumunu temizleyemez veya onun adına yeniden bağlanamaz.
+        if (!realtimeHandlerCurrent(source)) return;
+        rt.socket = null;
+        rt.userId = "";
         if (rt.heartbeat) { clearInterval(rt.heartbeat); rt.heartbeat = null; }
         var wait = Math.min(30000, 1000 * Math.pow(2, Math.min(rt.tries, 5)));
         rt.tries++;
         if (rt.reconnect) clearTimeout(rt.reconnect);
-        rt.reconnect = setTimeout(function () { rt.reconnect = null; startRealtime(); }, wait);
+        // Captured/dequeued bir timer bile ancak kendi identity/generation'ı hâlâ
+        // canlıysa ve replacement socket yoksa reconnect başlatabilir.
+        var reconnectTimer = setTimeout(function () {
+          if (rt.reconnect !== reconnectTimer || source.generation !== rt.generation || rt.socket) return;
+          rt.reconnect = null;
+          startRealtime();
+        }, wait);
+        rt.reconnect = reconnectTimer;
       };
     }).catch(function () { /* oturum yoksa Realtime da yok */ });
   }

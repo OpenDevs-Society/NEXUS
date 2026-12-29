@@ -5804,6 +5804,16 @@ class FakeSocket {
   }
 }
 
+function rawRealtime(table: string, data: Record<string, unknown>) {
+  return {
+    data: JSON.stringify({
+      topic: "realtime:nexus-hesap",
+      event: "postgres_changes",
+      payload: { data: { table, ...data } },
+    }),
+  };
+}
+
 const RT_CONFIG = { url: "https://ornek.supabase.co", anonKey: "anon-anahtar" };
 const rtHandler = (call: Call) => {
   if (call.url.includes("/auth/v1/token")) {
@@ -5848,6 +5858,77 @@ async function withRealtime(
   const sock = sockets[sockets.length - 1];
   if (sock) sock.open();
   return { ...loaded, sock, sockets };
+}
+
+async function withSwitchableRealtime() {
+  const sockets: FakeSocket[] = [];
+  const handler = (call: Call) => {
+    if (call.url.includes("/auth/v1/token")) {
+      const body = JSON.parse(String(call.body || "{}"));
+      const email = String(body.email || "a@ornek.com");
+      const uid = email === "b@ornek.com" ? "u-b" : "u-a";
+      return {
+        access_token: `at-${uid}`,
+        refresh_token: `rt-${uid}`,
+        expires_in: 3600,
+        user: { id: uid, email },
+      };
+    }
+    return { body: [] };
+  };
+  const loaded = load({
+    config: RT_CONFIG,
+    user: "a@ornek.com",
+    handler,
+    WebSocket: class extends FakeSocket {
+      constructor(url: string) {
+        super(url);
+        sockets.push(this);
+      }
+    },
+  });
+  await loaded.cloud.signIn("a@ornek.com", "sifre123");
+  loaded.cloud.startRealtime();
+  await new Promise((r) => setTimeout(r, 0));
+  const first = sockets[0];
+  first.open();
+  return { ...loaded, sockets, first };
+}
+
+function captureReconnectCallbacks() {
+  const realSet = globalThis.setTimeout as any;
+  const realClear = globalThis.clearTimeout as any;
+  const callbacks = new Map<number, () => void>();
+  const cleared: number[] = [];
+  let nextId = 1;
+  const setSpy = vi.spyOn(globalThis, "setTimeout").mockImplementation(((
+    handler: (...args: any[]) => void,
+    timeout?: number,
+    ...args: any[]
+  ) => {
+    if (timeout === 1000) {
+      const id = nextId++;
+      callbacks.set(id, () => handler(...args));
+      return id;
+    }
+    return realSet(handler, timeout, ...args);
+  }) as any);
+  const clearSpy = vi.spyOn(globalThis, "clearTimeout").mockImplementation(((id: any) => {
+    const numeric = Number(id);
+    if (callbacks.has(numeric)) {
+      cleared.push(numeric);
+      return;
+    }
+    return realClear(id);
+  }) as any);
+  return {
+    callbacks,
+    cleared,
+    restore() {
+      setSpy.mockRestore();
+      clearSpy.mockRestore();
+    },
+  };
 }
 
 describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
@@ -5898,6 +5979,7 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
   it("hesap durumu değişikliği yerelde geçerli olur", async () => {
     const { storage, sock } = await withRealtime();
     sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
       record: {
         user_id: "u-rt",
         key: "nexusTheme",
@@ -5908,10 +5990,103 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
     expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBe("gece");
   });
 
+  it("realtime state satırı session userId kanıtı olmadan yazılmaz", async () => {
+    const { storage, sock } = await withRealtime();
+
+    for (const userId of ["u-other", null]) {
+      sock.emit("nexus_user_state", {
+        event_type: "UPDATE",
+        record: {
+          user_id: userId,
+          key: "nexusTheme",
+          value: "attacker",
+          updated_at: "2026-12-28T00:00:00Z",
+        },
+      });
+    }
+    expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBeNull();
+    expect(storage.getItem("nexusCloudMeta:u-other")).toBeNull();
+    expect(JSON.parse(storage.getItem("nexusCloudMeta:u-rt") || "{}")).not.toHaveProperty(
+      "nexusTheme",
+    );
+
+    sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
+      record: {
+        user_id: "u-rt",
+        key: "nexusTheme",
+        value: "gece",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+    expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBe("gece");
+  });
+
+  it("realtime DELETE old_record değerini geri yazmaz; yalnız proven key ve meta'yı siler", async () => {
+    const { storage, sock } = await withRealtime((s) => {
+      s.setItem("ayse@ornek.com_nexusTheme", "local-newer");
+      s.setItem(
+        "nexusCloudMeta:u-rt",
+        JSON.stringify({ nexusTheme: { h: "old", t: "2026-12-27T00:00:00Z" } }),
+      );
+    });
+
+    sock.emit("nexus_user_state", {
+      event_type: "DELETE",
+      old_record: {
+        user_id: "u-rt",
+        key: "nexusTheme",
+        value: "old-remote",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+    expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBeNull();
+    expect(JSON.parse(storage.getItem("nexusCloudMeta:u-rt") || "{}")).not.toHaveProperty(
+      "nexusTheme",
+    );
+
+    storage.setItem("ayse@ornek.com_nexusTheme", "local-after-delete");
+    sock.emit("nexus_user_state", {
+      old_record: {
+        user_id: "u-rt",
+        key: "nexusTheme",
+        value: "old-remote",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+    expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBe("local-after-delete");
+  });
+
+  it("cross-user realtime DELETE yerel state ve meta'yı silemez", async () => {
+    const { storage, sock } = await withRealtime((s) => {
+      s.setItem("ayse@ornek.com_nexusTheme", "local-keep");
+      s.setItem(
+        "nexusCloudMeta:u-rt",
+        JSON.stringify({ nexusTheme: { h: "keep", t: "2026-12-27T00:00:00Z" } }),
+      );
+    });
+    const metaBefore = storage.getItem("nexusCloudMeta:u-rt");
+
+    sock.emit("nexus_user_state", {
+      event_type: "DELETE",
+      old_record: {
+        user_id: "u-other",
+        key: "nexusTheme",
+        value: "attacker",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+
+    expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBe("local-keep");
+    expect(storage.getItem("nexusCloudMeta:u-rt")).toBe(metaBefore);
+    expect(storage.getItem("nexusCloudMeta:u-other")).toBeNull();
+  });
+
   it("belirsiz underscore realtime satırını yazmaz; colon quiet-key uygulanır", async () => {
     const { storage, sock } = await withRealtime();
 
     sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
       record: {
         user_id: "u-rt",
         key: "nexusNotif_quietEnabled",
@@ -5922,6 +6097,7 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
     expect(storage.getItem("ayse@ornek.com_nexusNotif_quietEnabled")).toBeNull();
 
     sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
       record: {
         user_id: "u-rt",
         key: "nexusInstantNotif:quietEnabled",
@@ -5938,9 +6114,11 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
   it("oturum ve cihaz anahtarı durum tablosundan ASLA üzerine yazılmaz", async () => {
     const { storage, sock } = await withRealtime();
     sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
       record: { user_id: "u-rt", key: "nexusCloudSession", value: "sahte" },
     });
     sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
       record: { user_id: "u-rt", key: "nexusPairedDevices", value: "[]" },
     });
     // Oturum yerinde ve gerçek değeriyle duruyor; saldırgan/bozuk satır geçersiz.
@@ -5954,6 +6132,7 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
       s.setItem("ayse@ornek.com_nexusPushToken", local),
     );
     sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
       record: {
         user_id: "u-rt",
         key: "nexusPushToken",
@@ -5962,6 +6141,33 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
       },
     });
     expect(storage.getItem("ayse@ornek.com_nexusPushToken")).toBe(local);
+  });
+
+  it("cross-user device INSERT ve DELETE yerel listeyi değiştiremez", async () => {
+    const { storage, sock } = await withRealtime((s) =>
+      s.setItem(
+        "ayse@ornek.com_nexusPairedDevices",
+        JSON.stringify([{ id: "lamp-1", name: "Lamba", protocol: "shelly", host: "192.168.1.9" }]),
+      ),
+    );
+
+    sock.emit("nexus_devices", {
+      event_type: "INSERT",
+      record: {
+        user_id: "u-other",
+        device_id: "plug-2",
+        name: "Priz",
+        protocol: "tapo",
+        host: "192.168.1.20",
+      },
+    });
+    sock.emit("nexus_devices", {
+      event_type: "DELETE",
+      old_record: { user_id: "u-other", device_id: "lamp-1" },
+    });
+
+    const list = JSON.parse(storage.getItem("ayse@ornek.com_nexusPairedDevices") || "[]");
+    expect(list.map((d: { id: string }) => d.id)).toEqual(["lamp-1"]);
   });
 
   it("cihaz eklemesi ve silmesi eşlenir", async () => {
@@ -5989,6 +6195,366 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
     });
     list = JSON.parse(storage.getItem("ayse@ornek.com_nexusPairedDevices") || "[]");
     expect(list.map((d: { id: string }) => d.id)).toEqual(["plug-2"]);
+
+    sock.emit("nexus_devices", {
+      old_record: {
+        user_id: "u-rt",
+        device_id: "lamp-1",
+        name: "Lamba",
+        protocol: "shelly",
+        host: "192.168.1.9",
+      },
+    });
+    list = JSON.parse(storage.getItem("ayse@ornek.com_nexusPairedDevices") || "[]");
+    expect(list.map((d: { id: string }) => d.id)).toEqual(["plug-2"]);
+  });
+
+  it("signOut olmadan hesap değişiminde A soketi kapanır ve yalnız B soketi kalır", async () => {
+    const { cloud, storage, sockets, first: a } = await withSwitchableRealtime();
+    const staleA = a.onmessage!;
+
+    await cloud.signIn("b@ornek.com", "sifre123");
+    // auth.js başarılı girişten sonra aktif sahibi de değiştirir.
+    storage.setItem("nexusCurrentUser", "b@ornek.com");
+    cloud.startRealtime();
+    await new Promise((r) => setTimeout(r, 0));
+
+    expect(sockets).toHaveLength(2);
+    const b = sockets[1];
+    b.open();
+    expect(a.closed).toBe(1);
+
+    b.emit("nexus_user_state", {
+      event_type: "UPDATE",
+      record: {
+        user_id: "u-b",
+        key: "nexusTheme",
+        value: "b-live",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+    expect(storage.getItem("b@ornek.com_nexusTheme")).toBe("b-live");
+
+    staleA(
+      rawRealtime("nexus_user_state", {
+        event_type: "UPDATE",
+        record: {
+          user_id: "u-b",
+          key: "nexusTheme",
+          value: "stale-a",
+          updated_at: "2026-12-28T00:00:01Z",
+        },
+      }),
+    );
+    expect(storage.getItem("b@ornek.com_nexusTheme")).toBe("b-live");
+  });
+
+  it("doğal kapanan eski soket yeni kullanıcının uid kanıtını ödünç alamaz", async () => {
+    const { cloud, storage, sockets, first: a } = await withSwitchableRealtime();
+    const staleA = a.onmessage!;
+    a.close();
+
+    await cloud.signIn("b@ornek.com", "sifre123");
+    storage.setItem("nexusCurrentUser", "b@ornek.com");
+    cloud.startRealtime();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sockets).toHaveLength(2);
+    const b = sockets[1];
+    b.open();
+
+    staleA(
+      rawRealtime("nexus_user_state", {
+        event_type: "UPDATE",
+        record: {
+          user_id: "u-b",
+          key: "nexusTheme",
+          value: "cross-user-stale",
+          updated_at: "2026-12-28T00:00:00Z",
+        },
+      }),
+    );
+    staleA(
+      rawRealtime("nexus_devices", {
+        event_type: "INSERT",
+        record: {
+          user_id: "u-b",
+          device_id: "device-b",
+          name: "Device B",
+          protocol: "tapo",
+          host: "192.168.1.20",
+        },
+      }),
+    );
+
+    expect(storage.getItem("b@ornek.com_nexusTheme")).toBeNull();
+    expect(storage.getItem("b@ornek.com_nexusPairedDevices")).toBeNull();
+    expect(storage.getItem("nexusCloudMeta:u-b")).toBeNull();
+  });
+
+  it("aynı uid için doğal kapanan soketin stale replay'i yeni sokete uygulanmaz", async () => {
+    const { cloud, storage, sockets, first: a1 } = await withSwitchableRealtime();
+    const staleA1 = a1.onmessage!;
+    a1.close();
+
+    cloud.startRealtime();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sockets).toHaveLength(2);
+    const a2 = sockets[1];
+    a2.open();
+    storage.setItem("a@ornek.com_nexusTheme", "current");
+
+    staleA1(
+      rawRealtime("nexus_user_state", {
+        event_type: "UPDATE",
+        record: {
+          user_id: "u-a",
+          key: "nexusTheme",
+          value: "stale-replay",
+          updated_at: "2026-12-28T00:00:00Z",
+        },
+      }),
+    );
+    expect(storage.getItem("a@ornek.com_nexusTheme")).toBe("current");
+  });
+
+  it("operasyon taşımayan state record frame'leri yerel state ve meta'yı değiştirmez", async () => {
+    const { storage, sock } = await withRealtime((s) =>
+      s.setItem("ayse@ornek.com_nexusTheme", "local-keep"),
+    );
+    const metaBefore = storage.getItem("nexusCloudMeta:u-rt");
+
+    sock.emit("nexus_user_state", {
+      record: {
+        user_id: "u-rt",
+        key: "nexusTheme",
+        value: "record-only",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+    });
+    sock.emit("nexus_user_state", {
+      record: {
+        user_id: "u-rt",
+        key: "nexusTheme",
+        value: "record-and-old",
+        updated_at: "2026-12-28T00:00:01Z",
+      },
+      old_record: {
+        user_id: "u-rt",
+        key: "nexusTheme",
+        value: "old-remote",
+        updated_at: "2026-12-27T00:00:00Z",
+      },
+    });
+
+    expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBe("local-keep");
+    expect(storage.getItem("nexusCloudMeta:u-rt")).toBe(metaBefore);
+  });
+
+  it("operasyon taşımayan device record frame'leri yerel listeyi değiştirmez", async () => {
+    const { storage, sock } = await withRealtime((s) =>
+      s.setItem(
+        "ayse@ornek.com_nexusPairedDevices",
+        JSON.stringify([{ id: "lamp-1", name: "Lamba", protocol: "shelly", host: "192.168.1.9" }]),
+      ),
+    );
+
+    sock.emit("nexus_devices", {
+      record: {
+        user_id: "u-rt",
+        device_id: "plug-2",
+        name: "Priz 2",
+        protocol: "tapo",
+        host: "192.168.1.20",
+      },
+    });
+    sock.emit("nexus_devices", {
+      record: {
+        user_id: "u-rt",
+        device_id: "plug-3",
+        name: "Priz 3",
+        protocol: "tapo",
+        host: "192.168.1.21",
+      },
+      old_record: { user_id: "u-rt", device_id: "lamp-1" },
+    });
+
+    const list = JSON.parse(storage.getItem("ayse@ornek.com_nexusPairedDevices") || "[]");
+    expect(list.map((d: { id: string }) => d.id)).toEqual(["lamp-1"]);
+  });
+
+  it("capture edilmiş reconnect callback'i explicit stop sonrası socket açamaz", async () => {
+    const { cloud, sockets, first: a } = await withSwitchableRealtime();
+    const timers = captureReconnectCallbacks();
+    try {
+      a.close();
+      const staleReconnect = timers.callbacks.get(1)!;
+      expect(staleReconnect).toBeTypeOf("function");
+
+      cloud.stopRealtime();
+      expect(timers.cleared).toContain(1);
+      staleReconnect();
+      await new Promise((r) => setTimeout(r, 0));
+
+      expect(sockets).toHaveLength(1);
+      expect(cloud.realtimeActive()).toBe(false);
+    } finally {
+      timers.restore();
+    }
+  });
+
+  it("same-uid replacement'in newer reconnect timer'ını stale callback silemez", async () => {
+    const { cloud, sockets, first: a1 } = await withSwitchableRealtime();
+    const timers = captureReconnectCallbacks();
+    try {
+      a1.close();
+      const staleReconnect = timers.callbacks.get(1)!;
+      cloud.startRealtime();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(sockets).toHaveLength(2);
+      expect(timers.cleared).toContain(1);
+      const a2 = sockets[1];
+      a2.open();
+      a2.close();
+      const replacementReconnect = timers.callbacks.get(2)!;
+      expect(replacementReconnect).toBeTypeOf("function");
+
+      staleReconnect();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(sockets).toHaveLength(2);
+
+      replacementReconnect();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(sockets).toHaveLength(3);
+    } finally {
+      timers.restore();
+    }
+  });
+
+  it("cross-user replacement'in reconnect timer'ını stale A callback'i kullanamaz", async () => {
+    const { cloud, storage, sockets, first: a } = await withSwitchableRealtime();
+    const timers = captureReconnectCallbacks();
+    try {
+      a.close();
+      const staleReconnect = timers.callbacks.get(1)!;
+      await cloud.signIn("b@ornek.com", "sifre123");
+      storage.setItem("nexusCurrentUser", "b@ornek.com");
+      cloud.startRealtime();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(sockets).toHaveLength(2);
+      expect(timers.cleared).toContain(1);
+      const b = sockets[1];
+      b.open();
+      b.close();
+      const replacementReconnect = timers.callbacks.get(2)!;
+
+      staleReconnect();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(sockets).toHaveLength(2);
+
+      replacementReconnect();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(sockets).toHaveLength(3);
+      const b2 = sockets[2];
+      b2.open();
+      expect(b2.sent[0].payload.config.postgres_changes[0].filter).toBe("user_id=eq.u-b");
+    } finally {
+      timers.restore();
+    }
+  });
+
+  it("state type-only ve conflicting operation metadata yazma veya silmeyi yetkilendirmez", async () => {
+    const { storage, sock } = await withRealtime();
+    const metaSeed = JSON.stringify({ nexusTheme: { h: "keep", t: "2026-12-27T00:00:00Z" } });
+    const cases = [
+      { type: "UPDATE" },
+      { type: "DELETE" },
+      { event_type: "UPDATE", type: "DELETE" },
+      { event_type: "DELETE", type: "UPDATE" },
+    ];
+    const observed: unknown[] = [];
+    for (const operation of cases) {
+      storage.setItem("ayse@ornek.com_nexusTheme", "local-keep");
+      storage.setItem("nexusCloudMeta:u-rt", metaSeed);
+      sock.emit("nexus_user_state", {
+        ...operation,
+        record: {
+          user_id: "u-rt",
+          key: "nexusTheme",
+          value: "attack",
+          updated_at: "2026-12-28T00:00:00Z",
+        },
+        old_record: {
+          user_id: "u-rt",
+          key: "nexusTheme",
+          value: "old-remote",
+          updated_at: "2026-12-27T00:00:00Z",
+        },
+      });
+      observed.push([
+        storage.getItem("ayse@ornek.com_nexusTheme"),
+        storage.getItem("nexusCloudMeta:u-rt"),
+      ]);
+    }
+    expect(observed).toEqual(cases.map(() => ["local-keep", metaSeed]));
+
+    sock.emit("nexus_user_state", {
+      event_type: "UPDATE",
+      type: "UPDATE",
+      record: {
+        user_id: "u-rt",
+        key: "nexusTheme",
+        value: "consistent",
+        updated_at: "2026-12-28T00:00:00Z",
+      },
+      old_record: { user_id: "u-rt", key: "nexusTheme", value: "old-remote" },
+    });
+    expect(storage.getItem("ayse@ornek.com_nexusTheme")).toBe("consistent");
+  });
+
+  it("device type-only ve conflicting operation metadata listeyi değiştiremez", async () => {
+    const { storage, sock } = await withRealtime();
+    const cases = [
+      { type: "UPDATE" },
+      { type: "DELETE" },
+      { event_type: "UPDATE", type: "DELETE" },
+      { event_type: "DELETE", type: "UPDATE" },
+    ];
+    const observed: unknown[] = [];
+    for (const operation of cases) {
+      storage.setItem(
+        "ayse@ornek.com_nexusPairedDevices",
+        JSON.stringify([{ id: "lamp-1", name: "Lamba", protocol: "shelly", host: "192.168.1.9" }]),
+      );
+      sock.emit("nexus_devices", {
+        ...operation,
+        record: {
+          user_id: "u-rt",
+          device_id: "plug-2",
+          name: "Priz",
+          protocol: "tapo",
+          host: "192.168.1.20",
+        },
+        old_record: { user_id: "u-rt", device_id: "lamp-1" },
+      });
+      const list = JSON.parse(storage.getItem("ayse@ornek.com_nexusPairedDevices") || "[]");
+      observed.push(list.map((d: { id: string }) => d.id));
+    }
+    expect(observed).toEqual(cases.map(() => ["lamp-1"]));
+
+    sock.emit("nexus_devices", {
+      event_type: "INSERT",
+      type: "INSERT",
+      record: {
+        user_id: "u-rt",
+        device_id: "plug-2",
+        name: "Priz",
+        protocol: "tapo",
+        host: "192.168.1.20",
+      },
+      old_record: { user_id: "u-rt", device_id: "lamp-1" },
+    });
+    const list = JSON.parse(storage.getItem("ayse@ornek.com_nexusPairedDevices") || "[]");
+    expect(list.map((d: { id: string }) => d.id).sort()).toEqual(["lamp-1", "plug-2"]);
   });
 
   it("abonelik satırı değişince haklar sunucudan yeniden okunur", async () => {
@@ -6073,6 +6639,7 @@ describe("anlık senkron (Supabase Realtime, ham WebSocket)", () => {
       "nexusSessionAal",
     ]) {
       sock.emit("nexus_user_state", {
+        event_type: "UPDATE",
         record: { user_id: "u-rt", key, value: "attacker", updated_at: "2026-12-28T00:00:00Z" },
       });
     }

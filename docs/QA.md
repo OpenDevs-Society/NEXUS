@@ -1485,6 +1485,45 @@ also recorded pre-existing realtime `row.user_id` session-binding and DELETE `ol
 separate local follow-up work, not as fixed by this slice. Real Supabase Realtime/RLS behavior and
 real-device qualification remain external, and no fleet-wide flawless claim is made here.
 
+## Realtime identity, socket lifecycle and operation metadata qualification (2026-12-29)
+
+- Realtime state/device rows now require the current owner, latest `readSession().userId`,
+  row `user_id`, socket creation uid and current realtime uid to agree. Every socket handler
+  is pinned to its exact `{ socket, generation, userId }` source before parsing or mutation.
+  DELETE uses `old_record` only to remove the proven key/metadata; it never re-applies the old
+  value. Device uid proof remains at the websocket boundary and `_internal.applyRemoteDevice`
+  stays pure.
+- `startRealtime` preserves an existing socket only for the same uid. A different uid stops
+  the old socket, advances generation, cancels stale reconnect work and creates one replacement.
+  Natural-close stale message/close/heartbeat handlers cannot borrow the replacement's proof or
+  timers. Reconnect callbacks additionally require their exact timer identity, current generation
+  and no replacement socket. Regressions cover A→B without signOut, natural-cross-user and
+  same-uid stale replay, explicit stop with a captured timer, and stale T1 versus newer T2 in
+  same-user and cross-user replacement.
+- Non-DELETE state/device frames require explicit INSERT or UPDATE. Missing/unknown operations
+  are ignored; legacy record-only relays fall back to the existing 45-second polling path.
+  `event_type` is authoritative; an own `type` field must normalize exactly equal to it, so
+  type-only and conflicting metadata cannot write or delete. Matching-alias controls remain
+  valid; no unevidenced `eventType`/`new`/`old` payload aliases were invented.
+- Three red waves proved the original row/DELETE defects, socket lifecycle/operation-less
+  defects, and captured-timer/alias defects before their fixes. Independent review turns 1 and
+  2 were NOT CLEAN; after the follow-up fixes turn 3 reported **HIGH/MEDIUM/LOW CLEAN** and
+  explicitly closed all five earlier findings. Focused realtime passed **28/28** and the complete
+  cloud-sync file passed **228/228**. The full isolated suite passed **177 files / 3,200 tests in
+  299.36 s**, exit 0, and mobile Chromium E2E passed **13/13**. `pnpm typecheck`,
+  `pnpm format:check` and `git --no-pager diff --check` passed.
+- Guarded verification exited 0: build **923/923 files / differenceCount 0**; root `public/`
+  **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`; smoke
+  **0 informational notes**. SHELL: **144 files / 3,117,290 bytes / 28,438 bytes headroom /
+  0 missing**, stamp `nexus-shell-191a946ad084`.
+
+Limits: these are mocked WebSocket/storage/HTTP/browser regressions, not real hosted Supabase
+Realtime payload-version, RLS or cross-device qualification. Legacy record-only or type-only
+relays lose immediate application and rely on polling; this compatibility cost is intentional
+fail-closed behavior. The separate reverse `<owner>_<key>` name-parse ownership residual still
+requires userId-bound proof or schema migration. localStorage cross-process atomic
+compare-and-delete remains a platform residual. No fleet-wide flawless claim is made by this slice.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
