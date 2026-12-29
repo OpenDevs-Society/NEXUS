@@ -1913,8 +1913,9 @@ B. No hosted qualification, live cutover, or fleet-wide flawless claim is made h
   failed** with both over-repository cases aggregated. The verified production hash was restored
   after every mutation. Final focused cloud-sync plus A0 conformance passed **267/267**
   (`C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-v2-a1-focused-tripwire-matrix-green.json`).
-- The A0 manifest now records A0 history versus the narrow A1 delta, base/head
-  `b36d1daa…`, `A1-READY` only for `PROJECTOR-LIMITS`, and recomputed tracked hashes. Its mirror
+- The A0 manifest now records A0 history versus the narrow A1 committed delta
+  (`670cdf4a…`), parent/base `b36d1daa…` with an explicit historical-parent pin policy,
+  `A1-READY` only for `PROJECTOR-LIMITS`, and recomputed tracked hashes. Its mirror
   tripwire allows only the fully anchored projector definition and `_internal` exposure lines,
   with exact identifier occurrence counts and an eight-mutation matrix. Turn 13 reported **CLEAN**
   with one aliased-reference LOW; its red regression was **6/1**. Turn 14 found a same-line
@@ -1943,6 +1944,39 @@ V2 code-point semantics, exact recovery images, and hosted/owner recovery policy
 atomic all-writer cutover requires separate explicit user approval; C disposable hosted Supabase
 qualification and owner policy decisions remain open. No hosted qualification, live cutover, or
 fleet-wide flawless claim is made here.
+
+## Final local qualification sweep and audit-semantics currency (2026-12-29)
+
+- Additional isolated local checks passed: desktop payload; i18n coverage **1,421/1,421 (100%)**;
+  live localization **132/132 screens with zero Turkish leftovers**; site smoke **0 notes**; site
+  header **340 measurements / 0 findings**; simulated virtual lab **11/11**; and simulated LAN E2E
+  **10/10**. The lab checks are software simulations, not real-device qualification.
+- The managed full `audit:ui` run completed **1,072 measurements** but its summary preserved **18
+  finding records** rooted in **7 `page.goto` 20-second timeouts**. A focused rerun of the four
+  affected pages and relevant profiles completed **40/40 measurements with zero findings**. A
+  key-by-key comparison proved all seven original cases were included and then returned **HTTP 200**
+  with the expected page and no error (`MISSING=0`, `REMAINING_ERRORS=0`). Evidence is preserved in
+  `C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-final-sweep-ui-full-report.json`,
+  `nexus-final-sweep-ui-focused-report.json`, and the corresponding summary logs. This supports a
+  full-sweep resource/concurrency-timeout classification, not a claim that the initial findings did
+  not occur or that every page passed the full sweep. The concurrency residual remains documented.
+- `scripts/ui-audit.mjs` and `scripts/ui-audit-summary.mjs` now state their advisory contract
+  explicitly: **exit 0 does not mean zero findings**. The summary is a human-review artifact; only
+  explicitly coded gates set a failing exit code. No workflow reference to `audit:ui` was found, so
+  this local runner is not represented as a CI pass/fail gate. `audit:all` and exit 0 must not be
+  used without reviewing `report.json` and `summary.txt`.
+- Independent turn 16 found one documentation-currency LOW: A1 was still described as a current
+  delta after its commit. The manifest now records A1 as committed delta `670cdf4a…` with parent
+  `b36d1daa…` and an enforced `Base-Head-Policy: historical-parent`; doc-only commits do not require
+  a perpetually stale HEAD re-pin, while new production deltas require base/hash review. The policy
+  regression was red **6 passed / 1 failed** before the documentation fix and the focused suite was
+  green **267/267** afterward. Turn 17 reported **CLEAN** for that fix and the timeout
+  classification, with the advisory exit-semantics observation addressed above. Turn 18 subsequently
+  reported **CLEAN with no HIGH/MEDIUM/LOW findings** for the complete five-file diff.
+
+Limits: these are local and simulated checks only. B live cutover and C hosted staging remain
+unapproved, and real hardware, hosted, macOS/iOS, accessibility, native-language, legal, and
+community qualification remain open. No fleet-wide flawless claim is made here.
 
 ## Requires a human (cannot be faked — house rule number 1)
 

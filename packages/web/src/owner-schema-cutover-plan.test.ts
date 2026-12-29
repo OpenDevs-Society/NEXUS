@@ -105,6 +105,9 @@ function removeEntry(markdown: string, id: string) {
 function validateManifest(markdown: string) {
   const errors: string[] = [];
   if (!markdown.includes(`Base-Head: ${BASE_HEAD}`)) errors.push("base-head");
+  if (!markdown.includes("Base-Head-Policy: historical-parent")) {
+    errors.push("base-head-policy");
+  }
   if (!markdown.includes("## Release runbook")) errors.push("release-runbook");
   if (!markdown.includes("## Rollback runbook")) errors.push("rollback-runbook");
   for (const id of REQUIRED_ENTRIES) {

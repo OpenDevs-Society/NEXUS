@@ -1,13 +1,18 @@
 # NEXUS owner-schema atomic cutover manifest (A0/A1 repo-local — not enabled)
 
 Base-Head: b36d1daadb42894b1427bc2e4c392d49a80c3668
+Base-Head-Policy: historical-parent — Base-Head en son production-code delta'sının parent'ıdır;
+delivery sonrasında HEAD'den bilinçli olarak geride kalır. Doc-only commit production baseline'ı
+değiştirmez; yeni production delta base/hash review gerektirir.
 
-A0 history: base `8d95096bd2b13c9ab589229495bd935f4ebcb463`; A0 yalnızca manifest, conformance
-testi ve QA notu ekledi. A1 current delta: yalnız unwired projector limit-profile propagation ve
-mirror/test/doc değişiklikleri. Bu belge repo-local plan ve conformance test girdiğidir. Live
-router, V2 okuma/yazma/silme/abone olma, authenticated V2 DML grant, V1 read-only policy, legacy
-claim, client-gate enforcement veya Supabase deploy içermez. User choices: separate V2 namespace,
-legacy claim disabled, client gate unwired.
+A0 history: base `8d95096bd2b13c9ab589229495bd935f4ebcb463`, commit
+`b36d1daadb42894b1427bc2e4c392d49a80c3668`; A0 yalnızca manifest, conformance testi ve QA notu
+eklemiştir. A1 committed delta: parent `b36d1daadb42894b1427bc2e4c392d49a80c3668`, commit
+`670cdf4a97af72df0ab5f94e458553db3c41e050`; yalnız unwired projector limit-profile propagation ve
+mirror/test/doc değişiklikleri içermiştir. Bu belge repo-local plan ve conformance test girdiğidir.
+Live router, V2 okuma/yazma/silme/abone olma, authenticated V2 DML grant, V1 read-only policy,
+legacy claim, client-gate enforcement veya Supabase deploy içermez. User choices: separate V2
+namespace, legacy claim disabled, client gate unwired.
 
 ## Status and authorization boundary
 
@@ -309,7 +314,7 @@ legacy claim disabled, client gate unwired.
 
 ## Current-tree baseline (A1)
 
-A0 history yukarıdaki kendi base'inde yalnız manifest/test/QA ekledi. A1 current delta yalnız
+A0 history yukarıdaki kendi base'inde yalnız manifest/test/QA ekledi. A1 committed delta yalnız
 unwired projector signature/guard/limits forwarding ve synchronized mirror'lardır. Aşağıdaki
 tracked hash'ler reviewed A1 delta dışındaki live behavior değişimini makinece kontrol eder.
 Gitignored native mirror'lar CI baseline'ına değil, local five-mirror hash/no-live-call audit'e

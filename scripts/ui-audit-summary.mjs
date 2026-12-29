@@ -1,5 +1,7 @@
 // NEXUS arayüz denetimi özeti — ui-audit.mjs çıktısını (report.json) insan okur bulgu
 // listesine çevirir. Kullanım: SERVE_DIR=www node scripts/ui-audit-summary.mjs  (pnpm audit:ui:summary)
+// ADVISORY: Exit 0 tüm kategorilerin temiz olduğunu garanti etmez; yalnızca bu dosyada açıkça
+// process.exitCode = 1 atanan kapılar fail-closed'dır. Category A dahil bulgular human review gerektirir.
 import { readFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -168,6 +170,8 @@ const uniq = [...new Set(aaTargets.map((x) => x.split(": ")[1]))];
 lines.push("");
 lines.push(`AA ALTINDA DOKUNMA HEDEFİ: ${uniq.length} kontrol${uniq.length ? " → " + uniq.join(" | ") : " (yok)"}`);
 if (uniq.length) process.exitCode = 1;
+lines.push("");
+lines.push("NOT: Exit 0 tüm bulguların temiz olduğunu garanti etmez; summary.txt human review gerektirir.");
 const out = lines.join("\n");
 console.log(out);
 await (await import("node:fs/promises")).writeFile(join(ROOT, DIR, "summary.txt"), out);

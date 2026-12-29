@@ -9,6 +9,8 @@
 //   node scripts/ui-audit.mjs --profiles=phone,desktop
 //   node scripts/ui-audit.mjs --language=ar   → dil/yön kontrolü
 //   node scripts/ui-audit.mjs --no-shots     → yalnızca metrik
+// ADVISORY: Exit 0 yalnızca taramanın tamamlandığını gösterir; bulgu yok demek değildir.
+// report.json ve `pnpm audit:ui:summary` çıktısı human review için birlikte incelenmelidir.
 import { insideRoot } from "./script-utils.cjs";
 import http from "node:http";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
@@ -596,3 +598,4 @@ server.close();
 await writeFile(join(OUT, "report.json"), JSON.stringify(results, null, 1));
 console.log(`\nTAMAM: ${results.length} ölçüm · dil ${LANGUAGE} → ${join(OUT, "report.json")}`);
 console.log(`Ekran görüntüleri: ${join(OUT, "shots")}`);
+console.log("NOT: Exit 0 bulgu yok demek değildir; report.json ve audit:ui:summary human review gerektirir.");
