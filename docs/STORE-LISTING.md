@@ -1,7 +1,7 @@
 # Store listing
 
-Ready-to-paste texts for Microsoft Store (Partner Center). Rewritten 2026-12-23 against the current app; re-check them
-when a feature, plan or connector changes. Nothing here is submitted automatically.
+Ready-to-paste texts for Microsoft Store (Partner Center). Rewritten 2026-12-23 against the current app; What's new
+refreshed for 1.0.77. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
@@ -123,10 +123,10 @@ esphome
 ### What's new (max 1,500 characters)
 
 ```
-• Service worker cache stamps are now consistent across platforms, preventing stale screens after app updates
+• Fixed the Smart App empty-state card on phones, tablets, desktop and RTL languages; Create no longer overlaps or wraps into the wrong column
+• Website: Windows now opens Microsoft Store first, with the direct EXE kept as a secondary option
+• Website: dark-theme brand icons and all affected screenshots were refreshed with new cache stamps
 • The Windows Store package was rebuilt and re-verified with the latest app payload checks
-• Website: the Family plan price is shown on its card, with free household features listed separately
-• Website: brand icons and app-name placeholders were refreshed
 ```
 
 ---
@@ -205,8 +205,8 @@ esphome
 ### Yenilikler (en fazla 1.500 karakter)
 
 ```
-• Servis worker önbellek imzaları platformlar arasında tutarlı hale getirildi; güncelleme sonrası eski ekranlar önlenir
+• Akıllı Uygulama boş durum kartı telefon, tablet, masaüstü ve RTL dillerinde düzeltildi; Oluştur düğmesi artık çakışmıyor veya yanlış sütuna taşmıyor
+• Web sitesinde Windows önce Microsoft Store'u açar, doğrudan EXE ikinci seçenek olarak korunur
+• Web sitesinde koyu tema marka ikonları ve etkilenen tüm ekran görüntüleri yeni önbellek imzalarıyla yenilendi
 • Windows Store paketi güncel uygulama içeriğiyle yeniden derlendi ve paket denetimlerinden geçirildi
-• Web sitesinde Family plan fiyatı kartta gösterilir, ücretsiz ev halkı özellikleri ayrı listelenir
-• Web sitesinde marka ikonları ve uygulama adı yer tutucuları yenilendi
 ```

@@ -1247,16 +1247,17 @@ html.dark .nx-text-link { color: #8FB0FF !important; }
 html:not(.dark) .nx-text-link { color: #3358D4 !important; }
 
 /* 14) Akıllı: "Uygulama Yok" boş kartı ekranın yarısını kaplıyor, Önerilen aşağıda kalıyordu.
-       Tek satırlık bir CTA kartına iner (simge | başlık + alt metin | Oluştur). */
+       Kompakt CTA kartı (simge | başlık + alt metin | Oluştur). Başlık ve alt metin aynı
+       sütunun iki satırında kalır; CTA <a> olduğu için grid seçicisi de a'dır. */
 #tab-smart > [data-purpose="empty-state-card"] {
   display: grid !important; grid-template-columns: 48px minmax(0,1fr) auto; column-gap: 14px; row-gap: 0;
   align-items: center; padding: 16px 18px !important; margin-bottom: 24px !important; text-align: left;
 }
-#tab-smart > [data-purpose="empty-state-card"] > div:first-child { grid-row: 1 / span 2; margin: 0 !important; width: 48px; height: 48px; border-radius: 14px; background: var(--nx-primary-soft, #ECF1FF); display: flex; align-items: center; justify-content: center; }
+#tab-smart > [data-purpose="empty-state-card"] > div:first-child { grid-column: 1; grid-row: 1 / span 2; margin: 0 !important; width: 48px; height: 48px; border-radius: 14px; background: var(--nx-primary-soft, #ECF1FF); display: flex; align-items: center; justify-content: center; }
 #tab-smart > [data-purpose="empty-state-card"] > div:first-child svg { width: 28px !important; height: 28px !important; color: var(--nx-primary) !important; }
-#tab-smart > [data-purpose="empty-state-card"] h2 { font-size: 16px !important; margin: 0 !important; align-self: end; }
-#tab-smart > [data-purpose="empty-state-card"] p { font-size: 13px !important; margin: 0 !important; align-self: start; }
-#tab-smart > [data-purpose="empty-state-card"] button { grid-column: 3; grid-row: 1 / span 2; padding: 10px 18px !important; }
+#tab-smart > [data-purpose="empty-state-card"] h2 { grid-column: 2; grid-row: 1; min-width: 0; font-size: 16px !important; margin: 0 !important; align-self: end; }
+#tab-smart > [data-purpose="empty-state-card"] p { grid-column: 2; grid-row: 2; min-width: 0; font-size: 13px !important; margin: 0 !important; align-self: start; }
+#tab-smart > [data-purpose="empty-state-card"] a { grid-column: 3; grid-row: 1 / span 2; min-width: 0; max-width: 100%; padding: 10px 18px !important; }
 html.dark #tab-smart > [data-purpose="empty-state-card"] > div:first-child { background: rgba(51,102,240,.18); }
 
 /* 15) Sohbet: karşılama başlığı dar ekranda 4 satıra çıkmasın; mod çiplerinde devamı olduğunu gösteren yumuşak geçiş. */
@@ -2174,7 +2175,11 @@ html:not([lang="tr"]):not([lang="en"]) #favorites-grid > a > p[id] { white-space
 html:not([lang="tr"]):not([lang="en"]) .nx-side-ai-txt :is(b, small) { white-space: normal; line-height: 1.25; }
 [data-purpose="nexus-points-card"] h2 { overflow-wrap: anywhere; hyphens: auto; }
 #tab-smart > [data-purpose="empty-state-card"] { grid-template-columns: 48px minmax(0, 1fr) fit-content(42%) !important; }
-#tab-smart > [data-purpose="empty-state-card"] button { white-space: normal; overflow-wrap: anywhere; }
+#tab-smart > [data-purpose="empty-state-card"] a { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  #tab-smart > [data-purpose="empty-state-card"] { grid-template-columns: 48px minmax(0, 1fr) !important; }
+  #tab-smart > [data-purpose="empty-state-card"] a { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 12px; }
+}
 @media (max-width: 420px) {
   html:not([lang="tr"]):not([lang="en"]) #tabs > button { font-size: 12.5px; padding-inline: 4px; }
   html:not([lang="tr"]):not([lang="en"]) #tabs > button > svg { display: none; }

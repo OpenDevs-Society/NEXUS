@@ -49,6 +49,50 @@ try {
     await page.locator('input[name="nx-density"][value="' + value + '"]').check();
     await checkDensity(value);
   }
+  async function assertSmartEmptyCard() {
+    const layout = await page.locator('#tab-smart > [data-purpose="empty-state-card"]').evaluate((card) => {
+      const box = (el) => {
+        const rect = el.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom };
+      };
+      const title = card.querySelector("h2");
+      const subtitle = card.querySelector("p");
+      const cta = card.querySelector("a");
+      const cardBox = box(card);
+      const titleBox = box(title);
+      const subtitleBox = box(subtitle);
+      const ctaBox = box(cta);
+      const rtl = getComputedStyle(card).direction === "rtl";
+      const ctaSideNoOverlap = rtl
+        ? ctaBox.right <= Math.min(titleBox.x, subtitleBox.x) + 1
+        : ctaBox.x >= Math.max(titleBox.right, subtitleBox.right) - 1;
+      const ctaBelow = ctaBox.y >= Math.max(titleBox.bottom, subtitleBox.bottom) - 1 &&
+        (rtl ? Math.abs(ctaBox.right - titleBox.right) <= 1 : Math.abs(ctaBox.x - titleBox.x) <= 1);
+      const ctaVerticalInside = ctaBox.y >= cardBox.y - 1 && ctaBox.bottom <= cardBox.bottom + 1;
+      const textWidth = Math.max(titleBox.right - titleBox.x, subtitleBox.right - subtitleBox.x);
+      return {
+        case: `${document.documentElement.lang || "unknown"} ${innerWidth}px`,
+        card: cardBox,
+        title: titleBox,
+        subtitle: subtitleBox,
+        cta: ctaBox,
+        sameTextX: Math.abs(titleBox.x - subtitleBox.x) <= 1,
+        stacked: subtitleBox.y >= titleBox.bottom - 1,
+        direction: rtl ? "rtl" : "ltr",
+        ctaSideNoOverlap,
+        ctaBelow,
+        ctaPlacement: ctaVerticalInside && (ctaSideNoOverlap || ctaBelow),
+        ctaVerticalInside,
+        textWidth,
+        textNotSqueezed: innerWidth > 480 || textWidth >= 120,
+        pageOverflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.ok(
+      layout.sameTextX && layout.stacked && layout.ctaPlacement && layout.textNotSqueezed && layout.pageOverflow <= 1,
+      `Smart empty card layout: ${JSON.stringify(layout)}`,
+    );
+  }
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
     await account("a@nexus.local");
@@ -70,6 +114,7 @@ try {
     }
     await page.goto(origin + "/nexus-smart.html");
     await page.evaluate(() => document.fonts.ready.then(() => true));
+    await assertSmartEmptyCard();
     const tabs = page.locator('nav[data-purpose="tabs"]');
     assert.equal(await page.locator("#btn-tab-clickrun").innerText(), "Tıkla ve çalıştır");
     for (const id of ["smart", "clickrun", "automation"]) {
@@ -111,6 +156,7 @@ try {
     }, language);
     await page.goto(origin + "/nexus-smart.html");
     await page.evaluate(() => document.fonts.ready.then(() => true));
+    await assertSmartEmptyCard();
     const tabs = page.locator('nav[data-purpose="tabs"]');
     assert.equal(await page.locator("#btn-tab-clickrun").innerText(), label);
     const layout = await tabs.evaluate((nav) => ({

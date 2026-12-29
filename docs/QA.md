@@ -2052,6 +2052,40 @@ qualification remain human steps. VexLab, Takip-i-Dura-m, Oyun and DiscorexBot w
 not audited and no currency claim is made for them. Excluded PR/issue records were not
 merged, reviewed, commented on or closed.
 
+## Smart App empty-state and 1.0.77 release candidate (2026-12-30 local)
+
+This is the local pre-deploy record for 1.0.77. It does not claim a Store submission,
+Microsoft certification, clean-machine installation, or post-deploy/live results.
+
+- The Smart App empty-state defect was a real grid-placement bug: the CTA is an `a`, not a
+  `button`, and the title/subtitle were auto-placed into separate columns. `css/nexus-ui.css`
+  now places the icon, two-line text and CTA explicitly, with a phone layout that moves the CTA
+  below the text. `scripts/verify-layout.mjs` permanently checks text alignment, stacking,
+  direction-aware CTA placement, text width and page overflow. Final `pnpm verify:layout`
+  exited 0 with `PASS layout, search, reload, account and preview isolation`. Separate release-
+  payload Chromium probes passed **4/4 LTR/desktop cases** and **24/24 RTL cases** across Arabic,
+  Persian, Hebrew and Urdu, with **0 language mismatches**, **0 failures** and **180 px minimum
+  phone text width**.
+- The owner-schema guard initially caught the intentional `app-version.js` delta. Its reviewed
+  1.0.77 baseline was updated without changing owner-schema/router/V2 behavior; the focused test
+  passed **7/7**, then the final single-worker suite passed **180/180 files and 3,273/3,273 tests**
+  with exit 0 in **391.18 s**.
+- All **32** TR/EN light/dark site captures completed; exactly the four affected Smart images
+  changed. The generated-output audit covered **477 build-changed files** (476 HTML plus
+  `assets/site.js`), the separately versioned `downloads/current.json`, **68/68 Store-primary
+  CTAs**, **544 slides / 1,632 shot URLs**, and found **0 unexpected lines / 0 mismatches**.
+  The final guarded `-RequireIdentical` build passed **923/923 files / differenceCount 0**; root
+  `public/` stayed **61/61 / differenceCount 0** after build and smoke. Site smoke passed with
+  **0 notes**, and all eight protected hashes remained unchanged.
+- Native payload mirrors passed byte comparison: **704/704 iOS**, **704/704 Android**, and
+  **694/694 compared desktop files**, with zero missing/added/mismatched files. The four Cordova
+  placeholders remain zero-byte and byte-identical. The offline shell passed **144 files /
+  3,132,707 bytes / 13,021 bytes headroom / 0 missing**, with matching
+  `nexus-shell-a16e0e09d4a4` stamps in source, www, iOS, Android and desktop.
+- Version manifests are **1.0.77** (Android/iOS build **10077**), and `current.json` is unpinned
+  at **1.0.77**. `docs/STORE-LISTING.md` contains the updated EN/TR “What’s new” text. The Store
+  APPX and public release/live verification are separate later steps, not claimed by this record.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
