@@ -1828,6 +1828,60 @@ timeout behavior remain external qualification items; equivalent bare-query wire
 transports are not claimed. Non-ASCII Digest credentials are intentionally unavailable after the
 initial Basic request. No fleet-wide flawless claim is made here.
 
+## Owner-schema A0 atomic-cutover manifest — repo-local only (2026-12-29)
+
+- A0 adds `docs/OWNER-SCHEMA-CUTOVER.md` and
+  `packages/web/src/owner-schema-cutover-plan.test.ts`; it changes no `src/app`, `www`, live SQL,
+  or delete-account function file. The manifest pins base head
+  `8d95096bd2b13c9ab589229495bd935f4ebcb463`, 26 touch-point entries with eight required fields,
+  19 rollout/rollback steps, and SHA-256 baselines for both migrations, both delete-account files,
+  `app-version.js`, and both cloud-sync mirrors. Missing entries/fields/steps, invalid statuses,
+  hash mismatches, live V2 enablement references, authenticated V2 DML grants, and V1 policy/grant
+  changes fail closed.
+- The conformance tests exercise the real production helpers through a minimal cloud-sync loader:
+  a V1-only old client still reads `user@example.com_nexusTheme`; ambiguous reverse parse throws
+  `state_quarantined` without changing the stored value; identical values with two independently
+  validated owner attestations return `claim_conflict`; and missing attestations return
+  `evidence_required`. These checks do not enable V2 read/write/claim/subscription. Release and
+  rollback mutation fixtures reject partial `ENABLE_*` enablement, flag before grant/verify or
+  hosted/owner prerequisites, function before table, V1 read-only before drain, rollback client-off
+  not first, revoke before drain, table drop before the previous function or before destructive
+  approvals, retain/drop conflicts, and V1 restore before policy approval.
+- Initial red evidence was **3 passed / 4 failed** while the manifest was absent. A Markdown-table
+  whitespace parser bug then produced **5 passed / 2 failed**; whitespace-tolerant parsing fixed it
+  to **7/7**. Independent turn 10 reported **overall CLEAN** with two LOW items (incomplete
+  prerequisite-order enforcement and one inverted rollback phrase). Their regression run was red
+  **5/2** before the fix and green **7/7** afterward. Turn 11 remained **CLEAN** and found one LOW:
+  destructive approvals could follow `TABLE_DROP`. That regression was red **6 passed / 1 failed**
+  before the fix and green **7/7** afterward. Turn 12 reported **overall CLEAN with no new
+  findings**, independently recomputed all seven baseline hashes, and mechanically rechecked the
+  validators. Reviewer execution tools were denied, so test/typecheck/format results are reported
+  artifacts; validator and hash checks were independently reproduced.
+- The direct isolated full suite exited **0** with **179 files / 3,263 tests in 84.25 s**
+  (`C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-schema-a0-full-suite-direct.log`). Mobile
+  Chromium E2E passed **13/13**, exit 0
+  (`C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-schema-a0-mobile-e2e.log`). Focused A0
+  tests passed **7/7**; typecheck, Prettier/format check, diff check, and explicit encoding/link
+  audits passed.
+- Pre-QA guarded build and final verification exited 0: build **923/923 files / differenceCount 0**;
+  root `public/` **61/61 / differenceCount 0** after build and smoke; all eight protected hashes
+  `True`; smoke **0 informational notes**. SHELL remains **144 files / 3,132,194 bytes / 13,534
+  bytes headroom / 0 missing**, stamp `nexus-shell-0dabaa9e4fd4` on src/www and all native mirrors.
+  Evidence logs are `C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-schema-a0-guarded-build-pre-qa.log`
+  and `C:\\Users\\MSI\\AppData\\Local\\Temp\\nexus-owner-schema-a0-final-verify-pre-qa.log`.
+
+Limits: **A0 is repo-local design/test preparation only**. **B-DEFERRED** live router, every
+writer/reader/subscription, realtime, backup/import/export/cleanup, authenticated V2 DML grants,
+V1 read-only, delete-account deployment, and client-gate enforcement require a separate explicit
+user approval and one atomic all-writer cutover. **C-REQUIRED** disposable hosted Supabase
+qualification and owner decisions for old-client coexistence/drain, local-only accounts, recovery
+retention, length reconciliation, and universal caps remain open. Legacy claim stays disabled and
+the client gate stays unwired. Inventory coverage is not exhaustive proof: about 120 non-lang
+`src/app` JS files plus auth/cloud-sync were covered, HTML script order only 10 representative
+pages, language dictionaries only by structure spot-check, and inline/root/www copies were outside
+the original scope. Unclassified direct access blocks cutover; a machine audit is required before
+B. No hosted qualification, live cutover, or fleet-wide flawless claim is made here.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
