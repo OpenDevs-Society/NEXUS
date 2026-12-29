@@ -2532,6 +2532,18 @@ function renderHeader(c, currentPath = '') {
 </header>`;
 }
 
+// Ekran görüntüleri de içerikleriyle sürümlenir: /images/* yedi gün cache'lendiği
+// için yeni capture, eski PNG'yi önbellekte bırakmış bir ziyaretçide görünmez kalmasın.
+const SHOT_SRC = new Map();
+function shotSrc(relativePath) {
+  if (!SHOT_SRC.has(relativePath)) {
+    const file = join(PUB, 'images', 'shots', ...relativePath.split('/'));
+    const stamp = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
+    SHOT_SRC.set(relativePath, `/images/shots/${relativePath}?v=${stamp}`);
+  }
+  return SHOT_SRC.get(relativePath);
+}
+
 function renderHero(c, hasShots) {
   const isTr = c.lang === 'tr';
   // Etiketler uygulamadaki gercek ekran basliklarindan yaziilir (verify-site bunu
@@ -2580,7 +2592,11 @@ function renderHero(c, hasShots) {
       <div class="phone-case" id="phoneMockup" title="${isTr ? 'NEXUS ekranları' : tx('NEXUS screens')}">
         <div class="phone-inner-screen">
           <div class="phone-screen-content">
-            ${shots.map((s, i) => `<div class="shot-slide${i === 0 ? ' active' : ''}" data-shot="${s.file}" data-label="${esc(s.label)}"><img src="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-light="/images/shots/${isTr ? '' : 'en/'}${s.file}.png" data-dark="/images/shots/${isTr ? '' : 'en/'}dark/${s.file}.png" alt="${esc(c.hero.shotAlt)} — ${esc(s.label)}" width="390" height="844"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('\n            ')}
+            ${shots.map((s, i) => {
+              const light = `${isTr ? '' : 'en/'}${s.file}.png`;
+              const dark = `${isTr ? '' : 'en/'}dark/${s.file}.png`;
+              return `<div class="shot-slide${i === 0 ? ' active' : ''}" data-shot="${s.file}" data-label="${esc(s.label)}"><img src="${shotSrc(light)}" data-light="${shotSrc(light)}" data-dark="${shotSrc(dark)}" alt="${esc(c.hero.shotAlt)} — ${esc(s.label)}" width="390" height="844"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`;
+            }).join('\n            ')}
           </div>
           <div class="phone-glass-shine"></div>
         </div>
@@ -2820,8 +2836,23 @@ function renderDownloads(c) {
     <div class="sec-head rv"><h2>${esc(c.downloads.heading)}</h2><p>${esc(c.downloads.lead)}</p></div>
     <div class="dl-grid">
       ${c.downloads.cards
-        .map(
-          ([plat, ic, name, sub, file, ext]) => `<div class="dl-card rv" data-platform="${plat}">
+        .map(([plat, ic, name, sub, file, ext]) => {
+          const isWindows = plat === 'windows';
+          const primaryHref = isWindows
+            ? c.lang === 'tr'
+              ? WINDOWS_STORE_URL_TR
+              : WINDOWS_STORE_URL
+            : `${DL_BASE}/${file}`;
+          const primaryAttrs = isWindows ? 'target="_blank" rel="noopener"' : 'download';
+          const primaryLabel = isWindows
+            ? 'Microsoft Store'
+            : c.lang === 'tr'
+              ? 'İndir'
+              : tx('Download');
+          const extension = isWindows
+            ? `<a class="dl-sums" data-direct-exe href="${DL_BASE}/${file}" download title="${file}">${ext}</a>`
+            : `<span>${plat === 'android' ? 'APK' : '.deb'}</span>`;
+          return `<div class="dl-card rv" data-platform="${plat}">
         <div class="dl-top">
           <div class="dl-ic">${getPlatformLogo(plat)}</div>
           <h3>${esc(name)}</h3>
@@ -2829,12 +2860,12 @@ function renderDownloads(c) {
         </div>
         <div class="dl-meta">
           <span><b data-nexus-ver>${APP_VERSION}</b></span>
-          <span>${plat === 'windows' ? '.exe' : plat === 'android' ? 'APK' : '.deb'}</span>
+          ${extension}
           <a class="dl-sums" href="${DL_BASE}/${SUMS[plat]}" target="_blank" rel="noopener" title="${sumsLabel}">${c.lang === 'tr' ? 'Dosyayı doğrula' : tx('Verify file')}</a>
         </div>
-        <a class="btn btn-primary" href="${DL_BASE}/${file}" download>${icon('download')}${c.lang === 'tr' ? 'İndir' : tx('Download')}</a>
-      </div>`
-        )
+        <a class="btn btn-primary" href="${primaryHref}" ${primaryAttrs}>${icon('download')}${primaryLabel}</a>
+      </div>`;
+        })
         .join('\n      ')}
     </div>
     <p class="dl-note">${esc(c.downloads.smartScreenNote)}</p>
@@ -3263,7 +3294,8 @@ function landingSchema(c) {
       name: 'NEXUS' + (isTr ? ' — ' + name : ' — ' + name),
       applicationCategory: 'HomeApplication',
       operatingSystem: plat === 'windows' ? 'Windows' : plat === 'android' ? 'Android' : 'Linux',
-      url: dl(file),
+      url: plat === 'windows' ? (isTr ? WINDOWS_STORE_URL_TR : WINDOWS_STORE_URL) : dl(file),
+      ...(plat === 'windows' ? { downloadUrl: dl(file) } : {}),
       offers: { '@type': 'Offer', price: '0', priceCurrency: isTr ? 'TRY' : 'USD' },
     }));
   return {

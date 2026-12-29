@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       only_macos:
-        description: 'Yalnız macOS derle (Windows/Linux atlanır) — bozuk macOS assetini onarmak için'
+        description: 'Yalnız macOS derle ve mevcut release assetlerini doğrula — hiçbir release dosyasını değiştirmez'
         type: boolean
         default: false
       target_tag:
-        description: 'Yayın etiketi (örn. v1.0.62). Boşsa çalışan ref adı kullanılır.'
+        description: 'Yalnız only_macos doğrulamasında farklı mevcut release; normal derlemede çalışan ref ile aynı olmalı'
         type: string
         required: false
 
@@ -26,6 +26,13 @@ permissions:
 env:
   RELEASE_TAG: ${{ inputs.target_tag || github.ref_name }}
 
+# Aynı release'i hedefleyen işleri serileştir; doğrulama ile upload arasında başka bir
+# workflow run'ın asset değiştirmesini önle. Published release'ler oluşturulduktan sonra
+# bu akış tarafından değiştirilmez; düzeltme yeni bir tag ile yapılır.
+concurrency:
+  group: nexus-release-${{ inputs.target_tag || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   # Sürüm nexus-releases'te TEK yerde ve derlemelerden ÖNCE oluşturulur. Eskiden ilk derleme işi
   # (electron-builder) ile Android iş akışı aynı anda oluşturmaya çalışıyor, biri GitHub'dan 422
@@ -34,11 +41,26 @@ jobs:
   # işleri hiç çalışmaz: orada RELEASES_TOKEN yok ve yayın yalnız ana depodan yapılır.
   prepare:
     if: github.repository == 'OpenDevs-Society/NEXUS' && (startsWith(github.ref, 'refs/tags/v') || inputs.only_macos)
+    outputs:
+      existed: ${{ steps.release.outputs.existed }}
     runs-on: ubuntu-latest
     steps:
+      - name: Yayın hedefini doğrula
+        shell: bash
+        env:
+          TARGET_TAG: ${{ inputs.target_tag }}
+          ONLY_MACOS: ${{ inputs.only_macos }}
+        run: |
+          if [ -n "$TARGET_TAG" ] && [ "$TARGET_TAG" != "$GITHUB_REF_NAME" ] && [ "$ONLY_MACOS" != "true" ]; then
+            echo "::error::Normal derlemede target_tag ($TARGET_TAG) ile çalışan ref ($GITHUB_REF_NAME) aynı olmalı; release oluşturmadan önce reddedildi."
+            exit 1
+          fi
+
       - name: Sürümü oluştur ya da var olanı doğrula
+        id: release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          ONLY_MACOS: ${{ inputs.only_macos }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::error::RELEASES_TOKEN gizli anahtarı tanımlı değil (Settings → Secrets → Actions)."
@@ -46,11 +68,51 @@ jobs:
           fi
           TAG="${RELEASE_TAG}"
           REPO=Enard52/nexus-releases
-          # Oluşturmayı dene; Android iş akışı aynı anda oluşturduysa hata yok sayılır ve sürümün
-          # görünür olması beklenir (oluşturma yarışında kazanan kim olursa olsun sonuç tek sürüm).
+          classify_release() {
+            local response status http_status desktop_assets existed
+            if response=$(gh api --include "repos/$REPO/releases/tags/$TAG" 2>&1); then status=0; else status=$?; fi
+            http_status=$(printf '%s' "$response" | sed -n 's/^HTTP\/[0-9.]* \([0-9][0-9][0-9]\).*/\1/p' | tail -n 1)
+            if [ "$status" -eq 0 ] && [ "$http_status" = "200" ]; then
+              if ! desktop_assets=$(printf '%s' "$response" | sed '1,/^\r*$/d' | jq -e -r 'if (type == "object" and (.tag_name? | type == "string") and (.assets? | type == "array") and (.assets | all(.[]; (.name? | type == "string")))) then [.assets[].name | select(startswith("NEXUS-Setup") or startswith("NEXUS-linux") or startswith("NEXUS-mac") or startswith("SHA256SUMS-Windows") or startswith("SHA256SUMS-Linux") or startswith("SHA256SUMS-macOS") or startswith("latest"))] | length else error("invalid release schema") end'); then
+                echo "::error::Release asset JSON parse or schema validation failed."
+                return 1
+              fi
+              case "$desktop_assets" in
+                ''|*[!0-9]*)
+                  echo "::error::Invalid desktop asset count: '$desktop_assets'"
+                  return 1
+                  ;;
+              esac
+              if [ "$ONLY_MACOS" = "true" ] && [ "$desktop_assets" -eq 0 ]; then
+                echo "::error::only_macos doğrulaması için $TAG içinde desktop asset yok."
+                return 1
+              fi
+              if [ "$desktop_assets" -gt 0 ]; then existed=true; else existed=false; fi
+              echo "existed=$existed" >> "$GITHUB_OUTPUT"
+              echo "$TAG classification: existed=$existed desktopAssets=$desktop_assets"
+              return 0
+            fi
+            if [ "$http_status" = "404" ]; then return 2; fi
+            echo "::error::Release classification failed (gh status=$status http=$http_status): $response"
+            return 1
+          }
+          if classify_release; then exit 0; else RESULT=$?; fi
+          if [ "$RESULT" -ne 2 ]; then exit 1; fi
+          if [ "$ONLY_MACOS" = "true" ]; then
+            echo "::error::only_macos salt doğrulama modudur; $TAG release'i zaten var olmalı, yeni release oluşturulmaz."
+            exit 1
+          fi
           for i in 1 2 3 4 5 6; do
-            if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then echo "$TAG hazır."; exit 0; fi
-            gh release create "$TAG" --repo "$REPO" --title "NEXUS ${TAG#v}" --notes "NEXUS ${TAG#v}" || true
+            if classify_release; then exit 0; else RESULT=$?; fi
+            if [ "$RESULT" -eq 1 ]; then exit 1; fi
+            if ! gh release create "$TAG" --repo "$REPO" --title "NEXUS ${TAG#v}" --notes "NEXUS ${TAG#v}"; then
+              if classify_release; then
+                echo "$TAG başka iş tarafından oluşturuldu; güncel classification kaydedildi."
+                exit 0
+              fi
+              echo "::error::$TAG oluşturulamadı ve güncel release classification yapılamadı."
+              exit 1
+            fi
             sleep $((i*5))
           done
           echo "::error::$TAG sürümü oluşturulamadı ya da görünür olmadı."
@@ -59,7 +121,7 @@ jobs:
   build:
     needs: prepare
     # prepare etiketsiz elle çalıştırmalarda atlanır (yayın yok); derleme yine çalışır.
-    # only_macos elle onarım modunda Windows/Linux derlemesi atlanır (mevcut asset'ler korunur).
+    # only_macos salt doğrulama modunda Windows/Linux derlemesi atlanır.
     if: ${{ github.repository == 'OpenDevs-Society/NEXUS' && !cancelled() && needs.prepare.result != 'failure' && !inputs.only_macos }}
     strategy:
       fail-fast: false
@@ -71,20 +133,46 @@ jobs:
           - os: windows-latest
             target: --win
             suffix: ""
+            expect: "NEXUS-Setup.exe"
           - os: ubuntu-latest
             target: --linux
             suffix: ""
+            expect: "NEXUS-linux.AppImage,NEXUS-linux.deb,NEXUS-linux.rpm"
           # Linux ARM64 (Raspberry Pi 4/5, ARM dizüstü/sunucu): x64 koşucuda çapraz derlenir.
           # Dosya adları x64 ile çakışmasın diye -arm64 eki alır.
           - os: ubuntu-latest
             target: --linux AppImage deb rpm --arm64 -c.appImage.artifactName=NEXUS-linux-arm64.\${ext} -c.deb.artifactName=NEXUS-linux-arm64.\${ext} -c.rpm.artifactName=NEXUS-linux-arm64.\${ext}
             suffix: "-arm64"
+            expect: "NEXUS-linux-arm64.AppImage,NEXUS-linux-arm64.deb,NEXUS-linux-arm64.rpm"
     runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: desktop
     steps:
       - uses: actions/checkout@v7
+
+      - name: Yayın hedefini doğrula
+        shell: bash
+        env:
+          TARGET_TAG: ${{ inputs.target_tag }}
+        run: |
+          if [ -n "$TARGET_TAG" ] && [ "$TARGET_TAG" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Normal derlemede target_tag ($TARGET_TAG) ile çalışan ref ($GITHUB_REF_NAME) aynı olmalı; farklı mevcut release yalnızca only_macos salt doğrulamasında seçilebilir."
+            exit 1
+          fi
+
+      - name: Yayın modunu doğrula
+        shell: bash
+        env:
+          EXISTED: ${{ needs.prepare.outputs.existed }}
+          ONLY_MACOS: ${{ inputs.only_macos }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* || "$ONLY_MACOS" == "true" ]]; then
+            case "$EXISTED" in
+              true|false) ;;
+              *) echo "::error::Prepare existed output eksik veya geçersiz: '$EXISTED'"; exit 1 ;;
+            esac
+          fi
 
       - uses: actions/setup-node@v7
         with:
@@ -138,7 +226,9 @@ jobs:
           # İmza sertifikası yoksa imzasız derlenir (ücretsiz). CSC_LINK tanımsızken boş
           # string atanmaması için zaten hiç yansıtılmıyor; identity "-" imzalamayı kapatır.
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npx electron-builder ${{ matrix.target }} --publish ${{ startsWith(github.ref, 'refs/tags/v') && 'always' || 'never' }}
+        # Yayın yalnızca yeni tag release'inde açılır. Mevcut release rerun'ında binary,
+        # blockmap ve latest.yml dahil hiçbir asset electron-builder tarafından değiştirilmez.
+        run: npx electron-builder ${{ matrix.target }} --publish ${{ startsWith(github.ref, 'refs/tags/v') && needs.prepare.outputs.existed != 'true' && 'always' || 'never' }}
 
       # Kemer + yedek: gerçek üretile paketin içine bakılır. Bulunan eksik burada kırmızı
       # işaret bırakır; sessiz ölü kurulum bir daha fark edilmeden çıkmasın.
@@ -166,6 +256,16 @@ jobs:
           done > SHA256SUMS-${{ runner.os }}${{ matrix.suffix }}.txt
           cat SHA256SUMS-${{ runner.os }}${{ matrix.suffix }}.txt
 
+      # Eski release rerun'ında electron-builder binary upload'ı atlayabilir. Checksum'ı
+      # --clobber ile yazmadan ÖNCE yayınlanan asset digest'ini yerel özetle karşılaştır;
+      # uyuşmazlıkta iş kırmızı olur ve bilinen iyi manifest korunur.
+      - name: Yayınlanan paketleri özetlerle doğrula
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: node ../scripts/verify-release-digests.cjs --repo Enard52/nexus-releases --tag "${RELEASE_TAG}" --sums "dist/SHA256SUMS-${{ runner.os }}${{ matrix.suffix }}.txt" --expect "${{ matrix.expect }}"
+
       - name: Özetleri sürüme ekle
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
@@ -174,14 +274,21 @@ jobs:
         run: |
           # Geçici GitHub hatalarını (502/503) emmek için 4 deneme, artan bekleme.
           retry() { n=0; until "$@"; do n=$((n+1)); [ "$n" -ge 4 ] && return 1; echo "::warning::deneme $n başarısız; $((n*15)) sn sonra yeniden"; sleep $((n*15)); done; }
-          retry gh release upload "${GITHUB_REF_NAME}" "dist/SHA256SUMS-${{ runner.os }}${{ matrix.suffix }}.txt" --clobber --repo Enard52/nexus-releases
+          retry gh release upload "${RELEASE_TAG}" "dist/SHA256SUMS-${{ runner.os }}${{ matrix.suffix }}.txt" --clobber --repo Enard52/nexus-releases
+
+      - name: Yayınlanan özetleri son kez doğrula
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: node ../scripts/verify-release-digests.cjs --repo Enard52/nexus-releases --tag "${RELEASE_TAG}" --sums "dist/SHA256SUMS-${{ runner.os }}${{ matrix.suffix }}.txt" --expect "${{ matrix.expect }}"
 
       - name: Yerel derleme işaretini kaldır
         if: startsWith(github.ref, 'refs/tags/v') && matrix.os == 'ubuntu-latest'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-        run: gh release delete-asset "${GITHUB_REF_NAME}" LOCAL-BUILD.txt --yes --repo Enard52/nexus-releases || true
+        run: gh release delete-asset "${RELEASE_TAG}" LOCAL-BUILD.txt --yes --repo Enard52/nexus-releases || true
 
       # Yalnızca bilgi amaçlı kopya (etiketsiz çalıştırmalarda indirilebilir):
       # yayından SONRA çalışır ve başarısız olursa (ör. Actions artifact kotası)
@@ -206,7 +313,7 @@ jobs:
 # APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID + variables.MACOS_SIGN=true.
   macos:
     needs: [prepare, build]
-    # only_macos elle onarımında build atlanır; always() + açık koşul ile macOS yine çalışır.
+    # only_macos salt doğrulamada build atlanır; always() + açık koşul ile macOS yine çalışır.
     if: ${{ always() && github.repository == 'OpenDevs-Society/NEXUS' && !cancelled() && vars.MACOS_BUILD == 'true' && needs.prepare.result != 'failure' && (needs.build.result == 'success' || inputs.only_macos) }}
     runs-on: macos-latest
     defaults:
@@ -214,6 +321,19 @@ jobs:
         working-directory: desktop
     steps:
       - uses: actions/checkout@v7
+
+      - name: Yayın modunu doğrula
+        shell: bash
+        env:
+          EXISTED: ${{ needs.prepare.outputs.existed }}
+          ONLY_MACOS: ${{ inputs.only_macos }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* || "$ONLY_MACOS" == "true" ]]; then
+            case "$EXISTED" in
+              true|false) ;;
+              *) echo "::error::Prepare existed output eksik veya geçersiz: '$EXISTED'"; exit 1 ;;
+            esac
+          fi
 
       - uses: actions/setup-node@v7
         with:
@@ -260,7 +380,8 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: npx electron-builder --mac --publish ${{ startsWith(github.ref, 'refs/tags/v') && 'always' || 'never' }}
+        # Yeni release'te publish; mevcut release ve only_macos salt doğrulamada never.
+        run: npx electron-builder --mac --publish ${{ startsWith(github.ref, 'refs/tags/v') && needs.prepare.outputs.existed != 'true' && !inputs.only_macos && 'always' || 'never' }}
 
       # Kemer + yedek: üretilmiş .app içindeki app.asar gerçekten denetlenir.
       # Evrensel (x64+arm64) paket: iki mimarinin asar'ları farklıysa birleştirici küçük bir giriş app.asar'ı bırakır,
@@ -297,24 +418,18 @@ jobs:
           done > SHA256SUMS-macOS.txt
           cat SHA256SUMS-macOS.txt
 
-      # Elle onarım modunda (only_macos) electron-builder --publish never çalışır; paketler
-      # burada açıkça yüklenir. Etiket itmesinde electron-builder zaten yayınlar.
-      - name: macOS paketlerini sürüme ekle (elle onarım)
-        if: inputs.only_macos
+      # only_macos salt doğrulamadır: burada binary/blockmap/latest-mac.yml upload yok.
+      # Mevcut release'leri değiştirmek yerine düzeltme yeni tag ile yayınlanır.
+
+      - name: Yayınlanan paketleri özetlerle doğrula
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.only_macos
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-        run: |
-          cd dist
-          ls *.dmg *.zip 2>/dev/null || { echo "::error::DMG/ZIP üretilmedi — derleme sessizce kırılmış olabilir."; exit 1; }
-          retry() { n=0; until "$@"; do n=$((n+1)); [ "$n" -ge 4 ] && return 1; echo "::warning::deneme $n başarısız; $((n*15)) sn sonra yeniden"; sleep $((n*15)); done; }
-          for f in *.dmg *.zip *.blockmap latest-mac.yml; do
-            [ -f "$f" ] || continue
-            retry gh release upload "${RELEASE_TAG}" "$f" --clobber --repo Enard52/nexus-releases
-          done
+        run: node ../scripts/verify-release-digests.cjs --repo Enard52/nexus-releases --tag "${RELEASE_TAG}" --sums "dist/SHA256SUMS-macOS.txt" --expect "NEXUS-mac.dmg,NEXUS-mac.zip"
 
       - name: Özetleri sürüme ekle
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.only_macos
+        if: startsWith(github.ref, 'refs/tags/v') && !inputs.only_macos
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
@@ -326,3 +441,10 @@ jobs:
             exit 1
           fi
           retry gh release upload "${RELEASE_TAG}" "dist/SHA256SUMS-macOS.txt" --clobber --repo Enard52/nexus-releases
+
+      - name: Yayınlanan özetleri son kez doğrula
+        if: startsWith(github.ref, 'refs/tags/v') && !inputs.only_macos
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: node ../scripts/verify-release-digests.cjs --repo Enard52/nexus-releases --tag "${RELEASE_TAG}" --sums "dist/SHA256SUMS-macOS.txt" --expect "NEXUS-mac.dmg,NEXUS-mac.zip"

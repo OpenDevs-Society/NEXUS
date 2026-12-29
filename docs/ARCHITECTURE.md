@@ -147,8 +147,11 @@ published site bundle for `service_role` leaks before deploying
    brake). `--changelog` regenerates `CHANGELOG.md` from Conventional Commits.
 2. Push to `main` → marketing site deploys (path-filtered, smoke-verified
    before `wrangler pages deploy`).
-3. Tag `v*` → signed Windows (x64/arm64) + Linux (AppImage/deb) + Android
-   (signed APK) land in `nexus-releases` with checksums + SBOM.
+3. Tag `v*` → unsigned Windows (x64/arm64) + Linux (AppImage/deb/rpm) + Android
+   (signed APK) land in `nexus-releases` with checksums + SBOM. Existing releases
+   are immutable after creation; published asset digests are verified before
+   checksum upload. The Microsoft Store package is a separate channel and is
+   signed by Microsoft.
 4. `release-catchup.yml` (6 h cron) self-heals incomplete release tags by
    re-dispatching the desktop build.
 

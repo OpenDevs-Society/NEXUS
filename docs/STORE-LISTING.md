@@ -123,15 +123,10 @@ esphome
 ### What's new (max 1,500 characters)
 
 ```
-• Large screens: pages use the space better, and headings and boxes side by side now line up
-• Clearer, centred buttons and tidier spacing on phone, tablet and computer
-• NEXUS AI answers now have a button to report a reply
-• Movie mode also finds speakers and TVs with English names
-• Translations: misplaced and garbled labels fixed, many more screens translated
-• Buttons that had nothing to act on are now hidden
-• Store version: updates and start with Windows are handled by Windows
-• Damaged device pictures repaired
-• Night preparation and summary pages now show your devices on the first open
+• Service worker cache stamps are now consistent across platforms, preventing stale screens after app updates
+• The Windows Store package was rebuilt and re-verified with the latest app payload checks
+• Website: the Family plan price is shown on its card, with free household features listed separately
+• Website: brand icons and app-name placeholders were refreshed
 ```
 
 ---
@@ -210,13 +205,8 @@ esphome
 ### Yenilikler (en fazla 1.500 karakter)
 
 ```
-• Büyük ekranlarda sayfalar alanı daha iyi kullanıyor, yan yana başlık ve kutular aynı hizada
-• Telefon, tablet ve bilgisayarda daha belirgin, ortalı düğmeler ve düzenli aralıklar
-• NEXUS AI yanıtlarını bildirme düğmesi eklendi
-• Film modu İngilizce adlı hoparlör ve televizyonları da buluyor
-• Çeviriler: kaymış ve bozuk yazılar düzeltildi, çok daha fazla ekran çevrildi
-• Yapacak bir şeyi olmayan düğmeler artık gizli
-• Mağaza sürümünde güncellemeleri ve açılışta başlatmayı Windows yönetiyor
-• Bozuk görünen cihaz resimleri onarıldı
-• Gece hazırlığı ve özet sayfaları cihazlarınızı ilk açılışta gösteriyor
+• Servis worker önbellek imzaları platformlar arasında tutarlı hale getirildi; güncelleme sonrası eski ekranlar önlenir
+• Windows Store paketi güncel uygulama içeriğiyle yeniden derlendi ve paket denetimlerinden geçirildi
+• Web sitesinde Family plan fiyatı kartta gösterilir, ücretsiz ev halkı özellikleri ayrı listelenir
+• Web sitesinde marka ikonları ve uygulama adı yer tutucuları yenilendi
 ```

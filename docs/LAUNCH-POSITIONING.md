@@ -1,6 +1,6 @@
 # NEXUS public beta konumlandırma ve yayın planı
 
-Son güncelleme: 2026-12-25. Güncel herkese açık sürüm **v1.0.76**; Windows, Linux x64/ARM64, Android ve macOS paketleri yayımlandı. Site dağıtımı ve canlı indirme bağlantıları doğrulandı. Microsoft Store ayrı bir kanaldır; GitHub sürümü onun paketini güncellemez. Aşağıdaki v1.0.62 kontrolleri ve 19 Aralık indirme sayıları tarihsel kayıttır; güncel kanıt için [QA](QA.md) ve [Roadmap](../ROADMAP.md) belgelerine bakın.
+Son güncelleme: 2026-12-25. Güncel herkese açık sürüm **v1.0.76**; Windows, Linux x64/ARM64, Android ve macOS paketleri yayımlandı. Site dağıtımı ve canlı indirme bağlantıları doğrulandı. Microsoft Store ayrı bir kanaldır; GitHub sürümü onun paketini güncellemez. Store listing yayındadır; APPX derleme, paket doğrulama ve manuel Partner Center submission adımları [STORE-LISTING.md](STORE-LISTING.md) belgesindedir. Aşağıdaki v1.0.62 kontrolleri ve 19 Aralık indirme sayıları tarihsel kayıttır; güncel kanıt için [QA](QA.md) ve [Roadmap](../ROADMAP.md) belgelerine bakın.
 
 ## İlk yayın kararı (2026-12-19)
 

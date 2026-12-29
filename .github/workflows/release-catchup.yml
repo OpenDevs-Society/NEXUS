@@ -31,8 +31,8 @@ jobs:
           if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then echo "Etiket $TAG yok; yapacak iş yok."; exit 0; fi
           assets=$(curl -fsS "https://api.github.com/repos/Enard52/nexus-releases/releases/tags/$TAG" | jq -r '.assets[].name' || true)
           need=0
-          for f in NEXUS-Setup.exe NEXUS-linux.AppImage NEXUS-linux.deb; do echo "$assets" | grep -qx "$f" || need=1; done
-          echo "$assets" | grep -qx "LOCAL-BUILD.txt" && need=1
+          for f in NEXUS-Setup.exe NEXUS-linux.AppImage NEXUS-linux.deb; do grep -qx "$f" <<< "$assets" || need=1; done
+          grep -qx "LOCAL-BUILD.txt" <<< "$assets" && need=1
           if [ "$need" = 0 ]; then echo "$TAG tam; yapacak iş yok."; exit 0; fi
           running=$(gh run list --workflow desktop-release.yml --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
           if [ "$running" != "0" ]; then echo "Derleme zaten sürüyor."; exit 0; fi

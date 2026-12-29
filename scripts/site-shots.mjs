@@ -151,16 +151,21 @@ async function shoot(context, p, outDir, tag) {
   await pg.waitForTimeout(p.wait);
   // FAB gerçek telefonda sağ kenara yapışık (right:0, sol köşeleri yuvarlak). Kaydırma
   // çubuğu ve dock animasyonu onu içeride yüzer gibi gösteriyordu.
-  await pg.addStyleTag({
-    content:
-      "html,body{overflow:hidden!important;margin:0}" +
-      ".nexus-ai-fab{transform:none!important;opacity:1!important;right:0!important}" +
-      ".nexus-ai-fab .fab-label{display:none!important}",
-  });
+  // CSP style-src 'self' inline <style> bloklarını reddeder; aynı capture stilini
+  // CSSOM üzerinden uygula ki üretici güncel uygulama sayfalarıyla da çalışsın.
   await pg.evaluate(() => {
+    for (const el of [document.documentElement, document.body]) {
+      el.style.setProperty("overflow", "hidden", "important");
+      el.style.setProperty("margin", "0", "important");
+    }
     const fab = document.querySelector(".nexus-ai-fab");
     if (fab) {
+      fab.style.setProperty("transform", "none", "important");
+      fab.style.setProperty("opacity", "1", "important");
+      fab.style.setProperty("right", "0", "important");
       fab.classList.remove("docked", "show-label", "pulse");
+      const label = fab.querySelector(".fab-label");
+      if (label) label.style.setProperty("display", "none", "important");
     }
   });
   const body = (await pg.evaluate(() => document.body.innerText)).toLowerCase();

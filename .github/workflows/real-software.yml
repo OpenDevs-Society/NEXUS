@@ -51,7 +51,7 @@ jobs:
           mkdir -p ci-ha
           printf '%s\n' 'homeassistant:' 'http:' 'api:' 'auth:' 'config:' 'onboarding:' 'frontend:' 'demo:' > ci-ha/configuration.yaml
           docker run -d --name ha --network host -v "$PWD/ci-ha:/config" ghcr.io/home-assistant/home-assistant:stable
-          for i in $(seq 1 90); do
+          for ((attempt=0; attempt<90; attempt++)); do
             curl -fs http://127.0.0.1:8123/manifest.json > /dev/null && break
             sleep 2
           done

@@ -1978,6 +1978,80 @@ Limits: these are local and simulated checks only. B live cutover and C hosted s
 unapproved, and real hardware, hosted, macOS/iOS, accessibility, native-language, legal, and
 community qualification remain open. No fleet-wide flawless claim is made here.
 
+## Store, release-integrity and screenshot final candidate (2026-12-29 UTC)
+
+This section records the local release-candidate evidence available before the
+approved commit/deploy. It does not claim Microsoft certification, clean-machine
+installation, physical-device/hosted qualification, or post-deploy results that
+did not yet exist when this record was written.
+
+- **Store package:** `msix-store.yml` run **52609398748** succeeded and produced
+  artifact **18182341299**. The downloaded `NEXUS-Store.appx` is 199,210,830 bytes,
+  SHA-256 `2F8C7A62483674152E99D3C28BC6EAF9E3400F364912463708426C6C4028EA20`,
+  with manifest version **1.0.76.0** and the expected identity/publisher. Independent
+  ASAR payload verification passed: 8 main-chain modules, 268 app files and 1,438
+  ASAR entries. The stale local 1.0.56.0 APPX was not used. The user subsequently
+  confirmed Partner Center submission. When publish-now approval was given, the
+  public listing was still byte-identical to the earlier capture and recorded
+  `lastUpdateDateUtc`/`packageLastUpdateDateUtc` **2026-12-24T20:55:40Z**; Microsoft
+  certification, signing, rollout and public publication remain external.
+- **Release integrity:** the v1.0.76 incident was reproduced as 9 of 10 unique
+  binaries whose published manifest digest differed from the GitHub asset digest.
+  Run/log comparison proved that a later manual rebuild uploaded new local checksum
+  files with `--clobber` while electron-builder had skipped replacing the existing
+  binaries. With explicit approval, only the four Windows/Linux/Linux-arm64/macOS
+  TXT manifests were repaired; no binary was replaced. The post-repair API audit
+  covered **23 assets, 6 manifests and 10 unique binaries** with **0 mismatches** and
+  no uncovered binary. The new fail-closed digest gate has **7 focused tests**, and
+  the final independent release-workflow review reported **CLEAN**. Before deploy,
+  all **9/9 live download/checksum links returned HTTP 200**, `current.json` matched
+  the repo at version 1.0.76, and the live Windows/Linux/macOS manifest entries matched
+  the corrected copies; the Windows entry also matched the downloaded installer's
+  actual SHA-256 `3368b3dfe8e2e7cd687fa539e5194e2bec18548482b03b63e5f09735ed37c5e3`.
+- **Site and brand:** Windows now has Microsoft Store as the primary CTA and the
+  direct EXE only as a secondary link; Linux/Android cards and schema were preserved.
+  Dark-theme Apple/LIFX/Tux/Matter logo contrast ratios were **13.3533 / 11.4533 /
+  8.4510 / 4.8936**, all above 3:1. Full site verification passed with two
+  informational notes, smoke passed with **0 notes**, and the final header audit
+  passed **340 measurements / 0 findings**.
+- **Screenshots:** the site generator's CSP `addStyleTag` failure was fixed without
+  relaxing CSP. All **32 TR/EN light/dark site captures** were regenerated; 12 files
+  changed and none was missing. Store workflow run **52614035890** succeeded and
+  regenerated **14 EN/TR images**; 8 changed and 6 were already identical. The README
+  desktop image is hash-identical to the newly generated `en/01-home.png`. Shot URLs
+  now carry a content-derived cache stamp: **544 slides / 1,632 URLs / 0 mismatches**.
+  The pre-deploy live sweep fetched **33/33 shot URLs** with 0 errors; 21 were already
+  identical and the 12 differences were exactly the regenerated files. Post-deploy
+  live hash equality is not claimed in this pre-deploy record.
+- **Final local gates:** Vitest **180 files / 3,273 tests**, mobile Chromium E2E
+  **13/13**, actionlint 1.7.12 plus shellcheck 0.12.0 across all workflows with
+  **0 findings**, guarded build **923/923 files / differenceCount 0**, root `public/`
+  **61/61 / differenceCount 0** after build and smoke, all eight protected hashes
+  unchanged, and shell budget **144 files / 3,132,194 bytes / 13,534 bytes headroom /
+  0 missing** with matching `nexus-shell-0dabaa9e4fd4` stamps.
+- **Earlier live baseline:** the canonical sitemap crawl returned **476/476 HTTP 200**
+  with **0 issues**. Live/repo hashes matched for the then-deployed files, and both
+  sitemaps contained the same 476 URLs after normalizing only `lastmod`. Browser
+  smoke found no reproducible critical defect. Initial offscreen lazy-flag
+  `ERR_ABORTED` records were retained and investigated: direct GET and an explicit
+  in-page Image load succeeded with identical hashes, supporting transient lazy-load
+  cancellation rather than a broken asset; this is not represented as zero abnormalities
+  of every kind.
+- **Public-origin leak audit:** at the audit, local HEAD, `origin/main` and
+  `git ls-remote` all equaled `54946b25850a86431dfc344eaf8db9cc69f784f1`. A fresh
+  public clone scanned **458 commits** with gitleaks **v8.18.4** and reported **no leaks
+  found**. Metadata-only classification found the historical JWT was the public Supabase
+  **anon** client key matching current public config, not `service_role`. GitHub's
+  secret-scanning alert API was unavailable/not permitted, so alert status is not
+  independently claimed.
+
+Limits: clean-machine installation was not tested; Microsoft certification/publication
+is external; B live cutover and C hosted staging remain unapproved; real hardware,
+hosted services, macOS/iOS, accessibility, native-language, legal and community
+qualification remain human steps. VexLab, Takip-i-Dura-m, Oyun and DiscorexBot were
+not audited and no currency claim is made for them. Excluded PR/issue records were not
+merged, reviewed, commented on or closed.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and

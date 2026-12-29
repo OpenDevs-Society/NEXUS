@@ -369,7 +369,13 @@ html[data-theme=dark] .theme-t .ic-moon{display:block}
 .plat-marks{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:5px 8px;flex-shrink:0;box-shadow:0 1px 3px rgba(15,23,42,.08)}
 .plat-marks .brand-svg{width:18px;height:18px;display:block}
 .btn-ghost .plat-marks{border:1px solid var(--border);box-shadow:none}
-html[data-theme=dark] .btn-ghost .plat-marks{background:var(--surface)}
+/* Koyu temada koyu marka logoları: SVG fill özniteliğini CSS ile ez; açık tema değişmez. */
+html[data-theme=dark] .btn-ghost .plat-marks{background:#fff}
+html[data-theme=dark] .dl-chip svg[fill="#000000"]{fill:#F1F5F9}
+html[data-theme=dark] .chip .brand-svg path[fill="#000000"]{fill:#F1F5F9}
+html[data-theme=dark] .dl-ic .brand-svg path[fill="#2B2B2B"],
+html[data-theme=dark] .int-logo-row .brand-svg path[fill="#2B2B2B"]{fill:#CBD5E1}
+html[data-theme=dark] .int-bridge-points .brand-svg circle[fill="#4B5562"]{fill:#94A3B8}
 
 /* Hero */
 .hero{padding:28px 0 32px;position:relative}

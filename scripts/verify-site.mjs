@@ -234,6 +234,22 @@ for (const [file, cur, saveText] of [
         sums.some((u) => /sha256\.txt/.test(u)),
       sums.join(" ")
     );
+    const windowsCard = html.match(/<div class="dl-card rv" data-platform="windows">([\s\S]*?)<div class="dl-card rv" data-platform="linux">/)?.[1] || "";
+    const storePrimary = windowsCard.match(/<a class="btn btn-primary" href="https:\/\/apps\.microsoft\.com\/detail\/9NKF7SWW5RSN[^"]*"[^>]*>/)?.[0] || "";
+    check(
+      `${label}: Windows birincil CTA Microsoft Store`,
+      storePrimary.includes('target="_blank"') && storePrimary.includes('rel="noopener"') && !storePrimary.includes(" download"),
+      storePrimary
+    );
+    check(
+      `${label}: doğrudan EXE ikinci seçenek`,
+      /<a class="dl-sums" data-direct-exe href="https:\/\/github\.com\/Enard52\/nexus-releases\/releases\/latest\/download\/NEXUS-Setup\.exe" download title="NEXUS-Setup\.exe">\.exe<\/a>/.test(windowsCard)
+    );
+    check(
+      `${label}: Windows schema birincil URL Store`,
+      html.includes('"url":"https://apps.microsoft.com/detail/9NKF7SWW5RSN') &&
+        html.includes('"downloadUrl":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe"')
+    );
     check(`${label}: dekoratif "SHA-256" metni kalmadı`, !/<span>SHA-256<\/span>/.test(html));
   }
 }
