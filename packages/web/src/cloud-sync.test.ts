@@ -6972,3 +6972,246 @@ describe("şifresiz (Google) hesap: ilk şifre akışı", () => {
     }
   });
 });
+
+describe("V2 owner-schema pure helpers (live path kapalı)", () => {
+  const image = (key: string, value: string | null) => ({ key, value });
+
+  it("UID ve logical key için kanonik UTF-8 hex codec round-trip yapar", () => {
+    const api = load({ config: null }).cloud._internal;
+    const full = api.stateV2Key("u-1", "quiet_Enabled:✓");
+
+    expect(api.stateV2Key("u", "k")).toBe("nexusStateV2:75:6b");
+    expect(api.parseStateV2Key(full)).toEqual({ uid: "u-1", key: "quiet_Enabled:✓" });
+    expect(api.stateV2Key("", "k")).toBeNull();
+    expect(api.stateV2Key("u", "")).toBeNull();
+    expect(api.stateV2Key("u", "x".repeat(121))).toBeNull();
+    expect(api.stateV2Key("\uD800", "k")).toBeNull();
+    expect(api.stateV2Key("u", "\uDC00")).toBeNull();
+    const astral = api.stateV2Key("u\uD800\uDC00", "k");
+    expect(api.parseStateV2Key(astral)).toEqual({ uid: "u\uD800\uDC00", key: "k" });
+  });
+
+  it("V2 parser bozuk, non-canonical ve invalid UTF-8 anahtarları reddeder", () => {
+    const api = load({ config: null }).cloud._internal;
+    const valid = api.stateV2Key("u", "k");
+
+    expect(valid).toBe("nexusStateV2:75:6b");
+    expect(api.parseStateV2Key(valid.toUpperCase())).toBeNull();
+    expect(api.parseStateV2Key("nexusStateV2:75:6")).toBeNull();
+    expect(api.parseStateV2Key("nexusStateV2:75:6b:00")).toBeNull();
+    expect(api.parseStateV2Key("nexusStateV2:75:c328")).toBeNull();
+    expect(api.parseStateV2Key("a@b.co_nexusTheme")).toBeNull();
+  });
+
+  it("V1 aday enumerate reverse-parse belirsizliğini tam olarak gösterir", () => {
+    const api = load({ config: null }).cloud._internal;
+
+    expect(api.stateV1KeyCandidates("a@b.co_nexusnotif_quietEnabled")).toEqual([
+      { owner: "a@b.co", key: "nexusnotif_quietEnabled" },
+      { owner: "a@b.co_nexusnotif", key: "quietEnabled" },
+    ]);
+    expect(api.stateV1KeyCandidates("a@b.co_nexusTheme")).toEqual([
+      { owner: "a@b.co", key: "nexusTheme" },
+    ]);
+    expect(api.stateV1KeyCandidates("_leading")).toEqual([]);
+  });
+
+  it("copy readback ve tombstone transitionı exact image ister", () => {
+    const api = load({ config: null }).cloud._internal;
+    const planned = api.planStateV2Copy(
+      "u-long",
+      "quietEnabled",
+      "a@b.co_nexusnotif_quietEnabled",
+      "LOCAL-KEEP",
+      null,
+    );
+    expect(planned.ok).toBe(true);
+    const operation = planned.operation;
+    const copied = api.verifyStateV2Copy(
+      operation,
+      image(operation.sourceKey, "LOCAL-KEEP"),
+      image(operation.targetKey, "LOCAL-KEEP"),
+    );
+
+    expect(copied).toMatchObject({
+      ok: true,
+      code: "readback_ok",
+      targetKey: operation.targetKey,
+      sourceBefore: "LOCAL-KEEP",
+      journalValue: operation.journalValue,
+    });
+    expect(
+      api.verifyStateV2Tombstone(
+        operation,
+        copied,
+        image(operation.sourceKey, null),
+        image(operation.targetKey, "LOCAL-KEEP"),
+        image(operation.journalKey, operation.journalValue),
+      ),
+    ).toEqual({ ok: true, code: "tombstoned" });
+  });
+
+  it("journal response-first source, target, readback ve tombstone çatışmalarını reddeder", () => {
+    const api = load({ config: null }).cloud._internal;
+    const planned = api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null);
+    const operation = planned.operation;
+    const copied = api.verifyStateV2Copy(
+      operation,
+      image(operation.sourceKey, "VALUE"),
+      image(operation.targetKey, "VALUE"),
+    );
+
+    expect(api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", "OTHER")).toEqual({
+      ok: false,
+      code: "target_conflict",
+    });
+    expect(
+      api.verifyStateV2Copy(
+        operation,
+        image(operation.sourceKey, "NEWER"),
+        image(operation.targetKey, "VALUE"),
+      ),
+    ).toEqual({ ok: false, code: "source_conflict" });
+    expect(
+      api.verifyStateV2Copy(
+        operation,
+        image("wrong-source", "VALUE"),
+        image(operation.targetKey, "VALUE"),
+      ),
+    ).toEqual({ ok: false, code: "source_conflict" });
+    expect(
+      api.verifyStateV2Copy(
+        operation,
+        image(operation.sourceKey, "VALUE"),
+        image(operation.targetKey, "WRONG"),
+      ),
+    ).toEqual({ ok: false, code: "readback_mismatch" });
+    expect(
+      api.verifyStateV2Copy(
+        operation,
+        image(operation.sourceKey, "VALUE"),
+        image("wrong-target", "VALUE"),
+      ),
+    ).toEqual({ ok: false, code: "readback_mismatch" });
+    expect(
+      api.verifyStateV2Tombstone(
+        operation,
+        copied,
+        image(operation.sourceKey, "VALUE"),
+        image(operation.targetKey, "VALUE"),
+        image(operation.journalKey, operation.journalValue),
+      ),
+    ).toEqual({ ok: false, code: "source_conflict" });
+    expect(
+      api.verifyStateV2Tombstone(
+        operation,
+        copied,
+        image("wrong-source", null),
+        image(operation.targetKey, "VALUE"),
+        image(operation.journalKey, operation.journalValue),
+      ),
+    ).toEqual({ ok: false, code: "source_conflict" });
+    expect(
+      api.verifyStateV2Tombstone(
+        operation,
+        copied,
+        image(operation.sourceKey, null),
+        image(operation.targetKey, "VALUE"),
+        image(operation.journalKey, "FORGED"),
+      ),
+    ).toEqual({ ok: false, code: "journal_mismatch" });
+    expect(
+      api.verifyStateV2Tombstone(
+        operation,
+        copied,
+        image(operation.sourceKey, null),
+        image(operation.targetKey, "VALUE"),
+        image("wrong-journal", operation.journalValue),
+      ),
+    ).toEqual({ ok: false, code: "journal_mismatch" });
+    const other = api.planStateV2Copy("u", "other", "a@b.co_other", "OTHER", null).operation;
+    const otherProof = api.verifyStateV2Copy(
+      other,
+      image(other.sourceKey, "OTHER"),
+      image(other.targetKey, "OTHER"),
+    );
+    expect(
+      api.verifyStateV2Tombstone(
+        operation,
+        otherProof,
+        image(operation.sourceKey, null),
+        image(operation.targetKey, "VALUE"),
+        image(operation.journalKey, operation.journalValue),
+      ),
+    ).toEqual({ ok: false, code: "copy_unproven" });
+  });
+
+  it("claim fresh reauth, unchanged before-image ve independent attestation olmadan açılmaz", () => {
+    const api = load({ config: null }).cloud._internal;
+    const before = { physicalKey: "a@b.co_nexusnotif_quietEnabled", value: "true" };
+    const evidence = {
+      claimantUid: "u-long",
+      logicalKey: "quietEnabled",
+      freshReauth: true,
+      before,
+      current: { ...before },
+      remoteRow: { user_id: "u-long", key: "quietEnabled", value: "true" },
+      meta: { quietEnabled: { h: "public-hash" } },
+      alias: { uid: "u-long" },
+      attestations: [],
+    };
+
+    expect(api.evaluateStateV2ClaimEvidence(evidence)).toEqual({
+      ok: false,
+      code: "evidence_required",
+    });
+    expect(api.evaluateStateV2ClaimEvidence({ ...evidence, freshReauth: false })).toEqual({
+      ok: false,
+      code: "reauth_required",
+    });
+    expect(
+      api.evaluateStateV2ClaimEvidence({
+        ...evidence,
+        current: { ...before, value: "FALSE" },
+      }),
+    ).toEqual({ ok: false, code: "before_image_changed" });
+  });
+
+  it("geçerli attestation yeterli olabilir; iki sahip adayı aynı değerde bile conflict sayılır", () => {
+    const api = load({ config: null }).cloud._internal;
+    const before = { physicalKey: "a@b.co_nexusnotif_quietEnabled", value: "true" };
+    const attestation = {
+      independentlyValidated: true,
+      issuedBeforeClaim: true,
+      uid: "u-long",
+      physicalKey: before.physicalKey,
+      logicalKey: "quietEnabled",
+      value: "true",
+    };
+    const evidence = {
+      claimantUid: "u-long",
+      logicalKey: "quietEnabled",
+      freshReauth: true,
+      before,
+      current: { ...before },
+      attestations: [attestation],
+    };
+
+    expect(api.evaluateStateV2ClaimEvidence(evidence)).toEqual({
+      ok: true,
+      code: "evidence_sufficient",
+    });
+    expect(
+      api.evaluateStateV2ClaimEvidence({
+        ...evidence,
+        attestations: [attestation, { ...attestation, uid: "u-other" }],
+      }),
+    ).toEqual({ ok: false, code: "claim_conflict" });
+    expect(
+      api.evaluateStateV2ClaimEvidence({
+        ...evidence,
+        attestations: [{ ...attestation, independentlyValidated: false }],
+      }),
+    ).toEqual({ ok: false, code: "evidence_required" });
+  });
+});

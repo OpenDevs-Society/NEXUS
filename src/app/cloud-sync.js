@@ -2182,6 +2182,188 @@
     return ownerKeyParseCount(owner + "_" + key) !== 1;
   }
 
+  // V2 hazirligi: bu saf yardimcilar henuz hicbir live okuma/yazma/claim yoluna bagli degil.
+  // Atomik tum-writer cutover ve bagimsiz ownership attestation olmadan V1 quarantine korunur.
+  var STATE_V2_PREFIX = "nexusStateV2:";
+  var STATE_V2_JOURNAL_PREFIX = "nexusStateV2Journal:";
+
+  function validStateV2Unicode(value) {
+    for (var i = 0; i < value.length; i++) {
+      var code = value.charCodeAt(i);
+      if (code >= 0xd800 && code <= 0xdbff) {
+        if (i + 1 >= value.length) return false;
+        var next = value.charCodeAt(++i);
+        if (next < 0xdc00 || next > 0xdfff) return false;
+      } else if (code >= 0xdc00 && code <= 0xdfff) return false;
+    }
+    return true;
+  }
+
+  function stateV2HexEncode(value) {
+    if (typeof value !== "string" || !value || !validStateV2Unicode(value) ||
+      typeof TextEncoder === "undefined") return null;
+    try {
+      var bytes = new TextEncoder().encode(value);
+      var out = "";
+      for (var i = 0; i < bytes.length; i++) out += ("0" + bytes[i].toString(16)).slice(-2);
+      return out;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function stateV2HexDecode(hex) {
+    if (typeof hex !== "string" || !hex || hex.length % 2 !== 0 || !/^[0-9a-f]+$/.test(hex) ||
+      typeof TextDecoder === "undefined") return null;
+    try {
+      var bytes = new Uint8Array(hex.length / 2);
+      for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+      var value = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      return value && stateV2HexEncode(value) === hex ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function validStateV2LogicalKey(key) {
+    return typeof key === "string" && key.length > 0 && key.length <= 120;
+  }
+
+  function stateV2Key(uid, key) {
+    if (typeof uid !== "string" || !uid || !validStateV2LogicalKey(key)) return null;
+    var encodedUid = stateV2HexEncode(uid);
+    var encodedKey = stateV2HexEncode(key);
+    return encodedUid && encodedKey ? STATE_V2_PREFIX + encodedUid + ":" + encodedKey : null;
+  }
+
+  function parseStateV2Key(full) {
+    if (typeof full !== "string" || full.slice(0, STATE_V2_PREFIX.length) !== STATE_V2_PREFIX) return null;
+    var parts = full.slice(STATE_V2_PREFIX.length).split(":");
+    if (parts.length !== 2) return null;
+    var uid = stateV2HexDecode(parts[0]);
+    var key = stateV2HexDecode(parts[1]);
+    if (!uid || !validStateV2LogicalKey(key) || stateV2Key(uid, key) !== full) return null;
+    return { uid: uid, key: key };
+  }
+
+  function stateV1KeyCandidates(full) {
+    var out = [];
+    if (typeof full !== "string") return out;
+    for (var i = 1; i < full.length - 1; i++) {
+      if (full.charAt(i) === "_") out.push({ owner: full.slice(0, i), key: full.slice(i + 1) });
+    }
+    return out;
+  }
+
+  function planStateV2Copy(uid, key, sourceKey, value, targetBefore) {
+    var targetKey = stateV2Key(uid, key);
+    if (!targetKey || typeof sourceKey !== "string" || !sourceKey || sourceKey === targetKey ||
+      typeof value !== "string" || (targetBefore !== null && typeof targetBefore !== "string")) {
+      return { ok: false, code: "invalid_operation" };
+    }
+    if (targetBefore !== null && targetBefore !== value) return { ok: false, code: "target_conflict" };
+    var operation = {
+      uid: uid,
+      key: key,
+      sourceKey: sourceKey,
+      targetKey: targetKey,
+      sourceBefore: value,
+      targetBefore: targetBefore,
+      journalKey: STATE_V2_JOURNAL_PREFIX + targetKey.slice(STATE_V2_PREFIX.length),
+    };
+    operation.journalValue = JSON.stringify({
+      v: 2,
+      uid: uid,
+      key: key,
+      sourceKey: sourceKey,
+      targetKey: targetKey,
+      sourceBefore: value,
+      targetBefore: targetBefore,
+    });
+    return { ok: true, code: "planned", operation: operation };
+  }
+
+  function stateV2OperationError(operation) {
+    if (!operation || typeof operation.sourceBefore !== "string") return "invalid_operation";
+    var planned = planStateV2Copy(
+      operation.uid,
+      operation.key,
+      operation.sourceKey,
+      operation.sourceBefore,
+      operation.targetBefore
+    );
+    if (!planned.ok) return planned.code;
+    var expected = planned.operation;
+    return operation.targetKey === expected.targetKey && operation.journalKey === expected.journalKey &&
+      operation.journalValue === expected.journalValue ? null : "invalid_operation";
+  }
+
+  function stateV2ImageMatches(image, key, value) {
+    return !!image && image.key === key && image.value === value;
+  }
+
+  function verifyStateV2Copy(operation, sourceImage, targetImage) {
+    var operationError = stateV2OperationError(operation);
+    if (operationError) return { ok: false, code: operationError };
+    if (!stateV2ImageMatches(sourceImage, operation.sourceKey, operation.sourceBefore)) {
+      return { ok: false, code: "source_conflict" };
+    }
+    if (!stateV2ImageMatches(targetImage, operation.targetKey, operation.sourceBefore)) {
+      return { ok: false, code: "readback_mismatch" };
+    }
+    return {
+      ok: true,
+      code: "readback_ok",
+      targetKey: operation.targetKey,
+      sourceBefore: operation.sourceBefore,
+      journalValue: operation.journalValue,
+    };
+  }
+
+  function verifyStateV2Tombstone(operation, copyProof, sourceImage, targetImage, journalImage) {
+    var operationError = stateV2OperationError(operation);
+    if (operationError) return { ok: false, code: operationError };
+    if (!copyProof || copyProof.ok !== true || copyProof.code !== "readback_ok" ||
+      copyProof.targetKey !== operation.targetKey || copyProof.sourceBefore !== operation.sourceBefore ||
+      copyProof.journalValue !== operation.journalValue) return { ok: false, code: "copy_unproven" };
+    if (!stateV2ImageMatches(sourceImage, operation.sourceKey, null)) {
+      return { ok: false, code: "source_conflict" };
+    }
+    if (!stateV2ImageMatches(targetImage, operation.targetKey, operation.sourceBefore)) {
+      return { ok: false, code: "target_conflict" };
+    }
+    if (!stateV2ImageMatches(journalImage, operation.journalKey, operation.journalValue)) {
+      return { ok: false, code: "journal_mismatch" };
+    }
+    return { ok: true, code: "tombstoned" };
+  }
+
+  function evaluateStateV2ClaimEvidence(evidence) {
+    if (!evidence || evidence.freshReauth !== true) return { ok: false, code: "reauth_required" };
+    var before = evidence.before;
+    var current = evidence.current;
+    if (!before || !current || typeof before.physicalKey !== "string" || !before.physicalKey ||
+      typeof before.value !== "string" || current.physicalKey !== before.physicalKey ||
+      current.value !== before.value) return { ok: false, code: "before_image_changed" };
+    if (typeof evidence.claimantUid !== "string" || !evidence.claimantUid ||
+      typeof evidence.logicalKey !== "string" || !evidence.logicalKey) {
+      return { ok: false, code: "invalid_evidence" };
+    }
+    var valid = false;
+    var conflict = false;
+    var attestations = Array.isArray(evidence.attestations) ? evidence.attestations : [];
+    for (var i = 0; i < attestations.length; i++) {
+      var item = attestations[i];
+      if (!item || item.independentlyValidated !== true || item.issuedBeforeClaim !== true ||
+        item.physicalKey !== before.physicalKey) continue;
+      if (item.uid === evidence.claimantUid && item.logicalKey === evidence.logicalKey &&
+        item.value === before.value) valid = true;
+      else conflict = true;
+    }
+    if (conflict) return { ok: false, code: "claim_conflict" };
+    return valid ? { ok: true, code: "evidence_sufficient" } : { ok: false, code: "evidence_required" };
+  }
+
   function ownerKeyRemainder(key, owner) {
     var prefix = String(owner || "") + "_";
     if (!owner || key.length < prefix.length) return null;
@@ -4154,7 +4336,14 @@
     stopRealtime: rtStop,
     realtimeActive: function () { return !!rt.socket && rt.socket.readyState === 1; },
     // test penetrasyonu: saf yardimcilara erisim
-    _internal: { toRows: toRows, fromRows: fromRows, deviceSignature: deviceSignature, applyRemoteDevice: applyRemoteDevice, deviceIdFor: deviceIdFor, hashOf: hashOf, snapshotState: snapshotState },
+    _internal: {
+      toRows: toRows, fromRows: fromRows, deviceSignature: deviceSignature,
+      applyRemoteDevice: applyRemoteDevice, deviceIdFor: deviceIdFor, hashOf: hashOf,
+      snapshotState: snapshotState, stateV2Key: stateV2Key, parseStateV2Key: parseStateV2Key,
+      stateV1KeyCandidates: stateV1KeyCandidates, planStateV2Copy: planStateV2Copy,
+      verifyStateV2Copy: verifyStateV2Copy, verifyStateV2Tombstone: verifyStateV2Tombstone,
+      evaluateStateV2ClaimEvidence: evaluateStateV2ClaimEvidence,
+    },
   };
 
   startAutoSync();

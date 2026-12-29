@@ -1568,6 +1568,55 @@ independent ownership proof. These are mocked storage/HTTP/WebSocket regressions
 Supabase/RLS or real cross-device qualification. localStorage cross-process atomic
 compare-and-delete remains a platform residual. No fleet-wide flawless claim is made here.
 
+## Pure V2 ownership-schema helpers — live cutover and claim disabled (2026-12-29)
+
+- This slice adds only unwired helpers exposed through `cloud-sync.js` `_internal`; it does not
+  enable V2 in auth wrappers, workers, shims, sync, realtime, backup or account cleanup. The
+  committed strict-V1 quarantine and `state_quarantined` behavior remain unchanged. Independent
+  turn-4 review mapped every V2 identifier to the inserted block or `_internal` and found zero
+  live callers and zero modification to pre-existing guard logic.
+- The local codec uses `nexusStateV2:<lowercase-hex(UTF8(uid))>:<lowercase-hex(UTF8(logicalKey))>`.
+  Encoding rejects lone UTF-16 surrogates instead of allowing `TextEncoder` to collapse different
+  invalid strings to U+FFFD; valid astral pairs round-trip exactly. Parsing requires canonical
+  lowercase even-length hex, fatal UTF-8 decoding and re-encode equality, exactly two segments,
+  nonempty uid/key and the existing 120 UTF-16-unit logical-key limit. No Unicode normalization
+  is performed, so distinct valid strings remain distinct. `stateV1KeyCandidates` uses the same
+  interior-underscore bounds as `ownerKeyParseCount`; review brute-forced 1,099 strings with no
+  count mismatch.
+- Copy/readback/tombstone helpers re-derive and validate the complete operation. Source, target
+  and journal evidence must be exact **key + value images**, not values borrowed from another
+  key. Readback proof is bound to the same operation; response-first source changes, wrong-key
+  images, target/readback/journal mismatches and cross-operation proof replay fail closed. These
+  functions perform no storage or network writes. Their journal representation is test-only and
+  is not a finalized production storage format.
+- `evaluateStateV2ClaimEvidence` is a pure structural predicate, not an attestation verifier or
+  live claim. It requires fresh reauthentication, an unchanged exact before-image and a
+  pre-existing independently validated attestation binding uid, physical key, logical key and
+  value. Remote rows, metadata and aliases alone return `evidence_required`; two validated
+  candidate owners return `claim_conflict` even when values are identical. The caller-supplied
+  validation flags still need a real independent issuer/verifier before any future wiring.
+- Three red waves proved the tests non-vacuous: all seven helpers initially absent (**7 failed**);
+  a lone-surrogate assertion returned `nexusStateV2:efbfbd:6b` instead of null; and the exact
+  key-bound image API failed **2** tests before its verifier fix. Final focused tests passed
+  **7/7**, complete cloud-sync passed **239/239**, the full isolated suite passed **177 files /
+  3,211 tests in 25.96 s**, exit 0, and mobile Chromium E2E passed **13/13**. `node --check`,
+  `pnpm typecheck`, `pnpm format:check`, diff and explicit encoding/link audits passed.
+  Independent turn-4 review reported **overall CLEAN**, with no HIGH/MEDIUM finding.
+- Guarded verification exited 0: build **923/923 files / differenceCount 0**; root `public/`
+  **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`; smoke
+  **0 informational notes**. SHELL: **144 files / 3,117,290 bytes / 28,438 bytes headroom /
+  0 missing**, stamp `nexus-shell-191a946ad084`.
+
+Limits: this is not V2 cutover or legacy-claim completion. Proof structs are deterministic and
+forgeable, so future wiring must independently require the real images and must never treat a
+proof struct alone as authorization. Source-key candidacy, uid/total-key limits and production
+journal data minimization remain future wiring work. Exact logical remote keys require an
+explicit versioned namespace; the current unversioned `(user_id, key)` table cannot distinguish
+V1 and V2 rows. Enabled migration requires one atomic all-writer release, old-client/minimum-
+version handling, a remote V2 migration/RLS/realtime contract and independent ownership
+attestation. Current artifacts do not contain sufficient legacy-claim proof, so claim remains
+disabled. No fleet-wide flawless claim is made here.
+
 ## Requires a human (cannot be faked — house rule number 1)
 
 - **Real-device LAN QA**: power-cycling a real Shelly/Tasmota/Kasa device and
