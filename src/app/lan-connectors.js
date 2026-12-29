@@ -3908,6 +3908,9 @@
     }
     return out;
   }
+  function onvifBareQueryUrl(url) {
+    return url.search === "" && url.href.slice(-1) === "?";
+  }
   function onvifDigestAuthorization(creds, challenge, method, safeUrl, cnonce) {
     var charset = (challenge && challenge.charset) || "ISO-8859-1";
     if (!creds || !onvifDigestSafeText(creds.username, false) ||
@@ -3921,6 +3924,7 @@
     if (method !== "GET") return Promise.reject(onvifDigestError("ONVIF Digest yalnız JPEG GET içindir.", true));
     var url;
     try { url = new URL(safeUrl); } catch (e) { return Promise.reject(onvifError("ONVIF adresi geçersiz.", "unsafe-url")); }
+    if (onvifBareQueryUrl(url)) return Promise.reject(onvifError("ONVIF adresindeki boş sorgu ayracı desteklenmiyor.", "unsafe-url"));
     if ((url.protocol !== "http:" && url.protocol !== "https:") || url.hash || url.username || url.password) {
       return Promise.reject(onvifError("ONVIF adresi güvensiz.", "unsafe-url"));
     }
@@ -3998,6 +4002,7 @@
     var safeUrl, creds;
     try {
       safeUrl = onvifSameCamera(device, uri);
+      if (onvifBareQueryUrl(new URL(safeUrl))) throw onvifError("ONVIF adresindeki boş sorgu ayracı desteklenmiyor.", "unsafe-url");
       creds = onvifCredentials(device);
       if (creds.password && !creds.username) throw onvifError("ONVIF kullanıcı adı gerekli.", "auth");
     } catch (e) { return Promise.reject(e); }

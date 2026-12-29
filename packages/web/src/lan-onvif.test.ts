@@ -1075,27 +1075,10 @@ describe("ONVIF JPEG HTTP Digest", () => {
     expect(requests[0].authorization).toMatch(/^Basic /);
   });
 
-  it("preserves a bare trailing query delimiter in Digest URI and wire path", async () => {
+  it("rejects a bare trailing query delimiter before any wire request", async () => {
     const requests: Array<{ url: string; authorization: string }> = [];
     const server = createServer((req, res) => {
-      const authorization = String(req.headers.authorization || "");
-      requests.push({ url: req.url || "", authorization });
-      if (!authorization.startsWith("Digest ")) {
-        res.writeHead(401, { "WWW-Authenticate": challenge() });
-        res.end();
-        return;
-      }
-      const fields = params(authorization);
-      const expected = expectedDigest("md5", {
-        uri: req.url || "",
-        cnonce: fields.cnonce,
-        nc: fields.nc,
-      });
-      if (fields.uri !== req.url || fields.response !== expected) {
-        res.writeHead(401);
-        res.end();
-        return;
-      }
+      requests.push({ url: req.url || "", authorization: String(req.headers.authorization || "") });
       res.writeHead(200, { "content-type": "image/jpeg" });
       res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
     });
@@ -1112,9 +1095,10 @@ describe("ONVIF JPEG HTTP Digest", () => {
     seedCredentials(store);
     const loopDevice = { id: "cam1", protocol: "onvif", host: loopOrigin };
 
-    const image = await lan.onvif.fetchSnapshot(loopDevice, `${loopOrigin}/snapshot.jpg?`);
+    await expect(
+      lan.onvif.fetchSnapshot(loopDevice, `${loopOrigin}/snapshot.jpg?`),
+    ).rejects.toMatchObject({ code: "unsafe-url" });
 
-    expect(Array.from(image.bytes)).toEqual([0xff, 0xd8, 0xff, 0xd9]);
-    expect(requests.map((request) => request.url)).toEqual(["/snapshot.jpg?", "/snapshot.jpg?"]);
+    expect(requests).toHaveLength(0);
   });
 });

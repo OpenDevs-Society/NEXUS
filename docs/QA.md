@@ -1633,10 +1633,14 @@ disabled. No fleet-wide flawless claim is made here.
   checks. Challenge parsing covers Basic+Digest lists, quoted commas/escapes, spaced `name =
 value`, duplicate parameters, multiple Digest challenges, raw control characters, empty or
   non-ASCII algorithms, realm/nonce/qop/opaque and charset/userhash validation.
-- The Digest URI is the exact `url.href` substring after `url.origin`, not a reconstruction from
-  `pathname + search`. HA2 and the emitted `uri` therefore preserve ordinary path+query and a
-  bare trailing `?`, matching the fetch wire path. Real loopback tests independently verify the
-  response with Node, including `/snapshot.jpg?` where both wire requests retain the delimiter.
+- For unambiguous HTTP/HTTPS URLs, the Digest URI is the exact `url.href` substring after
+  `url.origin`, not a reconstruction from `pathname + search`; ordinary path+query is preserved.
+  A bare trailing `?` is rejected with `unsafe-url` after `onvifSameCamera` validation and before
+  credentials or any transport call, with the same defense-in-depth check in
+  `onvifDigestAuthorization`. This is required because measured Node 22 fetch sends
+  `/snapshot.jpg?` on the wire as `/snapshot.jpg`, while Node 24 preserves `/snapshot.jpg?`; both
+  retain the delimiter in `URL.href`, so an href-derived Digest URI cannot match both wire
+  implementations. Red/green loopback regressions proved zero wire requests in both runtimes.
 - **Compatibility limit:** this JPEG Digest slice intentionally supports only ASCII credentials,
   challenge values and emitted header text. Non-ASCII username, password, realm, nonce, URI or
   opaque is rejected with `digest-unsupported` before the Digest retry for default, ISO-8859-1
@@ -1651,15 +1655,28 @@ value`, duplicate parameters, multiple Digest challenges, raw control characters
   preserved compatibility behavior, not a new security boundary.
 - Independent review turns 2–4 were **NOT CLEAN** and identified parser fail-open cases,
   charset/header wire ambiguity, redirect behavior and the bare-query mismatch; delivery was
-  withheld while each received a red regression and fix. Turn 5 reported **overall CLEAN**, with
-  no HIGH/MEDIUM finding. Final focused Digest tests passed **18/18**, all ONVIF tests including
-  old Basic/SOAP passed **29/29**, the full isolated suite passed **177 files / 3,229 tests in
-  41.10 s**, exit 0, and mobile Chromium E2E passed **13/13**. `node --check`, typecheck,
-  format, diff and explicit encoding/link audits passed.
-- Guarded verification exited 0: build **923/923 files / differenceCount 0**; root `public/`
-  **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`; smoke
-  **0 informational notes**. SHELL: **144 files / 3,131,822 bytes / 13,906 bytes headroom /
-  0 missing**, stamp `nexus-shell-181623838e35` on src/www and all native mirrors.
+  withheld while each received a red regression and fix. Turn 5 reported **overall CLEAN**, but it
+  predated the Node 22 CI result and is not final evidence for the current rejection fix. Commit
+  `a03481c3` subsequently failed CI run **52519699494** on Node 22 in
+  `ONVIF JPEG HTTP Digest > preserves a bare trailing query delimiter in Digest URI and wire path`
+  with `ONVIF görüntü HTTP 401` (**1 failed / 3,228 passed**). The narrow rejection fix then passed
+  red/green loopback regressions in Node 24 and Node 22, all ONVIF tests **29/29 in both runtimes**,
+  and the full isolated suite **177 files / 3,229 tests**, exit 0, in **58.52 s** on Node 24 and
+  **122.38 s** on Node 22. Narrow turn-6 independent review of this exact fix reported **overall
+  CLEAN**, with no HIGH or MEDIUM findings; it confirmed rejection before credentials/transport,
+  ordinary path+query preservation, one-retry and redirect behavior, the ASCII-only subset and
+  matching mirrors. Its LOW residuals are that no direct isolated helper test instruments
+  credential-store reads and that the reviewer could not independently rerun the base-vs-worktree
+  diff because shell/git approval was denied; the verdict covers the targeted current code and
+  supplied artifacts. Post-fix mobile Chromium E2E passed **13/13**, exit 0
+  (`C:\Users\MSI\AppData\Local\Temp\nexus-onvif-mobile-e2e-final.log`).
+- Post-fix guarded build and final verification exited 0: build **923/923 files /
+  differenceCount 0**; root `public/` **61/61 / differenceCount 0** after build and smoke; all
+  eight protected hashes `True`; smoke **0 informational notes**. SHELL: **144 files /
+  3,132,194 bytes / 13,534 bytes headroom / 0 missing**, stamp `nexus-shell-0dabaa9e4fd4` on
+  src/www and all native mirrors. Evidence logs are
+  `C:\Users\MSI\AppData\Local\Temp\nexus-onvif-guarded-build-final.log` and
+  `C:\Users\MSI\AppData\Local\Temp\nexus-onvif-revoke-final-verify.log`.
 
 Limits: these are mocked transports plus real loopback HTTP, not physical-camera certification.
 Real-camera Digest interoperability, native/custom-transport wire behavior and delayed-body
