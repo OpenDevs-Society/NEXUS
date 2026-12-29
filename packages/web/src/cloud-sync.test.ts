@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6975,6 +6976,27 @@ describe("şifresiz (Google) hesap: ilk şifre akışı", () => {
 
 describe("V2 owner-schema pure helpers (live path kapalı)", () => {
   const image = (key: string, value: string | null) => ({ key, value });
+  const sha256 = (value: string) => createHash("sha256").update(value, "utf8").digest("hex");
+  const projectionFixture = (api: any, sourceKey = "a@b.co_k", value = "TOP-SECRET-VALUE") => {
+    const planned = api.planStateV2Copy("u-long", "quietEnabled", sourceKey, value, null);
+    const operation = planned.operation;
+    const copyProof = api.verifyStateV2Copy(
+      operation,
+      image(sourceKey, value),
+      image(operation.targetKey, value),
+    );
+    return {
+      operation,
+      copyProof,
+      input: {
+        operation,
+        copyProof,
+        sourceImage: image(sourceKey, null),
+        targetImage: image(operation.targetKey, value),
+        journalImage: image(operation.journalKey, operation.journalValue),
+      },
+    };
+  };
 
   it("UID ve logical key için kanonik UTF-8 hex codec round-trip yapar", () => {
     const api = load({ config: null }).cloud._internal;
@@ -7001,6 +7023,194 @@ describe("V2 owner-schema pure helpers (live path kapalı)", () => {
     expect(api.parseStateV2Key("nexusStateV2:75:6b:00")).toBeNull();
     expect(api.parseStateV2Key("nexusStateV2:75:c328")).toBeNull();
     expect(api.parseStateV2Key("a@b.co_nexusTheme")).toBeNull();
+  });
+
+  it("V2 logical key sınırı PostgreSQL char_length gibi Unicode code point sayar", () => {
+    const api = load({ config: null }).cloud._internal;
+    const astral = "\uD83D\uDE00";
+    const key120 = astral.repeat(120);
+    const full = api.stateV2Key("u", key120);
+
+    expect(full).not.toBeNull();
+    expect(api.parseStateV2Key(full)).toEqual({ uid: "u", key: key120 });
+    expect(api.stateV2Key("u", astral.repeat(121))).toBeNull();
+  });
+
+  it("V2 copy değeri 600000 code point sınırını journal oluşmadan uygular", () => {
+    const api = load({ config: null }).cloud._internal;
+    const atLimit = api.planStateV2Copy("u", "k", "a@b.co_k", "x".repeat(600000), null);
+    const overLimit = api.planStateV2Copy("u", "k", "a@b.co_k", "x".repeat(600001), null);
+
+    expect(atLimit.ok).toBe(true);
+    expect(overLimit.ok).toBe(false);
+    expect(overLimit.code).toBe("value_too_large");
+  });
+
+  it("V2 UID limiti TextEncoder tahsisinden önce reddeder", () => {
+    const api = load({ config: null }).cloud._internal;
+    const globals = globalThis as Record<string, unknown>;
+    const originalEncoder = globals.TextEncoder;
+    let encoderCalls = 0;
+    let result: unknown;
+    let thrown: unknown;
+
+    try {
+      globals.TextEncoder = class {
+        constructor() {
+          encoderCalls++;
+          throw new Error("unexpected TextEncoder allocation");
+        }
+      };
+      try {
+        result = api.stateV2Key("uid", "k", { maxUidCodePoints: 2 });
+      } catch (error) {
+        thrown = error;
+      }
+    } finally {
+      globals.TextEncoder = originalEncoder;
+    }
+
+    expect(thrown).toBeUndefined();
+    expect(encoderCalls).toBe(0);
+    expect(result).toBeNull();
+  });
+
+  it("V2 parser physical-key limiti decoder ve byte tahsisinden önce reddeder", () => {
+    const api = load({ config: null }).cloud._internal;
+    const globals = globalThis as Record<string, unknown>;
+    const originalDecoder = globals.TextDecoder;
+    const originalBytes = globals.Uint8Array;
+    let decoderCalls = 0;
+    let byteCalls = 0;
+    let result: unknown;
+    let thrown: unknown;
+
+    try {
+      globals.TextDecoder = class {
+        constructor() {
+          decoderCalls++;
+          throw new Error("unexpected TextDecoder allocation");
+        }
+      };
+      globals.Uint8Array = class {
+        constructor() {
+          byteCalls++;
+          throw new Error("unexpected Uint8Array allocation");
+        }
+      };
+      try {
+        result = api.parseStateV2Key("nexusStateV2:75:6b", { maxPhysicalKeyLength: 8 });
+      } catch (error) {
+        thrown = error;
+      }
+    } finally {
+      globals.TextDecoder = originalDecoder;
+      globals.Uint8Array = originalBytes;
+    }
+
+    expect(thrown).toBeUndefined();
+    expect(decoderCalls).toBe(0);
+    expect(byteCalls).toBe(0);
+    expect(result).toBeNull();
+  });
+
+  it("V2 journal-key limiti JSON serialization öncesi reddeder", () => {
+    const api = load({ config: null }).cloud._internal;
+    const originalStringify = JSON.stringify;
+    let serializeCalls = 0;
+    let result: any;
+    let thrown: unknown;
+
+    try {
+      JSON.stringify = (() => {
+        serializeCalls++;
+        throw new Error("unexpected JSON serialization");
+      }) as typeof JSON.stringify;
+      try {
+        result = api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, {
+          maxJournalKeyLength: 4,
+        });
+      } catch (error) {
+        thrown = error;
+      }
+    } finally {
+      JSON.stringify = originalStringify;
+    }
+
+    expect(thrown).toBeUndefined();
+    expect(serializeCalls).toBe(0);
+    expect(result).toEqual({ ok: false, code: "key_too_large" });
+  });
+
+  it("V2 limit profili exact boundary'leri korur ve repository maksimumlarını gevşetemez", () => {
+    const api = load({ config: null }).cloud._internal;
+    const full = api.stateV2Key("uid", "k", { maxUidCodePoints: 3 });
+
+    expect(full).not.toBeNull();
+    expect(
+      api.parseStateV2Key(full, { maxUidCodePoints: 3, maxPhysicalKeyLength: full.length }),
+    ).toEqual({ uid: "uid", key: "k" });
+    expect(api.parseStateV2Key(full, { maxPhysicalKeyLength: full.length - 1 })).toBeNull();
+    expect(api.stateV2Key("u", "x".repeat(121), { maxLogicalKeyCodePoints: 1000 })).toBeNull();
+
+    const unlimited = api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null);
+    const journalLength = unlimited.operation.journalKey.length;
+    expect(
+      api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, {
+        maxJournalKeyLength: journalLength,
+      }).ok,
+    ).toBe(true);
+    expect(
+      api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, {
+        maxJournalKeyLength: journalLength - 1,
+      }),
+    ).toEqual({ ok: false, code: "key_too_large" });
+    expect(
+      api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, { maxSourceKeyLength: 3 }),
+    ).toEqual({ ok: false, code: "key_too_large" });
+    expect(
+      api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, { maxValueCodePoints: 5 }).ok,
+    ).toBe(true);
+    expect(
+      api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, { maxValueCodePoints: 4 }),
+    ).toEqual({ ok: false, code: "value_too_large" });
+    const overRepositoryValue = api.planStateV2Copy(
+      "u",
+      "k",
+      "a@b.co_k",
+      "x".repeat(600001),
+      null,
+      { maxValueCodePoints: 700000 },
+    );
+    expect(overRepositoryValue.ok).toBe(false);
+    expect(overRepositoryValue.code).toBe("value_too_large");
+  });
+
+  it("V2 invalid limit profilleri ve verifier limit bypassı fail-closed kalır", () => {
+    const api = load({ config: null }).cloud._internal;
+
+    expect(api.stateV2Key("u", "k", { maxUidCodePoints: -1 })).toBeNull();
+    expect(
+      api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, { maxValueCodePoints: 1.5 }),
+    ).toEqual({ ok: false, code: "invalid_limits" });
+    expect(api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, { unknownLimit: 1 })).toEqual({
+      ok: false,
+      code: "invalid_limits",
+    });
+
+    const planned = api.planStateV2Copy("u", "k", "a@b.co_k", "VALUE", null, {
+      maxValueCodePoints: 5,
+    });
+    const operation = planned.operation;
+    const source = image(operation.sourceKey, "VALUE");
+    const target = image(operation.targetKey, "VALUE");
+    expect(api.verifyStateV2Copy(operation, source, target, { maxValueCodePoints: 5 }).ok).toBe(
+      true,
+    );
+    expect(api.verifyStateV2Copy(operation, source, target, { maxValueCodePoints: 4 })).toEqual({
+      ok: false,
+      code: "value_too_large",
+    });
   });
 
   it("V1 aday enumerate reverse-parse belirsizliğini tam olarak gösterir", () => {
@@ -7144,6 +7354,226 @@ describe("V2 owner-schema pure helpers (live path kapalı)", () => {
         image(operation.journalKey, operation.journalValue),
       ),
     ).toEqual({ ok: false, code: "copy_unproven" });
+  });
+
+  it("post-commit projector verified tuple için yalnızca hash receipt üretir", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const { operation, input } = projectionFixture(api);
+    let canonicalInput = "";
+    const result = await api.projectStateV2CommittedReceipt(input, (value: string) => {
+      canonicalInput = value;
+      return sha256(value);
+    });
+    const expectedCanonical = JSON.stringify([
+      "nexusStateV2ProjectionProbe.v1",
+      operation.journalKey,
+      operation.journalValue,
+      [input.sourceImage.key, input.sourceImage.value],
+      [input.targetImage.key, input.targetImage.value],
+      [input.journalImage.key, input.journalImage.value],
+    ]);
+
+    expect(sha256("abc")).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    expect(canonicalInput).toBe(expectedCanonical);
+    expect(result).toEqual({
+      ok: true,
+      code: "projection_ready",
+      receipt: {
+        format: "nexusStateV2ProjectionProbe.v1",
+        operationHash: sha256(expectedCanonical),
+      },
+    });
+    expect(Object.keys(result.receipt).sort()).toEqual(["format", "operationHash"]);
+    const serialized = JSON.stringify(result);
+    for (const raw of [
+      "TOP-SECRET-VALUE",
+      "a@b.co_k",
+      "u-long",
+      "quietEnabled",
+      operation.journalValue,
+      "sourceBefore",
+      "targetBefore",
+      "journalValue",
+      "copyProof",
+    ]) {
+      expect(serialized.includes(raw)).toBe(false);
+    }
+    expect(
+      api.verifyStateV2Tombstone(
+        operation,
+        result.receipt,
+        input.sourceImage,
+        input.targetImage,
+        input.journalImage,
+      ),
+    ).toEqual({ ok: false, code: "copy_unproven" });
+  });
+
+  it("post-commit projector readback_ok veya eksik image'i final kanıt saymaz", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const { operation, copyProof, input } = projectionFixture(api);
+    let digestCalls = 0;
+    const digest = () => {
+      digestCalls++;
+      return "a".repeat(64);
+    };
+
+    expect(await api.projectStateV2CommittedReceipt({ operation, copyProof }, digest)).toEqual({
+      ok: false,
+      code: "invalid_input",
+    });
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        { ...input, sourceImage: image(input.sourceImage.key, "TOP-SECRET-VALUE") },
+        digest,
+      ),
+    ).toEqual({ ok: false, code: "source_conflict" });
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        { ...input, targetImage: { key: input.targetImage.key, value: 7 } },
+        digest,
+      ),
+    ).toEqual({ ok: false, code: "invalid_input" });
+    expect(digestCalls).toBe(0);
+  });
+
+  it("post-commit projector forged ve cross-operation proofları digest öncesi reddeder", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const fixture = projectionFixture(api);
+    let digestCalls = 0;
+    const digest = () => {
+      digestCalls++;
+      return "a".repeat(64);
+    };
+
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        { ...fixture.input, copyProof: { ok: true, code: "tombstoned" } },
+        digest,
+      ),
+    ).toEqual({ ok: false, code: "copy_unproven" });
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        {
+          ...fixture.input,
+          copyProof: { ...fixture.copyProof, journalValue: "FORGED" },
+        },
+        digest,
+      ),
+    ).toEqual({ ok: false, code: "copy_unproven" });
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        {
+          ...fixture.input,
+          operation: { ...fixture.operation, journalValue: "FORGED" },
+        },
+        digest,
+      ),
+    ).toEqual({ ok: false, code: "invalid_operation" });
+
+    const first = projectionFixture(api, "first@owner_k", "FIRST-VALUE");
+    const second = projectionFixture(api, "second@owner_k", "SECOND-VALUE");
+    expect(first.operation.targetKey).toBe(second.operation.targetKey);
+    const firstResult = await api.projectStateV2CommittedReceipt(first.input, sha256);
+    const secondResult = await api.projectStateV2CommittedReceipt(second.input, sha256);
+    expect(firstResult.receipt.operationHash).not.toBe(secondResult.receipt.operationHash);
+    expect(
+      await api.projectStateV2CommittedReceipt(
+        {
+          ...second.input,
+          copyProof: first.copyProof,
+          sourceImage: first.input.sourceImage,
+          targetImage: first.input.targetImage,
+          journalImage: first.input.journalImage,
+        },
+        digest,
+      ),
+    ).toEqual({ ok: false, code: "copy_unproven" });
+    expect(digestCalls).toBe(0);
+  });
+
+  it("post-commit projector her image uyuşmazlığında aynı hatayı ve receipt yokluğunu korur", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const { input } = projectionFixture(api);
+    const cases = [
+      ["sourceImage", image("wrong-source", null), "source_conflict"],
+      ["sourceImage", image(input.sourceImage.key, "STILL-PRESENT"), "source_conflict"],
+      ["targetImage", image("wrong-target", input.targetImage.value), "target_conflict"],
+      ["targetImage", image(input.targetImage.key, "WRONG-VALUE"), "target_conflict"],
+      ["journalImage", image("wrong-journal", input.journalImage.value), "journal_mismatch"],
+      ["journalImage", image(input.journalImage.key, "FORGED"), "journal_mismatch"],
+    ] as const;
+
+    for (const [field, replacement, code] of cases) {
+      let digestCalls = 0;
+      const result = await api.projectStateV2CommittedReceipt(
+        { ...input, [field]: replacement },
+        () => {
+          digestCalls++;
+          return "a".repeat(64);
+        },
+      );
+      expect(result).toEqual({ ok: false, code });
+      expect(digestCalls).toBe(0);
+    }
+  });
+
+  it("post-commit projector yalnızca 64 lowercase hex digest kabul eder", async () => {
+    const api = load({ config: null }).cloud._internal;
+    const { input } = projectionFixture(api);
+    const invalidDigests = [
+      () => "A".repeat(64),
+      () => "a".repeat(63),
+      () => "g".repeat(64),
+      () => null,
+      () => {
+        throw new Error("digest failed");
+      },
+    ];
+
+    for (const digest of invalidDigests) {
+      expect(await api.projectStateV2CommittedReceipt(input, digest)).toEqual({
+        ok: false,
+        code: "invalid_digest",
+      });
+    }
+    expect(await api.projectStateV2CommittedReceipt(input, null)).toEqual({
+      ok: false,
+      code: "invalid_digest",
+    });
+  });
+
+  it("public value hash bağımsız attestation veya ownership kanıtı yerine geçmez", () => {
+    const api = load({ config: null }).cloud._internal;
+    const before = { physicalKey: "a@b.co_nexusnotif_quietEnabled", value: "true" };
+    const evidence = {
+      claimantUid: "u-long",
+      logicalKey: "quietEnabled",
+      freshReauth: true,
+      before,
+      current: { ...before },
+      publicValueHash: sha256("true"),
+      attestations: [],
+    };
+
+    expect(api.evaluateStateV2ClaimEvidence(evidence)).toEqual({
+      ok: false,
+      code: "evidence_required",
+    });
+    const hashOnly = api.evaluateStateV2ClaimEvidence({
+      ...evidence,
+      attestations: [
+        {
+          independentlyValidated: true,
+          issuedBeforeClaim: true,
+          uid: "u-long",
+          physicalKey: before.physicalKey,
+          logicalKey: "quietEnabled",
+          valueHash: sha256("true"),
+        },
+      ],
+    });
+    expect(hashOnly.ok).toBe(false);
   });
 
   it("claim fresh reauth, unchanged before-image ve independent attestation olmadan açılmaz", () => {

@@ -2187,16 +2187,85 @@
   var STATE_V2_PREFIX = "nexusStateV2:";
   var STATE_V2_JOURNAL_PREFIX = "nexusStateV2Journal:";
 
-  function validStateV2Unicode(value) {
+  function stateV2ReadLimits(limits) {
+    var resolved = {
+      maxLogicalKeyCodePoints: 120,
+      maxValueCodePoints: 600000,
+      maxUidCodePoints: null,
+      maxPhysicalKeyLength: null,
+      maxSourceKeyLength: null,
+      maxJournalKeyLength: null,
+    };
+    if (typeof limits === "undefined") return resolved;
+    if (!limits || typeof limits !== "object" || Array.isArray(limits)) return null;
+    var names = Object.keys(limits);
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i];
+      if (!Object.prototype.hasOwnProperty.call(resolved, name)) return null;
+      var value = limits[name];
+      if (typeof value === "undefined") continue;
+      if (typeof value !== "number" || !isFinite(value) || value < 0 || Math.floor(value) !== value) {
+        return null;
+      }
+      resolved[name] = value;
+    }
+    resolved.maxLogicalKeyCodePoints = Math.min(120, resolved.maxLogicalKeyCodePoints);
+    resolved.maxValueCodePoints = Math.min(600000, resolved.maxValueCodePoints);
+    return resolved;
+  }
+
+  function stateV2EffectiveKeyLimit(resolved, journal) {
+    var explicit = journal ? resolved.maxJournalKeyLength : resolved.maxPhysicalKeyLength;
+    if (resolved.maxUidCodePoints === null) return explicit;
+    var prefix = journal ? STATE_V2_JOURNAL_PREFIX : STATE_V2_PREFIX;
+    var derived = prefix.length + 8 * resolved.maxUidCodePoints + 1 +
+      8 * resolved.maxLogicalKeyCodePoints;
+    return explicit === null ? derived : Math.min(explicit, derived);
+  }
+
+  function stateV2Utf8ByteLength(value) {
+    if (typeof value !== "string") return null;
+    var bytes = 0;
+    for (var i = 0; i < value.length; i++) {
+      var code = value.charCodeAt(i);
+      if (code < 0x80) bytes += 1;
+      else if (code < 0x800) bytes += 2;
+      else if (code >= 0xd800 && code <= 0xdbff) {
+        if (i + 1 >= value.length) return null;
+        var next = value.charCodeAt(++i);
+        if (next < 0xdc00 || next > 0xdfff) return null;
+        bytes += 4;
+      } else if (code >= 0xdc00 && code <= 0xdfff) return null;
+      else bytes += 3;
+    }
+    return bytes;
+  }
+
+  function stateV2CodePointLength(value, max) {
+    if (typeof value !== "string") return null;
+    var length = 0;
     for (var i = 0; i < value.length; i++) {
       var code = value.charCodeAt(i);
       if (code >= 0xd800 && code <= 0xdbff) {
-        if (i + 1 >= value.length) return false;
+        if (i + 1 >= value.length) return null;
         var next = value.charCodeAt(++i);
-        if (next < 0xdc00 || next > 0xdfff) return false;
-      } else if (code >= 0xdc00 && code <= 0xdfff) return false;
+        if (next < 0xdc00 || next > 0xdfff) return null;
+      } else if (code >= 0xdc00 && code <= 0xdfff) return null;
+      length++;
+      if (typeof max === "number" && length > max) return null;
     }
-    return true;
+    return length;
+  }
+
+  function validStateV2Unicode(value) {
+    return stateV2CodePointLength(value) !== null;
+  }
+
+  function stateV2ValueError(value, allowNull, max) {
+    if (value === null && allowNull) return null;
+    if (typeof value !== "string" || !validStateV2Unicode(value)) return "invalid_operation";
+    var limit = typeof max === "number" ? max : 600000;
+    return stateV2CodePointLength(value, limit) === null ? "value_too_large" : null;
   }
 
   function stateV2HexEncode(value) {
@@ -2225,24 +2294,56 @@
     }
   }
 
-  function validStateV2LogicalKey(key) {
-    return typeof key === "string" && key.length > 0 && key.length <= 120;
+  function validStateV2LogicalKey(key, max) {
+    var length = stateV2CodePointLength(key, typeof max === "number" ? max : 120);
+    return length !== null && length > 0;
   }
 
-  function stateV2Key(uid, key) {
-    if (typeof uid !== "string" || !uid || !validStateV2LogicalKey(key)) return null;
+  function stateV2KeyResult(uid, key, limits) {
+    var resolved = stateV2ReadLimits(limits);
+    if (!resolved) return { ok: false, code: "invalid_limits" };
+    if (typeof uid !== "string" || typeof key !== "string") {
+      return { ok: false, code: "invalid_operation" };
+    }
+    var uidLimit = resolved.maxUidCodePoints === null ? undefined : resolved.maxUidCodePoints;
+    var uidLength = stateV2CodePointLength(uid, uidLimit);
+    if (uidLength === null) {
+      return { ok: false, code: validStateV2Unicode(uid) ? "key_too_large" : "invalid_operation" };
+    }
+    if (uidLength === 0) return { ok: false, code: "invalid_operation" };
+    var keyLength = stateV2CodePointLength(key, resolved.maxLogicalKeyCodePoints);
+    if (keyLength === null) {
+      return { ok: false, code: validStateV2Unicode(key) ? "key_too_large" : "invalid_operation" };
+    }
+    if (keyLength === 0) return { ok: false, code: "invalid_operation" };
+    var uidBytes = stateV2Utf8ByteLength(uid);
+    var keyBytes = stateV2Utf8ByteLength(key);
+    if (uidBytes === null || keyBytes === null) return { ok: false, code: "invalid_operation" };
+    var fullLength = STATE_V2_PREFIX.length + 2 * uidBytes + 1 + 2 * keyBytes;
+    var fullLimit = stateV2EffectiveKeyLimit(resolved, false);
+    if (fullLimit !== null && fullLength > fullLimit) return { ok: false, code: "key_too_large" };
     var encodedUid = stateV2HexEncode(uid);
     var encodedKey = stateV2HexEncode(key);
-    return encodedUid && encodedKey ? STATE_V2_PREFIX + encodedUid + ":" + encodedKey : null;
+    if (!encodedUid || !encodedKey) return { ok: false, code: "invalid_operation" };
+    return { ok: true, key: STATE_V2_PREFIX + encodedUid + ":" + encodedKey };
   }
 
-  function parseStateV2Key(full) {
-    if (typeof full !== "string" || full.slice(0, STATE_V2_PREFIX.length) !== STATE_V2_PREFIX) return null;
+  function stateV2Key(uid, key, limits) {
+    var result = stateV2KeyResult(uid, key, limits);
+    return result.ok ? result.key : null;
+  }
+
+  function parseStateV2Key(full, limits) {
+    var resolved = stateV2ReadLimits(limits);
+    if (!resolved || typeof full !== "string" || full.indexOf(STATE_V2_PREFIX) !== 0) return null;
+    var fullLimit = stateV2EffectiveKeyLimit(resolved, false);
+    if (fullLimit !== null && full.length > fullLimit) return null;
     var parts = full.slice(STATE_V2_PREFIX.length).split(":");
     if (parts.length !== 2) return null;
     var uid = stateV2HexDecode(parts[0]);
     var key = stateV2HexDecode(parts[1]);
-    if (!uid || !validStateV2LogicalKey(key) || stateV2Key(uid, key) !== full) return null;
+    if (!uid || !validStateV2LogicalKey(key, resolved.maxLogicalKeyCodePoints) ||
+      stateV2Key(uid, key, limits) !== full) return null;
     return { uid: uid, key: key };
   }
 
@@ -2255,13 +2356,29 @@
     return out;
   }
 
-  function planStateV2Copy(uid, key, sourceKey, value, targetBefore) {
-    var targetKey = stateV2Key(uid, key);
-    if (!targetKey || typeof sourceKey !== "string" || !sourceKey || sourceKey === targetKey ||
-      typeof value !== "string" || (targetBefore !== null && typeof targetBefore !== "string")) {
+  function planStateV2Copy(uid, key, sourceKey, value, targetBefore, limits) {
+    var resolved = stateV2ReadLimits(limits);
+    if (!resolved) return { ok: false, code: "invalid_limits" };
+    if (typeof sourceKey !== "string" || !sourceKey || typeof value !== "string" ||
+      (targetBefore !== null && typeof targetBefore !== "string")) {
       return { ok: false, code: "invalid_operation" };
     }
+    if (resolved.maxSourceKeyLength !== null && sourceKey.length > resolved.maxSourceKeyLength) {
+      return { ok: false, code: "key_too_large" };
+    }
+    var valueError = stateV2ValueError(value, false, resolved.maxValueCodePoints) ||
+      stateV2ValueError(targetBefore, true, resolved.maxValueCodePoints);
+    if (valueError) return { ok: false, code: valueError };
+    var target = stateV2KeyResult(uid, key, limits);
+    if (!target.ok) return { ok: false, code: target.code };
+    var targetKey = target.key;
+    if (sourceKey === targetKey) return { ok: false, code: "invalid_operation" };
     if (targetBefore !== null && targetBefore !== value) return { ok: false, code: "target_conflict" };
+    var journalLength = STATE_V2_JOURNAL_PREFIX.length + targetKey.length - STATE_V2_PREFIX.length;
+    var journalLimit = stateV2EffectiveKeyLimit(resolved, true);
+    if (journalLimit !== null && journalLength > journalLimit) {
+      return { ok: false, code: "key_too_large" };
+    }
     var operation = {
       uid: uid,
       key: key,
@@ -2283,14 +2400,15 @@
     return { ok: true, code: "planned", operation: operation };
   }
 
-  function stateV2OperationError(operation) {
+  function stateV2OperationError(operation, limits) {
     if (!operation || typeof operation.sourceBefore !== "string") return "invalid_operation";
     var planned = planStateV2Copy(
       operation.uid,
       operation.key,
       operation.sourceKey,
       operation.sourceBefore,
-      operation.targetBefore
+      operation.targetBefore,
+      limits
     );
     if (!planned.ok) return planned.code;
     var expected = planned.operation;
@@ -2302,8 +2420,8 @@
     return !!image && image.key === key && image.value === value;
   }
 
-  function verifyStateV2Copy(operation, sourceImage, targetImage) {
-    var operationError = stateV2OperationError(operation);
+  function verifyStateV2Copy(operation, sourceImage, targetImage, limits) {
+    var operationError = stateV2OperationError(operation, limits);
     if (operationError) return { ok: false, code: operationError };
     if (!stateV2ImageMatches(sourceImage, operation.sourceKey, operation.sourceBefore)) {
       return { ok: false, code: "source_conflict" };
@@ -2320,8 +2438,8 @@
     };
   }
 
-  function verifyStateV2Tombstone(operation, copyProof, sourceImage, targetImage, journalImage) {
-    var operationError = stateV2OperationError(operation);
+  function verifyStateV2Tombstone(operation, copyProof, sourceImage, targetImage, journalImage, limits) {
+    var operationError = stateV2OperationError(operation, limits);
     if (operationError) return { ok: false, code: operationError };
     if (!copyProof || copyProof.ok !== true || copyProof.code !== "readback_ok" ||
       copyProof.targetKey !== operation.targetKey || copyProof.sourceBefore !== operation.sourceBefore ||
@@ -2336,6 +2454,52 @@
       return { ok: false, code: "journal_mismatch" };
     }
     return { ok: true, code: "tombstoned" };
+  }
+
+  function validStateV2ProjectionImage(image) {
+    return !!image && typeof image === "object" && !Array.isArray(image) &&
+      typeof image.key === "string" && (image.value === null || typeof image.value === "string");
+  }
+
+  async function projectStateV2CommittedReceipt(input, digest) {
+    if (!input || typeof input !== "object" || Array.isArray(input) ||
+      !validStateV2ProjectionImage(input.sourceImage) ||
+      !validStateV2ProjectionImage(input.targetImage) ||
+      !validStateV2ProjectionImage(input.journalImage)) {
+      return { ok: false, code: "invalid_input" };
+    }
+    var verified = verifyStateV2Tombstone(
+      input.operation,
+      input.copyProof,
+      input.sourceImage,
+      input.targetImage,
+      input.journalImage
+    );
+    if (!verified || verified.ok !== true || verified.code !== "tombstoned") {
+      return { ok: false, code: verified && verified.code ? verified.code : "invalid_operation" };
+    }
+    var canonical = JSON.stringify([
+      "nexusStateV2ProjectionProbe.v1",
+      input.operation.journalKey,
+      input.operation.journalValue,
+      [input.sourceImage.key, input.sourceImage.value],
+      [input.targetImage.key, input.targetImage.value],
+      [input.journalImage.key, input.journalImage.value],
+    ]);
+    var operationHash;
+    try {
+      operationHash = await digest(canonical);
+    } catch (e) {
+      return { ok: false, code: "invalid_digest" };
+    }
+    if (typeof operationHash !== "string" || !/^[0-9a-f]{64}$/.test(operationHash)) {
+      return { ok: false, code: "invalid_digest" };
+    }
+    return {
+      ok: true,
+      code: "projection_ready",
+      receipt: { format: "nexusStateV2ProjectionProbe.v1", operationHash: operationHash },
+    };
   }
 
   function evaluateStateV2ClaimEvidence(evidence) {
@@ -4342,6 +4506,7 @@
       snapshotState: snapshotState, stateV2Key: stateV2Key, parseStateV2Key: parseStateV2Key,
       stateV1KeyCandidates: stateV1KeyCandidates, planStateV2Copy: planStateV2Copy,
       verifyStateV2Copy: verifyStateV2Copy, verifyStateV2Tombstone: verifyStateV2Tombstone,
+      projectStateV2CommittedReceipt: projectStateV2CommittedReceipt,
       evaluateStateV2ClaimEvidence: evaluateStateV2ClaimEvidence,
     },
   };

@@ -1617,6 +1617,65 @@ version handling, a remote V2 migration/RLS/realtime contract and independent ow
 attestation. Current artifacts do not contain sufficient legacy-claim proof, so claim remains
 disabled. No fleet-wide flawless claim is made here.
 
+## V2 boundary hardening and post-commit projection probe — live cutover/claim disabled (2026-12-29)
+
+- This follow-up also changes only unwired helpers exposed through `cloud-sync.js` `_internal`.
+  Independent turn-5 review found zero live callers and no change to the committed strict-V1
+  quarantine, recovery journal fields or claim predicate. It does not enable V2 in auth wrappers,
+  workers, shims, sync, realtime, backup, import or account cleanup.
+- The current unwired V2 logical-key limit is **120 Unicode code points**, matching PostgreSQL
+  `char_length`, rather than the earlier helper's 120 UTF-16 units. Valid astral pairs count as one;
+  120 are accepted and 121 rejected, while lone surrogates remain invalid. V2 copy values have a
+  **600,000-code-point** boundary before journal serialization; exactly 600,000 is accepted and
+  600,001 returns `value_too_large`. V1 snapshot/sync checks intentionally retain their existing
+  UTF-16 semantics. Any future dual-read or cutover must reconcile that V1/V2 difference explicitly.
+- An optional strict limit profile can tighten, but never loosen, the repository-backed key/value
+  maxima. Caller-supplied UID, source-key, physical-key and journal-key caps remain optional; no
+  universal UID cap or attestation-count/evidence-byte default was invented. Invalid, unknown,
+  negative, fractional and non-finite profile values fail closed. UTF-8/hex length derivation and
+  early caps reject oversized input before `TextEncoder`, `TextDecoder`, `Uint8Array` or
+  `JSON.stringify` allocation as applicable. Plan, parse and verify operations propagate the same
+  profile so a tighter verification cannot be bypassed by recomputation under looser limits.
+- New `projectStateV2CommittedReceipt(input, digest)` is a **proposed, unwired post-commit probe**.
+  It validates the input images and re-runs the existing tombstone verifier over the exact
+  operation, copy proof and source/target/journal images; a standalone `tombstoned` object is not
+  accepted as proof. Only after that verification does it hash the fixed-order canonical tuple with
+  the caller-supplied digest. The digest must return exactly 64 lowercase hex characters. The receipt
+  contains only `format: "nexusStateV2ProjectionProbe.v1"` and `operationHash`: no raw uid, owner,
+  logical/physical key, value, journal payload, image or copy proof. It is not deletion
+  authorization, a portable production journal format, confidentiality or ownership proof, and it
+  cannot be replayed as a copy proof.
+- Exact before-images deliberately remain in the recovery journal until copy/readback/tombstone
+  verification; this slice does not replace them with a hash-only crash-recovery format. The
+  projector's unkeyed hash provides integrity binding only. Low-entropy values remain
+  dictionary-recognizable, and production wiring would need a reviewed SHA-256 implementation and
+  a separate recovery/confidentiality policy.
+- Three new red waves proved **2** boundary, **3** early-allocation and **5** projector failures
+  before their fixes. Final focused tests passed **20/20**, complete mirrored cloud-sync passed
+  **252/252**, the full isolated suite passed **177 files / 3,242 tests in 167.39 s**, exit 0, and
+  mobile Chromium E2E passed **13/13**. `node --check`, `pnpm typecheck`, `pnpm format:check`, diff,
+  explicit three-file encoding/link audits and five-way mirror SHA-256 equality passed. Independent
+  turn-5 review reported **overall CLEAN**, with no HIGH/MEDIUM finding; test artifacts were reported
+  evidence because the reviewer's execution tools were denied.
+- Review LOW residuals are recorded rather than hidden: the new projector uses `async`/`await`, so
+  `cloud-sync.js` now requires ES2017 parsing (old ES6-only engines are not claimed); the projector
+  verifies under repository-default limits and must receive limit propagation if limits later become
+  a security boundary; default UID/physical-key caps and attestation-count limits remain unwired
+  product decisions; and V1/V2 length-semantics divergence must be resolved before dual-read.
+- Guarded build and final verification exited 0: build **923/923 files / differenceCount 0**; root
+  `public/` **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`;
+  smoke **0 informational notes**. SHELL remains **144 files / 3,132,194 bytes / 13,534 bytes
+  headroom / 0 missing**, stamp `nexus-shell-0dabaa9e4fd4` on src/www and all native mirrors.
+  Evidence logs are `C:\Users\MSI\AppData\Local\Temp\nexus-owner-v2-boundary-projector-guarded-build.log`
+  and `C:\Users\MSI\AppData\Local\Temp\nexus-owner-v2-boundary-projector-final-verify.log`.
+
+Limits: this is boundary hardening and a post-commit probe, not V2 cutover, legacy-claim completion,
+production journal minimization or an attestation issuer/verifier. Enabled migration still requires
+one atomic all-writer release, old-client/minimum-version handling, an explicit remote V2
+namespace/RLS/realtime contract, production recovery and resource-limit policies, and independent
+ownership attestation. Current artifacts do not contain sufficient legacy-claim proof, so claim
+remains disabled. No fleet-wide flawless claim is made here.
+
 ## ONVIF JPEG GET HTTP Digest qualification (2026-12-29)
 
 - JPEG snapshot GET now supports one challenge-driven HTTP Digest retry in addition to the
