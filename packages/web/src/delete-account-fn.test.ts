@@ -29,6 +29,7 @@ function fakeService(
     ownedHome?: boolean;
     deleteUserError?: string;
     tableError?: string;
+    entitlementDeleteError?: boolean;
     lookupError?: string;
   } = {},
 ) {
@@ -61,7 +62,10 @@ function fakeService(
         delete: () => ({
           eq: async (col, val) => {
             calls.push(`delete ${table} ${col}=${val}`);
-            return { error: opts.tableError === table ? { message: "failed" } : null };
+            const failed =
+              opts.tableError === table ||
+              (table === "nexus_entitlements" && opts.entitlementDeleteError === true);
+            return { error: failed ? { message: "failed" } : null };
           },
         }),
       };
@@ -126,12 +130,13 @@ describe("delete-account — silme akışı", () => {
     expect(calls).toEqual([
       "select households created_by=u1",
       "select nexus_entitlements email=me@example.com",
+      "delete nexus_user_state_v2 user_id=u1",
       "delete nexus_user_state user_id=u1",
       "delete nexus_devices user_id=u1",
       "delete nexus_entitlements email=me@example.com",
       "deleteUser u1",
     ]);
-    expect([...USER_TABLES]).toEqual(["nexus_user_state", "nexus_devices"]);
+    expect([...USER_TABLES]).toEqual(["nexus_user_state_v2", "nexus_user_state", "nexus_devices"]);
   });
 
   it("kullanıcı tablolarına kimlikle, aboneliğe doğrulanmış e-postayla dokunur", async () => {
@@ -157,6 +162,52 @@ describe("delete-account — silme akışı", () => {
     const r = await deleteOwnAccount(client, "u1", "me@example.com");
     expect(r.status).toBe(500);
     expect(r.body).toEqual({ error: "delete_failed" });
+    expect(r.body.ok).toBeUndefined();
+  });
+
+  it("V2 tablo hatası legacy silmeler başlamadan durur ve auth hesabını silmez", async () => {
+    const { client, calls } = fakeService({ tableError: "nexus_user_state_v2" });
+    const r = await deleteOwnAccount(client, "u1", "me@example.com");
+
+    expect(r).toEqual({
+      status: 500,
+      body: { error: "user_data_delete_failed", table: "nexus_user_state_v2" },
+    });
+    expect(calls).toEqual([
+      "select households created_by=u1",
+      "select nexus_entitlements email=me@example.com",
+      "delete nexus_user_state_v2 user_id=u1",
+    ]);
+    expect(calls).not.toContain("delete nexus_user_state user_id=u1");
+    expect(calls).not.toContain("delete nexus_devices user_id=u1");
+    expect(calls).not.toContain("delete nexus_entitlements email=me@example.com");
+    expect(calls).not.toContain("deleteUser u1");
+    expect(r.body.ok).toBeUndefined();
+  });
+
+  it("V1 state hatası sonraki silmeleri ve auth hesabını engeller", async () => {
+    const { client, calls } = fakeService({ tableError: "nexus_user_state" });
+    const r = await deleteOwnAccount(client, "u1", "me@example.com");
+
+    expect(r).toEqual({
+      status: 500,
+      body: { error: "user_data_delete_failed", table: "nexus_user_state" },
+    });
+    expect(calls).toEqual([
+      "select households created_by=u1",
+      "select nexus_entitlements email=me@example.com",
+      "delete nexus_user_state_v2 user_id=u1",
+      "delete nexus_user_state user_id=u1",
+    ]);
+    expect(calls).not.toContain("deleteUser u1");
+  });
+
+  it("entitlement silme hatası auth hesabını silmez", async () => {
+    const { client, calls } = fakeService({ entitlementDeleteError: true });
+    const r = await deleteOwnAccount(client, "u1", "me@example.com");
+
+    expect(r).toEqual({ status: 500, body: { error: "entitlement_delete_failed" } });
+    expect(calls).not.toContain("deleteUser u1");
     expect(r.body.ok).toBeUndefined();
   });
 

@@ -11,8 +11,12 @@ export interface DeleteResult {
   body: Record<string, unknown>;
 }
 
-/** Kimlikle tutulan kullanıcı tabloları; abonelik satırı e-posta ile tutulur. */
-export const USER_TABLES = ["nexus_user_state", "nexus_devices"] as const;
+/**
+ * Kimlikle tutulan kullanıcı tabloları; abonelik satırı e-posta ile tutulur.
+ * V2 ilk sırada: namespace migration uygulanmadıysa hata legacy silmelerden önce döner.
+ * Dağıtım sırası SQL migration önce, function ikinci; rollback'te önceki function önce.
+ */
+export const USER_TABLES = ["nexus_user_state_v2", "nexus_user_state", "nexus_devices"] as const;
 
 /** `Authorization: Bearer …` biçimi var mı? (JWT'nin geçerliliğini Supabase doğrular.) */
 export function hasBearer(authHeader: string | null | undefined): boolean {

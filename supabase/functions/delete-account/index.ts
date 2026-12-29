@@ -4,13 +4,20 @@
 // - Yalnızca geçerli Supabase JWT'siyle çalışır (kendi hesabı).
 // - Aktif NEXUS+ aboneliği varsa uyarı döner (silmeye zorlamaz; kullanıcı
 //   önce Whop iptal bağlantısına yönlendirir — istemci tarafı yapar).
-// - nexus_user_state, nexus_devices (kendi satırları) ve e-posta anahtarlı nexus_entitlements
-//   silinir; ardından auth.users satırı silinir (cascade ile session'lar biter).
+// - nexus_user_state_v2, nexus_user_state, nexus_devices (kendi satırları) ve e-posta
+//   anahtarlı nexus_entitlements silinir; ardından auth.users satırı silinir (cascade ile
+//   session'lar biter). V2 ilk sırada olduğu için tablo yoksa legacy silmeler başlamaz.
 // - Yedeklerden silme: haftalık yedekler 8 hafta saklanır (gizlilik metninde
 //   belgelendi; süre dolunca kendiliğinden düşer).
 //
-// Dağıtım (MANUEL): supabase functions deploy delete-account --no-verify-jwt=false
-// Service role anahtarı Supabase tarafından sağlanır; ek migration gerekmez.
+// Dağıtım (MANUEL, sıra güvenlik kontrolüdür):
+// 1) supabase/migrations/20261229_nexus_user_state_v2_namespace.sql uygulanır; tablo, FK,
+//    RLS, grant, publication ve replica identity hosted staging'de doğrulanır.
+// 2) supabase functions deploy delete-account
+// Rollback: önceki function sürümü önce deploy edilir; V2 tablosu ve satırları rutin olarak
+// korunur, auth-user silme FK cascade'i eski function için güvenlik ağıdır.
+// Service role anahtarı Supabase tarafından sağlanır; bu repo değişimi SQL'i kendiliğinden
+// uygulamaz ve hosted qualification iddiası taşımaz.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 

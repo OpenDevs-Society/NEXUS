@@ -1713,6 +1713,54 @@ Limits: this is a pure compatibility evaluator, not live old-client enforcement,
 namespace migration, independent attestation or legacy claim. Atomic all-writer cutover and those
 policy/trust-root decisions remain open. No fleet-wide flawless claim is made here.
 
+## Additive V2 remote namespace preparation — no deployment or live cutover (2026-12-29)
+
+- User policy choices are explicit: prepare a separate `nexus_user_state_v2` table, keep legacy
+  claim disabled, and keep the client gate unwired. This repo-local slice adds
+  `supabase/migrations/20261229_nexus_user_state_v2_namespace.sql` and delete-account coverage
+  only. It does not apply SQL, deploy a function, enable a live V2 reader/writer/subscriber, or
+  change V1 rows/policies/grants. Independent turns 8–9 reported **overall CLEAN**; execution and
+  SQL tools were denied, so artifacts are reported evidence.
+- The additive migration defines exact logical `key`, `(user_id, key)` primary key, 1–120-character
+  key and 600000-character value limits, `auth.users(id) on delete cascade`, four distinct own-row
+  RLS policies, an updated-at index, idempotent `supabase_realtime` membership and
+  `replica identity full`. It performs no V1 copy/update/delete/policy/grant/drop and has no
+  destructive routine down migration.
+- Stage-1 privileges are intentionally closed: privileges are revoked from `public`, `anon`,
+  `authenticated` and `service_role`; then authenticated receives SELECT only and service_role
+  receives DELETE only. Authenticated V2 INSERT/UPDATE/DELETE remains disabled despite the future
+  own-row policies. Actual V1 read-only enforcement and authenticated V2 DML grants are deferred
+  to a separately approved atomic cutover; no minimum client version was chosen.
+- `delete-account` now attempts V2 first, then V1 state/devices, entitlements and finally auth user.
+  A simulated V2 error returns `user_data_delete_failed` before every later deletion and never
+  reports success. V1/device/entitlement/auth failure behavior remains covered. Deployment comments
+  require SQL first and hosted staging verification, function second; rollback redeploys the
+  previous function first and retains V2 table/rows. FK cascade is a safety net for older function
+  versions, not a locally proven hosted guarantee.
+- Red evidence was **12 passed / 9 failed**; final focused tests passed **21/21**. Typecheck,
+  explicit Prettier, encoding/link and live src/app+www zero-reference checks passed. The first
+  background suite wrapper returned exit 1 after PowerShell treated expected stderr as
+  `NativeCommandError`, although its log showed all tests passing; the decisive direct rerun exited
+  **0** with **178 files / 3,256 tests in 91.20 s**. Mobile Chromium E2E passed **13/13**.
+- Turn 8 found no HIGH/MEDIUM issue. Turn 9 closed its two actionable LOW items: the deployment
+  comment now uses plain `supabase functions deploy delete-account`, and the live-reference test
+  scans both src/app and www with nonempty-root assertions. The realtime test remains static string
+  containment, not hosted branch or payload proof.
+- Guarded build and final verification exited 0: build **923/923 files / differenceCount 0**; root
+  `public/` **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`;
+  smoke **0 informational notes**. SHELL remains **144 files / 3,132,194 bytes / 13,534 bytes
+  headroom / 0 missing**, stamp `nexus-shell-0dabaa9e4fd4` on src/www and all native mirrors.
+  Evidence logs are `C:\Users\MSI\AppData\Local\Temp\nexus-user-state-v2-stage1-guarded-build.log`
+  and `C:\Users\MSI\AppData\Local\Temp\nexus-user-state-v2-stage1-final-verify.log`.
+
+Limits: no hosted qualification is claimed. Before any separately approved deployment, staging must
+verify migration shape/RLS/grants/publication/replica identity; authenticated own-row SELECT and
+denied INSERT/UPDATE/DELETE; anonymous denial; service_role DELETE actually removing rows rather
+than a silent zero-row result; end-to-end delete-account; V2-failure stop; auth-delete FK cascade;
+realtime DELETE `old_record` containing `user_id`+`key`; V1 retention; and previous-function-first
+rollback. Legacy claim and client enforcement remain disabled. Atomic all-writer cutover and
+attestation trust-root decisions remain open. No fleet-wide flawless claim is made here.
+
 ## ONVIF JPEG GET HTTP Digest qualification (2026-12-29)
 
 - JPEG snapshot GET now supports one challenge-driven HTTP Digest retry in addition to the
