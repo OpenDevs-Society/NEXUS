@@ -2502,6 +2502,59 @@
     };
   }
 
+  function parseStateV2ClientVersion(value) {
+    if (typeof value !== "string") return null;
+    var match = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/.exec(value);
+    if (!match) return null;
+    var parts = [Number(match[1]), Number(match[2]), Number(match[3])];
+    for (var i = 0; i < parts.length; i++) {
+      if (!Number.isSafeInteger(parts[i])) return null;
+    }
+    return parts;
+  }
+
+  function evaluateStateV2ClientGate(input) {
+    if (!input || typeof input !== "object" || Array.isArray(input)) {
+      return { ok: false, code: "invalid_policy" };
+    }
+    var policy = input.policy;
+    if (!policy || typeof policy !== "object" || Array.isArray(policy)) {
+      return { ok: false, code: "invalid_policy" };
+    }
+    var minimum = parseStateV2ClientVersion(policy.minimumVersion);
+    var required = policy.requiredCapabilities;
+    if (!minimum || !Array.isArray(required) || required.length === 0) {
+      return { ok: false, code: "invalid_policy" };
+    }
+    var seen = Object.create(null);
+    for (var i = 0; i < required.length; i++) {
+      var name = required[i];
+      if (typeof name !== "string" || !name || name.trim() !== name ||
+        Object.prototype.hasOwnProperty.call(seen, name)) {
+        return { ok: false, code: "invalid_policy" };
+      }
+      seen[name] = true;
+    }
+    var capabilities = input.capabilities;
+    if (!capabilities || typeof capabilities !== "object" || Array.isArray(capabilities)) {
+      return { ok: false, code: "invalid_policy" };
+    }
+    var client = parseStateV2ClientVersion(input.clientVersion);
+    if (!client) return { ok: false, code: "invalid_client_version" };
+    for (var part = 0; part < 3; part++) {
+      if (client[part] < minimum[part]) return { ok: false, code: "version_too_old" };
+      if (client[part] > minimum[part]) break;
+    }
+    var missing = [];
+    for (var r = 0; r < required.length; r++) {
+      var capability = required[r];
+      if (!Object.prototype.hasOwnProperty.call(capabilities, capability) ||
+        capabilities[capability] !== true) missing.push(capability);
+    }
+    if (missing.length) return { ok: false, code: "capability_required", missing: missing };
+    return { ok: true, code: "eligible_only" };
+  }
+
   function evaluateStateV2ClaimEvidence(evidence) {
     if (!evidence || evidence.freshReauth !== true) return { ok: false, code: "reauth_required" };
     var before = evidence.before;
@@ -4507,6 +4560,7 @@
       stateV1KeyCandidates: stateV1KeyCandidates, planStateV2Copy: planStateV2Copy,
       verifyStateV2Copy: verifyStateV2Copy, verifyStateV2Tombstone: verifyStateV2Tombstone,
       projectStateV2CommittedReceipt: projectStateV2CommittedReceipt,
+      evaluateStateV2ClientGate: evaluateStateV2ClientGate,
       evaluateStateV2ClaimEvidence: evaluateStateV2ClaimEvidence,
     },
   };

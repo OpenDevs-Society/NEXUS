@@ -1676,6 +1676,43 @@ namespace/RLS/realtime contract, production recovery and resource-limit policies
 ownership attestation. Current artifacts do not contain sufficient legacy-claim proof, so claim
 remains disabled. No fleet-wide flawless claim is made here.
 
+## Unwired V2 client compatibility gate — enforcement policy undecided (2026-12-29)
+
+- New `evaluateStateV2ClientGate(input)` is a pure helper exposed only through `cloud-sync.js`
+  `_internal`. Independent turns 6–7 found zero live callers and no strict-V1, writer, remote,
+  projector or claim-path change. It performs no storage, network, time, randomness or mutation.
+- The evaluator is default-deny. It accepts only canonical numeric `x.y.z` versions with safe-integer
+  components and compares major/minor/patch numerically. Malformed policy returns `invalid_policy`,
+  malformed client version returns `invalid_client_version`, an older client returns
+  `version_too_old`, and missing/false/non-boolean required capabilities return
+  `capability_required` with a deterministic missing list. Policy validation precedes client
+  validation; the both-malformed precedence regression is explicit.
+- Required capabilities are caller-supplied. Tests use `es2017`, `code-point-length` and
+  `limit-propagation`, and also prove a custom capability; these are fixtures, not an enacted fleet
+  policy. **No minimum version is chosen and current version 1.0.76 is not hardcoded.** The actual
+  minimum, old-client behavior and rollout/enforcement policy still require an explicit user
+  decision. `eligible_only` means only “compatible with the supplied policy”; it does not enable V2
+  and is not a security boundary against a malicious client that spoofs its own capability map.
+- The gate resides inside `cloud-sync.js`, which now contains the projector's `async`/`await`.
+  Therefore it cannot run on an ES6-only engine that fails to parse that file. Graceful denial on
+  such an engine would require a separate ES5-compatible bootstrap; no such protection is claimed.
+- The helper initially failed **5/5** new tests because it was absent, then passed **5/5**. Complete
+  mirrored cloud-sync passed **257/257**, the full isolated suite passed **177 files / 3,247 tests in
+  261.51 s**, exit 0, and mobile Chromium E2E passed **13/13**. Typecheck, format, node syntax, diff,
+  encoding/link and mirror-equality checks passed. Independent turn-6 review reported **overall
+  CLEAN**; turn 7 confirmed its only actionable LOW (both-malformed precedence coverage) closed and
+  the verdict remained **CLEAN**. Reviewer execution was denied, so artifacts are reported evidence.
+- Guarded build and final verification exited 0: build **923/923 files / differenceCount 0**; root
+  `public/` **61/61 / differenceCount 0** after build and smoke; all eight protected hashes `True`;
+  smoke **0 informational notes**. SHELL remains **144 files / 3,132,194 bytes / 13,534 bytes
+  headroom / 0 missing**, stamp `nexus-shell-0dabaa9e4fd4` on src/www and all native mirrors.
+  Evidence logs are `C:\Users\MSI\AppData\Local\Temp\nexus-owner-v2-client-gate-guarded-build.log`
+  and `C:\Users\MSI\AppData\Local\Temp\nexus-owner-v2-client-gate-final-verify.log`.
+
+Limits: this is a pure compatibility evaluator, not live old-client enforcement, V2 cutover, remote
+namespace migration, independent attestation or legacy claim. Atomic all-writer cutover and those
+policy/trust-root decisions remain open. No fleet-wide flawless claim is made here.
+
 ## ONVIF JPEG GET HTTP Digest qualification (2026-12-29)
 
 - JPEG snapshot GET now supports one challenge-driven HTTP Digest retry in addition to the

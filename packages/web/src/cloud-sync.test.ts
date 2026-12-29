@@ -7645,3 +7645,192 @@ describe("V2 owner-schema pure helpers (live path kapalı)", () => {
     ).toEqual({ ok: false, code: "evidence_required" });
   });
 });
+
+describe("V2 client compatibility gate (live enforcement kapalı)", () => {
+  const required = ["es2017", "code-point-length", "limit-propagation"];
+  const validInput = (): any => ({
+    clientVersion: "1.2.3",
+    policy: { minimumVersion: "1.2.3", requiredCapabilities: [...required] },
+    capabilities: { es2017: true, "code-point-length": true, "limit-propagation": true },
+  });
+
+  it("strict numeric version karşılaştırması below/equal/above ve çok haneli bileşenleri ayırt eder", () => {
+    const api = load({ config: null }).cloud._internal;
+    const at = (clientVersion: string, minimumVersion: string) => ({
+      ...validInput(),
+      clientVersion,
+      policy: { minimumVersion, requiredCapabilities: [...required] },
+    });
+
+    expect(api.evaluateStateV2ClientGate(at("1.2.2", "1.2.3"))).toEqual({
+      ok: false,
+      code: "version_too_old",
+    });
+    expect(api.evaluateStateV2ClientGate(at("1.2.3", "1.2.3"))).toEqual({
+      ok: true,
+      code: "eligible_only",
+    });
+    expect(api.evaluateStateV2ClientGate(at("1.2.4", "1.2.3"))).toEqual({
+      ok: true,
+      code: "eligible_only",
+    });
+    expect(api.evaluateStateV2ClientGate(at("1.0.10", "1.0.9"))).toEqual({
+      ok: true,
+      code: "eligible_only",
+    });
+    expect(api.evaluateStateV2ClientGate(at("1.0.9", "1.0.10"))).toEqual({
+      ok: false,
+      code: "version_too_old",
+    });
+    expect(api.evaluateStateV2ClientGate(at("2.0.0", "1.99.99"))).toEqual({
+      ok: true,
+      code: "eligible_only",
+    });
+    expect(api.evaluateStateV2ClientGate(at("1.10.0", "1.9.99"))).toEqual({
+      ok: true,
+      code: "eligible_only",
+    });
+  });
+
+  it("malformed client ve minimum versiyonları fail-closed reddeder", () => {
+    const api = load({ config: null }).cloud._internal;
+    const malformed = [
+      "1.0",
+      "1.0.76junk",
+      "+1.0.0",
+      "-1.0.0",
+      "1.2.3.4",
+      "1.0.0-alpha",
+      "1.0.0+build",
+      "v1.0.0",
+      " 1.0.0",
+      "1.0.0 ",
+      "1.0.01",
+      "01.0.0",
+      "1.0.0.0",
+      "1..0",
+      "",
+      "9007199254740992.0.0",
+      null,
+      1.0,
+    ];
+
+    for (const clientVersion of malformed) {
+      expect(api.evaluateStateV2ClientGate({ ...validInput(), clientVersion })).toEqual({
+        ok: false,
+        code: "invalid_client_version",
+      });
+    }
+    expect(
+      api.evaluateStateV2ClientGate({
+        ...validInput(),
+        policy: { minimumVersion: "1.0.76junk", requiredCapabilities: [...required] },
+      }),
+    ).toEqual({ ok: false, code: "invalid_policy" });
+    expect(
+      api.evaluateStateV2ClientGate({
+        ...validInput(),
+        clientVersion: "also-bad",
+        policy: { minimumVersion: "bad-minimum", requiredCapabilities: [...required] },
+      }),
+    ).toEqual({ ok: false, code: "invalid_policy" });
+  });
+
+  it("eksik veya malformed policy default-deny kalır", () => {
+    const api = load({ config: null }).cloud._internal;
+    const cases = [
+      null,
+      [],
+      {},
+      { ...validInput(), policy: null },
+      { ...validInput(), policy: {} },
+      { ...validInput(), policy: { requiredCapabilities: [...required] } },
+      { ...validInput(), policy: { minimumVersion: "1.2.3" } },
+      {
+        ...validInput(),
+        policy: { minimumVersion: "1.2.3", requiredCapabilities: [] },
+      },
+      {
+        ...validInput(),
+        policy: { minimumVersion: "1.2.3", requiredCapabilities: "es2017" },
+      },
+      {
+        ...validInput(),
+        policy: { minimumVersion: "1.2.3", requiredCapabilities: [""] },
+      },
+      {
+        ...validInput(),
+        policy: { minimumVersion: "1.2.3", requiredCapabilities: ["es2017", "es2017"] },
+      },
+      { ...validInput(), capabilities: null },
+      { ...validInput(), capabilities: [] },
+    ];
+    const missingCapabilities = validInput();
+    delete missingCapabilities.capabilities;
+    cases.push(missingCapabilities);
+
+    for (const input of cases) {
+      expect(api.evaluateStateV2ClientGate(input)).toEqual({ ok: false, code: "invalid_policy" });
+    }
+  });
+
+  it("yeni veya spoofed versiyon eksik capability ile eligible olamaz", () => {
+    const api = load({ config: null }).cloud._internal;
+
+    for (const name of required) {
+      const input = validInput();
+      input.clientVersion = "999.999.999";
+      input.capabilities[name] = false;
+      expect(api.evaluateStateV2ClientGate(input)).toEqual({
+        ok: false,
+        code: "capability_required",
+        missing: [name],
+      });
+      delete input.capabilities[name];
+      expect(api.evaluateStateV2ClientGate(input)).toEqual({
+        ok: false,
+        code: "capability_required",
+        missing: [name],
+      });
+    }
+
+    const multiple = validInput();
+    multiple.capabilities = { "code-point-length": true };
+    expect(api.evaluateStateV2ClientGate(multiple)).toEqual({
+      ok: false,
+      code: "capability_required",
+      missing: ["es2017", "limit-propagation"],
+    });
+    const nonBoolean = validInput();
+    nonBoolean.capabilities.es2017 = "true";
+    expect(api.evaluateStateV2ClientGate(nonBoolean)).toEqual({
+      ok: false,
+      code: "capability_required",
+      missing: ["es2017"],
+    });
+    const oldAndMissing = validInput();
+    oldAndMissing.clientVersion = "1.2.2";
+    oldAndMissing.capabilities = {};
+    expect(api.evaluateStateV2ClientGate(oldAndMissing)).toEqual({
+      ok: false,
+      code: "version_too_old",
+    });
+  });
+
+  it("caller-supplied custom capability çalışır ve input mutasyon yapmaz", () => {
+    const api = load({ config: null }).cloud._internal;
+    const input = validInput();
+    input.policy.requiredCapabilities = ["custom-capability"];
+    input.capabilities = { "custom-capability": true };
+    const before = JSON.stringify(input);
+
+    expect(api.evaluateStateV2ClientGate(input)).toEqual({ ok: true, code: "eligible_only" });
+    expect(JSON.stringify(input)).toBe(before);
+    input.capabilities = {};
+    expect(api.evaluateStateV2ClientGate(input)).toEqual({
+      ok: false,
+      code: "capability_required",
+      missing: ["custom-capability"],
+    });
+  });
+});
