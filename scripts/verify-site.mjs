@@ -883,6 +883,24 @@ for (const [label, url, lang, price, saveText] of [
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
   check("önizleme: yatay taşma yok", overflowLive <= 0, `fark ${overflowLive}px`);
+  for (const [width, height] of [[320, 600], [390, 844], [1366, 700], [1440, 980]]) {
+    await pg.setViewportSize({ width, height });
+    const layout = await pg.evaluate(() => {
+      const screen = document.querySelector(".phone-inner-screen");
+      const style = getComputedStyle(screen);
+      const corners = [style.borderBottomLeftRadius, style.borderBottomRightRadius].map(parseFloat);
+      const version = document.querySelector(".ft-version").getBoundingClientRect();
+      const privacy = document.querySelector(".ft-meta a").getBoundingClientRect();
+      return {
+        // Map the clipping arcs back to the original 390px screenshot.
+        radius: Math.max(...corners) * 390 / screen.clientWidth,
+        aligned: Math.abs(version.top + version.height / 2 - privacy.top - privacy.height / 2) < 1,
+        fits: privacy.right <= document.documentElement.clientWidth && privacy.left > version.right,
+      };
+    });
+    check(`önizleme ${width}×${height}: alt menü köşelerde kesilmiyor`, layout.radius <= 40, JSON.stringify(layout));
+    check(`alt bilgi ${width}×${height}: sürüm ve gizlilik hizalı`, layout.aligned && layout.fits, JSON.stringify(layout));
+  }
   await ctx.close();
 }
 
