@@ -19,7 +19,7 @@ function htmlFilesUnder(dir: string): string[] {
 }
 
 function scriptTags(html: string) {
-  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map((match) => ({
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].map((match) => ({
     attrs: match[1],
     body: match[2],
     src: match[1].match(/\bsrc="([^"]+)"/i)?.[1] || "",
@@ -1775,6 +1775,16 @@ describe("generated marketing site static script CSP", () => {
     delayed.timers[0].callback();
     expect(delayed.replacements).toEqual(["/de/#downloads"]);
 
+    for (const url of [
+      "//example.org/",
+      "https://example.org",
+      "/../",
+      "/tr/#unexpected",
+      "/tr/\n",
+    ]) {
+      expect(runRedirect(url, "700").timers).toHaveLength(0);
+    }
+    expect(runRedirect("/zh-Hans/#downloads", "0").replacements).toEqual(["/zh-Hans/#downloads"]);
     const missing = runRedirect(null, "0");
     expect(missing.replacements).toEqual([]);
     expect(missing.timers).toHaveLength(0);

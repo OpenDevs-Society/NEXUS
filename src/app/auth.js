@@ -47,6 +47,31 @@
     try { return localStorage.getItem(EVER_LOGGED_IN_KEY) === '1'; } catch (e) { return false; }
   }
 
+  // Only seal final values. The rollback journal compares exact stored bytes.
+  const sealedPrefix = 'nx-auth:1:';
+  function authBridge() {
+    return (window.nexusDesktop && window.nexusDesktop.secretCrypt) || window.NexusSecure;
+  }
+  function seal(kind, value) {
+    var bridge = authBridge();
+    if (!bridge) return value; // Browser and platforms without a native key store
+    if (!bridge.available()) throw new Error('Key store unavailable');
+    var ciphertext = bridge.encrypt(JSON.stringify([kind, value]));
+    if (!ciphertext || typeof ciphertext !== 'string') throw new Error('Session encryption failed');
+    return sealedPrefix + ciphertext;
+  }
+  function openRecord(kind, raw) {
+    if (raw == null || raw.indexOf(sealedPrefix) !== 0) return raw;
+    var bridge = authBridge();
+    if (!bridge || !bridge.available()) throw new Error('Key store unavailable');
+    var pair = JSON.parse(bridge.decrypt(raw.slice(sealedPrefix.length)));
+    if (!Array.isArray(pair) || pair[0] !== kind || typeof pair[1] !== 'string') {
+      throw new Error('Invalid session record');
+    }
+    return pair[1];
+  }
+  window.nexusAuthStorage = Object.freeze({ seal: seal, open: openRecord });
+
   function cloudSessionAssured(user) {
     try {
       var canonical = String(user || '').trim().toLowerCase();
@@ -60,9 +85,19 @@
       for (var i = 0; i < keys.length; i++) {
         var raw = localStorage.getItem(keys[i]);
         if (!raw) continue;
-        var session = JSON.parse(raw);
+        var session = JSON.parse(openRecord('session', raw));
         if (!session || !session.accessToken) return false;
-        return localStorage.getItem('nexusMfaAssuredToken') === session.accessToken;
+        var marker = localStorage.getItem('nexusMfaAssuredToken');
+        if (openRecord('assurance', marker) !== session.accessToken) return false;
+        // Upgrade matching legacy records on navigation, before a new operation starts.
+        if (authBridge()) {
+          var nextRaw = raw.indexOf(sealedPrefix) === 0 ? raw : seal('session', raw);
+          var nextMarker = marker.indexOf(sealedPrefix) === 0 ? marker : seal('assurance', marker);
+          if (localStorage.getItem(keys[i]) !== raw || localStorage.getItem('nexusMfaAssuredToken') !== marker) return false;
+          if (nextRaw !== raw) localStorage.setItem(keys[i], nextRaw);
+          if (nextMarker !== marker) localStorage.setItem('nexusMfaAssuredToken', nextMarker);
+        }
+        return true;
       }
       return true; // yerel hesap: cloud session yok, MFA barrier'ı uygulanmaz
     } catch (e) {

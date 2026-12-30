@@ -55,7 +55,7 @@ function htmlFilesUnder(dir: string): string[] {
 }
 
 function scriptTags(html: string) {
-  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map((match) => ({
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].map((match) => ({
     attrs: match[1],
     body: match[2],
     src: match[1].match(/\bsrc="([^"]+)"/i)?.[1] || "",

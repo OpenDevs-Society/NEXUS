@@ -55,12 +55,17 @@ function load(options: {
   }>;
   /** Install a small window event target for cross-tab storage-event tests. */
   windowEvents?: boolean;
+  nativeVault?: unknown;
 }) {
   const calls: Call[] = [];
   const storage = makeStorage();
   const windowListeners: Record<string, Array<(event: unknown) => void>> = {};
   if (options.user) storage.setItem("nexusCurrentUser", options.user);
   const win: Record<string, unknown> = { localStorage: storage };
+  if (options.nativeVault) {
+    win.nexusDesktop = { secretCrypt: options.nativeVault };
+    guard(win, storage);
+  }
   if (options.windowEvents) {
     win.addEventListener = (type: string, listener: (event: unknown) => void) => {
       (windowListeners[type] || (windowListeners[type] = [])).push(listener);
@@ -8092,5 +8097,82 @@ describe("V2 client compatibility gate (live enforcement kapalı)", () => {
       code: "capability_required",
       missing: ["custom-capability"],
     });
+  });
+});
+
+function guard(win: Record<string, unknown>, storage: ReturnType<typeof makeStorage>) {
+  const replace = vi.fn();
+  win.location = { pathname: "/nexus-home.html", replace };
+  new Function("window", "localStorage", readFileSync(join(REPO_ROOT, "src/app/auth.js"), "utf8"))(
+    win,
+    storage,
+  );
+  return replace;
+}
+
+describe("native session storage", () => {
+  function vault() {
+    const data = new Map<string, string>();
+    return {
+      available: () => true,
+      encrypt: (value: string) => {
+        const key = String(data.size);
+        data.set(key, value);
+        return key;
+      },
+      decrypt: (key: string) => data.get(key) ?? null,
+    };
+  }
+  const sessionKey = "a@b.co_nexusCloudSession";
+  const markerKey = "nexusMfaAssuredToken";
+  const options = {
+    config: CONFIG,
+    assure: false,
+    user: "a@b.co",
+    handler: (call: Call) =>
+      call.url.includes("grant_type=password")
+        ? {
+            access_token: "tok-1",
+            refresh_token: "ref-1",
+            expires_in: 3600,
+            user: { id: "u1", email: "a@b.co" },
+          }
+        : { body: { id: "u1", factors: [] } },
+  };
+  it("seals sessions, assurance and discovery and rejects substituted records", async () => {
+    const { win, cloud, storage } = load({ ...options, nativeVault: vault() });
+    await cloud.signIn("a@b.co", "parola");
+    await expect(cloud.needsSecondFactor()).resolves.toBe(false);
+    expect(guard(win, storage)).not.toHaveBeenCalled();
+    const records = [...storage._map].filter(
+      ([key]) => key === sessionKey || key === markerKey || key.startsWith("nexusMfaDiscoveryOp_"),
+    );
+    expect(records.length).toBeGreaterThanOrEqual(3);
+    for (const [, value] of records) expect(value).toMatch(/^nx-auth:1:[0-9]+$/);
+    expect([...storage._map.values()].join(" ")).not.toMatch(/tok-1|ref-1/);
+    storage.setItem(markerKey, storage.getItem(sessionKey)!);
+    expect(guard(win, storage)).toHaveBeenCalledWith("nexus-login.html");
+  });
+  it("migrates matching legacy records and reopens them on the next navigation", () => {
+    const storage = makeStorage();
+    storage.setItem("nexusCurrentUser", "a@b.co");
+    storage.setItem(sessionKey, JSON.stringify({ accessToken: "legacy" }));
+    storage.setItem(markerKey, "legacy");
+    const win = { NexusSecure: vault(), Capacitor: { isNativePlatform: () => true } };
+    expect(guard(win, storage)).not.toHaveBeenCalled();
+    const sealed = storage.getItem(sessionKey);
+    expect(sealed).toMatch(/^nx-auth:1:/);
+    expect(storage.getItem(markerKey)).toMatch(/^nx-auth:1:/);
+    expect(guard(win, storage)).not.toHaveBeenCalled();
+    expect(storage.getItem(sessionKey)).toBe(sealed);
+  });
+  it("does not write cleartext when a native encryption call fails", async () => {
+    const { cloud, storage } = load({
+      ...options,
+      nativeVault: { ...vault(), encrypt: () => null },
+    });
+    await expect(cloud.signIn("a@b.co", "parola")).rejects.toBeDefined();
+    expect(storage.getItem(sessionKey)).toBeNull();
+    expect(storage.getItem(markerKey)).toBeNull();
   });
 });

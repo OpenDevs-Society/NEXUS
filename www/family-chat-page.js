@@ -13,10 +13,14 @@
     var lastIso = "";
     var pollTimer = null;
 
+    var avatarClass = "flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-sm font-bold text-white";
     document.addEventListener("error", function (event) {
       var image = event.target;
       if (!image || !image.matches || !image.matches("img[data-family-avatar-fallback]")) return;
-      image.outerHTML = image.getAttribute("data-fallback") || "";
+      var replacement = document.createElement("div");
+      replacement.className = avatarClass;
+      replacement.textContent = image.getAttribute("data-family-avatar-fallback") || "?";
+      image.replaceWith(replacement);
     }, true);
     document.addEventListener("click", function (event) {
       var target = event.target;
@@ -63,8 +67,8 @@
     function chatAvatar(member, name, mine) {
       var letter = esc(String(name || "?").charAt(0).toUpperCase());
       var inner = member && member.avatar
-        ? '<img src="' + esc(member.avatar) + '" alt="" class="h-8 w-8 rounded-full object-cover" data-family-avatar-fallback data-fallback="<div class=&quot;flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-sm font-bold text-white&quot;>' + letter + '</div>"/>'
-        : '<div class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4C7DFF] to-[#22D3EE] text-sm font-bold text-white">' + letter + '</div>';
+        ? '<img src="' + esc(member.avatar) + '" alt="" class="h-8 w-8 rounded-full object-cover" data-family-avatar-fallback="' + letter + '"/>'
+        : '<div class="' + avatarClass + '">' + letter + '</div>';
       var p = member && member.lastSeenAt && HC && HC.presenceOf ? HC.presenceOf(member) : null;
       var dot = p
         ? '<span class="nx-presence-dot nx-presence-dot--12 nx-presence-dot--' + (p.key === "online" ? "online" : p.key === "recent" ? "recent" : "offline") + ' rounded-full border-2 border-white dark:border-slate-900" title="' + esc(p.label) + '"></span>'

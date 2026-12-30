@@ -100,7 +100,8 @@ function loadCamera(options: CameraHarnessOptions = {}) {
   const win: any = {
     NX,
     nexusLan: {
-      addressError: (value: string) => (value.includes("example.com") ? new Error("public") : null),
+      addressError: (value: string) =>
+        new URL("http://" + value).hostname === "example.com" ? new Error("public") : null,
       onvif: {
         snapshotUrl: (current: any) => {
           urlCalls.push(current.options.snapshotUri);

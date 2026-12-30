@@ -53,11 +53,12 @@ function catalogFunctionImage(file) {
   return CATALOG_FUNCTION_IMAGE[file] || file;
 }
 
+var catalogImageVersion = "20261031-products-11";
 function catalogTileHtml(item, groupTitle) {
   var safe = escapeCatalogHtml(item.n);
   var safeGroup = escapeCatalogHtml(groupTitle || "Genel");
   var image = catalogFunctionImage(item.img || "generic-smart-hub.png");
-  var imageVersion = "20261031-products-11";
+  var imageVersion = catalogImageVersion;
   return `<button type="button" class="product-tile product-card text-left active:scale-[0.98] transition-transform cursor-pointer group" data-catalog-action="pair" data-device-name="${safe}">
     <div class="product-image-stage"><img src="assets/products/${image}?v=${imageVersion}" data-file="${image}" alt="${safe}" class="catalog-img object-contain transition-transform duration-300 group-active:scale-95" loading="lazy" data-image-fallback="assets/products/generic-smart-hub.png?v=${imageVersion}" /></div>
     <div class="px-1 pt-1 flex min-h-[30px] flex-col items-center justify-start"><span class="product-name">${safe}</span><span class="product-category-pill">${safeGroup}</span></div>
@@ -518,9 +519,9 @@ if (catalogContent) {
     var img = event.target;
     if (!img || img.tagName !== "IMG") return;
     var fallback = img.getAttribute("data-image-fallback");
-    if (!fallback) return;
+    if (fallback !== "assets/products/generic-smart-hub.png?v=" + catalogImageVersion) return;
     img.removeAttribute("data-image-fallback");
-    img.src = fallback;
+    img.src = "assets/products/generic-smart-hub.png?v=" + catalogImageVersion;
   }, true);
 }
 

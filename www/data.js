@@ -1675,7 +1675,7 @@ document.addEventListener('error', function (event) {
     const image = event.target;
     if (!(image instanceof HTMLImageElement)) return;
     const fallback = image.getAttribute('data-image-fallback');
-    if (!fallback) return;
+    if (fallback !== 'assets/products/generic-smart-hub.png') return;
     image.removeAttribute('data-image-fallback');
-    image.src = fallback;
+    image.src = 'assets/products/generic-smart-hub.png';
 }, true);

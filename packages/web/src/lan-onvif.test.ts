@@ -204,7 +204,7 @@ describe("ONVIF SOAP discovery and authentication", () => {
     const found = await lan.onvif.connect(origin);
     expect(found.options.snapshotUri).toBe(`${origin}/snapshot.jpg?channel=1`);
     expect(found.options.profileToken).toBe("good");
-    expect(calls.some((call) => String(call.url).includes("example.com"))).toBe(false);
+    expect(calls.some((call) => new URL(String(call.url)).hostname === "example.com")).toBe(false);
   });
 
   it("does not forward camera credentials to a different private host from a response", async () => {
@@ -590,11 +590,28 @@ describe("ONVIF JPEG HTTP Digest", () => {
 
   function params(header: string) {
     const out: Record<string, string> = {};
-    const re = /([A-Za-z][A-Za-z0-9_-]*)\s*=\s*("(?:\\.|[^"])*"|[^,\s]+)/g;
-    for (const match of header.matchAll(re)) {
-      let value = match[2];
-      if (value.startsWith('"')) value = value.slice(1, -1).replace(/\\(.)/g, "$1");
-      out[match[1].toLowerCase()] = value;
+    // Split the Digest fields only at commas outside quoted strings.
+    const fields = header.replace(/^Digest\s+/i, "");
+    let quoted = false;
+    let start = 0;
+    for (let i = 0; i <= fields.length; i++) {
+      if (quoted && fields[i] === "\\") {
+        i++;
+        continue;
+      }
+      if (fields[i] === '"') quoted = !quoted;
+      if (i < fields.length && (quoted || fields[i] !== ",")) continue;
+      const field = fields.slice(start, i).trim();
+      start = i + 1;
+      const separator = field.indexOf("=");
+      if (separator <= 0) continue;
+      const key = field.slice(0, separator).trim().toLowerCase();
+      if (!/^[a-z][a-z0-9_-]*$/.test(key)) continue;
+      const value = field.slice(separator + 1).trim();
+      out[key] =
+        value.startsWith('"') && value.endsWith('"')
+          ? value.slice(1, -1).replace(/\\(.)/g, "$1")
+          : value;
     }
     return out;
   }

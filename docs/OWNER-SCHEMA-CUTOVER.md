@@ -319,9 +319,9 @@ unwired projector signature/guard/limits forwarding ve synchronized mirror'lard�
 tracked hash'ler reviewed A1 delta dışındaki live behavior değişimini makinece kontrol eder.
 Gitignored native mirror'lar CI baseline'ına değil, local five-mirror hash/no-live-call audit'e
 tabidir. Future approved changes require manifest and baseline review; hash mismatch fails closed.
-Reviewed 1.0.78 delta: `app-version.js` satırında yalnız 1.0.77 → 1.0.78 değişti.
-Yalnız `app-version.js` baseline'ı 1.0.78 için bilerek ileri alındı; owner-schema, router veya V2
-behavior değişmedi. Diğer baseline hash'leri A1 reviewed değerlerini korur.
+Reviewed 1.0.79 delta: Sürüm numarası ve oturum verilerinin yerel saklama biçimi güncellendi.
+Yerel anahtarlık köprüsü olan cihazlarda oturumlar, MFA işaretleri ve keşif kayıtları şifrelenir.
+Geri alma işlemi diskteki değerleri aynen korur. Hesap anahtarları, owner-schema, router ve V2 davranışı değişmedi.
 
 | File                                                             | SHA-256                                                            |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------ |
@@ -329,9 +329,9 @@ behavior değişmedi. Diğer baseline hash'leri A1 reviewed değerlerini korur.
 | `supabase/migrations/20261229_nexus_user_state_v2_namespace.sql` | `0bbad5589011c50f718f553bd7eca497af59dedc107df414d197644ff6d54d70` |
 | `supabase/functions/delete-account/logic.ts`                     | `19ddf2eb678019b411990d38ee962f401c562a840d0de2d8c8338593246f943f` |
 | `supabase/functions/delete-account/index.ts`                     | `59f4ff15bca17f3e2d390abd391dc1e85776cb97a10ddf2bc06e0ac5270e161a` |
-| `src/app/app-version.js`                                         | `eb34c97a5c3f03d5fad19370f5b4f16ec081e29625ecc2d9c11b0cf829112672` |
-| `src/app/cloud-sync.js`                                          | `f680ed3477373f69d290524b26254984d6fff1bd6ff1fcbf414a00d34f87a083` |
-| `www/cloud-sync.js`                                              | `f680ed3477373f69d290524b26254984d6fff1bd6ff1fcbf414a00d34f87a083` |
+| `src/app/app-version.js`                                         | `d7ef72c0a18e568aeec8b086253a7d5e7d8e83b79ce385015bec817217ccefd4` |
+| `src/app/cloud-sync.js`                                          | `d4d3a2e92395dd9dbdbc5354fb6c38b492464bf6d5525042502a9762ad3453c4` |
+| `www/cloud-sync.js`                                              | `d4d3a2e92395dd9dbdbc5354fb6c38b492464bf6d5525042502a9762ad3453c4` |
 
 ## Release runbook (B-DEFERRED)
 

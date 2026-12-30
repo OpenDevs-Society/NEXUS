@@ -15,6 +15,13 @@
   // theme.js bu dosyayı her sayfaya ekler; sayfa ayrıca eklediyse ikinci çalışma yok sayılır.
   if (window.nexusCloud) return;
 
+  function plainRecord(kind, value) {
+    if ((window.nexusDesktop && window.nexusDesktop.secretCrypt) || window.NexusSecure) {
+      throw new Error("Missing native session codec");
+    }
+    return value;
+  }
+  var authStorage = window.nexusAuthStorage || { seal: plainRecord, open: plainRecord };
   var SESSION_KEY = "nexusCloudSession";
   var QUEUE_KEY = "nexusCloudPendingOps";
   var DEVICE_KEY = "nexusPairedDevices";
@@ -91,7 +98,7 @@
       var raw = safeGet(keys[i]);
       if (!raw) continue;
       try {
-        var parsed = JSON.parse(raw);
+        var parsed = JSON.parse(authStorage.open("session", raw));
         if (parsed && parsed.accessToken) return parsed;
       } catch (e) { /* bozuk kayıt: sonraki yazım denenir */ }
     }
@@ -176,7 +183,7 @@
         }
         // Relevant session key vanished or became unreadable during the check: fail closed.
         if (raw === null) return true;
-        var parsed = JSON.parse(raw);
+        var parsed = JSON.parse(authStorage.open("session", raw));
         if (!parsed || !parsed.accessToken) return true;
         if (parsed.userId || userId) {
           if (!parsed.userId || !userId || parsed.userId !== String(userId)) return true;
@@ -210,7 +217,7 @@
     try { raw = localStorage.getItem(SESSION_KEY); } catch (e) { return true; }
     if (raw === null) return false;
     var parsed;
-    try { parsed = JSON.parse(raw); } catch (e) { return true; }
+    try { parsed = JSON.parse(authStorage.open("session", raw)); } catch (e) { return true; }
     if (!parsed || !parsed.accessToken) return true;
     // Yeni login aynı account'i kanıtlayabilir; null write/signOut ise yalnız
     // capture edilen exact session image'ini silebilir. Kimliksiz kayıt asla silinmez.
@@ -245,6 +252,14 @@
     });
   }
 
+  function rollbackGrant(journal, markers, pending) {
+    rollbackAuthJournal(journal);
+    restoreMfaMarkerImage(markers, pending);
+    authPreserveSession = true;
+    authBarrier(true);
+    throw mfaError("mfa_required");
+  }
+
   function restoreMfaMarkerImage(fingerprint, pending) {
     if (fingerprint === null) {
       mfaPendingMemory = true;
@@ -252,11 +267,12 @@
     }
     try {
       var pairs = JSON.parse(fingerprint);
-      if (!Array.isArray(pairs)) throw new Error("marker image");
-      pairs.forEach(function (pair) {
-        if (!Array.isArray(pair) || pair.length !== 2) throw new Error("marker image");
-        if (pair[1] === null) localStorage.removeItem(pair[0]);
-        else localStorage.setItem(pair[0], pair[1]);
+      var keys = markerKeys();
+      if (!Array.isArray(pairs) || pairs.length !== keys.length) throw new Error("marker image");
+      pairs.forEach(function (pair, index) {
+        if (!Array.isArray(pair) || pair.length !== 2 || pair[0] !== keys[index]) throw new Error("marker image");
+        if (pair[1] === null) localStorage.removeItem(keys[index]);
+        else localStorage.setItem(keys[index], pair[1]);
       });
       mfaPendingMemory = !!pending;
       return true;
@@ -476,7 +492,7 @@
           // Case-only adopt target'ı kendi journal'ı ile oluşturdu; candidate write'ın
           // beklediği image bu başarılı migration sonrası exact raw değerdir.
           if (adopted) image[canonicalKey] = localStorage.getItem(canonicalKey);
-          if (!writeStorageImage(canonicalKey, JSON.stringify(session), image[canonicalKey], state, journal)) {
+          if (!writeStorageImage(canonicalKey, authStorage.seal("session", JSON.stringify(session)), image[canonicalKey], state, journal)) {
             ok = false;
           } else if (!writeStorageImage(OWNER_POINTER, canonical, image[OWNER_POINTER], state, journal)) {
             ok = false;
@@ -610,9 +626,9 @@
   function assureSession(session) {
     if (!session || !session.accessToken) return false;
     try {
-      // Token zaten aynı origin'deki session kaydında durur; bu marker sync/yedek dışında tutulur.
-      localStorage.setItem(ASSURANCE_KEY, session.accessToken);
-      return true;
+      var marker = authStorage.seal("assurance", session.accessToken);
+      localStorage.setItem(ASSURANCE_KEY, marker);
+      return localStorage.getItem(ASSURANCE_KEY) === marker ? marker : false;
     } catch (e) {
       return false;
     }
@@ -620,7 +636,7 @@
 
   function hasMfaAssurance(session) {
     if (!session || !session.accessToken) return false;
-    try { return localStorage.getItem(ASSURANCE_KEY) === session.accessToken; } catch (e) { return false; }
+    try { return authStorage.open("assurance", localStorage.getItem(ASSURANCE_KEY)) === session.accessToken; } catch (e) { return false; }
   }
 
   var MFA_DISCOVERY_KEY = "nexusMfaDiscovery";
@@ -698,7 +714,7 @@
       try { raw = localStorage.getItem(keys[i]); } catch (e) { return { ok: false, sessions: [] }; }
       if (raw === null) continue;
       try {
-        var parsed = JSON.parse(raw);
+        var parsed = JSON.parse(authStorage.open("session", raw));
         if (!parsed || !parsed.accessToken) return { ok: false, sessions: [] };
         sessions.push({ key: keys[i], session: parsed });
       } catch (e) {
@@ -805,8 +821,12 @@
     });
   }
 
+  function markerKeys() {
+    return [ASSURANCE_KEY, "nexusMfaPending", "nexusMfaEnrolled", "nexusSessionAal", MFA_DISCOVERY_KEY];
+  }
+
   function mfaMarkerFingerprint() {
-    var keys = [ASSURANCE_KEY, "nexusMfaPending", "nexusMfaEnrolled", "nexusSessionAal", MFA_DISCOVERY_KEY];
+    var keys = markerKeys();
     try {
       return JSON.stringify(keys.map(function (key) { return [key, localStorage.getItem(key)]; }));
     } catch (e) {
@@ -887,7 +907,7 @@
       for (var i = 0; i < localStorage.length; i++) {
         var key = localStorage.key(i);
         if (!key || key.indexOf(MFA_DISCOVERY_OP_PREFIX) !== 0) continue;
-        var record = JSON.parse(localStorage.getItem(key) || "null");
+        var record = readDiscovery(key);
         if (!record || typeof record.started !== "number") continue;
         var at = record.completed || record.started;
         if (now - at > MFA_DISCOVERY_TTL_MS) expired.push(key);
@@ -897,6 +917,17 @@
     } catch (e) {
       return false;
     }
+  }
+
+  function discoveryData(record) {
+    return authStorage.seal("discovery", JSON.stringify({
+      owner: record.owner, userId: record.userId, tokenHash: record.tokenHash,
+      started: record.started, completed: record.completed,
+    }));
+  }
+
+  function readDiscovery(key) {
+    return JSON.parse(authStorage.open("discovery", localStorage.getItem(key)) || "null");
   }
 
   function writeMfaDiscovery(current) {
@@ -912,7 +943,7 @@
     };
     try {
       if (!pruneMfaDiscoveries()) return null;
-      localStorage.setItem(record.key, JSON.stringify(record));
+      localStorage.setItem(record.key, discoveryData(record));
       localStorage.setItem(MFA_DISCOVERY_KEY, id);
       authGeneration++;
       return record;
@@ -929,7 +960,7 @@
       for (var i = 0; i < localStorage.length; i++) {
         var key = localStorage.key(i);
         if (!key || key.indexOf(MFA_DISCOVERY_OP_PREFIX) !== 0 || key === discovery.key) continue;
-        var record = JSON.parse(localStorage.getItem(key) || "null");
+        var record = readDiscovery(key);
         if (!record || typeof record.started !== "number") return true;
         if (record.owner !== discovery.owner || record.userId !== discovery.userId ||
           record.tokenHash !== discovery.tokenHash) continue;
@@ -953,7 +984,7 @@
     try {
       var record = JSON.parse(localStorage.getItem(discovery.key) || "null") || discovery;
       record.completed = mfaDiscoveryTime();
-      localStorage.setItem(discovery.key, JSON.stringify(record));
+      localStorage.setItem(discovery.key, discoveryData(record));
     } catch (e) { /* tombstone yazılamadı; marker/nonce before-image yine fail-closed */ }
   }
 
@@ -1196,11 +1227,7 @@
         // Initial write hiç canlı image bırakmadıysa legacy revoke davranışı korunur.
         // Candidate yazıldıysa veya eski hesap varsa revoke yerine owned rollback + barrier.
         if (operation.session || authJournalHasLiveImage(grantJournal) || authJournalHasCompletedWrite(grantJournal)) {
-          rollbackAuthJournal(grantJournal);
-          restoreMfaMarkerImage(grantMarkerBefore, grantPendingBefore);
-          authPreserveSession = true;
-          authBarrier(true);
-          throw mfaError("mfa_required");
+          rollbackGrant(grantJournal, grantMarkerBefore, grantPendingBefore);
         }
         throw mfaStorageFailure(operation);
       }
@@ -1214,11 +1241,7 @@
           var migrated = migrateOwner(previousOwner, nextOwner, session.userId, grantJournal);
           if (migrated < 0) throw new Error("grant migration conflict");
         } catch (e) {
-          rollbackAuthJournal(grantJournal);
-          restoreMfaMarkerImage(grantMarkerBefore, grantPendingBefore);
-          authPreserveSession = true;
-          authBarrier(true);
-          throw mfaError("mfa_required");
+          rollbackGrant(grantJournal, grantMarkerBefore, grantPendingBefore);
         }
       }
       if (refresh && wasAssured) {
@@ -1368,8 +1391,9 @@
         if (mfaDiscoveryConflict(discovery)) throw failMfaOperation(mfaOperation, current);
         try { localStorage.removeItem("nexusMfaEnrolled"); } catch (e) { throw mfaStorageFailure(mfaOperation); }
         advanceMfa("nexusMfaEnrolled", null);
-        if (!assureSession(current)) throw mfaStorageFailure(mfaOperation);
-        advanceMfa(ASSURANCE_KEY, current.accessToken);
+        var marker = assureSession(current);
+        if (!marker) throw mfaStorageFailure(mfaOperation);
+        advanceMfa(ASSURANCE_KEY, marker);
         if (!setMfaPending(false)) throw mfaStorageFailure(mfaOperation);
         advanceMfa("nexusMfaPending", null);
         if (!mfaStorageMatches(mfaOperation)) throw failMfaOperation(mfaOperation, current);
@@ -4105,23 +4129,19 @@
       if (!authStorageMatches(operation)) throw staleAuthOperation();
       // Yalnız bu OAuth operasyonunun gerçekten yazmayı denediği kayıtlar journal'a girer.
       // Full-storage diff rollback'i response-first başka hesap verisini silebilirdi.
-      var oauthJournal = { records: [] };
-      var oauthMarkerBefore = mfaMarkerFingerprint();
-      var oauthPendingBefore = mfaPendingMemory;
-      if (!writeSession(s, true, oauthJournal)) {
-        rollbackAuthJournal(oauthJournal);
-        restoreMfaMarkerImage(oauthMarkerBefore, oauthPendingBefore);
-        authPreserveSession = true;
-        authBarrier(true);
-        throw mfaError("mfa_required");
+      var grantJournal = { records: [] };
+      var grantMarkerBefore = mfaMarkerFingerprint();
+      var grantPendingBefore = mfaPendingMemory;
+      if (!writeSession(s, true, grantJournal)) {
+        rollbackGrant(grantJournal, grantMarkerBefore, grantPendingBefore);
       }
       var committed = authAfterWriteOperation(operation, s, user.email || operation.owner);
       var oauthFinalState = { conflict: false, failed: false };
-      var oauthFinalOwner = user.email ? canonicalOwner(user.email) : undefined;
+      var canonicalEmail = user.email ? canonicalOwner(user.email) : undefined;
       try {
-        if (oauthFinalOwner !== undefined) {
+        if (canonicalEmail !== undefined) {
           var finalBefore = localStorage.getItem("nexusCurrentUser");
-          if (!writeStorageImage("nexusCurrentUser", oauthFinalOwner, finalBefore, oauthFinalState, oauthJournal)) {
+          if (!writeStorageImage("nexusCurrentUser", canonicalEmail, finalBefore, oauthFinalState, grantJournal)) {
             throw new Error("oauth final image conflict");
           }
         }
@@ -4129,11 +4149,7 @@
       } catch (e) {
         // Her journal kaydının after image'i hâlâ current ise before'a döner; farklı
         // response-first değer korunur. İlgisiz storage anahtarları journal'da yoktur.
-        rollbackAuthJournal(oauthJournal);
-        restoreMfaMarkerImage(oauthMarkerBefore, oauthPendingBefore);
-        authPreserveSession = true;
-        authBarrier(true);
-        throw mfaError("mfa_required");
+        rollbackGrant(grantJournal, grantMarkerBefore, grantPendingBefore);
       }
       if (avatar && typeof nexusGetItem === "function" && typeof nexusSetItem === "function") {
         try {
