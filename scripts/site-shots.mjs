@@ -139,7 +139,7 @@ const browser = await chromium.launch();
 async function shoot(context, p, outDir, tag) {
   const pg = await context.newPage();
   // End the preview between sections, clear of the phone's rounded corners.
-  if (["energy", "lighting", "scenes"].includes(p.name)) {
+  if (["energy", "lighting"].includes(p.name)) {
     await pg.setViewportSize({ width: 375, height: 812 });
   }
   const errors = [];
@@ -188,10 +188,28 @@ async function shoot(context, p, outDir, tag) {
       if (label) label.style.setProperty("display", "none", "important");
     }
   });
+  if (p.name === "home") {
+    const readable = await pg.locator(".nx-room-head").evaluateAll((rooms) =>
+      rooms.length > 0 && rooms.every((room) =>
+        parseFloat(getComputedStyle(room).columnGap) >= 10 &&
+        room.querySelector("span")?.getBoundingClientRect().height >= 22));
+    if (!readable) throw new Error(tag + ": room name or device count too cramped");
+  }
   if (p.name === "scenes") {
     const rows = await pg.locator(".nx-scene-meta__row").evaluateAll((nodes) =>
-      nodes.map((node) => node.getBoundingClientRect().bottom <= innerHeight - 32));
+      nodes.map((node) => {
+        const label = node.querySelector(".nx-scene-meta__label > span:last-child").getBoundingClientRect();
+        const value = node.querySelector("b").getBoundingClientRect();
+        return value.top >= label.bottom && Math.abs(value.left - label.left) < 1 &&
+          node.getBoundingClientRect().bottom <= innerHeight - 32;
+      }));
     if (rows.length !== 2 || !rows.every(Boolean)) throw new Error(tag + ": scene details clipped");
+  }
+  if (p.name === "chat") {
+    const gap = await pg.locator("#nx-chat-chips-note").evaluate((title) =>
+      title.nextElementSibling.querySelector("button").getBoundingClientRect().top -
+      title.getBoundingClientRect().bottom);
+    if (gap < 15) throw new Error(tag + ": shortcut heading too close to buttons");
   }
   const body = (await pg.evaluate(() => document.body.innerText)).toLowerCase();
   if (body.trim().length < 20) {

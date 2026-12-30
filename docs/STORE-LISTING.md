@@ -1,6 +1,6 @@
 # Store listing
 
-Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.81. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
+Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.82. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
@@ -129,7 +129,8 @@ esphome
 • Compact favorites leave more room for device controls on the home screen.
 • Devices keep their rooms, even when two lights have the same name.
 • The home summary distinguishes disconnected devices from devices that are off.
-• The Smart screen gives tabs more space, highlights the selected tab and makes the Create card easier to read.
+• The selected Smart tab now has a solid blue background. Extra spacing separates Quick shortcuts from the buttons below.
+• Room names are easier to read, with a separate badge showing the number of devices in each room.
 ```
 
 ---
@@ -212,5 +213,6 @@ esphome
 • Favoriler daha az yer kaplıyor. Ana ekranda cihaz kontrollerine daha kolay ulaşabilirsiniz.
 • Aynı adlı lambalar kendi odalarında ayrı ayrı görünüyor.
 • Ev özeti, bağlantısı kesilen cihazlarla kapalı cihazları ayırt ediyor.
-• Akıllı ekranında sekmeler daha geniş, seçili sekme daha belirgin. Oluştur kartındaki açıklamayı okumak da kolaylaştı.
+• Akıllı ekranında seçili sekme artık mavi zeminle vurgulanıyor. Hızlı kısayollar başlığı ile düğmeler arasındaki boşluk artırıldı.
+• Oda adları daha okunaklı. Her odadaki cihaz sayısını adının yanındaki rozette görebilirsiniz.
 ```

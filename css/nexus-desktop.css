@@ -515,12 +515,6 @@ html.nx-desk[data-nx-page="smart"] nav[data-purpose="tabs"] {
 html.nx-desk[data-nx-page="smart"] nav[data-purpose="tabs"] > button {
   flex: 0 0 auto !important; padding: 10px 22px !important; border-radius: 12px; white-space: nowrap;
 }
-html.nx-desk[data-nx-page="smart"] nav[data-purpose="tabs"] > button.tab-active {
-  background: rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.12); color: var(--nx-accent-text, #2452D9) !important;
-}
-html.nx-desk.dark[data-nx-page="smart"] nav[data-purpose="tabs"] > button.tab-active {
-  background: rgba(var(--nx-accent-rgbc, 76, 125, 255), 0.22); color: #ffffff !important;
-}
 html.nx-desk[data-nx-page="smart"] nav[data-purpose="tabs"] > button.tab-active::after { display: none; }
 html.nx-desk[data-nx-page="smart"] #tab-smart > [data-purpose="empty-state-card"] {
   max-width: none; border-radius: 24px;
