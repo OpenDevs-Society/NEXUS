@@ -2,6 +2,9 @@
 /* Keep {0}, {name} and HTML tags exactly as in the English reference. See docs/TRANSLATING.md. */
 window.NEXUS_LANG = {
   text: {
+    "Cihazın açık olduğundan ve NEXUS ile aynı ev ağına bağlı olduğundan emin ol. Misafir ağındaysan ana ağa geçip tekrar dene.": "Перевірте, чи пристрій увімкнено та підключено до тієї ж домашньої мережі, що й NEXUS. Якщо ви в гостьовій мережі, перейдіть до основної та спробуйте ще раз.",
+    "Cihaz ekle ekranında Ağı tara seçeneğini kullan. Cihazın listede görünmezse katalogdan modelini seç. Desteklenen cihazlarda QR kod veya kurulum kodu da kullanabilirsin.": "На екрані додавання пристрою запустіть пошук у мережі. Якщо пристрій не з’явиться, виберіть модель у каталозі. Деякі моделі також підтримують QR-код або код налаштування.",
+    "Ücretsiz hesapla günde 30, NEXUS+ ile ayda 2.000 yanıt alabilirsin. Aynı sohbetteki her yanıt ayrı sayılır.": "Безкоштовний план передбачає 30 відповідей на день, а NEXUS+ — 2 000 на місяць. Кожна відповідь рахується окремо навіть в одному чаті.",
     "Press back again to exit": "Натисніть «Назад» ще раз, щоб вийти", // EN: Press back again to exit
     "Otomatik tetikleyici olarak kullan.": "Використовуйте як автоматичний тригер.", // EN: Use it as an automatic trigger.
     "Serinlet": "Охолодити", // EN: Cool down

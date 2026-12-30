@@ -1,6 +1,9 @@
 /* NEXUS — English dictionary (auto-generated from the Turkish UI). Key: Turkish text, value: English. */
 window.NEXUS_EN = {
   text: {
+    "Cihazın açık olduğundan ve NEXUS ile aynı ev ağına bağlı olduğundan emin ol. Misafir ağındaysan ana ağa geçip tekrar dene.": "Check that the device is on and connected to the same home network as NEXUS. If you’re on a guest network, switch to the main network and try again.",
+    "Cihaz ekle ekranında Ağı tara seçeneğini kullan. Cihazın listede görünmezse katalogdan modelini seç. Desteklenen cihazlarda QR kod veya kurulum kodu da kullanabilirsin.": "In Add device, choose Scan network. If your device doesn’t appear, select its model from the catalog. You can also use a QR code or setup code on supported devices.",
+    "Ücretsiz hesapla günde 30, NEXUS+ ile ayda 2.000 yanıt alabilirsin. Aynı sohbetteki her yanıt ayrı sayılır.": "The free plan includes 30 replies per day. NEXUS+ includes 2,000 per month. Each reply counts separately, even in the same chat.",
     "Otomatik tetikleyici olarak kullan.": "Use it as an automatic trigger.",
     "Gizlilik modu açılır": "Privacy mode on",
     "Gizlilik modu kapanır": "Privacy mode off",
