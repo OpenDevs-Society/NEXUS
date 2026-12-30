@@ -4,7 +4,7 @@ name: Android yayını
 # Gerekli gizli anahtarlar (scripts/setup-automation.ps1 kurar): ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD,
 # ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD ve zaten var olan RELEASES_TOKEN. Eksikse adım atlanır.
 # Hesap senkronu için depo değişkenleri gerekir: NEXUS_SUPABASE_URL, NEXUS_SUPABASE_ANON_KEY
-# (yoksa uyarı verilir ve APK yerel modda derlenir).
+# Hesap ayarları eksikse veya APK'ya taşınmadıysa yayın durur.
 on:
   push:
     tags:
@@ -61,7 +61,8 @@ jobs:
           pnpm install --frozen-lockfile
           # cloud-config.js gitignore'da; üretilmezse APK yerel modda kalır — telefonda
           # gerçek hesap ve cihaz senkronu olmaz, masaüstü/web hesabıyla birleşmez.
-          node scripts/ensure-cloud-config.mjs
+          node scripts/ensure-cloud-config.mjs www
+          grep -q 'url: "https://' www/cloud-config.js && grep -q 'anonKey: "[^"]' www/cloud-config.js || exit 1
           node scripts/sync-www.mjs
           pnpm exec cap sync android
           node scripts/prune-native-marketing.mjs android
@@ -81,6 +82,11 @@ jobs:
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/nexus-release.jks" "$KS_PASS" "${KS_ALIAS:-nexus}" "${KEY_PASS:-$KS_PASS}" > "$RUNNER_TEMP/keystore.properties"
           chmod +x android/gradlew
           cd android && NEXUS_KEYSTORE_PROPS="$RUNNER_TEMP/keystore.properties" ./gradlew assembleRelease --no-daemon
+      - name: Paketlenen hesap yapılandırmasını doğrula
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -o pipefail
+          unzip -p android/app/build/outputs/apk/release/app-release.apk assets/public/cloud-config.js | cmp -s - www/cloud-config.js
       - name: Sürüme yükle
         if: steps.gate.outputs.run == 'true'
         run: |

@@ -137,9 +137,12 @@ describe("Capacitor native metadata freshness", () => {
       expect(workflow).toContain("vars.NEXUS_SUPABASE_ANON_KEY");
       expect(workflow).toContain("vars.NEXUS_SUPABASE_URL");
       expect(workflow).toMatch(
-        /node scripts\/ensure-cloud-config\.mjs\s+node scripts\/sync-www\.mjs/,
+        /node scripts\/ensure-cloud-config\.mjs www\s+[\s\S]*?node scripts\/sync-www\.mjs/,
       );
+      expect(workflow).toContain("cmp -s - www/cloud-config.js");
     }
+    expect(android).toContain("app-release.apk assets/public/cloud-config.js");
+    expect(ios).toContain("NEXUS-ios-unsigned.ipa Payload/App.app/public/cloud-config.js");
     expect(ios).toContain("pnpm exec cap sync ios");
     expect(ios).toContain("node scripts/prune-native-marketing.mjs ios");
     expect(android).toContain("pnpm exec cap sync android");

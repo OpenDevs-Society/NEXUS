@@ -49,7 +49,8 @@ jobs:
           NEXUS_SUPABASE_URL: ${{ vars.NEXUS_SUPABASE_URL }}
           NEXUS_SUPABASE_ANON_KEY: ${{ vars.NEXUS_SUPABASE_ANON_KEY }}
         run: |
-          node scripts/ensure-cloud-config.mjs
+          node scripts/ensure-cloud-config.mjs www
+          grep -q 'url: "https://' www/cloud-config.js && grep -q 'anonKey: "[^"]' www/cloud-config.js || exit 1
           node scripts/sync-www.mjs
           pnpm exec cap sync ios
           node scripts/prune-native-marketing.mjs ios
@@ -68,6 +69,8 @@ jobs:
           mkdir -p ipa/Payload
           cp -R "$APP" ipa/Payload/
           (cd ipa && zip -qry ../NEXUS-ios-unsigned.ipa Payload)
+          set -o pipefail
+          unzip -p NEXUS-ios-unsigned.ipa Payload/App.app/public/cloud-config.js | cmp -s - www/cloud-config.js
           shasum -a 256 NEXUS-ios-unsigned.ipa | tee SHA256SUMS-iOS.txt
 
       - name: Sürüme ekle
