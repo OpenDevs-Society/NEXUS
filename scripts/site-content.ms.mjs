@@ -231,13 +231,13 @@ export const ms = {
     "sizeLabel": "Saiz",
     "webCard": {
       "title": "Satu akaun, merentas seluruh ekosistem anda",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Akaun diperlukan supaya bilik, peranti dan adegan sepadan pada setiap skrin. Arahan peranti tidak keluar dari rangkaian rumah anda.",
       "cta": {
         "label": "Muat turun NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows dan Mac mungkin memberi amaran “pembangun tidak dikenali” kerana kami belum ada sijil tandatangan berbayar. Muat turun hanya dari laman ini."
+    "smartScreenNote": "Fail muat turun terus untuk Windows dan macOS tiada tandatangan digital. Pada Windows, gunakan Microsoft Store."
   },
   "faq": {
     "heading": "Soalan penting, dijawab.",
@@ -252,7 +252,7 @@ export const ms = {
       ],
       [
         "Apa yang ditambah oleh pelan NEXUS+?",
-        "Kawalan rumah pintar yang penting—peranti tanpa had, bilik, automasi luar talian, dan papan pemuka setempat—adalah percuma. NEXUS+ merangkumi segala-galanya dalam Free, NEXUS AI untuk adegan dan soalan dalam bahasa biasa, 2,000 balasan sebulan, sambungan lanjutan untuk menambah peranti Home Assistant, dan satu akaun pada setiap peranti, dengan percubaan 3 hari bulanan atau 7 hari tahunan. Arahan peranti masih dijalankan secara setempat. Peranan isi rumah disertakan dengan rumah anda tanpa kos tambahan. Akaun mana yang dimiliki oleh langganan NEXUS+ saya?"
+        "2,000 balasan NEXUS AI sebulan berbanding 30 sehari. Percubaan percuma — 3 hari bulanan, 7 hari tahunan; batalkan pada akhir tempoh."
       ],
       [
         "Akaun manakah yang memiliki langganan NEXUS+ saya?",
@@ -276,11 +276,11 @@ export const ms = {
       ],
       [
         "Adakah terdapat versi iPhone?",
-        "Tiada aplikasi di App Store. Memasang sendiri pada iPhone perlukan Mac dan pengetahuan teknikal, dan belum dicuba."
+        "Aplikasi Android memaparkan peranti yang sama di rumah. Tiada aplikasi iPhone di App Store."
       ],
       [
-        "Adakah saya memerlukan akaun? Apa yang berlaku jika pelayan tidak berfungsi?",
-        "Ya, akaun e-mel percuma. Jika pelayan kami terhenti, peranti di rumah terus berfungsi; hanya penyegerakan, Keluarga dan AI berhenti."
+        "Adakah saya memerlukan akaun?",
+        "Akaun diperlukan supaya bilik, peranti dan adegan sepadan pada setiap skrin. Arahan peranti tidak keluar dari rangkaian rumah anda."
       ],
       [
         "Bolehkah saya membuat sandaran tetapan saya dan memindahkannya ke peranti lain? Ya. Tetapan mempunyai bahagian sandaran di mana anda boleh mengeksport tetapan dan automasi anda ke fail JSON dan mengimportnya ke peranti lain atau selepas pemasangan semula. Kata laluan, token dan kunci tempatan dibuang dari senarai peranti yang dipasangkan dalam fail, jadi masukkan semula selepas memulihkan. Simpan fail sandaran secara peribadi. Bolehkah saya mengeksport data tenaga saya?",
@@ -288,13 +288,13 @@ export const ms = {
       ],
       [
         "Mengapakah Windows memberi amaran apabila saya menjalankan pemasang?",
-        "Kami belum ada sijil tandatangan berbayar, jadi Windows mungkin papar “penerbit tidak dikenali”. Muat turun hanya dari laman ini."
+        "Fail muat turun terus untuk Windows dan macOS tiada tandatangan digital. Pada Windows, gunakan Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Perihal NEXUS",
-    "lead": "Platform rumah pintar yang bebas, mengutamakan tempatan, direka untuk kelajuan, privasi mutlak, dan pemilikan perkakasan sebenar. Dengan berkomunikasi terus dengan peranti anda melalui rangkaian rumah anda sendiri, NEXUS menghapuskan penguncian awan untuk selamanya.",
+    "lead": "Kawal peranti pintar dari satu aplikasi. Arahan terus ke peranti melalui rangkaian rumah. Percuma untuk Windows, macOS, Linux dan Android.",
     "manifesto": {
       "heading": "Mengapa Kami Membangunkan NEXUS",
       "text": "Banyak produk rumah pintar berhenti tanpa internet, minta langganan dan hantar data rumah ke pelayan sendiri. Menyalakan lampu tidak sepatutnya perlukan internet. Kami bina NEXUS supaya kawalan dan data kekal milik anda."
@@ -314,7 +314,7 @@ export const ms = {
       },
       {
         "title": "Terbuka dan jujur",
-        "desc": "Pengurusan rumah pintar teras adalah sepenuhnya percuma dan tanpa had untuk selama-lamanya. NEXUS+ adalah pelan NEXUS AI dan membantu menampung penggunaan awan itu."
+        "desc": "Percuma · Peranti dan bilik tanpa had merentasi setiap protokol tempatan yang disokong · Home Assistant (LAN). NEXUS+ · 2,000 balasan NEXUS AI sebulan berbanding 30 sehari."
       }
     ],
     "architecture": {

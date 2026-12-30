@@ -231,13 +231,13 @@ export const lt = {
     "sizeLabel": "Dydis",
     "webCard": {
       "title": "Viena paskyra visoje ekosistemoje",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Paskyra reikalinga, kad kambariai, įrenginiai ir scenos sutaptų visuose ekranuose. Įrenginių komandos nepalieka jūsų namų tinklo.",
       "cta": {
         "label": "Atsisiųsti NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows ir Mac gali įspėti apie „nežinomą kūrėją“, nes dar neturime mokamo pasirašymo sertifikato. Atsisiųskite tik iš šios svetainės."
+    "smartScreenNote": "Tiesiogiai atsisiunčiami „Windows“ ir „macOS“ failai neturi skaitmeninio parašo. Sistemoje „Windows“ naudokite „Microsoft Store“."
   },
   "faq": {
     "heading": "Svarbūs klausimai — atsakymai.",
@@ -252,7 +252,7 @@ export const lt = {
       ],
       [
         "Ką prideda NEXUS+ planas?",
-        "Pagrindinis išmaniųjų namų valdymas — neribotas įrenginių ir kambarių skaičius, neprisijungus veikiančios automatizacijos ir vietinės informacijos skydeliai — nemokamas. NEXUS+ apima viską, kas yra Free plane, taip pat NEXUS AI scenoms ir klausimams paprasta kalba, 2 000 atsakymų per mėnesį, išplėstinius ryšius Home Assistant įrenginiams pridėti ir vieną paskyrą visuose įrenginiuose, su 3 dienų bandomuoju laikotarpiu mėnesiniam arba 7 dienų — metiniam planui. Įrenginių komandos vis tiek vykdomos vietoje. Namų ūkio rolės įtrauktos į jūsų namus be papildomo mokesčio."
+        "2 000 NEXUS AI atsakymų per mėnesį vietoje 30 per dieną. Nemokamas bandomasis laikotarpis — 3 dienos mėnesiniam, 7 dienos metiniam planui; atsisakyti galima laikotarpio pabaigoje."
       ],
       [
         "Kuriai paskyrai priklauso mano NEXUS+ prenumerata?",
@@ -276,11 +276,11 @@ export const lt = {
       ],
       [
         "Ar yra iPhone versija?",
-        "App Store programėlės nėra. Norint patiems įdiegti į iPhone, reikia Mac ir techninių žinių, ir tai dar neišbandyta."
+        "Android programėlė rodo tuos pačius namų įrenginius. App Store nėra iPhone programėlės."
       ],
       [
-        "Ar man reikia paskyros? Kas nutinka, jei serveris neveikia?",
-        "Taip, nemokamos el. pašto paskyros. Jei mūsų serveris neveikia, įrenginiai namuose veikia toliau; sustoja tik sinchronizavimas, Šeima ir DI."
+        "Ar man reikia paskyros?",
+        "Paskyra reikalinga, kad kambariai, įrenginiai ir scenos sutaptų visuose ekranuose. Įrenginių komandos nepalieka jūsų namų tinklo."
       ],
       [
         "Ar galiu sukurti nustatymų atsarginę kopiją ir perkelti į kitą įrenginį?",
@@ -288,13 +288,13 @@ export const lt = {
       ],
       [
         "Kodėl Windows įspėja mane paleidžiant diegimo programą?",
-        "Dar neturime mokamo pasirašymo sertifikato, todėl Windows gali rodyti „nežinomas leidėjas“. Atsisiųskite tik iš šios svetainės."
+        "Tiesiogiai atsisiunčiami „Windows“ ir „macOS“ failai neturi skaitmeninio parašo. Sistemoje „Windows“ naudokite „Microsoft Store“."
       ]
     ]
   },
   "about": {
     "title": "Apie NEXUS",
-    "lead": "Nepriklausoma, vietinio tinklo principu veikianti išmaniųjų namų platforma, sukurta greičiui, absoliučiam privatumui ir tikrai nuosavybei savo įrangai. Kalbėdama su jūsų įrenginiais tiesiogiai jūsų namų tinkle, NEXUS visiems laikams panaikina priklausomybę nuo debesies.",
+    "lead": "Valdykite išmaniuosius įrenginius viena programėle. Komandos eina tiesiai į juos per namų tinklą. Nemokama Windows, macOS, Linux ir Android.",
     "manifesto": {
       "heading": "Kodėl sukūrėme NEXUS",
       "text": "Daug išmanių gaminių be interneto neveikia, reikalauja prenumeratos ir siunčia namų duomenis į savo serverius. Šviesai įjungti interneto neturėtų reikėti. NEXUS sukūrėme, kad valdymas ir duomenys liktų jums."
@@ -314,7 +314,7 @@ export const lt = {
       },
       {
         "title": "Atvira ir sąžininga",
-        "desc": "Pagrindinis išmaniųjų namų valdymas visiškai nemokamas ir neribotas visam laikui. NEXUS+ yra NEXUS AI planas, padedantis padengti tą debesies naudojimą."
+        "desc": "Nemokamas · Neribotas įrenginių ir kambarių skaičius visuose palaikomuose vietiniuose protokoluose · Home Assistant (LAN). NEXUS+ · 2 000 NEXUS AI atsakymų per mėnesį vietoje 30 per dieną."
       }
     ],
     "architecture": {

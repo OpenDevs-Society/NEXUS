@@ -1,41 +1,67 @@
-# SSS — Sıkça Sorulan Sorular
+# Sık sorulan sorular
 
-> **Dil:** Türkçe · [English](../FAQ.md) · [README (Türkçe)](README.tr.md)
+[English](../FAQ.md) · Türkçe · [Polski](FAQ.pl.md)
 
-## NEXUS gerçekten ücretsiz mi?
+## İnternet kesilirse neler çalışır?
 
-Evet. Uygulamalar ve yerel cihaz kontrolü ücretsizdir. Desteklenen doğrudan bağlayıcılar hub veya üretici bulutu gerektirmez; köprü üzerinden çalışan entegrasyonların kendi gereksinimleri vardır.
+Oturumun açıkken aynı ağdaki uyumlu cihazları kontrol edebilir, yerel sahneleri çalıştırabilirsin. Zamanlamalar için bilgisayarda NEXUS’u arka planda, Android’de ekranda açık tut. Hesap eşitleme, hava durumu ve bulut tabanlı AI yanıtları internet gerektirir.
 
-## Hesap olmadan çalışır mı?
+## NEXUS’u hangi cihazlara kurabilirim?
 
-Hayır. Güncel uygulama giriş gerektirir (`src/app/auth.js`, önizleme modu dışında bunu zorunlu tutar). Hesap; bulut eşitleme ve Aile özellikleri için kullanılır. Desteklenen cihazlara gönderilen komutlar yine doğrudan yerel ağınızdan gider; hesap zorunluluğu bu komutların üretici bulutuna yönlendirildiği anlamına gelmez.
+Windows, macOS, Linux ve Android için İndir bölümünden uygun paketi seç. Cihazlarını kurduğun uygulamadan yönetebilir, web sitesinden hesabına ve aboneliğine ulaşabilirsin.
 
-## Hangi cihazlar destekleniyor?
+## Ücretsiz plan ile NEXUS+ arasındaki fark nedir?
 
-[COMPATIBILITY.md](../COMPATIBILITY.md) ve [CONNECTORS.md](../CONNECTORS.md) sayfalarına bakın. Bağlayıcılar herkese açık protokol belgelerine göre yazılmış ve otomatik testlerden geçmiştir; ancak çoğu **henüz gerçek donanımda doğrulanmadı** ([HARDWARE-VERIFICATION.md](../HARDWARE-VERIFICATION.md)). Cihazınız çalışıyorsa veya sorun çıkardıysa lütfen cihaz raporu gönderin.
+Ücretsiz planda sınırsız cihaz ve oda ekleyebilir, yerel Home Assistant bağlantısını kullanabilir ve günde 30 NEXUS AI yanıtı alabilirsin. NEXUS+ ile ayda 2.000 yanıt ve desteklenen bulut bağlantılarına erişim kazanırsın.
 
-## Cihazım bulunamadı.
+## Aboneliğimi uygulamada nasıl görebilirim?
 
-1. Telefon/bilgisayar ile cihaz aynı Wi-Fi ağında olmalı (misafir ağları ve VPN'ler keşfi engelleyebilir).
-2. Eşleştirme ekranına cihazın IP adresini elle girin.
-3. Tuya, Tapo, Kasa ve Zigbee2MQTT gibi bazı markalar yalnızca masaüstü uygulamasında çalışır.
+Ödeme sırasında kullandığın e-posta adresiyle NEXUS’a giriş yap. Aboneliğin görünmüyorsa Profil’deki adresi ödeme makbuzundaki adresle karşılaştır.
 
-## Cihaz parolalarım ve anahtarlarım nerede saklanıyor?
+## Cihazımın uyumlu olduğunu nasıl anlarım?
 
-Yalnızca bunları girdiğiniz cihazda. Buluta eşitlenmez ve yedeklere eklenmez. Masaüstü uygulamasında işletim sisteminin anahtarlığıyla, Android'de Android Keystore ile şifrelenir; tarayıcıda yerel depolamada şifrelenmeden tutulur.
+Cihazlar bölümünde markanı ve kullandığın platformu kontrol et. Bazı modellerde üreticinin uygulamasından yerel erişimi açman gerekir. Home Assistant’a bağlı Matter ve Zigbee cihazlarını da bu bağlantı üzerinden ekleyebilirsin.
 
-## Herhangi bir veri başka bir yere gönderiliyor mu?
+[Uyumluluk listesi](../COMPATIBILITY.md) · [Bağlantı gereksinimleri](../CONNECTORS.md) · [Fiziksel cihaz testleri](../HARDWARE-VERIFICATION.md)
 
-Giriş; hesap, bulut eşitleme ve Aile özellikleri için NEXUS'un Supabase projesini kullanır. Hata raporları Ayarlar'dan açmadığınız sürece kapalıdır. Gizlilik politikası, veri alan tüm hizmetleri listeler.
+## Ağ taramasında görünmeyen cihazı nasıl eklerim?
 
-## Evden uzaktayken kullanabilir miyim?
+Cihazın açık olduğundan ve NEXUS ile aynı ev ağına bağlı olduğundan emin ol. Misafir ağındaysan ana ağa geç. Cihaz ekle ekranında ağı yeniden tara. Gerekirse katalogdan modelini seçip cihaz adresini gir.
 
-Evet. WireGuard veya Tailscale gibi kendi VPN'inizi kullanın: [REMOTE-ACCESS.md](../REMOTE-ACCESS.md).
+## Kameradan görüntü alabilir miyim?
 
-## İndirdiğim dosyayı nasıl doğrularım?
+Uyumlu ONVIF kameralarını elle ekleyerek anlık fotoğraf alabilirsin. Canlı video akışı desteklenmiyor. Hareket ve kapı sensörleri için de bildirim ayarlayabilirsin.
 
-[VERIFY-DOWNLOAD.md](../VERIFY-DOWNLOAD.md) sayfasına bakın.
+## NEXUS+ aboneliğimi nasıl iptal ederim?
 
-## iPhone'da kullanabilir miyim?
+Uygulamada Faturalandırma bölümünü veya sitedeki hesap sayfanı açıp aboneliğinin yenilenmesini kapat. Ödediğin dönem bitene kadar NEXUS+ özelliklerini kullanabilirsin.
 
-App Store sürümü yok. Web uygulamasını kullanıp ana ekrana ekleyebilir veya AltStore ile sideload edebilirsiniz: [IOS-BUILD.md](../IOS-BUILD.md).
+## Evden uzaktayken cihazlarıma nasıl ulaşırım?
+
+Telefonunu veya bilgisayarını VPN ile ev ağına bağla. Bağlantı kurulduğunda kayıtlı cihazlarını NEXUS’tan yönetebilirsin. Cihazlarının bağlantı noktalarını internete açmana gerek yok.
+
+[Uzaktan erişim rehberi](../REMOTE-ACCESS.md)
+
+## iPhone’a yükleyebilir miyim?
+
+NEXUS’un mobil uygulaması Android için indirilebilir. iPhone için App Store sürümü bulunmuyor. Geliştiriciler iOS projesini Mac üzerinde Xcode ile derleyebilir.
+
+[iOS derleme rehberi](../IOS-BUILD.md)
+
+## Neden hesap gerekiyor?
+
+Ücretsiz hesabın odalarını, cihazlarını ve sahnelerini farklı ekranlarda eşitler. Evinin kontrolünü paylaşmak istersen Aile bölümünden üye davet edebilir ve yetkilerini seçebilirsin.
+
+## Parolalarım ve ev bilgilerim nerede saklanır?
+
+Cihaz parolaları ve anahtarları onları girdiğin cihazda kalır. Hesabın, odalar ve sahneler gibi ev bilgilerini eşitler. Bulut tabanlı AI kullandığında mesajın, ilgili cihazların adları ve durumları AI hizmetine iletilir. Harici bildirimler seçtiğin kanallara gider. Ayrıntılar için [gizlilik politikasına](https://nexus-smarthome.pages.dev/tr/privacy) bakabilirsin.
+
+## Yeni bir telefona veya bilgisayara nasıl geçerim?
+
+Önce aynı NEXUS hesabıyla giriş yap. Dosyadan taşımak istersen eski cihazında Ayarlar’dan yedek alıp yeni cihazında geri yükle. Cihaz parolaları yedeğe dahil olmadığı için bunları yeniden girmen gerekir.
+
+## Windows’ta hangi kurulum seçeneğini kullanmalıyım?
+
+Microsoft Store’dan NEXUS’u yükleyebilirsin. Doğrudan indirilen .exe dosyası imzasız olduğu için Windows yayıncıyı doğrulayamayabilir. Kurmadan önce Dosyayı doğrula bağlantısındaki SHA-256 değerini indirdiğin dosyayla karşılaştır.
+
+[İndirme dosyasını doğrulama](../VERIFY-DOWNLOAD.md)

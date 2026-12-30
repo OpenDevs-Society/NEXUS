@@ -231,13 +231,13 @@ export const sk = {
     "sizeLabel": "Veľkosť",
     "webCard": {
       "title": "Jeden účet, v celom vašom ekosystéme",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Účet je povinný, aby sa izby, zariadenia a scény zhodovali na každej obrazovke. Príkazy zariadení neopúšťajú vašu domácu sieť.",
       "cta": {
         "label": "Stiahnuť NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows a Mac môžu upozorniť na „neznámeho vývojára“, lebo zatiaľ nemáme platený podpisový certifikát. Sťahujte len z tejto stránky."
+    "smartScreenNote": "Priamo stiahnuté súbory pre Windows a macOS nemajú digitálny podpis. Vo Windowse použite Microsoft Store."
   },
   "faq": {
     "heading": "Dôležité otázky, zodpovedané.",
@@ -252,7 +252,7 @@ export const sk = {
       ],
       [
         "Čo pridáva plán NEXUS+?",
-        "Základné ovládanie inteligentnej domácnosti—neobmedzené zariadenia, miestnosti, offline automatizácie a lokálne nástenky—je zadarmo. NEXUS+ zahŕňa všetko, čo je vo verzii Free, NEXUS AI pre scény a otázky v bežnom jazyku, 2 000 odpovedí mesačne, pokročilé pripojenia pre pridávanie zariadení Home Assistant a jeden účet na všetkých zariadeniach, s 3-dňovou mesačnou alebo 7-dňovou ročnou skúšobnou verziou. Príkazy zariadení sa stále vykonávajú lokálne. Úlohy v domácnosti sú zahrnuté vo vašej domácnosti bez ďalších nákladov."
+        "2 000 odpovedí NEXUS AI mesačne namiesto 30 denne. Bezplatná skúšobná verzia — 3 dni mesačne, 7 dní ročne; zrušiť na konci obdobia."
       ],
       [
         "Ktorému účtu patrí moje predplatné NEXUS+?",
@@ -276,11 +276,11 @@ export const sk = {
       ],
       [
         "Existuje verzia pre iPhone?",
-        "V App Store aplikácia nie je. Vlastná inštalácia na iPhone vyžaduje Mac a technické znalosti a zatiaľ nebola vyskúšaná."
+        "Aplikácia pre Android ukazuje rovnaké zariadenia doma. Aplikácia pre iPhone v App Store nie je."
       ],
       [
-        "Potrebujem účet? Čo sa stane, ak je server mimo prevádzky?",
-        "Áno, bezplatný e-mailový účet. Keď náš server nefunguje, zariadenia doma bežia ďalej; pozastaví sa len synchronizácia, Rodina a AI."
+        "Potrebujem účet?",
+        "Účet je povinný, aby sa izby, zariadenia a scény zhodovali na každej obrazovke. Príkazy zariadení neopúšťajú vašu domácu sieť."
       ],
       [
         "Môžem zálohovať svoje nastavenia a preniesť ich na iné zariadenie?",
@@ -288,13 +288,13 @@ export const sk = {
       ],
       [
         "Prečo ma Windows upozorní, keď spustím inštalátor?",
-        "Zatiaľ nemáme platený podpisový certifikát, preto môže Windows hlásiť „neznámy vydavateľ“. Sťahujte len z tejto stránky."
+        "Priamo stiahnuté súbory pre Windows a macOS nemajú digitálny podpis. Vo Windowse použite Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "O NEXUS",
-    "lead": "Nezávislá, lokálne orientovaná platforma inteligentnej domácnosti navrhnutá pre rýchlosť, absolútnu ochranu súkromia a skutočné vlastníctvo hardvéru. Tým, že komunikuje priamo s vašimi zariadeniami cez vašu domácu sieť, NEXUS navždy odstraňuje väzbu na cloud.",
+    "lead": "Ovládajte inteligentné zariadenia z jednej aplikácie. Príkazy idú priamo do zariadení cez domácu sieť. Zadarmo pre Windows, macOS, Linux a Android.",
     "manifesto": {
       "heading": "Prečo sme vytvorili NEXUS",
       "text": "Mnoho inteligentných výrobkov bez internetu nefunguje, chce predplatné a posiela údaje o domácnosti na svoje servery. Zapnúť svetlo by internet vyžadovať nemalo. NEXUS sme vytvorili, aby ovládanie aj údaje zostali u vás."
@@ -314,7 +314,7 @@ export const sk = {
       },
       {
         "title": "Otvorene a poctivo",
-        "desc": "Základné riadenie inteligentnej domácnosti je úplne zadarmo a neobmedzené navždy. NEXUS+ je plán NEXUS AI a pomáha pokryť používanie cloudu."
+        "desc": "Bezplatné · Neobmedzené zariadenia a miestnosti cez každý podporovaný lokálny protokol · Home Assistant (LAN). NEXUS+ · 2 000 odpovedí NEXUS AI mesačne namiesto 30 denne."
       }
     ],
     "architecture": {

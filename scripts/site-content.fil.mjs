@@ -231,13 +231,13 @@ export const fil = {
     "sizeLabel": "Laki",
     "webCard": {
       "title": "Isang account, sa buong iyong ecosystem",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Kinakailangan ang isang account upang magkapareho ang mga kuwarto, device, at mga eksena sa bawat screen. Ang mga utos ng device ay hindi lumalabas sa iyong home network.",
       "cta": {
         "label": "I-download ang NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Maaaring magbabala ang Windows at Mac ng “hindi kilalang developer” dahil wala pa kaming bayad na signing certificate. Dito lang mag-download."
+    "smartScreenNote": "Walang digital na lagda ang mga file na direktang dina-download para sa Windows at macOS. Sa Windows, gamitin ang Microsoft Store."
   },
   "faq": {
     "heading": "Ang mga mahahalagang tanong, sinagot.",
@@ -252,7 +252,7 @@ export const fil = {
       ],
       [
         "Ano ang idinaragdag ng NEXUS+ plan?",
-        "Ang mahalagang kontrol sa smart home—walang limitasyong mga device, kuwarto, offline na automations, at lokal na dashboards—ay libre. Kasama sa NEXUS+ ang lahat ng nasa Libre, NEXUS AI para sa mga eksena at tanong sa simpleng wika, 2,000 sagot kada buwan, advanced na koneksyon para sa pagdagdag ng mga Home Assistant device, at isang account sa bawat device, kasama ang 3-araw na buwanang o 7-araw na taunang trial. Ang mga utos sa device ay patuloy na tumatakbo nang lokal. Kasama rin ang mga tungkulin sa bahay sa iyong tahanan nang walang dagdag na gastos."
+        "2,000 NEXUS AI na sagot bawat buwan sa halip na 30 bawat araw. Libreng pagsubok — 3 araw buwan-buwan, 7 araw taon-taon; kanselahin sa pagtatapos ng period."
       ],
       [
         "Aling account ang pag-aari ng aking NEXUS+ subscription?",
@@ -276,11 +276,11 @@ export const fil = {
       ],
       [
         "Mayroon bang bersyon para sa iPhone?",
-        "Walang app sa App Store. Ang sariling pag-install sa iPhone ay nangangailangan ng Mac at teknikal na kaalaman, at hindi pa ito nasusubukan."
+        "Ipinapakita ng Android app ang parehong devices sa bahay. Walang iPhone app sa App Store."
       ],
       [
-        "Kailangan ko ba ng account? Ano ang mangyayari kung bumaba ang server?",
-        "Oo, libreng email account. Kung down ang server namin, gumagana pa rin ang devices sa bahay; sync, Pamilya at AI lang ang hihinto."
+        "Kailangan ko ba ng account?",
+        "Kinakailangan ang isang account upang magkapareho ang mga kuwarto, device, at mga eksena sa bawat screen. Ang mga utos ng device ay hindi lumalabas sa iyong home network."
       ],
       [
         "Pwede ko bang i-back up ang aking mga setting at ilipat ang mga ito sa ibang device?",
@@ -288,13 +288,13 @@ export const fil = {
       ],
       [
         "Bakit ako binabalaan ng Windows kapag pinapatakbo ko ang installer?",
-        "Wala pa kaming bayad na signing certificate, kaya maaaring lumabas sa Windows ang “hindi kilalang publisher”. Dito lang mag-download."
+        "Walang digital na lagda ang mga file na direktang dina-download para sa Windows at macOS. Sa Windows, gamitin ang Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Tungkol sa NEXUS",
-    "lead": "Isang independyente, lokal-unang smart home na plataporma na idinisenyo para sa bilis, ganap na privacy, at tunay na pagmamay-ari ng hardware. Sa pamamagitan ng direktang pakikipag-usap sa iyong mga device sa pamamagitan ng sarili mong home network, tinatanggal ng NEXUS ang cloud lock-in magpakailanman.",
+    "lead": "Kontrolin ang smart devices mula sa isang app. Diretso sa device ang utos gamit ang network sa bahay. Libre para sa Windows, macOS, Linux at Android.",
     "manifesto": {
       "heading": "Bakit Nilikha Namin ang NEXUS",
       "text": "Maraming smart home na produkto ang humihinto kapag walang internet, humihingi ng subscription at nagpapadala ng datos ng bahay sa sarili nilang server. Hindi dapat kailangan ng internet para magbukas ng ilaw. Ginawa namin ang NEXUS para manatili sa iyo ang kontrol at datos."
@@ -314,7 +314,7 @@ export const fil = {
       },
       {
         "title": "Bukas at tapat",
-        "desc": "Ang pangunahing pamamahala ng matalinong bahay ay ganap na libre at walang limitasyon magpakailanman. Ang NEXUS+ ay ang plano ng NEXUS AI at tumutulong na masakop ang paggamit ng cloud na iyon."
+        "desc": "Libre · Walang limitasyon sa mga device at kuwarto sa bawat suportadong lokal na protocol · Home Assistant (LAN). NEXUS+ · 2,000 NEXUS AI na sagot bawat buwan sa halip na 30 bawat araw."
       }
     ],
     "architecture": {

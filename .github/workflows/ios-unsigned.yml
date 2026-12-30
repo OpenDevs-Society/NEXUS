@@ -45,7 +45,11 @@ jobs:
       # Web varlıkları ve gitignore'lu config dosyaları depoda tutulmaz; Capacitor bunları ve
       # tracked SPM metadata'sını güncel kilitten üretir.
       - name: Web varlıklarını ve native metadata'yı üret
+        env:
+          NEXUS_SUPABASE_URL: ${{ vars.NEXUS_SUPABASE_URL }}
+          NEXUS_SUPABASE_ANON_KEY: ${{ vars.NEXUS_SUPABASE_ANON_KEY }}
         run: |
+          node scripts/ensure-cloud-config.mjs
           node scripts/sync-www.mjs
           pnpm exec cap sync ios
           node scripts/prune-native-marketing.mjs ios

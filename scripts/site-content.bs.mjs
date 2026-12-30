@@ -231,13 +231,13 @@ export const bs = {
     "sizeLabel": "Veličina",
     "webCard": {
       "title": "Jedan račun, kroz cijeli vaš ekosistem",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Račun je potreban kako bi sobe, uređaji i scene bili usklađeni na svakom ekranu. Komande uređaja ne napuštaju vašu kućnu mrežu.",
       "cta": {
         "label": "Preuzmite NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows i Mac mogu upozoriti na „nepoznatog programera“ jer još nemamo plaćeni certifikat za potpisivanje. Preuzimajte samo s ove stranice."
+    "smartScreenNote": "Datoteke za direktno preuzimanje za Windows i macOS nemaju digitalni potpis. Na Windowsu koristite Microsoft Store."
   },
   "faq": {
     "heading": "Važna pitanja, odgovorena.",
@@ -252,7 +252,7 @@ export const bs = {
       ],
       [
         "Šta NEXUS+ plan dodaje?",
-        "Osnovna kontrola pametnog doma—neograničeni uređaji, sobe, offline automatizacije i lokalni kontrolni paneli—je besplatna. NEXUS+ uključuje sve što nudi besplatna verzija, NEXUS AI za scene i pitanja u običnom jeziku, 2.000 odgovora mjesečno, napredna povezivanja za dodavanje uređaja iz Home Assistanta i jedan račun na svakom uređaju, uz 3-dnevno mjesečno ili 7-dnevno godišnje probno razdoblje. Komande za uređaje i dalje se izvršavaju lokalno. Uloge u domaćinstvu su uključene s vašim domom bez dodatnih troškova."
+        "2.000 NEXUS AI odgovora mjesečno umjesto 30 dnevno. Besplatna proba — 3 dana mjesečno, 7 dana godišnje; otkažite na kraju perioda."
       ],
       [
         "Koji račun pripada mojoj NEXUS+ pretplati?",
@@ -276,11 +276,11 @@ export const bs = {
       ],
       [
         "Postoji li verzija za iPhone?",
-        "U App Store-u nema aplikacije. Samostalna instalacija na iPhone traži Mac i tehničko znanje i još nije isprobana."
+        "Android aplikacija prikazuje iste uređaje u domu. U App Store-u nema aplikacije za iPhone."
       ],
       [
-        "Da li mi je potreban račun? Šta se dešava ako server ne radi?",
-        "Da, besplatan e-mail račun. Ako naš server ne radi, uređaji kod kuće nastavljaju; pauziraju se samo sinhronizacija, Porodica i AI."
+        "Da li mi je potreban račun?",
+        "Račun je potreban kako bi sobe, uređaji i scene bili usklađeni na svakom ekranu. Komande uređaja ne napuštaju vašu kućnu mrežu."
       ],
       [
         "Mogu li napraviti sigurnosnu kopiju svojih postavki i premjestiti ih na drugi uređaj?",
@@ -288,13 +288,13 @@ export const bs = {
       ],
       [
         "Zašto me Windows upozorava kada pokrenem instalater?",
-        "Još nemamo plaćeni certifikat za potpisivanje, pa Windows može prikazati „nepoznat izdavač“. Preuzimajte samo s ove stranice."
+        "Datoteke za direktno preuzimanje za Windows i macOS nemaju digitalni potpis. Na Windowsu koristite Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "O NEXUS-u",
-    "lead": "Nezavisna, lokalno prioritetna platforma za pametni dom dizajnirana za brzinu, apsolutnu privatnost i pravo vlasništvo nad hardverom. Time što direktno komunicira s vašim uređajima preko vaše kućne mreže, NEXUS trajno uklanja ograničenje na oblak.",
+    "lead": "Upravljajte pametnim uređajima iz jedne aplikacije. Komande idu direktno do uređaja preko kućne mreže. Besplatno za Windows, macOS, Linux i Android.",
     "manifesto": {
       "heading": "Zašto smo izgradili NEXUS",
       "text": "Mnogi pametni proizvodi stanu bez interneta, traže pretplatu i šalju podatke o domu na svoje servere. Za paljenje svjetla ne bi trebao trebati internet. Napravili smo NEXUS da upravljanje i podaci ostanu vama."
@@ -314,7 +314,7 @@ export const bs = {
       },
       {
         "title": "Otvoreno i pošteno",
-        "desc": "Osnovno upravljanje pametnim domom je potpuno besplatno i neograničeno zauvijek. NEXUS+ je NEXUS AI plan i pomaže pokriti tu upotrebu oblaka."
+        "desc": "Besplatno · Neograničen broj uređaja i soba za svaki podržani lokalni protokol · Home Assistant (LAN). NEXUS+ · 2.000 NEXUS AI odgovora mjesečno umjesto 30 dnevno."
       }
     ],
     "architecture": {

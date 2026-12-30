@@ -6,11 +6,7 @@
 
 # NEXUS — inteligentny dom działający lokalnie (local-first)
 
-Jedna aplikacja, która rozmawia z Twoimi urządzeniami **bezpośrednio w Twojej sieci lokalnej** — bez huba, bez chmury producenta i bez wymaganej subskrypcji. Windows · Linux · macOS · Android. iOS: zainstaluj niepodpisany plik IPA przez sideloading lub zbuduj ze źródeł.
-
-> **Zasada projektu: aplikacja nigdy nie udaje.** Prawdziwe stany urządzeń, automatyzacje, które
-> rzeczywiście działają, oraz rzetelne dane o zużyciu energii. Wszystko, co nie jest jeszcze obsługiwane,
-> jest wyraźnie oznaczone w interfejsie.
+Steruj światłem, gniazdkami, roletami i klimatyzacją **w sieci domowej z jednego panelu**. Zainstaluj NEXUS w systemie Windows, Linux, macOS lub Android i zaloguj się na bezpłatne konto. Sterowanie lokalne i połączenie z Home Assistant są bezpłatne. Niektóre modele wymagają mostka lub włączenia dostępu lokalnego w aplikacji producenta.
 
 <p align="center">
   <img src="../../www/public/images/shots/en/home.png" width="200" alt="Ekran główny (mobile)"/>
@@ -21,26 +17,10 @@ Jedna aplikacja, która rozmawia z Twoimi urządzeniami **bezpośrednio w Twojej
 
 ## Dlaczego NEXUS
 
-- **Sterowanie przede wszystkim lokalne.** Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant
-  oraz Sonoff (DIY) przez lokalne HTTP; TP-Link Kasa i Yeelight przez lokalne TCP;
-  WiZ, LIFX i Govee przez UDP; Wake-on-LAN. Wykrywane urządzenia parują się w sieci LAN bez danych konta dla poszczególnych
-  urządzeń; łączniki konfigurowane ręcznie, takie jak ONVIF, jawnie proszą o adres
-  Device Service URL i wymagane dane logowania. Konektory zostały napisane
-  na podstawie publicznej dokumentacji protokołów i przetestowane na symulowanych urządzeniach; **większość nie została jeszcze zweryfikowana
-  na prawdziwym sprzęcie** — zobacz [docs/COMPATIBILITY.md](../COMPATIBILITY.md) i pomóż nam zweryfikować Twoje urządzenia.
-- **Aplikacja desktopowa z prawdziwymi automatyzacjami w zasobniku systemowym.** Program dla Windows/Linux uruchamia ten sam
-  interfejs w powłoce desktopowej z panelem bocznym, działa w zasobniku systemowym i podtrzymuje wykonywanie
-  harmonogramów oraz wyzwalaczy zachodu słońca nawet po zamknięciu okna.
-- **Wbudowany asystent AI z darmowym limitem.** Czat wykonuje polecenia urządzeń lokalnie
-  („wyłącz światła w salonie”, „ustaw klimatyzację na 22”); tryb awaryjny w chmurze wykorzystuje
-  łańcuch wielu dostawców (Cloudflare → Groq → Gemini → OpenRouter) z darmowym
-  dziennym limitem kredytów. Obsługa głosu (wejście/wyjście) nie wymaga klucza API ani serwera: rozpoznawanie mowy
-  oraz synteza mowy dla każdego języka (wszystkie 68 języków interfejsu, dokładne dopasowanie lokalizacji i głosu,
-  nigdy w niewłaściwym języku) korzystają z własnych głosów urządzenia
-  (zobacz [docs/VOICE.md](../VOICE.md)).
-- **Prywatność wbudowana w architekturę.** Polecenia urządzeń nigdy nie opuszczają Twojej sieci. Synchronizacja
-  w chmurze jest opcjonalna i przechowuje wyłącznie profil oraz ustawienia — nigdy poświadczeń urządzeń,
-  które pozostają na urządzeniu (szyfrowane pękiem kluczy systemu operacyjnego / Android Keystore).
+- **Sterowanie lokalne.** Połącz urządzenia różnych marek bezpośrednio lub przez Home Assistant. Zobacz [zgodność i wyniki testów](../COMPATIBILITY.md).
+- **Harmonogramy na komputerze.** Gdy aplikacja działa w zasobniku systemowym, harmonogramy i reguły zachodu słońca działają również po zamknięciu okna.
+- **NEXUS AI.** Sterowanie urządzeniami odbywa się lokalnie. Bezpłatny plan obejmuje 30 odpowiedzi AI w chmurze dziennie, a NEXUS+ 2000 miesięcznie. [Obsługa głosu](../VOICE.md) zależy od urządzenia.
+- **Prywatność.** Konto synchronizuje pokoje, urządzenia i sceny. Hasła do urządzeń pozostają na sprzęcie, na którym je wpisano. Do usługi AI w chmurze trafia wiadomość i potrzebne informacje o urządzeniach.
 - **Automatyzacje** oparte na czasie, stanie urządzeń, pogodzie, czujnikach, trybie bezpieczeństwa oraz przyjściu/wyjściu z domu (telefon, otwarta aplikacja).
 - **Zweryfikuj pobrany plik** za pomocą sumy SHA-256 lub poświadczenia kompilacji: [docs/VERIFY-DOWNLOAD.md](../VERIFY-DOWNLOAD.md). Pytania i odpowiedzi: [FAQ (Polski)](FAQ.pl.md) ([docs/FAQ.md](../FAQ.md)).
 - **Globalny interfejs.** 68 języków obsługiwanych od razu po instalacji zarówno w aplikacji, jak i na stronie marketingowej.
@@ -48,8 +28,7 @@ Jedna aplikacja, która rozmawia z Twoimi urządzeniami **bezpośrednio w Twojej
 
 ## Wersja desktopowa
 
-Program desktopowy nie jest zwykłą stroną internetową opakowaną w okno — otrzymuje dedykowany, szeroki układ
-z bocznym paskiem nawigacji, trybem zasobnika systemowego (tray) oraz działającym w tle procesem automatyzacji:
+Wersja na komputer ma boczny panel nawigacji i działa w zasobniku systemowym, dzięki czemu automatyzacje mogą działać w tle.
 
 <p align="center">
   <img src="../../www/public/images/shots/desktop/home.png" width="640" alt="Panel desktopowy"/>
@@ -59,11 +38,11 @@ z bocznym paskiem nawigacji, trybem zasobnika systemowego (tray) oraz działają
 
 | Platforma                        | Instalacja                                                                                                                                                                                                                                                                                                                  |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows x64 + arm64              | [Instalator](https://github.com/Enard52/nexus-releases/releases/latest) z tej samej strony wydań (wbudowana automatyczna aktualizacja)                                                                                                                                                                                      |
+| Windows x64 + arm64 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9nkf7sww5rsn) · [niepodpisany instalator](https://github.com/Enard52/nexus-releases/releases/latest) |
 | Linux x64 + ARM64 (Raspberry Pi) | AppImage + deb + rpm z tej samej strony wydań (`NEXUS-linux*`, `NEXUS-linux-arm64*`)                                                                                                                                                                                                                                        |
 | Android                          | Podpisany plik APK z tej samej strony wydań                                                                                                                                                                                                                                                                                 |
-| macOS                            | `.dmg` / `.zip` z tej samej strony wydań                                                                                                                                                                                                                                                                                    |
-| iOS                              | Niepodpisany plik `.ipa` do instalacji przez sideloading przy użyciu darmowego Apple ID (AltStore / Sideloadly), dołączany do wydania po zbudowaniu; lub kompilacja ze źródeł — zobacz [docs/BUILD-ALL-PLATFORMS.md](../BUILD-ALL-PLATFORMS.md). Powiadomienia push wymagają płatnego konta Apple i nie są dostępne na iOS. |
+| macOS | [Niepodpisane pliki .dmg i .zip](https://github.com/Enard52/nexus-releases/releases/latest) |
+| iOS | [Kompilacja w Xcode](../IOS-BUILD.md). Plik IPA wymaga własnego podpisu. Powiadomienia push są niedostępne. |
 | Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev/) — strona produktu, konto, pobieranie i rozliczenia                                                                                                                                                                                                          |
 
 ## Architektura (jedno źródło, trzy powłoki)

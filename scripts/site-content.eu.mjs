@@ -231,13 +231,13 @@ export const eu = {
     "sizeLabel": "Tamaina",
     "webCard": {
       "title": "Kontu bakarra, zure ekosistema osoan",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Kontu bat behar da gelak, gailuak eta eszenak pantaila guztietan bat etor daitezen. Gailuen komandoak ez dira zure etxeko saretik ateratzen.",
       "cta": {
         "label": "Deskargatu NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows eta Mac-ek „garatzaile ezezaguna“ dela ohartaraz dezakete, oraindik ez baitugu ordainpeko sinadura-ziurtagiririk. Deskargatu gune honetatik bakarrik."
+    "smartScreenNote": "Windows eta macOS sistemetarako zuzenean deskargatutako fitxategiek ez dute sinadura digitalik. Windowsen, erabili Microsoft Store."
   },
   "faq": {
     "heading": "Galdera garrantzitsuak, erantzunda.",
@@ -252,7 +252,7 @@ export const eu = {
       ],
       [
         "Zer gehitzen du NEXUS+ planak?",
-        "Etxe adimenaren oinarrizko kontrola —gailu eta gela mugagabeak, lineaz kanpoko automatizazioak eta tokiko aginte-panelak— doakoa da. NEXUS+ak Free mailako guztia dakar, NEXUS AI eszenetarako eta galderetarako hizkuntza arruntean, hilean 2.000 erantzun, Home Assistant gailuak gehitzeko konexio aurreratuak eta kontu bakarra gailu guztietan, hilabeteko 3 eguneko edo urteko 7 eguneko probarekin. Gailuen komandoak tokian exekutatzen dira oraindik. Etxeko rolak zure etxearekin batera datoz, kosturik gabe."
+        "Hilean 2.000 NEXUS AI erantzun, egunean 30en ordez. Doako proba — 3 egun hilabetekoan, 7 egun urtekoan; bertan behera utzi aldiaren amaieran."
       ],
       [
         "Zein kontuk du nire NEXUS+ harpidetza?",
@@ -276,11 +276,11 @@ export const eu = {
       ],
       [
         "iPhonerako bertsiorik badago?",
-        "App Store-n ez dago aplikaziorik. iPhonean zeuk instalatzeko Mac bat eta ezagutza teknikoa behar dira, eta oraindik ez da probatu."
+        "Android aplikazioak etxeko gailu berberak erakusten ditu. App Store-n ez dago iPhone aplikaziorik."
       ],
       [
-        "Konturik behar al dut? Zer gertatzen da zerbitzaria erori bada?",
-        "Bai, doako posta-kontu bat. Gure zerbitzaria eroriz gero, etxeko gailuek funtzionatzen jarraitzen dute; sinkronizazioa, Familia eta AA bakarrik gelditzen dira."
+        "Konturik behar al dut?",
+        "Kontu bat behar da gelak, gailuak eta eszenak pantaila guztietan bat etor daitezen. Gailuen komandoak ez dira zure etxeko saretik ateratzen."
       ],
       [
         "Nire ezarpenen babeskopia egin eta beste gailu batera eraman al dezaket?",
@@ -288,13 +288,13 @@ export const eu = {
       ],
       [
         "Zergatik ohartarazten dit Windowsek instalatzailea exekutatzean?",
-        "Oraindik ez dugu ordainpeko sinadura-ziurtagiririk; horregatik Windows-ek „argitaratzaile ezezaguna“ erakuts dezake. Deskargatu gune honetatik bakarrik."
+        "Windows eta macOS sistemetarako zuzenean deskargatutako fitxategiek ez dute sinadura digitalik. Windowsen, erabili Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "NEXUS-i buruz",
-    "lead": "Plataforma independentea, tokiko-lehenengo etxe adimenduna, abiadura, pribatutasun absolutua eta benetako hardware-jabetzarako diseinatua. Zure gailuekin zuzenean zure etxeko sarean hitz eginez, NEXUS-ek betiko ezabatzen du hodeiaren mendekotasuna.",
+    "lead": "Kontrolatu gailu adimendunak aplikazio bakarretik. Aginduak zuzenean iristen dira etxeko sarearen bidez. Doan Windows, macOS, Linux eta Android sistemetan.",
     "manifesto": {
       "heading": "Zergatik eraiki dugun NEXUS",
       "text": "Etxe adimenduneko produktu asko internetik gabe gelditzen dira, harpidetza eskatzen dute eta etxeko datuak beren zerbitzarietara bidaltzen dituzte. Argi bat pizteko ez luke internetik behar. NEXUS egin dugu kontrola eta datuak zurekin gera daitezen."
@@ -314,7 +314,7 @@ export const eu = {
       },
       {
         "title": "Irekia eta zintzoa",
-        "desc": "Etxe adimenaren oinarrizko kudeaketa guztiz doakoa eta mugagabea da betiko. NEXUS+ NEXUS AI plana da eta hodeiko erabilera hori estaltzen laguntzen du."
+        "desc": "Doakoa · Gailu eta gela mugagabeak onartutako tokiko protokolo guztietan · Home Assistant (LAN). NEXUS+ · Hilean 2.000 NEXUS AI erantzun, egunean 30en ordez."
       }
     ],
     "architecture": {

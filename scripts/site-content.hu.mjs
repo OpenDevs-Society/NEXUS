@@ -231,13 +231,13 @@ export const hu = {
     "sizeLabel": "Méret",
     "webCard": {
       "title": "Egy fiók, az egész ökoszisztémádban",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Fiók szükséges ahhoz, hogy a szobák, eszközök és jelenetek minden képernyőn egyezzenek. Az eszközparancsok nem hagyják el az otthoni hálózatodat.",
       "cta": {
         "label": "NEXUS letöltése",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "A Windows és a Mac „ismeretlen fejlesztőre” figyelmeztethet, mert még nincs fizetős aláíró tanúsítványunk. Csak erről az oldalról töltse le."
+    "smartScreenNote": "A közvetlenül letölthető Windows- és macOS-telepítőkön nincs digitális aláírás. Windowson használd a Microsoft Store-t."
   },
   "faq": {
     "heading": "A fontos kérdések, megválaszolva.",
@@ -252,7 +252,7 @@ export const hu = {
       ],
       [
         "Mit ad hozzá a NEXUS+ csomag?",
-        "Az alapvető okosotthon-vezérlés — korlátlan eszköz, szoba, offline automatizálás és helyi irányítópultok — ingyenes. A NEXUS+ tartalmaz mindent, ami az Ingyenesben van, továbbá a NEXUS AI-t jelenetekhez és közérthető nyelvű kérdésekhez, havi 2000 választ, speciális kapcsolatokat Home Assistant eszközök hozzáadásához, és egy fiókot minden eszközön, 3 napos havi vagy 7 napos éves próbával. Az eszközparancsok továbbra is helyben futnak. A háztartási szerepkörök az otthonoddal együtt, külön költség nélkül járnak."
+        "Havi 2000 NEXUS AI-válasz a napi 30 helyett. Ingyenes próba — havi előfizetésnél 3 nap, éves előfizetésnél 7 nap; az időszak végén lemondható."
       ],
       [
         "Melyik fiókhoz tartozik a NEXUS+ előfizetésem?",
@@ -276,11 +276,11 @@ export const hu = {
       ],
       [
         "Van iPhone-os verzió?",
-        "Az App Store-ban nincs alkalmazás. A saját iPhone-ra telepítéshez Mac és szakértelem kell, és ezt még nem próbáltuk ki."
+        "Az Android alkalmazás ugyanazokat az eszközöket mutatja otthonában. iPhone alkalmazás nincs az App Store-ban."
       ],
       [
-        "Szükségem van fiókra? Mi történik, ha a szerver nem elérhető?",
-        "Igen, ingyenes e-mail fiók kell. Ha a szerverünk leáll, az eszközök otthon tovább működnek; csak a szinkronizálás, a Család és az MI szünetel."
+        "Szükségem van fiókra?",
+        "Fiók szükséges ahhoz, hogy a szobák, eszközök és jelenetek minden képernyőn egyezzenek. Az eszközparancsok nem hagyják el az otthoni hálózatodat."
       ],
       [
         "Menthetem a beállításaimat, és átvihetem őket másik eszközre?",
@@ -288,13 +288,13 @@ export const hu = {
       ],
       [
         "Miért figyelmeztet a Windows a telepítő futtatásakor?",
-        "Még nincs fizetős aláíró tanúsítványunk, ezért a Windows „ismeretlen közzétevőt” jelezhet. Csak erről az oldalról töltse le."
+        "A közvetlenül letölthető Windows- és macOS-telepítőkön nincs digitális aláírás. Windowson használd a Microsoft Store-t."
       ]
     ]
   },
   "about": {
     "title": "A NEXUS-ról",
-    "lead": "Független, helyi hálózatra épülő okosotthon-platform, amelyet a sebességre, a teljes magánszférára és a valódi hardvertulajdonlásra terveztünk. Azzal, hogy a saját otthoni hálózatodon közvetlenül beszél az eszközeiddel, a NEXUS örökre megszünteti a felhőhöz kötöttséget.",
+    "lead": "Irányítsa okoseszközeit egyetlen alkalmazásból. A parancsok az otthoni hálózaton egyenesen az eszközökhöz mennek. Ingyenes Windows, macOS, Linux és Android rendszerre.",
     "manifesto": {
       "heading": "Miért építettük a NEXUS-t",
       "text": "Sok okosotthon-termék internet nélkül leáll, előfizetést kér, és otthona adatait saját szervereire küldi. Egy lámpa felkapcsolásához ne kelljen internet. Azért készítettük a NEXUS-t, hogy az irányítás és az adatok Önnél maradjanak."
@@ -314,7 +314,7 @@ export const hu = {
       },
       {
         "title": "Nyílt és őszinte",
-        "desc": "Az alapvető okosotthon-kezelés örökre teljesen ingyenes és korlátlan. A NEXUS+ a NEXUS AI csomagja, és segít fedezni ezt a felhőhasználatot."
+        "desc": "Ingyenes · Korlátlan számú eszköz és szoba minden támogatott helyi protokollon · Home Assistant (LAN). NEXUS+ · Havi 2000 NEXUS AI-válasz a napi 30 helyett."
       }
     ],
     "architecture": {

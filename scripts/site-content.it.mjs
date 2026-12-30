@@ -231,13 +231,13 @@ export const it = {
     "sizeLabel": "Dimensione",
     "webCard": {
       "title": "Un account, in tutto il tuo ecosistema",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "È necessario un account affinché stanze, dispositivi e scenari corrispondano su ogni schermo. I comandi dei dispositivi non lasciano la tua rete domestica.",
       "cta": {
         "label": "Scarica NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows e Mac possono segnalare uno “sviluppatore sconosciuto” perché non abbiamo ancora un certificato di firma a pagamento. Scarica solo da questo sito."
+    "smartScreenNote": "I file scaricati direttamente per Windows e macOS non hanno firma digitale. Su Windows usa Microsoft Store."
   },
   "faq": {
     "heading": "Le domande importanti, risposte.",
@@ -252,7 +252,7 @@ export const it = {
       ],
       [
         "Cosa aggiunge il piano NEXUS+?",
-        "Il controllo essenziale della casa intelligente—dispositivi illimitati, stanze, automazioni offline e dashboard locali—è gratuito. NEXUS+ include tutto ciò che offre il piano Free, NEXUS AI per scene e domande in linguaggio naturale, 2.000 risposte al mese, connessioni avanzate per aggiungere dispositivi Home Assistant e un account su ogni dispositivo, con una prova di 3 giorni mensile o 7 giorni annuale. I comandi dei dispositivi continuano a funzionare localmente. I ruoli del nucleo familiare sono inclusi con la tua casa senza costi aggiuntivi."
+        "2.000 risposte NEXUS AI al mese invece di 30 al giorno. Prova gratuita — 3 giorni mensile, 7 giorni annuale; annulla alla fine del periodo."
       ],
       [
         "A quale account appartiene il mio abbonamento NEXUS+?",
@@ -276,11 +276,11 @@ export const it = {
       ],
       [
         "Esiste una versione per iPhone?",
-        "Non c’è un’app nell’App Store. Installarla da soli su iPhone richiede un Mac e competenze tecniche, e non è ancora stato provato."
+        "L’app Android mostra gli stessi dispositivi di casa. Non c’è un’app per iPhone nell’App Store."
       ],
       [
-        "Ho bisogno di un account? Cosa succede se il server è inattivo?",
-        "Sì, un account email gratuito. Se il nostro server è fermo, i dispositivi continuano a funzionare in casa; si fermano solo sincronizzazione, Famiglia e IA."
+        "Ho bisogno di un account?",
+        "È necessario un account affinché stanze, dispositivi e scenari corrispondano su ogni schermo. I comandi dei dispositivi non lasciano la tua rete domestica."
       ],
       [
         "Posso eseguire il backup delle mie impostazioni e trasferirle su un altro dispositivo?",
@@ -288,13 +288,13 @@ export const it = {
       ],
       [
         "Perché Windows mi avvisa quando eseguo il programma di installazione?",
-        "Non abbiamo ancora un certificato di firma a pagamento, quindi Windows può mostrare “autore sconosciuto”. Scarica solo da questo sito."
+        "I file scaricati direttamente per Windows e macOS non hanno firma digitale. Su Windows usa Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Informazioni su NEXUS",
-    "lead": "Una piattaforma per la casa intelligente indipendente, focalizzata prima sul locale, progettata per la velocità, la privacy assoluta e la vera proprietà dell'hardware. Parlando direttamente con i tuoi dispositivi attraverso la tua rete domestica, NEXUS elimina per sempre il vincolo al cloud.",
+    "lead": "Controlla i tuoi dispositivi intelligenti da un’unica app. I comandi vanno direttamente ai dispositivi tramite la rete di casa. Gratis per Windows, macOS, Linux e Android.",
     "manifesto": {
       "heading": "Perché Abbiamo Creato NEXUS",
       "text": "Molti prodotti smart home si fermano senza internet, chiedono un abbonamento e inviano dati di casa ai propri server. Accendere una luce non dovrebbe richiedere internet. Abbiamo creato NEXUS perché controllo e dati restino a te."
@@ -314,7 +314,7 @@ export const it = {
       },
       {
         "title": "Aperto e onesto",
-        "desc": "La gestione principale della casa intelligente è completamente gratuita e illimitata per sempre. NEXUS+ è il piano NEXUS AI e aiuta a coprire l'utilizzo del cloud."
+        "desc": "Gratuito · Dispositivi e stanze illimitati su tutti i protocolli locali supportati · Home Assistant (LAN). NEXUS+ · 2.000 risposte NEXUS AI al mese invece di 30 al giorno."
       }
     ],
     "architecture": {

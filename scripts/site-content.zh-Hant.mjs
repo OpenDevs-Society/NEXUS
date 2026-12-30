@@ -231,13 +231,13 @@ export const zh_Hant = {
     "sizeLabel": "大小",
     "webCard": {
       "title": "一個帳號，貫穿您的整個生態系統",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "需要帳號以便在每個螢幕上同步房間、設備和場景。設備指令不會離開您的家庭網路。",
       "cta": {
         "label": "下載 NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "由於我們還沒有付費簽章憑證，Windows 與 Mac 可能顯示「未知開發者」。請只從本網站下載。"
+    "smartScreenNote": "直接下載的 Windows 和 macOS 安裝檔未經數位簽署。建議 Windows 使用者從 Microsoft Store 安裝。"
   },
   "faq": {
     "heading": "重要問題，已回答。",
@@ -252,7 +252,7 @@ export const zh_Hant = {
       ],
       [
         "NEXUS+ 計劃增加了什麼？",
-        "基本智慧家庭控制——無限制的設備、房間、離線自動化和本地儀表板——是免費的。NEXUS+ 包含免費方案中的所有內容、用於場景和自然語言問題的 NEXUS AI、每月 2,000 次回覆、用於添加 Home Assistant 設備的高級連接，以及每個設備上的一個帳戶，並提供每月 3 天或每年 7 天的試用。設備命令仍然在本地運行。家庭角色包含在您的家中，無需額外費用。 我的 NEXUS+ 訂閱屬於哪個帳戶？"
+        "每月 2,000 次 NEXUS AI 回覆（每日限制 30 次）. 免費試用 — 月方案 3 天，年方案 7 天；到期可取消."
       ],
       [
         "我的 NEXUS+ 訂閱屬於哪個帳號？",
@@ -276,11 +276,11 @@ export const zh_Hant = {
       ],
       [
         "有 iPhone 版本嗎？",
-        "App Store 沒有應用程式。自行安裝到 iPhone 需要 Mac 與專業知識，而且尚未實際試過。"
+        "Android 應用程式顯示家中相同的裝置。App Store 沒有 iPhone 應用程式。"
       ],
       [
-        "我需要帳號嗎？如果伺服器當掉會怎樣？",
-        "需要，一個免費的電子郵件帳戶。若我們的伺服器故障，家中裝置照常運作；只有同步、家庭功能與 AI 暫停。"
+        "我需要帳號嗎？",
+        "需要帳號以便在每個螢幕上同步房間、設備和場景。設備指令不會離開您的家庭網路。"
       ],
       [
         "我可以備份我的設定並將其移至另一個裝置嗎？",
@@ -288,13 +288,13 @@ export const zh_Hant = {
       ],
       [
         "為什麼我在運行安裝程式時，Windows 會發出警告？",
-        "我們還沒有付費簽章憑證，因此 Windows 可能顯示「未知的發行者」。請只從本網站下載。"
+        "直接下載的 Windows 和 macOS 安裝檔未經數位簽署。建議 Windows 使用者從 Microsoft Store 安裝。"
       ]
     ]
   },
   "about": {
     "title": "關於 NEXUS",
-    "lead": "一個獨立的、以本地為先的智能家居平台，專為速度、絕對隱私和真正的硬體擁有權而設計。透過直接在您自己的家庭網路上與您的設備通訊，NEXUS 永久消除了雲端鎖定。",
+    "lead": "用一個應用程式控制智慧裝置。指令透過家中網路直接傳給裝置。Windows、macOS、Linux 與 Android 版免費。",
     "manifesto": {
       "heading": "我們為什麼要建立 NEXUS",
       "text": "現代智慧家庭產業走錯了方向。封閉的生態系統迫使屋主訂閱付費服務，依賴雲端造成延遲，並進行侵入性的遙測追蹤。當你的網際網路連線中斷時，你的客廳開關不應該停止運作。我們打造 NEXUS，是因為我們相信你的家就是你的避風港：你的平面圖、你的攝影機狀態以及你的日常家庭例行，應該完全存放在你自己的硬體上。"
@@ -314,7 +314,7 @@ export const zh_Hant = {
       },
       {
         "title": "開放、誠實",
-        "desc": "核心智能家居管理完全免費且永遠無限制。NEXUS+ 是 NEXUS AI 計劃的一部分，幫助覆蓋雲端使用費用。"
+        "desc": "免費 · 在所有支援的本地協議中無限設備及房間 · Home Assistant (LAN). NEXUS+ · 每月 2,000 次 NEXUS AI 回覆（每日限制 30 次）."
       }
     ],
     "architecture": {

@@ -231,13 +231,13 @@ export const nb = {
     "sizeLabel": "Størrelse",
     "webCard": {
       "title": "Én konto, i hele økosystemet ditt",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "En konto kreves slik at rom, enheter og scener er like på hver skjerm. Enhetskommandoer forlater ikke hjemmenettverket ditt.",
       "cta": {
         "label": "Last ned NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows og Mac kan varsle om en «ukjent utvikler», fordi vi ennå ikke har et betalt signeringssertifikat. Last bare ned fra dette nettstedet."
+    "smartScreenNote": "Direkte nedlastinger for Windows og macOS mangler digital signatur. Bruk Microsoft Store i Windows."
   },
   "faq": {
     "heading": "De viktige spørsmålene, besvart.",
@@ -252,7 +252,7 @@ export const nb = {
       ],
       [
         "Hva tilfører NEXUS+-abonnementet?",
-        "Grunnleggende smarthjem-styring — ubegrenset antall enheter, rom, frakoblede automatiseringer og lokale dashbord — er gratis. NEXUS+ inneholder alt i Gratis, NEXUS AI for scener og spørsmål på vanlig språk, 2 000 svar i måneden, avanserte tilkoblinger for å legge til Home Assistant-enheter og én konto på alle enheter, med 3 dagers månedlig eller 7 dagers årlig prøveperiode. Enhetskommandoer kjører fortsatt lokalt. Husstandsroller er inkludert i hjemmet ditt uten ekstra kostnad."
+        "2 000 NEXUS AI-svar i måneden i stedet for 30 om dagen. Gratis prøveperiode — 3 dager månedlig, 7 dager årlig; si opp ved periodens slutt."
       ],
       [
         "Hvilken konto tilhører NEXUS+-abonnementet mitt?",
@@ -276,11 +276,11 @@ export const nb = {
       ],
       [
         "Finnes det en iPhone-versjon?",
-        "Det finnes ingen app i App Store. Å installere selv på iPhone krever en Mac og teknisk kunnskap, og det er ikke prøvd ennå."
+        "Android-appen viser de samme enhetene i hjemmet. Det finnes ingen iPhone-app i App Store."
       ],
       [
-        "Trenger jeg en konto? Hva skjer hvis serveren er nede?",
-        "Ja, en gratis e-postkonto. Er serveren vår nede, virker enhetene fortsatt hjemme; bare synkronisering, Familie og KI stopper."
+        "Trenger jeg en konto?",
+        "En konto kreves slik at rom, enheter og scener er like på hver skjerm. Enhetskommandoer forlater ikke hjemmenettverket ditt."
       ],
       [
         "Kan jeg sikkerhetskopiere innstillingene mine og flytte dem til en annen enhet?",
@@ -288,13 +288,13 @@ export const nb = {
       ],
       [
         "Hvorfor advarer Windows meg når jeg kjører installasjonsprogrammet?",
-        "Vi har ikke et betalt signeringssertifikat ennå, så Windows kan vise «ukjent utgiver». Last bare ned fra dette nettstedet."
+        "Direkte nedlastinger for Windows og macOS mangler digital signatur. Bruk Microsoft Store i Windows."
       ]
     ]
   },
   "about": {
     "title": "Om NEXUS",
-    "lead": "En uavhengig smarthjem-plattform med lokal kontroll først, laget for hastighet, absolutt personvern og ekte eierskap til maskinvaren. Ved å snakke direkte med enhetene dine over ditt eget hjemmenettverk fjerner NEXUS skybinding for godt.",
+    "lead": "Styr smarte enheter fra én app. Kommandoer går rett til dem via hjemmenettverket. Gratis for Windows, macOS, Linux og Android.",
     "manifesto": {
       "heading": "Hvorfor vi bygde NEXUS",
       "text": "Mange smarte produkter slutter å virke uten internett, krever abonnement og sender opplysninger om hjemmet til egne servere. Å slå på et lys bør ikke kreve internett. Vi laget NEXUS slik at styringen og opplysningene blir hos deg."
@@ -314,7 +314,7 @@ export const nb = {
       },
       {
         "title": "Åpent og ærlig",
-        "desc": "Grunnleggende smarthjem-styring er helt gratis og ubegrenset for alltid. NEXUS+ er NEXUS AI-abonnementet og bidrar til å dekke den skybruken."
+        "desc": "Gratis · Ubegrenset antall enheter og rom på tvers av alle støttede lokale protokoller · Home Assistant (LAN). NEXUS+ · 2 000 NEXUS AI-svar i måneden i stedet for 30 om dagen."
       }
     ],
     "architecture": {

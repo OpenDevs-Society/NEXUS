@@ -133,6 +133,13 @@ describe("Capacitor native metadata freshness", () => {
   it("release workflows regenerate metadata and prune the nested marketing copy", () => {
     const ios = readFileSync(join(ROOT, ".github", "workflows", "ios-unsigned.yml"), "utf8");
     const android = readFileSync(join(ROOT, ".github", "workflows", "android-release.yml"), "utf8");
+    for (const workflow of [ios, android]) {
+      expect(workflow).toContain("vars.NEXUS_SUPABASE_ANON_KEY");
+      expect(workflow).toContain("vars.NEXUS_SUPABASE_URL");
+      expect(workflow).toMatch(
+        /node scripts\/ensure-cloud-config\.mjs\s+node scripts\/sync-www\.mjs/,
+      );
+    }
     expect(ios).toContain("pnpm exec cap sync ios");
     expect(ios).toContain("node scripts/prune-native-marketing.mjs ios");
     expect(android).toContain("pnpm exec cap sync android");

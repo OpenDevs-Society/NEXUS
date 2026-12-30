@@ -231,13 +231,13 @@ export const ga = {
     "sizeLabel": "Méid",
     "webCard": {
       "title": "Cuntas amháin, trasna do chóras uile",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Teastaíonn cuntas ionas go mbeidh seomraí, gléasanna agus radharcanna ag teacht le chéile ar gach scáileán. Ní théann ordúanna gléas lasmuigh de do líonra baile.",
       "cta": {
         "label": "Íoslódáil NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "D’fhéadfadh Windows agus Mac rabhadh a thabhairt faoi “forbróir anaithnid”, mar níl teastas sínithe íoctha againn fós. Íoslódáil ón suíomh seo amháin."
+    "smartScreenNote": "Níl síniú digiteach ar na comhaid a íoslódáiltear go díreach do Windows agus macOS. Ar Windows, úsáid Microsoft Store."
   },
   "faq": {
     "heading": "Na ceisteanna tábhachtacha, freagartha.",
@@ -252,7 +252,7 @@ export const ga = {
       ],
       [
         "Cad a chuir an plean NEXUS+ leis?",
-        "Rialú baile cliste riachtanach—gléasanna gan teorainn, seomraí, uathoibrithe as líne, agus painéil áitiúla—saor in aisce. Cuimsíonn NEXUS+ gach rud atá i Saor, NEXUS AI do radhairc agus ceisteanna i dteanga shimplí, 2,000 freagra in aghaidh na míosa, naisc chun cinn le haghaidh gléasanna Home Assistant a chur leis, agus cuntas amháin ar gach gléas, le triail 3 lá sa mhí nó 7 lá sa bhliain. Leanann orduithe gléas ag rith go háitiúil. Tá róil bhaile san áireamh le do bhaile gan aon chostas breise."
+        "2,000 freagra NEXUS AI sa mhí in ionad 30 sa lá. Triail saor in aisce — 3 lá go míosúil, 7 lá go bliantúil; cealú ag deireadh an téarma."
       ],
       [
         "Cén cuntas a bhaineann mo shíntiús NEXUS+ leis?",
@@ -276,11 +276,11 @@ export const ga = {
       ],
       [
         "An bhfuil leagan iPhone ann?",
-        "Níl aip san App Store. Teastaíonn Mac agus eolas teicniúil chun í a shuiteáil ar iPhone tú féin, agus níor triaileadh é fós."
+        "Taispeánann an aip Android na gléasanna céanna sa teach. Níl aip iPhone san App Store."
       ],
       [
-        "An bhfuil cuntar de dhíth orm? Cad a tharlóidh má tá an freastalaí síos?",
-        "Is gá, cuntas ríomhphoist saor in aisce. Má bhíonn ár bhfreastalaí síos, leanann gléasanna sa bhaile; ní stopann ach sioncronú, Teaghlach agus IS."
+        "An bhfuil cuntar de dhíth orm?",
+        "Teastaíonn cuntas ionas go mbeidh seomraí, gléasanna agus radharcanna ag teacht le chéile ar gach scáileán. Ní théann ordúanna gléas lasmuigh de do líonra baile."
       ],
       [
         "An féidir liom mo shocruithe a chúltaca agus iad a aistriú go gléas eile?",
@@ -288,13 +288,13 @@ export const ga = {
       ],
       [
         "Cén fáth a rabhraíonn Windows liom nuair a rithim an cód suiteála?",
-        "Níl teastas sínithe íoctha againn fós, mar sin d’fhéadfadh Windows “foilsitheoir anaithnid” a thaispeáint. Íoslódáil ón suíomh seo amháin."
+        "Níl síniú digiteach ar na comhaid a íoslódáiltear go díreach do Windows agus macOS. Ar Windows, úsáid Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Maidir le NEXUS",
-    "lead": "Ardán cliste baile neamhspleách, áitiúil-ar-an-bhunscoil deartha le haghaidh luas, príobháideachas iomlán, agus úinéireacht fhíor ar dhéantús crua-earraí. Trí labhairt go díreach le do ghléasanna thar do líonra baile féin, cuireann NEXUS deireadh le ghlasanna scamall go deo.",
+    "lead": "Rialaigh gléasanna cliste ó aip amháin. Téann orduithe díreach chucu thar líonra an tí. Saor in aisce ar Windows, macOS, Linux agus Android.",
     "manifesto": {
       "heading": "Cén Fáth Ar Thógamar NEXUS",
       "text": "Rinne tionscal tí cliste na linne nua casadh mícheart. Chuir éiceachórais phróifísiúnacha úinéirí tí faoi shíntiúsanna éigeantacha, moille atá ag brath ar an scamall, agus rianú teirmlinseach ionsaitheach. Nuair a théann do nasc idirlín síos, níor cheart don lasc sa seomra suí stopadh ag obair. Thógamar NEXUS mar creideann muid gurb é do theach do dhídean: is leat féin do phlean urláir, staid do cheamaraí, agus do ghnáthaimh laethúla teaghlaigh atá go docht ar do dhéantús crua-earraí féin."
@@ -314,7 +314,7 @@ export const ga = {
       },
       {
         "title": "Oscailte agus macánta",
-        "desc": "Tá bainistíocht bhunúsach bhaile cliste go hiomlán saor in aisce agus gan teorainn go deo. Is é NEXUS+ plean NEXUS AI agus cabhraíonn sé le húsáid na scamall sin a chlúdach."
+        "desc": "Saor in aisce · Gléasanna agus seomraí neamhtheoranta ar gach prótacal áitiúil tacaíochta · Home Assistant (LAN). NEXUS+ · 2,000 freagra NEXUS AI sa mhí in ionad 30 sa lá."
       }
     ],
     "architecture": {

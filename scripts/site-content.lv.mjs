@@ -231,13 +231,13 @@ export const lv = {
     "sizeLabel": "Izmērs",
     "webCard": {
       "title": "Viens konts visā ekosistēmā",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Konts ir nepieciešams, lai istabas, ierīces un ainavas sakristu katrā ekrānā. Ierīču komandas neatstāj jūsu mājas tīklu.",
       "cta": {
         "label": "Lejupielādēt NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows un Mac var brīdināt par „nezināmu izstrādātāju“, jo mums vēl nav maksas parakstīšanas sertifikāta. Lejupielādējiet tikai no šīs vietnes."
+    "smartScreenNote": "Tieši lejupielādētajiem Windows un macOS failiem nav ciparparaksta. Sistēmā Windows izmantojiet Microsoft Store."
   },
   "faq": {
     "heading": "Svarīgie jautājumi — ar atbildēm.",
@@ -252,7 +252,7 @@ export const lv = {
       ],
       [
         "Ko pievieno NEXUS+ plāns?",
-        "Būtiskā viedās mājas vadība — neierobežotas ierīces, istabas, bezsaistes automatizācijas un vietējie informācijas paneļi — ir bez maksas. NEXUS+ ietver visu, kas ir Free plānā, kā arī NEXUS AI ainavām un jautājumiem vienkāršā valodā, 2000 atbilžu mēnesī, paplašinātus savienojumus Home Assistant ierīču pievienošanai un vienu kontu visās ierīcēs, ar 3 dienu izmēģinājumu mēneša plānam vai 7 dienu — gada plānam. Ierīču komandas joprojām tiek izpildītas lokāli. Mājsaimniecības lomas ir iekļautas jūsu mājā bez papildu maksas."
+        "2000 NEXUS AI atbilžu mēnesī, nevis 30 dienā. Bezmaksas izmēģinājums — 3 dienas mēneša plānam, 7 dienas gada plānam; atcelt var perioda beigās."
       ],
       [
         "Kuram kontam pieder mans NEXUS+ abonements?",
@@ -276,11 +276,11 @@ export const lv = {
       ],
       [
         "Vai ir iPhone versija?",
-        "App Store lietotnes nav. Pašam uzstādīt iPhone vajag Mac un tehniskas zināšanas, un tas vēl nav izmēģināts."
+        "Android lietotne rāda tās pašas mājas ierīces. App Store nav iPhone lietotnes."
       ],
       [
-        "Vai man vajadzīgs konts? Kas notiek, ja serveris nedarbojas?",
-        "Jā, bezmaksas e-pasta konts. Ja mūsu serveris nedarbojas, ierīces mājās turpina strādāt; apstājas tikai sinhronizācija, Ģimene un MI."
+        "Vai man vajadzīgs konts?",
+        "Konts ir nepieciešams, lai istabas, ierīces un ainavas sakristu katrā ekrānā. Ierīču komandas neatstāj jūsu mājas tīklu."
       ],
       [
         "Vai varu dublēt iestatījumus un pārnest tos uz citu ierīci?",
@@ -288,13 +288,13 @@ export const lv = {
       ],
       [
         "Kāpēc Windows mani brīdina, palaižot instalētāju?",
-        "Mums vēl nav maksas parakstīšanas sertifikāta, tāpēc Windows var rādīt „nezināms izdevējs“. Lejupielādējiet tikai no šīs vietnes."
+        "Tieši lejupielādētajiem Windows un macOS failiem nav ciparparaksta. Sistēmā Windows izmantojiet Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Par NEXUS",
-    "lead": "Neatkarīga, vietējā tīkla principā balstīta viedās mājas platforma, kas veidota ātrumam, absolūtam privātumam un patiesai aparatūras īpašumtiesībām. Sarunājoties ar jūsu ierīcēm tieši jūsu mājas tīklā, NEXUS uz visiem laikiem likvidē atkarību no mākoņa.",
+    "lead": "Vadiet viedierīces no vienas lietotnes. Komandas nonāk tieši ierīcēs pa mājas tīklu. Bez maksas Windows, macOS, Linux un Android.",
     "manifesto": {
       "heading": "Kāpēc mēs izveidojām NEXUS",
       "text": "Daudzi viedie produkti bez interneta nedarbojas, prasa abonementu un sūta mājas datus uz saviem serveriem. Gaismas ieslēgšanai internetu nevajadzētu prasīt. Mēs radījām NEXUS, lai vadība un dati paliktu jums."
@@ -314,7 +314,7 @@ export const lv = {
       },
       {
         "title": "Atklāti un godīgi",
-        "desc": "Pamata viedās mājas pārvaldība ir pilnīgi bez maksas un neierobežota uz visiem laikiem. NEXUS+ ir NEXUS AI plāns, kas palīdz segt šo mākoņa lietojumu."
+        "desc": "Bezmaksas · Neierobežots ierīču un istabu skaits visos atbalstītajos vietējos protokolos · Home Assistant (LAN). NEXUS+ · 2000 NEXUS AI atbilžu mēnesī, nevis 30 dienā."
       }
     ],
     "architecture": {

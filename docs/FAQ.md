@@ -1,60 +1,67 @@
-# FAQ / SSS
+# Frequently asked questions
 
-> Languages: [English](FAQ.md) · [Türkçe](translations/FAQ.tr.md)
+English · [Türkçe](translations/FAQ.tr.md) · [Polski](translations/FAQ.pl.md)
 
-## Is NEXUS really free?
+## What works if my internet goes down?
 
-Yes. The apps and local device control are free. Supported direct connectors do not require a hub or vendor cloud;
-bridged integrations have their own requirements.
+Once signed in, you can control compatible devices on your home network and run local scenes. For schedules, keep NEXUS running in the background on desktop or open on screen on Android. Sync, weather and cloud AI replies require internet access.
 
-## Does it work without an account?
+## Where can I use NEXUS?
 
-No. The current app requires sign-in (`src/app/auth.js` enforces this outside preview mode). The account is used for
-cloud sync and Family features. Supported device commands still go directly over your LAN; requiring an account does
-not route those commands through a vendor cloud.
+Choose the Windows, macOS, Linux or Android app under Downloads. Use the installed app to control devices and the website to manage your account and subscription.
 
-## Which devices work?
+## What’s included for free, and what does NEXUS+ add?
 
-See [COMPATIBILITY.md](COMPATIBILITY.md) and [CONNECTORS.md](CONNECTORS.md). Connectors are written from public protocol
-documentation and covered by automated tests, but most are **not verified on real hardware yet**
-([HARDWARE-VERIFICATION.md](HARDWARE-VERIFICATION.md)). If your device works or fails, please file a device report.
+The free plan includes unlimited devices and rooms, local Home Assistant connections and 30 NEXUS AI replies per day. NEXUS+ includes 2,000 replies per month and access to supported cloud integrations.
 
-## My device is not found.
+## How do I find my subscription in the app?
 
-1. Phone/computer and device must be on the same Wi-Fi (guest networks and VPNs often block discovery).
-2. Enter the device's IP address by hand in the pairing screen.
-3. Some brands (Tuya, Tapo, Kasa, Zigbee2MQTT and others) only work in the desktop app.
+Sign in with the email address you used at checkout. If your subscription is missing, compare the address in Profile with the one on your receipt.
 
-## Where are my device passwords and keys stored?
+## How do I check if my device is compatible?
 
-Only on the device you entered them on. They are never synced to the cloud or included in backups. In the desktop
-app they are encrypted with the operating-system keychain, on Android with the Android Keystore; in a browser they are stored unencrypted in local storage.
+Look for your brand and platform under Devices. Some models require you to enable local access in the manufacturer’s app. You can also add Matter and Zigbee devices connected to Home Assistant through that integration.
 
-## Is any data sent anywhere?
+Check [compatibility](COMPATIBILITY.md), [connector requirements](CONNECTORS.md) and [physical device reports](HARDWARE-VERIFICATION.md).
 
-Signing in uses our Supabase project for the account, cloud sync and Family features. Error reports are off unless you
-turn them on in Settings. The privacy policy on the site names every service that receives data.
+## How do I add a device that doesn’t appear in the scan?
 
-## Can I use it away from home?
+Check that it is powered on and shares your home network with NEXUS. Switch from guest Wi-Fi to your main network. Open Add device and scan again. If needed, select the model from the catalog and enter its address.
 
-Yes, with your own VPN such as WireGuard or Tailscale: see [REMOTE-ACCESS.md](REMOTE-ACCESS.md).
+## Can I view camera images?
 
-## How do I verify a download?
+Add a compatible ONVIF camera manually to take snapshots. Live video streaming is unavailable. You can also set up alerts from supported motion and door sensors.
 
-See [VERIFY-DOWNLOAD.md](VERIFY-DOWNLOAD.md).
+## How do I cancel NEXUS+?
 
-## iPhone?
+Open Billing in the app or your account on this site and turn off renewal. You keep access to NEXUS+ through the end of your paid period.
 
-There is no App Store build. Use the web app (Add to Home Screen) or sideload with AltStore: [IOS-BUILD.md](IOS-BUILD.md).
+## How do I control devices while away from home?
 
----
+Connect your phone or computer to your home network through a VPN. You can then control your saved devices in NEXUS without exposing their ports to the internet.
 
-## Türkçe
+[Remote access guide](REMOTE-ACCESS.md)
 
-- **Ücretsiz mi?** Evet. Uygulamalar ve yerel cihaz kontrolü ücretsizdir. Desteklenen doğrudan bağlayıcılarda hub veya üretici bulutu gerekmez; köprülü entegrasyonların kendi gereksinimleri vardır.
-- **Hesapsız çalışır mı?** Hayır. Güncel uygulama giriş gerektirir (`src/app/auth.js` preview modu dışında auth guard uygular). Hesap bulut eşitleme ve Aile için kullanılır. Desteklenen cihaz komutları yine doğrudan yerel ağdan gider; hesap zorunluluğu bu komutların üretici bulutu üzerinden gönderildiği anlamına gelmez.
-- **Cihazım bulunamıyor:** Telefon/bilgisayar ve cihaz aynı Wi-Fi'de olmalı (misafir ağı ve VPN keşfi engeller). Eşleştirme ekranında IP'yi elle gir. Tuya, Tapo, Kasa, Zigbee2MQTT gibi markalar yalnızca masaüstü uygulamasında çalışır.
-- **Cihaz şifreleri nerede?** Yalnızca girdiğin cihazda. Buluta eşitlenmez, yedeğe girmez. Masaüstünde işletim sistemi anahtarlığıyla, Android'de Android Keystore ile şifrelenir; tarayıcıda yerel depoda şifresiz durur.
-- **Veri gönderiliyor mu?** Giriş; hesap, bulut eşitleme ve Aile için bizim Supabase projemizi kullanır. Hata raporu, Ayarlar'dan açmadıkça kapalıdır.
-- **Evden uzakta?** Kendi VPN'inle (WireGuard/Tailscale): [REMOTE-ACCESS.md](REMOTE-ACCESS.md).
-- **iPhone:** App Store sürümü yok; web uygulamasını ana ekrana ekle ya da AltStore ile kur: [IOS-BUILD.md](IOS-BUILD.md).
+## Can I install NEXUS on an iPhone?
+
+The mobile download is for Android. There is no iPhone release on the App Store. Developers can build the iOS project with Xcode on a Mac.
+
+[iOS build guide](IOS-BUILD.md)
+
+## Why do I need an account?
+
+Your free account keeps rooms, devices and scenes in sync across your screens. To share control of your home, invite members and choose their permissions under Family.
+
+## Where do my passwords and home data go?
+
+Device passwords and keys stay on the device where you entered them. Your account syncs home data such as rooms and scenes. When using cloud AI, your message and relevant device names and states go to the AI service. External alerts go to the channels you select. See the [privacy policy](https://nexus-smarthome.pages.dev/privacy).
+
+## How do I move to a new phone or computer?
+
+Sign in with the same NEXUS account. To transfer settings by file, save a backup in Settings on your old device and restore it on the new one. Enter device passwords again because backups exclude them.
+
+## Which Windows installer should I use?
+
+Install NEXUS from the Microsoft Store. If you download the .exe directly, Windows may warn that it can’t verify the publisher because the installer is unsigned. Compare its SHA-256 checksum with the one under Verify file before you install.
+
+[Verify your download](VERIFY-DOWNLOAD.md)

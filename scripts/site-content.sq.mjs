@@ -231,13 +231,13 @@ export const sq = {
     "sizeLabel": "Madhësia",
     "webCard": {
       "title": "Një llogari, në të gjithë ekosistemin tuaj",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Kërkohet një llogari në mënyrë që dhomat, pajisjet dhe skenat të përputhen në çdo ekran. Komandat e pajisjeve nuk largohen nga rrjeti juaj i shtëpisë.",
       "cta": {
         "label": "Shkarkoni NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows dhe Mac mund të paralajmërojnë për “zhvillues të panjohur”, sepse ende nuk kemi certifikatë nënshkrimi me pagesë. Shkarkoni vetëm nga ky sajt."
+    "smartScreenNote": "Skedarët e shkarkuar drejtpërdrejt për Windows dhe macOS nuk kanë nënshkrim digjital. Në Windows përdor Microsoft Store."
   },
   "faq": {
     "heading": "Pyetjet e rëndësishme, të përgjigjura.",
@@ -252,7 +252,7 @@ export const sq = {
       ],
       [
         "Çfarë shton plani NEXUS+?",
-        "Kontrolli thelbësor i shtëpisë inteligjente—pajisje të pakufizuara, dhoma, automatizime offline dhe panele lokale—është falas. NEXUS+ përfshin gjithçka që ka Free, NEXUS AI për skena dhe pyetje në gjuhë të thjeshtë, 2,000 përgjigje në muaj, lidhje të avancuara për të shtuar pajisje Home Assistant, dhe një llogari në çdo pajisje, me një provë mujore prej 3 ditësh ose një provë vjetore prej 7 ditësh. Komandat e pajisjeve ende funksionojnë lokalisht. Roli i anëtarëve të shtëpisë përfshihet me shtëpinë tuaj pa kosto shtesë."
+        "2,000 përgjigje NEXUS AI në muaj në vend të 30 në ditë. Prova falas — 3 ditë mujore, 7 ditë vjetore; anulo në fund të periudhës."
       ],
       [
         "Cilës llogarie i përket abonimi im NEXUS+?",
@@ -276,11 +276,11 @@ export const sq = {
       ],
       [
         "A ka një version për iPhone?",
-        "Nuk ka aplikacion në App Store. Ta instaloni vetë në iPhone kërkon një Mac dhe njohuri teknike, dhe kjo ende nuk është provuar."
+        "Aplikacioni Android tregon të njëjtat pajisje në shtëpi. Nuk ka aplikacion iPhone në App Store."
       ],
       [
-        "A më nevojitet një llogari? Çfarë ndodh nëse shërbimi është ndërprerë?",
-        "Po, një llogari falas me email. Nëse serveri ynë bie, pajisjet vazhdojnë në shtëpi; ndalen vetëm sinkronizimi, Familja dhe AI."
+        "A më nevojitet një llogari?",
+        "Kërkohet një llogari në mënyrë që dhomat, pajisjet dhe skenat të përputhen në çdo ekran. Komandat e pajisjeve nuk largohen nga rrjeti juaj i shtëpisë."
       ],
       [
         "A mund të bëj një kopje rezervë të cilësimeve të mia dhe t’i transferoj në një pajisje tjetër?",
@@ -288,13 +288,13 @@ export const sq = {
       ],
       [
         "Pse më paralajmëron Windows kur ekzekutoj instaluesin?",
-        "Ende nuk kemi certifikatë nënshkrimi me pagesë, prandaj Windows mund të shfaqë “botues i panjohur”. Shkarkoni vetëm nga ky sajt."
+        "Skedarët e shkarkuar drejtpërdrejt për Windows dhe macOS nuk kanë nënshkrim digjital. Në Windows përdor Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Rreth NEXUS",
-    "lead": "Një platformë e pavarur për shtëpi të mençura, e fokusuar fillimisht në vend dhe e dizajnuar për shpejtësi, privatësi absolute dhe pronësi të vërtetë të pajisjeve. Duke komunikuar drejtpërdrejt me pajisjet tuaja përmes rrjetit tuaj të brendshëm, NEXUS eliminon përgjithmonë varësinë nga cloud-i.",
+    "lead": "Kontrolloni pajisjet inteligjente nga një aplikacion. Komandat shkojnë drejt te pajisjet përmes rrjetit të shtëpisë. Falas për Windows, macOS, Linux dhe Android.",
     "manifesto": {
       "heading": "Pse Ndërtuam NEXUS",
       "text": "Shumë produkte smart home ndalojnë pa internet, kërkojnë abonim dhe dërgojnë të dhënat e shtëpisë te serverët e tyre. Ndezja e një drite nuk duhet të kërkojë internet. E krijuam NEXUS që kontrolli dhe të dhënat të mbeten tuajat."
@@ -314,7 +314,7 @@ export const sq = {
       },
       {
         "title": "E hapur dhe e ndershme",
-        "desc": "Menaxhimi themelor i shtëpisë inteligjente është plotësisht falas dhe i pakufizuar përgjithmonë. NEXUS+ është plani NEXUS AI dhe ndihmon në mbulimin e përdorimit të atij cloud-i."
+        "desc": "Falas · Pajisje dhe dhoma të pakufizuara në të gjitha protokollet lokale të mbështetura · Home Assistant (LAN). NEXUS+ · 2,000 përgjigje NEXUS AI në muaj në vend të 30 në ditë."
       }
     ],
     "architecture": {

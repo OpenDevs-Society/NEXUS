@@ -231,13 +231,13 @@ export const fi = {
     "sizeLabel": "Koko",
     "webCard": {
       "title": "Yksi tili, koko ekosysteemisi kattava",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Tili vaaditaan, jotta huoneet, laitteet ja kohtaukset ovat samoja kaikilla näytöillä. Laitteen komennot eivät poistu kotiverkostasi.",
       "cta": {
         "label": "Lataa NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows ja Mac voivat varoittaa ”tuntemattomasta kehittäjästä”, koska meillä ei vielä ole maksullista allekirjoitusvarmennetta. Lataa vain tältä sivustolta."
+    "smartScreenNote": "Suoraan ladatuissa Windows- ja macOS-asennustiedostoissa ei ole digitaalista allekirjoitusta. Käytä Windowsissa Microsoft Storea."
   },
   "faq": {
     "heading": "Tärkeät kysymykset, vastattu.",
@@ -252,7 +252,7 @@ export const fi = {
       ],
       [
         "Mitä NEXUS+ -suunnitelma lisää?",
-        "Perus älykodin ohjaus—rajoittamattomat laitteet, huoneet, offline-automatiikat ja paikalliset kojelaudat—on ilmainen. NEXUS+ sisältää kaiken, mitä Free-versio sisältää, NEXUS AI:n kohtauksia ja kysymyksiä varten selkokielellä, 2 000 vastausta kuukaudessa, edistyneet yhteydet Home Assistant -laitteiden lisäämiseen ja yhden tilin jokaisessa laitteessa, 3 päivän kuukausi- tai 7 päivän vuosikokeilulla. Laitteiden komennot toimivat edelleen paikallisesti. Kotitalouden roolit sisältyvät kotiisi ilman lisäkustannuksia."
+        "2 000 NEXUS AI -vastausta kuukaudessa päivittäisen 30 sijaan. Ilmainen kokeilu — 3 päivää kuukausitilauksessa, 7 päivää vuositilauksessa; peruuta kauden lopussa."
       ],
       [
         "Mihin tiliin NEXUS+-tilaukseni kuuluu?",
@@ -276,11 +276,11 @@ export const fi = {
       ],
       [
         "Onko olemassa iPhone-versiota?",
-        "App Storessa ei ole sovellusta. Itse asentaminen iPhoneen vaatii Macin ja teknistä osaamista, eikä sitä ole vielä kokeiltu."
+        "Android-sovellus näyttää samat kodin laitteet. App Storessa ei ole iPhone-sovellusta."
       ],
       [
-        "Tarvitsenko tilin? Mitä tapahtuu, jos palvelin on poissa käytöstä?",
-        "Kyllä, ilmainen sähköpostitili. Jos palvelimemme on alhaalla, laitteet toimivat kotona; vain synkronointi, Perhe ja tekoäly keskeytyvät."
+        "Tarvitsenko tilin?",
+        "Tili vaaditaan, jotta huoneet, laitteet ja kohtaukset ovat samoja kaikilla näytöillä. Laitteen komennot eivät poistu kotiverkostasi."
       ],
       [
         "Voinko varmuuskopioida asetukseni ja siirtää ne toiseen laitteeseen?",
@@ -288,13 +288,13 @@ export const fi = {
       ],
       [
         "Miksi Windows varoittaa minua, kun suoritan asennusohjelman?",
-        "Meillä ei vielä ole maksullista allekirjoitusvarmennetta, joten Windows voi näyttää ”tuntematon julkaisija”. Lataa vain tältä sivustolta."
+        "Suoraan ladatuissa Windows- ja macOS-asennustiedostoissa ei ole digitaalista allekirjoitusta. Käytä Windowsissa Microsoft Storea."
       ]
     ]
   },
   "about": {
     "title": "Tietoja NEXUSista",
-    "lead": "Itsenäinen, paikalliseen käyttöön ensisijaisesti suunniteltu älykoti-alusta, joka on suunniteltu nopeuteen, täydelliseen yksityisyyteen ja todelliseen laitteiston omistukseen. Keskustelemalla suoraan laitteidesi kanssa oman kotiverkkosi kautta, NEXUS poistaa pilvirajoitukset lopullisesti. Miksi rakensimme NEXUSin",
+    "lead": "Ohjaa älylaitteita yhdellä sovelluksella. Komennot menevät suoraan laitteille kotiverkossa. Ilmainen Windowsille, macOS:lle, Linuxille ja Androidille.",
     "manifesto": {
       "heading": "Miksi rakensimme NEXUSin",
       "text": "Monet älykodin tuotteet lakkaavat toimimasta ilman internetiä, vaativat tilauksen ja lähettävät tietoja kodistasi omille palvelimilleen. Valon sytyttämiseen ei pitäisi tarvita internetiä. Teimme NEXUSin, jotta ohjaus ja tiedot pysyvät sinulla."
@@ -314,7 +314,7 @@ export const fi = {
       },
       {
         "title": "Avoin ja rehellinen",
-        "desc": "Ydinsmart-kodin hallinta on täysin ilmaista ja rajatonta ikuisesti. NEXUS+ on NEXUS AI -suunnitelma ja auttaa kattamaan tuon pilvikäytön."
+        "desc": "Ilmainen · Rajoittamattomasti laitteita ja huoneita kaikilla tuetuilla paikallisilla protokollilla · Home Assistant (LAN). NEXUS+ · 2 000 NEXUS AI -vastausta kuukaudessa päivittäisen 30 sijaan."
       }
     ],
     "architecture": {

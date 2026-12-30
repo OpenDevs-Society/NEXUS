@@ -231,13 +231,13 @@ export const nl = {
     "sizeLabel": "Grootte",
     "webCard": {
       "title": "Eén account, voor je hele ecosysteem",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Een account is vereist zodat kamers, apparaten en scènes op elk scherm overeenkomen. Apparaatopdrachten verlaten je thuisnetwerk niet.",
       "cta": {
         "label": "NEXUS downloaden",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows en Mac kunnen waarschuwen voor een “onbekende ontwikkelaar”, omdat we nog geen betaald ondertekeningscertificaat hebben. Download alleen van deze site."
+    "smartScreenNote": "Rechtstreekse downloads voor Windows en macOS zijn niet digitaal ondertekend. Gebruik op Windows de Microsoft Store."
   },
   "faq": {
     "heading": "De belangrijke vragen, beantwoord.",
@@ -252,7 +252,7 @@ export const nl = {
       ],
       [
         "Wat voegt het NEXUS+-abonnement toe?",
-        "Essentiële smarthome-bediening — onbeperkt aantal apparaten, kamers, offline automatiseringen en lokale dashboards — is gratis. NEXUS+ omvat alles uit Gratis, NEXUS AI voor scènes en vragen in gewone taal, 2.000 antwoorden per maand, geavanceerde verbindingen om Home Assistant-apparaten toe te voegen en één account op elk apparaat, met een proefperiode van 3 dagen bij maandelijks of 7 dagen bij jaarlijks. Apparaatopdrachten draaien nog steeds lokaal. Huishoudrollen zijn zonder extra kosten bij je huis inbegrepen."
+        "2.000 NEXUS AI-antwoorden per maand in plaats van 30 per dag. Gratis proefperiode — 3 dagen bij maandelijks, 7 dagen bij jaarlijks; opzeggen aan het einde van de periode."
       ],
       [
         "Bij welk account hoort mijn NEXUS+-abonnement?",
@@ -276,11 +276,11 @@ export const nl = {
       ],
       [
         "Is er een iPhone-versie?",
-        "Er is geen app in de App Store. Zelf installeren op een iPhone vraagt een Mac en technische kennis, en dit is nog niet getest."
+        "De Android-app toont dezelfde apparaten in je huis. Er is geen iPhone-app in de App Store."
       ],
       [
-        "Heb ik een account nodig? Wat gebeurt er als de server onbereikbaar is?",
-        "Ja, een gratis e-mailaccount. Ligt onze server plat, dan blijven je apparaten thuis werken; alleen synchroniseren, Familie en AI pauzeren."
+        "Heb ik een account nodig?",
+        "Een account is vereist zodat kamers, apparaten en scènes op elk scherm overeenkomen. Apparaatopdrachten verlaten je thuisnetwerk niet."
       ],
       [
         "Kan ik een back-up van mijn instellingen maken en die naar een ander apparaat verplaatsen?",
@@ -288,13 +288,13 @@ export const nl = {
       ],
       [
         "Waarom waarschuwt Windows me als ik het installatieprogramma uitvoer?",
-        "We hebben nog geen betaald ondertekeningscertificaat, dus Windows kan “onbekende uitgever” melden. Download alleen van deze site."
+        "Rechtstreekse downloads voor Windows en macOS zijn niet digitaal ondertekend. Gebruik op Windows de Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Over NEXUS",
-    "lead": "Een onafhankelijk, lokaal-eerst smarthome-platform, ontworpen voor snelheid, absolute privacy en echt eigendom van je hardware. Door rechtstreeks met je apparaten te praten via je eigen thuisnetwerk, maakt NEXUS voorgoed een einde aan cloud-lock-in.",
+    "lead": "Bedien je slimme apparaten met één app. Opdrachten gaan via je thuisnetwerk rechtstreeks naar de apparaten. Gratis voor Windows, macOS, Linux en Android.",
     "manifesto": {
       "heading": "Waarom we NEXUS hebben gebouwd",
       "text": "Veel slimme producten stoppen zonder internet, vragen een abonnement en sturen gegevens over je huis naar eigen servers. Voor een lamp hoort geen internet nodig te zijn. We maakten NEXUS zodat bediening en gegevens bij jou blijven."
@@ -314,7 +314,7 @@ export const nl = {
       },
       {
         "title": "Open en eerlijk",
-        "desc": "Het kernbeheer van je smarthome is voor altijd volledig gratis en onbeperkt. NEXUS+ is het NEXUS AI-abonnement en helpt dat cloudgebruik te dekken."
+        "desc": "Gratis · Onbeperkt aantal apparaten en kamers via elk ondersteund lokaal protocol · Home Assistant (LAN). NEXUS+ · 2.000 NEXUS AI-antwoorden per maand in plaats van 30 per dag."
       }
     ],
     "architecture": {

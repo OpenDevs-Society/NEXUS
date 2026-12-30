@@ -1,7 +1,6 @@
 # Store listing
 
-Ready-to-paste texts for Microsoft Store (Partner Center). Rewritten 2026-12-23 against the current app; What's new
-refreshed for 1.0.78. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
+Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.78. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
@@ -81,14 +80,14 @@ WHAT YOU CAN DO
 WORKS WITH
 Shelly (Gen1 and Plus/Pro), Philips Hue, Tasmota, WLED, ESPHome, Home Assistant, Nanoleaf, Sonoff (DIY mode), TP-Link Kasa, Yeelight, WiZ, LIFX, Govee (LAN API) and Wake-on-LAN. Some devices need local control switched on in the maker's app first.
 
-HONEST ABOUT TESTING
-The Home Assistant connection is checked automatically against the official Home Assistant server. The other connectors follow the makers' published protocols and are covered by automated tests, but have not all been confirmed on physical hardware yet. NEXUS tells you when a device cannot be reached; it does not pretend a command worked.
+DEVICE COMPATIBILITY
+Available controls depend on the model, firmware and local access settings. NEXUS shows when a device is unreachable so you can distinguish a lost connection from a device that is off.
 
 ACCOUNT AND PRIVACY
 You need a free NEXUS account to use the app. Device passwords and tokens are stored encrypted with Windows data protection on your PC and are not uploaded. See the privacy policy for what your account stores.
 
 FREE AND PAID
-Local device control is free, with no device limit, and includes daily NEXUS AI credits. NEXUS AI and account sync need an internet connection. NEXUS AI replies are written by generative AI, and you can report any reply from inside the app. An optional NEXUS+ subscription adds more AI credits and cloud connections; it is sold on our website through a third-party payment provider, not through Microsoft Store. Current prices are on the website.
+A free account includes unlimited local devices and 30 NEXUS AI replies per day. Cloud AI and account sync need an internet connection. NEXUS AI replies are written by generative AI, and you can report any reply from inside the app. An optional NEXUS+ subscription includes 2,000 monthly replies and supported cloud connections. A third-party payment provider handles purchases on our website. Microsoft Store does not process these payments. Current prices are on the website.
 ```
 
 ### Product features (max 20, 200 characters each)
@@ -142,7 +141,7 @@ NEXUS Smart Home
 ### Kısa açıklama (en fazla 270 karakter)
 
 ```
-Akıllı evinizi Windows bilgisayarınızdan yönetin. NEXUS; Shelly, Philips Hue, Tasmota, WLED, ESPHome, Home Assistant ve daha fazlasıyla doğrudan yerel ağınızdan konuşur. Yerel kontrol ücretsiz, cihaz sınırı yok. Hesap gerekir.
+Işıkları, prizleri ve perdeleri Windows bilgisayarınızdan yönetin. Shelly, Philips Hue, Home Assistant ve diğer uyumlu cihazları ev ağınız üzerinden bağlayın. Ücretsiz hesapla sınırsız sayıda cihaz ekleyebilirsiniz.
 ```
 
 ### Açıklama (en fazla 10.000 karakter)
@@ -150,7 +149,7 @@ Akıllı evinizi Windows bilgisayarınızdan yönetin. NEXUS; Shelly, Philips Hu
 ```
 NEXUS, evinizdeki akıllı cihazları Windows bilgisayarınızda tek ekranda toplar.
 
-Cihaz komutları bilgisayarınızdan cihazlarınıza doğrudan yerel ağınız üzerinden gider. Satın almanız gereken bir NEXUS köprüsü yoktur.
+Yerel komutlar bilgisayarınızdan ev ağınızdaki uyumlu cihazlara doğrudan ulaşır.
 
 NELER YAPABİLİRSİNİZ
 • Işık, priz ve anahtarları açıp kapatın; parlaklık, renk ve ışık tonunu ayarlayın
@@ -163,14 +162,14 @@ NELER YAPABİLİRSİNİZ
 UYUMLU SİSTEMLER
 Shelly (Gen1 ve Plus/Pro), Philips Hue, Tasmota, WLED, ESPHome, Home Assistant, Nanoleaf, Sonoff (DIY modu), TP-Link Kasa, Yeelight, WiZ, LIFX, Govee (LAN API) ve Wake-on-LAN. Bazı cihazlarda önce üreticinin uygulamasından yerel kontrolü açmanız gerekir.
 
-TEST DURUMU
-Home Assistant bağlantısı resmî Home Assistant sunucusuna karşı otomatik olarak sınanır. Diğer bağlayıcılar üreticilerin yayımladığı protokollere göre yazılmış ve otomatik testlerden geçmiştir; hepsi henüz fiziksel cihazda doğrulanmadı. NEXUS bir cihaza ulaşamadığında bunu söyler; komut çalışmış gibi göstermez.
+CİHAZ UYUMLULUĞU
+Kullanabileceğiniz özellikler modele, cihaz yazılımına ve yerel erişim ayarlarına göre değişir. NEXUS bağlantı durumunu gösterir. Böylece hangi cihazın kapalı olduğunu ve hangisine ulaşılamadığını ayırt edebilirsiniz.
 
 HESAP VE GİZLİLİK
 Uygulamayı kullanmak için ücretsiz bir NEXUS hesabı gerekir. Cihaz şifreleri ve anahtarları bilgisayarınızda Windows veri korumasıyla şifreli saklanır ve yüklenmez. Hesabınızda nelerin tutulduğunu gizlilik politikasında görebilirsiniz.
 
 ÜCRETSİZ VE ÜCRETLİ
-Yerel cihaz kontrolü ücretsizdir, cihaz sınırı yoktur ve günlük NEXUS AI kredisi içerir. NEXUS AI ve hesap eşitlemesi internet ister. NEXUS AI yanıtlarını üretken yapay zekâ yazar; herhangi bir yanıtı uygulamanın içinden bildirebilirsiniz. İsteğe bağlı NEXUS+ aboneliği daha fazla AI kredisi ve bulut bağlantıları ekler; Microsoft Store üzerinden değil, web sitemizde üçüncü taraf bir ödeme sağlayıcısı aracılığıyla satılır. Güncel fiyatlar web sitesindedir.
+Ücretsiz hesapla sınırsız cihaz yönetebilir ve günde 30 NEXUS AI yanıtı alabilirsiniz. Bulut tabanlı AI ve hesap eşitleme için internet gerekir. NEXUS AI yanıtlarını üretken yapay zekâ yazar; herhangi bir yanıtı uygulamanın içinden bildirebilirsiniz. İsteğe bağlı NEXUS+ aboneliği ayda 2.000 yanıt ve desteklenen bulut bağlantılarını içerir. Abonelik web sitemizde üçüncü taraf bir ödeme sağlayıcısı üzerinden satın alınır. Microsoft Store bu ödemeyi işlemez. Güncel fiyatlar web sitesindedir.
 ```
 
 ### Ürün özellikleri (en fazla 20 madde, her biri 200 karakter)

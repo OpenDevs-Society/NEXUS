@@ -231,13 +231,13 @@ export const de = {
     "sizeLabel": "Größe",
     "webCard": {
       "title": "Ein Konto für dein gesamtes Ökosystem",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Ein Konto ist erforderlich, damit Räume, Geräte und Szenen auf jedem Bildschirm übereinstimmen. Gerätebefehle verlassen dein Heimnetzwerk nicht.",
       "cta": {
         "label": "NEXUS herunterladen",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows und Mac können vor einem „unbekannten Entwickler“ warnen, weil wir noch kein bezahltes Signaturzertifikat haben. Lade nur von dieser Seite herunter."
+    "smartScreenNote": "Direkte Downloads für Windows und macOS sind unsigniert. Nutze unter Windows den Microsoft Store."
   },
   "faq": {
     "heading": "Die wichtigen Fragen, beantwortet.",
@@ -252,7 +252,7 @@ export const de = {
       ],
       [
         "Was bringt der NEXUS+-Tarif zusätzlich?",
-        "Die grundlegende Smart-Home-Steuerung — unbegrenzt viele Geräte und Räume, Offline-Automatisierungen und lokale Dashboards — ist kostenlos. NEXUS+ umfasst alles aus Free, NEXUS AI für Szenen und Fragen in einfacher Sprache, 2.000 Antworten im Monat, erweiterte Verbindungen zum Hinzufügen von Home-Assistant-Geräten und ein Konto auf jedem Gerät, mit einer Testphase von 3 Tagen bei monatlicher oder 7 Tagen bei jährlicher Zahlung. Gerätebefehle laufen weiterhin lokal. Haushaltsrollen sind ohne Aufpreis in deinem Zuhause enthalten."
+        "2.000 NEXUS-AI-Antworten im Monat statt 30 am Tag. Kostenlose Testphase — 3 Tage bei monatlicher, 7 Tage bei jährlicher Zahlung; Kündigung zum Periodenende."
       ],
       [
         "Zu welchem Konto gehört mein NEXUS+-Abonnement?",
@@ -276,11 +276,11 @@ export const de = {
       ],
       [
         "Gibt es eine iPhone-Version?",
-        "Im App Store gibt es keine App. Selbst auf dem iPhone installieren erfordert einen Mac und technisches Wissen und wurde noch nicht erprobt."
+        "Die Android-App zeigt dieselben Geräte in deinem Zuhause. Für das iPhone gibt es keine App im App Store."
       ],
       [
-        "Brauche ich ein Konto? Was passiert, wenn der Server nicht erreichbar ist?",
-        "Ja, ein kostenloses E-Mail-Konto. Fällt unser Server aus, laufen deine Geräte zu Hause weiter; nur Abgleich, Familie und KI pausieren."
+        "Brauche ich ein Konto?",
+        "Ein Konto ist erforderlich, damit Räume, Geräte und Szenen auf jedem Bildschirm übereinstimmen. Gerätebefehle verlassen dein Heimnetzwerk nicht."
       ],
       [
         "Kann ich meine Einstellungen sichern und auf ein anderes Gerät übertragen?",
@@ -288,13 +288,13 @@ export const de = {
       ],
       [
         "Warum warnt mich Windows, wenn ich das Installationsprogramm starte?",
-        "Wir haben noch kein bezahltes Signaturzertifikat, deshalb kann Windows „unbekannter Herausgeber“ anzeigen. Lade nur von dieser Seite herunter."
+        "Direkte Downloads für Windows und macOS sind unsigniert. Nutze unter Windows den Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Über NEXUS",
-    "lead": "Eine unabhängige Local-first-Smart-Home-Plattform für Tempo, absolute Privatsphäre und echtes Hardware-Eigentum. Indem NEXUS über dein eigenes Heimnetzwerk direkt mit deinen Geräten spricht, beseitigt es die Cloud-Abhängigkeit für immer.",
+    "lead": "Steuere deine Smart-Home-Geräte mit einer App. Befehle gehen über dein Heimnetz direkt an die Geräte. Kostenlos für Windows, macOS, Linux und Android.",
     "manifesto": {
       "heading": "Warum wir NEXUS gebaut haben",
       "text": "Viele Smart-Home-Produkte fallen ohne Internet aus, verlangen ein Abo und schicken Daten über dein Zuhause an eigene Server. Um ein Licht einzuschalten, sollte man kein Internet brauchen. Wir haben NEXUS gebaut, damit Steuerung und Daten bei dir bleiben."
@@ -314,7 +314,7 @@ export const de = {
       },
       {
         "title": "Offen und ehrlich",
-        "desc": "Die grundlegende Smart-Home-Verwaltung ist für immer vollständig kostenlos und unbegrenzt. NEXUS+ ist der NEXUS-AI-Tarif und hilft, diese Cloud-Nutzung zu decken."
+        "desc": "Kostenlos · Unbegrenzt viele Geräte und Räume über alle unterstützten lokalen Protokolle · Home Assistant (LAN). NEXUS+ · 2.000 NEXUS-AI-Antworten im Monat statt 30 am Tag."
       }
     ],
     "architecture": {

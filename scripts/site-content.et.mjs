@@ -231,13 +231,13 @@ export const et = {
     "sizeLabel": "Suurus",
     "webCard": {
       "title": "Üks konto kogu sinu ökosüsteemis",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Konto on vajalik, et ruumid, seadmed ja stseenid ühtiksid igal ekraanil. Seadmete käsud ei lahku sinu koduvõrgust.",
       "cta": {
         "label": "Laadi alla NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows ja Mac võivad hoiatada „tundmatu arendaja“ eest, sest meil pole veel tasulist allkirjastamise sertifikaati. Laadige alla ainult sellelt saidilt."
+    "smartScreenNote": "Otse allalaaditavatel Windowsi ja macOS-i failidel pole digiallkirja. Windowsis kasuta Microsoft Store’i."
   },
   "faq": {
     "heading": "Olulised küsimused, vastatud.",
@@ -252,7 +252,7 @@ export const et = {
       ],
       [
         "Mida NEXUS+ plaan lisab?",
-        "Nutikodu põhijuhtimine — piiramatu arv seadmeid, ruume, võrguühenduseta automatiseeringud ja kohalikud juhtpaneelid — on tasuta. NEXUS+ sisaldab kõike Free plaani omast, NEXUS AI-d stseenide ja küsimuste jaoks lihtsas keeles, 2000 vastust kuus, täiustatud ühendusi Home Assistant seadmete lisamiseks ning ühte kontot igal seadmel, 3-päevase kuu- või 7-päevase aastatellimuse prooviperioodiga. Seadmete käsud töötavad endiselt kohapeal. Leibkonna rollid on sinu koduga kaasas lisatasuta."
+        "2000 NEXUS AI vastust kuus 30 vastuse asemel päevas. Tasuta prooviperiood — 3 päeva kuutellimusel, 7 päeva aastatellimusel; tühista perioodi lõpus."
       ],
       [
         "Millisele kontole minu NEXUS+ tellimus kuulub?",
@@ -276,11 +276,11 @@ export const et = {
       ],
       [
         "Kas on olemas iPhone'i versioon?",
-        "App Store’is rakendust pole. Ise iPhone’i paigaldamiseks on vaja Maci ja tehnilisi teadmisi ning seda pole veel proovitud."
+        "Androidi rakendus näitab samu kodu seadmeid. App Store’is iPhone’i rakendust pole."
       ],
       [
-        "Kas mul on kontot vaja? Mis juhtub, kui server on maas?",
-        "Jah, tasuta e-posti konto. Kui meie server ei tööta, töötavad seadmed kodus edasi; peatuvad ainult sünkroonimine, Pere ja tehisaru."
+        "Kas mul on kontot vaja?",
+        "Konto on vajalik, et ruumid, seadmed ja stseenid ühtiksid igal ekraanil. Seadmete käsud ei lahku sinu koduvõrgust."
       ],
       [
         "Kas saan oma seaded varundada ja teise seadmesse tõsta?",
@@ -288,13 +288,13 @@ export const et = {
       ],
       [
         "Miks Windows paigaldaja käivitamisel hoiatab?",
-        "Meil pole veel tasulist allkirjastamise sertifikaati, seega võib Windows näidata „tundmatu väljaandja“. Laadige alla ainult sellelt saidilt."
+        "Otse allalaaditavatel Windowsi ja macOS-i failidel pole digiallkirja. Windowsis kasuta Microsoft Store’i."
       ]
     ]
   },
   "about": {
     "title": "NEXUS-ist",
-    "lead": "Sõltumatu, kohalikku võrku eelistav nutikodu platvorm, mis on loodud kiiruse, täieliku privaatsuse ja tõelise riistvaraomandi jaoks. Suheldes seadmetega otse sinu enda koduvõrgus, kaotab NEXUS pilvesõltuvuse igaveseks.",
+    "lead": "Juhtige nutiseadmeid ühest rakendusest. Käsud lähevad koduvõrgu kaudu otse seadmetesse. Tasuta Windowsile, macOS-ile, Linuxile ja Androidile.",
     "manifesto": {
       "heading": "Miks me NEXUS-i ehitasime",
       "text": "Paljud nutitooted lakkavad internetita töötamast, nõuavad tellimust ja saadavad kodu andmeid oma serveritesse. Valguse süütamiseks ei peaks internetti vaja olema. Tegime NEXUSe, et juhtimine ja andmed jääksid teile."
@@ -314,7 +314,7 @@ export const et = {
       },
       {
         "title": "Avatud ja aus",
-        "desc": "Nutikodu põhihaldus on täiesti tasuta ja piiramatu igavesti. NEXUS+ on NEXUS AI plaan ja aitab katta selle pilvekasutuse."
+        "desc": "Tasuta · Piiramatu arv seadmeid ja ruume kõigi toetatud kohalike protokollidega · Home Assistant (LAN). NEXUS+ · 2000 NEXUS AI vastust kuus 30 vastuse asemel päevas."
       }
     ],
     "architecture": {

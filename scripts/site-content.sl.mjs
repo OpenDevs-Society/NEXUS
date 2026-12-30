@@ -231,13 +231,13 @@ export const sl = {
     "sizeLabel": "Velikost",
     "webCard": {
       "title": "En račun, v celotnem ekosistemu",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Račun je potreben, da se sobe, naprave in scene ujemajo na vsakem zaslonu. Ukazi za naprave ne zapuščajo vašega domačega omrežja.",
       "cta": {
         "label": "Prenesite NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows in Mac lahko opozorita na „neznanega razvijalca“, ker še nimamo plačljivega potrdila za podpisovanje. Prenašajte samo s te strani."
+    "smartScreenNote": "Neposredno prenesene datoteke za Windows in macOS nimajo digitalnega podpisa. V sistemu Windows uporabite Microsoft Store."
   },
   "faq": {
     "heading": "Pomembna vprašanja, odgovori.",
@@ -252,7 +252,7 @@ export const sl = {
       ],
       [
         "Kaj dodaja načrt NEXUS+?",
-        "Osnovno upravljanje pametnega doma—neomejeno naprav, sob, avtomatizacij brez povezave in lokalnih nadzornih plošč—je brezplačno. NEXUS+ vključuje vse v brezplačni različici, NEXUS AI za prizore in vprašanja v naravnem jeziku, 2.000 odgovorov na mesec, napredne povezave za dodajanje naprav Home Assistant in en račun na vsaki napravi, z 3-dnevno mesečno ali 7-dnevno letno preizkusno različico. Ukazi za naprave se še vedno izvajajo lokalno. Družinske vloge so vključene z vašim domom brez dodatnih stroškov."
+        "2.000 NEXUS AI odgovorov na mesec namesto 30 na dan. Brezplačna preizkusna različica — 3 dni mesečno, 7 dni letno; preklic ob koncu obdobja."
       ],
       [
         "Kateremu računu pripada moja naročnina NEXUS+?",
@@ -276,11 +276,11 @@ export const sl = {
       ],
       [
         "Ali obstaja različica za iPhone?",
-        "V App Store ni aplikacije. Samostojna namestitev na iPhone zahteva Mac in tehnično znanje ter še ni preizkušena."
+        "Aplikacija za Android prikazuje iste naprave v domu. V App Store ni aplikacije za iPhone."
       ],
       [
-        "Ali potrebujem račun? Kaj se zgodi, če strežnik ne deluje?",
-        "Da, brezplačen e-poštni račun. Če naš strežnik ne deluje, naprave doma delujejo naprej; ustavijo se le sinhronizacija, Družina in umetna inteligenca."
+        "Ali potrebujem račun?",
+        "Račun je potreben, da se sobe, naprave in scene ujemajo na vsakem zaslonu. Ukazi za naprave ne zapuščajo vašega domačega omrežja."
       ],
       [
         "Ali lahko varnostno kopiram svoje nastavitve in jih prenesem na drugo napravo? Da. Nastavitve imajo razdelek za varnostno kopiranje, kjer lahko izvozite svoje nastavitve in avtomatizacije v datoteko JSON in jo uvozite na drugo napravo ali po ponovni namestitvi. Gesla, žetoni in lokalni ključi so odstranjeni s seznama povezanih naprav v datoteki, zato jih po obnovitvi znova vnesite. Datoteko varnostne kopije obdržite zasebno. Ali lahko izvozim svoje podatke o energiji?",
@@ -288,13 +288,13 @@ export const sl = {
       ],
       [
         "Zakaj me Windows opozori, ko zaženem namestitveni program?",
-        "Plačljivega potrdila za podpisovanje še nimamo, zato lahko Windows pokaže „neznan izdajatelj“. Prenašajte samo s te strani."
+        "Neposredno prenesene datoteke za Windows in macOS nimajo digitalnega podpisa. V sistemu Windows uporabite Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "O NEXUS",
-    "lead": "Neodvisna, lokalno usmerjena platforma za pametni dom, zasnovana za hitrost, popolno zasebnost in pravo lastništvo strojne opreme. S tem, da neposredno komunicira z vašimi napravami preko lastnega domačega omrežja, NEXUS za vedno odpravi zaklepanje v oblak.",
+    "lead": "Upravljajte pametne naprave iz ene aplikacije. Ukazi gredo naravnost do naprav po domačem omrežju. Brezplačno za Windows, macOS, Linux in Android.",
     "manifesto": {
       "heading": "Zakaj smo ustvarili NEXUS",
       "text": "Številni pametni izdelki brez interneta ne delujejo, zahtevajo naročnino in pošiljajo podatke o domu na svoje strežnike. Za prižig luči internet ne bi smel biti potreben. NEXUS smo naredili, da nadzor in podatki ostanejo vam."
@@ -314,7 +314,7 @@ export const sl = {
       },
       {
         "title": "Odprto in pošteno",
-        "desc": "Osnovno upravljanje pametnega doma je popolnoma brezplačno in neomejeno za vedno. NEXUS+ je NEXUS AI načrt in pomaga pokriti uporabo oblaka."
+        "desc": "Brezplačno · Neomejeno število naprav in sob preko vseh podprtih lokalnih protokolov · Home Assistant (LAN). NEXUS+ · 2.000 NEXUS AI odgovorov na mesec namesto 30 na dan."
       }
     ],
     "architecture": {

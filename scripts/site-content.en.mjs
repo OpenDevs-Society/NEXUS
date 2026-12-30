@@ -19,10 +19,10 @@ export const en = {
   ],
   navCta: null,
   hero: {
-    eyebrow: "A smart home that runs at home",
-    h1a: "Your home.",
-    h1b: "Quietly in your control.",
-    lead: "Your lights, climate, curtains and sensors in one app. Commands go straight to your devices over your home network: fast, and no internet needed.",
+    eyebrow: "Local smart home control",
+    h1a: "Your whole home",
+    h1b: "in one view.",
+    lead: "Dim the lights, close the blinds and adjust the temperature. Connect to compatible devices over your home network and save your favorite settings as a scene.",
     primary: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
     secondary: null,
     versionNote: "Latest version",
@@ -34,38 +34,38 @@ export const en = {
     ],
   },
   features: {
-    heading: "Fast, simple and yours.",
-    lead: "Your devices and scenes run at home. You never wait for another company's servers.",
+    heading: "Make everyday routines easier",
+    lead: "Schedule the blinds to open each morning or check what’s still on before heading out.",
     items: [
       [
         "zap",
-        "Runs By Itself",
-        "Pick a time or sunset and your lights switch on their own. On a computer, NEXUS keeps running in the background.",
+        "Schedules",
+        "Set the lights to come on at sunset. On desktop, keep NEXUS running in the background even when you close the window.",
       ],
       [
         "gauge",
-        "Live Power Use",
-        "See how much electricity is being used right now, from smart plugs that can measure it.",
+        "Live power use",
+        "Check how many watts an appliance is drawing from a smart plug that supports power monitoring.",
       ],
       [
         "wifi",
-        "Responds At Once",
-        "Your command goes straight to the device without a trip through the internet. Tap and it happens.",
+        "Local control",
+        "Keep controlling compatible devices on your home network during an internet outage.",
       ],
       [
         "lock",
-        "Your Privacy",
-        "Device commands never leave your home. An account keeps your screens the same, and other users cannot see what is in it.",
+        "Sharing permissions",
+        "Choose which devices the people you invite can control.",
       ],
       [
         "sparkles",
-        "NEXUS AI Assistant",
-        "Commands such as “turn off the living room light” are free and instant. You can use the AI when you want smarter answers.",
+        "NEXUS AI",
+        "Type “turn off the living room light” or ask for help creating a scene that controls several devices at once.",
       ],
       [
         "layers",
-        "Works With Many Brands",
-        "Supported brands connect directly. If you use Home Assistant, you can add other devices through it.",
+        "Multiple brands",
+        "Add devices from different brands to the same room. If you use Home Assistant, connect your existing setup.",
       ],
     ],
   },
@@ -80,18 +80,18 @@ export const en = {
       [
         "2",
         "Add your devices",
-        "Pick your brand and let NEXUS look for the device in your home. If it cannot find it, you can type its address.",
+        "Scan your network under Add device. If your device is missing, choose its model in the catalog and enter the connection details.",
       ],
       [
         "3",
-        "Enjoy your home",
-        "One-tap scenes, scheduled tasks and power use, on your computer and on your phone.",
+        "Create your first scene",
+        "Choose a room, adjust the lights and blinds, then save the scene to run it with one tap.",
       ],
     ],
   },
   integrations: {
-    heading: "Works with what you already have.",
-    lead: "The brands below connect directly. If you have other devices and use Home Assistant, you can add them too.",
+    heading: "Compatible devices",
+    lead: "Find your brand below to check platform support. Available controls depend on the model and its firmware.",
     groups: [
       [
         "On computer and phone",
@@ -124,7 +124,7 @@ export const en = {
         features: [
           "Unlimited devices and rooms",
           "Works at home even without the internet",
-          "30 NEXUS AI commands a day",
+          "30 NEXUS AI replies per day",
           "Scheduled tasks and your own scenes",
           "The same rooms and devices on all your screens",
           "No ads, your data is not sold",
@@ -135,13 +135,13 @@ export const en = {
         name: "NEXUS+",
         price: null,
         period: "per month",
-        badge: "Most popular",
+        badge: "Optional",
         features: [
           "Everything in Free, plus:",
           "2,000 AI replies a month instead of 30 a day",
-          "Set up scenes and ask about your home in your own words",
-          "One account for all your devices",
-          "Free trial: 7 days yearly, 3 days monthly; cancel anytime",
+          "Supported cloud integrations",
+          "One subscription across your devices",
+          "Try the monthly plan free for 3 days or the annual plan for 7 days",
         ],
         cta: {
           label: "Start your free trial",
@@ -152,28 +152,28 @@ export const en = {
         },
       },
       {
-        name: "Family",
+        name: "Family sharing",
         price: "Free",
         period: "for the whole family",
         badge: "Whole home",
         features: [
-          "Add everyone at home, with no limit",
+          "Invite members to your home",
           "Owner, member and guest roles",
           "You decide who can control, invite and change settings",
           "Your scenes and schedules match on all your devices",
           "Works on computer and phone",
-          "Completely free",
+          "Individual permissions for each member",
         ],
         cta: { label: "Start with Family", href: "#downloads" },
         soon: false,
       },
     ],
     manageNote:
-      "Cancel anytime from Billing in the app or from your account on this site. Cancellation takes effect at the end of the current period.",
+      "Turn off renewal under Billing in the app or in your account on this site. You keep access through the end of your paid period.",
   },
   downloads: {
-    heading: "On your computer and your phone.",
-    lead: "Everything is free. Pick the one for your device.",
+    heading: "Download NEXUS",
+    lead: "Choose your operating system and sign in with your free account.",
     cards: [
       ["windows", "monitor", "Windows", "Windows 10/11 · 64-bit", "NEXUS-Setup.exe", ".exe"],
       ["linux", "terminal", "Linux", "Debian and Ubuntu · .deb", "NEXUS-linux.deb", ".deb"],
@@ -187,67 +187,67 @@ export const en = {
       cta: { label: "Download NEXUS", href: "#downloads" },
     },
     smartScreenNote:
-      "Windows and Mac may warn about an “unknown developer”, because we do not have a paid signing certificate yet. Only download from this site.",
+      "We recommend the Microsoft Store for Windows. Direct downloads for Windows and macOS are unsigned. Check the SHA-256 checksum before installing.",
   },
   faq: {
-    heading: "Common questions.",
+    heading: "Frequently asked questions",
     items: [
       [
-        "Does my home work without the internet?",
-        "Yes. Your lights, scenes and scheduled tasks keep working on your home network. Only account syncing and the AI need the internet.",
+        "What works if my internet goes down?",
+        "Once signed in, you can control compatible devices on your home network and run local scenes. For schedules, keep NEXUS running in the background on desktop or open on screen on Android. Sync, weather and cloud AI replies require internet access.",
       ],
       [
-        "Do I have to install it, or does it run in a browser?",
-        "You install it: a program for Windows, macOS and Linux, or an app for Android. There is no browser version.",
+        "Where can I use NEXUS?",
+        "Choose the Windows, macOS, Linux or Android app under Downloads. Use the installed app to control devices and the website to manage your account and subscription.",
       ],
       [
-        "What does NEXUS+ add?",
-        "Controlling your home is already free. NEXUS+ adds AI: set up scenes and ask questions in your own words (2,000 replies a month). It also unlocks advanced connections for adding Home Assistant devices. There is a free trial of 3 days monthly or 7 days yearly.",
+        "What’s included for free, and what does NEXUS+ add?",
+        "The free plan includes unlimited devices and rooms, local Home Assistant connections and 30 NEXUS AI replies per day. NEXUS+ includes 2,000 replies per month and access to supported cloud integrations.",
       ],
       [
-        "Which account gets my NEXUS+ subscription?",
-        "The email you type at checkout. Sign in on this site or in the app first, then pay, and your email is filled in for you. If you pay with another email, the subscription shows when you sign in with that email.",
+        "How do I find my subscription in the app?",
+        "Sign in with the email address you used at checkout. If your subscription is missing, compare the address in Profile with the one on your receipt.",
       ],
       [
-        "Which devices are supported?",
-        "Shelly, Tasmota, WLED, ESPHome, Philips Hue and Home Assistant; on a computer also TP-Link Kasa, Yeelight, WiZ and Wake-on-LAN. Matter and Zigbee devices connect through Home Assistant. Not every model has been tried.",
+        "How do I check if my device is compatible?",
+        "Look for your brand and platform under Devices. Some models require you to enable local access in the manufacturer’s app. You can also add Matter and Zigbee devices connected to Home Assistant through that integration.",
       ],
       [
-        "Does it work with cameras and sensors?",
-        "Supported motion and door sensors can send notifications. There is no live camera view yet.",
+        "Can I view camera images?",
+        "Add a compatible ONVIF camera manually to take snapshots. Live video streaming is unavailable. You can also set up alerts from supported motion and door sensors.",
       ],
       [
-        "Can I cancel NEXUS+?",
-        "Yes, at any time: from Billing in the app, from your account on this site or from the link in your payment email. You keep using it until the end of the period and are not charged after that.",
+        "How do I cancel NEXUS+?",
+        "Open Billing in the app or your account on this site and turn off renewal. You keep access to NEXUS+ through the end of your paid period.",
       ],
       [
-        "Can I control my home while I am away?",
-        "Not directly: NEXUS works on your home network. To connect from outside you need a VPN. Never open your devices directly to the internet.",
+        "How do I control devices while away from home?",
+        "Connect your phone or computer to your home network through a VPN. You can then control your saved devices in NEXUS without exposing their ports to the internet.",
       ],
       [
-        "Is there an iPhone version?",
-        "There is no app on the App Store. Installing it on an iPhone yourself needs a Mac and technical knowledge, and this has not been tried yet.",
+        "Can I install NEXUS on an iPhone?",
+        "The mobile download is for Android. There is no iPhone release on the App Store. Developers can build the iOS project with Xcode on a Mac.",
       ],
       [
-        "Do I need an account? What if your server is down?",
-        "Yes, a free email account. If our server is down, your devices keep working at home; only syncing, Family and the AI pause.",
+        "Why do I need an account?",
+        "Your free account keeps rooms, devices and scenes in sync across your screens. To share control of your home, invite members and choose their permissions under Family.",
       ],
       [
-        "Can I move my settings to another device?",
-        "Yes. Save a backup file in Settings and load it on the other device. Device passwords are not in the file, so you enter them again.",
+        "How do I move to a new phone or computer?",
+        "Sign in with the same NEXUS account. To transfer settings by file, save a backup in Settings on your old device and restore it on the new one. Enter device passwords again because backups exclude them.",
       ],
       [
-        "Why does Windows warn me during installation?",
-        "We do not have a paid signing certificate yet, so Windows may say “unknown publisher”. Only download from this site.",
+        "Which Windows installer should I use?",
+        "Install NEXUS from the Microsoft Store. If you download the .exe directly, Windows may warn that it can’t verify the publisher because the installer is unsigned. Compare its SHA-256 checksum with the one under Verify file before you install.",
       ],
     ],
   },
   about: {
     title: "About NEXUS",
-    lead: "Your smart home should be in your hands. NEXUS talks to your devices directly over your home network.",
+    lead: "Manage your devices, rooms and scenes from your phone and computer.",
     manifesto: {
       heading: "Why NEXUS?",
-      text: "Many smart home products stop working when the internet drops, ask for a subscription and send information about your home to their own servers. Switching on a light should not need the internet. We made NEXUS so that control of your home and its information stay with you.",
+      text: "NEXUS sends commands to compatible devices over your home network. Even if your internet connection drops, you can turn on the lights, close the blinds and run saved local scenes.",
     },
     pillars: [
       {
@@ -256,15 +256,15 @@ export const en = {
       },
       {
         title: "Respects Privacy",
-        desc: "Your habits are not sold or used for ads. Device commands stay at home; your account keeps only what is needed to make your screens match.",
+        desc: "Your account syncs rooms, devices and scenes. Device passwords stay on the phone or computer where you entered them.",
       },
       {
         title: "Not Tied To One Brand",
         desc: "Manage different brands on one screen. Devices that do not connect directly can be added through Home Assistant.",
       },
       {
-        title: "Open and Honest",
-        desc: "Basic control is free and the number of devices is unlimited. NEXUS+ is only the AI plan and pays for the AI.",
+        title: "Free local control",
+        desc: "Add as many devices and rooms as you like. Choose NEXUS+ for more AI replies and supported cloud integrations.",
       },
     ],
     architecture: {
@@ -274,12 +274,12 @@ export const en = {
         {
           icon: "layers",
           title: "Computer",
-          desc: "The Windows, macOS and Linux program stays open in the background and does your scheduled tasks. The Mac version is unsigned, so it may show a warning.",
+          desc: "On Windows, macOS and Linux, schedules keep running while NEXUS is open in the background.",
         },
         {
           icon: "wifi",
           title: "Phone",
-          desc: "The Android app shows the same devices in your home. There is no App Store app for iPhone.",
+          desc: "Control devices, check sensor readings and run scenes from your Android phone.",
         },
         {
           icon: "lock",

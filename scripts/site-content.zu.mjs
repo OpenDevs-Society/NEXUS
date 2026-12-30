@@ -231,13 +231,13 @@ export const zu = {
     "sizeLabel": "Usayizi",
     "webCard": {
       "title": "I-akhawunti eyodwa, kuwo wonke uhlelo lwakho",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "I-akhawunti iyadingeka ukuze amagumbi, amadivayisi nezimo zifane kuso sonke isikrini. Imiyalelo yedivayisi ayiphumi yenethiwekhi yakho yasekhaya.",
       "cta": {
         "label": "Landa i-NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "I-Windows ne-Mac zingaxwayisa ngo “mthuthukisi ongaziwa”, ngoba asikabi naso isitifiketi sokusayina esikhokhelwayo. Landa kule sayithi kuphela."
+    "smartScreenNote": "Amafayela alandwa ngokuqondile e-Windows ne-macOS awanasiginesha yedijithali. Ku-Windows sebenzisa i-Microsoft Store."
   },
   "faq": {
     "heading": "Imibuzo ebalulekile, iphenduliwe.",
@@ -252,7 +252,7 @@ export const zu = {
       ],
       [
         "Yini ehlekisana nohlelo lwe-NEXUS+?",
-        "Ukulawulwa okuyisisekelo kwekhaya elihlakaniphile—amadivayisi angenamkhawulo, amagumbi, okuzenzakalelayo okungenaxhumano ku-inthanethi, kanye namadashi wendawo—kukhululekile. I-NEXUS+ ifaka konke okuqukethwe ku-Free, i-NEXUS AI yezigcawu nemibuzo ngolimi oluqondile, ukuphendula okungu-2,000 ngenyanga, oxhumano oluthuthukile lokwengeza amadivayisi e-Home Assistant, kanye ne-akhawunti eyodwa kuwo wonke amadivayisi, ngenhlolovo yamasonto amathathu ngenyanga noma isonto elingu-7 ngonyaka. Imiyalelo yedivayisi isaqhubeka isebenza endaweni. Izinzuzo zomndeni ifakiwe ekhaya lakho ngaphandle kwezindleko ezengeziwe."
+        "Izimpendulo ezi-2,000 ze-NEXUS AI ngenyanga esikhundleni se-30 ngosuku. Ukuhlola kwamahhala — izinsuku ezi-3 ngenyanga, izinsuku ezi-7 ngonyaka; khansela ekupheleni kwesikhathi."
       ],
       [
         "I-akhawunti yebhalansi ye-NEXUS+ yami iyiphi?",
@@ -276,11 +276,11 @@ export const zu = {
       ],
       [
         "Kukhona inguqulo ye-iPhone?",
-        "Ayikho i-app ku-App Store. Ukuyifaka ngokwakho ku-iPhone kudinga i-Mac nolwazi lobuchwepheshe, futhi akukazanywa."
+        "I-app ye-Android ibonisa amadivayisi afanayo ekhaya. Ayikho i-app ye-iPhone ku-App Store."
       ],
       [
-        "Ngidinga i-akhawunti? Kwenzekani uma iseva iwile?",
-        "Yebo, i-akhawunti ye-imeyili yamahhala. Uma iseva yethu ingasebenzi, amadivayisi ekhaya ayaqhubeka; ukuvumelanisa, Umndeni ne-AI kuphela okuma."
+        "Ngidinga i-akhawunti?",
+        "I-akhawunti iyadingeka ukuze amagumbi, amadivayisi nezimo zifane kuso sonke isikrini. Imiyalelo yedivayisi ayiphumi yenethiwekhi yakho yasekhaya."
       ],
       [
         "Ngiyakwazi yini ukwenza isipele sezilungiselelo zami bese ngisidlulisa kwenye idivayisi? Yebo. Izilungiselelo zinecala lesipele lapho ungathumela khona izilungiselelo zakho nezinto ezenzekayo kufayela le-JSON bese ulifaka kwenye idivayisi noma ngemuva kokufaka kabusha. Amaphasiwedi, amathokheni nezikhiye zendawo zisusiwe ohlwini lwamadivayisi ahambisanayo kufayela, ngakho ungazifaka kabusha ngemuva kokubuyisela. Gcina ifayela lesipele liyimfihlo. Ngiyakwazi yini ukuthumela idatha yami yamandla?",
@@ -288,13 +288,13 @@ export const zu = {
       ],
       [
         "Kungani i-Windows ingixwayisa uma ngiqhuba umfaki-software?",
-        "Asikabi naso isitifiketi sokusayina esikhokhelwayo, ngakho i-Windows ingabonisa “umshicileli ongaziwa”. Landa kule sayithi kuphela."
+        "Amafayela alandwa ngokuqondile e-Windows ne-macOS awanasiginesha yedijithali. Ku-Windows sebenzisa i-Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Mayelana ne-NEXUS",
-    "lead": "Ipulatifomu yezindlu ezihlakaniphile ezizimele, eqala ngokwendawo eyenzelwe isivinini, ubumfihlo obuphelele, nokuba nekhono langempela lezingxenye zomzimba. Ngokukhuluma ngqo namadivayisi akho ngenethiwekhi yakho yasekhaya, i-NEXUS iyasusa ukuboshelwa efwini unomphelo. Kungani Sakha i-NEXUS",
+    "lead": "Lawula amadivayisi ahlakaniphile nge-app eyodwa. Imiyalo iya ngqo kuwo ngenethiwekhi yasekhaya. Mahhala ku-Windows, macOS, Linux ne-Android.",
     "manifesto": {
       "heading": "Kungani Sakhe i-NEXUS",
       "text": "Imboni yezindlu ezihlakaniphile zanamuhla ithathe indlela engalungile. Izinhlelo zokusebenza ezizimele ziphoqe abanikazi bezindlu ukuthi babhalisele, kube nokulibaziseka okuncike efwini, kanye nokulandela imininingwane ngokungemvume. Lapho uxhumano lwakho lwe-inthanethi luphuma, iswishi yegumbi lakho lokuhlala akufanele imise ukusebenza. Sakha i-NEXUS ngoba sikholelwa ukuthi ikhaya lakho liyindawo yakho yokuthula: uhlelo lwakho lwendawo, izimo zamakhamera akho, kanye nezindlela zomndeni wakho wansuku zonke kufanele zihlale kuphela kumakhompyutha akho siqu."
@@ -314,7 +314,7 @@ export const zu = {
       },
       {
         "title": "Sivulekile futhi sethembekile",
-        "desc": "Ukuphathwa okuyinhloko kwekhaya elihlakaniphile kumahhala ngokuphelele futhi akunamkhawulo kuze kube phakade. I-NEXUS+ uhlelo lwe-NEXUS AI futhi isiza ukuhlanganisa ukusetshenziswa kwalelo lifu."
+        "desc": "Mahhala · Amadivayisi namakamelo angenamkhawulo kuwo wonke umthetho wendawo osekelwe · Home Assistant (LAN). NEXUS+ · Izimpendulo ezi-2,000 ze-NEXUS AI ngenyanga esikhundleni se-30 ngosuku."
       }
     ],
     "architecture": {

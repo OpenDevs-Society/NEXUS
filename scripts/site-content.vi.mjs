@@ -231,13 +231,13 @@ export const vi = {
     "sizeLabel": "Dung lượng",
     "webCard": {
       "title": "Một tài khoản, trên toàn bộ hệ sinh thái của bạn",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Cần có tài khoản để phòng, thiết bị và cảnh khớp nhau trên mọi màn hình. Lệnh điều khiển thiết bị không rời khỏi mạng gia đình của bạn.",
       "cta": {
         "label": "Tải NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows và Mac có thể cảnh báo “nhà phát triển không xác định” vì chúng tôi chưa có chứng chỉ ký trả phí. Chỉ tải từ trang này."
+    "smartScreenNote": "Các tệp tải trực tiếp cho Windows và macOS không có chữ ký số. Trên Windows, hãy dùng Microsoft Store."
   },
   "faq": {
     "heading": "Giải đáp những câu hỏi quan trọng.",
@@ -252,7 +252,7 @@ export const vi = {
       ],
       [
         "Gói NEXUS+ bổ sung những gì?",
-        "Điều khiển nhà thông minh thiết yếu — không giới hạn thiết bị, phòng, tự động hóa ngoại tuyến và bảng điều khiển cục bộ — là miễn phí. NEXUS+ bao gồm mọi thứ trong Free, NEXUS AI cho cảnh và câu hỏi bằng ngôn ngữ thường ngày, 2.000 phản hồi mỗi tháng, kết nối nâng cao để thêm thiết bị Home Assistant, và một tài khoản trên mọi thiết bị, kèm dùng thử 3 ngày với gói tháng hoặc 7 ngày với gói năm. Lệnh điều khiển thiết bị vẫn chạy cục bộ. Vai trò thành viên hộ gia đình được tính kèm ngôi nhà của bạn, không tốn thêm phí."
+        "2.000 phản hồi NEXUS AI mỗi tháng thay vì 30 mỗi ngày. Dùng thử miễn phí — 3 ngày với gói tháng, 7 ngày với gói năm; hủy vào cuối kỳ."
       ],
       [
         "Gói đăng ký NEXUS+ của tôi thuộc về tài khoản nào?",
@@ -276,11 +276,11 @@ export const vi = {
       ],
       [
         "Có phiên bản cho iPhone không?",
-        "Không có ứng dụng trên App Store. Tự cài lên iPhone cần máy Mac và hiểu biết kỹ thuật, và chưa được thử."
+        "Ứng dụng Android hiển thị cùng các thiết bị trong nhà. Không có ứng dụng iPhone trên App Store."
       ],
       [
-        "Tôi có cần tài khoản không? Điều gì xảy ra nếu máy chủ ngừng hoạt động?",
-        "Có, một tài khoản email miễn phí. Nếu máy chủ của chúng tôi ngừng, thiết bị ở nhà vẫn chạy; chỉ đồng bộ, Gia đình và AI tạm dừng."
+        "Tôi có cần tài khoản không?",
+        "Cần có tài khoản để phòng, thiết bị và cảnh khớp nhau trên mọi màn hình. Lệnh điều khiển thiết bị không rời khỏi mạng gia đình của bạn."
       ],
       [
         "Tôi có thể sao lưu thiết lập và chuyển sang thiết bị khác không?",
@@ -288,13 +288,13 @@ export const vi = {
       ],
       [
         "Vì sao Windows cảnh báo khi tôi chạy trình cài đặt?",
-        "Chúng tôi chưa có chứng chỉ ký trả phí nên Windows có thể báo “nhà phát hành không xác định”. Chỉ tải từ trang này."
+        "Các tệp tải trực tiếp cho Windows và macOS không có chữ ký số. Trên Windows, hãy dùng Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Về NEXUS",
-    "lead": "Một nền tảng nhà thông minh độc lập, ưu tiên cục bộ, được thiết kế cho tốc độ, quyền riêng tư tuyệt đối và quyền sở hữu phần cứng thực sự. Bằng cách giao tiếp trực tiếp với thiết bị qua mạng gia đình của bạn, NEXUS xóa bỏ sự phụ thuộc vào đám mây mãi mãi.",
+    "lead": "Điều khiển thiết bị thông minh từ một ứng dụng. Lệnh đi thẳng đến thiết bị qua mạng trong nhà. Miễn phí cho Windows, macOS, Linux và Android.",
     "manifesto": {
       "heading": "Vì sao chúng tôi xây dựng NEXUS",
       "text": "Ngành nhà thông minh hiện đại đã rẽ nhầm hướng. Các hệ sinh thái đóng buộc chủ nhà phải chịu thuê bao bắt buộc, độ trễ do đám mây và việc theo dõi bằng dữ liệu đo từ xa xâm phạm. Khi mạng internet mất, công tắc trong phòng khách của bạn không nên ngừng hoạt động. Chúng tôi xây dựng NEXUS vì tin rằng ngôi nhà là nơi trú ẩn của bạn: sơ đồ nhà, trạng thái camera và thói quen hằng ngày của gia đình bạn chỉ thuộc về phần cứng của chính bạn."
@@ -314,7 +314,7 @@ export const vi = {
       },
       {
         "title": "Cởi mở và trung thực",
-        "desc": "Quản lý nhà thông minh cốt lõi hoàn toàn miễn phí và không giới hạn mãi mãi. NEXUS+ là gói NEXUS AI và giúp trang trải chi phí sử dụng đám mây đó."
+        "desc": "Miễn phí · Không giới hạn thiết bị và phòng trên mọi giao thức cục bộ được hỗ trợ · Home Assistant (LAN). NEXUS+ · 2.000 phản hồi NEXUS AI mỗi tháng thay vì 30 mỗi ngày."
       }
     ],
     "architecture": {

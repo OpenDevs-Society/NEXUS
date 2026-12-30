@@ -18,8 +18,8 @@ describe("marketing site multi-language generation (Issue #190)", () => {
     const en = getContent("en");
     const tr = getContent("tr");
 
-    expect(en.features.heading).toBe("Fast, simple and yours.");
-    expect(tr.features.heading).toBe("Hızlı, sade ve senin elinde.");
+    expect(en.features.heading).toBe("Make everyday routines easier");
+    expect(tr.features.heading).toBe("Günlük işlerini kolaylaştır");
 
     expect(en.pricing.currencyNote).toBe("Prices in USD");
     expect(tr.pricing.currencyNote).toBe("Fiyatlar TL cinsinden");
@@ -28,9 +28,36 @@ describe("marketing site multi-language generation (Issue #190)", () => {
   it("falls back gracefully to English with USD pricing for any unregistered language", () => {
     const unk = getContent("unregistered");
     // Deep fallback should provide all keys from English
-    expect(unk.features.heading).toBe("Fast, simple and yours.");
+    expect(unk.features.heading).toBe(getContent("en").features.heading);
     expect(unk.pricing.currencyNote).toBe("Prices in USD");
     expect(unk.footer.rights).toContain("All rights reserved");
+  });
+
+  it("keeps localized FAQ answers consistent with pricing, downloads and search results", () => {
+    for (const lang of getSiteLanguages()) {
+      const page = getContent(lang);
+      const items: [string, string][] = page.faq.items;
+      const html = readFileSync(join(pubDir, page.canonical, "index.html"), "utf8");
+      const data = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+      const graph = JSON.parse(data![1]!)["@graph"];
+      const faq = graph.find((node: Record<string, unknown>) => node["@type"] === "FAQPage");
+      expect(faq.mainEntity, lang).toEqual(
+        items.map(([name, text]) => ({
+          "@type": "Question",
+          name,
+          acceptedAnswer: { "@type": "Answer", text },
+        })),
+      );
+      expect(html.match(/class="faq-q"/g), lang).toHaveLength(items.length);
+      expect(page.downloads.smartScreenNote, lang).toContain("Microsoft Store");
+      const plan = items[2]![1];
+      if (lang === "tr" || lang === "en") {
+        expect(plan).toMatch(/Home Assistant.*30.*2[.,]000/);
+        expect(plan).toMatch(/Ücretsiz planda|The free plan includes/);
+      } else {
+        expect(plan, lang).toContain(page.pricing.plans[1].features[1]);
+      }
+    }
   });
 
   it("provides translated content for community languages like de", () => {

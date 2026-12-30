@@ -231,13 +231,13 @@ export const is = {
     "sizeLabel": "Stærð",
     "webCard": {
       "title": "Einn reikningur, yfir allt vistkerfið þitt",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Reikningur er nauðsynlegur svo herbergi, tæki og svið passi á öllum skjám. Tækniforritin fara ekki út af heimaneti þínu.",
       "cta": {
         "label": "Sækja NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows og Mac geta varað við „óþekktum þróunaraðila“ þar sem við eigum ekki enn keypt undirritunarskírteini. Sæktu aðeins af þessum vef."
+    "smartScreenNote": "Skrár sem sóttar eru beint fyrir Windows og macOS eru án stafrænnar undirskriftar. Notaðu Microsoft Store í Windows."
   },
   "faq": {
     "heading": "Mikilvæg spurning, svarað.",
@@ -252,7 +252,7 @@ export const is = {
       ],
       [
         "Hvað bætir NEXUS+ áætlunin?",
-        "Grunnstýring snjallheimilis—ótakmarkaðar tæki, herbergi, sjálfvirkni án nettengingar og staðbundnir skjáborð—er ókeypis. NEXUS+ inniheldur allt í Free, NEXUS AI fyrir senur og spurningar á venjulegu máli, 2.000 svör á mánuði, háþróað tengingar fyrir að bæta við Home Assistant tækjum, og eitt aðgang fyrir öll tæki, með 3 daga mánaðarlegu eða 7 daga árlegu prufu. Tækið skipanir keyra enn staðbundið. Heimilis hlutverk eru innifalin með heimilinu þínu án aukakostnaðar. Hvaða aðgangi tilheyrir NEXUS+ áskriftin mín?"
+        "2.000 NEXUS AI svör á mánuði í stað 30 á dag. Ókeypis prufutími — 3 dagar mánaðarlega, 7 dagar árlega; hætta við í lok tímabils."
       ],
       [
         "Á hvaða reikning er NEXUS+ áskriftin mín skráð?",
@@ -276,11 +276,11 @@ export const is = {
       ],
       [
         "Er til iPhone útgáfa?",
-        "Ekkert forrit er í App Store. Að setja það sjálf(ur) upp á iPhone krefst Mac og tækniþekkingar og hefur ekki verið prófað."
+        "Android-forritið sýnir sömu tæki heimilisins. Ekkert iPhone-forrit er í App Store."
       ],
       [
-        "Þarf ég að hafa aðgang? Hvað gerist ef netþjónninn er niðri?",
-        "Já, ókeypis netfangsaðgang. Ef netþjónninn okkar liggur niðri virka tækin áfram heima; aðeins samstilling, Fjölskylda og gervigreind stöðvast."
+        "Þarf ég að hafa aðgang?",
+        "Reikningur er nauðsynlegur svo herbergi, tæki og svið passi á öllum skjám. Tækniforritin fara ekki út af heimaneti þínu."
       ],
       [
         "Get ég tekið afrit af stillingum mínum og flutt þær yfir á annan búnað?",
@@ -288,13 +288,13 @@ export const is = {
       ],
       [
         "Hvers vegna varar Windows mig þegar ég keyri uppsetningarskrána?",
-        "Við eigum ekki enn keypt undirritunarskírteini, svo Windows getur sýnt „óþekktur útgefandi“. Sæktu aðeins af þessum vef."
+        "Skrár sem sóttar eru beint fyrir Windows og macOS eru án stafrænnar undirskriftar. Notaðu Microsoft Store í Windows."
       ]
     ]
   },
   "about": {
     "title": "Um NEXUS",
-    "lead": "Sjálfstætt, staðbundið snjallheimilisvettvangur hannaður fyrir hraða, fullkomið einkalíf og raunverulegan eignarhald á vélbúnaði. Með því að tala beint við tækin þín yfir eigið heimilisnet fjarlægir NEXUS skýja-tenginguna að eilífu.",
+    "lead": "Stjórnaðu snjalltækjum úr einu forriti. Skipanir fara beint í tækin um heimanetið. Ókeypis fyrir Windows, macOS, Linux og Android.",
     "manifesto": {
       "heading": "Af hverju við byggðum NEXUS",
       "text": "Nútíma snjallheimilisiðnaðurinn fór útaf réttri braut. Lokakerfi neyddu heimilismenn í skylduskráningar, skýjaþjónustum sem valda töfum og áreiðanlega mælingatækni. Þegar nettenging þín fer niður ætti rofari í stofunni ekki að hætta að virka. Við þróuðum NEXUS vegna þess að við trúum því að heimili þitt sé skjól: gólfplön þín, stöður mynda og dagleg fjölskyldurútína þín tilheyra einungis þinni eigin vélbúnaði."
@@ -314,7 +314,7 @@ export const is = {
       },
       {
         "title": "Opið og heiðarlegt",
-        "desc": "Kjarni snjallheimilisumsjónar er algjörlega ókeypis og ótakmarkaður að eilífu. NEXUS+ er NEXUS AI áætlunin og hjálpar til við að standa undir notkun á skýinu."
+        "desc": "Ókeypis · Ótakmörkuð tæki og herbergi í öllum studdum staðbundnum samskiptareglum · Home Assistant (LAN). NEXUS+ · 2.000 NEXUS AI svör á mánuði í stað 30 á dag."
       }
     ],
     "architecture": {

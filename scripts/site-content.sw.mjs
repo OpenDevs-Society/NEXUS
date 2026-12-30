@@ -231,13 +231,13 @@ export const sw = {
     "sizeLabel": "Ukubwa",
     "webCard": {
       "title": "Akaunti moja, katika mfumo wako wote",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Akaunti inahitajika ili vyumba, vifaa na maonyesho vilingane kwenye kila skrini. Amri za vifaa haziondoki kwenye mtandao wako wa nyumbani.",
       "cta": {
         "label": "Pakua NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows na Mac zinaweza kuonya kuhusu “msanidi asiyejulikana” kwa sababu bado hatuna cheti cha kulipia cha kutia sahihi. Pakua kutoka tovuti hii tu."
+    "smartScreenNote": "Faili zinazopakuliwa moja kwa moja kwa Windows na macOS hazina sahihi ya kidijitali. Kwa Windows, tumia Microsoft Store."
   },
   "faq": {
     "heading": "Maswali muhimu, yamejibiwa.",
@@ -252,7 +252,7 @@ export const sw = {
       ],
       [
         "Mpango wa NEXUS+ unaongeza nini?",
-        "Udhibiti msingi wa nyumba janja — vifaa vingi bila kikomo, vyumba, otomatiki zisizohitaji intaneti na dashibodi za ndani — ni bure. NEXUS+ inajumuisha kila kitu katika Bure, NEXUS AI kwa maonyesho na maswali kwa lugha ya kawaida, majibu 2,000 kwa mwezi, miunganisho ya hali ya juu ya kuongeza vifaa vya Home Assistant, na akaunti moja kwenye kila kifaa, pamoja na jaribio la siku 3 kwa mwezi au siku 7 kwa mwaka. Amri za vifaa bado hufanya kazi ndani. Majukumu ya kaya yamejumuishwa na nyumba yako bila gharama ya ziada."
+        "Majibu 2,000 ya NEXUS AI kwa mwezi badala ya 30 kwa siku. Jaribio la bure — siku 3 kwa mwezi, siku 7 kwa mwaka; ghairi mwishoni mwa kipindi."
       ],
       [
         "Usajili wangu wa NEXUS+ unahusiana na akaunti gani?",
@@ -276,11 +276,11 @@ export const sw = {
       ],
       [
         "Je, kuna toleo la iPhone?",
-        "Hakuna programu kwenye App Store. Kuisakinisha mwenyewe kwenye iPhone kunahitaji Mac na ujuzi wa kiufundi, na bado haijajaribiwa."
+        "Programu ya Android huonyesha vifaa vilevile vya nyumbani. Hakuna programu ya iPhone kwenye App Store."
       ],
       [
-        "Je, ninahitaji akaunti? Nini hutokea seva ikiwa chini?",
-        "Ndiyo, akaunti ya barua pepe ya bure. Seva yetu ikiwa chini, vifaa vya nyumbani huendelea; usawazishaji, Familia na AI pekee husimama."
+        "Je, ninahitaji akaunti?",
+        "Akaunti inahitajika ili vyumba, vifaa na maonyesho vilingane kwenye kila skrini. Amri za vifaa haziondoki kwenye mtandao wako wa nyumbani."
       ],
       [
         "Naweza kuhifadhi nakala ya mipangilio yangu na kuihamishia kifaa kingine?",
@@ -288,13 +288,13 @@ export const sw = {
       ],
       [
         "Kwa nini Windows hunionya ninapoendesha kisakinishi?",
-        "Bado hatuna cheti cha kulipia cha kutia sahihi, kwa hiyo Windows inaweza kuonyesha “mchapishaji asiyejulikana”. Pakua kutoka tovuti hii tu."
+        "Faili zinazopakuliwa moja kwa moja kwa Windows na macOS hazina sahihi ya kidijitali. Kwa Windows, tumia Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Kuhusu NEXUS",
-    "lead": "Jukwaa huru la nyumba janja linalotanguliza mtandao wa ndani, lililobuniwa kwa kasi, faragha kamili na umiliki halisi wa vifaa. Kwa kuzungumza moja kwa moja na vifaa vyako kupitia mtandao wako wa nyumbani, NEXUS huondoa kabisa kufungwa na wingu.",
+    "lead": "Dhibiti vifaa mahiri kutoka programu moja. Amri huenda moja kwa moja kwenye vifaa kupitia mtandao wa nyumbani. Bure kwa Windows, macOS, Linux na Android.",
     "manifesto": {
       "heading": "Kwa nini tulijenga NEXUS",
       "text": "Bidhaa nyingi za nyumba mahiri huacha kufanya kazi bila intaneti, hudai usajili na hutuma taarifa za nyumba kwenye seva zao. Kuwasha taa hakupaswi kuhitaji intaneti. Tuliunda NEXUS ili udhibiti na taarifa zibaki kwako."
@@ -314,7 +314,7 @@ export const sw = {
       },
       {
         "title": "Wazi na waaminifu",
-        "desc": "Usimamizi msingi wa nyumba janja ni bure kabisa na bila kikomo milele. NEXUS+ ni mpango wa NEXUS AI na husaidia kugharamia matumizi hayo ya wingu."
+        "desc": "Bure · Vifaa na vyumba bila kikomo kwenye kila itifaki ya ndani inayotumika · Home Assistant (LAN). NEXUS+ · Majibu 2,000 ya NEXUS AI kwa mwezi badala ya 30 kwa siku."
       }
     ],
     "architecture": {

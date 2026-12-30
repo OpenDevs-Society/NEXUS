@@ -231,13 +231,13 @@ export const ko = {
     "sizeLabel": "크기",
     "webCard": {
       "title": "하나의 계정으로, 모든 에코시스템에서",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "방, 기기, 장면이 모든 화면에서 일치하도록 계정이 필요합니다. 기기 명령은 집 네트워크 밖으로 나가지 않습니다.",
       "cta": {
         "label": "NEXUS 다운로드",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "아직 유료 서명 인증서가 없어 Windows와 Mac에서 ‘알 수 없는 개발자’ 경고가 나올 수 있습니다. 이 사이트에서만 내려받으세요."
+    "smartScreenNote": "Windows 및 macOS용 직접 다운로드 파일에는 디지털 서명이 없습니다. Windows에서는 Microsoft Store를 이용하세요."
   },
   "faq": {
     "heading": "중요한 질문에 대한 답변.",
@@ -252,7 +252,7 @@ export const ko = {
       ],
       [
         "NEXUS+ 요금제는 무엇을 더해 주나요?",
-        "필수 스마트홈 제어 — 무제한 기기, 방, 오프라인 자동화, 로컬 대시보드 — 는 무료입니다. NEXUS+에는 Free의 모든 기능과 함께, 쉬운 말로 장면과 질문을 처리하는 NEXUS AI, 월 2,000회 답변, Home Assistant 기기를 추가하는 고급 연결, 모든 기기에서 쓰는 하나의 계정이 포함되며, 월간 3일 또는 연간 7일 체험이 제공됩니다. 기기 명령은 계속 로컬에서 실행됩니다. 가구 역할은 추가 비용 없이 내 집에 포함됩니다."
+        "하루 30회 대신 한 달 2,000회의 NEXUS AI 답변. 무료 체험 — 월간 3일, 연간 7일, 결제 기간 종료 시 해지 가능."
       ],
       [
         "내 NEXUS+ 구독은 어느 계정에 속하나요?",
@@ -276,11 +276,11 @@ export const ko = {
       ],
       [
         "iPhone 버전이 있나요?",
-        "App Store에 앱이 없습니다. iPhone에 직접 설치하려면 Mac과 전문 지식이 필요하며 아직 시험되지 않았습니다."
+        "Android 앱은 집의 같은 기기를 보여줍니다. App Store에는 iPhone 앱이 없습니다."
       ],
       [
-        "계정이 필요한가요? 서버가 다운되면 어떻게 되나요?",
-        "네, 무료 이메일 계정이 필요합니다. 서버가 멈춰도 집의 기기는 계속 작동하고 동기화, 가족 기능, AI만 잠시 멈춥니다."
+        "계정이 필요한가요?",
+        "방, 기기, 장면이 모든 화면에서 일치하도록 계정이 필요합니다. 기기 명령은 집 네트워크 밖으로 나가지 않습니다."
       ],
       [
         "설정을 백업해서 다른 기기로 옮길 수 있나요?",
@@ -288,13 +288,13 @@ export const ko = {
       ],
       [
         "설치 프로그램을 실행하면 Windows가 왜 경고를 표시하나요?",
-        "아직 유료 서명 인증서가 없어 Windows에 ‘알 수 없는 게시자’가 표시될 수 있습니다. 이 사이트에서만 내려받으세요."
+        "Windows 및 macOS용 직접 다운로드 파일에는 디지털 서명이 없습니다. Windows에서는 Microsoft Store를 이용하세요."
       ]
     ]
   },
   "about": {
     "title": "NEXUS 소개",
-    "lead": "속도, 완전한 프라이버시, 진정한 하드웨어 소유권을 위해 설계된 독립적인 로컬 우선 스마트홈 플랫폼입니다. 내 집 네트워크에서 기기와 직접 대화함으로써 NEXUS는 클라우드 종속을 영원히 없앱니다.",
+    "lead": "앱 하나로 스마트 기기를 제어하세요. 명령은 집 네트워크를 통해 기기로 바로 전달됩니다. Windows, macOS, Linux, Android용 무료.",
     "manifesto": {
       "heading": "NEXUS를 만든 이유",
       "text": "오늘날의 스마트홈 업계는 잘못된 길로 들어섰습니다. 독점 에코시스템은 집주인에게 의무적인 구독, 클라우드에 의존한 지연, 침해적인 텔레메트리 추적을 강요했습니다. 인터넷이 끊겼다고 거실 스위치가 멈춰서는 안 됩니다. 우리는 집이 안식처라고 믿기에 NEXUS를 만들었습니다. 집의 평면도, 카메라 상태, 가족의 일상은 오직 내 하드웨어에 속해야 합니다."
@@ -314,7 +314,7 @@ export const ko = {
       },
       {
         "title": "열려 있고 정직하게",
-        "desc": "핵심 스마트홈 관리는 영원히 완전 무료이며 무제한입니다. NEXUS+는 NEXUS AI 요금제로, 그 클라우드 사용 비용을 충당하는 데 도움이 됩니다."
+        "desc": "무료 · 지원되는 모든 로컬 프로토콜에서 기기와 방 수 무제한 · Home Assistant (LAN). NEXUS+ · 하루 30회 대신 한 달 2,000회의 NEXUS AI 답변."
       }
     ],
     "architecture": {

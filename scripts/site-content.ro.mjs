@@ -231,13 +231,13 @@ export const ro = {
     "sizeLabel": "Dimensiune",
     "webCard": {
       "title": "Un singur cont, în tot ecosistemul tău",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Este necesar un cont pentru ca încăperile, dispozitivele și scenele să coincidă pe fiecare ecran. Comenzile către dispozitive nu părăsesc rețeaua ta de acasă.",
       "cta": {
         "label": "Descarcă NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows și Mac pot avertiza despre un „dezvoltator necunoscut”, deoarece nu avem încă un certificat de semnare plătit. Descarcă doar de pe acest site."
+    "smartScreenNote": "Fișierele descărcate direct pentru Windows și macOS nu au semnătură digitală. Pe Windows, folosește Microsoft Store."
   },
   "faq": {
     "heading": "Întrebările importante, cu răspunsuri.",
@@ -252,7 +252,7 @@ export const ro = {
       ],
       [
         "Ce adaugă planul NEXUS+?",
-        "Controlul esențial al casei inteligente — dispozitive și camere nelimitate, automatizări offline și panouri locale — este gratuit. NEXUS+ include tot ce oferă Free, NEXUS AI pentru scene și întrebări pe înțelesul tău, 2.000 de răspunsuri pe lună, conexiuni avansate pentru adăugarea dispozitivelor Home Assistant și un singur cont pe fiecare dispozitiv, cu probă de 3 zile (lunar) sau 7 zile (anual). Comenzile către dispozitive rulează în continuare local. Rolurile din gospodărie sunt incluse în casa ta, fără cost suplimentar."
+        "2.000 de răspunsuri NEXUS AI pe lună, în loc de 30 pe zi. Probă gratuită — 3 zile pentru planul lunar, 7 zile pentru cel anual; anulezi la sfârșitul perioadei."
       ],
       [
         "Cărui cont îi aparține abonamentul meu NEXUS+?",
@@ -276,11 +276,11 @@ export const ro = {
       ],
       [
         "Există o versiune pentru iPhone?",
-        "Nu există aplicație în App Store. Instalarea pe cont propriu pe iPhone cere un Mac și cunoștințe tehnice și nu a fost încă încercată."
+        "Aplicația Android arată aceleași dispozitive din casă. Nu există aplicație pentru iPhone în App Store."
       ],
       [
-        "Am nevoie de un cont? Ce se întâmplă dacă serverul este indisponibil?",
-        "Da, un cont gratuit de e-mail. Dacă serverul nostru nu merge, dispozitivele funcționează în continuare acasă; se opresc doar sincronizarea, Familia și AI."
+        "Am nevoie de un cont?",
+        "Este necesar un cont pentru ca încăperile, dispozitivele și scenele să coincidă pe fiecare ecran. Comenzile către dispozitive nu părăsesc rețeaua ta de acasă."
       ],
       [
         "Pot face o copie de rezervă a setărilor și să le mut pe alt dispozitiv?",
@@ -288,13 +288,13 @@ export const ro = {
       ],
       [
         "De ce mă avertizează Windows când rulez programul de instalare?",
-        "Nu avem încă un certificat de semnare plătit, deci Windows poate afișa „editor necunoscut”. Descarcă doar de pe acest site."
+        "Fișierele descărcate direct pentru Windows și macOS nu au semnătură digitală. Pe Windows, folosește Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "Despre NEXUS",
-    "lead": "O platformă de casă inteligentă independentă, local-first, concepută pentru viteză, confidențialitate absolută și adevărata proprietate asupra hardware-ului. Vorbind direct cu dispozitivele tale prin propria rețea de acasă, NEXUS elimină pentru totdeauna dependența de cloud.",
+    "lead": "Controlează dispozitivele inteligente dintr-o singură aplicație. Comenzile merg direct la ele prin rețeaua de acasă. Gratuit pentru Windows, macOS, Linux și Android.",
     "manifesto": {
       "heading": "De ce am construit NEXUS",
       "text": "Multe produse smart home se opresc fără internet, cer abonament și trimit date despre casă pe serverele lor. Aprinderea unei lumini nu ar trebui să ceară internet. Am făcut NEXUS ca să păstrezi tu controlul și datele."
@@ -314,7 +314,7 @@ export const ro = {
       },
       {
         "title": "Deschis și cinstit",
-        "desc": "Gestionarea de bază a casei inteligente este complet gratuită și nelimitată pentru totdeauna. NEXUS+ este planul NEXUS AI și ajută la acoperirea acestui consum de cloud."
+        "desc": "Gratuit · Dispozitive și camere nelimitate pe toate protocoalele locale acceptate · Home Assistant (LAN). NEXUS+ · 2.000 de răspunsuri NEXUS AI pe lună, în loc de 30 pe zi."
       }
     ],
     "architecture": {

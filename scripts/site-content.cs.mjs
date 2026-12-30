@@ -231,13 +231,13 @@ export const cs = {
     "sizeLabel": "Velikost",
     "webCard": {
       "title": "Jeden účet pro celý váš ekosystém",
-      "desc": "Windows, macOS and Linux desktop programs and the Android app. Signed in, your rooms, devices, scenes and automations stay seamlessly synchronized across your screens.",
+      "desc": "Účet je potřeba, aby místnosti, zařízení a scény odpovídaly na každé obrazovce. Příkazy zařízením neopouštějí vaši domácí síť.",
       "cta": {
         "label": "Stáhnout NEXUS",
         "href": "#downloads"
       }
     },
-    "smartScreenNote": "Windows a Mac mohou upozornit na „neznámého vývojáře“, protože zatím nemáme placený podpisový certifikát. Stahujte jen z tohoto webu."
+    "smartScreenNote": "Přímo stažené soubory pro Windows a macOS nemají digitální podpis. Ve Windows použijte Microsoft Store."
   },
   "faq": {
     "heading": "Důležité otázky, jasné odpovědi.",
@@ -252,7 +252,7 @@ export const cs = {
       ],
       [
         "Co přináší plán NEXUS+?",
-        "Základní ovládání chytré domácnosti — neomezený počet zařízení, místností, offline automatizace a lokální přehledy — je zdarma. NEXUS+ zahrnuje vše z Free, NEXUS AI pro scény a otázky běžným jazykem, 2 000 odpovědí měsíčně, pokročilá připojení pro přidávání zařízení z Home Assistant a jeden účet na každém zařízení, se zkušební dobou 3 dny u měsíčního nebo 7 dní u ročního plánu. Příkazy zařízením se stále provádějí lokálně. Role v domácnosti jsou součástí vašeho domova bez příplatku."
+        "2 000 odpovědí NEXUS AI měsíčně místo 30 denně. Zkušební doba zdarma — 3 dny u měsíčního, 7 dní u ročního plánu; zrušení ke konci období."
       ],
       [
         "Ke kterému účtu patří moje předplatné NEXUS+?",
@@ -276,11 +276,11 @@ export const cs = {
       ],
       [
         "Existuje verze pro iPhone?",
-        "V App Store aplikace není. Vlastní instalace na iPhone vyžaduje Mac a technické znalosti a zatím nebyla vyzkoušena."
+        "Aplikace pro Android ukazuje stejná zařízení doma. Aplikace pro iPhone v App Store není."
       ],
       [
-        "Potřebuji účet? Co když server nefunguje?",
-        "Ano, bezplatný e-mailový účet. Když náš server nefunguje, zařízení doma běží dál; pozastaví se jen synchronizace, Rodina a AI."
+        "Potřebuji účet?",
+        "Účet je potřeba, aby místnosti, zařízení a scény odpovídaly na každé obrazovce. Příkazy zařízením neopouštějí vaši domácí síť."
       ],
       [
         "Mohu zálohovat nastavení a přenést je na jiné zařízení?",
@@ -288,13 +288,13 @@ export const cs = {
       ],
       [
         "Proč mě Windows při spuštění instalátoru varuje?",
-        "Zatím nemáme placený podpisový certifikát, proto může Windows hlásit „neznámý vydavatel“. Stahujte jen z tohoto webu."
+        "Přímo stažené soubory pro Windows a macOS nemají digitální podpis. Ve Windows použijte Microsoft Store."
       ]
     ]
   },
   "about": {
     "title": "O NEXUS",
-    "lead": "Nezávislá chytrá domácnost s principem „nejdřív lokálně“, navržená pro rychlost, absolutní soukromí a skutečné vlastnictví hardwaru. Tím, že mluví přímo s vašimi zařízeními přes vaši domácí síť, NEXUS navždy odstraňuje závislost na cloudu.",
+    "lead": "Ovládejte chytrá zařízení z jedné aplikace. Příkazy jdou přímo do zařízení přes domácí síť. Zdarma pro Windows, macOS, Linux a Android.",
     "manifesto": {
       "heading": "Proč jsme vytvořili NEXUS",
       "text": "Mnoho chytrých výrobků bez internetu nefunguje, chce předplatné a posílá údaje o domácnosti na své servery. Rozsvítit světlo by internet vyžadovat nemělo. NEXUS jsme vytvořili, aby ovládání i údaje zůstaly u vás."
@@ -314,7 +314,7 @@ export const cs = {
       },
       {
         "title": "Otevřeně a poctivě",
-        "desc": "Základní správa chytré domácnosti je navždy zcela zdarma a bez omezení. NEXUS+ je plán NEXUS AI a pomáhá pokrýt toto využití cloudu."
+        "desc": "Zdarma · Neomezený počet zařízení a místností napříč všemi podporovanými lokálními protokoly · Home Assistant (LAN). NEXUS+ · 2 000 odpovědí NEXUS AI měsíčně místo 30 denně."
       }
     ],
     "architecture": {

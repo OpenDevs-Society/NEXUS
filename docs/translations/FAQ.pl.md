@@ -1,48 +1,39 @@
-# FAQ — Często zadawane pytania
+# Często zadawane pytania
 
-> **Język / Language:** Polski · [English](../FAQ.md) · [Türkçe](FAQ.tr.md) · [README (Polski)](README.pl.md)
+[English](../FAQ.md) · [Türkçe](FAQ.tr.md) · Polski
 
-## Czy NEXUS naprawdę jest darmowy?
+## Co obejmuje darmowy plan?
 
-Tak. Aplikacje i lokalne sterowanie urządzeniami są darmowe. Obsługiwane konektory bezpośrednie nie wymagają huba ani chmury producenta;
-integracje wymagające mostka (bridged integrations) mają własne wymagania.
+Możesz dodać dowolną liczbę urządzeń i pokoi, korzystać z lokalnego połączenia z Home Assistant i otrzymać 30 odpowiedzi NEXUS AI dziennie. NEXUS+ obejmuje 2000 odpowiedzi miesięcznie i obsługiwane integracje w chmurze.
 
-## Czy działa bez konta?
+## Do czego potrzebuję konta?
 
-Nie. Obecna aplikacja wymaga zalogowania (`src/app/auth.js` wymusza to poza trybem podglądu). Konto służy do
-synchronizacji w chmurze oraz funkcji Rodziny (Family). Polecenia dla obsługiwanych urządzeń nadal przechodzą bezpośrednio przez Twoją sieć LAN; wymóg posiadania konta nie
-kieruje tych poleceń przez chmurę producenta.
+Bezpłatne konto jest wymagane do logowania. Synchronizuje pokoje, urządzenia i sceny, a także pozwala zapraszać domowników i ustalać ich uprawnienia.
 
-## Które urządzenia działają?
+## Co działa bez internetu?
 
-Zobacz [COMPATIBILITY.md](../COMPATIBILITY.md) oraz [CONNECTORS.md](../CONNECTORS.md). Konektory są napisane na podstawie publicznej dokumentacji
-protokołów i objęte testami automatycznymi, ale większość z nich **nie została jeszcze zweryfikowana na prawdziwym sprzęcie**
-([HARDWARE-VERIFICATION.md](../HARDWARE-VERIFICATION.md)). Jeśli Twoje urządzenie działa lub nie działa, utwórz zgłoszenie urządzenia (device report).
+Po zalogowaniu możesz sterować zgodnymi urządzeniami w sieci domowej i uruchamiać lokalne sceny. Aby harmonogramy działały, pozostaw NEXUS w tle na komputerze lub na ekranie telefonu z Androidem. Synchronizacja, pogoda i odpowiedzi AI w chmurze wymagają internetu.
 
-## Moje urządzenie nie zostało znalezione.
+## Jak sprawdzić zgodność urządzenia?
 
-1. Telefon/komputer i urządzenie muszą znajdować się w tej samej sieci Wi-Fi (sieci gościnne i VPN-y często blokują wykrywanie).
-2. Wpisz adres IP urządzenia ręcznie na ekranie parowania.
-3. Niektóre marki (Tuya, Tapo, Kasa, Zigbee2MQTT i inne) działają wyłącznie w aplikacji desktopowej.
+Sprawdź [zgodność modeli](../COMPATIBILITY.md), [wymagania połączeń](../CONNECTORS.md) i [testy na sprzęcie](../HARDWARE-VERIFICATION.md). Niektóre modele wymagają włączenia dostępu lokalnego w aplikacji producenta.
 
-## Gdzie przechowywane są hasła i klucze moich urządzeń?
+## Co zrobić, jeśli aplikacja nie znajduje urządzenia?
 
-Wyłącznie na urządzeniu, na którym zostały wprowadzone. Nigdy nie są synchronizowane z chmurą ani dołączane do kopii zapasowych. W aplikacji
-desktopowej są szyfrowane za pomocą pęku kluczy systemu operacyjnego, na Androidzie za pomocą Android Keystore; w przeglądarce są przechowywane w postaci niezaszyfrowanej w pamięci lokalnej (local storage).
+Sprawdź, czy urządzenie jest włączone i podłączone do tej samej sieci co NEXUS. Przełącz się z sieci gościnnej na główną i ponów skanowanie. W razie potrzeby wybierz model z katalogu i wpisz jego adres.
 
-## Czy jakiekolwiek dane są gdzieś wysyłane?
+## Jakie dane są przesyłane?
 
-Logowanie korzysta z naszego projektu Supabase na potrzeby konta, synchronizacji w chmurze oraz funkcji Rodziny (Family). Raporty błędów są wyłączone, chyba że
-włączysz je w Ustawieniach. Polityka prywatności na stronie wymienia każdą usługę, która otrzymuje dane.
+Hasła i klucze urządzeń pozostają na urządzeniu, na którym je wpisano. Konto synchronizuje dane domu, w tym pokoje i sceny. Jeśli używasz AI w chmurze, do usługi trafia wiadomość oraz nazwy i stany potrzebnych urządzeń. Powiadomienia zewnętrzne trafiają do wybranych kanałów.
 
-## Czy mogę korzystać z aplikacji poza domem?
+## Jak uzyskać dostęp poza domem?
 
-Tak, z własnym VPN-em, takim jak WireGuard lub Tailscale: zobacz [REMOTE-ACCESS.md](../REMOTE-ACCESS.md).
+Połącz się z siecią domową przez VPN. Zobacz [instrukcję dostępu zdalnego](../REMOTE-ACCESS.md).
 
-## Jak zweryfikować pobrany plik?
+## Jak sprawdzić pobrany plik?
 
-Zobacz [VERIFY-DOWNLOAD.md](../VERIFY-DOWNLOAD.md).
+Skorzystaj z [instrukcji weryfikacji](../VERIFY-DOWNLOAD.md). W systemie Windows możesz też zainstalować NEXUS z Microsoft Store.
 
-## iPhone?
+## Czy jest wersja na iPhone’a?
 
-Nie ma wersji w App Store. Użyj aplikacji webowej (Dodaj do ekranu głównego / Add to Home Screen) lub zainstaluj przez sideloading za pomocą AltStore: [IOS-BUILD.md](../IOS-BUILD.md).
+Aplikacja mobilna jest dostępna na Androida. Nie ma wydania w App Store. Na komputerze Mac można [zbudować projekt iOS w Xcode](../IOS-BUILD.md).

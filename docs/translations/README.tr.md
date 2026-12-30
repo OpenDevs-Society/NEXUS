@@ -6,9 +6,7 @@
 
 # NEXUS — yerel öncelikli akıllı ev
 
-Cihazlarınızla **doğrudan kendi yerel ağınızda** konuşan tek uygulama — hub yok, üretici bulutu yok, abonelik yok (ücretsiz NEXUS hesabı gerekir). Windows · Linux · macOS · Android. iOS: imzalanmamış IPA'yı sideload ederek kurun veya kaynaktan derleyin.
-
-> **Proje kuralı: uygulama hiçbir şeyi varmış gibi göstermez.** Gerçek cihaz durumları, gerçekten çalışan otomasyonlar ve gerçeğe uygun enerji verileri. Henüz desteklenmeyen özellikler arayüzde açıkça belirtilir.
+Işıkları, prizleri, perdeleri ve klimayı **ev ağınız üzerinden tek ekrandan** yönetin. Windows, Linux, macOS veya Android uygulamasında ücretsiz hesabınızla oturum açın. Yerel kontrol ve Home Assistant bağlantısı ücretsizdir. Bazı cihazlarda köprü kullanmanız veya üreticinin uygulamasından yerel erişimi açmanız gerekir.
 
 ### Diğer diller
 
@@ -31,17 +29,17 @@ Cihazlarınızla **doğrudan kendi yerel ağınızda** konuşan tek uygulama —
 
 ## Neden NEXUS
 
-- **Yerel ağ öncelikli kontrol.** Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant ve Sonoff (DIY) yerel HTTP ile; TP-Link Kasa ve Yeelight yerel TCP ile; WiZ, LIFX ve Govee UDP ile; Wake-on-LAN. Keşfedilen cihazlar LAN üzerinden cihaz başına hesap bilgisi olmadan eşleşir; ONVIF gibi elle yapılandırılan bağlayıcılar Device Service URL'sini ve gerekiyorsa kimlik bilgilerini açıkça ister. Bağlayıcılar herkese açık protokol belgelerine göre yazılmış ve benzetilmiş cihazlarla test edilmiştir; **çoğu henüz gerçek donanımda doğrulanmadı** — [docs/COMPATIBILITY.md](../COMPATIBILITY.md) sayfasına bakın ve kendi cihazınızı doğrulamamıza yardım edin.
-- **Gerçek tepsi otomasyonlarına sahip masaüstü uygulaması.** Windows/Linux programı, yan menülü aynı arayüzü masaüstü kabuğunda çalıştırır; sistem tepsisinde kalır ve pencere kapalıyken de zamanlanmış ve gün batımı otomasyonlarını yürütür.
-- **Ücretsiz kullanım kotası olan yerleşik yapay zekâ asistanı.** Sohbet, cihaz komutlarını yerel olarak çalıştırır ("salondaki ışıkları kapat", "klimayı 22 dereceye ayarla"); bulut yedeği günlük ücretsiz kredi kotasıyla birden fazla sağlayıcıyı sırayla kullanır (Cloudflare → Groq → Gemini → OpenRouter). Sesli giriş/çıkış API anahtarı veya sunucu gerektirmez: konuşma tanıma ve her dil için konuşma sentezi (68 arayüz dilinin tamamında, tam yerel ayar ve ses eşleşmesiyle; yanlış dilde konuşma olmadan) cihazın kendi seslerini kullanır ([docs/VOICE.md](../VOICE.md)).
-- **Mimariden gelen gizlilik.** Cihaz komutları ağınızdan çıkmaz. Bulut eşitleme isteğe bağlıdır ve yalnızca profil/ayarları saklar — cihaz kimlik bilgilerini asla saklamaz. Bu bilgiler cihazda kalır ve işletim sistemi anahtarlığı / Android Keystore ile şifrelenir.
+- **Yerel kontrol.** Farklı markaların uyumlu cihazlarını doğrudan veya Home Assistant üzerinden bağlayın. Modeliniz için [özelliklere ve test sonuçlarına](../COMPATIBILITY.md) bakabilirsiniz.
+- **Masaüstü zamanlamaları.** Pencere kapalıyken de zamanlamaların ve gün batımı kurallarının çalışması için NEXUS’u sistem tepsisinde açık bırakın.
+- **NEXUS AI.** “Salon ışıklarını kapat” veya “Klimayı 22 dereceye ayarla” gibi komutlar yerel ağınızda çalışır. Bulut tabanlı AI için ücretsiz planda günde 30, NEXUS+ ile ayda 2.000 yanıt alabilirsiniz. [Ses desteği](../VOICE.md) cihazınıza göre değişir.
+- **Hesap ve gizlilik.** Odalar, cihazlar ve sahneler hesabınızla eşitlenir. Cihaz parolaları onları girdiğiniz cihazda kalır. Bulut tabanlı AI hizmeti kullandığınızda mesajınız ve ilgili cihaz bilgileri bu hizmete iletilir.
 - **Otomasyonlar:** zaman, cihaz durumu, hava durumu, sensör, güvenlik modu ve eve geliş/evden ayrılma (telefon, uygulama açıkken) tetikleyicileri.
 - **İndirme dosyanızı doğrulayın:** SHA-256 veya derleme kanıtı ile [docs/VERIFY-DOWNLOAD.md](../VERIFY-DOWNLOAD.md). Sorular: [SSS](FAQ.tr.md) ([English FAQ](../FAQ.md)).
 - **Küresel arayüz.** Uygulama ve tanıtım sitesi 68 dili hazır olarak destekler. Dil eklemek veya çeviriye katkıda bulunmak için [docs/TRANSLATING.md](../TRANSLATING.md) sayfasına bakın.
 
 ## Masaüstü
 
-Masaüstü programı, pencere içine sarılmış bir web sayfasından ibaret değildir — geniş ekrana özel düzeni, yan gezinme menüsü, sistem tepsisi ve arka planda çalışan otomasyon işçisi vardır:
+Masaüstü uygulamasında geniş ekran düzeni ve yan gezinme menüsü bulunur. NEXUS sistem tepsisinde açık kaldığı sürece otomasyonlar arka planda çalışır.
 
 <p align="center">
   <img src="../../docs/store/screenshots/tr/04-room-scenes.png" width="640" alt="Masaüstünde oda sahneleri"/>
@@ -51,11 +49,11 @@ Masaüstü programı, pencere içine sarılmış bir web sayfasından ibaret de�
 
 | Platform | Kurulum |
 | --- | --- |
-| Windows x64 + arm64 | [Doğrudan yükleyici](https://github.com/Enard52/nexus-releases/releases/latest) (otomatik güncelleme yerleşik; imzasız olduğu için SmartScreen uyarısı çıkabilir) |
+| Windows x64 + arm64 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9nkf7sww5rsn) · [imzasız kurulum dosyası](https://github.com/Enard52/nexus-releases/releases/latest) |
 | Linux x64 + ARM64 (Raspberry Pi) | Aynı sürümler sayfasında AppImage + deb + rpm (`NEXUS-linux*`, `NEXUS-linux-arm64*`) |
 | Android | Aynı sürümler sayfasında imzalı APK |
-| macOS | Aynı sürümler sayfasında `.dmg` / `.zip` |
-| iOS | Ücretsiz Apple ID ile sideload edilebilen imzasız `.ipa` (AltStore / Sideloadly; hazır olduğunda sürüme eklenir) veya kaynaktan derleme — [docs/BUILD-ALL-PLATFORMS.md](../BUILD-ALL-PLATFORMS.md). iOS'ta anlık bildirim yoktur; bunun için ücretli Apple hesabı gerekir. |
+| macOS | [İmzasız .dmg ve .zip](https://github.com/Enard52/nexus-releases/releases/latest) |
+| iOS | [Xcode ile derleme](../IOS-BUILD.md). İmzasız IPA dosyasını kendi hesabınızla imzalamanız gerekir. Anlık bildirim desteklenmez. |
 | Web | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — tanıtım sitesi, hesap, indirme ve faturalandırma |
 
 ## Mimari (tek kaynak, üç kabuk)

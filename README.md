@@ -4,12 +4,7 @@
 
 # NEXUS — local-first smart home
 
-One app that talks to your devices **directly on your local network** — no hub, no
-vendor cloud, no subscription required (a free NEXUS account is). Windows · Linux · macOS · Android. iOS: sideload the unsigned IPA or build from source.
-
-> **House rule: the app never pretends.** Real device states, automations that
-> actually run, honest energy numbers. Anything not supported yet is clearly
-> labelled in the UI.
+Control lights, plugs, blinds and climate from **one dashboard on your home network**. Install NEXUS on Windows, Linux, macOS or Android and sign in with a free account. Local control and Home Assistant connections are included. Some devices need a bridge or local access enabled in the manufacturer’s app.
 
 ### Other languages
 
@@ -33,26 +28,10 @@ vendor cloud, no subscription required (a free NEXUS account is). Windows · Lin
 
 ## Why NEXUS
 
-- **Local-first control.** Shelly, Tasmota, WLED, ESPHome, Philips Hue, Home Assistant
-  and Sonoff (DIY) over local HTTP; TP-Link Kasa and Yeelight over local TCP;
-  WiZ, LIFX and Govee over UDP; Wake-on-LAN. Discovered devices pair over LAN without per-device
-  account details; manual connectors such as ONVIF explicitly ask for a Device Service URL and any
-  required credentials. Connectors are written from public protocol documentation and tested against
-  simulated devices; **most are not yet verified on
-  real hardware** — see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and help us verify yours.
-- **Desktop with real tray automations.** The Windows/Linux program runs the same
-  UI in a desktop shell with a sidebar, sits in the system tray, and keeps
-  schedules and sunset triggers running even with the window closed.
-- **Built-in AI assistant, free tier included.** Chat runs device commands locally
-  ("turn off the living room lights", "set the AC to 22"); cloud fallback uses a
-  multi-provider chain (Cloudflare → Groq → Gemini → OpenRouter) with a free
-  daily credit quota. Voice in/out needs no API key or server: speech recognition
-  and per-language speech synthesis (all 68 UI languages, exact locale + voice
-  matching, never the wrong language) from the device's own voices
-  (see [docs/VOICE.md](docs/VOICE.md)).
-- **Privacy by architecture.** Device commands never leave your network. Cloud
-  sync is optional and stores only profile/settings — never device credentials,
-  which stay on the device (encrypted with the OS keychain / Android Keystore).
+- **Local control.** Connect compatible devices from multiple brands directly or through Home Assistant. Check [supported features and test coverage](docs/COMPATIBILITY.md) for your model.
+- **Desktop schedules.** Keep NEXUS running in the system tray to run schedules and sunset triggers with the window closed.
+- **NEXUS AI.** Try “turn off the living room lights” or “set the heat to 22 degrees”. Local commands run on your network. Cloud AI includes 30 replies per day for free or 2,000 per month with NEXUS+. [Voice support](docs/VOICE.md) depends on your device.
+- **Account and privacy.** Rooms, devices and scenes sync across your screens. Device passwords stay on the device where you entered them. Cloud AI receives your message and relevant device context.
 - **Automations** on time, device state, weather, sensors, security mode and arriving/leaving home (phone, app open).
 - **Verify your download** with SHA-256 or build provenance: [docs/VERIFY-DOWNLOAD.md](docs/VERIFY-DOWNLOAD.md). Questions: [docs/FAQ.md](docs/FAQ.md).
 - **Global UI.** 68 languages supported out of the box across both the app and the marketing website.
@@ -60,8 +39,7 @@ vendor cloud, no subscription required (a free NEXUS account is). Windows · Lin
 
 ## Desktop
 
-The desktop program is not a wrapped web page — it gets a dedicated wide layout
-with a navigation sidebar, tray mode and background automation worker:
+The desktop layout includes a navigation sidebar, tray mode and background automations.
 
 <p align="center">
   <img src="docs/store/screenshots/en/04-room-scenes.png" width="640" alt="Room scenes on desktop"/>
@@ -71,11 +49,11 @@ with a navigation sidebar, tray mode and background automation worker:
 
 | Platform                         | Install                                                                                                                                                                                                                                                                           |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows x64 + arm64              | [Direct installer](https://github.com/Enard52/nexus-releases/releases/latest) (auto-update built in; unsigned, so SmartScreen may warn)                                                                                                                                           |
+| Windows x64 + arm64 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9nkf7sww5rsn) · [unsigned installer](https://github.com/Enard52/nexus-releases/releases/latest) |
 | Linux x64 + ARM64 (Raspberry Pi) | AppImage + deb + rpm from the same releases page (`NEXUS-linux*`, `NEXUS-linux-arm64*`)                                                                                                                                                                                           |
 | Android                          | Signed APK from the same releases page                                                                                                                                                                                                                                            |
-| macOS                            | .dmg / .zip from the same releases page                                                                                                                                                                                                                                           |
-| iOS                              | Unsigned `.ipa` for sideloading with a free Apple ID (AltStore / Sideloadly), attached to a release when built; or build from source — see [docs/BUILD-ALL-PLATFORMS.md](docs/BUILD-ALL-PLATFORMS.md). Push notifications need a paid Apple account and are not available on iOS. |
+| macOS | [Unsigned .dmg and .zip](https://github.com/Enard52/nexus-releases/releases/latest) |
+| iOS | [Build with Xcode](docs/IOS-BUILD.md). An unsigned IPA requires your own signature. Push notifications are unavailable. |
 | Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — marketing site, account, downloads & billing                                                                                                                                                                     |
 
 ## Architecture (single source, three shells)
