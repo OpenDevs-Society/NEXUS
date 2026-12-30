@@ -1,12 +1,11 @@
 name: macOS universal paket doğrulaması
 
-# macos-latest kapasitesi dolduğunda aynı etiket için bağımsız bir derleme.
-# Yalnızca Actions çıktısı üretir, sürüm dosyalarına yazma yetkisi yoktur.
+# Yayımlanan dosyaları bağımsız bir macOS makinesinde, uygulamayı çalıştırmadan doğrular.
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Derlenecek NEXUS etiketi (vX.Y.Z)"
+        description: "Yayımlanmış NEXUS etiketi (vX.Y.Z)"
         type: string
         required: true
 
@@ -22,50 +21,21 @@ jobs:
     steps:
       - name: Etiketi kontrol et
         run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
-      - uses: actions/checkout@v7
-        with:
-          ref: refs/tags/${{ inputs.tag }}
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: desktop/package-lock.json
-      - name: Kaynak sürümünü ve paket içeriğini doğrula
-        env:
-          NEXUS_SUPABASE_URL: ${{ vars.NEXUS_SUPABASE_URL }}
-          NEXUS_SUPABASE_ANON_KEY: ${{ vars.NEXUS_SUPABASE_ANON_KEY }}
+      - name: Yayımlanan dosyaları indir
         run: |
-          test "v$(node -p 'require("./desktop/package.json").version')" = "$TAG"
-          test -n "$NEXUS_SUPABASE_URL" && test -n "$NEXUS_SUPABASE_ANON_KEY" || exit 1
-          node scripts/ensure-cloud-config.mjs
-          cd desktop
-          npm ci
-          node scripts/prepare-app.cjs
-          node ../scripts/verify-desktop-payload.mjs
-      - name: DMG ve ZIP oluştur
-        working-directory: desktop
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          base="https://github.com/Enard52/nexus-releases/releases/download/$TAG"
+          for file in NEXUS-mac.dmg NEXUS-mac.zip SHA256SUMS-macOS.txt latest-mac.yml; do
+            curl -fsSL --retry 3 --output "$file" "$base/$file"
+          done
+      - name: Özetleri ve sürüm numarasını doğrula
         run: |
-          node scripts/configure-mac-sign.cjs
-          npx electron-builder --mac --publish never
-          cd dist
-          test -s latest-mac.yml
           grep -Fqx "version: ${TAG#v}" latest-mac.yml
-          test -s NEXUS-mac.dmg.blockmap && test -s NEXUS-mac.zip.blockmap || exit 1
+          shasum -a 256 NEXUS-mac.dmg NEXUS-mac.zip > actual.txt
+          diff -u SHA256SUMS-macOS.txt actual.txt
+      - name: Disk imajını ve iki işlemci mimarisini doğrula
+        run: |
           hdiutil verify NEXUS-mac.dmg
           unzip -tq NEXUS-mac.zip
-          lipo -verify_arch x86_64 arm64 mac-universal/NEXUS.app/Contents/MacOS/NEXUS
-          shasum -a 256 NEXUS-mac.dmg NEXUS-mac.zip > SHA256SUMS-macOS.txt
-      - uses: actions/upload-artifact@v7
-        with:
-          name: nexus-macos-universal
-          retention-days: 7
-          if-no-files-found: error
-          path: |
-            desktop/dist/NEXUS-mac.dmg
-            desktop/dist/NEXUS-mac.zip
-            desktop/dist/NEXUS-mac.*.blockmap
-            desktop/dist/latest-mac.yml
-            desktop/dist/SHA256SUMS-macOS.txt
+          unzip -q NEXUS-mac.zip NEXUS.app/Contents/MacOS/NEXUS NEXUS.app/Contents/Info.plist
+          lipo NEXUS.app/Contents/MacOS/NEXUS -verify_arch x86_64 arm64
+          test "$(plutil -extract CFBundleShortVersionString raw NEXUS.app/Contents/Info.plist)" = "${TAG#v}"
