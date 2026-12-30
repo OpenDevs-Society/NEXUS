@@ -2918,7 +2918,7 @@ function renderFooter(c) {
         <a class="logo" href="${c.canonical}">${brand.logoSvg}<span>NEXUS</span></a>
         <p>${esc(c.footer.tagline)}</p>
         <div class="ft-trust-row">
-          <span class="ft-trust-pill"><span class="ft-status-dot"></span>NEXUS v${esc(APP_VERSION)}</span>
+          <span class="ft-trust-pill"><span class="ft-status-dot"></span>NEXUS <span data-nexus-ver>${esc(APP_VERSION)}</span></span>
           <a class="ft-trust-pill" href="${esc(c.canonical)}privacy">${icon('shield')}${esc(c.footer.legalLinks[0][0])}</a>
         </div>
       </div>
