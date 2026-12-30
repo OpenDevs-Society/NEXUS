@@ -1,6 +1,6 @@
 # Store listing
 
-Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.79. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
+Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.80. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
@@ -45,6 +45,9 @@ Microsoft Store. All local device control works without it.
 | `05-leaving-home.png` | See what is still on before you leave               | Çıkmadan önce neyin açık kaldığını görün           |
 | `06-add-device.png`   | Connect your own Home Assistant server              | Kendi Home Assistant sunucunuzu bağlayın           |
 | `07-home-dark.png`    | Dark theme                                          | Koyu tema                                          |
+| `08-smart.png`        | Smart apps, shortcuts and automations               | Akıllı uygulamalar, kısayollar ve otomasyonlar      |
+| `09-lighting.png`     | Manage lighting by room                            | Aydınlatmayı odaya göre yönetin                    |
+| `10-settings.png`     | Personalize NEXUS in Settings                       | Ayarlardan NEXUS’u kişiselleştirin                 |
 
 ---
 
@@ -126,7 +129,7 @@ esphome
 • Compact favorites leave more room for device controls on the home screen.
 • Devices keep their rooms, even when two lights have the same name.
 • The home summary distinguishes disconnected devices from devices that are off.
-• Smart tabs and suggested apps are easier to read on narrow screens and in dark mode.
+• The Smart screen gives tabs more space, highlights the selected tab and makes the Create card easier to read.
 ```
 
 ---
@@ -209,5 +212,5 @@ esphome
 • Favoriler daha az yer kaplıyor. Ana ekranda cihaz kontrollerine daha kolay ulaşabilirsiniz.
 • Aynı adlı lambalar kendi odalarında ayrı ayrı görünüyor.
 • Ev özeti, bağlantısı kesilen cihazlarla kapalı cihazları ayırt ediyor.
-• Akıllı ekranındaki sekmeler ve öneriler dar ekranlarda ve koyu temada daha rahat okunuyor.
+• Akıllı ekranında sekmeler daha geniş, seçili sekme daha belirgin. Oluştur kartındaki açıklamayı okumak da kolaylaştı.
 ```

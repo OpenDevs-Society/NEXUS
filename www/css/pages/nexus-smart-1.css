@@ -44,8 +44,11 @@
           flex: 0 0 auto;
           white-space: nowrap;
           min-height: 44px;
-          padding-inline: clamp(4px, 1.25vw, 10px);
-          font-size: clamp(11px, 3vw, 14px) !important;
+          padding-inline: clamp(6px, 2.3vw, 14px);
+          font-size: clamp(11px, 3.2vw, 14px) !important;
+        }
+        nav[data-purpose="tabs"] > #btn-tab-clickrun {
+          padding-inline: clamp(9px, 3.3vw, 20px);
         }
       }
 

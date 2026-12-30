@@ -73,6 +73,9 @@ const SHOTS = [
   ["05-leaving-home", () => "nexus-leave-home-summary.html"],
   ["06-add-device", () => "nexus-pair.html"],
   ["07-home-dark", () => "nexus-home.html", { dark: true }],
+  ["08-smart", () => "nexus-smart.html"],
+  ["09-lighting", () => "nexus-lighting-master.html"],
+  ["10-settings", () => "nexus-settings.html", { dark: true }],
 ];
 
 // Local design review without Docker. Only this explicit mode intercepts the

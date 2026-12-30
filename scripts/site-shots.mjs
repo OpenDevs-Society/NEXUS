@@ -138,6 +138,10 @@ const browser = await chromium.launch();
 // Ortak: sayfayı aç, hata/boş durum var mı diye metnine bak, sonra yakala.
 async function shoot(context, p, outDir, tag) {
   const pg = await context.newPage();
+  // End the preview between sections, clear of the phone's rounded corners.
+  if (["energy", "lighting", "scenes"].includes(p.name)) {
+    await pg.setViewportSize({ width: 375, height: 812 });
+  }
   const errors = [];
   pg.on("pageerror", (e) => errors.push(e.message));
   await pg.route("**/*", (route) => new URL(route.request().url()).origin === `http://127.0.0.1:${PORT}`
@@ -146,7 +150,8 @@ async function shoot(context, p, outDir, tag) {
     await pg.addInitScript((protocol) => {
       const key = "shots@nexus.local_nexusPairedDevices";
       const list = JSON.parse(localStorage.getItem(key) || "[]");
-      localStorage.setItem(key, JSON.stringify(list.map((d) => ({ ...d, protocol }))));
+      // Use three devices so both the Start and Last run rows fit in the shot.
+      localStorage.setItem(key, JSON.stringify(list.slice(0, 3).map((d) => ({ ...d, protocol }))));
     }, p.protocol);
     // Örnek adreslere gerçek istek çıkmasın.
     await pg.route(/^https?:\/\/192\.168\./, (route) => route.abort());
@@ -183,6 +188,11 @@ async function shoot(context, p, outDir, tag) {
       if (label) label.style.setProperty("display", "none", "important");
     }
   });
+  if (p.name === "scenes") {
+    const rows = await pg.locator(".nx-scene-meta__row").evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect().bottom <= innerHeight - 32));
+    if (rows.length !== 2 || !rows.every(Boolean)) throw new Error(tag + ": scene details clipped");
+  }
   const body = (await pg.evaluate(() => document.body.innerText)).toLowerCase();
   if (body.trim().length < 20) {
     console.error(`✗ ${tag} ${p.name}: boş sayfa yakalandı (metin < 20 karakter) — ${p.path}`);
