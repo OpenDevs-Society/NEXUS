@@ -266,13 +266,15 @@
       return false;
     }
     try {
-      var pairs = JSON.parse(fingerprint);
+      var values = JSON.parse(fingerprint);
       var keys = markerKeys();
-      if (!Array.isArray(pairs) || pairs.length !== keys.length) throw new Error("marker image");
-      pairs.forEach(function (pair, index) {
-        if (!Array.isArray(pair) || pair.length !== 2 || pair[0] !== keys[index]) throw new Error("marker image");
-        if (pair[1] === null) localStorage.removeItem(keys[index]);
-        else localStorage.setItem(keys[index], pair[1]);
+      if (!Array.isArray(values) || values.length !== keys.length ||
+        values.some(function (value) { return value !== null && typeof value !== "string"; })) {
+        throw new Error("marker image");
+      }
+      keys.forEach(function (key, index) {
+        if (values[index] === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, values[index]);
       });
       mfaPendingMemory = !!pending;
       return true;
@@ -828,7 +830,7 @@
   function mfaMarkerFingerprint() {
     var keys = markerKeys();
     try {
-      return JSON.stringify(keys.map(function (key) { return [key, localStorage.getItem(key)]; }));
+      return JSON.stringify(keys.map(function (key) { return localStorage.getItem(key); }));
     } catch (e) {
       return null;
     }
@@ -872,11 +874,11 @@
       mfaDiscoveryRegistryFingerprint() !== operation.discoveryRegistry) return null;
     var before = JSON.parse(operation.mfaMarkers || "null");
     var after = JSON.parse(mfaMarkerFingerprint() || "null");
-    if (!Array.isArray(before) || !Array.isArray(after) || before.length !== after.length) return null;
-    for (var i = 0; i < before.length; i++) {
-      var name = before[i][0];
-      var expected = name === key ? expectedValue : before[i][1];
-      if (after[i][0] !== name || after[i][1] !== expected) return null;
+    var keys = markerKeys();
+    if (!Array.isArray(before) || !Array.isArray(after) || before.length !== keys.length ||
+      after.length !== keys.length || keys.indexOf(key) < 0) return null;
+    for (var i = 0; i < keys.length; i++) {
+      if (after[i] !== (keys[i] === key ? expectedValue : before[i])) return null;
     }
     return captureMfaOperation(current, operation.discovery);
   }

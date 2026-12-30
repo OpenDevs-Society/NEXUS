@@ -330,8 +330,8 @@ Geri alma işlemi diskteki değerleri aynen korur. Hesap anahtarları, owner-sch
 | `supabase/functions/delete-account/logic.ts`                     | `19ddf2eb678019b411990d38ee962f401c562a840d0de2d8c8338593246f943f` |
 | `supabase/functions/delete-account/index.ts`                     | `59f4ff15bca17f3e2d390abd391dc1e85776cb97a10ddf2bc06e0ac5270e161a` |
 | `src/app/app-version.js`                                         | `d7ef72c0a18e568aeec8b086253a7d5e7d8e83b79ce385015bec817217ccefd4` |
-| `src/app/cloud-sync.js`                                          | `d4d3a2e92395dd9dbdbc5354fb6c38b492464bf6d5525042502a9762ad3453c4` |
-| `www/cloud-sync.js`                                              | `d4d3a2e92395dd9dbdbc5354fb6c38b492464bf6d5525042502a9762ad3453c4` |
+| `src/app/cloud-sync.js`                                          | `183787441e8b4ed2f29ff7bb2c92dd8d3314c17c25c2e680c6b55687c268d247` |
+| `www/cloud-sync.js`                                              | `183787441e8b4ed2f29ff7bb2c92dd8d3314c17c25c2e680c6b55687c268d247` |
 
 ## Release runbook (B-DEFERRED)
 
