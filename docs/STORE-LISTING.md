@@ -1,6 +1,6 @@
 # Store listing
 
-Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.80. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
+Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.81. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 

@@ -319,6 +319,8 @@ unwired projector signature/guard/limits forwarding ve synchronized mirror'lard�
 tracked hash'ler reviewed A1 delta dışındaki live behavior değişimini makinece kontrol eder.
 Gitignored native mirror'lar CI baseline'ına değil, local five-mirror hash/no-live-call audit'e
 tabidir. Future approved changes require manifest and baseline review; hash mismatch fails closed.
+Reviewed 1.0.81 delta: Dar ekranlarda uzun sekme çevirileri için boşluk ayarlandı. Burada sadece uygulama sürümü değişti.
+
 Reviewed 1.0.80 delta: Akıllı ekranının stilleri ve site görselleri güncellendi. Bu tablodaki değişiklik yalnızca uygulama sürümüdür.
 
 Reviewed 1.0.79 delta: Sürüm numarası ve oturum verilerinin yerel saklama biçimi güncellendi.
@@ -331,7 +333,7 @@ Geri alma işlemi diskteki değerleri aynen korur. Hesap anahtarları, owner-sch
 | `supabase/migrations/20261229_nexus_user_state_v2_namespace.sql` | `0bbad5589011c50f718f553bd7eca497af59dedc107df414d197644ff6d54d70` |
 | `supabase/functions/delete-account/logic.ts`                     | `19ddf2eb678019b411990d38ee962f401c562a840d0de2d8c8338593246f943f` |
 | `supabase/functions/delete-account/index.ts`                     | `59f4ff15bca17f3e2d390abd391dc1e85776cb97a10ddf2bc06e0ac5270e161a` |
-| `src/app/app-version.js`                                         | `cd1903814a82fd7ae5ba86e8cb0f2e8843e4765d7ce5f726e7f6b527a9a670c8` |
+| `src/app/app-version.js`                                         | `aed4300abfc5060e6ae4c50a09db802a2d1fad66bbeb538d8170c68cb2e739a9` |
 | `src/app/cloud-sync.js`                                          | `183787441e8b4ed2f29ff7bb2c92dd8d3314c17c25c2e680c6b55687c268d247` |
 | `www/cloud-sync.js`                                              | `183787441e8b4ed2f29ff7bb2c92dd8d3314c17c25c2e680c6b55687c268d247` |
 

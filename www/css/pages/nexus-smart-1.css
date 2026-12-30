@@ -51,6 +51,15 @@
           padding-inline: clamp(9px, 3.3vw, 20px);
         }
       }
+      /* Reserve room for longer translations at the smallest phone widths. */
+      @media (max-width: 359px) {
+        html:not(:lang(tr)):not(:lang(en)) nav[data-purpose="tabs"] > button {
+          padding-inline: 4px;
+        }
+        html:not(:lang(tr)):not(:lang(en)) nav[data-purpose="tabs"] > #btn-tab-clickrun {
+          padding-inline: 6px;
+        }
+      }
 
 @media (max-width: 599px) {
   #smart-recommendations-container > a { padding: 12px; gap: 14px; border-radius: var(--nx-radius); }
