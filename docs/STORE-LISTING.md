@@ -94,7 +94,7 @@ A free account includes unlimited local devices and 30 NEXUS AI replies per day.
 
 ```
 Direct control of your devices over your local network
-No NEXUS hub to buy and no device limit
+Unlimited devices and rooms with a free account
 Shelly, Hue, Tasmota, WLED, ESPHome, Home Assistant and more
 Rooms and one-tap room scenes
 Schedules and sensor-triggered automations
@@ -102,7 +102,7 @@ Light brightness, colour and tone controls
 Climate, curtain, lock, media and vacuum controls on supported devices
 Power readings with CSV and JSON export
 Device passwords and tokens stored encrypted on your PC
-NEXUS AI assistant with free daily credits (needs internet)
+30 free NEXUS AI replies per day with an internet connection
 Light and dark themes
 Runs in the system tray with Windows notifications
 ```
@@ -169,14 +169,14 @@ HESAP VE GİZLİLİK
 Uygulamayı kullanmak için ücretsiz bir NEXUS hesabı gerekir. Cihaz şifreleri ve anahtarları bilgisayarınızda Windows veri korumasıyla şifreli saklanır ve yüklenmez. Hesabınızda nelerin tutulduğunu gizlilik politikasında görebilirsiniz.
 
 ÜCRETSİZ VE ÜCRETLİ
-Ücretsiz hesapla sınırsız cihaz yönetebilir ve günde 30 NEXUS AI yanıtı alabilirsiniz. Bulut tabanlı AI ve hesap eşitleme için internet gerekir. NEXUS AI yanıtlarını üretken yapay zekâ yazar; herhangi bir yanıtı uygulamanın içinden bildirebilirsiniz. İsteğe bağlı NEXUS+ aboneliği ayda 2.000 yanıt ve desteklenen bulut bağlantılarını içerir. Abonelik web sitemizde üçüncü taraf bir ödeme sağlayıcısı üzerinden satın alınır. Microsoft Store bu ödemeyi işlemez. Güncel fiyatlar web sitesindedir.
+Ücretsiz hesapla sınırsız cihaz yönetebilir ve günde 30 NEXUS AI yanıtı alabilirsiniz. Bulut tabanlı AI ve hesap eşitleme için internet gerekir. NEXUS AI yanıtlarını üretken yapay zekâ oluşturur. Sorunlu yanıtları uygulama içinden bildirebilirsiniz. İsteğe bağlı NEXUS+ aboneliği ayda 2.000 yanıt ve desteklenen bulut bağlantılarını içerir. Abonelik web sitemizde üçüncü taraf bir ödeme sağlayıcısı üzerinden satın alınır. Microsoft Store bu ödemeyi işlemez. Güncel fiyatlar web sitesindedir.
 ```
 
 ### Ürün özellikleri (en fazla 20 madde, her biri 200 karakter)
 
 ```
 Cihazlarınızın yerel ağ üzerinden doğrudan kontrolü
-Satın alınacak NEXUS köprüsü ve cihaz sınırı yok
+Ücretsiz hesapla sınırsız cihaz ve oda
 Shelly, Hue, Tasmota, WLED, ESPHome, Home Assistant ve daha fazlası
 Odalar ve tek dokunuşla oda sahneleri
 Zamanlı ve sensör tetiklemeli otomasyonlar
@@ -184,7 +184,7 @@ Işık parlaklığı, renk ve ton ayarı
 Destekleyen cihazlarda klima, perde, kilit, medya ve süpürge kontrolü
 CSV ve JSON dışa aktarımlı güç ölçümleri
 Cihaz şifreleri bilgisayarınızda şifreli saklanır
-Günlük ücretsiz kredili NEXUS AI asistanı (internet ister)
+İnternet bağlantısıyla günde 30 ücretsiz NEXUS AI yanıtı
 Açık ve koyu tema
 Sistem tepsisinde çalışır, Windows bildirimi gönderir
 ```

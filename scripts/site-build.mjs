@@ -2918,8 +2918,8 @@ function renderFooter(c) {
         <a class="logo" href="${c.canonical}">${brand.logoSvg}<span>NEXUS</span></a>
         <p>${esc(c.footer.tagline)}</p>
         <div class="ft-trust-row">
-          <span class="ft-trust-pill"><span class="ft-status-dot"></span>${c.lang === 'tr' ? '%100 Yerel Kontrol' : tx('100% Local Control')}</span>
-          <span class="ft-trust-pill">${icon('shield')}${c.lang === 'tr' ? 'Sıfır Bulut Bağımlılığı' : tx('Zero Cloud Dependency')}</span>
+          <span class="ft-trust-pill"><span class="ft-status-dot"></span>NEXUS v${esc(APP_VERSION)}</span>
+          <a class="ft-trust-pill" href="${esc(c.canonical)}privacy">${icon('shield')}${esc(c.footer.legalLinks[0][0])}</a>
         </div>
       </div>
       <div class="ft-links-group">
@@ -2975,9 +2975,6 @@ function renderContactModal(c) {
         <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/></svg>
         <span>${isTr ? 'Mesajı Gönder' : tx('Send Message')}</span>
       </button>
-      <p class="nx-contact-security-note">
-        ${icon('lock')} ${isTr ? 'Talebiniz geliştirici ekibimize doğrudan iletilir. En geç 24 saat içinde dönüş yapılır.' : tx('Your message is sent directly to developers. Replies within 24h.')}
-      </p>
     </form>
     <div id="nxContactSuccess" class="nx-form-success nx-site-hidden">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
