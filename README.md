@@ -22,7 +22,14 @@ vendor cloud, no subscription required (a free NEXUS account is). Windows · Lin
   <img src="docs/store/screenshots/en/05-leaving-home.png" width="420" alt="Leaving home summary: what is still on"/>
   <img src="docs/store/screenshots/en/07-home-dark.png" width="420" alt="Home screen, dark theme"/>
 </p>
-<p align="center"><sub>Real app screens, connected to an official Home Assistant server running its built-in demo devices.</sub></p>
+<p align="center"><sub>NEXUS desktop screens captured with simulated device data.</sub></p>
+
+<p align="center">
+  <img src="www/public/images/shots/en/home.png" width="200" alt="Mobile dashboard"/>
+  <img src="www/public/images/shots/en/smart.png" width="200" alt="Smart apps"/>
+  <img src="www/public/images/shots/en/lighting.png" width="200" alt="Lighting controls"/>
+  <img src="www/public/images/shots/en/dark/scenes.png" width="200" alt="Movie mode in dark theme"/>
+</p>
 
 ## Why NEXUS
 
@@ -57,7 +64,7 @@ The desktop program is not a wrapped web page — it gets a dedicated wide layou
 with a navigation sidebar, tray mode and background automation worker:
 
 <p align="center">
-  <img src="www/public/images/shots/desktop/home.png" width="640" alt="Desktop dashboard"/>
+  <img src="docs/store/screenshots/en/04-room-scenes.png" width="640" alt="Room scenes on desktop"/>
 </p>
 
 ## Screens & app

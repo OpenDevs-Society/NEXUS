@@ -626,11 +626,13 @@ function bindHomeLive() {
     });
     const refresh = () => {
         if (document.hidden) return;
-        (NX.readDevices() || []).forEach((d, i) => {
+        forEachHomeDevice((d, i) => {
             if (NX.isLan(d) && d.protocol !== 'wol') NX.refreshFromDevice(i);
         });
     };
     refresh();
+    window.addEventListener('offline', renderDevices);
+    window.addEventListener('online', () => { renderDevices(); refresh(); });
     document.addEventListener('visibilitychange', refresh);
 }
 document.addEventListener('nexusDataReady', bindHomeLive);
@@ -683,10 +685,10 @@ function getLocalDevices() {
     if (Array.isArray(paired)) {
         paired.forEach((d, i) => {
             if (!d || !d.name || !d.host) return; // bağlanmamış cihaz hiçbir listede eklenmiş görünmez
-            if (list.some(x => x.name === d.name)) return; // aynı cihazı iki kaynakta sayılmasın
+            if (list.some(x => x.name === d.name && !x.linked)) return; // aynı cihazı iki kaynakta sayılmasın
             // Ağ yokken ya da cihaza ulaşılamadığı bilindiğinde "Bağlı" yazmak yanlış olur.
             const reachable = window.NX && window.NX.LAN_ONLINE && window.NX.LAN_ONLINE[i] === false ? 'Ulaşılamıyor' : (typeof navigator !== 'undefined' && navigator.onLine === false ? 'Çevrimdışı' : 'Bağlı');
-            list.push({ id: 'paired-' + i, name: d.name, state: d.host ? reachable : 'Eşleşme bekleniyor', type: d.icon === 'lightbulb' ? 'light' : '', img: d.img || '', linked: !!d.host });
+            list.push({ id: 'paired-' + i, name: d.name, ...(d.room ? { room: d.room } : {}), state: reachable, type: d.icon === 'lightbulb' ? 'light' : '', img: d.img || '', linked: true });
         });
     }
     return list;
@@ -695,15 +697,34 @@ function getLocalDevices() {
 window.getNexusLocalDevices = getLocalDevices;
 
 window.renameNexusDevice = function(id, newName) {
-    let paired = getLocalDevices();
-    let index = paired.findIndex(d => d.id === id);
-    if (index > -1) {
-        paired[index].name = newName;
-        nexusSetItem('nexusPairedDevices', JSON.stringify(paired));
-        return true;
-    }
-    return false;
+    const match = /^paired-(\d+)$/.exec(String(id));
+    if (!match || typeof newName !== 'string' || !newName.trim()) return false;
+    const paired = window.NX.readDevices();
+    const device = paired[Number(match[1])];
+    if (!device || !homeRoomVisible(device, homeRoomGate())) return false;
+    device.name = newName.trim();
+    nexusSetItem('nexusPairedDevices', JSON.stringify(paired));
+    renderDevices();
+    return true;
 };
+
+function homeRoomGate() {
+    try { return window.nexusHouseholdCloud?.roomGate?.(); } catch { return null; }
+}
+function homeRoomVisible(device, gate) {
+    return !Array.isArray(gate) || !device.room || gate.includes(device.room);
+}
+// Erişim filtresinden sonra da komut ve bağlantı bilgisi asıl dizinle eşleşmeli.
+function forEachHomeDevice(visit) {
+    const gate = homeRoomGate();
+    (window.NX.readDevices() || []).forEach((device, index) => {
+        if (device && device.host && device.name && homeRoomVisible(device, gate)) visit(device, index);
+    });
+}
+
+function homeDeviceUnavailable(device, index) {
+    return device.protocol !== 'wol' && (navigator.onLine === false || window.NX.LAN_ONLINE?.[index] === false);
+}
 function getMergedDevices(dataDevices) {
     const merged = [];
     const seenNames = new Set();
@@ -719,22 +740,14 @@ function getMergedDevices(dataDevices) {
     getLocalDevices().forEach(device => {
         if (!device || !device.name || seenNames.has(device.name)) return;
         merged.push(device);
-        seenNames.add(device.name);
     });
 
     // Oda geçidi (aile): bulut evindeki üye iznimde rooms listesi varsa yalnız o
     // odalardaki cihazlar listelenir (sahibin Üye İzinleri ekranındaki "Oda Erişimi").
     // Odasız cihazlar görünür kalır; kısıt sunucuda cihaz bulunmadığı için istemci
     // tarafında uygulanır ve üye değişikliği Realtime ile anında yansır.
-    try {
-        const gate = window.nexusHouseholdCloud && typeof window.nexusHouseholdCloud.roomGate === 'function'
-            ? window.nexusHouseholdCloud.roomGate() : null;
-        if (Array.isArray(gate)) {
-            return merged.filter(d => !d || !d.room || gate.indexOf(d.room) !== -1);
-        }
-    } catch (e) { /* geçit okunamazsa kısıt yok */ }
-
-    return merged;
+    const gate = homeRoomGate();
+    return merged.filter(d => homeRoomVisible(d, gate));
 }
 
 // Eşleşmiş cihazın gerçek türü (NX.kindOf: yetenekler) öneri kategorisine çevrilir; tür çözülemezse ad/tür metnine bakılır.
@@ -1442,6 +1455,9 @@ window.refreshDashboardSupplements = function() {
     renderTapToRunCards();
 };
 
+function escapeCardText(value) {
+    return String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
 function renderDevices() {
     const data = window.NEXUS_DATA;
     // Backend cihazları ile kullanıcının yerel eşleştirdiği cihazları birleştir.
@@ -1513,14 +1529,15 @@ function renderDevices() {
             // Eklenen cihazlar kendi kontrol ekranını açar
             const pairedIndex = /^paired-(\d+)$/.test(String(device.id)) ? String(device.id).slice(7) : null;
             const tag = pairedIndex !== null ? 'a' : 'article';
-            const link = pairedIndex !== null ? ` href="nexus-device.html?i=${pairedIndex}" aria-label="${(device.name || 'Cihaz').replace(/"/g, '&quot;')}"` : '';
+            const safeName = escapeCardText(device.name || 'Cihaz');
+            const link = pairedIndex !== null ? ` href="nexus-device.html?i=${pairedIndex}" aria-label="${safeName}"` : '';
             // Cihazın ürün görseli (katalogda seçilen ya da ağda bulunan); görsel yoksa simge gösterilir
             let imgSrc = '';
             if (pairedIndex !== null && window.NX && typeof window.NX.imageUrl === 'function') {
                 try { imgSrc = window.NX.imageUrl(device); } catch (e) { imgSrc = ''; }
             }
             const visual = imgSrc
-                ? `<div class="mb-2 flex items-center nx-device-visual"><img src="${imgSrc}" alt="" loading="lazy" decoding="async" data-image-fallback="assets/products/generic-smart-hub.png"></div>`
+                ? `<div class="mb-2 flex items-center nx-device-visual"><img src="${escapeCardText(imgSrc)}" alt="" loading="lazy" decoding="async" data-image-fallback="assets/products/generic-smart-hub.png"></div>`
                 : `<div class="w-10 h-10 rounded-full ${bg} ${color} flex items-center justify-center mb-3">${iconSvg}</div>`;
             // Ad kutuya sığmazsa tek satırda kesmek telefon kartında cihazı tanınmaz kılıyordu
             // ("Oturma Odası Lambası" → "Oturma Odası La…"). Tasarım sistemindeki .nx-name gibi
@@ -1537,25 +1554,25 @@ function renderDevices() {
                     // Kart nesnesi birleştirilmiş özettir; durum ve yetenekler kayıtlı cihazdan okunur.
                     const raw = (window.NX.readDevices() || [])[idx];
                     const st = raw ? window.NX.statusOf(raw, idx) : null;
-                    if (st && st.text) stateText = st.text;
-                    if (st && st.badge === 'warn') dotCls = ' is-warn';
-                    if (st && st.badge !== 'warn' && raw.protocol !== 'wol' && window.NX.hasPower(raw)) {
+                    const unavailable = raw && homeDeviceUnavailable(raw, idx);
+                    if (st && st.text && !unavailable) stateText = st.text;
+                    if (unavailable || st && st.badge === 'warn') dotCls = ' is-warn';
+                    if (!unavailable && st && st.badge !== 'warn' && raw.protocol !== 'wol' && window.NX.hasPower(raw)) {
                         power = { idx, on: window.NX.stateOf(raw).switch === true };
                     }
                 } catch (e) { power = null; }
             }
             if (/okunmad/i.test(stateText)) dotCls = ' is-warn';
             else if (power && power.on) dotCls = ' is-on';
-            const safeName = String(device.name || 'Cihaz').replace(/"/g, '&quot;');
             const inner = `
                 <div>
                     ${visual}
-                    <h3 class="font-bold text-base leading-snug break-words${power ? ' pr-9' : ''}">${device.name || 'Cihaz'}</h3>
+                    <h3 class="font-bold text-base leading-snug break-words" data-no-i18n>${safeName}</h3>
                 </div>
-                <p class="nx-dev-state${power && power.on ? ' is-on' : ''} text-slate-500 text-sm font-medium leading-5"><span class="nx-sdot${dotCls}" aria-hidden="true"></span>${stateText}</p>`;
+                <p class="nx-dev-state${power && power.on ? ' is-on' : ''} text-slate-500 text-sm font-medium leading-5"><span class="nx-sdot${dotCls}" aria-hidden="true"></span>${escapeCardText(stateText)}</p>`;
             if (power) {
                 html += `
-            <article class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" id="dyn-card-${device.id}">
+            <article class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" id="dyn-card-${escapeCardText(device.id)}">
                 <a class="nx-card-link" href="nexus-device.html?i=${pairedIndex}" aria-label="${safeName}"></a>
                 ${inner}
                 <button type="button" class="nx-pwr${power.on ? ' is-on' : ''}" data-nx-power="${power.idx}" aria-pressed="${power.on}" aria-label="Aç / Kapat">
@@ -1565,7 +1582,7 @@ function renderDevices() {
             `;
             } else {
                 html += `
-            <${tag}${link} class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" id="dyn-card-${device.id}">${inner}
+            <${tag}${link} class="relative bg-white rounded-3xl p-5 card-shadow flex flex-col justify-between min-h-40 active:scale-[0.98] transition-transform" id="dyn-card-${escapeCardText(device.id)}">${inner}
             </${tag}>
             `;
             }
@@ -1622,16 +1639,12 @@ function renderStatusStrip() {
     const NX = window.NX;
     if (!NX || typeof NX.readDevices !== 'function' || typeof NX.statusOf !== 'function') { host.hidden = true; return; }
     const T = window.nexusT || function (tr) { return tr; };
-    let devs = [];
-    try { devs = NX.readDevices() || []; } catch (e) { devs = []; }
     let lights = 0, lightsOn = 0, climate = null, waiting = 0;
-    devs.forEach((d, i) => {
-        if (!d) return;
-        let st;
-        try { st = NX.statusOf(d, i); } catch (e) { return; }
-        if (st && st.badge === 'warn') { waiting++; return; }
+    forEachHomeDevice((d, i) => {
+        if (homeDeviceUnavailable(d, i)) { waiting++; return; }
         const kind = NX.kindOf(d);
         const s = NX.stateOf(d) || {};
+        if (typeof s.switch !== 'boolean') return;
         if (kind === 'light') { lights++; if (s.switch === true) lightsOn++; }
         else if ((kind === 'ac' || kind === 'thermostat') && !climate) climate = s;
     });

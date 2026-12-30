@@ -41,10 +41,21 @@
           scrollbar-width: none;
         }
         nav[data-purpose="tabs"] > button {
-          flex: 1 0 auto;
+          flex: 0 0 auto;
           white-space: nowrap;
           min-height: 44px;
           padding-inline: clamp(4px, 1.25vw, 10px);
           font-size: clamp(11px, 3vw, 14px) !important;
         }
       }
+
+@media (max-width: 599px) {
+  #smart-recommendations-container > a { padding: 12px; gap: 14px; border-radius: var(--nx-radius); }
+  #smart-recommendations-container > a > div:first-child {
+    margin: 0; width: clamp(72px, 25vw, 120px); height: auto; align-self: stretch;
+    min-height: 84px; border-radius: 12px;
+  }
+  #smart-recommendations-container img { position: absolute; inset: 0; }
+  #smart-recommendations-container h4 { font-size: .94rem; }
+  #smart-recommendations-container p { font-size: .8125rem; }
+}

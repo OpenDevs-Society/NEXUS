@@ -75,15 +75,36 @@ const SHOTS = [
   ["07-home-dark", () => "nexus-home.html", { dark: true }],
 ];
 
-const token = await onboard();
+// Local design review without Docker. Only this explicit mode intercepts the
+// demo service. Keep the real Home Assistant workflow as the default.
+const sample = process.argv.includes("--sample");
+const sampleStates = [
+  ["Ceiling lights", "on", { brightness: 191, supported_color_modes: ["hs", "color_temp"], hs_color: [40, 62], color_temp: 310 }],
+  ["Kitchen lights", "on", { brightness: 150 }],
+  ["Bed light", "off", { brightness: 100 }],
+  ["Air conditioner", "cool", { current_temperature: 24, temperature: 22, hvac_modes: ["off", "cool", "heat", "auto"], fan_modes: ["low", "medium", "high", "auto"], fan_mode: "auto" }],
+  ["Living room window", "closed", { current_position: 0 }],
+  ["Front door", "locked"],
+  ["Television", "off"],
+  ["Fan", "off"],
+  ["Decorative lights", "on"],
+  ["Robot vacuum", "docked"],
+  ["Outside temperature", "18", { device_class: "temperature", unit_of_measurement: "°C" }],
+  ["Outside humidity", "54", { device_class: "humidity", unit_of_measurement: "%" }],
+].map(([friendly_name, state, attrs], i) => ({
+  entity_id: Object.keys(PICK)[i], state, attributes: { friendly_name, ...attrs },
+}));
+const token = sample ? "nexus-local-shot-fixture" : await onboard();
+const host = sample ? "http://127.0.0.1:8123" : HA;
 const browser = await chromium.launch();
 for (const lang of ["en", "tr"]) {
-  const out = join(ROOT, "store-out", lang);
+  const out = join(ROOT, sample ? ".shot-store-sample" : "store-out", lang);
   mkdirSync(out, { recursive: true });
   const ctx = await browser.newContext({
     // 1440×810 × 4/3 = 1920×1080: içerik kareyi doldurur, mağazanın küçük önizlemesinde de okunur.
     viewport: { width: 1440, height: 810 },
     deviceScaleFactor: 4 / 3,
+    serviceWorkers: "block",
     locale: lang === "tr" ? "tr-TR" : "en-US",
   });
   await ctx.addInitScript((lang) => {
@@ -94,16 +115,27 @@ for (const lang of ["en", "tr"]) {
     localStorage.setItem(u + "_nexusUserEmail", u);
     localStorage.setItem(u + "_nexusUserName", "Alex");
     localStorage.setItem(u + "_nexusNotifSetupDone", "1");
+    localStorage.setItem(u + "_nexusThemeSystem", "false");
   }, lang);
   // Yalnız yerel sunucu ve Home Assistant: hiçbir dış servise gidilmez.
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  if (sample) await ctx.route(host + "/**", (r) => {
+    const path = new URL(r.request().url()).pathname;
+    const json = path === "/api/states" ? sampleStates :
+      sampleStates.find((s) => path === "/api/states/" + s.entity_id);
+    return r.fulfill({
+      headers: { "Access-Control-Allow-Origin": "http://127.0.0.1:" + PORT, "Access-Control-Allow-Headers": "Authorization, Content-Type" },
+      status: json ? 200 : 404,
+      json: json || {},
+    });
+  });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const base = `http://127.0.0.1:${PORT}/`;
 
   await page.goto(base + "nexus-pair.html");
-  await page.fill("#ha-direct-host", HA);
+  await page.fill("#ha-direct-host", host);
   await page.fill("#ha-direct-token", token);
   await page.click("#ha-direct-connect-btn");
   await page.waitForSelector("#ha-list button", { timeout: 30000 });
@@ -138,16 +170,23 @@ for (const lang of ["en", "tr"]) {
   const at = (id) => order.indexOf(id);
 
   for (const [name, path, opts] of SHOTS) {
-    if (opts?.dark) await page.evaluate(() => window.nexusSetItem("nexusDarkMode", "true"));
+    await page.evaluate((dark) => {
+      window.nexusSetItem("nexusDarkMode", String(dark));
+      localStorage.setItem("nexusDarkMode", String(dark));
+      localStorage.setItem("nexusThemeSystem", "false");
+    }, !!opts?.dark);
     await page.goto(base + path(at));
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(sample ? 1300 : 4000);
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    if (new URL(page.url()).pathname !== "/" + path(at).split("?")[0]) throw new Error(page.url());
     // Tıklamadan kalan imleç bir düğmeyi üzerine gelinmiş gibi boyamasın.
     await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
-    await page.screenshot({ path: join(out, `${name}.png`) });
+    if (await page.locator("html.dark").count() !== Number(!!opts?.dark)) throw new Error("Tema: " + name);
+    await page.screenshot({ path: join(out, `${name}.png`), animations: "disabled" });
     console.log(`${lang}/${name} çekildi`);
   }
-  if (errors.length) console.log(`${lang} sayfa hataları: ${[...new Set(errors)].join(" | ")}`);
+  if (errors.length) throw new Error(`${lang} sayfa hataları: ${[...new Set(errors)].join(" | ")}`);
   await ctx.close();
 }
 await browser.close();

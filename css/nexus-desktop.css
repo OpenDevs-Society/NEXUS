@@ -24,7 +24,7 @@ html.nx-desk .nx-side {
   /* clip (hidden değil): hidden kutu odak/dişliden ötürü gizlice kaydırılabiliyor,
      menü içeriği "bir tık" aşağı kayıyordu. clip hiçbir mekanizmayla kaydırılamaz. */
   padding: 20px 16px 14px; overflow: clip;
-  background: #ECE9FD;
+  background: color-mix(in srgb, var(--nx-page) 45%, white);
   border-right: 1px solid rgba(148, 163, 184, 0.22);
   font-family: Inter, sans-serif;
 }
@@ -430,7 +430,7 @@ html.nx-desk #favorites-grid { grid-template-columns: repeat(auto-fit, minmax(22
     align-items: start; align-content: start;
     /* Satırlar içerik kadar yer tutar. Esnek (1fr) satır, uzun pencerede boş yüksekliğin tamamını alıp
        "Cihazlar"ı ekranın dibine itiyordu (2560×1440'ta 400 px boşluk). */
-    grid-template-rows: auto auto fit-content(100%);
+    grid-template-rows: auto auto auto auto auto auto;
   }
   html.nx-desk[data-nx-page="home"] #nx-status-strip { grid-column: 1 / -1; grid-row: 1; margin-bottom: 0; }
   html.nx-desk[data-nx-page="home"] main > [data-purpose="section-title"] { grid-column: 1; grid-row: 2; margin-bottom: 0 !important; }
@@ -438,14 +438,17 @@ html.nx-desk #favorites-grid { grid-template-columns: repeat(auto-fit, minmax(22
   html.nx-desk[data-nx-page="home"] #devices-section { grid-column: 1; grid-row: 4; margin-top: 8px !important; }
   html.nx-desk[data-nx-page="home"] #tap-to-run-section { grid-column: 1; grid-row: 5; margin-top: 8px !important; }
   html.nx-desk[data-nx-page="home"] #dynamic-devices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html.nx-desk[data-nx-page="home"] .nx-home-summary {
+    display: grid; grid-column: 2; grid-row: 2 / 6; gap: 18px; min-width: 0;
+  }
   html.nx-desk[data-nx-page="home"] #nx-home-desk-aside {
     display: flex; flex-direction: column; gap: 16px;
-    grid-column: 2; grid-row: 2 / span 2; align-self: stretch;
+
     background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(148, 163, 184, 0.22);
     border-radius: 26px; padding: 20px 22px; box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
   }
-  html.nx-desk[data-nx-page="home"] #nx-today { grid-column: 2; grid-row: 4; margin-top: 0 !important; }
-  html.nx-desk[data-nx-page="home"] .nx-home-edit-wrap { grid-column: 1 / -1; grid-row: 6; justify-content: center !important; margin-top: 8px !important; }
+  html.nx-desk[data-nx-page="home"] #nx-today { margin-top: 0 !important; }
+  html.nx-desk[data-nx-page="home"] .nx-home-edit-wrap { grid-column: 1; grid-row: 6; justify-content: center !important; margin-top: 8px !important; }
   html.nx-desk[data-nx-page="home"] .nx-home-edit-wrap > a { width: auto; justify-content: center; border-radius: 9999px; }
 }
 @media (min-width: 1520px) {

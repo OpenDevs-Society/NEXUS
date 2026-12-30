@@ -143,6 +143,19 @@ describe("eski senaryo/otomasyon kayıtları", () => {
 });
 
 describe("eski cihaz kayıtları (nexusPairedDevices)", () => {
+  it("aynı isimli cihazlar oda ve komut dizinlerini korur", () => {
+    const list = loadDevices({
+      nexusPairedDevices: JSON.stringify([
+        { name: "Lamba", host: "192.0.2.1", room: "Salon" },
+        { name: "Lamba", host: "192.0.2.2", room: "Mutfak" },
+      ]),
+    })();
+    expect(list.map(({ id, room }) => [id, room])).toEqual([
+      ["paired-0", "Salon"],
+      ["paired-1", "Mutfak"],
+    ]);
+  });
+
   it("yetenek alanı olmayan eski bağlı cihaz listelenir", () => {
     const store: Store = {
       nexusPairedDevices: JSON.stringify([

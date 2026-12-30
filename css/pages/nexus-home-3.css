@@ -5,3 +5,58 @@
     /* Quick actions bottom sheet slide-up */
     .qa-sheet { transition: transform 0.28s ease, visibility 0.28s; transform: translateY(105%); visibility: hidden; }
     .qa-sheet.open { transform: translateY(0); visibility: visible; }
+
+.nx-home-summary { display: contents; }
+#favorites-grid, #dynamic-devices-grid { gap: 12px; }
+#favorites-grid > a, #dynamic-devices-grid > .card-shadow {
+  min-width: 0;
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  box-shadow: 0 3px 10px rgb(30 41 90 / 5%);
+  overflow-wrap: anywhere;
+}
+#favorites-grid > a {
+  min-height: var(--nx-card-min, 120px);
+  padding: 14px 16px;
+  gap: 6px;
+}
+#favorites-grid > a > div > svg {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  width: 38px; height: 38px; padding: 7px;
+  border-radius: 12px;
+}
+#favorites-grid > a > p.nx-fav-empty::before { display: none; }
+#favorites-grid > a > p.nx-fav-empty { color: var(--nx-accent-text) !important; }
+html.dark #favorites-grid > a > p.nx-fav-empty { color: var(--nx-accent-dark-text) !important; }
+#dynamic-devices-grid > .card-shadow {
+  padding: 14px 16px;
+  min-height: 144px;
+  gap: 6px;
+}
+#dynamic-devices-grid .nx-pwr { width: 42px; height: 42px; inset-inline: auto 12px; top: 12px; }
+#dynamic-devices-grid .nx-device-visual img { max-width: calc(100% - 40px); }
+#dynamic-devices-grid .nx-room-head { overflow-wrap: anywhere; }
+[data-purpose="devices-section-title"], html:not(.nx-desk) [data-purpose="section-title"] { margin-bottom: 12px; }
+@media (min-width: 600px) {
+  #favorites-grid > a { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 4px 14px; min-height: var(--nx-card-min, 102px); }
+  #favorites-grid > a.hidden { display: none; }
+  #favorites-grid > a > div { display: contents; }
+  #favorites-grid > a > div > svg { grid-row: 1 / 3; align-self: center; width: 44px; height: 44px; padding: 9px; margin: 0; }
+  #favorites-grid > a > p[id] { min-width: 0; }
+  #favorites-grid > a > h3, #favorites-grid > a > div > h3 { min-width: 0; }
+}
+@media (max-width: 599px) {
+  html:not(.nx-desk) #favorites-grid > a { padding: 12px; min-height: var(--nx-card-min, 112px); }
+  html:not(.nx-desk) #favorites-grid > a > p[id] { font-size: .8125rem; white-space: normal; line-height: 1.3; min-height: 0 !important; }
+  #favorites-grid h3 { font-size: .9375rem; }
+  #dynamic-devices-grid > .card-shadow { padding: 12px; }
+  #devices-section { margin-top: 18px; }
+  #nx-status-strip { margin-bottom: 10px; }
+  main > [data-purpose="section-title"] h2, #devices-title { font-size: 1.25rem; }
+}
+@media (hover: hover) {
+  #favorites-grid > a:hover, #dynamic-devices-grid > .card-shadow:hover {
+    border-color: color-mix(in srgb, var(--nx-primary) 52%, var(--nx-border));
+    box-shadow: var(--nx-shadow);
+  }
+}

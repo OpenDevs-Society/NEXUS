@@ -7,6 +7,24 @@ below do not imply that a release or hosted workflow ran locally.
 
 ## Local release checks
 
+### 1.0.78 · 2026-12-30
+
+Windows with Node 24.20.0 passed 3,274 tests, type checking, 23 accessibility checks,
+the automation checks and the responsive layout suite. The 1,072 Turkish UI measurements
+across 66 screens include focused reruns of the device dashboard, redirected pages, map,
+video and scenario editor. The report had no remaining layout findings. The editor uses
+a sample scenario. Opening the editor without an ID is tested separately as a redirect.
+External requests were blocked during these measurements.
+
+All 340 localized site header checks passed. The 68 landing pages referenced the current
+32 phone screenshots in both themes. The 14 desktop screenshots use simulated Home
+Assistant responses. The x64 APPX passed MakeAppx extraction and the packaged application
+opened onboarding, Home, Smart, Discover, Profile and Settings with an isolated profile.
+The Android release build passed signature and alignment checks. These checks do not
+cover Microsoft Store installation, a physical phone, iOS or live home hardware.
+
+### Earlier checks
+
 | Command                                             | Local result and limits                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm build`                                        | Static build passed with no pre-existing public directory. No server or installer is built by this command.                                                                                                                                                                                                                                                                                                                                                                         |

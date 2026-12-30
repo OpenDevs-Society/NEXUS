@@ -1,7 +1,7 @@
 # Store listing
 
 Ready-to-paste texts for Microsoft Store (Partner Center). Rewritten 2026-12-23 against the current app; What's new
-refreshed for 1.0.77. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
+refreshed for 1.0.78. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
@@ -34,12 +34,12 @@ Microsoft Store. All local device control works without it.
 
 ## Screenshots
 
-`docs/store/screenshots/en` and `.../tr` (1920×1080), produced by the `store-shots.yml` workflow from a real Home
-Assistant server running its built-in demo devices. Upload in file order.
+`docs/store/screenshots/en` and `.../tr` (1920×1080), captured with simulated Home Assistant responses via
+`node scripts/store-shots.mjs --sample`. The default workflow uses a live demo server. Upload in file order.
 
 | File                  | Caption (en-US)                                     | Açıklama (tr-TR)                                   |
 | --------------------- | --------------------------------------------------- | -------------------------------------------------- |
-| `01-home.png`         | Your home at a glance (Home Assistant demo devices) | Evinize tek bakış (Home Assistant örnek cihazları) |
+| `01-home.png`         | Your home at a glance (sample devices)              | Evinize tek bakış (örnek cihazlar)                 |
 | `02-light.png`        | Brightness, colour and light tone                   | Parlaklık, renk ve ışık tonu                       |
 | `03-climate.png`      | Climate mode and target temperature                 | İklim modu ve hedef sıcaklık                       |
 | `04-room-scenes.png`  | Scenes built from the devices in each room          | Her odadaki cihazlardan oluşan sahneler            |
@@ -123,10 +123,10 @@ esphome
 ### What's new (max 1,500 characters)
 
 ```
-• Fixed the Smart App empty-state card on phones, tablets, desktop and RTL languages; Create no longer overlaps or wraps into the wrong column
-• Website: Windows now opens Microsoft Store first, with the direct EXE kept as a secondary option
-• Website: dark-theme brand icons and all affected screenshots were refreshed with new cache stamps
-• The Windows Store package was rebuilt and re-verified with the latest app payload checks
+• Compact favorites leave more room for device controls on the home screen.
+• Devices keep their rooms, even when two lights have the same name.
+• The home summary distinguishes disconnected devices from devices that are off.
+• Smart tabs and suggested apps are easier to read on narrow screens and in dark mode.
 ```
 
 ---
@@ -205,8 +205,8 @@ esphome
 ### Yenilikler (en fazla 1.500 karakter)
 
 ```
-• Akıllı Uygulama boş durum kartı telefon, tablet, masaüstü ve RTL dillerinde düzeltildi; Oluştur düğmesi artık çakışmıyor veya yanlış sütuna taşmıyor
-• Web sitesinde Windows önce Microsoft Store'u açar, doğrudan EXE ikinci seçenek olarak korunur
-• Web sitesinde koyu tema marka ikonları ve etkilenen tüm ekran görüntüleri yeni önbellek imzalarıyla yenilendi
-• Windows Store paketi güncel uygulama içeriğiyle yeniden derlendi ve paket denetimlerinden geçirildi
+• Favoriler daha az yer kaplıyor. Ana ekranda cihaz kontrollerine daha kolay ulaşabilirsiniz.
+• Aynı adlı lambalar kendi odalarında ayrı ayrı görünüyor.
+• Ev özeti, bağlantısı kesilen cihazlarla kapalı cihazları ayırt ediyor.
+• Akıllı ekranındaki sekmeler ve öneriler dar ekranlarda ve koyu temada daha rahat okunuyor.
 ```

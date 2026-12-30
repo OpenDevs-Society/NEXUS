@@ -9,19 +9,22 @@ const origin = "http://127.0.0.1:4860";
 const root = join(import.meta.dirname, "..", "www");
 const browser = await chromium.launch();
 try {
+  async function routeLocal(context) {
+    await context.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      const path = insideRoot(root, decodeURIComponent(url.pathname));
+      return path && existsSync(path) && statSync(path).isFile()
+        ? route.fulfill({ path })
+        : route.fulfill({ status: 404 });
+    });
+  }
   const ctx = await browser.newContext({
     serviceWorkers: "block",
     locale: "tr-TR",
     hasTouch: true,
   });
-  await ctx.route("**/*", (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin !== origin) return route.abort();
-    const path = insideRoot(root, decodeURIComponent(url.pathname));
-    return path && existsSync(path) && statSync(path).isFile()
-      ? route.fulfill({ path })
-      : route.fulfill({ status: 404 });
-  });
+  await routeLocal(ctx);
   const page = await ctx.newPage();
   page.setDefaultTimeout(15000);
   const errors = [];
@@ -35,6 +38,46 @@ try {
       localStorage.setItem(user + "_nexusNotifSetupDone", "1");
     }, user);
     await page.goto(origin + "/nexus-settings.html");
+  }
+  await account("rooms@nexus.local");
+  await page.goto(origin + "/nexus-scenario-settings.html", { waitUntil: "commit" });
+  await page.waitForURL(origin + "/nexus-smart.html");
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  await page.evaluate(() => {
+    window.nexusSetItem("nexusPairedDevices", JSON.stringify(["Salon", "Ofis", "Mutfak"].map((room, i) => ({
+      room, id: "paired-" + i, name: "Lamba <A>", host: "192.0.2." + (i + 1),
+      icon: "lightbulb", caps: ["switch", "brightness"], state: { switch: true },
+    }))));
+  });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(origin + "/nexus-home.html");
+    await page.waitForSelector("#dyn-card-paired-2");
+    assert.equal(await page.locator(".nx-room-head").count(), 3);
+    assert.equal(await page.locator("#dyn-card-paired-2 h3").textContent(), "Lamba <A>");
+    assert.doesNotMatch(await page.locator("#dyn-card-paired-2 .nx-dev-state").innerText(), /%/);
+    for (const id of ["favorites", "devices"]) {
+      const button = page.locator("#" + id + "-toggle-btn");
+      const grid = page.locator("#" + await button.getAttribute("aria-controls"));
+      await button.click();
+      await grid.waitFor({ state: "hidden" });
+      assert.equal(await button.getAttribute("aria-expanded"), "false");
+      assert.equal(await grid.isVisible(), false);
+      await button.click();
+      await grid.waitFor({ state: "visible" });
+      assert.equal(await button.getAttribute("aria-expanded"), "true");
+    }
+    await page.evaluate(() => {
+      window.nexusHouseholdCloud = { roomGate: () => ["Salon", "Mutfak"] };
+      window.NX.LAN_ONLINE[0] = false;
+      window.renderNexusDevices();
+    });
+    assert.equal(await page.locator("#dyn-card-paired-1").count(), 0);
+    assert.deepEqual(await page.locator("[data-nx-power]").evaluateAll(nodes => nodes.map(n => n.dataset.nxPower)), ["2"]);
+    assert.equal(await page.locator("#nx-aside-dev-count").textContent(), "2");
+    assert.equal(await page.locator("#nx-aside-active-count").textContent(), "1");
+    assert.match(await page.locator("#nx-aside-status-text").textContent(), /1 cihaz bağlı değil/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   }
   async function checkDensity(value) {
     await page.waitForFunction(
@@ -62,7 +105,15 @@ try {
       const titleBox = box(title);
       const subtitleBox = box(subtitle);
       const ctaBox = box(cta);
+      const ctaStyle = getComputedStyle(cta);
+      const ctaRadii = [
+        ctaStyle.borderTopLeftRadius,
+        ctaStyle.borderTopRightRadius,
+        ctaStyle.borderBottomRightRadius,
+        ctaStyle.borderBottomLeftRadius,
+      ].map((value) => Number.parseFloat(value));
       const rtl = getComputedStyle(card).direction === "rtl";
+      const textAlign = getComputedStyle(title).textAlign;
       const ctaSideNoOverlap = rtl
         ? ctaBox.right <= Math.min(titleBox.x, subtitleBox.x) + 1
         : ctaBox.x >= Math.max(titleBox.right, subtitleBox.right) - 1;
@@ -79,19 +130,209 @@ try {
         sameTextX: Math.abs(titleBox.x - subtitleBox.x) <= 1,
         stacked: subtitleBox.y >= titleBox.bottom - 1,
         direction: rtl ? "rtl" : "ltr",
+        textAlign,
+        textAlignOk: textAlign === "start" || textAlign === (rtl ? "right" : "left"),
         ctaSideNoOverlap,
         ctaBelow,
         ctaPlacement: ctaVerticalInside && (ctaSideNoOverlap || ctaBelow),
         ctaVerticalInside,
+        ctaRadii,
         textWidth,
         textNotSqueezed: innerWidth > 480 || textWidth >= 120,
         pageOverflow: document.documentElement.scrollWidth - innerWidth,
       };
     });
     assert.ok(
-      layout.sameTextX && layout.stacked && layout.ctaPlacement && layout.textNotSqueezed && layout.pageOverflow <= 1,
+      layout.sameTextX &&
+        layout.stacked &&
+        layout.textAlignOk &&
+        layout.ctaPlacement &&
+        layout.ctaRadii.every((radius) => Math.abs(radius - 12) <= 0.5) &&
+        layout.textNotSqueezed &&
+        layout.pageOverflow <= 1,
       `Smart empty card layout: ${JSON.stringify(layout)}`,
     );
+  }
+  async function assertSmartTabs({ hover = false } = {}) {
+    const tabs = page.locator('nav[data-purpose="tabs"]');
+    const read = () =>
+      tabs.evaluate((nav) => {
+        const navStyle = getComputedStyle(nav);
+        const navRect = nav.getBoundingClientRect();
+        const buttons = [...nav.querySelectorAll("button")];
+        const boxes = buttons.map((button) => {
+          const rect = button.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        });
+        const contentLeft = navRect.left + Number.parseFloat(navStyle.paddingLeft);
+        const contentRight = navRect.right - Number.parseFloat(navStyle.paddingRight);
+        const groupLeft = Math.min(...boxes.map((box) => box.left));
+        const groupRight = Math.max(...boxes.map((box) => box.right));
+        const ctaRadii = [
+          document.querySelector('#tab-smart > [data-purpose="empty-state-card"] a'),
+          ...document.querySelectorAll('html[data-nx-page="smart"] .nx-empty__cta'),
+        ].map((cta) => {
+          const style = getComputedStyle(cta);
+          return [
+            style.borderTopLeftRadius,
+            style.borderTopRightRadius,
+            style.borderBottomRightRadius,
+            style.borderBottomLeftRadius,
+          ].map((value) => Number.parseFloat(value));
+        });
+        return {
+          overflow: nav.scrollWidth - nav.clientWidth,
+          pageOverflow: document.documentElement.scrollWidth - innerWidth,
+          centerDelta: (groupLeft + groupRight - contentLeft - contentRight) / 2,
+          hoverMedia: matchMedia("(hover: hover)").matches,
+          ctaRadii,
+          buttons: buttons.map((button) => {
+            const style = getComputedStyle(button);
+            const range = document.createRange();
+            range.selectNodeContents(button);
+            return {
+              id: button.id,
+              lineCount: range.getClientRects().length,
+              clipped: button.scrollWidth > button.clientWidth + 1,
+              background: style.backgroundColor,
+              radii: [
+                style.borderTopLeftRadius,
+                style.borderTopRightRadius,
+                style.borderBottomRightRadius,
+                style.borderBottomLeftRadius,
+              ].map((value) => Number.parseFloat(value)),
+            };
+          }),
+        };
+      });
+    const layout = await read();
+    const normalRadii = (button) => button.radii.every((radius) => Math.abs(radius - 12) <= 0.5);
+    assert.ok(layout.pageOverflow <= 1, `Smart tabs page overflow: ${JSON.stringify(layout)}`);
+    assert.ok(
+      layout.buttons.length === 3 &&
+        layout.buttons.every((button) => button.lineCount === 1 && !button.clipped && normalRadii(button)),
+      `Smart tab labels and button shape: ${JSON.stringify(layout)}`,
+    );
+    assert.ok(
+      layout.buttons.every(
+        (button) => button.background !== "transparent" && button.background !== "rgba(0, 0, 0, 0)",
+      ),
+      `Smart tabs must look like normal buttons: ${JSON.stringify(layout)}`,
+    );
+    assert.ok(
+      layout.ctaRadii.length >= 3 &&
+        layout.ctaRadii.every((radii) => radii.every((radius) => Math.abs(radius - 12) <= 0.5)),
+      `Smart empty-state CTAs must be normal rectangular buttons: ${JSON.stringify(layout.ctaRadii)}`,
+    );
+    if (layout.overflow <= 1) {
+      assert.ok(
+        Math.abs(layout.centerDelta) <= 1.5,
+        `Smart tabs group is not centered: ${JSON.stringify(layout)}`,
+      );
+    } else {
+      const reach = await tabs.evaluate(async (nav) => {
+        const buttons = [...nav.querySelectorAll("button")];
+        const visible = (button) => {
+          const box = button.getBoundingClientRect();
+          const container = nav.getBoundingClientRect();
+          return box.left >= container.left - 1 && box.right <= container.right + 1;
+        };
+        const reveal = async (button) => {
+          button.scrollIntoView({ block: "nearest", inline: "nearest" });
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+          return visible(button);
+        };
+        const first = await reveal(buttons[0]);
+        const last = await reveal(buttons[buttons.length - 1]);
+        return { first, last, pageOverflow: document.documentElement.scrollWidth - innerWidth };
+      });
+      assert.ok(
+        reach.first && reach.last && reach.pageOverflow <= 1,
+        `Smart tabs overflow must preserve both ends: ${JSON.stringify({ layout, reach })}`,
+      );
+    }
+    if (hover) {
+      const before = layout.buttons[1];
+      await page.locator("#btn-tab-clickrun").hover();
+      await tabs.evaluate((nav) =>
+        Promise.all(nav.getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {}))),
+      );
+      const after = (await read()).buttons[1];
+      assert.ok(normalRadii(after), `Smart tab hover changed the button shape: ${JSON.stringify(after)}`);
+      if (layout.hoverMedia) {
+        assert.notEqual(after.background, before.background, "Smart tab hover must give normal button feedback");
+      }
+      await page.mouse.move(0, 0);
+    }
+    return layout;
+  }
+  async function assertDesktopHover() {
+    const hoverCtx = await browser.newContext({ serviceWorkers: "block", locale: "tr-TR", hasTouch: false });
+    try {
+      await routeLocal(hoverCtx);
+      const hoverPage = await hoverCtx.newPage();
+      hoverPage.setDefaultTimeout(15000);
+      hoverPage.on("pageerror", (error) => errors.push(error.message));
+      await hoverPage.goto(origin + "/robots.txt");
+      await hoverPage.evaluate(() => {
+        localStorage.setItem("nexusCurrentUser", "a@nexus.local");
+        localStorage.setItem("a@nexus.local_nexusUserEmail", "a@nexus.local");
+        localStorage.setItem("a@nexus.local_nexusUserName", "QA");
+        localStorage.setItem("a@nexus.local_nexusNotifSetupDone", "1");
+        localStorage.setItem("nexusLanguage", "tr");
+        localStorage.setItem("nexusLanguageManual", "1");
+      });
+      for (const width of [390, 1280]) {
+        await hoverPage.setViewportSize({ width, height: 900 });
+        await hoverPage.goto(origin + "/nexus-smart.html");
+        await hoverPage.evaluate(() => document.fonts.ready.then(() => true));
+        const read = () =>
+          hoverPage.evaluate(() => {
+            const snapshot = (element) => {
+              const style = getComputedStyle(element);
+              const rect = element.getBoundingClientRect();
+              return {
+                background: style.backgroundColor,
+                radii: [
+                  style.borderTopLeftRadius,
+                  style.borderTopRightRadius,
+                  style.borderBottomRightRadius,
+                  style.borderBottomLeftRadius,
+                ].map((value) => Number.parseFloat(value)),
+                width: rect.width,
+                height: rect.height,
+              };
+            };
+            return {
+              hoverMedia: matchMedia("(hover: hover)").matches,
+              tab: snapshot(document.getElementById("btn-tab-clickrun")),
+              cta: snapshot(document.querySelector('#tab-smart > [data-purpose="empty-state-card"] a')),
+            };
+          });
+        const before = await read();
+        assert.ok(before.hoverMedia, `Desktop hover media missing at ${width}px`);
+        await hoverPage.locator("#btn-tab-clickrun").hover();
+        await hoverPage.locator('nav[data-purpose="tabs"]').evaluate((nav) =>
+          Promise.all(nav.getAnimations({ subtree: true }).map((animation) => animation.finished.catch(() => {}))),
+        );
+        const after = await read();
+        assert.notEqual(after.tab.background, before.tab.background, `Tab hover feedback missing at ${width}px`);
+        assert.deepEqual(after.tab.radii, [12, 12, 12, 12]);
+        assert.ok(Math.abs(after.tab.width - before.tab.width) <= 0.5 && Math.abs(after.tab.height - before.tab.height) <= 0.5);
+        const ctaBefore = after.cta;
+        const cta = hoverPage.locator('#tab-smart > [data-purpose="empty-state-card"] a');
+        await cta.hover();
+        await cta.evaluate((element) =>
+          Promise.all(element.getAnimations().map((animation) => animation.finished.catch(() => {}))),
+        );
+        const ctaAfter = (await read()).cta;
+        assert.notEqual(ctaAfter.background, ctaBefore.background, `CTA hover feedback missing at ${width}px`);
+        assert.deepEqual(ctaAfter.radii, [12, 12, 12, 12]);
+        assert.ok(Math.abs(ctaAfter.width - ctaBefore.width) <= 0.5 && Math.abs(ctaAfter.height - ctaBefore.height) <= 0.5);
+      }
+    } finally {
+      await hoverCtx.close();
+    }
   }
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
@@ -133,6 +374,7 @@ try {
             }),
         ),
       );
+      await assertSmartTabs({ hover: id === "clickrun" && width === 390 });
       if (id === "clickrun" && process.env.NEXUS_UI_PREVIEW) {
         await tabs.evaluate((nav) =>
           Promise.all(nav.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {}))),
@@ -185,7 +427,59 @@ try {
       layout.labels.length === 3 &&
         layout.labels.every((item) => item.lineCount === 1 && !item.clipped),
     );
+    await assertSmartTabs({ hover: language === "en" });
   }
+  for (const direction of ["ltr", "rtl"]) {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.evaluate(() => {
+      localStorage.setItem("nexusLanguage", "tr");
+      localStorage.setItem("nexusLanguageManual", "1");
+    });
+    await page.goto(origin + "/nexus-smart.html");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await page.evaluate((direction) => {
+      document.documentElement.dir = direction;
+      const labels = [
+        "Uygulamalar ve tüm ev cihazları",
+        "Tıkla ve çalıştır otomasyon senaryoları",
+        "Otomasyonlar ve zamanlanmış görevler",
+      ];
+      document.querySelectorAll('nav[data-purpose="tabs"] > button').forEach((button, index) => {
+        button.textContent = labels[index];
+      });
+    }, direction);
+    const stressed = await assertSmartTabs();
+    assert.ok(stressed.overflow > 1, `Smart tabs stress case must exercise scrolling: ${direction}`);
+  }
+  for (const width of [480, 481, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await account("a@nexus.local");
+    await page.goto(origin + "/nexus-smart.html");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await assertSmartEmptyCard();
+    for (const id of ["smart", "clickrun", "automation"]) {
+      await page.locator("#btn-tab-" + id).click();
+      await assertSmartTabs();
+    }
+  }
+  for (const language of ["ar", "fa", "he", "ur"]) {
+    for (const width of [320, 481, 768]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate((language) => {
+        localStorage.setItem("nexusLanguage", language);
+        localStorage.setItem("nexusLanguageManual", "1");
+      }, language);
+      await page.goto(origin + "/nexus-smart.html");
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      await assertSmartEmptyCard();
+      await assertSmartTabs();
+    }
+  }
+  await page.evaluate(() => {
+    localStorage.setItem("nexusLanguage", "tr");
+    localStorage.setItem("nexusLanguageManual", "1");
+  });
+  await assertDesktopHover();
   for (const [width, height, columns] of [
     [390, 844, 1],
     [768, 1024, 2],

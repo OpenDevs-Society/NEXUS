@@ -366,7 +366,15 @@ const MEASURE = () => {
       const r = rect(ctl);
       if (r.width <= 2 || r.height <= 2) continue;            // display:contents gibi ölçülemez kapsayıcı
       if (r.width >= 32 && r.height >= 32) continue;          // görünen kutu zaten yeterli: ek ölçüm gerekmez
-      const hit = hitBox(ctl, r);
+      let hit = hitBox(ctl, r);
+      // A fixed footer can cover a control at the fold. Recheck the real hit
+      // area after scrolling it clear, retaining the original scroll position.
+      if ((hit.w < 32 || hit.h < 32) && nav && r.bottom + 16 > rect(nav).top && s.position !== "fixed") {
+        const y = window.scrollY;
+        window.scrollBy({ top: r.top - vh / 2, behavior: "instant" });
+        hit = hitBox(ctl, rect(ctl));
+        window.scrollTo({ top: y, behavior: "instant" });
+      }
       if (hit.h >= 32 && hit.w >= 32) continue;               // ::after/ataya taşan kutu yeterli
       out.tinyTargets.push({
         ...desc(ctl),
@@ -462,6 +470,14 @@ const MEASURE = () => {
 await mkdir(join(OUT, "shots"), { recursive: true });
 const browser = await chromium.launch();
 
+// Ölçüm sırasında örnek cihaz adreslerine veya gerçek hesap servislerine istek gönderme.
+async function localContext(options) {
+  const ctx = await browser.newContext({ ...options, serviceWorkers: "block" });
+  await ctx.route("**/*", r => new URL(r.request().url()).origin === "http://127.0.0.1:" + PORT
+    ? r.continue() : r.abort());
+  return ctx;
+}
+
 const contexts = {};
 for (const pk of profileKeys) {
   for (const sk of Object.keys(STATES)) {
@@ -469,9 +485,8 @@ for (const pk of profileKeys) {
     const st = STATES[sk];
     const ctxOpts = { ...prof };
     delete ctxOpts.desktopBridge;
-    const ctx = await browser.newContext(ctxOpts);
+    const ctx = await localContext(ctxOpts);
     ctx.setDefaultTimeout(15000);
-    if (st.offline) await ctx.route(/^https?:\/\/(?!(?:127\.0\.0\.1|localhost|192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.))/, (r) => r.abort());
     await ctx.addInitScript(
       ([user, seeded, devices, dark, bridge, offline, language]) => {
         try {
@@ -517,7 +532,16 @@ async function runJob(job) {
   // kullanıcıyı eve yönlendirir. Bu yüzden public sayfalar için ayrıca anonim bağlam.
   const pg = await ctx.newPage();
   const consoleErrors = [], pageErrors = [], failedReqs = [];
-  pg.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200)); });
+  const blocked = new Set();
+  pg.on("console", (m) => {
+    if (m.type() !== "error") return;
+    if (m.text() === "Failed to load resource: net::ERR_FAILED" && blocked.has(m.location().url)) return;
+    consoleErrors.push(m.text().slice(0, 200));
+  });
+  pg.on("request", (r) => {
+    const u = new URL(r.url());
+    if (/^https?:$/.test(u.protocol) && u.origin !== "http://127.0.0.1:" + PORT) blocked.add(u.href);
+  });
   pg.on("pageerror", (e) => pageErrors.push(String(e.message).slice(0, 200)));
   pg.on("requestfailed", (r) => {
     const u = r.url();
@@ -525,7 +549,12 @@ async function runJob(job) {
   });
   pg.on("response", (r) => { if (r.status() >= 400 && r.url().includes("127.0.0.1")) failedReqs.push(`${r.url().replace(`http://127.0.0.1:${PORT}/`, "")} → HTTP ${r.status()}`); });
 
-  const rec = { page, profile: pk, state: sk, language: LANGUAGE, url: `http://127.0.0.1:${PORT}/${page}` };
+  // Without an id the editor immediately redirects to Smart. Exercise the
+  // editor itself in every profile and check the missing-id route separately.
+  const query = page === "nexus-scenario-settings.html"
+    ? "?id=qa-scene&type=clickrun&title=" + encodeURIComponent(LANGUAGE === "tr" ? "Akşam ışıkları" : "Evening lights")
+    : "";
+  const rec = { page, profile: pk, state: sk, language: LANGUAGE, url: `http://127.0.0.1:${PORT}/${page}${query}` };
   try {
     const resp = await pg.goto(rec.url, { waitUntil: "domcontentloaded", timeout: 20000 });
     rec.httpStatus = resp?.status();
@@ -534,6 +563,10 @@ async function runJob(job) {
     rec.landedOn = pg.url().includes(page) ? page : pg.url().split("/").pop();
     rec.metrics = await pg.evaluate(MEASURE);
     if (!NO_SHOTS) {
+      await pg.evaluate(() => Promise.all([...document.images].filter(img => {
+        const r = img.getBoundingClientRect();
+        return r.width && r.height && r.top < innerHeight && r.bottom > 0;
+      }).map(img => img.decode())));
       const base = join(OUT, "shots", `${page.replace(/\.html$/, "")}__${pk}__${sk}`);
       try { await pg.screenshot({ path: `${base}.png` }); } catch (e) { rec.shotErr = String(e).slice(0, 90); }
       if (pk === "phone" || pk === "desktop") {
@@ -544,6 +577,7 @@ async function runJob(job) {
     rec.error = String(e).split("\n")[0].slice(0, 160);
   }
   rec.consoleErrors = [...new Set(consoleErrors)].slice(0, 8);
+  rec.blockedExternalOrigins = [...new Set([...blocked].map(url => new URL(url).origin))];
   rec.pageErrors = [...new Set(pageErrors)].slice(0, 8);
   rec.failedReqs = [...new Set(failedReqs)].slice(0, 12);
   await pg.close();
@@ -564,7 +598,7 @@ await Promise.all(workers);
 // Public sayfaların ANONİM (oturumsuz) denemesi — gerçek ilk açılış
 const anonResults = [];
 for (const pk of ["phone_xs", "phone", "phone_land", "desktop"]) {
-  const ctx = await browser.newContext({ ...PROFILES[pk] });
+  const ctx = await localContext({ ...PROFILES[pk] });
   ctx.setDefaultTimeout(15000);
   await ctx.addInitScript((language) => {
     localStorage.setItem("nexusLanguage", language);

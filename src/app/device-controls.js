@@ -625,8 +625,8 @@
       case "light":
         if (!on) return { text: "Kapalı", badge: "idle" };
         return {
-          text: hasCap(device, "brightness")
-            ? "Açık · %" + clamp(st.brightness, 0, 100, 60)
+          text: hasCap(device, "brightness") && Number.isFinite(st.brightness)
+            ? "Açık · %" + clamp(st.brightness, 0, 100, 0)
             : "Açık",
           badge: "on",
         };

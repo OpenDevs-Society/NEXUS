@@ -138,6 +138,10 @@ const browser = await chromium.launch();
 // Ortak: sayfayı aç, hata/boş durum var mı diye metnine bak, sonra yakala.
 async function shoot(context, p, outDir, tag) {
   const pg = await context.newPage();
+  const errors = [];
+  pg.on("pageerror", (e) => errors.push(e.message));
+  await pg.route("**/*", (route) => new URL(route.request().url()).origin === `http://127.0.0.1:${PORT}`
+    ? route.continue() : route.abort());
   if (p.protocol) {
     await pg.addInitScript((protocol) => {
       const key = "shots@nexus.local_nexusPairedDevices";
@@ -149,6 +153,17 @@ async function shoot(context, p, outDir, tag) {
   }
   await pg.goto(`http://127.0.0.1:${PORT}/${p.path}`, { waitUntil: "domcontentloaded", timeout: 20000 });
   await pg.waitForTimeout(p.wait);
+  await pg.evaluate(async () => {
+    await document.fonts.ready;
+    const visible = [...document.images].filter((img) => {
+      const r = img.getBoundingClientRect();
+      return r.width && r.height && r.bottom > 0 && r.top < innerHeight;
+    });
+    await Promise.all(visible.map((img) => img.decode()));
+  });
+  if (errors.length || new URL(pg.url()).pathname !== "/" + p.path) {
+    throw new Error(`${tag}/${p.name} ${pg.url()} ${errors.join(", ")}`);
+  }
   // FAB gerçek telefonda sağ kenara yapışık (right:0, sol köşeleri yuvarlak). Kaydırma
   // çubuğu ve dock animasyonu onu içeride yüzer gibi gösteriyordu.
   // CSP style-src 'self' inline <style> bloklarını reddeder; aynı capture stilini

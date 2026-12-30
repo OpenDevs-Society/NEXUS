@@ -402,7 +402,7 @@ function qsHexCls(hex) { return String(hex || '#4C7DFF').replace('#', '').toLowe
     function smartRecCard(item, esc) {
       return '<a href="nexus-smart-app-detail.html?id=' + encodeURIComponent(item.id) + '" class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center space-x-4 cursor-pointer active:scale-[0.98] transition-transform block">' +
         '<div class="w-32 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative">' +
-        '<img alt="' + esc(item.title) + '" class="w-full h-full object-cover" src="' + esc(item.heroImage) + '" loading="lazy"/>' +
+        '<img alt="" class="w-full h-full object-cover" src="' + esc(item.heroImage) + '" loading="lazy"/>' +
         '<div class="absolute inset-0 bg-black/10"></div>' +
         '</div>' +
         '<div class="min-w-0">' +
@@ -440,7 +440,7 @@ function qsHexCls(hex) { return String(hex || '#4C7DFF').replace('#', '').toLowe
     });
 
     window.addEventListener('pageshow', function(e) {
-      if (e.persisted || true) {
+      if (e.persisted) {
         renderCustomAutomations();
         renderSmartRecommendations();
         if (typeof lucide !== 'undefined') lucide.createIcons();

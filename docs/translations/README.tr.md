@@ -15,12 +15,19 @@ Cihazlarınızla **doğrudan kendi yerel ağınızda** konuşan tek uygulama —
 - [Polski](README.pl.md) ([FAQ](FAQ.pl.md))
 
 <p align="center">
-  <img src="../../docs/store/screenshots/en/01-home.png" width="420" alt="Cihazlar ve canlı durumlarıyla masaüstü ana ekranı"/>
-  <img src="../../docs/store/screenshots/en/02-light.png" width="420" alt="Parlaklık, renk ve ton denetimleriyle ışık kontrolü"/>
-  <img src="../../docs/store/screenshots/en/05-leaving-home.png" width="420" alt="Evden çıkış özeti: açık kalan cihazlar"/>
-  <img src="../../docs/store/screenshots/en/07-home-dark.png" width="420" alt="Koyu temada ana ekran"/>
+  <img src="../../docs/store/screenshots/tr/01-home.png" width="420" alt="Cihazlar ve canlı durumlarıyla masaüstü ana ekranı"/>
+  <img src="../../docs/store/screenshots/tr/02-light.png" width="420" alt="Parlaklık, renk ve ton denetimleriyle ışık kontrolü"/>
+  <img src="../../docs/store/screenshots/tr/05-leaving-home.png" width="420" alt="Evden çıkış özeti: açık kalan cihazlar"/>
+  <img src="../../docs/store/screenshots/tr/07-home-dark.png" width="420" alt="Koyu temada ana ekran"/>
 </p>
-<p align="center"><sub>Yerleşik demo cihazları bulunan resmî Home Assistant sunucusuna bağlı gerçek uygulama ekranları.</sub></p>
+<p align="center"><sub>Örnek cihaz verileriyle çalışan NEXUS masaüstü uygulamasından alınan görüntüler.</sub></p>
+
+<p align="center">
+  <img src="../../www/public/images/shots/home.png" width="200" alt="Mobil ana ekran"/>
+  <img src="../../www/public/images/shots/smart.png" width="200" alt="Akıllı uygulamalar"/>
+  <img src="../../www/public/images/shots/lighting.png" width="200" alt="Aydınlatma ayarları"/>
+  <img src="../../www/public/images/shots/dark/scenes.png" width="200" alt="Koyu temada film modu"/>
+</p>
 
 ## Neden NEXUS
 
@@ -37,7 +44,7 @@ Cihazlarınızla **doğrudan kendi yerel ağınızda** konuşan tek uygulama —
 Masaüstü programı, pencere içine sarılmış bir web sayfasından ibaret değildir — geniş ekrana özel düzeni, yan gezinme menüsü, sistem tepsisi ve arka planda çalışan otomasyon işçisi vardır:
 
 <p align="center">
-  <img src="../../www/public/images/shots/desktop/home.png" width="640" alt="Masaüstü kontrol paneli"/>
+  <img src="../../docs/store/screenshots/tr/04-room-scenes.png" width="640" alt="Masaüstünde oda sahneleri"/>
 </p>
 
 ## Ekranlar ve uygulamalar

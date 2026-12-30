@@ -1,7 +1,7 @@
 {
   "name": "nexus-desktop",
   "productName": "NEXUS",
-  "version": "1.0.77",
+  "version": "1.0.78",
   "description": "NEXUS — smart home assistant for your desktop",
   "homepage": "https://nexus-smarthome.pages.dev",
   "main": "main.cjs",
@@ -25,7 +25,7 @@
     "hap-nodejs": "^0.14.3"
   },
   "devDependencies": {
-    "electron": "45.8.2",
+    "electron": "45.8.3",
     "electron-builder": "26.18.0"
   },
   "overrides": {

@@ -61,7 +61,7 @@ p, .nx-empty__desc, .nx-notice, li { text-wrap: pretty; }
   --nx-gradient: linear-gradient(135deg, var(--nx-accent,#4C7DFF) 0%, #22D3EE 100%);
 
   --nx-page: #ECE9FD;
-  --nx-page-gradient: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%);
+  --nx-page-gradient: linear-gradient(180deg, #ECE9FD 0%, #F4F6FC 48%, #E9EDFA 100%);
   --nx-surface: #FFFFFF;
   --nx-surface-2: #F4F5FA;
   --nx-text: #0F172A;
@@ -110,7 +110,7 @@ html { scrollbar-gutter: stable; background-color: var(--nx-page); }
 /* Açık temada tam genişlik krom (alt menü, üst bar, sayfa kabuğu) lila kalsın;
    kartların beyaz yüzeyi bilinçli kontrasttır, burası zemin sızıntısı değildir. */
 html:not(.dark) nav[data-purpose="bottom-nav"] {
-  background-color: color-mix(in srgb, #ECE9FD 88%, #fff) !important;
+  background-color: color-mix(in srgb, var(--nx-page) 38%, #fff) !important;
   border-top-color: rgba(var(--nx-accent-rgbc,76,125,255),0.12) !important;
 }
 html:not(.dark) header.bg-white,
@@ -135,7 +135,7 @@ html:not(.dark) .bg-comfort-gradient,
 html:not(.dark) .bg-smart-gradient,
 html:not(.dark) .bg-welcome-gradient,
 html:not(.dark) .bg-nexus-gradient {
-  background: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%) !important;
+  background: var(--nx-page-gradient) !important;
 }
 html:not(.dark) .bg-bg-main,
 html:not(.dark) .bg-nexus-bg {
@@ -278,6 +278,10 @@ html.dark .nx-empty__chips-row .nx-empty__chip { color: #cbd5e1; background: rgb
 .nx-sdot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 7px; vertical-align: middle; background: #94a3b8; flex: none; }
 .nx-sdot.is-on { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.18); }
 .nx-sdot.is-warn { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.18); }
+nav[data-purpose="bottom-nav"] a[aria-current="page"] {
+  background: var(--nx-primary-soft);
+  border-radius: 14px;
+}
 #favorites-grid > a > p[id] {
   display: block;
   white-space: nowrap;
@@ -602,7 +606,7 @@ html.dark .shadow-\[0_12px_36px_rgba\(15\2c 23\2c 42\2c 0\.08\)\] { box-shadow: 
 .text-text-secondary { color: #6B7280; }
 .bg-bg-main { background-color: #ECE9FD; }
 /* Sohbet ekranının yerel zeminleri */
-.bg-nexus-gradient { background-image: linear-gradient(180deg, #ECE9FD 0%, #DDD8FB 100%); }
+.bg-nexus-gradient { background-image: linear-gradient(180deg, #ECE9FD 0%, #F4F6FC 48%, #E9EDFA 100%); }
 .bg-nexus-plus-bg { background-color: #416ad9; background-color: color-mix(in srgb, var(--nx-accent,#4C7DFF) 85%, #000); }
 /* Beyaz metinli accent zeminler (rozet/chip): WCAG AA >= 4.5:1 için accent %15 koyulaştırılır.
    color-mix desteklemeyen motorlar için önce düz #416ad9 (default accent'in %85'i) düşülür. */
@@ -1198,7 +1202,8 @@ html.dark .nx-dev-state.is-on { color: #F1F5F9 !important; }
 /* 6) Boş favori kartı: durum metni bir sonraki adımı işaret etsin (birincil renk + ok). */
 .nx-fav-empty { color: var(--nx-primary) !important; font-weight: 600 !important; }
 html:not([style*="--nx-accent"]) .nx-fav-empty { color: var(--nx-fill) !important; }
-.nx-fav-empty::after { content: " \203A"; font-weight: 700; }
+.nx-fav-empty::after { content: "\203A"; margin-inline-start: 4px; font-weight: 700; }
+[dir="rtl"] .nx-fav-empty::after { content: "\2039"; }
 html.dark .nx-fav-empty { color: #8FB0FF !important; }
 
 /* 7) Şablon senaryo sayfaları: kahraman kartı içeriğin yarısını kaplamasın; yatay ve kompakt
@@ -1251,7 +1256,7 @@ html:not(.dark) .nx-text-link { color: #3358D4 !important; }
        sütunun iki satırında kalır; CTA <a> olduğu için grid seçicisi de a'dır. */
 #tab-smart > [data-purpose="empty-state-card"] {
   display: grid !important; grid-template-columns: 48px minmax(0,1fr) auto; column-gap: 14px; row-gap: 0;
-  align-items: center; padding: 16px 18px !important; margin-bottom: 24px !important; text-align: left;
+  align-items: center; padding: 16px 18px !important; margin-bottom: 24px !important; text-align: start;
 }
 #tab-smart > [data-purpose="empty-state-card"] > div:first-child { grid-column: 1; grid-row: 1 / span 2; margin: 0 !important; width: 48px; height: 48px; border-radius: 14px; background: var(--nx-primary-soft, #ECF1FF); display: flex; align-items: center; justify-content: center; }
 #tab-smart > [data-purpose="empty-state-card"] > div:first-child svg { width: 28px !important; height: 28px !important; color: var(--nx-primary) !important; }
@@ -2176,6 +2181,12 @@ html:not([lang="tr"]):not([lang="en"]) .nx-side-ai-txt :is(b, small) { white-spa
 [data-purpose="nexus-points-card"] h2 { overflow-wrap: anywhere; hyphens: auto; }
 #tab-smart > [data-purpose="empty-state-card"] { grid-template-columns: 48px minmax(0, 1fr) fit-content(42%) !important; }
 #tab-smart > [data-purpose="empty-state-card"] a { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+html[data-nx-page="smart"] :is(.nx-empty__cta, #tab-smart > [data-purpose="empty-state-card"] a) { border-radius: 12px; }
+@media (hover: hover) {
+  html[data-nx-page="smart"] :is(.nx-empty__cta, #tab-smart > [data-purpose="empty-state-card"] a):hover { background-color: var(--nx-primary-press) !important; }
+}
+html:not([style*="--nx-accent"])[data-nx-page="smart"] :is(.nx-empty__cta, #tab-smart > [data-purpose="empty-state-card"] a):active { background-color: #2A57D8 !important; }
+html[style*="--nx-accent"][data-nx-page="smart"] :is(.nx-empty__cta, #tab-smart > [data-purpose="empty-state-card"] a):active { background-color: var(--nx-primary-press) !important; }
 @media (max-width: 480px) {
   #tab-smart > [data-purpose="empty-state-card"] { grid-template-columns: 48px minmax(0, 1fr) !important; }
   #tab-smart > [data-purpose="empty-state-card"] a { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 12px; }
@@ -2231,8 +2242,9 @@ html.nx-plat-android:not(.nx-desk) .nx-full-head { padding-top: calc(env(safe-ar
   .picker-shell > nav .picker-tab { flex: 0 0 auto; min-height: 36px; padding-inline: 0; font-size: 12px !important; white-space: nowrap; }
 }
 
-/* Akıllı sayfa sekmeleri dar telefonda etiketleri satır satır kırmak yerine kaydırır. */
+/* Akıllı sekmeler: sığdığında grup ortada, taşınca auto-margin'lar sıfırlanır ve iki uç kaydırılabilir. */
 html[data-nx-page="smart"] nav[data-purpose="tabs"] {
+  justify-content: flex-start;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -2241,7 +2253,41 @@ html[data-nx-page="smart"] nav[data-purpose="tabs"] {
 html[data-nx-page="smart"] nav[data-purpose="tabs"]::-webkit-scrollbar { display: none; }
 html[data-nx-page="smart"] nav[data-purpose="tabs"] > button {
   flex: 0 0 auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .78);
+  color: #475569;
+  box-shadow: inset 0 0 0 1px rgba(100, 116, 139, .24);
   white-space: nowrap;
+}
+html[data-nx-page="smart"] nav[data-purpose="tabs"] > button:first-child { margin-inline-start: auto; }
+html[data-nx-page="smart"] nav[data-purpose="tabs"] > button:last-child { margin-inline-end: auto; }
+html[data-nx-page="smart"] nav[data-purpose="tabs"] > button.tab-active {
+  background: rgba(var(--nx-accent-rgbc, 76, 125, 255), .12);
+  color: var(--nx-accent-text, #2452D9);
+  box-shadow: inset 0 0 0 1px rgba(var(--nx-accent-rgbc, 76, 125, 255), .36);
+}
+html.dark[data-nx-page="smart"] nav[data-purpose="tabs"] > button {
+  background: rgba(30, 41, 59, .78);
+  color: #cbd5e1;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .26);
+}
+html.dark[data-nx-page="smart"] nav[data-purpose="tabs"] > button.tab-active {
+  background: rgba(var(--nx-accent-rgbc, 76, 125, 255), .24);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(var(--nx-accent-rgbc, 76, 125, 255), .48);
+}
+@media (hover: hover) {
+  html[data-nx-page="smart"] nav[data-purpose="tabs"] > button:hover {
+    background: #eef2ff;
+    box-shadow: inset 0 0 0 1px rgba(var(--nx-accent-rgbc, 76, 125, 255), .34);
+  }
+  html[data-nx-page="smart"] nav[data-purpose="tabs"] > button.tab-active:hover {
+    background: rgba(var(--nx-accent-rgbc, 76, 125, 255), .18);
+  }
+  html.dark[data-nx-page="smart"] nav[data-purpose="tabs"] > button:hover { background: rgba(51, 65, 85, .92); }
+  html.dark[data-nx-page="smart"] nav[data-purpose="tabs"] > button.tab-active:hover {
+    background: rgba(var(--nx-accent-rgbc, 76, 125, 255), .30);
+  }
 }
 
 /* ---------- Slice 12: cssText -> sinif tasimalari ---------- */

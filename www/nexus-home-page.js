@@ -2,28 +2,31 @@
   function g(k) { try { return window.nexusGetItem ? window.nexusGetItem(k) : localStorage.getItem(k); } catch (e) { return null; } }
   function arr(k) { try { var v = JSON.parse(g(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function updateAside() {
-    var devs = arr('nexusPairedDevices').concat(arr('nexusLocalDevices'));
     var autos = arr('nexusCustomAutomations');
-    var states = {}; try { states = JSON.parse(g('nexusDeviceStates') || '{}') || {}; } catch (e) {}
-    var active = 0;
-    devs.forEach(function (d, idx) {
-      var st = (d && d.id && states[d.id]) || states[idx] || (d && d.state) || {};
-      if (st.switch === true || st.on === true) active++;
+    var total = 0, active = 0, waiting = 0, unknown = 0;
+    forEachHomeDevice(function (device, index) {
+      total++;
+      if (homeDeviceUnavailable(device, index)) { waiting++; return; }
+      var state = window.NX.stateOf(device);
+      if (state.switch === true) active++;
+      else if (state.switch !== false) unknown++;
     });
     var dEl = document.getElementById('nx-aside-dev-count');
     var aEl = document.getElementById('nx-aside-auto-count');
     var onEl = document.getElementById('nx-aside-active-count');
-    if (dEl) dEl.textContent = String(devs.length);
+    if (dEl) dEl.textContent = String(total);
     if (aEl) aEl.textContent = String(autos.length);
-    if (onEl) onEl.textContent = String(active);
+    if (onEl) onEl.textContent = active || !(unknown || waiting) ? String(active) : '—';
     var sDot = document.getElementById('nx-aside-dot');
     var sTxt = document.getElementById('nx-aside-status-text');
     if (sDot && sTxt) {
       var tt = window.nexusT || function (a) { return a; };
-      sDot.className = 'nx-sdot' + (active > 0 ? ' is-on' : '');
-      sTxt.textContent = devs.length === 0
-        ? tt('Henüz cihaz eklenmedi', 'No devices added yet')
-        : (active > 0 ? tt('Evde açık cihaz var', 'Devices are on at home') : tt('Tüm cihazlar kapalı', 'All devices are off'));
+      sDot.className = 'nx-sdot' + (waiting ? ' is-warn' : active ? ' is-on' : '');
+      if (!total) sTxt.textContent = tt('Henüz cihaz eklenmedi', 'No devices added yet');
+      else if (waiting) sTxt.textContent = tt('{0} cihaz bağlı değil', '{0} not connected').replace('{0}', waiting);
+      else if (active) sTxt.textContent = tt('Evde açık cihaz var', 'Devices are on at home');
+      else if (unknown) sTxt.textContent = tt('Durum okunmadı', 'State not read');
+      else sTxt.textContent = tt('Tüm cihazlar kapalı', 'All devices are off');
     }
   }
   /* Favori kartların durum noktası: yalnızca gerçek duruma göre yeşil yanar */
@@ -66,20 +69,15 @@ document.addEventListener('click', function (event) {
       event.stopPropagation();
       window.location.href = 'nexus-chat.html?helper=ready';
       break;
-    case 'toggle-favorites': {
-      var favoriteGrid = document.getElementById('favorites-grid');
-      if (!favoriteGrid) break;
-      favoriteGrid.classList.toggle('hidden');
-      control.classList.toggle('-rotate-90');
-      nexusSetItem('nexusFavoritesCollapsed', favoriteGrid.classList.contains('hidden') ? 'true' : 'false');
-      break;
-    }
+    case 'toggle-favorites':
     case 'toggle-devices': {
-      var devicesGrid = document.getElementById('dynamic-devices-grid');
-      if (!devicesGrid) break;
-      devicesGrid.classList.toggle('hidden');
-      control.classList.toggle('-rotate-90');
-      nexusSetItem('nexusDevicesCollapsed', devicesGrid.classList.contains('hidden') ? 'true' : 'false');
+      var grid = document.getElementById(control.getAttribute('aria-controls'));
+      if (!grid) break;
+      var collapsed = grid.classList.toggle('hidden');
+      control.classList.toggle('-rotate-90', collapsed);
+      control.setAttribute('aria-expanded', String(!collapsed));
+      var key = grid.id === 'favorites-grid' ? 'nexusFavoritesCollapsed' : 'nexusDevicesCollapsed';
+      nexusSetItem(key, String(collapsed));
       break;
     }
   }
@@ -240,7 +238,8 @@ lucide.createIcons();
       }
       renderDndCard();
       // Geri sayımı güncel tut (dakika hassasiyeti yeterli)
-      setInterval(renderDndCard, 30000);
+      clearInterval(window.nexusDndCardTimer);
+      window.nexusDndCardTimer = setInterval(renderDndCard, 30000);
 
       // Gerçek hane adıyla senkron (nexusHousehold)
       var householdName = typeof window.getPrimaryHouseholdName === 'function'
@@ -290,13 +289,13 @@ lucide.createIcons();
       var favToggleBtn = document.getElementById('favorites-toggle-btn');
       if (favGrid && nexusGetItem('nexusFavoritesCollapsed') === 'true') {
         favGrid.classList.add('hidden');
-        if (favToggleBtn) favToggleBtn.classList.add('-rotate-90');
+        if (favToggleBtn) { favToggleBtn.classList.add('-rotate-90'); favToggleBtn.setAttribute('aria-expanded', 'false'); }
       }
       var devGrid = document.getElementById('dynamic-devices-grid');
       var devToggleBtn = document.getElementById('devices-toggle-btn');
       if (devGrid && nexusGetItem('nexusDevicesCollapsed') === 'true') {
         devGrid.classList.add('hidden');
-        if (devToggleBtn) devToggleBtn.classList.add('-rotate-90');
+        if (devToggleBtn) { devToggleBtn.classList.add('-rotate-90'); devToggleBtn.setAttribute('aria-expanded', 'false'); }
       }
     })();
 
