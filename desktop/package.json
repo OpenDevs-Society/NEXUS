@@ -54,6 +54,7 @@
       "app/**/*"
     ],
     "asar": true,
+    "afterPack": "./scripts/verify-mac-app.cjs",
     "asarUnpack": [
       "resources/icons/**/*",
       "resources/icon.png",
@@ -141,6 +142,7 @@
       "deleteAppDataOnUninstall": false
     },
     "mac": {
+      "mergeASARs": false,
       "target": [
         {
           "target": "dmg",

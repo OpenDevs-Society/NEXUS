@@ -141,6 +141,7 @@ if (argv.includes("--asar")) {
       })(tree, "");
       checked.asarEntries = paths.size;
       const requiredInPackage = [
+        "/package.json",
         "/main.cjs",
         "/preload.cjs",
         "/kit/bridge.cjs",
@@ -149,6 +150,8 @@ if (argv.includes("--asar")) {
         "/app/push.js",
         "/app/firebase-messaging-sw.js",
         "/app/index.html",
+        "/app/cloud-sync.js",
+        "/app/login-page.js",
         "/app/css/nexus-ui.css",
         "/node_modules/hap-nodejs/package.json",
       ];
