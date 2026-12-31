@@ -726,8 +726,9 @@ describe("generated marketing site static script CSP", () => {
         ),
       ];
       if (buttons.length) pages.set(file, buttons.length);
-      const optionValues = [...html.matchAll(/<option value="([^"]*)">/g)].map((match) =>
-        decode(match[1]),
+      const topics = html.match(/<select\b[^>]*id="nxContactCategory"[^>]*>([\s\S]*?)<\/select>/i);
+      const optionValues = [...(topics?.[1] ?? "").matchAll(/<option value="([^"]*)">/g)].map(
+        (match) => decode(match[1]),
       );
       for (const match of buttons) {
         const tag = match[0];

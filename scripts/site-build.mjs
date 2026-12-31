@@ -16,8 +16,7 @@ import {
 
 const SITE_LANGS = getSiteLanguages();
 
-// Dil menüsündeki bayraklar (branding/flags, flag-icons MIT). Ülkesi olmayan/çok ülkeli diller en yaygın ülkeyle eşlenir;
-// dil adı ve kodu yanında göründüğü için bayrak yalnızca görsel ipucudur.
+// Yalnızca kapalı dil seçicide etkin bölgeyi gösterir (branding/flags, flag-icons MIT).
 const LANG_FLAG = {
   af: 'za', am: 'et', ar: 'sa', bg: 'bg', bn: 'bd', bs: 'ba', ca: 'es-ct', cs: 'cz', da: 'dk', de: 'de', el: 'gr',
   en: 'gb', es: 'es', et: 'ee', eu: 'es-pv', fa: 'ir', fi: 'fi', fil: 'ph', fr: 'fr', ga: 'ie', gl: 'es-ga', gu: 'in',
@@ -27,8 +26,6 @@ const LANG_FLAG = {
   sr: 'rs', sv: 'se', sw: 'tz', ta: 'in', te: 'in', th: 'th', tr: 'tr', uk: 'ua', ur: 'pk', vi: 'vn',
   'zh-Hans': 'cn', 'zh-Hant': 'tw', zu: 'za',
 };
-// Her dil bayrakla gösterilir: birkaç dil aynı bayrağı paylaşsa da (ör. Hindistan)
-// listedeki bütün satırlar aynı biçimde durur; dili ayırt eden kendi adıdır.
 function langFlag(l) {
   const c = LANG_FLAG[l];
   if (!c) return '';
@@ -75,9 +72,7 @@ function getLegalDoc(name, lang = 'en') {
 }
 import { siApple, siLinux, siShelly, siTasmota, siEsphome, siPhilipshue, siHomeassistant, siTplink, siLifx, siZigbee, siMqtt } from 'simple-icons';
 
-/* --- Platform logoları: resmi logo biçimleri (simple-icons) ---
-   Apple ve Raspberry Pi kendi marka renkleriyle; Tux'un simple-icons marka
-   rengi (#FCC624) açık zeminde okunmaz olduğundan gövde siyahı kullanılır. */
+/* Açık zeminde kontrast için Tux simgesinde koyu gövde rengi kullanılır. */
 const OSI = (fill, path) =>
   `<svg viewBox="0 0 24 24" fill="${fill.startsWith('#') ? fill : '#' + fill}" width="15" height="15" aria-hidden="true"><path d="${path}"/></svg>`;
 const LOGO_APPLE = OSI(siApple.hex, siApple.path);
@@ -212,8 +207,12 @@ function getPlatformLogo(plat) {
   return BRAND_LOGOS.windows;
 }
 
+function desktopMarks() {
+  return ['windows', 'macos', 'linux'].map(getPlatformLogo).join('');
+}
+
 function platformMarks() {
-  return `<span class="plat-marks" aria-hidden="true">${getPlatformLogo('windows')}${getPlatformLogo('macos')}${getPlatformLogo('linux')}${getPlatformLogo('android')}</span>`;
+  return `<span class="plat-marks" aria-hidden="true">${desktopMarks()}${getPlatformLogo('android')}</span>`;
 }
 
 function platformDownloadBtn(href, btnClass = 'btn btn-primary', isTr = false) {
@@ -275,33 +274,29 @@ function nxToggleTheme(){
 }
 
 // Dil menüsü: konumu ekrana sığdırır, arama filtresi ve klavye gezinmesini yönetir
+function nxLangKey(value){
+  return value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').trim();
+}
 function nxFilterLangMenu(d, q){
   if(!d)return;
-  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
+  var term=nxLangKey(q||''),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
   if(clr)clr.hidden=!term;
   if(!list)return;
-  list.classList.toggle('searching',!!term);
-  var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
-  for(var i=0;i<total;i++){
-    var b=btns[i],hay=b.getAttribute('data-q')||b.textContent.toLowerCase();
-    var ok=!term||hay.indexOf(term)!==-1;
-    b.hidden=!ok;
-    if(ok)shown++;
+  var btns=list.querySelectorAll('.lang-btn'),shown=0;
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i],hay=nxLangKey(b.getAttribute('data-q')||b.textContent);
+    b.hidden=!!term&&hay.indexOf(term)===-1;
+    if(!b.hidden)shown++;
   }
-  if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
-  var groups=list.querySelectorAll('.lang-group');
-  for(var g=0;g<groups.length;g++){
-    var gb=groups[g].querySelectorAll('.lang-btn'),any=false;
-    for(var j=0;j<gb.length;j++){if(!gb[j].hidden){any=true;break}}
-    groups[g].hidden=!any;
-  }
+  list.scrollTop=0;
+  if(cnt)cnt.textContent=term?(shown+' / '+btns.length):'';
   if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='"'+q.trim()+'" — 0'}
 }
 document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
   document.documentElement.classList.toggle('nx-lang-open',!!d.open);
   var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
-  if(!d.open){d.classList.remove('show-all');if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
+  if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
   if(m){
     if(innerWidth<=600){
       m.style.setProperty('--lang-shift','0px');
@@ -333,12 +328,6 @@ document.addEventListener('click',function(ev){
     if(inp){inp.value='';nxFilterLangMenu(sw,'');inp.focus();}
     return;
   }
-  var more=ev.target.closest?ev.target.closest('.lang-more'):null;
-  if(more){
-    var swm=more.closest('.lang-switch');
-    if(swm){swm.classList.add('show-all');var nxt=swm.querySelector('.lang-rest .lang-btn');if(nxt)try{nxt.focus({preventScroll:true})}catch(e){}}
-    return;
-  }
   var cls=ev.target.closest?ev.target.closest('.lang-close,.lang-backdrop'):null;
   if(cls){
     var swc=cls.closest('.lang-switch');
@@ -350,7 +339,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('keydown',function(ev){
   var d=document.querySelector('.lang-switch[open]');if(!d)return;
   var inp=d.querySelector('.lang-search');
-  if(ev.key==='Enter'&&inp&&document.activeElement===inp){
+  if(ev.key==='Enter'&&!ev.isComposing&&inp&&inp.value.trim()&&document.activeElement===inp){
     var first=d.querySelector('.lang-btn[href]:not([hidden])');
     if(first){ev.preventDefault();first.click()}
     return;
@@ -2386,9 +2375,16 @@ document.addEventListener('DOMContentLoaded',function(){
         grid.prepend(match);
       }
       // Architecture is a convenience default. Every download remains a normal link.
-      var cpu = grid.querySelector('.dl-cpus');
-      if(cpu && plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device)){
-        cpu.querySelector('#linux-arm64').checked = true;
+      var cpu = grid.querySelector('#linux-cpu');
+      if(cpu){
+        function showCpu(){
+          cpu.title = cpu.selectedOptions[0].textContent;
+        }
+        if(plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device + ' ' + navigator.platform)){
+          cpu.value = 'ARM64';
+        }
+        showCpu();
+        cpu.addEventListener('change', showCpu);
       }
     }
 
@@ -2433,54 +2429,38 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 
 // ---------- HTML Üretim Fonksiyonları ----------
-function langNames(l) {
-  let native = l.toUpperCase();
-  let en = l.toUpperCase();
-  try {
-    const n = new Intl.DisplayNames([l], { type: 'language' }).of(l);
-    const short = n ? n.replace(/\s*[(（].*[)）]\s*$/, '') : n;
-    if (short) native = short.charAt(0).toLocaleUpperCase(l) + short.slice(1);
-  } catch {}
-  try {
-    en = new Intl.DisplayNames(['en'], { type: 'language' }).of(l) || l;
-  } catch {}
-  return { native, en };
-}
+// Keep region and script qualifiers so both Chinese writing systems remain distinct.
+const languageNames = new Map(SITE_LANGS.map(code => {
+  const names = new Intl.DisplayNames([code], { type: 'language' });
+  const name = names.of(code) || code;
+  return [code, { names, native: name.charAt(0).toLocaleUpperCase(code) + name.slice(1) }];
+}));
+const languageOrder = [...SITE_LANGS].sort((a, b) =>
+  languageNames.get(a).native.localeCompare(languageNames.get(b).native, 'en', { sensitivity: 'base' })
+);
 
 function renderHeader(c, currentPath = '') {
   const isTr = c.lang === 'tr';
   const clean = currentPath.replace(/^\/?[a-zA-Z0-9_-]+\//i, '').replace(/\.html$/i, '');
   const pathPart = clean && clean !== 'index' ? `${clean}.html` : '';
 
-  // Açılışta görünen diller: aktif dil + en yaygınlar. Kalanı alfabetik, "Tüm diller" ile.
-  const SUGGESTED = [c.lang, 'en', 'tr', 'de', 'es', 'fr', 'ru'];
-  const suggested = [...new Set(SUGGESTED)].filter((l) => SITE_LANGS.includes(l)).slice(0, 6);
-  const rest = SITE_LANGS.filter((l) => !suggested.includes(l)).sort((a, b) =>
-    langNames(a).native.localeCompare(langNames(b).native, 'en', { sensitivity: 'base' }),
-  );
-
+  const localNames = languageNames.get(c.lang).names;
   const langBtn = (l) => {
-    const lUpper = l.toUpperCase();
-    const { native, en } = langNames(l);
-    const q = esc(`${l} ${native} ${en}`.toLowerCase());
+    const { native } = languageNames.get(l);
+    const local = localNames.of(l) || native;
+    const en = languageNames.get('en').names.of(l);
+    const q = esc([...new Set([l, native, local, en])].join(' '));
+    const translation = local.localeCompare(native, c.lang, {sensitivity:'base'}) === 0
+      ? '' : `<span class="lang-local" lang="${c.lang}" dir="auto">${esc(local)}</span>`;
+    const label = `<span class="lang-meta"><span class="lang-native" dir="auto">${esc(native)}</span>${translation}</span><small dir="ltr">${l.toUpperCase()}</small>`;
     if (l === c.lang) {
-      return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span><span class="lang-check-wrap" aria-hidden="true"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>`;
+      return `<span class="lang-btn active" aria-current="true" lang="${l}" data-q="${q}">${label}<span class="lang-check-wrap" aria-hidden="true"><svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>`;
     }
-    const href =
-      l === 'en'
-        ? pathPart
-          ? `/${pathPart}?lang=en`
-          : `/?lang=en`
-        : pathPart
-          ? `/${l}/${pathPart}?lang=${l}`
-          : `/${l}/?lang=${l}`;
-    return `<a href="${href}" class="lang-btn" lang="${l}" hreflang="${l}" data-q="${q}">${langFlag(l)}<span class="lang-meta"><span class="lang-native">${esc(native)}</span><small>${lUpper}</small></span></a>`;
+    const href = `/${l === 'en' ? '' : l + '/'}${pathPart}?lang=${l}`;
+    return `<a href="${href}" class="lang-btn" lang="${l}" hreflang="${l}" data-q="${q}">${label}</a>`;
   };
 
-  const langBtns =
-    `<div class="lang-group">${suggested.map(langBtn).join('')}</div>` +
-    `<button type="button" class="lang-more">${isTr ? 'Tüm diller' : tx('All languages')} (${SITE_LANGS.length})</button>` +
-    `<div class="lang-group lang-rest">${rest.map(langBtn).join('')}</div>`;
+  const langBtns = [c.lang, ...languageOrder.filter(l => l !== c.lang)].map(langBtn).join('');
 
   const searchPh = isTr ? 'Dil ara…' : tx('Search languages…');
 
@@ -2508,11 +2488,12 @@ function renderHeader(c, currentPath = '') {
           <div class="lang-menu-head">
             <div class="lang-menu-title">
               <span class="lang-menu-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>${isTr ? 'Dil seçimi' : tx('Language selection')}</span></span>
+              <span class="lang-menu-count" dir="ltr" role="status"></span>
               <button type="button" class="lang-close" aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="lang-search-wrap"><svg class="lang-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" class="lang-search" autocomplete="off" spellcheck="false" placeholder="${esc(searchPh)}" aria-label="${isTr ? 'Dil seçimi' : tx('Language selection')}"><button type="button" class="lang-search-clear" hidden aria-label="${isTr ? 'Kapat' : tx('Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
           </div>
-          <div class="lang-list">${langBtns}</div>
+          <div class="lang-list" role="group" aria-label="${isTr ? 'Tüm diller' : esc(tx('All languages'))}">${langBtns}</div>
           <div class="lang-empty" hidden></div>
         </div>
       </details>
@@ -2692,15 +2673,10 @@ function integrationGroups(c) {
 
 function renderIntGroup(g) {
   const chips = `<div class="chips">${g.items.map((i) => `<span class="chip">${getBrandLogo(i)}${esc(i)}</span>`).join('')}</div>`;
-  const logos =
-    g.kind === 'desktop'
-      ? `${getPlatformLogo('windows')}${getPlatformLogo('linux')}`
-      : '';
-  const mark = logos ? `<div class="int-logo-row" aria-hidden="true">${logos}</div>` : '';
   if (g.kind === 'desktop') {
     return `<div class="int-desktop rv">
       <div>
-        ${mark}
+        <div class="int-logo-row" aria-hidden="true">${desktopMarks()}</div>
         <span class="int-kicker">${esc(g.kicker)}</span>
         <h3>${esc(g.title)}</h3>
         <p class="int-hint">${esc(g.hint)}</p>
@@ -2708,7 +2684,7 @@ function renderIntGroup(g) {
       ${chips}
     </div>`;
   }
-  return `<div class="card rv">${mark}<span class="int-kicker">${esc(g.kicker)}</span><h3>${esc(g.title)}</h3>${g.hint ? `<p class="int-hint">${esc(g.hint)}</p>` : ''}${chips}</div>`;
+  return `<div class="card rv"><span class="int-kicker">${esc(g.kicker)}</span><h3>${esc(g.title)}</h3>${g.hint ? `<p class="int-hint">${esc(g.hint)}</p>` : ''}${chips}</div>`;
 }
 
 function renderIntegrations(c) {
@@ -2841,10 +2817,7 @@ function renderDownloads(c) {
     `<a class="btn btn-primary" href="${url}" ${attrs} aria-label="${esc(primary)} · ${esc(platform)} · ${esc(target)}" title="${esc(target)}">${icon('download')}${esc(primary)}</a>`;
   const checksum = (file, label) =>
     `<a class="dl-sums" href="${DL_BASE}/${file}" target="_blank" rel="noopener" title="${esc(verify)}" aria-label="${esc(label)} · SHA-256 · ${esc(verify)}">${icon('shield')}SHA-256</a>`;
-  const linux = () => `<div class="plat dl-cpus" role="radiogroup" aria-label="${tr ? 'İşlemci' : 'CPU'}">
-      <label title="Intel / AMD"><input type="radio" id="linux-x64" name="linux-cpu" aria-label="x64 · Intel / AMD" checked><span>x64</span></label>
-      <label title="ARM64 · Raspberry Pi"><input type="radio" id="linux-arm64" name="linux-cpu" aria-label="ARM64 · Raspberry Pi"><span>ARM64</span></label>
-    </div>
+  const linux = () => `<div class="dl-linux">
     ${['x64', 'ARM64'].map(arch => {
       const suffix = arch === 'ARM64' ? '-arm64' : '';
       const base = DL_BASE + '/NEXUS-linux' + suffix;
@@ -2856,7 +2829,14 @@ function renderDownloads(c) {
           ${checksum('SHA256SUMS-Linux' + suffix + '.txt', 'Linux ' + arch)}
         </div>
       </div>`;
-    }).join('')}`;
+    }).join('')}
+    <div class="dl-cpu-menu">
+      <select id="linux-cpu" aria-label="${tr ? 'Linux işlemci mimarisi' : 'Linux CPU'}">
+        <option value="x64">x64 · Intel / AMD</option>
+        <option value="ARM64">ARM64 · Raspberry Pi</option>
+      </select>
+    </div>
+  </div>`;
   return `<section id="downloads">
   <div class="wrap">
     <div class="sec-head rv"><h2>${esc(c.downloads.heading)}</h2><p>${esc(c.downloads.lead)}</p></div>
@@ -2877,8 +2857,8 @@ function renderDownloads(c) {
           <span class="dl-you-badge">${icon('check')}${tr ? 'Sizin için' : tx('For you')}</span>
         </div>
         <div class="dl-title"><h3>${esc(name)}</h3><span data-nexus-ver>${APP_VERSION}</span></div>
-        ${plat === 'linux' ? linux() : `<span class="plat">${esc(sub)}</span>
-        ${mainLink(url, attrs, name, target)}
+        <span class="plat">${esc(sub)}</span>
+        ${plat === 'linux' ? linux() : `${mainLink(url, attrs, name, target)}
         <div class="dl-meta">
           ${[altLink, checksum(SUMS[plat], name)].filter(Boolean).join('\n          ')}
         </div>`}

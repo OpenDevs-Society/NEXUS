@@ -14,33 +14,29 @@ function nxToggleTheme(){
 }
 
 // Dil menüsü: konumu ekrana sığdırır, arama filtresi ve klavye gezinmesini yönetir
+function nxLangKey(value){
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').trim();
+}
 function nxFilterLangMenu(d, q){
   if(!d)return;
-  var term=(q||'').trim().toLowerCase(),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
+  var term=nxLangKey(q||''),list=d.querySelector('.lang-list'),empty=d.querySelector('.lang-empty'),cnt=d.querySelector('.lang-menu-count'),clr=d.querySelector('.lang-search-clear');
   if(clr)clr.hidden=!term;
   if(!list)return;
-  list.classList.toggle('searching',!!term);
-  var btns=list.querySelectorAll('.lang-btn'),total=btns.length,shown=0;
-  for(var i=0;i<total;i++){
-    var b=btns[i],hay=b.getAttribute('data-q')||b.textContent.toLowerCase();
-    var ok=!term||hay.indexOf(term)!==-1;
-    b.hidden=!ok;
-    if(ok)shown++;
+  var btns=list.querySelectorAll('.lang-btn'),shown=0;
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i],hay=nxLangKey(b.getAttribute('data-q')||b.textContent);
+    b.hidden=!!term&&hay.indexOf(term)===-1;
+    if(!b.hidden)shown++;
   }
-  if(cnt)cnt.textContent=term?(shown+' / '+total):String(total);
-  var groups=list.querySelectorAll('.lang-group');
-  for(var g=0;g<groups.length;g++){
-    var gb=groups[g].querySelectorAll('.lang-btn'),any=false;
-    for(var j=0;j<gb.length;j++){if(!gb[j].hidden){any=true;break}}
-    groups[g].hidden=!any;
-  }
+  list.scrollTop=0;
+  if(cnt)cnt.textContent=term?(shown+' / '+btns.length):'';
   if(empty){empty.hidden=shown>0;if(!shown)empty.textContent='"'+q.trim()+'" — 0'}
 }
 document.addEventListener('toggle',function(ev){
   var d=ev.target;if(!d||!d.classList||!d.classList.contains('lang-switch'))return;
   document.documentElement.classList.toggle('nx-lang-open',!!d.open);
   var m=d.querySelector('.lang-menu'),inp=d.querySelector('.lang-search');
-  if(!d.open){d.classList.remove('show-all');if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
+  if(!d.open){if(inp&&inp.value){inp.value='';nxFilterLangMenu(d,'')}return}
   if(m){
     if(innerWidth<=600){
       m.style.setProperty('--lang-shift','0px');
@@ -72,12 +68,6 @@ document.addEventListener('click',function(ev){
     if(inp){inp.value='';nxFilterLangMenu(sw,'');inp.focus();}
     return;
   }
-  var more=ev.target.closest?ev.target.closest('.lang-more'):null;
-  if(more){
-    var swm=more.closest('.lang-switch');
-    if(swm){swm.classList.add('show-all');var nxt=swm.querySelector('.lang-rest .lang-btn');if(nxt)try{nxt.focus({preventScroll:true})}catch(e){}}
-    return;
-  }
   var cls=ev.target.closest?ev.target.closest('.lang-close,.lang-backdrop'):null;
   if(cls){
     var swc=cls.closest('.lang-switch');
@@ -89,7 +79,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('keydown',function(ev){
   var d=document.querySelector('.lang-switch[open]');if(!d)return;
   var inp=d.querySelector('.lang-search');
-  if(ev.key==='Enter'&&inp&&document.activeElement===inp){
+  if(ev.key==='Enter'&&!ev.isComposing&&inp&&inp.value.trim()&&document.activeElement===inp){
     var first=d.querySelector('.lang-btn[href]:not([hidden])');
     if(first){ev.preventDefault();first.click()}
     return;
@@ -2122,9 +2112,16 @@ document.addEventListener('DOMContentLoaded',function(){
         grid.prepend(match);
       }
       // Architecture is a convenience default. Every download remains a normal link.
-      var cpu = grid.querySelector('.dl-cpus');
-      if(cpu && plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device)){
-        cpu.querySelector('#linux-arm64').checked = true;
+      var cpu = grid.querySelector('#linux-cpu');
+      if(cpu){
+        function showCpu(){
+          cpu.title = cpu.selectedOptions[0].textContent;
+        }
+        if(plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device + ' ' + navigator.platform)){
+          cpu.value = 'ARM64';
+        }
+        showCpu();
+        cpu.addEventListener('change', showCpu);
       }
     }
 

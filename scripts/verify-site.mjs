@@ -226,6 +226,11 @@ for (const [file, cur, saveText] of [
     // 4) İndirme kartındaki SHA-256 rozeti gerçek bir bağlantı olmalı (dekoratif metin değil).
     const html = readFileSync(join(PUB, file), "utf8");
     const downloads = html.match(/<section id="downloads">([\s\S]*?)<\/section>/)?.[1] || "";
+    const platforms = ["windows", "macos", "linux"].map(platform =>
+      downloads.split(`data-platform="${platform}">`)[1]?.match(/class="dl-ic">(<svg[\s\S]*?<\/svg>)/)?.[1]);
+    const desktopLogos = html.match(/class="int-logo-row"[^>]*>(.*?)<\/div>/)?.[1];
+    check(`${label}: masaüstü simgeleri Windows, macOS ve Linux kartlarıyla eşleşir`,
+      platforms.every(Boolean) && desktopLogos === platforms.join(""));
     const primary = [...downloads.matchAll(/<a class="btn btn-primary" ([^>]*)>([\s\S]*?)<\/a>/g)];
     const action = lang === "tr" ? "İndir" : "Download";
     // Linux has one direct link per CPU, with only the selected architecture visible.
@@ -962,10 +967,22 @@ for (const [label, url, lang, needle] of [
 /* ---------------------------------------------------------------- dil geçişi */
 {
   const { ctx, pg } = await openPage(EN_LANG, "/");
-  // Seçici HER ziyaretçiye açık: İngilizce cihazdaki biri de Türkçe sayfaya
-  // geçebilmeli. Denetim eskiden "İngilizce'de gizli"yi bekliyordu; arayüz öyle
-  // tasarlanmadı — TR|EN iki pil her iki dilde de basılıyor (site-build.mjs).
   check("İngilizce cihazda dil seçici var", await pg.isVisible(".lang-switch"));
+  await pg.click(".lang-switch summary");
+  const rows = pg.locator(".lang-list .lang-btn:visible");
+  const codes = await rows.evaluateAll(els => els.map(el => el.lang));
+  check("Dil menüsünde tüm seçenekler tek listede ve benzersiz",
+    codes.length === SITE_LANGS.length && SITE_LANGS.every(lang => codes.includes(lang)));
+  check("Dil menüsünde satırlar bayraksız", await rows.locator("img").count() === 0);
+  const search = pg.locator(".lang-search");
+  await search.fill("turkce");
+  check("Dil menüsünde Türkçe aksansız bulunur",
+    await rows.count() === 1 && await rows.first().getAttribute("lang") === "tr");
+  await search.fill("Chinese");
+  check("Dil menüsünde Çince yazı biçimleri ayrıdır", await rows.count() === 2 &&
+    await pg.locator(".lang-menu-count").textContent() === `2 / ${SITE_LANGS.length}`);
+  await search.press("Escape");
+  check("Arama temizlenince tüm seçenekler geri gelir", await rows.count() === SITE_LANGS.length);
   const pills = await pg.$$eval(".lang-btn", (els) =>
     els.map((e) => ({
       code: (e.querySelector("small")?.textContent || "").trim(),
@@ -1078,11 +1095,13 @@ for (const [platform, userAgent, width, touch] of [
   check(`indirme: ${width}px ${platform} önde`, first === platform && selected === 1, first);
   if (platform === "linux") {
     const linux = cards.first();
+    check("Linux: diğer platformlarla aynı uyumluluk satırı",
+      await linux.locator(".plat").innerText() === "x64 · ARM64" &&
+      await linux.locator(".plat :is(input,button,select)").count() === 0);
+    const cpu = linux.locator("#linux-cpu");
     for (const [arch, suffix] of [["arm64", "-arm64"], ["x64", ""]]) {
-      if (arch === "x64") {
-        await linux.locator("#linux-arm64").focus();
-        await pg.keyboard.press("ArrowLeft");
-      }
+      if (arch === "x64") await cpu.selectOption("x64");
+      check(`Linux: ${arch} işlemci seçimi`, (await cpu.inputValue()).toLowerCase() === arch);
       const direct = linux.locator(".btn[download]:visible");
       check(`Linux: ${arch} tek tıkla AppImage`, await direct.count() === 1 &&
         (await direct.getAttribute("href")).endsWith(`/NEXUS-linux${suffix}.AppImage`));
