@@ -1067,22 +1067,21 @@ for (const [platform, userAgent, width, touch] of [
   const first = await cards.first().getAttribute("data-platform");
   check(`indirme: ${width}px ${platform} önde`, first === platform && selected === 1, first);
   if (platform === "linux") {
-    const trigger = pg.locator(".dl-linux-trigger");
-    const picker = pg.locator("#linux-packages");
-    await trigger.press("Enter");
-    const visiblePackages = () => picker.locator(".dl-arch:visible a[download]").evaluateAll(links =>
-      links.map(link => link.getAttribute("href").split("/").pop()));
+    const linux = cards.first();
     for (const [arch, suffix] of [["arm64", "-arm64"], ["x64", ""]]) {
-      if (arch === "x64") await pg.keyboard.press("ArrowLeft");
-      const names = await visiblePackages();
-      const checksum = await picker.locator(".dl-sums:visible").getAttribute("href");
-      check(`Linux: ${arch} için doğru dosyalar ve doğrulama bağlantısı`,
-        names.length === 3 && ["deb", "rpm", "AppImage"].every(ext => names.includes(`NEXUS-linux${suffix}.${ext}`)) &&
-        checksum.endsWith(`/SHA256SUMS-Linux${suffix}.txt`), names.join(", "));
+      if (arch === "x64") {
+        await linux.locator("#linux-arm64").focus();
+        await pg.keyboard.press("ArrowLeft");
+      }
+      const direct = linux.locator(".btn[download]:visible");
+      check(`Linux: ${arch} tek tıkla AppImage`, await direct.count() === 1 &&
+        (await direct.getAttribute("href")).endsWith(`/NEXUS-linux${suffix}.AppImage`));
+      const names = await linux.locator(".dl-meta a:visible").evaluateAll(links =>
+        links.map(link => link.getAttribute("href").split("/").pop()));
+      check(`Linux: ${arch} için DEB, RPM ve doğrulama bağlantısı`,
+        names.join() === [`NEXUS-linux${suffix}.deb`, `NEXUS-linux${suffix}.rpm`, `SHA256SUMS-Linux${suffix}.txt`].join(),
+        names.join(", "));
     }
-    await pg.keyboard.press("Escape");
-    check("Linux: paket seçimi kapanır ve odak geri gelir",
-      !await picker.isVisible() && await trigger.evaluate(el => el === document.activeElement));
   }
   if (platform === "ios" && width === 390) {
     const faq = pg.locator(".faq-item").filter({ has: pg.locator(".dl-ipa") });

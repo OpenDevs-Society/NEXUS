@@ -73,7 +73,7 @@ function getLegalDoc(name, lang = 'en') {
   }
   return getSiteLegalDoc(name, lang);
 }
-import { siApple, siLinux, siRaspberrypi, siShelly, siTasmota, siEsphome, siPhilipshue, siHomeassistant, siTplink, siLifx, siZigbee, siMqtt } from 'simple-icons';
+import { siApple, siLinux, siShelly, siTasmota, siEsphome, siPhilipshue, siHomeassistant, siTplink, siLifx, siZigbee, siMqtt } from 'simple-icons';
 
 /* --- Platform logoları: resmi logo biçimleri (simple-icons) ---
    Apple ve Raspberry Pi kendi marka renkleriyle; Tux'un simple-icons marka
@@ -82,7 +82,6 @@ const OSI = (fill, path) =>
   `<svg viewBox="0 0 24 24" fill="${fill.startsWith('#') ? fill : '#' + fill}" width="15" height="15" aria-hidden="true"><path d="${path}"/></svg>`;
 const LOGO_APPLE = OSI(siApple.hex, siApple.path);
 const LOGO_LINUX = OSI('#1B1F24', siLinux.path);
-const LOGO_RPI = OSI(siRaspberrypi.hex, siRaspberrypi.path);
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = join(ROOT, 'www', 'public');
@@ -2386,34 +2385,10 @@ document.addEventListener('DOMContentLoaded',function(){
         match.classList.add('dl-you');
         grid.prepend(match);
       }
-      // Keep an inline details fallback for browsers without modal dialogs.
-      var linux = grid.querySelector('.dl-linux');
-      if(linux && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal){
-        var picker = linux.querySelector('.dl-picker');
-        var dialog = document.createElement('dialog');
-        dialog.className = 'dl-dialog';
-        dialog.id = 'linux-packages';
-        dialog.setAttribute('aria-labelledby', 'linux-title');
-        var trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'btn btn-primary dl-linux-trigger';
-        trigger.setAttribute('aria-haspopup', 'dialog');
-        trigger.setAttribute('aria-controls', dialog.id);
-        trigger.append(...linux.querySelector('summary').childNodes);
-        dialog.appendChild(picker);
-        document.body.appendChild(dialog);
-        linux.replaceWith(trigger);
-        if(plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device)){
-          picker.querySelector('#linux-arm64').checked = true;
-        }
-        trigger.addEventListener('click', function(){
-          dialog.showModal();
-          picker.querySelector('input:checked').focus({preventScroll:true});
-        });
-        dialog.addEventListener('click', function(e){
-          if(e.target === dialog || e.target.closest('.dl-dismiss')) dialog.close();
-        });
-        dialog.addEventListener('close', function(){ trigger.focus({preventScroll:true}); });
+      // Architecture is a convenience default. Every download remains a normal link.
+      var cpu = grid.querySelector('.dl-cpus');
+      if(cpu && plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device)){
+        cpu.querySelector('#linux-arm64').checked = true;
       }
     }
 
@@ -2862,33 +2837,23 @@ function renderDownloads(c) {
   const verify = tr ? 'Dosyayı doğrula' : tx('Verify file');
   const checksum = (file, label) =>
     `<a class="dl-sums" href="${DL_BASE}/${file}" target="_blank" rel="noopener" title="${esc(verify)}" aria-label="${esc(label)} · SHA-256 · ${esc(verify)}">${icon('shield')}SHA-256</a>`;
-  const linux = () => `<details class="dl-linux">
-    <summary class="btn btn-primary">${icon('download')}${tr ? 'Linux indir' : esc(tx('Download'))}</summary>
-    <div class="dl-picker">
-      <div class="dl-picker-head">
-        <span class="dl-ic">${LOGO_LINUX}</span>
-        <h3 id="linux-title">${tr ? 'Linux paketleri' : 'Linux'} <small data-nexus-ver>${APP_VERSION}</small></h3>
-        <button type="button" class="dl-dismiss" aria-label="${tr ? 'Kapat' : esc(tx('Close'))}"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <div class="dl-cpus" role="radiogroup" aria-label="${tr ? 'İşlemci' : 'CPU'}">
-        <label><input type="radio" name="linux-cpu" id="linux-x64" checked><b>x64</b><span>Intel / AMD</span></label>
-        <label><input type="radio" name="linux-cpu" id="linux-arm64"><b>ARM64</b><span>Raspberry Pi</span></label>
-      </div>
-    ${['x64', 'arm64'].map(arch => {
-      const arm = arch === 'arm64';
-      const suffix = arm ? '-arm64' : '';
-      const formats = [['deb', 'DEB', 'Ubuntu · Debian · Mint'], ['rpm', 'RPM', 'Fedora · openSUSE'],
-        ['AppImage', 'AppImage', tr ? 'Tek dosya' : c.lang === 'en' ? 'Portable' : 'Linux · ' + (arm ? 'ARM64' : 'x64')]];
-      return `<div class="dl-arch" data-cpu="${arch}">
-        <strong>${arm ? LOGO_RPI + 'ARM64 · Raspberry Pi' : 'x64 · Intel / AMD'}</strong>
-        <div>${formats.map(([ext, label, hint]) => {
-          return `<a href="${DL_BASE}/NEXUS-linux${suffix}.${ext}" download aria-label="${esc(download(label))} · ${hint} · Linux ${arch}"><span><b>${label}</b><small>${hint}</small></span>${icon('download')}</a>`;
-        }).join('')}</div>
-        ${checksum('SHA256SUMS-Linux' + suffix + '.txt', 'Linux ' + arch)}
-      </div>`;
-    }).join('')}
+  const linux = () => `<div class="plat dl-cpus" role="radiogroup" aria-label="${tr ? 'İşlemci' : 'CPU'}">
+      <label title="Intel / AMD"><input type="radio" id="linux-x64" name="linux-cpu" aria-label="x64 · Intel / AMD" checked><span>x64</span></label>
+      <label title="ARM64 · Raspberry Pi"><input type="radio" id="linux-arm64" name="linux-cpu" aria-label="ARM64 · Raspberry Pi"><span>ARM64</span></label>
     </div>
-  </details>`;
+    ${['x64', 'ARM64'].map(arch => {
+      const suffix = arch === 'ARM64' ? '-arm64' : '';
+      const base = DL_BASE + '/NEXUS-linux' + suffix;
+      const appImage = esc(download('AppImage'));
+      return `<div class="dl-arch" data-cpu="${arch}">
+        <a class="btn btn-primary" href="${base}.AppImage" download aria-label="${appImage} · Linux ${arch}">${icon('download')}${appImage}</a>
+        <div class="dl-meta">
+          <a href="${base}.deb" download title="Ubuntu · Debian · Mint" aria-label="${esc(download('DEB'))} · Ubuntu · Debian · Mint · ${arch}">DEB</a>
+          <a href="${base}.rpm" download title="Fedora · openSUSE" aria-label="${esc(download('RPM'))} · Fedora · openSUSE · ${arch}">RPM</a>
+          ${checksum('SHA256SUMS-Linux' + suffix + '.txt', 'Linux ' + arch)}
+        </div>
+      </div>`;
+    }).join('')}`;
   return `<section id="downloads">
   <div class="wrap">
     <div class="sec-head rv"><h2>${esc(c.downloads.heading)}</h2><p>${esc(c.downloads.lead)}</p></div>
@@ -2909,11 +2874,11 @@ function renderDownloads(c) {
           <span class="dl-you-badge">${icon('check')}${tr ? 'Sizin için' : tx('For you')}</span>
         </div>
         <div class="dl-title"><h3>${esc(name)}</h3><span data-nexus-ver>${APP_VERSION}</span></div>
-        <span class="plat">${esc(sub)}</span>
-        ${plat === 'linux' ? linux() : `<a class="btn btn-primary" href="${url}" ${attrs}>${icon('download')}${esc(label)}</a>`}
+        ${plat === 'linux' ? linux() : `<span class="plat">${esc(sub)}</span>
+        <a class="btn btn-primary" href="${url}" ${attrs}>${icon('download')}${esc(label)}</a>
         <div class="dl-meta">
-          ${plat === 'linux' ? '<span>DEB · RPM · AppImage</span>' : [altLink, checksum(SUMS[plat], name)].filter(Boolean).join('\n          ')}
-        </div>
+          ${[altLink, checksum(SUMS[plat], name)].filter(Boolean).join('\n          ')}
+        </div>`}
       </div>`;
       }).join('\n      ')}
     </div>
