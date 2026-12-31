@@ -2410,10 +2410,7 @@ document.addEventListener('DOMContentLoaded',function(){
           if(cpu.open && !cpu.contains(e.target))cpu.open=false;
         }
         document.addEventListener('click',dismissCpu);
-        // Let pointer clicks reach the link before collapsing the card.
-        document.addEventListener('focusin',function(e){
-          if(cpu.open && e.target.matches(':focus-visible'))dismissCpu(e);
-        });
+        document.addEventListener('focusin',dismissCpu);
       }
     }
 
@@ -2864,7 +2861,7 @@ function renderDownloads(c) {
       <div class="dl-cpu-options" role="radiogroup" aria-label="${tr ? 'İşlemci' : 'CPU'}">
         ${[['x64', 'Intel / AMD'], ['ARM64', 'Raspberry Pi']].map(([arch, hint]) =>
           `<label><input type="radio" name="linux-cpu" value="${arch}"${arch === 'x64' ? ' checked' : ''}>
-            <span dir="ltr"><b>${arch}</b><small>${hint}</small></span>${icon('check')}</label>`
+            <span dir="ltr"><b>${icon('check')}${arch}</b><small>${hint}</small></span></label>`
         ).join('')}
       </div>
     </details>

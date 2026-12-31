@@ -2147,10 +2147,7 @@ document.addEventListener('DOMContentLoaded',function(){
           if(cpu.open && !cpu.contains(e.target))cpu.open=false;
         }
         document.addEventListener('click',dismissCpu);
-        // Let pointer clicks reach the link before collapsing the card.
-        document.addEventListener('focusin',function(e){
-          if(cpu.open && e.target.matches(':focus-visible'))dismissCpu(e);
-        });
+        document.addEventListener('focusin',dismissCpu);
       }
     }
 

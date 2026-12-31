@@ -1080,6 +1080,7 @@ for (const [label, url, lang, needle] of [
 for (const [platform, userAgent, width, touch] of [
   ["windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", 1366],
   ["macos", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 1024],
+  ["linux", "Mozilla/5.0 (X11; Linux aarch64)", 1000],
   ["linux", "Mozilla/5.0 (X11; Linux aarch64)", 390],
   ["android", "Mozilla/5.0 (Linux; Android 15)", 320, true],
   ["ios", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", 390, true],
@@ -1101,6 +1102,10 @@ for (const [platform, userAgent, width, touch] of [
     const cpu = linux.locator("#linux-cpu");
     const toggle = cpu.locator("summary");
     const choices = cpu.locator(".dl-cpu-options");
+    const layout = () => pg.locator(".dl-grid, .dl-card, .dl-note").evaluateAll(els =>
+      els.map(el => [el.offsetTop, el.offsetLeft, el.offsetWidth, el.offsetHeight]));
+    await toggle.scrollIntoViewIfNeeded();
+    const before = JSON.stringify(await layout());
     await toggle.click();
     const bounds = await choices.boundingBox();
     const control = await linux.locator(".dl-linux").boundingBox();
@@ -1108,12 +1113,16 @@ for (const [platform, userAgent, width, touch] of [
       !!bounds && !!control && Math.abs(bounds.x - control.x) < 1 &&
       Math.abs(bounds.width - control.width) < 1);
     const arrow = await toggle.boundingBox();
-    const links = await linux.locator(".dl-meta:visible").boundingBox();
-    check("Linux: menü düğme ile dosya bağlantıları arasında kalır",
-      !!bounds && !!arrow && !!links && bounds.y >= arrow.y + arrow.height &&
-      bounds.y + bounds.height <= links.y);
+    check(`Linux: ${width}px menü açılınca kartlar ve alt metin sabit kalır`,
+      before === JSON.stringify(await layout()));
+    check("Linux: seçenekler dosya bağlantılarının yerini kullanır",
+      !!bounds && !!arrow && !!control && bounds.y >= arrow.y + arrow.height &&
+      bounds.y + bounds.height <= control.y + control.height + 1 &&
+      await linux.locator(".dl-meta:visible").count() === 0);
     await pg.keyboard.press("Escape");
-    check("Linux: Escape ile menü kapanır", !await choices.isVisible());
+    check("Linux: Escape ile düzen değişmeden bağlantılar geri gelir",
+      !await choices.isVisible() && await linux.locator(".dl-meta:visible a").count() === 3 &&
+      before === JSON.stringify(await layout()));
     for (const [arch, suffix] of [["arm64", "-arm64"], ["x64", ""]]) {
       if (arch === "x64") {
         await toggle.click();
