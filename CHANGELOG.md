@@ -2,11 +2,194 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## Unreleased
+
+### ✨ Added
+- site: present Linux downloads by processor and distribution in an accessible picker
+
+### 🛠 Maintenance
+- mobile: align Capacitor 8.7.2 and refresh native project dependencies
+
+### 🧩 Other
+- Update ws, glob and js-yaml to patched versions in project and desktop lockfiles
+- Offer five platform downloads with device-aware ordering and direct IPA links
+- Pin Miniflare's ws dependency to the patched 8.23.2 release
+- Keep phone navigation clear of rounded corners and simplify the site footer
+
+## v1.0.82
+
+### 🧩 Other
+- Clarify Smart tabs, shortcut spacing, scene details and room labels in 1.0.82
+
+## v1.0.81
+
+### 🧩 Other
+- Fit long Smart tab translations on compact phones in 1.0.81
+
+## v1.0.80
+
+### 🧩 Other
+- Polish Smart controls and home status chips, reframe real previews for 1.0.80
+
+## v1.0.79
+
+### 🐛 Fixed
+- site: use the existing version prefix and update the footer with release metadata
+- site: link privacy information and remove unsupported offline and response-time promises
+- release: include and verify account configuration in APK and IPA archives
+- explain local control, installation and NEXUS+ across all site languages and help guides
+
+### 🛠 Maintenance
+- verify both architectures in the published Mac archive with lipo
+- verify universal macOS artifacts on an alternate macOS runner
+
+### 🧩 Other
+- Restore MFA markers by fixed slot and cover script closing attributes in CSP tests
+- Protect native cloud sessions, harden image fallbacks and redirects for 1.0.79
+
+## v1.0.78
+
+### ✨ Added
+- refresh the NEXUS dashboard and Smart screens for 1.0.78
+
+### 🐛 Fixed
+- clarify device pairing, offline help and AI allowances in the app
+
+### 🔒 Security
+- update minimatch and tar for the 1.0.78 builds
+
+### 📚 Docs
+- sync Store AI reporting disclosures
+
+## v1.0.77
+
+### ✨ Added
+- finalize Store release and site assets
+- propagate limits through unwired V2 projector
+- add owner-schema cutover conformance plan
+- prepare additive V2 state namespace
+- add unwired V2 client compatibility gate
+- bound V2 helpers and add projection probe
+- support ONVIF JPEG Digest authentication
+- add pure V2 ownership schema helpers
+- add ONVIF HTTP snapshot pairing
+
+### 🐛 Fixed
+- repair Smart App empty state for 1.0.77
+- close final audit documentation gaps
+- reject ambiguous ONVIF bare-query URLs
+- quarantine ambiguous legacy state keys
+- harden realtime identity and socket lifecycle
+- align quiet hours and state key guards
+- harden backup and LAN write recovery
+- harden hosted OAuth and recovery flows
+- bind OAuth callbacks to validated flows
+- isolate auth rollback from newer sessions
+- preserve newer sessions during stale refresh
+- protect undo from stale cross-account snapshots
+- make sign-out and account deletion owner-safe
+- close MFA session lifecycle bypasses
+- harden native sync and test concurrency
+- harden remote fallback and location accuracy
+- isolate push tokens from sync and sign-out
+- enforce strict marketing script CSP
+- prevent localized header overflow
+- hide enhanced selects via hidden attribute, not hidden class
+- remove last inline event handlers and redundant inline styles
+- guard skills page listeners against views that lack the elements
+- require RTL audit language metadata
+
+### 📚 Docs
+- synchronize translation and test status
+- add slice 15 results and style-block extraction pattern
+- record style migration progress (cssText 26->12, template style 106->13)
+- correct remaining style CSP inventory
+- update release qualification and localization
+- record v1.0.76 release qualification
+
+### 🧹 Refactoring
+- externalize form submit handlers
+- externalize runtime avatar error fallback
+- externalize avatar action handlers
+- externalize account action handlers
+- externalize localized contact handlers
+- externalize pricing checkout handlers
+- externalize billing account handlers
+- externalize forgot password handler
+- externalize auth mode handler
+- externalize password visibility handler
+- externalize theme toggle handler
+- structure contact link content
+- externalize javascript contact links
+- externalize shared close handlers
+- externalize FAQ click handlers
+- externalize language link handlers
+- externalize localized site UI scripts
+- tighten marketing site static script CSP
+- tighten marketing site style CSP
+- tighten remaining script CSP
+- complete style CSP migration
+- extract remaining page style blocks for CSP
+- extract pilot page styles for CSP
+- convert static .style.* assignments to classes (slice 15)
+- convert data.js static template styles to classes (slice 14f)
+- convert messages/logs/scan/misc template styles to classes (slice 14e)
+- convert household/family-chat template styles to classes (slice 14d)
+- convert device page static template styles to classes (slice 14c)
+- convert smart-scene template styles to classes (slice 14b)
+- convert qs-family template styles to classes (slice 14a)
+- convert Electron drag strip cssText to ID rule (slice 13)
+- convert remaining static cssText to classes (slice 12)
+- convert dialog/overlay cssText to classes
+- convert last display/visibility toggles to classes
+- convert notifications/integrations/select/palette toggles to classes
+- convert home/air-quality/lighting display toggles to classes
+- convert image fallbacks and OAuth button toggles to classes
+- convert device-updates/skills display toggles and template styles to classes
+- convert settings search/visibility toggles to classes
+- convert smart page display toggles to hidden class
+- convert pair/multi-video display toggles to hidden class
+- convert chat/billing/discover display toggles to hidden class
+- move static inline styles to CSS classes (CSP style-src prep)
+
+### 🛠 Maintenance
+- deps: bump @capacitor/app from 8.1.2 to 8.1.3 (#290)
+- deps: lock @capacitor/core to 8.7.2 (#291)
+- deps: bump the minor-and-patch group with 3 updates (#288)
+- deps: bump actions/checkout from 5 to 7 (#287)
+- classify JSON-LD CSP data blocks
+- upgrade CodeQL actions to v4
+
+### 🧩 Other
+- ﻿refactor: externalize auth open handler
+
+## v1.0.76
+
+### 🐛 Fixed
+- stabilize service worker cache stamp across platforms
+
+### 📚 Docs
+- record rebuilt v1.0.76 artifacts
+
+### 🛠 Maintenance
+- winget: manifest for 1.0.75
+
+### 🧩 Other
+- v1.0.76
+- Update site brand icons and name placeholder
+- show the Family price on its card and list the free household features separately
+
 ## v1.0.75
 
 ### 🐛 Fixed
-- app: lighting screen counts and marks only the lights that are really on
-- app: unreachable devices look greyed out in the card picker
+- app: lighting screen shows real on/off state; refresh shots; drop unused family banner
+
+### 🛠 Maintenance
+- ios: build the released tag and allow an Intel Mac runner
+
+### 🧩 Other
+- v1.0.75: lighting screen shows the real on/off state, unreachable devices look greyed out
+- plain-language texts in every language, simpler legal wording, winget 1.0.74
 
 ## v1.0.74
 
@@ -19,6 +202,9 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 
 ### 📚 Docs
 - shots: refresh store screenshots and store notes for 1.0.74
+
+### 🧩 Other
+- v1.0.74: phone crash on QR scan, stale screens after updating, translations, layout and device pictures
 
 ## v1.0.73
 
