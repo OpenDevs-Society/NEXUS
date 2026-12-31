@@ -7,6 +7,12 @@ _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits't
 ### ✨ Added
 - site: present Linux downloads by processor and distribution in an accessible picker
 
+### 🐛 Fixed
+- site: download the Linux AppImage directly and keep DEB and RPM one click away
+
+### 📚 Docs
+- refresh the generated changelog through v1.0.82
+
 ### 🛠 Maintenance
 - mobile: align Capacitor 8.7.2 and refresh native project dependencies
 
