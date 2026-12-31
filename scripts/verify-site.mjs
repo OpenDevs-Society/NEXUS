@@ -1099,9 +1099,28 @@ for (const [platform, userAgent, width, touch] of [
       await linux.locator(".plat").innerText() === "x64 · ARM64" &&
       await linux.locator(".plat :is(input,button,select)").count() === 0);
     const cpu = linux.locator("#linux-cpu");
+    const toggle = cpu.locator("summary");
+    const choices = cpu.locator(".dl-cpu-options");
+    await toggle.click();
+    const bounds = await choices.boundingBox();
+    const control = await linux.locator(".dl-linux").boundingBox();
+    check("Linux: işlemci menüsü indirme düğmesiyle aynı genişlikte",
+      !!bounds && !!control && Math.abs(bounds.x - control.x) < 1 &&
+      Math.abs(bounds.width - control.width) < 1);
+    const arrow = await toggle.boundingBox();
+    const links = await linux.locator(".dl-meta:visible").boundingBox();
+    check("Linux: menü düğme ile dosya bağlantıları arasında kalır",
+      !!bounds && !!arrow && !!links && bounds.y >= arrow.y + arrow.height &&
+      bounds.y + bounds.height <= links.y);
+    await pg.keyboard.press("Escape");
+    check("Linux: Escape ile menü kapanır", !await choices.isVisible());
     for (const [arch, suffix] of [["arm64", "-arm64"], ["x64", ""]]) {
-      if (arch === "x64") await cpu.selectOption("x64");
-      check(`Linux: ${arch} işlemci seçimi`, (await cpu.inputValue()).toLowerCase() === arch);
+      if (arch === "x64") {
+        await toggle.click();
+        await cpu.locator('input[value="x64"]').click();
+      }
+      check(`Linux: ${arch} işlemci seçimi`, !await choices.isVisible() &&
+        (await cpu.locator("input:checked").inputValue()).toLowerCase() === arch);
       const direct = linux.locator(".btn[download]:visible");
       check(`Linux: ${arch} tek tıkla AppImage`, await direct.count() === 1 &&
         (await direct.getAttribute("href")).endsWith(`/NEXUS-linux${suffix}.AppImage`));

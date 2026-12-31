@@ -2114,14 +2114,43 @@ document.addEventListener('DOMContentLoaded',function(){
       // Architecture is a convenience default. Every download remains a normal link.
       var cpu = grid.querySelector('#linux-cpu');
       if(cpu){
-        function showCpu(){
-          cpu.title = cpu.selectedOptions[0].textContent;
+        var cpuToggle = cpu.querySelector('summary');
+        var cpuOptions = cpu.querySelector('.dl-cpu-options');
+        var cpuLabel = cpuToggle.getAttribute('aria-label');
+        function syncCpu(){
+          var selected = cpu.querySelector('input:checked');
+          cpuToggle.setAttribute('aria-label', cpuLabel + ' · ' + selected.value);
+        }
+        function closeCpu(){
+          cpu.open = false;
+          cpuToggle.focus({preventScroll:true});
         }
         if(plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device + ' ' + navigator.platform)){
-          cpu.value = 'ARM64';
+          cpu.querySelector('input[value="ARM64"]').checked = true;
         }
-        showCpu();
-        cpu.addEventListener('change', showCpu);
+        syncCpu();
+        cpu.addEventListener('change', syncCpu);
+        cpuOptions.addEventListener('click', function(e){
+          if(e.target.matches('input')){ syncCpu(); closeCpu(); }
+        });
+        cpu.addEventListener('keydown', function(e){
+          if(e.key==='Escape' && cpu.open){
+            e.preventDefault(); closeCpu();
+          }else if((e.key==='ArrowDown'||e.key==='ArrowUp') && e.target===cpuToggle){
+            e.preventDefault(); cpu.open=true;
+            cpu.querySelector('input:checked').focus({preventScroll:true});
+          }else if(e.key==='Enter' && e.target.matches('input')){
+            e.preventDefault(); closeCpu();
+          }
+        });
+        function dismissCpu(e){
+          if(cpu.open && !cpu.contains(e.target))cpu.open=false;
+        }
+        document.addEventListener('click',dismissCpu);
+        // Let pointer clicks reach the link before collapsing the card.
+        document.addEventListener('focusin',function(e){
+          if(cpu.open && e.target.matches(':focus-visible'))dismissCpu(e);
+        });
       }
     }
 

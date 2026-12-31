@@ -721,20 +721,39 @@ html[data-theme=dark] .dl-card{--dl-link:#a7c3ff;--dl-primary:#305bd5}
   .dl-arch .dl-sums svg{display:none}
 }
 @supports selector(:has(*)){
-  .dl-linux{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:subgrid;row-gap:0}
+  .dl-linux{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:subgrid;row-gap:0}
   .dl-arch{display:contents}
-  .dl-linux:has(option[value=x64]:checked) [data-cpu=ARM64],
-  .dl-linux:has(option[value=ARM64]:checked) [data-cpu=x64]{display:none}
+  .dl-linux:has(input[value=x64]:checked) [data-cpu=ARM64],
+  .dl-linux:has(input[value=ARM64]:checked) [data-cpu=x64]{display:none}
   .dl-linux .btn{grid-area:1/1;border-start-end-radius:0;border-end-end-radius:0;transform:none}
   .dl-linux .dl-meta{grid-area:2/1/3/-1}
-  .dl-cpu-menu{display:grid;grid-area:1/2;position:relative;place-items:center;
+  .dl-cpu-menu{display:block;grid-area:1/2;min-width:0}
+  .dl-cpu-menu[open]{grid-area:2/1/3/-1}
+  .dl-linux:has([open]){grid-template-rows:44px auto auto}
+  .dl-linux:has([open]) .dl-meta{grid-row:3}
+  .dl-cpu-menu summary{display:grid;position:absolute;inset-block-start:0;inset-inline-end:0;
+    width:44px;height:44px;place-items:center;list-style:none;cursor:pointer;
     background:var(--dl-primary);color:white;border-start-end-radius:12px;border-end-end-radius:12px}
-  .dl-cpu-menu::before{content:"";position:absolute;inset-inline-start:0;height:50%;border-inline-start:1px solid #ffffff70}
-  .dl-cpu-menu::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;
+  .dl-cpu-menu summary::-webkit-details-marker{display:none}
+  .dl-cpu-menu summary::before{content:"";position:absolute;inset-inline-start:0;height:50%;border-inline-start:1px solid #ffffff70}
+  .dl-cpu-menu summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;
     transform:translateY(-2px) rotate(45deg);pointer-events:none}
-  .dl-cpu-menu:hover{filter:brightness(.92)}
-  .dl-cpu-menu:focus-within{outline:2px solid currentColor;outline-offset:-4px}
-  .dl-cpu-menu select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+  .dl-cpu-menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
+  .dl-cpu-menu summary:hover,.dl-cpu-menu[open] summary{filter:brightness(.92)}
+  .dl-cpu-menu summary:focus-visible{outline:2px solid white;outline-offset:-4px}
+  .dl-cpu-options{margin-top:8px;padding:4px;border-radius:14px;background:var(--surface);
+    border:1px solid var(--border);box-shadow:0 2px 6px #0f172a09}
+  .dl-cpu-options label{display:flex;align-items:center;position:relative;justify-content:space-between;
+    min-height:48px;gap:4px;padding:7px 10px;border-radius:11px;cursor:pointer;line-height:1.35}
+  .dl-cpu-options input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .dl-cpu-options b,.dl-cpu-options small{display:block}
+  .dl-cpu-options b{font-size:14px}
+  .dl-cpu-options small{font-size:12px;color:var(--text-2)}
+  .dl-cpu-options .icon{visibility:hidden;width:16px;height:16px;flex:none}
+  .dl-cpu-options label:hover{background:var(--surface-2)}
+  .dl-cpu-options label:has(:checked){background:color-mix(in srgb,var(--dl-link) 10%,var(--surface));color:var(--dl-link)}
+  .dl-cpu-options input:checked ~ .icon{visibility:visible}
+  .dl-cpu-options label:has(:focus-visible){outline:2px solid var(--dl-link);outline-offset:-2px}
 }
 @supports not selector(:has(*)){
   .dl-arch::before{content:attr(data-cpu);display:block;margin-bottom:6px;font-weight:600}
@@ -747,9 +766,12 @@ html[data-theme=dark] .dl-ipa{color:#a7c3ff}
 .dl-ipa svg{width:16px;height:16px}
 @media(min-width:1000px){
   .dl-card{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+  .dl-card:has(.dl-cpu-menu[open]){grid-row:span 6}
+  .dl-linux:has([open]){grid-row:span 3}
 }
 @media(max-width:999px){
   .dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl-grid:has(.dl-cpu-menu[open]){align-items:start}
   .dl-card{padding:18px 20px 10px}
   .dl-card:first-child{grid-column:1/-1}
   .dl-top{margin-bottom:8px}
