@@ -155,23 +155,18 @@
     <h1>Kod İmzalama Politikası</h1>
   </div>
   <div class="doc-body rv">
-    <p class="legal-updated">Son güncelleme: 31 Ekim 2026</p>
-<p>NEXUS ücretsiz, açık kaynaklı bir yazılımdır (Apache-2.0). Bu sayfa, sitede sunduğumuz her indirmenin kod imzalama durumunu açıkça anlatır ve bir dosyayı kendinin nasıl doğrulayacağını gösterir.</p>
-<h3>Her indirmenin imzalama durumu</h3>
+    <p class="legal-updated">Son güncelleme 31 Aralık 2026</p>
+<h3>Kurulum dosyalarının imza durumu</h3>
 <ul>
-<li><strong>Windows — Microsoft Store.</strong> Store paketi sertifikasyon sırasında Microsoft tarafından imzalanır, güncellemeler Store üzerinden gelir. Windows'ta kurulumun en kolay ve önerilen yolu budur.</li>
-<li><strong>Windows — doğrudan .exe.</strong> İmzasız. NEXUS'un bugün bir kod imzalama sertifikası yok; bu yüzden SmartScreen “bilinmeyen yayıncı” uyarısı verebilir. Her sürümde dosyanın SHA-256 özeti yayınlanır.</li>
-<li><strong>Linux — .deb.</strong> GPG anahtarıyla imzalı değil; paket yöneticin kaynağın güvenilmez olmadığı uyarısını verebilir. Her sürümde dosyanın SHA-256 özeti yayınlanır.</li>
-<li><strong>Android — .apk.</strong> Kendi sürüm anahtarımızla imzalı: Android yalnızca imzalı paketleri kurar. Dosya Google Play dışında dağıtıldığı için telefonun “bilinmeyen kaynaklardan kuruluma izin ver” diye sorar.</li>
+<li><strong>Windows.</strong> Microsoft Store paketini Microsoft imzalar. Güncellemeler Store üzerinden gelir. Doğrudan sunulan EXE dosyası imzasız olduğu için SmartScreen yayıncı uyarısı gösterebilir.</li>
+<li><strong>macOS.</strong> Doğrudan indirilen DMG ve ZIP paketleri imzasızdır.</li>
+<li><strong>Linux.</strong> AppImage, DEB ve RPM paketleri x64 ve ARM64 için sunulur. DEB dosyasında GPG imzası yoktur.</li>
+<li><strong>Android.</strong> APK dosyasını kendi sürüm anahtarımızla imzalıyoruz.</li>
+<li><strong>iOS.</strong> IPA dosyasını kurabilmek için önce Apple hesabınla imzalaman gerekir.</li>
 </ul>
-<h3>Neyi yayınlıyoruz</h3>
-<p>NEXUS indirmesi olarak yalnızca <a href="https://github.com/OpenDevs-Society/NEXUS">github.com/OpenDevs-Society/NEXUS</a> adresindeki açık kaynak koddan GitHub Actions ile derlenen dosyalar yayınlanır. Dosyalar ve sağlama özetleri <a href="https://github.com/Enard52/nexus-releases">Enard52/nexus-releases</a> deposunun sürüm sayfasına eklenir: <code>SHA256SUMS-Windows.txt</code>, <code>SHA256SUMS-Linux.txt</code> ve <code>NEXUS-Android.apk.sha256.txt</code>. Üçüncü taraf bir dosya bizim dosyamız gibi dağıtılmaz.</p>
-<h3>İndirmeyi nasıl doğrularsın</h3>
-<ul>
-<li>Dosyayı indir, sonra bu sitenin indirmeler bölümündeki SHA-256 bağlantısını aç.</li>
-<li>Windows'ta <code>certutil -hashfile NEXUS-Setup.exe SHA256</code> komutunu çalıştır. Linux ve macOS'ta <code>sha256sum NEXUS-linux.deb</code>. Android'de terminal ya da herhangi bir sağlama uygulaması kullan.</li>
-<li>Bulduğun değer yayınlanan değerle birebir aynı olmalı. Değilse dosyayı sil ve bize haber ver.</li>
-</ul>
+<h3>İsteğe bağlı dosya doğrulama</h3>
+<p>Kurulum için SHA-256 kontrolü gerekmez. İstersen indirdiğin dosyanın bütünlüğünü <a href="https://github.com/OpenDevs-Society/NEXUS/blob/main/docs/VERIFY-DOWNLOAD.md#türkçe">doğrulama rehberiyle</a> kontrol edebilirsin. Dosya özetleri <a href="https://github.com/Enard52/nexus-releases/releases/latest">GitHub sürüm sayfasında</a> yer alır.</p>
+<p>SHA-256 kontrolü dosyanın yayımlanan özetle eşleştiğini gösterir. Yayıncının kimliğini doğrulamaz. Değerler farklıysa dosyayı kurma.</p>
 <h3>Takım rolleri</h3>
 <ul>
 <li>Kaynak deponun ve sürüm hattının sahibi bakımcı <a href="https://github.com/Enard52">@Enard52</a>.</li>

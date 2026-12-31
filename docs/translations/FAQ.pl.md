@@ -32,7 +32,7 @@ Połącz się z siecią domową przez VPN. Zobacz [instrukcję dostępu zdalnego
 
 ## Jak sprawdzić pobrany plik?
 
-Skorzystaj z [instrukcji weryfikacji](../VERIFY-DOWNLOAD.md). W systemie Windows możesz też zainstalować NEXUS z Microsoft Store.
+Weryfikacja jest opcjonalna. Jeśli chcesz sprawdzić sumę SHA-256, skorzystaj z [instrukcji](../VERIFY-DOWNLOAD.md). W systemie Windows możesz też zainstalować NEXUS z Microsoft Store.
 
 ## Czy istnieje wersja na iPhone?
 

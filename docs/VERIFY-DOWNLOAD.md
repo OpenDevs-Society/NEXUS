@@ -1,7 +1,8 @@
-# Verify your download / İndirdiğini doğrula
+# Optional file verification / İsteğe bağlı dosya doğrulama
 
-Every installer is published in [Enard52/nexus-releases](https://github.com/Enard52/nexus-releases) with a
-SHA-256 checksum file. Use the link for your platform and, on Linux, your processor.
+[Türkçe](#türkçe)
+
+You can install NEXUS without checking SHA-256. To check file integrity, use the checksum for the exact version, file and processor you downloaded. The links below are for the [latest release](https://github.com/Enard52/nexus-releases/releases/latest).
 
 | Platform | SHA-256 |
 | --- | --- |
@@ -12,47 +13,42 @@ SHA-256 checksum file. Use the link for your platform and, on Linux, your proces
 | Android | [SHA256SUMS-Android.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-Android.txt) |
 | iOS | [SHA256SUMS-iOS.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-iOS.txt) |
 
-Verify the iOS file before signing it, as signing changes its checksum.
-Android builds also carry a build-provenance attestation (Sigstore, keyless).
+## Check a file
 
-## Check the SHA-256
+Run the command for your platform in the download folder. Replace the example filename with the one you downloaded.
 
-Windows (PowerShell):
+| Platform | Command |
+| --- | --- |
+| Windows PowerShell | `(Get-FileHash .\NEXUS-Setup.exe -Algorithm SHA256).Hash` |
+| Linux | `sha256sum NEXUS-linux.AppImage` |
+| macOS | `shasum -a 256 NEXUS-mac.dmg` |
 
-```powershell
-(Get-FileHash .\NEXUS-Setup.exe -Algorithm SHA256).Hash
-```
+Compare the result with the published checksum for that file. If the values differ, do not install the file. A match checks file integrity. It does not verify the publisher’s identity.
 
-Linux / macOS:
+For iOS, check the original IPA before signing it if you want to compare checksums. Signing changes the file. Installation still requires a signed IPA.
 
-```bash
-sha256sum NEXUS-linux.AppImage
-```
+## Android build provenance (optional)
 
-Compare the result with the line for your file in the checksum file. If they differ, delete the file and download again.
-
-## Check the build provenance (Android, optional)
-
-With the [GitHub CLI](https://cli.github.com):
+If the release includes a build attestation, you can verify it with the [GitHub CLI](https://cli.github.com/).
 
 ```bash
-gh attestation verify NEXUS-Android.apk --repo Enard52/NEXUS
+gh attestation verify NEXUS-Android.apk --repo OpenDevs-Society/NEXUS
 ```
-
-## Windows SmartScreen
-
-Windows builds are not signed with a paid code-signing certificate yet, so SmartScreen may warn on first run.
-Checking the SHA-256 above is the way to be sure the file is the one we published. See the code-signing page on the site.
-
----
 
 ## Türkçe
 
-Her kurulum dosyası [Enard52/nexus-releases](https://github.com/Enard52/nexus-releases) deposunda SHA-256 sağlama dosyasıyla yayımlanır.
-Android sürümlerinde ayrıca anahtarsız (Sigstore) kaynak kanıtı bulunur.
+NEXUS’u kurmak için SHA-256 kontrolü gerekmez. İstersen dosyanın bütünlüğünü kontrol etmek için yukarıdaki tablodan platformuna ve işlemcine uygun bağlantıyı aç. Bağlantılar [son sürüme](https://github.com/Enard52/nexus-releases/releases/latest) aittir.
 
-- **Windows:** `(Get-FileHash .\NEXUS-Setup.exe -Algorithm SHA256).Hash`
-- **Linux / macOS:** `sha256sum NEXUS-linux.AppImage`
-- Çıkan değeri sağlama dosyasındaki satırla karşılaştır. Farklıysa dosyayı sil ve yeniden indir.
-- **Android kaynak kanıtı (isteğe bağlı):** `gh attestation verify NEXUS-Android.apk --repo Enard52/NEXUS`
-- Windows sürümleri henüz ücretli bir kod imzalama sertifikasıyla imzalı değildir; SmartScreen uyarı verebilir. Dosyanın bizim yayımladığımız dosya olduğundan emin olmak için yukarıdaki SHA-256 kontrolünü kullan.
+İndirme klasöründe işletim sistemine uygun komutu çalıştır. Örnekteki dosya adını indirdiğin dosyanın adıyla değiştir.
+
+| Platform | Komut |
+| --- | --- |
+| Windows PowerShell | `(Get-FileHash .\NEXUS-Setup.exe -Algorithm SHA256).Hash` |
+| Linux | `sha256sum NEXUS-linux.AppImage` |
+| macOS | `shasum -a 256 NEXUS-mac.dmg` |
+
+Sonucu aynı sürüm ve dosya için yayımlanan değerle karşılaştır. Değerler farklıysa dosyayı kurma. Eşleşme dosyanın bütünlüğünü gösterir. Yayıncının kimliğini doğrulamaz.
+
+iOS’ta IPA dosyasını kurmak için imzalaman gerekir. İmzalama dosyayı değiştirdiği için isteğe bağlı kontrolü imzalamadan önce yap.
+
+Android sürümünde derleme kanıtı varsa yukarıdaki GitHub CLI komutuyla doğrulayabilirsin.

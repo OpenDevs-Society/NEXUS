@@ -62,6 +62,6 @@ Cihaz parolaları ve anahtarları onları girdiğin cihazda kalır. Hesabın, od
 
 ## Windows’ta hangi kurulum seçeneğini kullanmalıyım?
 
-Microsoft Store’dan NEXUS’u yükleyebilirsin. Doğrudan indirilen .exe dosyası imzasız olduğu için Windows yayıncıyı doğrulayamayabilir. Kurmadan önce Dosyayı doğrula bağlantısındaki SHA-256 değerini indirdiğin dosyayla karşılaştır.
+Windows’ta İndir düğmesi Microsoft Store’u açar. Kurulum dosyasını doğrudan almak için EXE bağlantısını kullanabilirsin. Bu dosya imzasız olduğu için Windows yayıncı uyarısı gösterebilir. İstersen dosya bütünlüğünü SHA-256 bağlantısıyla kontrol edebilirsin.
 
-[İndirme dosyasını doğrulama](../VERIFY-DOWNLOAD.md)
+[İsteğe bağlı dosya doğrulama](../VERIFY-DOWNLOAD.md)

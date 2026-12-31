@@ -34,7 +34,7 @@ Işıkları, prizleri, perdeleri ve klimayı **ev ağınız üzerinden tek ekran
 - **NEXUS AI.** “Salon ışıklarını kapat” veya “Klimayı 22 dereceye ayarla” gibi komutlar yerel ağınızda çalışır. Bulut tabanlı AI için ücretsiz planda günde 30, NEXUS+ ile ayda 2.000 yanıt alabilirsiniz. [Ses desteği](../VOICE.md) cihazınıza göre değişir.
 - **Hesap ve gizlilik.** Odalar, cihazlar ve sahneler hesabınızla eşitlenir. Cihaz parolaları onları girdiğiniz cihazda kalır. Bulut tabanlı AI hizmeti kullandığınızda mesajınız ve ilgili cihaz bilgileri bu hizmete iletilir.
 - **Otomasyonlar:** zaman, cihaz durumu, hava durumu, sensör, güvenlik modu ve eve geliş/evden ayrılma (telefon, uygulama açıkken) tetikleyicileri.
-- **İndirme dosyanızı doğrulayın:** SHA-256 veya derleme kanıtı ile [docs/VERIFY-DOWNLOAD.md](../VERIFY-DOWNLOAD.md). Sorular: [SSS](FAQ.tr.md) ([English FAQ](../FAQ.md)).
+- [Sıkça sorulan sorular](FAQ.tr.md) · [İsteğe bağlı dosya doğrulama](../VERIFY-DOWNLOAD.md)
 - **Küresel arayüz.** Uygulama ve tanıtım sitesi 68 dili hazır olarak destekler. Dil eklemek veya çeviriye katkıda bulunmak için [docs/TRANSLATING.md](../TRANSLATING.md) sayfasına bakın.
 
 ## Masaüstü
@@ -57,7 +57,7 @@ Masaüstü uygulamasında geniş ekran düzeni ve yan gezinme menüsü bulunur. 
 | iOS | [IPA indir](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · Kurulum için IPA dosyasını imzalayın. [Kurulum rehberi](../IOS-BUILD.md) |
 | Web | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — tanıtım sitesi, hesap, indirme ve faturalandırma |
 
-Windows ve macOS dosyaları imzasızdır. [SHA-256](https://github.com/Enard52/nexus-releases/releases/latest)
+Doğrudan indirilen Windows ve macOS paketleri imzasızdır. [İsteğe bağlı SHA-256 kontrolü](../VERIFY-DOWNLOAD.md)
 
 ## Mimari (tek kaynak, üç kabuk)
 
@@ -93,7 +93,7 @@ npm run audit:ui                       # 66 ekran × 8 görüntü alanı profili
 npm run audit:i18n:coverage            # çeviri kapsamı kapısı
 ```
 
-Sürüm akışı: `main` dalına gönderme → tanıtım sitesi yayımlanır; `v*` etiketi → imzalı masaüstü ve Android derlemeleri [nexus-releases](https://github.com/Enard52/nexus-releases) deposuna ulaşır (checksum + SBOM).
+`main` dalına gönderilen değişiklikler siteyi günceller. Sürüm etiketleri [nexus-releases](https://github.com/Enard52/nexus-releases) için derlemeleri başlatır.
 
 ## Belgeler
 

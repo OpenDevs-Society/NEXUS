@@ -62,6 +62,6 @@ Sign in with the same NEXUS account. To transfer settings by file, save a backup
 
 ## Which Windows installer should I use?
 
-Install NEXUS from the Microsoft Store. If you download the .exe directly, Windows may warn that it can’t verify the publisher because the installer is unsigned. Compare its SHA-256 checksum with the one under Verify file before you install.
+On Windows, Download opens the Microsoft Store. Use the EXE link to get the installer directly. Windows may show a publisher warning because the EXE is unsigned. You can optionally check the file’s integrity using the SHA-256 link.
 
-[Verify your download](VERIFY-DOWNLOAD.md)
+[Optional file verification](VERIFY-DOWNLOAD.md)

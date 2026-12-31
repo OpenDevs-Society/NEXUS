@@ -155,23 +155,18 @@
     <h1 dir="rtl">Code Signing Policy</h1>
   </div>
   <div class="doc-body rv" dir="rtl">
-    <p class="legal-updated">Last updated: 31 October 2026</p>
-<p>NEXUS is free, open-source software (Apache-2.0). This page states plainly what is and is not code signed for each download offered on this site, and how you can verify a file yourself.</p>
-<h3>Signing status of each download</h3>
+    <p class="legal-updated">Last updated 31 December 2026</p>
+<h3>Installer signatures</h3>
 <ul>
-<li><strong>Windows — Microsoft Store.</strong> The Store package is signed by Microsoft during certification, and updates come through the Store. This is the easiest and the recommended way to install NEXUS on Windows.</li>
-<li><strong>Windows — direct .exe.</strong> Not signed. NEXUS does not hold a code-signing certificate today, so SmartScreen may warn about an “unknown publisher”. Every release publishes the file's SHA-256 checksum.</li>
-<li><strong>Linux — .deb.</strong> Not signed with a GPG key, so your package manager may warn that the source is untrusted. Every release publishes the file's SHA-256 checksum.</li>
-<li><strong>Android — .apk.</strong> Signed with our own release key: Android only installs packages that are signed. Because the file is distributed outside Google Play, your phone asks you to allow installs from unknown sources.</li>
+<li><strong>Windows.</strong> Microsoft signs the Microsoft Store package and delivers updates through the Store. The standalone EXE is unsigned, so SmartScreen may show a publisher warning.</li>
+<li><strong>macOS.</strong> The standalone DMG and ZIP downloads are unsigned.</li>
+<li><strong>Linux.</strong> AppImage, DEB and RPM packages are available for x64 and ARM64. The DEB has no GPG signature.</li>
+<li><strong>Android.</strong> We sign the APK with our release key.</li>
+<li><strong>iOS.</strong> Sign the IPA with your Apple Account before installing it.</li>
 </ul>
-<h3>What we publish</h3>
-<p>Only files that GitHub Actions builds from the public source code at <a href="https://github.com/OpenDevs-Society/NEXUS">github.com/OpenDevs-Society/NEXUS</a> are published as NEXUS downloads. The binaries and their checksums are attached to the release page of the <a href="https://github.com/Enard52/nexus-releases">Enard52/nexus-releases</a> repository: <code>SHA256SUMS-Windows.txt</code>, <code>SHA256SUMS-Linux.txt</code> and <code>NEXUS-Android.apk.sha256.txt</code>. No third-party binary is distributed or presented as ours.</p>
-<h3>How to verify a download</h3>
-<ul>
-<li>Download the file, then open its SHA-256 link in the downloads section of this site.</li>
-<li>On Windows run <code>certutil -hashfile NEXUS-Setup.exe SHA256</code>. On Linux and macOS run <code>sha256sum NEXUS-linux.deb</code>. On Android use a terminal or any checksum app.</li>
-<li>Your value must match the published one exactly. If it does not, delete the file and tell us.</li>
-</ul>
+<h3>Optional file verification</h3>
+<p>Checking the SHA-256 checksum is optional. To check file integrity, follow the <a href="https://github.com/OpenDevs-Society/NEXUS/blob/main/docs/VERIFY-DOWNLOAD.md">verification guide</a>. Checksums are available on the <a href="https://github.com/Enard52/nexus-releases/releases/latest">GitHub release page</a>.</p>
+<p>A matching SHA-256 checksum confirms that the file matches the published digest. It does not verify the publisher’s identity. If the values differ, do not install the file.</p>
 <h3>Team roles</h3>
 <ul>
 <li>The maintainer, <a href="https://github.com/Enard52">@Enard52</a>, owns the source repository and the release pipeline.</li>

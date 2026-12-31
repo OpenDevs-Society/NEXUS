@@ -2833,8 +2833,12 @@ const SUMS = {
 
 function renderDownloads(c) {
   const tr = c.lang === 'tr';
-  const download = (format) => tr ? format + ' indir' : tx('Download') + ' ' + format;
-  const verify = tr ? 'Dosyayı doğrula' : tx('Verify file');
+  const primary = tr ? 'İndir' : tx('Download');
+  const download = (format) => tr ? format + ' indir' : primary + ' ' + format;
+  const verify = tr ? 'Dosya doğrulama (isteğe bağlı)' :
+    c.lang === 'en' ? 'File verification (optional)' : tx('Verify file');
+  const mainLink = (url, attrs, platform, target) =>
+    `<a class="btn btn-primary" href="${url}" ${attrs} aria-label="${esc(primary)} · ${esc(platform)} · ${esc(target)}" title="${esc(target)}">${icon('download')}${esc(primary)}</a>`;
   const checksum = (file, label) =>
     `<a class="dl-sums" href="${DL_BASE}/${file}" target="_blank" rel="noopener" title="${esc(verify)}" aria-label="${esc(label)} · SHA-256 · ${esc(verify)}">${icon('shield')}SHA-256</a>`;
   const linux = () => `<div class="plat dl-cpus" role="radiogroup" aria-label="${tr ? 'İşlemci' : 'CPU'}">
@@ -2844,9 +2848,8 @@ function renderDownloads(c) {
     ${['x64', 'ARM64'].map(arch => {
       const suffix = arch === 'ARM64' ? '-arm64' : '';
       const base = DL_BASE + '/NEXUS-linux' + suffix;
-      const appImage = esc(download('AppImage'));
       return `<div class="dl-arch" data-cpu="${arch}">
-        <a class="btn btn-primary" href="${base}.AppImage" download aria-label="${appImage} · Linux ${arch}">${icon('download')}${appImage}</a>
+        ${mainLink(base + '.AppImage', 'download', 'Linux ' + arch, 'AppImage')}
         <div class="dl-meta">
           <a href="${base}.deb" download title="Ubuntu · Debian · Mint" aria-label="${esc(download('DEB'))} · Ubuntu · Debian · Mint · ${arch}">DEB</a>
           <a href="${base}.rpm" download title="Fedora · openSUSE" aria-label="${esc(download('RPM'))} · Fedora · openSUSE · ${arch}">RPM</a>
@@ -2862,7 +2865,7 @@ function renderDownloads(c) {
         const win = plat === 'windows';
         const url = win ? (tr ? WINDOWS_STORE_URL_TR : WINDOWS_STORE_URL) : DL_BASE + '/' + file;
         const attrs = win ? 'target="_blank" rel="noopener"' : 'download';
-        const label = win ? 'Microsoft Store' : download(ext.slice(1).toUpperCase());
+        const target = win ? 'Microsoft Store' : ext.slice(1).toUpperCase();
         const alternative = win ? file : plat === 'macos' ? 'NEXUS-mac.zip' : '';
         const format = win ? 'EXE' : 'ZIP';
         const altLink = alternative
@@ -2875,7 +2878,7 @@ function renderDownloads(c) {
         </div>
         <div class="dl-title"><h3>${esc(name)}</h3><span data-nexus-ver>${APP_VERSION}</span></div>
         ${plat === 'linux' ? linux() : `<span class="plat">${esc(sub)}</span>
-        <a class="btn btn-primary" href="${url}" ${attrs}>${icon('download')}${esc(label)}</a>
+        ${mainLink(url, attrs, name, target)}
         <div class="dl-meta">
           ${[altLink, checksum(SUMS[plat], name)].filter(Boolean).join('\n          ')}
         </div>`}

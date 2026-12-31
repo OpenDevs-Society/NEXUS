@@ -33,7 +33,7 @@ Control lights, plugs, blinds and climate from **one dashboard on your home netw
 - **NEXUS AI.** Try “turn off the living room lights” or “set the heat to 22 degrees”. Local commands run on your network. Cloud AI includes 30 replies per day for free or 2,000 per month with NEXUS+. [Voice support](docs/VOICE.md) depends on your device.
 - **Account and privacy.** Rooms, devices and scenes sync across your screens. Device passwords stay on the device where you entered them. Cloud AI receives your message and relevant device context.
 - **Automations** on time, device state, weather, sensors, security mode and arriving/leaving home (phone, app open).
-- **Verify your download** with SHA-256 or build provenance: [docs/VERIFY-DOWNLOAD.md](docs/VERIFY-DOWNLOAD.md). Questions: [docs/FAQ.md](docs/FAQ.md).
+- [Frequently asked questions](docs/FAQ.md) · [Optional download verification](docs/VERIFY-DOWNLOAD.md)
 - **Global UI.** 68 languages supported out of the box across both the app and the marketing website.
   Add or contribute to a language: [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
@@ -57,7 +57,7 @@ The desktop layout includes a navigation sidebar, tray mode and background autom
 | iOS | [Download IPA](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · Sign the IPA before installing. [Installation guide](docs/IOS-BUILD.md) |
 | Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — marketing site, account, downloads & billing                                                                                                                                                                     |
 
-Unsigned Windows and macOS files. [SHA-256](https://github.com/Enard52/nexus-releases/releases/latest)
+The standalone Windows and macOS installers are unsigned. [Optional SHA-256 check](docs/VERIFY-DOWNLOAD.md)
 
 ## Architecture (single source, three shells)
 
@@ -97,9 +97,7 @@ npm run audit:ui                       # 66 screens × 8 viewport profiles audit
 npm run audit:i18n:coverage            # translation coverage gate
 ```
 
-Release flow: push to `main` → marketing site deploys; tag `v*` → signed desktop +
-Android builds land in
-[nexus-releases](https://github.com/Enard52/nexus-releases) (checksums + SBOM).
+Pushing to `main` deploys the website. Version tags trigger builds for [nexus-releases](https://github.com/Enard52/nexus-releases).
 
 ## Documentation
 

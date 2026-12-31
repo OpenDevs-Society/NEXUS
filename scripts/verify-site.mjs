@@ -225,6 +225,16 @@ for (const [file, cur, saveText] of [
 
     // 4) İndirme kartındaki SHA-256 rozeti gerçek bir bağlantı olmalı (dekoratif metin değil).
     const html = readFileSync(join(PUB, file), "utf8");
+    const downloads = html.match(/<section id="downloads">([\s\S]*?)<\/section>/)?.[1] || "";
+    const primary = [...downloads.matchAll(/<a class="btn btn-primary" ([^>]*)>([\s\S]*?)<\/a>/g)];
+    const action = lang === "tr" ? "İndir" : "Download";
+    // Linux has one direct link per CPU, with only the selected architecture visible.
+    check(`${label}: ana düğmeler kısa ve platform etiketli`, primary.length === 6 &&
+      primary.every(([, attrs, body]) => body.replace(/<[^>]*>/g, "").trim() === action &&
+        attrs.includes(`aria-label="${action} · `)));
+    check(`${label}: dosya doğrulama isteğe bağlı`,
+      !/class="dl-note"[^>]*>[^<]*SHA-256/i.test(downloads) &&
+      (lang === "tr" ? html.includes("İstersen dosya bütünlüğünü") : html.includes("optionally check the file")));
     const sums = [...html.matchAll(/class="dl-sums"[^>]+href="(https:\/\/github\.com\/[^"]+)"/g)].map((m) => m[1]);
     check(`${label}: beş platform ve altı sağlama bağlantısı`, sums.length === 6 && (html.match(/class="dl-card rv"/g) || []).length === 5, `${sums.length}`);
     check(

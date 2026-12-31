@@ -189,7 +189,7 @@ export const en = {
       cta: { label: "Download NEXUS", href: "#downloads" },
     },
     smartScreenNote:
-      "We recommend the Microsoft Store for Windows. Direct downloads for Windows and macOS are unsigned. Check the SHA-256 checksum before installing.",
+      "On Windows, Download opens the Microsoft Store. The standalone Windows and macOS installers are unsigned.",
   },
   faq: {
     heading: "Frequently asked questions",
@@ -240,7 +240,7 @@ export const en = {
       ],
       [
         "Which Windows installer should I use?",
-        "Install NEXUS from the Microsoft Store. If you download the .exe directly, Windows may warn that it can’t verify the publisher because the installer is unsigned. Compare its SHA-256 checksum with the one under Verify file before you install.",
+        "On Windows, Download opens the Microsoft Store. Use the EXE link to get the installer directly. Windows may show a publisher warning because the EXE is unsigned. You can optionally check the file’s integrity using the SHA-256 link.",
       ],
     ],
   },

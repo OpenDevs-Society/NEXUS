@@ -189,7 +189,7 @@ export const tr = {
       cta: { label: "NEXUS'u İndir", href: "#downloads" },
     },
     smartScreenNote:
-      "Windows için Microsoft Store’u öneriyoruz. Doğrudan indirilen Windows ve macOS paketleri imzasızdır. Kurulumdan önce dosyanın SHA-256 değerini kontrol et.",
+      "Windows’ta İndir düğmesi Microsoft Store’u açar. Doğrudan indirilen Windows ve macOS paketleri imzasızdır.",
   },
   faq: {
     heading: "Sık sorulan sorular",
@@ -240,7 +240,7 @@ export const tr = {
       ],
       [
         "Windows’ta hangi kurulum seçeneğini kullanmalıyım?",
-        "Microsoft Store’dan NEXUS’u yükleyebilirsin. Doğrudan indirilen .exe dosyası imzasız olduğu için Windows yayıncıyı doğrulayamayabilir. Kurmadan önce Dosyayı doğrula bağlantısındaki SHA-256 değerini indirdiğin dosyayla karşılaştır.",
+        "Windows’ta İndir düğmesi Microsoft Store’u açar. Kurulum dosyasını doğrudan almak için EXE bağlantısını kullanabilirsin. Bu dosya imzasız olduğu için Windows yayıncı uyarısı gösterebilir. İstersen dosya bütünlüğünü SHA-256 bağlantısıyla kontrol edebilirsin.",
       ],
     ],
   },

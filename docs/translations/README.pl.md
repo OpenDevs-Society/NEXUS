@@ -22,7 +22,7 @@ Steruj światłem, gniazdkami, roletami i klimatyzacją **w sieci domowej z jedn
 - **NEXUS AI.** Sterowanie urządzeniami odbywa się lokalnie. Bezpłatny plan obejmuje 30 odpowiedzi AI w chmurze dziennie, a NEXUS+ 2000 miesięcznie. [Obsługa głosu](../VOICE.md) zależy od urządzenia.
 - **Prywatność.** Konto synchronizuje pokoje, urządzenia i sceny. Hasła do urządzeń pozostają na sprzęcie, na którym je wpisano. Do usługi AI w chmurze trafia wiadomość i potrzebne informacje o urządzeniach.
 - **Automatyzacje** oparte na czasie, stanie urządzeń, pogodzie, czujnikach, trybie bezpieczeństwa oraz przyjściu/wyjściu z domu (telefon, otwarta aplikacja).
-- **Zweryfikuj pobrany plik** za pomocą sumy SHA-256 lub poświadczenia kompilacji: [docs/VERIFY-DOWNLOAD.md](../VERIFY-DOWNLOAD.md). Pytania i odpowiedzi: [FAQ (Polski)](FAQ.pl.md) ([docs/FAQ.md](../FAQ.md)).
+- [Często zadawane pytania](FAQ.pl.md) · [Opcjonalna weryfikacja pliku](../VERIFY-DOWNLOAD.md)
 - **Globalny interfejs.** 68 języków obsługiwanych od razu po instalacji zarówno w aplikacji, jak i na stronie marketingowej.
   Dodaj język lub pomóż w tłumaczeniu: [docs/TRANSLATING.md](../TRANSLATING.md).
 
@@ -46,7 +46,7 @@ Wersja na komputer ma boczny panel nawigacji i działa w zasobniku systemowym, d
 | iOS | [Pobierz IPA](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · Przed instalacją podpisz plik IPA. [Instrukcja instalacji](../IOS-BUILD.md) |
 | Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev/) — strona produktu, konto, pobieranie i rozliczenia                                                                                                                                                                                                          |
 
-Pliki dla systemów Windows i macOS nie są podpisane. [SHA-256](https://github.com/Enard52/nexus-releases/releases/latest)
+Instalatory pobierane bezpośrednio dla Windows i macOS nie są podpisane. [Opcjonalna weryfikacja SHA-256](../VERIFY-DOWNLOAD.md)
 
 ## Architektura (jedno źródło, trzy powłoki)
 
@@ -86,9 +86,7 @@ npm run audit:ui                       # 63 screens × 4 device profiles audit
 npm run audit:i18n:coverage            # translation coverage gate
 ```
 
-Przepływ wydań: wypchnięcie na gałąź `main` → automatyczne wdrożenie strony marketingowej; tag `v*` → podpisane kompilacje
-desktopowe oraz dla Androida trafiają do
-[nexus-releases](https://github.com/Enard52/nexus-releases) (sumy kontrolne + SBOM).
+Zmiany na gałęzi `main` aktualizują witrynę. Tagi wersji uruchamiają kompilacje dla [nexus-releases](https://github.com/Enard52/nexus-releases).
 
 ## Dokumentacja
 
