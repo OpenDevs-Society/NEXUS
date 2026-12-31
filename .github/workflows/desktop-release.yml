@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       only_macos:
-        description: 'Yalnız macOS derle ve mevcut release assetlerini doğrula — hiçbir release dosyasını değiştirmez'
+        description: 'macOS paketini yayımlamadan denetle. Etiket verilirse yayımlanan dosyalarla da karşılaştır.'
         type: boolean
         default: false
       target_tag:
@@ -40,7 +40,7 @@ jobs:
   # Artık derleme işleri hazır sürümü bulup yalnızca dosya yükler. Arşiv deposunda (yedek) yayın
   # işleri hiç çalışmaz: orada RELEASES_TOKEN yok ve yayın yalnız ana depodan yapılır.
   prepare:
-    if: github.repository == 'OpenDevs-Society/NEXUS' && (startsWith(github.ref, 'refs/tags/v') || inputs.only_macos)
+    if: github.repository == 'OpenDevs-Society/NEXUS' && (startsWith(github.ref, 'refs/tags/v') || (inputs.only_macos && inputs.target_tag != ''))
     outputs:
       existed: ${{ steps.release.outputs.existed }}
     runs-on: ubuntu-latest
@@ -315,7 +315,7 @@ jobs:
     needs: [prepare, build]
     # only_macos salt doğrulamada build atlanır; always() + açık koşul ile macOS yine çalışır.
     if: ${{ always() && github.repository == 'OpenDevs-Society/NEXUS' && !cancelled() && vars.MACOS_BUILD == 'true' && needs.prepare.result != 'failure' && (needs.build.result == 'success' || inputs.only_macos) }}
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     defaults:
       run:
         working-directory: desktop
@@ -323,6 +323,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Yayın modunu doğrula
+        if: needs.prepare.result != 'skipped'
         shell: bash
         env:
           EXISTED: ${{ needs.prepare.outputs.existed }}
@@ -404,7 +405,7 @@ jobs:
       # Mevcut release'leri değiştirmek yerine düzeltme yeni tag ile yayınlanır.
 
       - name: Yayınlanan paketleri özetlerle doğrula
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.only_macos
+        if: startsWith(github.ref, 'refs/tags/v') || (inputs.only_macos && inputs.target_tag != '')
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
