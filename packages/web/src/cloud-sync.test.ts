@@ -4894,25 +4894,30 @@ describe("OAuth state ve bearer bağlama", () => {
     expect(env.storage.getItem("nexusCloudSession")).toBeNull();
   });
 
-  it.each(["", "+12025550123", null])("Google girişinde GoTrue profil telefonu (%s) faktör listesi değildir", async (phone) => {
-    const env = load({
-      config: CONFIG,
-      assure: false,
-      handler: () => ({ id: "u1", email: "a@b.co", phone, user_metadata: {} }),
-    });
-    seedOAuthState(env.storage, "state-1");
-    const session = await env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1"));
-    await expect(env.cloud.needsSecondFactor()).resolves.toBe(false);
-    expect(env.storage.getItem("nexusMfaPending")).toBeNull();
-    expect(() => env.cloud.assertMfaClear(session)).not.toThrow();
-  });
+  it.each(["", "+12025550123", null])(
+    "Google girişinde GoTrue profil telefonu (%s) faktör listesi değildir",
+    async (phone) => {
+      const env = load({
+        config: CONFIG,
+        assure: false,
+        handler: () => ({ id: "u1", email: "a@b.co", phone, user_metadata: {} }),
+      });
+      seedOAuthState(env.storage, "state-1");
+      const session = await env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1"));
+      await expect(env.cloud.needsSecondFactor()).resolves.toBe(false);
+      expect(env.storage.getItem("nexusMfaPending")).toBeNull();
+      expect(() => env.cloud.assertMfaClear(session)).not.toThrow();
+    },
+  );
 
   it("Google girişinde profil telefonu boş olsa da doğrulanmış TOTP zorunludur", async () => {
     const env = load({
       config: CONFIG,
       assure: false,
       handler: () => ({
-        id: "u1", email: "a@b.co", phone: "",
+        id: "u1",
+        email: "a@b.co",
+        phone: "",
         factors: [{ id: "totp-1", factor_type: "totp", status: "verified" }],
       }),
     });

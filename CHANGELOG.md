@@ -2,15 +2,21 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
-## Unreleased
+## v1.0.83
 
 ### ✨ Added
 - site: present Linux downloads by processor and distribution in an accessible picker
 
 ### 🐛 Fixed
+- auth: handle GoTrue profile phone values and clarify desktop sign-in handoff in 1.0.83
+- site: keep download cards stationary during Linux CPU selection
+- site: keep the Linux architecture chooser inside the download card
+- site: unify desktop icons, simplify Linux downloads and list all locales by name
+- site: simplify download buttons and make checksum verification explicitly optional
 - site: download the Linux AppImage directly and keep DEB and RPM one click away
 
 ### 📚 Docs
+- record direct Linux downloads in the changelog
 - refresh the generated changelog through v1.0.82
 
 ### 🛠 Maintenance

@@ -231,10 +231,11 @@ describe("desktop OAuth state relay", () => {
     handler({ url: "/oauth-callback", headers: { host: "127.0.0.1:4321" } }, response);
     const script = response.body.split("<script>")[1].split("</script>")[0];
     const fields: Record<string, any> = {};
-    const getElementById = (id: string) => (fields[id] ??= {
-      classList: { remove: vi.fn(), add: vi.fn() },
-      addEventListener: vi.fn(),
-    });
+    const getElementById = (id: string) =>
+      (fields[id] ??= {
+        classList: { remove: vi.fn(), add: vi.fn() },
+        addEventListener: vi.fn(),
+      });
     const close = vi.fn();
     const schedule = vi.fn();
     const replaceState = vi.fn();
@@ -242,7 +243,11 @@ describe("desktop OAuth state relay", () => {
       navigator: { language: "tr-TR", platform: "Win32" },
       document: { documentElement: {}, getElementById },
       history: { replaceState },
-      location: { pathname: "/oauth-callback", search: "?nx_state=s", hash: "#access_token=test&sb=" },
+      location: {
+        pathname: "/oauth-callback",
+        search: "?nx_state=s",
+        hash: "#access_token=test&sb=",
+      },
       URLSearchParams,
       window: { close },
       fetch: async () => ({ json: async () => ({ delivered: true }) }),
