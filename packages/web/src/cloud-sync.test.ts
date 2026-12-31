@@ -730,6 +730,8 @@ describe("Supabase kimlik doğrulama akışı", () => {
     it("malformed, wrong-user and identity-less factor bodies never become no-MFA", async () => {
       const bodies: unknown[] = [
         { id: "u1", factors: {} },
+        { id: "u1", phone: "", factors: null },
+        { id: "u1", phone: {} },
         { id: "u2", factors: [] },
         { factors: [] },
         [],
@@ -4890,6 +4892,34 @@ describe("OAuth state ve bearer bağlama", () => {
     expect(env.calls).toHaveLength(0);
     expect(env.storage.getItem("nexusOAuthState")).toBeNull();
     expect(env.storage.getItem("nexusCloudSession")).toBeNull();
+  });
+
+  it.each(["", "+12025550123", null])("Google girişinde GoTrue profil telefonu (%s) faktör listesi değildir", async (phone) => {
+    const env = load({
+      config: CONFIG,
+      assure: false,
+      handler: () => ({ id: "u1", email: "a@b.co", phone, user_metadata: {} }),
+    });
+    seedOAuthState(env.storage, "state-1");
+    const session = await env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1"));
+    await expect(env.cloud.needsSecondFactor()).resolves.toBe(false);
+    expect(env.storage.getItem("nexusMfaPending")).toBeNull();
+    expect(() => env.cloud.assertMfaClear(session)).not.toThrow();
+  });
+
+  it("Google girişinde profil telefonu boş olsa da doğrulanmış TOTP zorunludur", async () => {
+    const env = load({
+      config: CONFIG,
+      assure: false,
+      handler: () => ({
+        id: "u1", email: "a@b.co", phone: "",
+        factors: [{ id: "totp-1", factor_type: "totp", status: "verified" }],
+      }),
+    });
+    seedOAuthState(env.storage, "state-1");
+    await env.cloud.completeOAuthFromHash(oauthHash(oauthJwt("u1"), "state-1"));
+    await expect(env.cloud.needsSecondFactor()).resolves.toBe(true);
+    expect(env.storage.getItem("nexusMfaPending")).toBe("1");
   });
 
   it("geçerli state bir kez çalışır; replay reddedilir", async () => {

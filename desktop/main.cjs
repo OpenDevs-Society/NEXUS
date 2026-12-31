@@ -1214,12 +1214,12 @@ function startGoogleAuth(customUrl) {
   }
 
   const http = require("http");
-  loopbackServer = http.createServer((req, res) => {
+  const server = http.createServer((req, res) => {
     const reqUrl = req.url || "";
-    const address = loopbackServer ? loopbackServer.address() : null;
+    const address = server.address();
     const port = address && typeof address === "object" ? address.port : 0;
     const origin = req.headers.origin || "";
-    if (!oauthLoopbackRequestAllowed(req.headers.host, origin, port)) {
+    if (loopbackServer !== server || !oauthLoopbackRequestAllowed(req.headers.host, origin, port)) {
       res.writeHead(403, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ ok: false, delivered: false }));
       return;
@@ -1231,26 +1231,24 @@ function startGoogleAuth(customUrl) {
       const token = oauthTokenFrom(String(hash).startsWith("#") ? hash : "#" + hash);
       const delivered = token ? deliverOAuth(token) : false;
       // Same-origin loopback fetch CORS başlığı istemez; cross-origin Origin/Host reddedilir.
-      res.writeHead(200, { "Content-Type": "application/json" });
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
       if (delivered && win && !win.isDestroyed()) {
+        if (win.isMinimized?.()) win.restore();
         win.show();
         win.focus();
         if (typeof win.flashFrame === "function") win.flashFrame(true);
       }
       res.end(JSON.stringify({ ok: true, delivered }));
-      setTimeout(() => {
-        if (loopbackServer) {
-          try {
-            loopbackServer.close();
-          } catch {}
-          loopbackServer = null;
-        }
-      }, 1000);
+      if (delivered) setTimeout(stopListening, 1000);
       return;
     }
 
     // 1. Adım: Google & Supabase girişi tamamlandığında tarayıcı buraya yönlenir
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.writeHead(200, {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
+    });
     res.end(`<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -1540,7 +1538,7 @@ function startGoogleAuth(customUrl) {
       </div>
 
       <button type="button" class="btn hidden" id="oauth-close">Bu sekmeyi kapat</button>
-      <p class="sub-hint" id="oauth-hint"></p>
+      <p class="sub-hint" id="oauth-hint" role="status"></p>
     </section>
 
     <div class="foot">
@@ -1556,9 +1554,9 @@ function startGoogleAuth(customUrl) {
       var L = tr ? {
         titleInit: "Giriş doğrulanıyor…",
         msgInit: "Google hesabın NEXUS masaüstü uygulamasına güvenle aktarılıyor.",
-        titleOk: "Giriş başarılı!",
-        msgOk: "Hesabın NEXUS masaüstü uygulamasına bağlandı. Uygulama penceresine dönebilirsin.",
-        hintOk: "Bu sekme birkaç saniye içinde otomatik kapanır.",
+        titleOk: "NEXUS’a dön",
+        msgOk: "Google giriş bilgilerin uygulamaya iletildi. Giriş sonucunu NEXUS’ta kontrol edebilirsin.",
+        closeHint: "Bu sekmeyi kapatmak için {key} tuşlarına bas veya sekmedeki × işaretini kullan.",
         closeBtn: "Bu sekmeyi kapat",
         st1: "Google", st2: "Aktarım", st3: "Masaüstü",
         sec: "Güvenli yerel bağlantı · Oturum yalnızca cihazına aktarılır",
@@ -1571,9 +1569,9 @@ function startGoogleAuth(customUrl) {
       } : {
         titleInit: "Verifying sign-in…",
         msgInit: "Securely connecting your Google account to the NEXUS desktop app.",
-        titleOk: "You’re signed in!",
-        msgOk: "Your account is connected to the NEXUS desktop app. You can return to the app window.",
-        hintOk: "This tab will close automatically in a moment.",
+        titleOk: "Return to NEXUS",
+        msgOk: "Your Google sign-in details were sent to the app. Check NEXUS for your sign-in result.",
+        closeHint: "Press {key} or use the × on the tab to close it.",
         closeBtn: "Close this tab",
         st1: "Google", st2: "Transfer", st3: "Desktop",
         sec: "Secure local handoff · Session is transferred only to your device",
@@ -1598,9 +1596,18 @@ function startGoogleAuth(customUrl) {
       if (h) h.textContent = L.titleInit;
       if (p) p.textContent = L.msgInit;
       if (sec) sec.textContent = L.sec;
+      var closeTimer;
+      function closeTab() {
+        clearTimeout(closeTimer);
+        try { window.close(); } catch (e) {}
+        // System browsers may refuse window.close() after several provider pages.
+        if (btn) btn.classList.add("hidden");
+        var key = /Mac/i.test(navigator.platform || "") ? "⌘ + W" : "Ctrl + W";
+        if (hint) hint.textContent = L.closeHint.replace("{key}", key);
+      }
       if (btn) {
         btn.textContent = L.closeBtn;
-        btn.addEventListener("click", function() { window.close(); });
+        btn.addEventListener("click", closeTab);
       }
       document.getElementById("st-1-t").textContent = L.st1;
       document.getElementById("st-2-t").textContent = L.st2;
@@ -1620,7 +1627,7 @@ function startGoogleAuth(customUrl) {
 
       var raw = [location.search ? location.search.slice(1) : "", location.hash ? location.hash.slice(1) : ""].filter(function (value) { return !!value; }).join("&");
       try {
-        var authKeys = ["access_token", "refresh_token", "expires_in", "expires_at", "token_type", "provider_token", "provider_refresh_token", "type", "code", "error", "error_code", "error_description", "nx_state"];
+        var authKeys = ["access_token", "refresh_token", "expires_in", "expires_at", "token_type", "provider_token", "provider_refresh_token", "type", "code", "error", "error_code", "error_description", "nx_state", "sb"];
         function cleanLoopback(rawValue) {
           var params = new URLSearchParams(rawValue);
           authKeys.forEach(function (key) { params.delete(key); });
@@ -1645,13 +1652,12 @@ function startGoogleAuth(customUrl) {
           if (data && data.delivered) {
             if (h) h.textContent = L.titleOk;
             if (p) p.textContent = L.msgOk;
-            if (hint) hint.textContent = L.hintOk;
             if (ic) { ic.className = "orb is-ok"; ic.innerHTML = CHECK_SVG; }
             if (st2) st2.className = "step done";
             if (st3) st3.className = "step done";
             if (btn) btn.classList.remove("hidden");
             document.title = "NEXUS — " + L.titleOk;
-            setTimeout(function() { window.close(); }, 1800);
+            closeTimer = setTimeout(closeTab, 1200);
           } else {
             fail(L.errNoTokenT, L.errNoTokenM);
           }
@@ -1665,8 +1671,15 @@ function startGoogleAuth(customUrl) {
 </html>`);
   });
 
-  loopbackServer.listen(0, "127.0.0.1", () => {
-    const port = loopbackServer.address().port;
+  function stopListening() {
+    if (loopbackServer !== server) return;
+    loopbackServer = null;
+    server.close();
+  }
+  loopbackServer = server;
+  server.listen(0, "127.0.0.1", () => {
+    if (loopbackServer !== server) return;
+    const port = server.address().port;
     const redirectUrl = oauthLoopbackRedirect(port, pendingOAuthState);
 
     let targetUrl = authUrl;
@@ -1686,14 +1699,7 @@ function startGoogleAuth(customUrl) {
     shell.openExternal(targetUrl);
   });
 
-  setTimeout(() => {
-    if (loopbackServer) {
-      try {
-        loopbackServer.close();
-      } catch {}
-      loopbackServer = null;
-    }
-  }, 180000);
+  setTimeout(stopListening, 180000);
 }
 
 ipcMain.handle("auth:google", async (_e, customUrl) => {

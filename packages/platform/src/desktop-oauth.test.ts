@@ -215,6 +215,51 @@ describe("desktop OAuth state relay", () => {
     expect(sends).toHaveLength(1);
   });
 
+  it("önceki girişin zaman aşımı yeni denemenin sunucusunu kapatmaz", () => {
+    const { context } = loadLoopbackFlow("https://example.supabase.co/auth/v1/authorize");
+    const timeout = context.setTimeout.mock.calls[0][0];
+    const next = { close: vi.fn() };
+    context.loopbackServer = next;
+    timeout();
+    expect(next.close).not.toHaveBeenCalled();
+    expect(context.loopbackServer).toBe(next);
+  });
+
+  it.each(["auto", "manual"])("tarayıcı kapanmayı engellerse kısayol sunar (%s)", async (mode) => {
+    const { handler } = loadLoopbackFlow("https://example.supabase.co/auth/v1/authorize");
+    const response = mockResponse();
+    handler({ url: "/oauth-callback", headers: { host: "127.0.0.1:4321" } }, response);
+    const script = response.body.split("<script>")[1].split("</script>")[0];
+    const fields: Record<string, any> = {};
+    const getElementById = (id: string) => (fields[id] ??= {
+      classList: { remove: vi.fn(), add: vi.fn() },
+      addEventListener: vi.fn(),
+    });
+    const close = vi.fn();
+    const schedule = vi.fn();
+    const replaceState = vi.fn();
+    runInNewContext(script, {
+      navigator: { language: "tr-TR", platform: "Win32" },
+      document: { documentElement: {}, getElementById },
+      history: { replaceState },
+      location: { pathname: "/oauth-callback", search: "?nx_state=s", hash: "#access_token=test&sb=" },
+      URLSearchParams,
+      window: { close },
+      fetch: async () => ({ json: async () => ({ delivered: true }) }),
+      setTimeout: schedule,
+      clearTimeout: vi.fn(),
+    });
+    await vi.waitFor(() => expect(schedule).toHaveBeenCalledOnce());
+    expect(replaceState).toHaveBeenCalledWith(null, "", "/oauth-callback");
+    expect(fields["oauth-title"].textContent).toBe("NEXUS’a dön");
+    const button = fields["oauth-close"];
+    if (mode === "auto") schedule.mock.calls[0][0]();
+    else button.addEventListener.mock.calls[0][1]();
+    expect(close).toHaveBeenCalledOnce();
+    expect(fields["oauth-hint"].textContent).toContain("Ctrl + W");
+    expect(button.classList.add).toHaveBeenCalledWith("hidden");
+  });
+
   it("loopback ve popup wiring state zorunlu, origin kısıtlı ve wildcardsızdır", () => {
     const { source } = loadOAuthFunctions();
     expect(source).toContain("pendingOAuthState");

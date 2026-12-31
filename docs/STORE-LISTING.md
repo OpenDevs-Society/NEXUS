@@ -1,6 +1,6 @@
 # Store listing
 
-Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.82. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
+Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.83. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
@@ -125,7 +125,8 @@ esphome
 ### What's new (max 1,500 characters)
 
 ```
-• On Windows, NEXUS now protects saved cloud sessions using the operating system’s encryption service.
+• Fixed a sign-in error when checking two-step verification for accounts with a phone number or an empty phone field.
+• After signing in with Google, the browser directs you back to NEXUS and shows how to close the tab if it stays open.
 • Compact favorites leave more room for device controls on the home screen.
 • Devices keep their rooms, even when two lights have the same name.
 • The home summary distinguishes disconnected devices from devices that are off.
@@ -209,7 +210,8 @@ esphome
 ### Yenilikler (en fazla 1.500 karakter)
 
 ```
-• NEXUS artık kayıtlı bulut oturumlarını Windows’un şifreleme hizmetiyle koruyor.
+• Bazı hesaplarda iki adımlı doğrulama kontrolü sırasında girişi engelleyen hatayı düzelttik.
+• Google ile girişten sonra tarayıcı sizi NEXUS’a yönlendiriyor. Sekme açık kalırsa nasıl kapatacağınızı gösteriyor.
 • Favoriler daha az yer kaplıyor. Ana ekranda cihaz kontrollerine daha kolay ulaşabilirsiniz.
 • Aynı adlı lambalar kendi odalarında ayrı ayrı görünüyor.
 • Ev özeti, bağlantısı kesilen cihazlarla kapalı cihazları ayırt ediyor.

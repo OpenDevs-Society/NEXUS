@@ -1313,7 +1313,10 @@
         typeof body.id !== "string" || !body.id || !current.userId || body.id !== current.userId) {
         throw mfaError("mfa_factor_response");
       }
-      var fields = ["factors", "all", "totp", "phone"];
+      // GoTrue /user.phone is a profile value (including "" for Google users).
+      // Only the grouped factor response uses phone as an array.
+      var fields = ["factors", "all", "totp"];
+      if (body.phone != null && typeof body.phone !== "string") fields.push("phone");
       for (var i = 0; i < fields.length; i++) {
         if (Object.prototype.hasOwnProperty.call(body, fields[i]) && !Array.isArray(body[fields[i]])) {
           throw mfaError("mfa_factor_response");
