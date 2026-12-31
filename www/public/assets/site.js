@@ -2121,6 +2121,35 @@ document.addEventListener('DOMContentLoaded',function(){
         match.classList.add('dl-you');
         grid.prepend(match);
       }
+      // Keep an inline details fallback for browsers without modal dialogs.
+      var linux = grid.querySelector('.dl-linux');
+      if(linux && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal){
+        var picker = linux.querySelector('.dl-picker');
+        var dialog = document.createElement('dialog');
+        dialog.className = 'dl-dialog';
+        dialog.id = 'linux-packages';
+        dialog.setAttribute('aria-labelledby', 'linux-title');
+        var trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'btn btn-primary dl-linux-trigger';
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-controls', dialog.id);
+        trigger.append(...linux.querySelector('summary').childNodes);
+        dialog.appendChild(picker);
+        document.body.appendChild(dialog);
+        linux.replaceWith(trigger);
+        if(plat === 'linux' && /aarch64|arm64/i.test(ua + ' ' + device)){
+          picker.querySelector('#linux-arm64').checked = true;
+        }
+        trigger.addEventListener('click', function(){
+          dialog.showModal();
+          picker.querySelector('input:checked').focus({preventScroll:true});
+        });
+        dialog.addEventListener('click', function(e){
+          if(e.target === dialog || e.target.closest('.dl-dismiss')) dialog.close();
+        });
+        dialog.addEventListener('close', function(){ trigger.focus({preventScroll:true}); });
+      }
     }
 
     // 5) Telefon maketi fare takibi (vanilla-tilt örüntüsü): yalnızca hassas imleçte,

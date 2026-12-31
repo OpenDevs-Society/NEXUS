@@ -1067,8 +1067,22 @@ for (const [platform, userAgent, width, touch] of [
   const first = await cards.first().getAttribute("data-platform");
   check(`indirme: ${width}px ${platform} önde`, first === platform && selected === 1, first);
   if (platform === "linux") {
-    await pg.locator(".dl-linux summary").press("Enter");
-    check("Linux: x64 ve ARM64 için altı dosya", await pg.locator(".dl-arch a[download]:visible").count() === 6);
+    const trigger = pg.locator(".dl-linux-trigger");
+    const picker = pg.locator("#linux-packages");
+    await trigger.press("Enter");
+    const visiblePackages = () => picker.locator(".dl-arch:visible a[download]").evaluateAll(links =>
+      links.map(link => link.getAttribute("href").split("/").pop()));
+    for (const [arch, suffix] of [["arm64", "-arm64"], ["x64", ""]]) {
+      if (arch === "x64") await pg.keyboard.press("ArrowLeft");
+      const names = await visiblePackages();
+      const checksum = await picker.locator(".dl-sums:visible").getAttribute("href");
+      check(`Linux: ${arch} için doğru dosyalar ve doğrulama bağlantısı`,
+        names.length === 3 && ["deb", "rpm", "AppImage"].every(ext => names.includes(`NEXUS-linux${suffix}.${ext}`)) &&
+        checksum.endsWith(`/SHA256SUMS-Linux${suffix}.txt`), names.join(", "));
+    }
+    await pg.keyboard.press("Escape");
+    check("Linux: paket seçimi kapanır ve odak geri gelir",
+      !await picker.isVisible() && await trigger.evaluate(el => el === document.activeElement));
   }
   if (platform === "ios" && width === 390) {
     const faq = pg.locator(".faq-item").filter({ has: pg.locator(".dl-ipa") });
