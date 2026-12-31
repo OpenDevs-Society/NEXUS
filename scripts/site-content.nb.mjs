@@ -37,7 +37,7 @@ export const nb = {
     "h1b": "Stille under din kontroll.",
     "lead": "Lys, klima, gardiner og sensorer i én app. Kommandoer går rett til enhetene via hjemmenettverket: raskt og uten internett.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const nb = {
     "trust": [
       "Gratis, ubegrenset antall enheter",
       "Ingen sky nødvendig for styring",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const nb = {
           "100 % privat: ingen sporing, ingen datainnhøsting"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const nb = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian og Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const nb = {
         "Android 8.0+ · signert APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Krever signering",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versjon",
@@ -248,7 +264,7 @@ export const nb = {
       ],
       [
         "Må jeg installere NEXUS, eller kjører det i nettleseren?",
-        "Du installerer det: et program for Windows, macOS og Linux eller en app for Android. Det finnes ingen nettleserversjon."
+        "Du installerer det: et program for Windows, macOS og Linux eller en app for Android / iOS. Det finnes ingen nettleserversjon."
       ],
       [
         "Hva tilfører NEXUS+-abonnementet?",
@@ -276,7 +292,7 @@ export const nb = {
       ],
       [
         "Finnes det en iPhone-versjon?",
-        "Android-appen viser de samme enhetene i hjemmet. Det finnes ingen iPhone-app i App Store."
+        "Last ned IPA-filen. Bruk Sideloadly på Mac eller Windows til å signere den med Apple-kontoen din og installere den på iPhone."
       ],
       [
         "Trenger jeg en konto?",
@@ -329,7 +345,7 @@ export const nb = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Android-appen viser de samme enhetene i hjemmet. Det finnes ingen iPhone-app i App Store."
+          "desc": "Last ned IPA-filen. Bruk Sideloadly på Mac eller Windows til å signere den med Apple-kontoen din og installere den på iPhone."
         },
         {
           "icon": "lock",

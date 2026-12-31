@@ -37,7 +37,7 @@ export const zh_Hans = {
     "h1b": "静静地由您掌控。",
     "lead": "灯光、空调、窗帘和传感器都在一个应用里。指令通过家里的网络直接发给设备，速度快，也不需要互联网。",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const zh_Hans = {
     "trust": [
       "免费，无限制设备",
       "控制无需云端",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const zh_Hans = {
           "100% 私密：无追踪，无数据收集"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const zh_Hans = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian 和 Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const zh_Hans = {
         "Android 8.0+ · 已签名 APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "安装前需签名",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "版本",
@@ -248,7 +264,7 @@ export const zh_Hans = {
       ],
       [
         "我需要安装 NEXUS 吗，还是可以在浏览器中运行？",
-        "需要安装：Windows、macOS 和 Linux 有程序，Android 有应用。没有网页版。"
+        "需要安装：Windows、macOS 和 Linux 有程序，Android / iOS 有应用。没有网页版。"
       ],
       [
         "NEXUS+ 计划增加了什么？",
@@ -276,7 +292,7 @@ export const zh_Hans = {
       ],
       [
         "有 iPhone 版本吗？",
-        "Android 应用显示家中相同的设备。App Store 中没有 iPhone 应用。"
+        "下载 IPA 文件，在 Mac 或 Windows 上使用 Sideloadly，通过你的 Apple 账户签名后安装到 iPhone。"
       ],
       [
         "我需要一个账户吗？",
@@ -329,7 +345,7 @@ export const zh_Hans = {
         {
           "icon": "wifi",
           "title": "手机",
-          "desc": "Android 应用显示家中相同的设备。App Store 中没有 iPhone 应用。"
+          "desc": "下载 IPA 文件，在 Mac 或 Windows 上使用 Sideloadly，通过你的 Apple 账户签名后安装到 iPhone。"
         },
         {
           "icon": "lock",

@@ -37,7 +37,7 @@ export const ne = {
     "h1b": "शान्त रूपमा तपाईंकै नियन्त्रणमा।",
     "lead": "बत्ती, एसी, पर्दा र सेन्सर एउटै एपमा। आदेश घरको नेटवर्कबाट सिधै जान्छन्: छिटो, इन्टरनेट बिनै।",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ne = {
     "trust": [
       "निःशुल्क, असीमित डिभाइस",
       "नियन्त्रणका लागि क्लाउड आवश्यक छैन",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ne = {
           "१००% निजी: कुनै ट्र्याकिङ छैन, डेटा संकलन छैन"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ne = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian र Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ne = {
         "Android 8.0+ · हस्ताक्षरित APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "हस्ताक्षर आवश्यक छ",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "संस्करण",
@@ -248,7 +264,7 @@ export const ne = {
       ],
       [
         "मैले NEXUS स्थापना गर्नुपर्छ कि यो ब्राउजरमा चल्छ?",
-        "इन्स्टल गर्नुपर्छ: Windows, macOS र Linux का लागि कार्यक्रम वा Android एप। ब्राउजर संस्करण छैन।"
+        "इन्स्टल गर्नुपर्छ: Windows, macOS र Linux का लागि कार्यक्रम वा Android / iOS एप। ब्राउजर संस्करण छैन।"
       ],
       [
         "NEXUS+ योजनाले के थप्छ?",
@@ -276,7 +292,7 @@ export const ne = {
       ],
       [
         "के iPhone संस्करण छ?",
-        "Android एपले घरका उही उपकरण देखाउँछ। App Store मा iPhone एप छैन।"
+        "IPA फाइल डाउनलोड गर्नुहोस्। Mac वा Windows मा Sideloadly प्रयोग गरी आफ्नो Apple खाताबाट हस्ताक्षर गर्नुहोस् र iPhone मा स्थापना गर्नुहोस्।"
       ],
       [
         "मलाई खाता चाहिन्छ?",
@@ -329,7 +345,7 @@ export const ne = {
         {
           "icon": "wifi",
           "title": "फोन",
-          "desc": "Android एपले घरका उही उपकरण देखाउँछ। App Store मा iPhone एप छैन।"
+          "desc": "IPA फाइल डाउनलोड गर्नुहोस्। Mac वा Windows मा Sideloadly प्रयोग गरी आफ्नो Apple खाताबाट हस्ताक्षर गर्नुहोस् र iPhone मा स्थापना गर्नुहोस्।"
         },
         {
           "icon": "lock",

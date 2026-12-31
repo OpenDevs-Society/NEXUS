@@ -206,13 +206,15 @@ function getBrandLogo(name) {
 
 function getPlatformLogo(plat) {
   if (plat === 'windows') return BRAND_LOGOS.windows;
-  if (plat === 'linux') return BRAND_LOGOS.linux;
+  if (plat === 'linux') return LOGO_LINUX;
+  if (plat === 'macos') return LOGO_APPLE;
+  if (plat === 'ios') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 4h4m-4 16h4" stroke-linecap="round"/></svg>';
   if (plat === 'android') return BRAND_LOGOS.android;
   return BRAND_LOGOS.windows;
 }
 
 function platformMarks() {
-  return `<span class="plat-marks" aria-hidden="true">${getPlatformLogo('windows')}${getPlatformLogo('linux')}${getPlatformLogo('android')}</span>`;
+  return `<span class="plat-marks" aria-hidden="true">${getPlatformLogo('windows')}${getPlatformLogo('macos')}${getPlatformLogo('linux')}${getPlatformLogo('android')}</span>`;
 }
 
 function platformDownloadBtn(href, btnClass = 'btn btn-primary', isTr = false) {
@@ -2368,26 +2370,21 @@ document.addEventListener('DOMContentLoaded',function(){
     window.addEventListener('scroll', nxOnScroll, { passive: true });
     nxOnScroll();
 
-    // 4) Platform-farkında indirme vurgusu: ziyaretçinin işletim sistemi kartı işaretlenir.
-    var dls = document.querySelectorAll('.dl-card[data-platform]');
-    if(dls.length){
+    // Put the detected device first in both reading and keyboard order.
+    var grid = document.querySelector('.dl-grid');
+    if(grid){
+      var ua = navigator.userAgent || '';
+      var device = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
       var plat = '';
-      try{
-        var ua = navigator.userAgent || '';
-        if(/Android/i.test(ua)) plat = 'android';
-        else if(/Win/i.test(ua)) plat = 'windows';
-        else if(/Mac/i.test(ua) && !/iPhone|iPad/i.test(ua)) plat = 'mac';
-        else if(/Linux/i.test(ua)) plat = 'linux';
-      }catch(e){}
-      if(plat === 'windows' || plat === 'linux' || plat === 'android'){
-        Array.prototype.forEach.call(dls, function(card){
-          if(card.getAttribute('data-platform') !== plat) return;
-          card.classList.add('dl-you');
-          var badge = document.createElement('span');
-          badge.className = 'dl-you-badge';
-          badge.textContent = tr ? 'Sizin için' : nxU('For you');
-          card.appendChild(badge);
-        });
+      if(/iPhone|iPad|iPod|Macintosh.*Mobile/i.test(ua) || (/Mac/i.test(device) && navigator.maxTouchPoints > 1)) plat = 'ios';
+      else if(/Android/i.test(ua) || device === 'Android') plat = 'android';
+      else if(/Windows/i.test(ua)) plat = 'windows';
+      else if(/Macintosh|Mac OS X/i.test(ua)) plat = 'macos';
+      else if(/Linux/i.test(ua) && !/CrOS/i.test(ua)) plat = 'linux';
+      var match = plat && grid.querySelector('[data-platform="' + plat + '"]');
+      if(match){
+        match.classList.add('dl-you');
+        grid.prepend(match);
       }
     }
 
@@ -2821,69 +2818,78 @@ const WINDOWS_STORE_URL = 'https://apps.microsoft.com/detail/9NKF7SWW5RSN';
 const WINDOWS_STORE_URL_TR = 'https://apps.microsoft.com/detail/9NKF7SWW5RSN?hl=tr-tr&gl=TR';
 const INSTALLER_REPO = 'https://github.com/Enard52/nexus-releases';
 
+const DL_BASE = 'https://github.com/Enard52/nexus-releases/releases/latest/download';
+const SUMS = {
+  windows: 'SHA256SUMS-Windows.txt',
+  macos: 'SHA256SUMS-macOS.txt',
+  linux: 'SHA256SUMS-Linux.txt',
+  android: 'NEXUS-Android.apk.sha256.txt',
+  ios: 'SHA256SUMS-iOS.txt',
+};
+
 function renderDownloads(c) {
-  const DL_BASE = 'https://github.com/Enard52/nexus-releases/releases/latest/download';
-  // Saglama degerleri release varliklarinda yayinda (olculdu: uc dosya da 200 + gerçek hash).
-  // Rozet dekoraif metin olmasin: kullanici hash'i gorebilsin diye dogrudan dosyaya baglaniyor.
-  const SUMS = {
-    windows: 'SHA256SUMS-Windows.txt',
-    linux: 'SHA256SUMS-Linux.txt',
-    android: 'NEXUS-Android.apk.sha256.txt',
-  };
-  const sumsLabel = c.lang === 'tr' ? 'Dosya doğrulama kodunu gör' : tx('See the file verification code');
+  const tr = c.lang === 'tr';
+  const download = (format) => tr ? format + ' indir' : tx('Download') + ' ' + format;
+  const verify = tr ? 'Dosyayı doğrula' : tx('Verify file');
+  const checksum = (file, label) =>
+    `<a class="dl-sums" href="${DL_BASE}/${file}" target="_blank" rel="noopener" title="${esc(verify)}" aria-label="${esc(label)} · SHA-256 · ${esc(verify)}">${icon('shield')}SHA-256</a>`;
+  const linux = () => `<details class="dl-linux">
+    <summary class="btn btn-primary">${tr ? 'Paket seç' : tx('Download')}</summary>
+    ${['x64', 'arm64'].map(arch => {
+      const arm = arch === 'arm64';
+      const suffix = arm ? '-arm64' : '';
+      return `<div class="dl-arch">
+        <strong>${arm ? LOGO_RPI + 'ARM64 · Raspberry Pi' : 'x64 · Intel / AMD'}</strong>
+        <div>${['deb', 'rpm', 'AppImage'].map(ext => {
+          const label = ext === 'AppImage' ? ext : ext.toUpperCase();
+          return `<a href="${DL_BASE}/NEXUS-linux${suffix}.${ext}" download aria-label="Linux ${arch} · ${esc(download(label))}">${label}</a>`;
+        }).join('')}</div>
+        ${checksum('SHA256SUMS-Linux' + suffix + '.txt', 'Linux ' + arch)}
+      </div>`;
+    }).join('')}
+  </details>`;
   return `<section id="downloads">
   <div class="wrap">
     <div class="sec-head rv"><h2>${esc(c.downloads.heading)}</h2><p>${esc(c.downloads.lead)}</p></div>
     <div class="dl-grid">
-      ${c.downloads.cards
-        .map(([plat, ic, name, sub, file, ext]) => {
-          const isWindows = plat === 'windows';
-          const primaryHref = isWindows
-            ? c.lang === 'tr'
-              ? WINDOWS_STORE_URL_TR
-              : WINDOWS_STORE_URL
-            : `${DL_BASE}/${file}`;
-          const primaryAttrs = isWindows ? 'target="_blank" rel="noopener"' : 'download';
-          const primaryLabel = isWindows
-            ? 'Microsoft Store'
-            : c.lang === 'tr'
-              ? 'İndir'
-              : tx('Download');
-          const extension = isWindows
-            ? `<a class="dl-sums" data-direct-exe href="${DL_BASE}/${file}" download title="${file}">${ext}</a>`
-            : `<span>${plat === 'android' ? 'APK' : '.deb'}</span>`;
-          return `<div class="dl-card rv" data-platform="${plat}">
+      ${c.downloads.cards.map(([plat, , name, sub, file, ext]) => {
+        const win = plat === 'windows';
+        const url = win ? (tr ? WINDOWS_STORE_URL_TR : WINDOWS_STORE_URL) : DL_BASE + '/' + file;
+        const attrs = win ? 'target="_blank" rel="noopener"' : 'download';
+        const label = win ? 'Microsoft Store' : download(ext.slice(1).toUpperCase());
+        const alternative = win ? file : plat === 'macos' ? 'NEXUS-mac.zip' : '';
+        const format = win ? 'EXE' : 'ZIP';
+        const altLink = alternative
+          ? `<a class="dl-alt" ${win ? 'data-direct-exe ' : ''}href="${DL_BASE}/${alternative}" download aria-label="${esc(download(format))}">${icon('download')}${format}</a>`
+          : '';
+        return `<div class="dl-card rv" data-platform="${plat}">
         <div class="dl-top">
           <div class="dl-ic">${getPlatformLogo(plat)}</div>
-          <h3>${esc(name)}</h3>
-          <span class="plat">${esc(sub)}</span>
+          <span class="dl-you-badge">${icon('check')}${tr ? 'Sizin için' : tx('For you')}</span>
         </div>
+        <div class="dl-title"><h3>${esc(name)}</h3><span data-nexus-ver>${APP_VERSION}</span></div>
+        <span class="plat">${esc(sub)}</span>
+        ${plat === 'linux' ? linux() : `<a class="btn btn-primary" href="${url}" ${attrs}>${icon('download')}${esc(label)}</a>`}
         <div class="dl-meta">
-          <span><b data-nexus-ver>${APP_VERSION}</b></span>
-          ${extension}
-          <a class="dl-sums" href="${DL_BASE}/${SUMS[plat]}" target="_blank" rel="noopener" title="${sumsLabel}">${c.lang === 'tr' ? 'Dosyayı doğrula' : tx('Verify file')}</a>
+          ${plat === 'linux' ? '<span>DEB · RPM · AppImage</span>' : [altLink, checksum(SUMS[plat], name)].filter(Boolean).join('\n          ')}
         </div>
-        <a class="btn btn-primary" href="${primaryHref}" ${primaryAttrs}>${icon('download')}${primaryLabel}</a>
       </div>`;
-        })
-        .join('\n      ')}
+      }).join('\n      ')}
     </div>
     <p class="dl-note">${esc(c.downloads.smartScreenNote)}</p>
-    <div class="dl-chips">
-      <a class="dl-chip" href="${DL_BASE}/NEXUS-mac.dmg" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'Mac için indir (imzasız olduğu için Mac uyarı gösterebilir)' : tx('Download for Mac (unsigned, so your Mac may show a warning)')}">${LOGO_APPLE}macOS (.dmg)</a>
-      <a class="dl-chip" href="${DL_BASE}/SHA256SUMS-macOS.txt" target="_blank" rel="noopener" title="${sumsLabel}">${LOGO_APPLE}macOS · ${c.lang === 'tr' ? 'Dosyayı doğrula' : tx('Verify file')}</a>
-    </div>
-    <div class="dl-gh"><a class="btn btn-ghost" href="https://github.com/Enard52/nexus-releases" target="_blank" rel="noopener" title="${c.lang === 'tr' ? 'Tüm indirme dosyaları burada' : tx('All download files are here')}">${icon('github')}${c.lang === 'tr' ? 'Tüm indirme dosyalarını gör' : tx('See all download files')}</a></div>
+    <div class="dl-gh"><a class="btn btn-ghost" href="https://github.com/Enard52/nexus-releases" target="_blank" rel="noopener" title="${tr ? 'Tüm indirme dosyaları burada' : tx('All download files are here')}">${icon('github')}${tr ? 'Tüm indirme dosyalarını gör' : tx('See all download files')}</a></div>
   </div>
 </section>`;
 }
 
 function renderFaq(c) {
+  const ipa = c.downloads.cards.find(([platform]) => platform === 'ios')[4];
+  const ipaLink = `<a class="dl-ipa" href="${DL_BASE}/${ipa}" download>${icon('download')}${c.lang === 'tr' ? 'IPA indir' : esc(tx('Download')) + ' IPA'}</a>`;
   return `<section id="faq">
   <div class="wrap">
     <div class="sec-head center rv nx-faq-head"><h2>${esc(c.faq.heading)}</h2></div>
     <div class="faq-list">
-      ${c.faq.items.map(([q, a]) => `<div class="faq-item rv"><button class="faq-q" aria-expanded="false"><span>${esc(q)}</span>${icon('arrow')}</button><div class="faq-a"><div class="faq-a-in"><p>${esc(a)}</p></div></div></div>`).join('\n      ')}
+      ${c.faq.items.map(([q, a]) => `<div class="faq-item rv"><button class="faq-q" aria-expanded="false"><span>${esc(q)}</span>${icon('arrow')}</button><div class="faq-a"><div class="faq-a-in"><p>${esc(a)}</p>${a.includes('IPA') ? ipaLink : ''}</div></div></div>`).join('\n      ')}
     </div>
   </div>
 </section>`;
@@ -3283,14 +3289,14 @@ ${xDefault}
    Yalnızca gerçekten var olan alanlar doldurulur (indirme bağlantıları, gerçek SSS). */
 function landingSchema(c) {
   const isTr = c.lang === 'tr';
-  const dl = (file) => `https://github.com/Enard52/nexus-releases/releases/latest/download/${file}`;
+  const dl = (file) => `${DL_BASE}/${file}`;
   const apps = (c.downloads.cards || [])
     .filter(([, , , , file]) => !!file)
     .map(([plat, , name, , file]) => ({
       '@type': 'SoftwareApplication',
       name: 'NEXUS' + (isTr ? ' — ' + name : ' — ' + name),
       applicationCategory: 'HomeApplication',
-      operatingSystem: plat === 'windows' ? 'Windows' : plat === 'android' ? 'Android' : 'Linux',
+      operatingSystem: name,
       url: plat === 'windows' ? (isTr ? WINDOWS_STORE_URL_TR : WINDOWS_STORE_URL) : dl(file),
       ...(plat === 'windows' ? { downloadUrl: dl(file) } : {}),
       offers: { '@type': 'Offer', price: '0', priceCurrency: isTr ? 'TRY' : 'USD' },
@@ -3445,7 +3451,7 @@ ${renderHeader(c, path)}
 
   <div class="about-card about-cta rv">
     <h2>${isTr ? 'Kurulum dosyaları' : tx('Get the apps')}</h2>
-    <p class="nx-about-cta-copy">${isTr ? 'Tüm sürümler ücretsiz: Windows, Linux, macOS ve Android hazır kurulumla gelir. App Store’da iPhone uygulaması yok. Cihaz komutların evinden çıkmaz.' : tx('Every version is free, with ready installers for Windows, Linux, macOS and Android. There is no iPhone app in the store. Your device commands stay at home.')}</p>
+    <p class="nx-about-cta-copy">${esc(c.hero.trust.at(-1))}</p>
     <div class="about-cta-actions">
       ${platformDownloadBtn(`${c.canonical}#downloads`, 'btn btn-primary', isTr)}
       <a href="${c.canonical}#features" class="btn btn-ghost">${isTr ? 'Özellikler' : tx('Features')}</a>
@@ -3711,8 +3717,7 @@ function renderManifest() {
       {
         name: 'NEXUS',
         short_name: 'NEXUS',
-        // Dürüst tanım: hazır kurulumlar Windows/macOS/Linux + Android; iOS yok.
-        description: 'Local-first smart home control for Windows, macOS, Linux and Android.',
+        description: 'Local-first smart home control for Windows, macOS, Linux, Android and iOS (unsigned IPA).',
         id: '/',
         start_url: '/',
         scope: '/',

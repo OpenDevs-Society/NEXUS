@@ -37,7 +37,7 @@ export const zu = {
     "h1b": "Ngokuthula ngaphansi kokulawula kwakho.",
     "lead": "Izibani, isimo sezulu sendlu, amakhethini nezinzwa ku-app eyodwa. Imiyalo iya ngqo kumadivayisi ngenethiwekhi yasekhaya: ngokushesha, ngaphandle kwe-inthanethi.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const zu = {
     "trust": [
       "Amadivayisi amasha, angenamkhawulo",
       "Akudingi ifu ukulawula",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const zu = {
           "100% yangasese: akukho ukulandela, akukho ukuqoqa idatha"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const zu = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian ne-Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const zu = {
         "Android 8.0+ · i-APK esayiniwe",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Kudingeka isiginesha",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Inguqulo",
@@ -248,7 +264,7 @@ export const zu = {
       ],
       [
         "Ngidinga yini ukufaka i-NEXUS, noma isebenza ku-browser?",
-        "Kufanele uyifake: uhlelo lwe-Windows, macOS ne-Linux, noma i-app ye-Android. Ayikho inguqulo yesiphequluli."
+        "Kufanele uyifake: uhlelo lwe-Windows, macOS ne-Linux, noma i-app ye-Android / iOS. Ayikho inguqulo yesiphequluli."
       ],
       [
         "Yini ehlekisana nohlelo lwe-NEXUS+?",
@@ -276,7 +292,7 @@ export const zu = {
       ],
       [
         "Kukhona inguqulo ye-iPhone?",
-        "I-app ye-Android ibonisa amadivayisi afanayo ekhaya. Ayikho i-app ye-iPhone ku-App Store."
+        "Landa ifayela le-IPA. Sebenzisa i-Sideloadly ku-Mac noma ku-Windows ukuze ulisayine nge-akhawunti yakho ye-Apple futhi ulifake ku-iPhone."
       ],
       [
         "Ngidinga i-akhawunti?",
@@ -329,7 +345,7 @@ export const zu = {
         {
           "icon": "wifi",
           "title": "Ucingo",
-          "desc": "I-app ye-Android ibonisa amadivayisi afanayo ekhaya. Ayikho i-app ye-iPhone ku-App Store."
+          "desc": "Landa ifayela le-IPA. Sebenzisa i-Sideloadly ku-Mac noma ku-Windows ukuze ulisayine nge-akhawunti yakho ye-Apple futhi ulifake ku-iPhone."
         },
         {
           "icon": "lock",

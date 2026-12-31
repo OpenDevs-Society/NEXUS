@@ -37,7 +37,7 @@ export const is = {
     "h1b": "Þegjandi innan stjórnar þinnar.",
     "lead": "Ljós, hitastýring, gluggatjöld og skynjarar í einu forriti. Skipanir fara beint í tækin um heimanetið: hratt og án nets.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const is = {
     "trust": [
       "Ókeypis, ótakmörkuð tæki",
       "Engin skýþjónusta nauðsynleg fyrir stýringu",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const is = {
           "100% einkamál: engin rekjanleiki, engin gagnasöfnun"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const is = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian og Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const is = {
         "Android 8.0+ · undirritað APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Krefst undirritunar",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Útgáfa",
@@ -248,7 +264,7 @@ export const is = {
       ],
       [
         "Þarftu að setja upp NEXUS, eða keyrir það í vafranum?",
-        "Það þarf að setja upp: forrit fyrir Windows, macOS og Linux eða app fyrir Android. Engin vafraútgáfa er til."
+        "Það þarf að setja upp: forrit fyrir Windows, macOS og Linux eða app fyrir Android / iOS. Engin vafraútgáfa er til."
       ],
       [
         "Hvað bætir NEXUS+ áætlunin?",
@@ -276,7 +292,7 @@ export const is = {
       ],
       [
         "Er til iPhone útgáfa?",
-        "Android-forritið sýnir sömu tæki heimilisins. Ekkert iPhone-forrit er í App Store."
+        "Sæktu IPA-skrána. Notaðu Sideloadly á Mac eða Windows til að undirrita hana með Apple-reikningnum þínum og setja hana upp á iPhone."
       ],
       [
         "Þarf ég að hafa aðgang?",
@@ -329,7 +345,7 @@ export const is = {
         {
           "icon": "wifi",
           "title": "Sími",
-          "desc": "Android-forritið sýnir sömu tæki heimilisins. Ekkert iPhone-forrit er í App Store."
+          "desc": "Sæktu IPA-skrána. Notaðu Sideloadly á Mac eða Windows til að undirrita hana með Apple-reikningnum þínum og setja hana upp á iPhone."
         },
         {
           "icon": "lock",

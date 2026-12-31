@@ -37,7 +37,7 @@ export const sq = {
     "h1b": "Në heshtje nën kontrollin tuaj.",
     "lead": "Dritat, klima, perdet dhe sensorët në një aplikacion. Komandat shkojnë drejt te pajisjet përmes rrjetit të shtëpisë: shpejt dhe pa internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const sq = {
     "trust": [
       "Pajisje falas, të pakufizuara",
       "Për kontroll nuk kërkohet cloud",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sq = {
           "100% privat: pa ndjekje, pa mbledhje të të dhënave"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const sq = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian dhe Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const sq = {
         "Android 8.0+ · APK e nënshkruar",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Kërkohet nënshkrimi",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versioni",
@@ -248,7 +264,7 @@ export const sq = {
       ],
       [
         "A duhet të instaloj NEXUS, apo funksionon në shfletues?",
-        "Duhet instaluar: program për Windows, macOS dhe Linux, ose aplikacion për Android. Nuk ka version për shfletues."
+        "Duhet instaluar: program për Windows, macOS dhe Linux, ose aplikacion për Android / iOS. Nuk ka version për shfletues."
       ],
       [
         "Çfarë shton plani NEXUS+?",
@@ -276,7 +292,7 @@ export const sq = {
       ],
       [
         "A ka një version për iPhone?",
-        "Aplikacioni Android tregon të njëjtat pajisje në shtëpi. Nuk ka aplikacion iPhone në App Store."
+        "Shkarko skedarin IPA. Përdor Sideloadly në Mac ose Windows për ta nënshkruar me llogarinë Apple dhe për ta instaluar në iPhone."
       ],
       [
         "A më nevojitet një llogari?",
@@ -329,7 +345,7 @@ export const sq = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Aplikacioni Android tregon të njëjtat pajisje në shtëpi. Nuk ka aplikacion iPhone në App Store."
+          "desc": "Shkarko skedarin IPA. Përdor Sideloadly në Mac ose Windows për ta nënshkruar me llogarinë Apple dhe për ta instaluar në iPhone."
         },
         {
           "icon": "lock",

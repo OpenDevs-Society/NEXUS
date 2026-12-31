@@ -37,7 +37,7 @@ export const kn = {
     "h1b": "ನೀವು ಶಾಂತವಾಗಿ ನಿಯಂತ್ರಣದಲ್ಲಿದ್ದೀರಿ.",
     "lead": "ದೀಪಗಳು, ಏಸಿ, ಪರದೆಗಳು, ಸೆನ್ಸರ್‌ಗಳು ಒಂದೇ ಆ್ಯಪ್‌ನಲ್ಲಿ. ಆದೇಶಗಳು ಮನೆಯ ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ನೇರವಾಗಿ ಹೋಗುತ್ತವೆ: ವೇಗ, ಇಂಟರ್ನೆಟ್ ಬೇಡ.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const kn = {
     "trust": [
       "ಉಚಿತ, ಅಸೀಮಿತ ಸಾಧನಗಳು",
       "ನಿಯಂತ್ರಣಕ್ಕೆ ಕ್ಲೌಡ್ ಅಗತ್ಯವಿಲ್ಲ",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -211,10 +211,18 @@ export const kn = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "ಲಿನಕ್ಸ್",
-        "ಡೇಬಿಯನ್ ಮತ್ತು ಉಬುಂಟು · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const kn = {
         "ಆಂಡ್ರಾಯ್ಡ್ 8.0+ · ಸಹಿ ಮಾಡಲಾದ APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "ಸಹಿ ಅಗತ್ಯ",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "ಆವೃತ್ತಿ",
@@ -248,7 +264,7 @@ export const kn = {
       ],
       [
         "ನಾನು NEXUS ಅನ್ನು ಸ್ಥಾಪಿಸಬೇಕೇ, ಅಥವಾ ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆಯೇ?",
-        "ಅಳವಡಿಸಬೇಕು: Windows, macOS, Linux ಗೆ ಪ್ರೋಗ್ರಾಂ ಅಥವಾ Android ಆ್ಯಪ್. ಬ್ರೌಸರ್ ಆವೃತ್ತಿ ಇಲ್ಲ."
+        "ಅಳವಡಿಸಬೇಕು: Windows, macOS, Linux ಗೆ ಪ್ರೋಗ್ರಾಂ ಅಥವಾ Android / iOS ಆ್ಯಪ್. ಬ್ರೌಸರ್ ಆವೃತ್ತಿ ಇಲ್ಲ."
       ],
       [
         "NEXUS+ ಯೋಜನೆ ಏನನ್ನು ಸೇರಿಸುತ್ತದೆ?",
@@ -276,7 +292,7 @@ export const kn = {
       ],
       [
         "ಐಫೋನ್ ಆವೃತ್ತಿ ಇದೆಯೆಂದು ಕೇಳುತ್ತಿದ್ದೀರಾ?",
-        "Android ಆ್ಯಪ್ ಮನೆಯ ಅದೇ ಸಾಧನಗಳನ್ನು ತೋರಿಸುತ್ತದೆ. App Store ನಲ್ಲಿ iPhone ಆ್ಯಪ್ ಇಲ್ಲ."
+        "IPA ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. Mac ಅಥವಾ Windows ನಲ್ಲಿ Sideloadly ಮೂಲಕ ನಿಮ್ಮ Apple ಖಾತೆಯಿಂದ ಸಹಿ ಮಾಡಿ iPhone ನಲ್ಲಿ ಸ್ಥಾಪಿಸಿ."
       ],
       [
         "ನನಗೆ ಖಾತೆ ಅಗತ್ಯವಿದೆಯೆ?",
@@ -329,7 +345,7 @@ export const kn = {
         {
           "icon": "wifi",
           "title": "ಫೋನ್",
-          "desc": "Android ಆ್ಯಪ್ ಮನೆಯ ಅದೇ ಸಾಧನಗಳನ್ನು ತೋರಿಸುತ್ತದೆ. App Store ನಲ್ಲಿ iPhone ಆ್ಯಪ್ ಇಲ್ಲ."
+          "desc": "IPA ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. Mac ಅಥವಾ Windows ನಲ್ಲಿ Sideloadly ಮೂಲಕ ನಿಮ್ಮ Apple ಖಾತೆಯಿಂದ ಸಹಿ ಮಾಡಿ iPhone ನಲ್ಲಿ ಸ್ಥಾಪಿಸಿ."
         },
         {
           "icon": "lock",

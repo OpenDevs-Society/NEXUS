@@ -37,7 +37,7 @@ export const fi = {
     "h1b": "Hiljaisesti hallinnassasi.",
     "lead": "Valot, ilmastointi, verhot ja anturit yhdessä sovelluksessa. Komennot menevät suoraan laitteille kotiverkossa: nopeasti ja ilman internetiä.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const fi = {
     "trust": [
       "Ilmaiset, rajattomat laitteet",
       "Hallintaan ei tarvita pilveä",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const fi = {
           "100 % yksityinen: ei seurantaa, ei tietojen keruuta"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const fi = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian ja Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const fi = {
         "Android 8.0+ · allekirjoitettu APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Vaatii allekirjoituksen",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versio",
@@ -248,7 +264,7 @@ export const fi = {
       ],
       [
         "Pitääkö minun asentaa NEXUS vai toimiiko se selaimessa?",
-        "Se asennetaan: ohjelma Windowsille, macOS:lle ja Linuxille tai sovellus Androidille. Selainversiota ei ole."
+        "Asenna sovellus Windowsille, macOS:lle, Linuxille, Androidille tai iOS:lle. Ohjaa laitteita sovelluksessa."
       ],
       [
         "Mitä NEXUS+ -suunnitelma lisää?",
@@ -276,7 +292,7 @@ export const fi = {
       ],
       [
         "Onko olemassa iPhone-versiota?",
-        "Android-sovellus näyttää samat kodin laitteet. App Storessa ei ole iPhone-sovellusta."
+        "Lataa IPA-tiedosto. Allekirjoita se Apple-tililläsi Macin tai Windowsin Sideloadly-sovelluksessa ja asenna se iPhoneen."
       ],
       [
         "Tarvitsenko tilin?",
@@ -329,7 +345,7 @@ export const fi = {
         {
           "icon": "wifi",
           "title": "Puhelin",
-          "desc": "Android-sovellus näyttää samat kodin laitteet. App Storessa ei ole iPhone-sovellusta."
+          "desc": "Lataa IPA-tiedosto. Allekirjoita se Apple-tililläsi Macin tai Windowsin Sideloadly-sovelluksessa ja asenna se iPhoneen."
         },
         {
           "icon": "lock",

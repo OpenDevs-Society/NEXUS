@@ -1,7 +1,18 @@
 # Verify your download / İndirdiğini doğrula
 
 Every installer is published in [Enard52/nexus-releases](https://github.com/Enard52/nexus-releases) with a
-SHA-256 checksum file (`SHA256SUMS-Windows.txt`, `SHA256SUMS-Linux.txt`, `SHA256SUMS-Android.txt`, iOS has its own).
+SHA-256 checksum file. Use the link for your platform and, on Linux, your processor.
+
+| Platform | SHA-256 |
+| --- | --- |
+| Windows | [SHA256SUMS-Windows.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-Windows.txt) |
+| macOS | [SHA256SUMS-macOS.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-macOS.txt) |
+| Linux x64 | [SHA256SUMS-Linux.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-Linux.txt) |
+| Linux ARM64 | [SHA256SUMS-Linux-arm64.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-Linux-arm64.txt) |
+| Android | [SHA256SUMS-Android.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-Android.txt) |
+| iOS | [SHA256SUMS-iOS.txt](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-iOS.txt) |
+
+Verify the iOS file before signing it, as signing changes its checksum.
 Android builds also carry a build-provenance attestation (Sigstore, keyless).
 
 ## Check the SHA-256

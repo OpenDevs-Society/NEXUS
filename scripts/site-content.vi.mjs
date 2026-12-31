@@ -37,7 +37,7 @@ export const vi = {
     "h1b": "Lặng lẽ trong tầm kiểm soát.",
     "lead": "Đèn, điều hòa, rèm và cảm biến trong một ứng dụng. Lệnh đi thẳng đến thiết bị qua mạng trong nhà: nhanh và không cần internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const vi = {
     "trust": [
       "Miễn phí, không giới hạn thiết bị",
       "Điều khiển không cần đám mây",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const vi = {
           "Riêng tư 100%: không theo dõi, không thu thập dữ liệu"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const vi = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian và Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const vi = {
         "Android 8.0+ · APK đã ký",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Cần ký ứng dụng",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Phiên bản",
@@ -248,7 +264,7 @@ export const vi = {
       ],
       [
         "Tôi cần cài NEXUS hay nó chạy trong trình duyệt?",
-        "Cần cài đặt: chương trình cho Windows, macOS và Linux, hoặc ứng dụng cho Android. Không có bản trên trình duyệt."
+        "Cần cài đặt: chương trình cho Windows, macOS và Linux, hoặc ứng dụng cho Android / iOS. Không có bản trên trình duyệt."
       ],
       [
         "Gói NEXUS+ bổ sung những gì?",
@@ -276,7 +292,7 @@ export const vi = {
       ],
       [
         "Có phiên bản cho iPhone không?",
-        "Ứng dụng Android hiển thị cùng các thiết bị trong nhà. Không có ứng dụng iPhone trên App Store."
+        "Tải tệp IPA. Dùng Sideloadly trên Mac hoặc Windows để ký tệp bằng tài khoản Apple của bạn và cài đặt trên iPhone."
       ],
       [
         "Tôi có cần tài khoản không?",
@@ -329,7 +345,7 @@ export const vi = {
         {
           "icon": "wifi",
           "title": "Điện thoại",
-          "desc": "Ứng dụng Android hiển thị cùng các thiết bị trong nhà. Không có ứng dụng iPhone trên App Store."
+          "desc": "Tải tệp IPA. Dùng Sideloadly trên Mac hoặc Windows để ký tệp bằng tài khoản Apple của bạn và cài đặt trên iPhone."
         },
         {
           "icon": "lock",

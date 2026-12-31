@@ -8,7 +8,7 @@ Once signed in, you can control compatible devices on your home network and run 
 
 ## Where can I use NEXUS?
 
-Choose the Windows, macOS, Linux or Android app under Downloads. Use the installed app to control devices and the website to manage your account and subscription.
+Choose Windows, macOS, Linux, Android or iOS under Downloads. Use the app to control devices and the website to manage your account and subscription.
 
 ## What’s included for free, and what does NEXUS+ add?
 
@@ -42,11 +42,11 @@ Connect your phone or computer to your home network through a VPN. You can then 
 
 [Remote access guide](REMOTE-ACCESS.md)
 
-## Can I install NEXUS on an iPhone?
+## How do I install NEXUS on my iPhone?
 
-The mobile download is for Android. There is no iPhone release on the App Store. Developers can build the iOS project with Xcode on a Mac.
+Download the IPA file. Use Sideloadly on a Mac or Windows PC to sign it with your Apple Account and install it on your iPhone.
 
-[iOS build guide](IOS-BUILD.md)
+[Download IPA](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · [Installation guide](IOS-BUILD.md)
 
 ## Why do I need an account?
 

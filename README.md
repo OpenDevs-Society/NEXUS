@@ -49,12 +49,15 @@ The desktop layout includes a navigation sidebar, tray mode and background autom
 
 | Platform                         | Install                                                                                                                                                                                                                                                                           |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows x64 + arm64 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9nkf7sww5rsn) · [unsigned installer](https://github.com/Enard52/nexus-releases/releases/latest) |
-| Linux x64 + ARM64 (Raspberry Pi) | AppImage + deb + rpm from the same releases page (`NEXUS-linux*`, `NEXUS-linux-arm64*`)                                                                                                                                                                                           |
-| Android                          | Signed APK from the same releases page                                                                                                                                                                                                                                            |
-| macOS | [Unsigned .dmg and .zip](https://github.com/Enard52/nexus-releases/releases/latest) |
-| iOS | [Build with Xcode](docs/IOS-BUILD.md). An unsigned IPA requires your own signature. Push notifications are unavailable. |
+| Windows 10/11 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9NKF7SWW5RSN) · [EXE (x64 + ARM64)](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe) |
+| macOS (Intel + Apple Silicon) | [DMG](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg) · [ZIP](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.zip) |
+| Linux x64 | [AppImage](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.AppImage) · [DEB](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb) · [RPM](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.rpm) |
+| Linux ARM64 (Raspberry Pi) | [AppImage](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.AppImage) · [DEB](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.deb) · [RPM](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.rpm) |
+| Android 8.0+ | [APK](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk) |
+| iOS | [Download IPA](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · Sign the IPA before installing. [Installation guide](docs/IOS-BUILD.md) |
 | Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — marketing site, account, downloads & billing                                                                                                                                                                     |
+
+Unsigned Windows and macOS files. [SHA-256](https://github.com/Enard52/nexus-releases/releases/latest)
 
 ## Architecture (single source, three shells)
 

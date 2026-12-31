@@ -37,7 +37,7 @@ export const fil = {
     "h1b": "Tahimik na nasa iyong kontrol.",
     "lead": "Ilaw, aircon, kurtina at sensor sa isang app. Diretso sa device ang utos gamit ang network sa bahay: mabilis at walang internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const fil = {
     "trust": [
       "Libre, walang limitasyong mga aparato",
       "Hindi kailangan ang cloud para sa kontrol",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const fil = {
           "100% pribado: walang pagsubaybay, walang pagkuha ng data"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const fil = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian at Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const fil = {
         "Android 8.0+ · naka-signed na APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Kailangang lagdaan",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Bersyon",
@@ -248,7 +264,7 @@ export const fil = {
       ],
       [
         "Kailangan ko ba i-install ang NEXUS, o maaari ba itong patakbuhin sa browser?",
-        "Kailangang i-install: program para sa Windows, macOS at Linux, o app para sa Android. Walang bersyon sa browser."
+        "Kailangang i-install: program para sa Windows, macOS at Linux, o app para sa Android / iOS. Walang bersyon sa browser."
       ],
       [
         "Ano ang idinaragdag ng NEXUS+ plan?",
@@ -276,7 +292,7 @@ export const fil = {
       ],
       [
         "Mayroon bang bersyon para sa iPhone?",
-        "Ipinapakita ng Android app ang parehong devices sa bahay. Walang iPhone app sa App Store."
+        "I-download ang IPA file. Gamitin ang Sideloadly sa Mac o Windows para lagdaan ito gamit ang iyong Apple Account at i-install sa iPhone."
       ],
       [
         "Kailangan ko ba ng account?",
@@ -329,7 +345,7 @@ export const fil = {
         {
           "icon": "wifi",
           "title": "Telepono",
-          "desc": "Ipinapakita ng Android app ang parehong devices sa bahay. Walang iPhone app sa App Store."
+          "desc": "I-download ang IPA file. Gamitin ang Sideloadly sa Mac o Windows para lagdaan ito gamit ang iyong Apple Account at i-install sa iPhone."
         },
         {
           "icon": "lock",

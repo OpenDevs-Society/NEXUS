@@ -37,7 +37,7 @@ export const ga = {
     "h1b": "Chiúin faoi do smacht.",
     "lead": "Soilse, teas, cuirtíní agus braiteoirí in aon aip amháin. Téann orduithe díreach chuig na gléasanna thar líonra an tí: go tapa agus gan idirlíon.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ga = {
     "trust": [
       "Gléasanna saor in aisce, gan teorainn",
       "Ní gá scamall chun rialú",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ga = {
           "100% príobháideach: gan rianú, gan bailiú sonraí"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ga = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian agus Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ga = {
         "Android 8.0+ · APK sínithe",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Síniú de dhíth",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Leagan",
@@ -248,7 +264,7 @@ export const ga = {
       ],
       [
         "An bhfuil orm NEXUS a shuiteáil, nó an rith sé sa bhrabhsálaí?",
-        "Ní mór é a shuiteáil: clár do Windows, macOS agus Linux, nó aip do Android. Níl leagan brabhsálaí ann."
+        "Ní mór é a shuiteáil: clár do Windows, macOS agus Linux, nó aip do Android / iOS. Níl leagan brabhsálaí ann."
       ],
       [
         "Cad a chuir an plean NEXUS+ leis?",
@@ -276,7 +292,7 @@ export const ga = {
       ],
       [
         "An bhfuil leagan iPhone ann?",
-        "Taispeánann an aip Android na gléasanna céanna sa teach. Níl aip iPhone san App Store."
+        "Íoslódáil an comhad IPA. Úsáid Sideloadly ar Mac nó Windows chun é a shíniú le do chuntas Apple agus a shuiteáil ar do iPhone."
       ],
       [
         "An bhfuil cuntar de dhíth orm?",
@@ -329,7 +345,7 @@ export const ga = {
         {
           "icon": "wifi",
           "title": "Fón",
-          "desc": "Taispeánann an aip Android na gléasanna céanna sa teach. Níl aip iPhone san App Store."
+          "desc": "Íoslódáil an comhad IPA. Úsáid Sideloadly ar Mac nó Windows chun é a shíniú le do chuntas Apple agus a shuiteáil ar do iPhone."
         },
         {
           "icon": "lock",

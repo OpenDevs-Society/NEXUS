@@ -37,7 +37,7 @@ export const mn = {
     "h1b": "Чимээгүйхэн таны удирдлагад.",
     "lead": "Гэрэл, агааржуулагч, хөшиг, мэдрэгч нэг апп-д. Тушаал гэрийн сүлжээгээр шууд очно: хурдан, интернет хэрэггүй.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const mn = {
     "trust": [
       "Үнэгүй, хязгааргүй тооны төхөөрөмж",
       "Удирдахад үүл шаардлагагүй",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const mn = {
           "100% нууц: хяналт байхгүй, дата цуглуулалт байхгүй"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const mn = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian болон Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const mn = {
         "Android 8.0+ · гарын үсэгтэй APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Гарын үсэг шаардлагатай",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Хувилбар",
@@ -248,7 +264,7 @@ export const mn = {
       ],
       [
         "NEXUS-ийг суулгах хэрэгтэй юу, эсвэл хөтөч дээр ажилладаг уу?",
-        "Суулгах шаардлагатай: Windows, macOS, Linux-д программ, Android-д апп. Хөтчийн хувилбар байхгүй."
+        "Суулгах шаардлагатай: Windows, macOS, Linux-д программ, Android / iOS-д апп. Хөтчийн хувилбар байхгүй."
       ],
       [
         "NEXUS+ багц юу нэмдэг вэ?",
@@ -276,7 +292,7 @@ export const mn = {
       ],
       [
         "iPhone хувилбар байдаг уу?",
-        "Android апп гэрийн ижил төхөөрөмжүүдийг харуулна. App Store-д iPhone апп байхгүй."
+        "IPA файлыг татна уу. Mac эсвэл Windows дээр Sideloadly ашиглан Apple бүртгэлээрээ гарын үсэг зурж, iPhone дээр суулгана уу."
       ],
       [
         "Надад бүртгэл хэрэгтэй юу?",
@@ -329,7 +345,7 @@ export const mn = {
         {
           "icon": "wifi",
           "title": "Утас",
-          "desc": "Android апп гэрийн ижил төхөөрөмжүүдийг харуулна. App Store-д iPhone апп байхгүй."
+          "desc": "IPA файлыг татна уу. Mac эсвэл Windows дээр Sideloadly ашиглан Apple бүртгэлээрээ гарын үсэг зурж, iPhone дээр суулгана уу."
         },
         {
           "icon": "lock",

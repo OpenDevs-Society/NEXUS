@@ -37,7 +37,7 @@ export const es = {
     "h1b": "Silenciosamente bajo tu control.",
     "lead": "Luces, clima, cortinas y sensores en una sola app. Las órdenes van directas a tus dispositivos por tu red de casa: rápidas y sin necesidad de internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const es = {
     "trust": [
       "Dispositivos ilimitados y gratuitos",
       "No se requiere la nube para el control",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const es = {
           "100% privado: sin seguimiento, sin recolección de datos"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const es = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian y Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const es = {
         "Android 8.0+ · APK firmado",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Requiere firma",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versión",
@@ -248,7 +264,7 @@ export const es = {
       ],
       [
         "¿Necesito instalar NEXUS o funciona en el navegador?",
-        "Se instala: un programa para Windows, macOS y Linux, o una app para Android. No hay versión para navegador."
+        "Se instala: un programa para Windows, macOS y Linux, o una app para Android / iOS. No hay versión para navegador."
       ],
       [
         "¿Qué agrega el plan NEXUS+?",
@@ -276,7 +292,7 @@ export const es = {
       ],
       [
         "¿Hay una versión para iPhone?",
-        "La app de Android muestra los mismos dispositivos de tu casa. No hay app para iPhone en la App Store."
+        "Descarga el archivo IPA. Con Sideloadly en Mac o Windows puedes firmarlo con tu cuenta de Apple e instalarlo en el iPhone."
       ],
       [
         "¿Necesito una cuenta?",
@@ -329,7 +345,7 @@ export const es = {
         {
           "icon": "wifi",
           "title": "Teléfono",
-          "desc": "La app de Android muestra los mismos dispositivos de tu casa. No hay app para iPhone en la App Store."
+          "desc": "Descarga el archivo IPA. Con Sideloadly en Mac o Windows puedes firmarlo con tu cuenta de Apple e instalarlo en el iPhone."
         },
         {
           "icon": "lock",

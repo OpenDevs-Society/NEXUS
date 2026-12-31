@@ -6,7 +6,7 @@
 
 # NEXUS — inteligentny dom działający lokalnie (local-first)
 
-Steruj światłem, gniazdkami, roletami i klimatyzacją **w sieci domowej z jednego panelu**. Zainstaluj NEXUS w systemie Windows, Linux, macOS lub Android i zaloguj się na bezpłatne konto. Sterowanie lokalne i połączenie z Home Assistant są bezpłatne. Niektóre modele wymagają mostka lub włączenia dostępu lokalnego w aplikacji producenta.
+Steruj światłem, gniazdkami, roletami i klimatyzacją **w sieci domowej z jednego panelu**. Zainstaluj NEXUS w systemie Windows, macOS, Linux, Android lub iOS i zaloguj się na bezpłatne konto. Sterowanie lokalne i połączenie z Home Assistant są bezpłatne. Niektóre modele wymagają mostka lub włączenia dostępu lokalnego w aplikacji producenta.
 
 <p align="center">
   <img src="../../www/public/images/shots/en/home.png" width="200" alt="Ekran główny (mobile)"/>
@@ -38,12 +38,15 @@ Wersja na komputer ma boczny panel nawigacji i działa w zasobniku systemowym, d
 
 | Platforma                        | Instalacja                                                                                                                                                                                                                                                                                                                  |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows x64 + arm64 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9nkf7sww5rsn) · [niepodpisany instalator](https://github.com/Enard52/nexus-releases/releases/latest) |
-| Linux x64 + ARM64 (Raspberry Pi) | AppImage + deb + rpm z tej samej strony wydań (`NEXUS-linux*`, `NEXUS-linux-arm64*`)                                                                                                                                                                                                                                        |
-| Android                          | Podpisany plik APK z tej samej strony wydań                                                                                                                                                                                                                                                                                 |
-| macOS | [Niepodpisane pliki .dmg i .zip](https://github.com/Enard52/nexus-releases/releases/latest) |
-| iOS | [Kompilacja w Xcode](../IOS-BUILD.md). Plik IPA wymaga własnego podpisu. Powiadomienia push są niedostępne. |
+| Windows 10/11 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9NKF7SWW5RSN) · [EXE (x64 + ARM64)](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe) |
+| macOS (Intel + Apple Silicon) | [DMG](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg) · [ZIP](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.zip) |
+| Linux x64 | [AppImage](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.AppImage) · [DEB](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb) · [RPM](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.rpm) |
+| Linux ARM64 (Raspberry Pi) | [AppImage](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.AppImage) · [DEB](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.deb) · [RPM](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.rpm) |
+| Android 8.0+ | [APK](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk) |
+| iOS | [Pobierz IPA](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · Przed instalacją podpisz plik IPA. [Instrukcja instalacji](../IOS-BUILD.md) |
 | Web                              | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev/) — strona produktu, konto, pobieranie i rozliczenia                                                                                                                                                                                                          |
+
+Pliki dla systemów Windows i macOS nie są podpisane. [SHA-256](https://github.com/Enard52/nexus-releases/releases/latest)
 
 ## Architektura (jedno źródło, trzy powłoki)
 

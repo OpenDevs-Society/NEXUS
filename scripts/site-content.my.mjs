@@ -37,7 +37,7 @@ export const my = {
     "h1b": "စိတ်ချမ်းသာစွာထိန်းချုပ်နိုင်ပါသည်",
     "lead": "မီး၊ လေအေးစက်၊ လိုက်ကာနှင့် အာရုံခံကိရိယာများ အက်ပ်တစ်ခုတည်းတွင်။ အမိန့်များ အိမ်ကွန်ရက်မှ တိုက်ရိုက်သွားသဖြင့် မြန်ဆန်ပြီး အင်တာနက်မလိုပါ။",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const my = {
     "trust": [
       "အခမဲ့၊ အကန့်အသတ်မရှိ device များ",
       "ထိန်းချုပ်မှုအတွက် ကလောင်လိုအပ်မှုမရှိ",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const my = {
           "တ百分ရာ ကိုယ်ပိုင်: လိုက်သရောက်ခြင်းမရှိ၊ ဒေတာ စုဆောင်းခြင်းမရှိ"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const my = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian နှင့် Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const my = {
         "Android 8.0+ · မှာစာထိုးထားသော APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "လက်မှတ်ထိုးရန် လိုသည်",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "ဗားရှင်း",
@@ -248,7 +264,7 @@ export const my = {
       ],
       [
         "ကျွန်ုပ် NEXUS ကို ထည့်သွင်းဆော့ဖ်ဝဲ လိုအပ်ပါသလား၊ သို့မဟုတ် ဘရိုက်ဇာတွင် လည်ပတ်နိုင်ပါသလား?",
-        "ထည့်သွင်းရပါသည်။ Windows၊ macOS၊ Linux အတွက် ပရိုဂရမ် သို့မဟုတ် Android အက်ပ် ဖြစ်ပါသည်။ ဘရောက်ဇာဗားရှင်း မရှိပါ။"
+        "ထည့်သွင်းရပါသည်။ Windows၊ macOS၊ Linux အတွက် ပရိုဂရမ် သို့မဟုတ် Android / iOS အက်ပ် ဖြစ်ပါသည်။ ဘရောက်ဇာဗားရှင်း မရှိပါ။"
       ],
       [
         "NEXUS+ အစီအစဉ်က ဘာတွေ ထပ်ထည့်ပေးသလဲ?",
@@ -276,7 +292,7 @@ export const my = {
       ],
       [
         "iPhone ဗားရှင်းရှိလား?",
-        "Android အက်ပ်က အိမ်ရှိ ကိရိယာများကိုပင် ပြပါသည်။ App Store တွင် iPhone အက်ပ် မရှိပါ။"
+        "IPA ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပါ။ Mac သို့မဟုတ် Windows တွင် Sideloadly ကိုသုံး၍ သင့် Apple အကောင့်ဖြင့် လက်မှတ်ထိုးပြီး iPhone တွင် ထည့်သွင်းပါ။"
       ],
       [
         "ငါအကောင့်တစ်ခုလိုအပ်ပါသလား?",
@@ -329,7 +345,7 @@ export const my = {
         {
           "icon": "wifi",
           "title": "ဖုန်း",
-          "desc": "Android အက်ပ်က အိမ်ရှိ ကိရိယာများကိုပင် ပြပါသည်။ App Store တွင် iPhone အက်ပ် မရှိပါ။"
+          "desc": "IPA ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပါ။ Mac သို့မဟုတ် Windows တွင် Sideloadly ကိုသုံး၍ သင့် Apple အကောင့်ဖြင့် လက်မှတ်ထိုးပြီး iPhone တွင် ထည့်သွင်းပါ။"
         },
         {
           "icon": "lock",

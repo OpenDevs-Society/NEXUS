@@ -226,15 +226,15 @@ for (const [file, cur, saveText] of [
     // 4) İndirme kartındaki SHA-256 rozeti gerçek bir bağlantı olmalı (dekoratif metin değil).
     const html = readFileSync(join(PUB, file), "utf8");
     const sums = [...html.matchAll(/class="dl-sums"[^>]+href="(https:\/\/github\.com\/[^"]+)"/g)].map((m) => m[1]);
-    check(`${label}: indirme kartlarının sağlama bağlantıları var`, sums.length >= 3, `${sums.length}`);
+    check(`${label}: beş platform ve altı sağlama bağlantısı`, sums.length === 6 && (html.match(/class="dl-card rv"/g) || []).length === 5, `${sums.length}`);
     check(
       `${label}: sağlama bağlantıları platforma göre doğru dosyada`,
-      sums.some((u) => /SHA256SUMS-Windows/.test(u)) &&
-        sums.some((u) => /SHA256SUMS-Linux/.test(u)) &&
-        sums.some((u) => /sha256\.txt/.test(u)),
+      ["Windows", "macOS", "Linux", "Linux-arm64", "iOS"].every((os) =>
+        sums.some((url) => url.endsWith("/SHA256SUMS-" + os + ".txt"))) &&
+        sums.some((url) => url.endsWith("/NEXUS-Android.apk.sha256.txt")),
       sums.join(" ")
     );
-    const windowsCard = html.match(/<div class="dl-card rv" data-platform="windows">([\s\S]*?)<div class="dl-card rv" data-platform="linux">/)?.[1] || "";
+    const windowsCard = html.split('data-platform="windows">')[1]?.split('class="dl-card rv"')[0] || "";
     const storePrimary = windowsCard.match(/<a class="btn btn-primary" href="https:\/\/apps\.microsoft\.com\/detail\/9NKF7SWW5RSN[^"]*"[^>]*>/)?.[0] || "";
     check(
       `${label}: Windows birincil CTA Microsoft Store`,
@@ -243,7 +243,7 @@ for (const [file, cur, saveText] of [
     );
     check(
       `${label}: doğrudan EXE ikinci seçenek`,
-      /<a class="dl-sums" data-direct-exe href="https:\/\/github\.com\/Enard52\/nexus-releases\/releases\/latest\/download\/NEXUS-Setup\.exe" download title="NEXUS-Setup\.exe">\.exe<\/a>/.test(windowsCard)
+      windowsCard.includes('data-direct-exe href="https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe" download')
     );
     check(
       `${label}: Windows schema birincil URL Store`,
@@ -449,7 +449,7 @@ for (const [label, file, canonical] of [
       mf = null;
     }
     check("manifest: JSON ayrışıyor", !!mf);
-    check("manifest: platform tanımı gerçek asset'lerle aynı (macOS var, iOS yok)", !!mf && /macOS/i.test(mf.description || "") && !/iOS|iPhone/i.test(mf.description || ""), mf && mf.description);
+    check("manifest: beş platform ve imzasız IPA", ["Windows", "macOS", "Linux", "Android", "iOS", "unsigned IPA"].every((s) => mf?.description?.includes(s)), mf && mf.description);
     check("manifest: ikon dosyası var", existsSync(join(PUB, "icon.svg")));
   }
 }
@@ -1049,6 +1049,40 @@ for (const [label, url, lang, needle] of [
   );
 }
 
+// Cihazın paketi klavye ve ekran okuyucu sıralamasında da ilk sırada olmalı.
+for (const [platform, userAgent, width, touch] of [
+  ["windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", 1366],
+  ["macos", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 1024],
+  ["linux", "Mozilla/5.0 (X11; Linux aarch64)", 390],
+  ["android", "Mozilla/5.0 (Linux; Android 15)", 320, true],
+  ["ios", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", 390, true],
+  ["ios", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Mobile/15E148", 820, true],
+]) {
+  const ctx = await newCtx({ userAgent, hasTouch: !!touch, viewport: { width, height: 840 } });
+  await ctx.addInitScript(() => localStorage.setItem("nx-lang", "tr"));
+  const pg = await ctx.newPage();
+  await pg.goto(`${BASE}/tr/#downloads`, { waitUntil: "load" });
+  const cards = pg.locator(".dl-grid .dl-card");
+  const selected = await pg.locator(".dl-grid .dl-you").count();
+  const first = await cards.first().getAttribute("data-platform");
+  check(`indirme: ${width}px ${platform} önde`, first === platform && selected === 1, first);
+  if (platform === "linux") {
+    await pg.locator(".dl-linux summary").press("Enter");
+    check("Linux: x64 ve ARM64 için altı dosya", await pg.locator(".dl-arch a[download]:visible").count() === 6);
+  }
+  if (platform === "ios" && width === 390) {
+    const faq = pg.locator(".faq-item").filter({ has: pg.locator(".dl-ipa") });
+    await faq.locator(".faq-q").click();
+    const link = faq.locator(".dl-ipa");
+    const href = await link.getAttribute("href");
+    check("iPhone: SSS ve kart aynı IPA dosyasına gider", await link.isVisible() &&
+      href.endsWith("/NEXUS-ios-unsigned.ipa") && href === await cards.first().locator("a[download]").getAttribute("href"), href);
+  }
+  check(`indirme: ${width}px ${platform} kartlarında taşma yok`,
+    await cards.evaluateAll((els) => els.length === 5 && els.every((el) => el.scrollWidth <= el.clientWidth + 1)));
+  await ctx.close();
+}
+
 /* ---------------------------------------------------------------- tema */
 {
   const { ctx, pg, errors } = await openPage(EN_LANG, "/");
@@ -1102,7 +1136,7 @@ for (const [label, url, lang, needle] of [
   const dlCols = await pg.evaluate(
     () => getComputedStyle(document.querySelector(".dl-grid")).gridTemplateColumns.split(" ").length
   );
-  check("masaüstü: indirme kartları yan yana", dlCols >= 2, `sütun ${dlCols}`);
+  check("masaüstü: beş indirme kartı yan yana", dlCols === 5, `sütun ${dlCols}`);
   check(
     "masaüstü: yatay taşma yok",
     (await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0

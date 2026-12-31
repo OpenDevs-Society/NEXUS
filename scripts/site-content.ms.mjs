@@ -37,7 +37,7 @@ export const ms = {
     "h1b": "Dalam kawalan anda secara senyap.",
     "lead": "Lampu, penghawa, langsir dan penderia dalam satu aplikasi. Arahan terus ke peranti melalui rangkaian rumah: pantas dan tanpa internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ms = {
     "trust": [
       "Percuma, tiada had peranti",
       "Tiada awan diperlukan untuk kawalan",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ms = {
           "100% peribadi: tiada penjejakan, tiada pengumpulan data"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ms = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian dan Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ms = {
         "Android 8.0+ · APK yang ditandatangani",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Perlu ditandatangani",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versi",
@@ -248,7 +264,7 @@ export const ms = {
       ],
       [
         "Adakah saya perlu memasang NEXUS, atau ia berjalan dalam pelayar?",
-        "Perlu dipasang: program untuk Windows, macOS dan Linux, atau aplikasi Android. Tiada versi pelayar."
+        "Perlu dipasang: program untuk Windows, macOS dan Linux, atau aplikasi Android / iOS. Tiada versi pelayar."
       ],
       [
         "Apa yang ditambah oleh pelan NEXUS+?",
@@ -276,7 +292,7 @@ export const ms = {
       ],
       [
         "Adakah terdapat versi iPhone?",
-        "Aplikasi Android memaparkan peranti yang sama di rumah. Tiada aplikasi iPhone di App Store."
+        "Muat turun fail IPA. Gunakan Sideloadly pada Mac atau Windows untuk menandatanganinya dengan Akaun Apple anda dan memasangnya pada iPhone."
       ],
       [
         "Adakah saya memerlukan akaun?",
@@ -329,7 +345,7 @@ export const ms = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Aplikasi Android memaparkan peranti yang sama di rumah. Tiada aplikasi iPhone di App Store."
+          "desc": "Muat turun fail IPA. Gunakan Sideloadly pada Mac atau Windows untuk menandatanganinya dengan Akaun Apple anda dan memasangnya pada iPhone."
         },
         {
           "icon": "lock",

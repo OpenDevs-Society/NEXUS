@@ -37,7 +37,7 @@ export const ka = {
     "h1b": "ჩუმად თქვენი კონტროლით.",
     "lead": "ნათურები, კლიმატი, ფარდები და სენსორები ერთ აპში. ბრძანებები სახლის ქსელით პირდაპირ მიდის: სწრაფად და ინტერნეტის გარეშე.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ka = {
     "trust": [
       "უფასო, შეუზღუდავი მოწყობილობები",
       "კონტროლისთვის ღრუბელი საჭირო არ არის",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ka = {
           "100% პირადი: არანაირი კონტროლი, არანაირი მონაცემების შეგროვება"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ka = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "ლინუქსი",
-        "Debian და Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ka = {
         "Android 8.0+ · აწერილი APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "საჭიროა ხელმოწერა",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "ვერსია",
@@ -248,7 +264,7 @@ export const ka = {
       ],
       [
         "მჭირდება NEXUS-ის ინსტალაცია, თუ ის ბრაუზერში მუშაობს?",
-        "საჭიროა ინსტალაცია: პროგრამა Windows, macOS და Linux-ისთვის ან აპი Android-ისთვის. ბრაუზერის ვერსია არ არის."
+        "საჭიროა ინსტალაცია: პროგრამა Windows, macOS და Linux-ისთვის ან აპი Android / iOS-ისთვის. ბრაუზერის ვერსია არ არის."
       ],
       [
         "რას ამატებს NEXUS+ გეგმა?",
@@ -276,7 +292,7 @@ export const ka = {
       ],
       [
         "გაქვთ iPhone ვერსია?",
-        "Android აპი სახლის იმავე მოწყობილობებს აჩვენებს. App Store-ში iPhone აპი არ არის."
+        "ჩამოტვირთეთ IPA ფაილი. Mac-ზე ან Windows-ზე Sideloadly-ის მეშვეობით ხელი მოაწერეთ თქვენი Apple ანგარიშით და დააინსტალირეთ iPhone-ზე."
       ],
       [
         "მჭირდება ანგარიში?",
@@ -329,7 +345,7 @@ export const ka = {
         {
           "icon": "wifi",
           "title": "ტელეფონი",
-          "desc": "Android აპი სახლის იმავე მოწყობილობებს აჩვენებს. App Store-ში iPhone აპი არ არის."
+          "desc": "ჩამოტვირთეთ IPA ფაილი. Mac-ზე ან Windows-ზე Sideloadly-ის მეშვეობით ხელი მოაწერეთ თქვენი Apple ანგარიშით და დააინსტალირეთ iPhone-ზე."
         },
         {
           "icon": "lock",

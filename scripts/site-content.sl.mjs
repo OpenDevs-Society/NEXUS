@@ -37,7 +37,7 @@ export const sl = {
     "h1b": "Tiho pod vašo kontrolo.",
     "lead": "Luči, klima, zavese in senzorji v eni aplikaciji. Ukazi gredo naravnost do naprav po domačem omrežju: hitro in brez interneta.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const sl = {
     "trust": [
       "Brezplačno, neomejeno število naprav",
       "Za nadzor ni potreben oblak",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sl = {
           "100 % zasebno: brez sledenja, brez zbiranja podatkov"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const sl = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian in Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const sl = {
         "Android 8.0+ · podpisana APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Potreben je podpis",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Različica",
@@ -248,7 +264,7 @@ export const sl = {
       ],
       [
         "Ali moram NEXUS namestiti ali deluje v brskalniku?",
-        "Treba je namestiti: program za Windows, macOS in Linux ali aplikacijo za Android. Različice za brskalnik ni."
+        "Treba je namestiti: program za Windows, macOS in Linux ali aplikacijo za Android / iOS. Različice za brskalnik ni."
       ],
       [
         "Kaj dodaja načrt NEXUS+?",
@@ -276,7 +292,7 @@ export const sl = {
       ],
       [
         "Ali obstaja različica za iPhone?",
-        "Aplikacija za Android prikazuje iste naprave v domu. V App Store ni aplikacije za iPhone."
+        "Prenesite datoteko IPA. V aplikaciji Sideloadly na Macu ali v sistemu Windows jo podpišite z računom Apple in namestite na iPhone."
       ],
       [
         "Ali potrebujem račun?",
@@ -329,7 +345,7 @@ export const sl = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Aplikacija za Android prikazuje iste naprave v domu. V App Store ni aplikacije za iPhone."
+          "desc": "Prenesite datoteko IPA. V aplikaciji Sideloadly na Macu ali v sistemu Windows jo podpišite z računom Apple in namestite na iPhone."
         },
         {
           "icon": "lock",

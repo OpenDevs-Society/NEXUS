@@ -37,7 +37,7 @@ export const eu = {
     "h1b": "Isilean zure kontrolpean.",
     "lead": "Argiak, klima, errezelak eta sentsoreak aplikazio bakarrean. Aginduak zuzenean gailuetara doaz etxeko sarearen bidez: azkar eta internetik gabe.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const eu = {
     "trust": [
       "Doakoa, gailu mugagabeak",
       "Kontrolerako ez da hodeirik behar",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const eu = {
           "% 100 pribatua: jarraipenik eta datu-bilketarik ez"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const eu = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian eta Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const eu = {
         "Android 8.0+ · APK sinatua",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Sinadura behar da",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Bertsioa",
@@ -248,7 +264,7 @@ export const eu = {
       ],
       [
         "NEXUS instalatu behar al dut, ala nabigatzailean exekutatzen da?",
-        "Instalatu egin behar da: programa bat Windows, macOS eta Linuxerako, edo aplikazio bat Androiderako. Ez dago nabigatzaileko bertsiorik."
+        "Instalatu Windows, macOS, Linux, Android edo iOS gailuan. Aplikaziotik kontrolatuko dituzu gailuak."
       ],
       [
         "Zer gehitzen du NEXUS+ planak?",
@@ -276,7 +292,7 @@ export const eu = {
       ],
       [
         "iPhonerako bertsiorik badago?",
-        "Android aplikazioak etxeko gailu berberak erakusten ditu. App Store-n ez dago iPhone aplikaziorik."
+        "Deskargatu IPA fitxategia. Erabili Sideloadly Mac edo Windows ordenagailuan Apple kontuarekin sinatu eta iPhonean instalatzeko."
       ],
       [
         "Konturik behar al dut?",
@@ -329,7 +345,7 @@ export const eu = {
         {
           "icon": "wifi",
           "title": "Telefonoa",
-          "desc": "Android aplikazioak etxeko gailu berberak erakusten ditu. App Store-n ez dago iPhone aplikaziorik."
+          "desc": "Deskargatu IPA fitxategia. Erabili Sideloadly Mac edo Windows ordenagailuan Apple kontuarekin sinatu eta iPhonean instalatzeko."
         },
         {
           "icon": "lock",

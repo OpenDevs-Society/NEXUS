@@ -37,7 +37,7 @@ export const hu = {
     "h1b": "Csendben a kezedben.",
     "lead": "Lámpák, klíma, függönyök és érzékelők egy alkalmazásban. A parancsok az otthoni hálózaton egyenesen az eszközökhöz mennek: gyorsan, internet nélkül.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const hu = {
     "trust": [
       "Ingyenes, korlátlan számú eszköz",
       "A vezérléshez nincs szükség felhőre",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const hu = {
           "100%-ban privát: nincs követés, nincs adatgyűjtés"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const hu = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian és Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const hu = {
         "Android 8.0+ · aláírt APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Aláírás szükséges",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Verzió",
@@ -248,7 +264,7 @@ export const hu = {
       ],
       [
         "Telepítenem kell a NEXUS-t, vagy fut böngészőben is?",
-        "Telepíteni kell: program Windowsra, macOS-re és Linuxra, vagy alkalmazás Androidra. Böngészős változat nincs."
+        "Telepítsd az alkalmazást Windows, macOS, Linux, Android vagy iOS rendszerre. A vezérlés az alkalmazásban érhető el."
       ],
       [
         "Mit ad hozzá a NEXUS+ csomag?",
@@ -276,7 +292,7 @@ export const hu = {
       ],
       [
         "Van iPhone-os verzió?",
-        "Az Android alkalmazás ugyanazokat az eszközöket mutatja otthonában. iPhone alkalmazás nincs az App Store-ban."
+        "Töltsd le az IPA-fájlt. Macen vagy Windowson a Sideloadly segítségével írd alá az Apple-fiókoddal, majd telepítsd az iPhone-odra."
       ],
       [
         "Szükségem van fiókra?",
@@ -329,7 +345,7 @@ export const hu = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Az Android alkalmazás ugyanazokat az eszközöket mutatja otthonában. iPhone alkalmazás nincs az App Store-ban."
+          "desc": "Töltsd le az IPA-fájlt. Macen vagy Windowson a Sideloadly segítségével írd alá az Apple-fiókoddal, majd telepítsd az iPhone-odra."
         },
         {
           "icon": "lock",

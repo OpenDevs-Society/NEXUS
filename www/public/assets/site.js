@@ -2105,26 +2105,21 @@ document.addEventListener('DOMContentLoaded',function(){
     window.addEventListener('scroll', nxOnScroll, { passive: true });
     nxOnScroll();
 
-    // 4) Platform-farkında indirme vurgusu: ziyaretçinin işletim sistemi kartı işaretlenir.
-    var dls = document.querySelectorAll('.dl-card[data-platform]');
-    if(dls.length){
+    // Put the detected device first in both reading and keyboard order.
+    var grid = document.querySelector('.dl-grid');
+    if(grid){
+      var ua = navigator.userAgent || '';
+      var device = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
       var plat = '';
-      try{
-        var ua = navigator.userAgent || '';
-        if(/Android/i.test(ua)) plat = 'android';
-        else if(/Win/i.test(ua)) plat = 'windows';
-        else if(/Mac/i.test(ua) && !/iPhone|iPad/i.test(ua)) plat = 'mac';
-        else if(/Linux/i.test(ua)) plat = 'linux';
-      }catch(e){}
-      if(plat === 'windows' || plat === 'linux' || plat === 'android'){
-        Array.prototype.forEach.call(dls, function(card){
-          if(card.getAttribute('data-platform') !== plat) return;
-          card.classList.add('dl-you');
-          var badge = document.createElement('span');
-          badge.className = 'dl-you-badge';
-          badge.textContent = tr ? 'Sizin için' : nxU('For you');
-          card.appendChild(badge);
-        });
+      if(/iPhone|iPad|iPod|Macintosh.*Mobile/i.test(ua) || (/Mac/i.test(device) && navigator.maxTouchPoints > 1)) plat = 'ios';
+      else if(/Android/i.test(ua) || device === 'Android') plat = 'android';
+      else if(/Windows/i.test(ua)) plat = 'windows';
+      else if(/Macintosh|Mac OS X/i.test(ua)) plat = 'macos';
+      else if(/Linux/i.test(ua) && !/CrOS/i.test(ua)) plat = 'linux';
+      var match = plat && grid.querySelector('[data-platform="' + plat + '"]');
+      if(match){
+        match.classList.add('dl-you');
+        grid.prepend(match);
       }
     }
 

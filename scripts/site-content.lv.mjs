@@ -37,7 +37,7 @@ export const lv = {
     "h1b": "Mierīgi jūsu rokās.",
     "lead": "Gaismas, klimats, aizkari un sensori vienā lietotnē. Komandas nonāk tieši ierīcēs pa mājas tīklu: ātri un bez interneta.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const lv = {
     "trust": [
       "Bez maksas, neierobežots ierīču skaits",
       "Vadībai mākonis nav vajadzīgs",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const lv = {
           "100% privāti: bez izsekošanas, bez datu vākšanas"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const lv = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian un Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const lv = {
         "Android 8.0+ · parakstīts APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Nepieciešams paraksts",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versija",
@@ -248,7 +264,7 @@ export const lv = {
       ],
       [
         "Vai NEXUS jāinstalē, vai tas darbojas pārlūkprogrammā?",
-        "Jāinstalē: programma Windows, macOS un Linux vai lietotne Android. Pārlūka versijas nav."
+        "Jāinstalē: programma Windows, macOS un Linux vai lietotne Android / iOS. Pārlūka versijas nav."
       ],
       [
         "Ko pievieno NEXUS+ plāns?",
@@ -276,7 +292,7 @@ export const lv = {
       ],
       [
         "Vai ir iPhone versija?",
-        "Android lietotne rāda tās pašas mājas ierīces. App Store nav iPhone lietotnes."
+        "Lejupielādējiet IPA failu. Izmantojiet Sideloadly Mac vai Windows datorā, lai ar Apple kontu parakstītu failu un instalētu to iPhone tālrunī."
       ],
       [
         "Vai man vajadzīgs konts?",
@@ -329,7 +345,7 @@ export const lv = {
         {
           "icon": "wifi",
           "title": "Tālrunis",
-          "desc": "Android lietotne rāda tās pašas mājas ierīces. App Store nav iPhone lietotnes."
+          "desc": "Lejupielādējiet IPA failu. Izmantojiet Sideloadly Mac vai Windows datorā, lai ar Apple kontu parakstītu failu un instalētu to iPhone tālrunī."
         },
         {
           "icon": "lock",

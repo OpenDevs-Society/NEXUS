@@ -37,7 +37,7 @@ export const ml = {
     "h1b": "നിശ്ശബ്ദമായി നിങ്ങളുടെ നിയന്ത്രണത്തിൽ.",
     "lead": "ലൈറ്റുകൾ, എസി, കർട്ടൻ, സെൻസറുകൾ ഒറ്റ ആപ്പിൽ. കമാൻഡുകൾ വീട്ടിലെ നെറ്റ്‌വർക്ക് വഴി നേരിട്ട് പോകുന്നു: വേഗം, ഇന്റർനെറ്റ് വേണ്ട.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ml = {
     "trust": [
       "സൗജന്യം, പരിധിയില്ലാത്ത ഉപകരണങ്ങൾ",
       "നിയന്ത്രണത്തിന് ക്ലൗഡ് ആവശ്യമില്ല",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ml = {
           "100% സ്വകാര്യം: ട്രാക്കിംഗ് ഇല്ല, ഡാറ്റ ശേഖരണം ഇല്ല"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ml = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian, Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ml = {
         "Android 8.0+ · സൈൻ ചെയ്ത APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "ഒപ്പ് ആവശ്യമാണ്",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "പതിപ്പ്",
@@ -248,7 +264,7 @@ export const ml = {
       ],
       [
         "NEXUS ഇൻസ്റ്റാൾ ചെയ്യണോ, അതോ ബ്രൗസറിൽ പ്രവർത്തിക്കുമോ?",
-        "ഇൻസ്റ്റാൾ ചെയ്യണം: Windows, macOS, Linux പ്രോഗ്രാം അല്ലെങ്കിൽ Android ആപ്പ്. ബ്രൗസർ പതിപ്പ് ഇല്ല."
+        "ഇൻസ്റ്റാൾ ചെയ്യണം: Windows, macOS, Linux പ്രോഗ്രാം അല്ലെങ്കിൽ Android / iOS ആപ്പ്. ബ്രൗസർ പതിപ്പ് ഇല്ല."
       ],
       [
         "NEXUS+ പ്ലാൻ എന്താണ് കൂടുതൽ നൽകുന്നത്?",
@@ -276,7 +292,7 @@ export const ml = {
       ],
       [
         "iPhone പതിപ്പ് ഉണ്ടോ?",
-        "Android ആപ്പ് വീട്ടിലെ അതേ ഉപകരണങ്ങൾ കാണിക്കുന്നു. App Store-ൽ iPhone ആപ്പ് ഇല്ല."
+        "IPA ഫയൽ ഡൗൺലോഡ് ചെയ്യുക. Mac അല്ലെങ്കിൽ Windows ൽ Sideloadly ഉപയോഗിച്ച് നിങ്ങളുടെ Apple അക്കൗണ്ട് വഴി ഒപ്പിട്ട് iPhone ൽ ഇൻസ്റ്റാൾ ചെയ്യുക."
       ],
       [
         "എനിക്ക് അക്കൗണ്ട് വേണോ?",
@@ -329,7 +345,7 @@ export const ml = {
         {
           "icon": "wifi",
           "title": "ഫോൺ",
-          "desc": "Android ആപ്പ് വീട്ടിലെ അതേ ഉപകരണങ്ങൾ കാണിക്കുന്നു. App Store-ൽ iPhone ആപ്പ് ഇല്ല."
+          "desc": "IPA ഫയൽ ഡൗൺലോഡ് ചെയ്യുക. Mac അല്ലെങ്കിൽ Windows ൽ Sideloadly ഉപയോഗിച്ച് നിങ്ങളുടെ Apple അക്കൗണ്ട് വഴി ഒപ്പിട്ട് iPhone ൽ ഇൻസ്റ്റാൾ ചെയ്യുക."
         },
         {
           "icon": "lock",

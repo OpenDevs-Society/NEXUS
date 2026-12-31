@@ -37,7 +37,7 @@ export const si = {
     "h1b": "නිශ්ශබ්දව ඔබේ පාලනය යටතේ.",
     "lead": "පහන්, වායු සමීකරණ, තිර සහ සංවේදක එක් යෙදුමක. විධාන නිවසේ ජාලය හරහා කෙළින්ම යයි: වේගවත්, අන්තර්ජාලය අවශ්‍ය නැත.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const si = {
     "trust": [
       "නොමිලේ, සීමා රහිත උපාංග",
       "පාලනයට cloud අවශ්‍ය නැත",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const si = {
           "100% පෞද්ගලික: ලුහුබැඳීමක් නැත, දත්ත එකතු කිරීමක් නැත"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const si = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian සහ Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const si = {
         "Android 8.0+ · අත්සන් කළ APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "අත්සනක් අවශ්‍යයි",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "අනුවාදය",
@@ -248,7 +264,7 @@ export const si = {
       ],
       [
         "මට NEXUS ස්ථාපනය කළ යුතුද, නැතහොත් එය බ්‍රවුසරයේ ක්‍රියා කරයිද?",
-        "ස්ථාපනය කළ යුතුයි: Windows, macOS සහ Linux වැඩසටහනක් හෝ Android යෙදුමක්. බ්‍රවුසර අනුවාදයක් නැත."
+        "ස්ථාපනය කළ යුතුයි: Windows, macOS සහ Linux වැඩසටහනක් හෝ Android / iOS යෙදුමක්. බ්‍රවුසර අනුවාදයක් නැත."
       ],
       [
         "NEXUS+ සැලැස්ම කුමක් එක් කරයිද?",
@@ -276,7 +292,7 @@ export const si = {
       ],
       [
         "iPhone අනුවාදයක් තිබේද?",
-        "Android යෙදුම නිවසේ එම උපාංගම පෙන්වයි. App Store හි iPhone යෙදුමක් නැත."
+        "IPA ගොනුව බාගන්න. Mac හෝ Windows මත Sideloadly භාවිතයෙන් ඔබේ Apple ගිණුමෙන් අත්සන් කර iPhone එකට ස්ථාපනය කරන්න."
       ],
       [
         "මට ගිණුමක් අවශ්‍යද?",
@@ -329,7 +345,7 @@ export const si = {
         {
           "icon": "wifi",
           "title": "දුරකථනය",
-          "desc": "Android යෙදුම නිවසේ එම උපාංගම පෙන්වයි. App Store හි iPhone යෙදුමක් නැත."
+          "desc": "IPA ගොනුව බාගන්න. Mac හෝ Windows මත Sideloadly භාවිතයෙන් ඔබේ Apple ගිණුමෙන් අත්සන් කර iPhone එකට ස්ථාපනය කරන්න."
         },
         {
           "icon": "lock",

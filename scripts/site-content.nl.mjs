@@ -37,7 +37,7 @@ export const nl = {
     "h1b": "Rustig onder jouw controle.",
     "lead": "Lampen, klimaat, gordijnen en sensoren in één app. Opdrachten gaan via je thuisnetwerk rechtstreeks naar de apparaten: snel en zonder internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const nl = {
     "trust": [
       "Gratis, onbeperkt aantal apparaten",
       "Geen cloud nodig voor bediening",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const nl = {
           "100% privé: geen tracking, geen dataverzameling"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const nl = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian en Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const nl = {
         "Android 8.0+ · ondertekende APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Ondertekening vereist",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versie",
@@ -248,7 +264,7 @@ export const nl = {
       ],
       [
         "Moet ik NEXUS installeren, of draait het in de browser?",
-        "Je installeert het: een programma voor Windows, macOS en Linux, of een app voor Android. Er is geen browserversie."
+        "Je installeert het: een programma voor Windows, macOS en Linux, of een app voor Android / iOS. Er is geen browserversie."
       ],
       [
         "Wat voegt het NEXUS+-abonnement toe?",
@@ -276,7 +292,7 @@ export const nl = {
       ],
       [
         "Is er een iPhone-versie?",
-        "De Android-app toont dezelfde apparaten in je huis. Er is geen iPhone-app in de App Store."
+        "Download het IPA-bestand. Onderteken het met je Apple Account via Sideloadly op Mac of Windows en installeer het op je iPhone."
       ],
       [
         "Heb ik een account nodig?",
@@ -329,7 +345,7 @@ export const nl = {
         {
           "icon": "wifi",
           "title": "Telefoon",
-          "desc": "De Android-app toont dezelfde apparaten in je huis. Er is geen iPhone-app in de App Store."
+          "desc": "Download het IPA-bestand. Onderteken het met je Apple Account via Sideloadly op Mac of Windows en installeer het op je iPhone."
         },
         {
           "icon": "lock",

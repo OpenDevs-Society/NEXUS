@@ -37,7 +37,7 @@ export const ur = {
     "h1b": "خاموشی سے آپ کے قابو میں۔",
     "lead": "لائٹیں، موسم، پردے اور سینسر ایک ایپ میں۔ احکامات گھر کے نیٹ ورک سے سیدھے آلات تک جاتے ہیں: تیز، اور انٹرنیٹ کے بغیر۔",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ur = {
     "trust": [
       "مفت، آلات کی لامحدود تعداد",
       "کنٹرول کے لیے کلاؤڈ ضروری نہیں",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ur = {
           "100% نجی: نہ ٹریکنگ، نہ ڈیٹا کی کٹائی"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ur = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian اور Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ur = {
         "Android 8.0+ · دستخط شدہ APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "دستخط ضروری ہیں",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "ورژن",
@@ -248,7 +264,7 @@ export const ur = {
       ],
       [
         "کیا مجھے NEXUS انسٹال کرنا ہوگا، یا یہ براؤزر میں چلتا ہے؟",
-        "انسٹال کرنا ضروری ہے: Windows، macOS اور Linux کے لیے پروگرام یا Android کے لیے ایپ۔ براؤزر ورژن نہیں ہے۔"
+        "انسٹال کرنا ضروری ہے: Windows، macOS اور Linux کے لیے پروگرام یا Android / iOS کے لیے ایپ۔ براؤزر ورژن نہیں ہے۔"
       ],
       [
         "NEXUS+ پلان میں کیا اضافہ ہوتا ہے؟",
@@ -276,7 +292,7 @@ export const ur = {
       ],
       [
         "کیا iPhone ورژن موجود ہے؟",
-        "Android ایپ گھر کے وہی آلات دکھاتی ہے۔ App Store میں iPhone ایپ موجود نہیں۔"
+        "IPA فائل ڈاؤن لوڈ کریں۔ Mac یا Windows پر Sideloadly میں اپنے Apple اکاؤنٹ سے فائل پر دستخط کریں اور اسے iPhone پر انسٹال کریں۔"
       ],
       [
         "کیا مجھے اکاؤنٹ چاہیے؟",
@@ -329,7 +345,7 @@ export const ur = {
         {
           "icon": "wifi",
           "title": "فون",
-          "desc": "Android ایپ گھر کے وہی آلات دکھاتی ہے۔ App Store میں iPhone ایپ موجود نہیں۔"
+          "desc": "IPA فائل ڈاؤن لوڈ کریں۔ Mac یا Windows پر Sideloadly میں اپنے Apple اکاؤنٹ سے فائل پر دستخط کریں اور اسے iPhone پر انسٹال کریں۔"
         },
         {
           "icon": "lock",

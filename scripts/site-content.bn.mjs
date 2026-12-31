@@ -46,7 +46,7 @@ export const bn = {
     "trust": [
       "বিনামূল্যে, অসীম ডিভাইস",
       "কন্ট্রোলের জন্য ক্লাউডের প্রয়োজন নেই",
-      "উইন্ডোজ · লিনাক্স · অ্যান্ড্রয়েড"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const bn = {
           "১০০% প্রাইভেট: ট্র্যাকিং নেই, ডেটা হর্স্টিং নেই"
         ],
         "cta": {
-          "label": "উইন্ডোজ · লিনাক্স · অ্যান্ড্রয়েড",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const bn = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "লিনাক্স",
-        "ডেবিয়ান এবং উবুন্টু · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const bn = {
         "অ্যান্ড্রয়েড 8.0+ · স্বাক্ষরিত APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "স্বাক্ষর প্রয়োজন",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "ভার্সন",
@@ -248,7 +264,7 @@ export const bn = {
       ],
       [
         "আমাকে কি NEXUS ইনস্টল করতে হবে, নাকি এটি ব্রাউজারে চলে?",
-        "ইনস্টল করতে হয়: Windows, macOS ও Linux-এর প্রোগ্রাম বা Android অ্যাপ। ব্রাউজার সংস্করণ নেই।"
+        "ইনস্টল করতে হয়: Windows, macOS ও Linux-এর প্রোগ্রাম বা Android / iOS অ্যাপ। ব্রাউজার সংস্করণ নেই।"
       ],
       [
         "NEXUS+ প্ল্যান কী যোগ করে?",
@@ -276,7 +292,7 @@ export const bn = {
       ],
       [
         "আইফোনের কি কোনো সংস্করণ আছে?",
-        "Android অ্যাপ বাড়ির একই ডিভাইস দেখায়। App Store-এ iPhone অ্যাপ নেই।"
+        "IPA ফাইলটি ডাউনলোড করুন। Mac বা Windows-এ Sideloadly দিয়ে আপনার Apple অ্যাকাউন্ট ব্যবহার করে ফাইলটিতে স্বাক্ষর করুন এবং iPhone-এ ইনস্টল করুন।"
       ],
       [
         "আমার কি একটি অ্যাকাউন্ট প্রয়োজন?",
@@ -329,7 +345,7 @@ export const bn = {
         {
           "icon": "wifi",
           "title": "ফোন",
-          "desc": "Android অ্যাপ বাড়ির একই ডিভাইস দেখায়। App Store-এ iPhone অ্যাপ নেই।"
+          "desc": "IPA ফাইলটি ডাউনলোড করুন। Mac বা Windows-এ Sideloadly দিয়ে আপনার Apple অ্যাকাউন্ট ব্যবহার করে ফাইলটিতে স্বাক্ষর করুন এবং iPhone-এ ইনস্টল করুন।"
         },
         {
           "icon": "lock",

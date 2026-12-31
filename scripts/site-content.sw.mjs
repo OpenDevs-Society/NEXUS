@@ -37,7 +37,7 @@ export const sw = {
     "h1b": "Kimya kimya chini ya udhibiti wako.",
     "lead": "Taa, hewa, mapazia na vihisi katika programu moja. Amri huenda moja kwa moja kwenye vifaa kupitia mtandao wa nyumbani: haraka na bila intaneti.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const sw = {
     "trust": [
       "Bure, vifaa bila kikomo",
       "Hakuna wingu linalohitajika kwa udhibiti",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sw = {
           "Faragha 100%: hakuna ufuatiliaji, hakuna ukusanyaji wa data"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const sw = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian na Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const sw = {
         "Android 8.0+ · APK iliyotiwa saini",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Saini inahitajika",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Toleo",
@@ -248,7 +264,7 @@ export const sw = {
       ],
       [
         "Je, ninahitaji kusakinisha NEXUS, au inafanya kazi kwenye kivinjari?",
-        "Ni lazima kusakinisha: programu ya Windows, macOS na Linux, au ya Android. Hakuna toleo la kivinjari."
+        "Ni lazima kusakinisha: programu ya Windows, macOS na Linux, au ya Android / iOS. Hakuna toleo la kivinjari."
       ],
       [
         "Mpango wa NEXUS+ unaongeza nini?",
@@ -276,7 +292,7 @@ export const sw = {
       ],
       [
         "Je, kuna toleo la iPhone?",
-        "Programu ya Android huonyesha vifaa vilevile vya nyumbani. Hakuna programu ya iPhone kwenye App Store."
+        "Pakua faili la IPA. Tumia Sideloadly kwenye Mac au Windows kulitia saini kwa akaunti yako ya Apple na kulisakinisha kwenye iPhone."
       ],
       [
         "Je, ninahitaji akaunti?",
@@ -329,7 +345,7 @@ export const sw = {
         {
           "icon": "wifi",
           "title": "Simu",
-          "desc": "Programu ya Android huonyesha vifaa vilevile vya nyumbani. Hakuna programu ya iPhone kwenye App Store."
+          "desc": "Pakua faili la IPA. Tumia Sideloadly kwenye Mac au Windows kulitia saini kwa akaunti yako ya Apple na kulisakinisha kwenye iPhone."
         },
         {
           "icon": "lock",

@@ -46,7 +46,7 @@ export const gu = {
     "trust": [
       "મુક્ત, અપ્રતિમ ઉપકરણો",
       "કંટ્રોલ માટે ક્લાઉડની જરૂર નથી",
-      "વિન્ડોઝ · લિનક્સ · એન્ડ્રોઇડ"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const gu = {
           "૧૦૦% ખાનગી: કોઈ ટ્રેકિંગ નથી, કોઈ ડેટા કટોકટી નથી"
         ],
         "cta": {
-          "label": "વિન્ડોઝ · લિનક્સ · એન્ડ્રોઇડ",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const gu = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "લિનક્સ",
-        "ડેબિયન અને ઉબુંટુ · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const gu = {
         "એન્ડ્રોઇડ 8.0+ · સાઇનડ APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "સહી જરૂરી છે",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "સંસ્કરણ",
@@ -248,7 +264,7 @@ export const gu = {
       ],
       [
         "શું મને NEXUS ઇન્સ્ટોલ કરવું પડશે, કે આ બ્રાઉઝરમાં ચાલે છે?",
-        "ઇન્સ્ટોલ કરવું પડે: Windows, macOS અને Linux માટે પ્રોગ્રામ અથવા Android ઍપ. બ્રાઉઝર આવૃત્તિ નથી."
+        "ઇન્સ્ટોલ કરવું પડે: Windows, macOS અને Linux માટે પ્રોગ્રામ અથવા Android / iOS ઍપ. બ્રાઉઝર આવૃત્તિ નથી."
       ],
       [
         "NEXUS+ પ્લાનમાં શું ઉમેરાય છે?",
@@ -276,7 +292,7 @@ export const gu = {
       ],
       [
         "શું કોઈ iPhone આવૃત્તિ છે?",
-        "Android ઍપ ઘરનાં એ જ ઉપકરણો બતાવે છે. App Store માં iPhone ઍપ નથી."
+        "IPA ફાઇલ ડાઉનલોડ કરો. Mac અથવા Windows પર Sideloadly વડે તમારા Apple ખાતાથી સહી કરો અને iPhone પર ઇન્સ્ટોલ કરો."
       ],
       [
         "શું મને એક ખાતું જોઈએ?",
@@ -329,7 +345,7 @@ export const gu = {
         {
           "icon": "wifi",
           "title": "ફોન",
-          "desc": "Android ઍપ ઘરનાં એ જ ઉપકરણો બતાવે છે. App Store માં iPhone ઍપ નથી."
+          "desc": "IPA ફાઇલ ડાઉનલોડ કરો. Mac અથવા Windows પર Sideloadly વડે તમારા Apple ખાતાથી સહી કરો અને iPhone પર ઇન્સ્ટોલ કરો."
         },
         {
           "icon": "lock",

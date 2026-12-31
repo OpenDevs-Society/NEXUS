@@ -37,7 +37,7 @@ export const ro = {
     "h1b": "Discret sub controlul tău.",
     "lead": "Lumini, climă, draperii și senzori într-o singură aplicație. Comenzile merg direct la dispozitive prin rețeaua de acasă: rapid și fără internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ro = {
     "trust": [
       "Gratuit, dispozitive nelimitate",
       "Fără cloud pentru control",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ro = {
           "100% privat: fără urmărire, fără colectare de date"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ro = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian și Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ro = {
         "Android 8.0+ · APK semnat",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Necesită semnare",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versiune",
@@ -248,7 +264,7 @@ export const ro = {
       ],
       [
         "Trebuie să instalez NEXUS sau rulează în browser?",
-        "Trebuie instalat: un program pentru Windows, macOS și Linux sau o aplicație pentru Android. Nu există versiune în browser."
+        "Trebuie instalat: un program pentru Windows, macOS și Linux sau o aplicație pentru Android / iOS. Nu există versiune în browser."
       ],
       [
         "Ce adaugă planul NEXUS+?",
@@ -276,7 +292,7 @@ export const ro = {
       ],
       [
         "Există o versiune pentru iPhone?",
-        "Aplicația Android arată aceleași dispozitive din casă. Nu există aplicație pentru iPhone în App Store."
+        "Descarcă fișierul IPA. Folosește Sideloadly pe Mac sau Windows pentru a-l semna cu contul Apple și a-l instala pe iPhone."
       ],
       [
         "Am nevoie de un cont?",
@@ -329,7 +345,7 @@ export const ro = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Aplicația Android arată aceleași dispozitive din casă. Nu există aplicație pentru iPhone în App Store."
+          "desc": "Descarcă fișierul IPA. Folosește Sideloadly pe Mac sau Windows pentru a-l semna cu contul Apple și a-l instala pe iPhone."
         },
         {
           "icon": "lock",

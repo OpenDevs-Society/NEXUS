@@ -37,7 +37,7 @@ export const sk = {
     "h1b": "Ticho pod vašou kontrolou.",
     "lead": "Svetlá, klíma, závesy a snímače v jednej aplikácii. Príkazy idú priamo do zariadení cez domácu sieť: rýchlo a bez internetu.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const sk = {
     "trust": [
       "Bezplatné, neobmedzené zariadenia",
       "Na ovládanie nie je potrebný žiadny cloud",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const sk = {
           "100 % súkromné: bez sledovania, bez zhromažďovania údajov"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const sk = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian a Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const sk = {
         "Android 8.0+ · podpísané APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Vyžaduje podpis",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Verzia",
@@ -248,7 +264,7 @@ export const sk = {
       ],
       [
         "Musím nainštalovať NEXUS, alebo funguje v prehliadači?",
-        "Treba inštalovať: program pre Windows, macOS a Linux, alebo aplikáciu pre Android. Verzia v prehliadači nie je."
+        "Treba inštalovať: program pre Windows, macOS a Linux, alebo aplikáciu pre Android / iOS. Verzia v prehliadači nie je."
       ],
       [
         "Čo pridáva plán NEXUS+?",
@@ -276,7 +292,7 @@ export const sk = {
       ],
       [
         "Existuje verzia pre iPhone?",
-        "Aplikácia pre Android ukazuje rovnaké zariadenia doma. Aplikácia pre iPhone v App Store nie je."
+        "Stiahnite si súbor IPA. V aplikácii Sideloadly na Macu alebo vo Windowse ho podpíšte pomocou účtu Apple a nainštalujte do iPhonu."
       ],
       [
         "Potrebujem účet?",
@@ -329,7 +345,7 @@ export const sk = {
         {
           "icon": "wifi",
           "title": "Telefón",
-          "desc": "Aplikácia pre Android ukazuje rovnaké zariadenia doma. Aplikácia pre iPhone v App Store nie je."
+          "desc": "Stiahnite si súbor IPA. V aplikácii Sideloadly na Macu alebo vo Windowse ho podpíšte pomocou účtu Apple a nainštalujte do iPhonu."
         },
         {
           "icon": "lock",

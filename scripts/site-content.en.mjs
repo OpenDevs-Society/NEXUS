@@ -8,7 +8,7 @@ export const en = {
   title: "NEXUS — Your smart home, managed on your own network",
   ogImageAlt: "The NEXUS smart home app on a computer and a phone",
   description:
-    "Control your smart home devices from one app. Commands go straight to your devices over your home network. Free for Windows, macOS, Linux and Android.",
+    "Control your smart home devices from one app. Commands go straight to your devices over your home network. Free for Windows, macOS, Linux, Android and iOS.",
   nav: [
     ["#features", "Features"],
     ["#how", "How it works"],
@@ -23,14 +23,14 @@ export const en = {
     h1a: "Your whole home",
     h1b: "in one view.",
     lead: "Dim the lights, close the blinds and adjust the temperature. Connect to compatible devices over your home network and save your favorite settings as a scene.",
-    primary: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
+    primary: { label: "Windows · macOS · Linux · Android · iOS", href: "#downloads" },
     secondary: null,
     versionNote: "Latest version",
     shotAlt: "The home screen of the NEXUS app",
     trust: [
       "Free, unlimited devices",
       "Controls work without the internet",
-      "Windows · macOS · Linux · Android",
+      "Windows · macOS · Linux · Android · iOS",
     ],
   },
   features: {
@@ -129,7 +129,7 @@ export const en = {
           "The same rooms and devices on all your screens",
           "No ads, your data is not sold",
         ],
-        cta: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
+        cta: { label: "Windows · macOS · Linux · Android · iOS", href: "#downloads" },
       },
       {
         name: "NEXUS+",
@@ -173,17 +173,19 @@ export const en = {
   },
   downloads: {
     heading: "Download NEXUS",
-    lead: "Choose your operating system and sign in with your free account.",
+    lead: "Choose the package for your device. All downloads are free.",
     cards: [
       ["windows", "monitor", "Windows", "Windows 10/11 · 64-bit", "NEXUS-Setup.exe", ".exe"],
-      ["linux", "terminal", "Linux", "Debian and Ubuntu · .deb", "NEXUS-linux.deb", ".deb"],
+      ["macos", "apple", "macOS", "Intel · Apple Silicon", "NEXUS-mac.dmg", ".dmg"],
+      ["linux", "terminal", "Linux", "x64 · ARM64", "NEXUS-linux.deb", ".deb"],
       ["android", "smartphone", "Android", "Android 8.0+", "NEXUS-Android.apk", ".apk"],
+      ["ios", "smartphone", "iOS", "Signing required", "NEXUS-ios-unsigned.ipa", ".ipa"],
     ],
     versionLabel: "Version",
     sizeLabel: "Size",
     webCard: {
       title: "One account on every screen",
-      desc: "Sign in with the same account on Windows, macOS, Linux and Android, and your rooms, devices and scenes look the same on all of them.",
+      desc: "Sign in with the same account on Windows, macOS, Linux, Android and iOS, and your rooms, devices and scenes look the same on all of them.",
       cta: { label: "Download NEXUS", href: "#downloads" },
     },
     smartScreenNote:
@@ -198,7 +200,7 @@ export const en = {
       ],
       [
         "Where can I use NEXUS?",
-        "Choose the Windows, macOS, Linux or Android app under Downloads. Use the installed app to control devices and the website to manage your account and subscription.",
+        "Choose Windows, macOS, Linux, Android or iOS under Downloads. Use the app to control devices and the website to manage your account and subscription.",
       ],
       [
         "What’s included for free, and what does NEXUS+ add?",
@@ -225,8 +227,8 @@ export const en = {
         "Connect your phone or computer to your home network through a VPN. You can then control your saved devices in NEXUS without exposing their ports to the internet.",
       ],
       [
-        "Can I install NEXUS on an iPhone?",
-        "The mobile download is for Android. There is no iPhone release on the App Store. Developers can build the iOS project with Xcode on a Mac.",
+        "How do I install NEXUS on my iPhone?",
+        "Download the IPA file. Use Sideloadly on a Mac or Windows PC to sign it with your Apple Account and install it on your iPhone.",
       ],
       [
         "Why do I need an account?",

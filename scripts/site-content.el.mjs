@@ -37,7 +37,7 @@ export const el = {
     "h1b": "Ήσυχα υπό τον έλεγχό σας.",
     "lead": "Φώτα, κλιματισμός, κουρτίνες και αισθητήρες σε μία εφαρμογή. Οι εντολές πάνε απευθείας στις συσκευές από το οικιακό δίκτυο: γρήγορα και χωρίς ίντερνετ.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const el = {
     "trust": [
       "Δωρεάν, απεριόριστες συσκευές",
       "Δεν απαιτείται cloud για έλεγχο",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const el = {
           "100% ιδιωτικό: χωρίς παρακολούθηση, χωρίς συλλογή δεδομένων"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const el = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian και Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const el = {
         "Android 8.0+ · υπογεγραμμένο APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Απαιτείται υπογραφή",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Έκδοση",
@@ -248,7 +264,7 @@ export const el = {
       ],
       [
         "Πρέπει να εγκαταστήσω το NEXUS ή λειτουργεί στο πρόγραμμα περιήγησης;",
-        "Χρειάζεται εγκατάσταση: πρόγραμμα για Windows, macOS και Linux ή εφαρμογή για Android. Δεν υπάρχει έκδοση για πρόγραμμα περιήγησης."
+        "Χρειάζεται εγκατάσταση: πρόγραμμα για Windows, macOS και Linux ή εφαρμογή για Android / iOS. Δεν υπάρχει έκδοση για πρόγραμμα περιήγησης."
       ],
       [
         "Τι προσθέτει το πλάνο NEXUS+;",
@@ -276,7 +292,7 @@ export const el = {
       ],
       [
         "Υπάρχει έκδοση για iPhone;",
-        "Η εφαρμογή Android δείχνει τις ίδιες συσκευές του σπιτιού. Δεν υπάρχει εφαρμογή iPhone στο App Store."
+        "Κατέβασε το αρχείο IPA. Με το Sideloadly σε Mac ή Windows, υπόγραψέ το με τον λογαριασμό Apple σου και εγκατέστησέ το στο iPhone."
       ],
       [
         "Χρειάζομαι λογαριασμό;",
@@ -329,7 +345,7 @@ export const el = {
         {
           "icon": "wifi",
           "title": "Τηλέφωνο",
-          "desc": "Η εφαρμογή Android δείχνει τις ίδιες συσκευές του σπιτιού. Δεν υπάρχει εφαρμογή iPhone στο App Store."
+          "desc": "Κατέβασε το αρχείο IPA. Με το Sideloadly σε Mac ή Windows, υπόγραψέ το με τον λογαριασμό Apple σου και εγκατέστησέ το στο iPhone."
         },
         {
           "icon": "lock",

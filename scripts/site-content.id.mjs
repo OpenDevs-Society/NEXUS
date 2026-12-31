@@ -37,7 +37,7 @@ export const id = {
     "h1b": "Tenang dalam kendali Anda.",
     "lead": "Lampu, pendingin, tirai, dan sensor dalam satu aplikasi. Perintah dikirim langsung ke perangkat lewat jaringan rumah: cepat dan tanpa internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const id = {
     "trust": [
       "Gratis, perangkat tanpa batas",
       "Tidak perlu cloud untuk kendali",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const id = {
           "100% privat: tanpa pelacakan, tanpa pengumpulan data"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const id = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian dan Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const id = {
         "Android 8.0+ · APK bertanda tangan",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Perlu tanda tangan digital",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versi",
@@ -248,7 +264,7 @@ export const id = {
       ],
       [
         "Apakah saya harus menginstal NEXUS, atau bisa berjalan di browser?",
-        "Perlu dipasang: program untuk Windows, macOS, dan Linux, atau aplikasi untuk Android. Tidak ada versi peramban."
+        "Perlu dipasang: program untuk Windows, macOS, dan Linux, atau aplikasi untuk Android / iOS. Tidak ada versi peramban."
       ],
       [
         "Apa yang ditambahkan paket NEXUS+?",
@@ -276,7 +292,7 @@ export const id = {
       ],
       [
         "Apakah ada versi iPhone?",
-        "Aplikasi Android menampilkan perangkat yang sama di rumah. Tidak ada aplikasi iPhone di App Store."
+        "Unduh file IPA. Gunakan Sideloadly di Mac atau Windows untuk menandatanganinya dengan Akun Apple Anda dan memasangnya di iPhone."
       ],
       [
         "Apakah saya perlu akun?",
@@ -329,7 +345,7 @@ export const id = {
         {
           "icon": "wifi",
           "title": "Ponsel",
-          "desc": "Aplikasi Android menampilkan perangkat yang sama di rumah. Tidak ada aplikasi iPhone di App Store."
+          "desc": "Unduh file IPA. Gunakan Sideloadly di Mac atau Windows untuk menandatanganinya dengan Akun Apple Anda dan memasangnya di iPhone."
         },
         {
           "icon": "lock",

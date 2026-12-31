@@ -37,7 +37,7 @@ export const uk = {
     "h1b": "Тихо під вашим контролем.",
     "lead": "Світло, клімат, штори й датчики в одному застосунку. Команди йдуть прямо до пристроїв домашньою мережею: швидко й без інтернету.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const uk = {
     "trust": [
       "Безкоштовно, без обмежень кількості пристроїв",
       "Для керування хмара не потрібна",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const uk = {
           "100% приватно: без стеження та збору даних"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const uk = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian і Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const uk = {
         "Android 8.0+ · підписаний APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Потрібен підпис",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Версія",
@@ -248,7 +264,7 @@ export const uk = {
       ],
       [
         "Чи потрібно встановлювати NEXUS, чи він працює в браузері?",
-        "Потрібно встановити: програму для Windows, macOS і Linux або застосунок для Android. Версії для браузера немає."
+        "Потрібно встановити: програму для Windows, macOS і Linux або застосунок для Android / iOS. Версії для браузера немає."
       ],
       [
         "Що додає план NEXUS+?",
@@ -276,7 +292,7 @@ export const uk = {
       ],
       [
         "Чи є версія для iPhone?",
-        "Застосунок для Android показує ті самі пристрої вдома. Застосунку для iPhone в App Store немає."
+        "Завантажте файл IPA. У Sideloadly на Mac або Windows підпишіть його за допомогою облікового запису Apple та встановіть на iPhone."
       ],
       [
         "Чи потрібен обліковий запис?",
@@ -329,7 +345,7 @@ export const uk = {
         {
           "icon": "wifi",
           "title": "Телефон",
-          "desc": "Застосунок для Android показує ті самі пристрої вдома. Застосунку для iPhone в App Store немає."
+          "desc": "Завантажте файл IPA. У Sideloadly на Mac або Windows підпишіть його за допомогою облікового запису Apple та встановіть на iPhone."
         },
         {
           "icon": "lock",

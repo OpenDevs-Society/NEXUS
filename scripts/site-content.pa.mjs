@@ -46,7 +46,7 @@ export const pa = {
     "trust": [
       "ਮੁਫ਼ਤ, ਅਸੀਮਤ ਡਿਵਾਈਸਜ਼",
       "ਕੰਟਰੋਲ ਲਈ ਕਿਸੇ ਕਲਾਉਡ ਦੀ ਲੋੜ ਨਹੀਂ",
-      "ਵਿੰਡੋਜ਼ · ਲਿਨਕਸ · ਐਂਡਰਾਇਡ"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const pa = {
           "100% ਨਿੱਜੀ: ਕੋਈ ਟ੍ਰੈਕਿੰਗ ਨਹੀਂ, ਕੋਈ ਡੇਟਾ ਇਕੱਠਾ ਨਹੀਂ"
         ],
         "cta": {
-          "label": "ਵਿੰਡੋਜ਼ · ਲਿਨਕਸ · ਐਂਡਰਾਇਡ",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const pa = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "ਲਿਨਕਸ",
-        "ਡੈਬਿਅਨ ਅਤੇ ਉਬੁੰਟੂ · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const pa = {
         "ਐਂਡਰਾਇਡ 8.0+ · ਸਿਗਨੇਚਰ ਵਾਲਾ APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "ਦਸਤਖ਼ਤ ਲੋੜੀਂਦੇ ਹਨ",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "ਸੰਸਕਰਣ",
@@ -248,7 +264,7 @@ export const pa = {
       ],
       [
         "ਕੀ ਮੈਨੂੰ NEXUS ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੈ, ਜਾਂ ਇਹ ਬਰਾਊਜ਼ਰ ਵਿੱਚ ਚੱਲਦਾ ਹੈ?",
-        "ਇੰਸਟਾਲ ਕਰਨਾ ਪੈਂਦਾ ਹੈ: Windows, macOS ਅਤੇ Linux ਲਈ ਪ੍ਰੋਗਰਾਮ ਜਾਂ Android ਐਪ। ਬ੍ਰਾਊਜ਼ਰ ਸੰਸਕਰਣ ਨਹੀਂ ਹੈ।"
+        "ਇੰਸਟਾਲ ਕਰਨਾ ਪੈਂਦਾ ਹੈ: Windows, macOS ਅਤੇ Linux ਲਈ ਪ੍ਰੋਗਰਾਮ ਜਾਂ Android / iOS ਐਪ। ਬ੍ਰਾਊਜ਼ਰ ਸੰਸਕਰਣ ਨਹੀਂ ਹੈ।"
       ],
       [
         "NEXUS+ ਯੋਜਨਾ ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
@@ -276,7 +292,7 @@ export const pa = {
       ],
       [
         "ਕੀ ਕੋਈ ਆਈਫੋਨ ਵਰਜਨ ਹੈ?",
-        "Android ਐਪ ਘਰ ਦੇ ਉਹੀ ਯੰਤਰ ਦਿਖਾਉਂਦੀ ਹੈ। App Store ਵਿੱਚ iPhone ਐਪ ਨਹੀਂ ਹੈ।"
+        "IPA ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ। Mac ਜਾਂ Windows ਉੱਤੇ Sideloadly ਰਾਹੀਂ ਆਪਣੇ Apple ਖਾਤੇ ਨਾਲ ਦਸਤਖ਼ਤ ਕਰੋ ਅਤੇ iPhone ਉੱਤੇ ਇੰਸਟਾਲ ਕਰੋ।"
       ],
       [
         "ਕੀ ਮੈਨੂੰ ਖਾਤੇ ਦੀ ਲੋੜ ਹੈ?",
@@ -329,7 +345,7 @@ export const pa = {
         {
           "icon": "wifi",
           "title": "ਫੋਨ",
-          "desc": "Android ਐਪ ਘਰ ਦੇ ਉਹੀ ਯੰਤਰ ਦਿਖਾਉਂਦੀ ਹੈ। App Store ਵਿੱਚ iPhone ਐਪ ਨਹੀਂ ਹੈ।"
+          "desc": "IPA ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ। Mac ਜਾਂ Windows ਉੱਤੇ Sideloadly ਰਾਹੀਂ ਆਪਣੇ Apple ਖਾਤੇ ਨਾਲ ਦਸਤਖ਼ਤ ਕਰੋ ਅਤੇ iPhone ਉੱਤੇ ਇੰਸਟਾਲ ਕਰੋ।"
         },
         {
           "icon": "lock",

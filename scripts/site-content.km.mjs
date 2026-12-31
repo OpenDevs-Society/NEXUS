@@ -37,7 +37,7 @@ export const km = {
     "h1b": "ដោយស្ងាត់ក្នុងការគ្រប់គ្រងរបស់អ្នក។",
     "lead": "ភ្លើង ម៉ាស៊ីនត្រជាក់ វាំងនន និងឧបករណ៍ចាប់សញ្ញាក្នុងកម្មវិធីតែមួយ។ ពាក្យបញ្ជាទៅផ្ទាល់តាមបណ្តាញក្នុងផ្ទះ៖ លឿន មិនត្រូវការអ៊ីនធឺណិត។",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const km = {
     "trust": [
       "ឧបករណ៍ឥតគិតថ្លៃ និងគ្មានកំណត់",
       "មិនចាំបាច់ប្រើពពកសម្រាប់ការគ្រប់គ្រង",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const km = {
           "ឯកជន ១០០%៖ គ្មានការតាមដាន, គ្មានការប្រមូលទិន្នន័យ"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const km = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "លីនុច",
-        "Debian និង Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const km = {
         "Android 8.0+ · APK ដែលបានចុះហ្វឹក",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "ត្រូវការហត្ថលេខា",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "កំណែ",
@@ -248,7 +264,7 @@ export const km = {
       ],
       [
         "តើខ្ញុំត្រូវតែដំឡើង NEXUS ឬវាអាចដំណើរការនៅក្នុងកម្មវិធីរុករក?",
-        "ត្រូវដំឡើង៖ កម្មវិធីសម្រាប់ Windows, macOS និង Linux ឬកម្មវិធី Android។ គ្មានកំណែលើកម្មវិធីរុករកទេ។"
+        "ត្រូវដំឡើង៖ កម្មវិធីសម្រាប់ Windows, macOS និង Linux ឬកម្មវិធី Android / iOS។ គ្មានកំណែលើកម្មវិធីរុករកទេ។"
       ],
       [
         "ផែនការណ៍ NEXUS+ បន្ថែមអ្វី?",
@@ -276,7 +292,7 @@ export const km = {
       ],
       [
         "តើមានជំនាន់ iPhone ទេមែនទេ?",
-        "កម្មវិធី Android បង្ហាញឧបករណ៍ដដែលក្នុងផ្ទះ។ គ្មានកម្មវិធី iPhone ក្នុង App Store ទេ។"
+        "ទាញយកឯកសារ IPA។ ប្រើ Sideloadly នៅលើ Mac ឬ Windows ដើម្បីចុះហត្ថលេខាដោយគណនី Apple របស់អ្នក រួចដំឡើងនៅលើ iPhone។"
       ],
       [
         "តើខ្ញុំត្រូវការគណនីមួយទេ?",
@@ -329,7 +345,7 @@ export const km = {
         {
           "icon": "wifi",
           "title": "ទូរស័ព្ទ",
-          "desc": "កម្មវិធី Android បង្ហាញឧបករណ៍ដដែលក្នុងផ្ទះ។ គ្មានកម្មវិធី iPhone ក្នុង App Store ទេ។"
+          "desc": "ទាញយកឯកសារ IPA។ ប្រើ Sideloadly នៅលើ Mac ឬ Windows ដើម្បីចុះហត្ថលេខាដោយគណនី Apple របស់អ្នក រួចដំឡើងនៅលើ iPhone។"
         },
         {
           "icon": "lock",

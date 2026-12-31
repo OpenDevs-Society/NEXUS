@@ -8,7 +8,7 @@ export const tr = {
   title: "NEXUS — Akıllı evin, kendi ağında, senin kontrolünde",
   ogImageAlt: "Bilgisayarda ve telefonda NEXUS akıllı ev uygulaması",
   description:
-    "Akıllı ev cihazlarını tek uygulamadan yönet. Komutlar evindeki ağdan doğrudan cihazlarına gider. Windows, macOS, Linux ve Android için ücretsiz.",
+    "Akıllı ev cihazlarını tek uygulamadan yönet. Komutlar evindeki ağdan doğrudan cihazlarına gider. Windows, macOS, Linux, Android ve iOS için ücretsiz.",
   nav: [
     ["#features", "Özellikler"],
     ["#how", "Nasıl çalışır"],
@@ -23,14 +23,14 @@ export const tr = {
     h1a: "Evinin tamamı",
     h1b: "tek ekranda.",
     lead: "Işıkları kıs, perdeyi kapat, oda sıcaklığını ayarla. Uyumlu cihazlarına ev ağından bağlan, sık kullandığın ayarları tek dokunuşla çalıştır.",
-    primary: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
+    primary: { label: "Windows · macOS · Linux · Android · iOS", href: "#downloads" },
     secondary: null,
     versionNote: "Güncel sürüm",
     shotAlt: "NEXUS uygulamasının ana ekranı",
     trust: [
       "Ücretsiz, sınırsız cihaz",
       "Kontrol için internet şart değil",
-      "Windows · macOS · Linux · Android",
+      "Windows · macOS · Linux · Android · iOS",
     ],
   },
   features: {
@@ -129,7 +129,7 @@ export const tr = {
           "Cihazlar ve odalar için hesap eşitleme",
           "Reklam yok, bilgilerin satılmaz",
         ],
-        cta: { label: "Windows · macOS · Linux · Android", href: "#downloads" },
+        cta: { label: "Windows · macOS · Linux · Android · iOS", href: "#downloads" },
       },
       {
         name: "NEXUS+",
@@ -173,17 +173,19 @@ export const tr = {
   },
   downloads: {
     heading: "NEXUS’u indir",
-    lead: "İşletim sistemini seç ve ücretsiz hesabınla giriş yap.",
+    lead: "Cihazına uygun paketi seç. Tüm indirmeler ücretsiz.",
     cards: [
       ["windows", "monitor", "Windows", "Windows 10/11 · 64-bit", "NEXUS-Setup.exe", ".exe"],
-      ["linux", "terminal", "Linux", "Debian ve Ubuntu · .deb", "NEXUS-linux.deb", ".deb"],
+      ["macos", "apple", "macOS", "Intel · Apple Silicon", "NEXUS-mac.dmg", ".dmg"],
+      ["linux", "terminal", "Linux", "x64 · ARM64", "NEXUS-linux.deb", ".deb"],
       ["android", "smartphone", "Android", "Android 8.0+", "NEXUS-Android.apk", ".apk"],
+      ["ios", "smartphone", "iOS", "Kurulum için imza gerekir", "NEXUS-ios-unsigned.ipa", ".ipa"],
     ],
     versionLabel: "Sürüm",
     sizeLabel: "Boyut",
     webCard: {
       title: "Tek hesap, her ekranında",
-      desc: "Windows, macOS, Linux ve Android'de aynı hesapla giriş yap; odaların, cihazların ve sahnelerin hepsinde aynı görünsün.",
+      desc: "Tüm cihazlarında aynı hesapla giriş yap. Odaların, cihazların ve sahnelerin her ekranda aynı görünsün.",
       cta: { label: "NEXUS'u İndir", href: "#downloads" },
     },
     smartScreenNote:
@@ -198,7 +200,7 @@ export const tr = {
       ],
       [
         "NEXUS’u hangi cihazlara kurabilirim?",
-        "Windows, macOS, Linux ve Android için İndir bölümünden uygun paketi seç. Cihazlarını kurduğun uygulamadan yönetebilir, web sitesinden hesabına ve aboneliğine ulaşabilirsin.",
+        "İndir bölümünde Windows, macOS, Linux, Android ve iOS paketlerini bulabilirsin. Cihazlarını uygulamadan, hesabını ve aboneliğini web sitesinden yönetebilirsin.",
       ],
       [
         "Ücretsiz plan ile NEXUS+ arasındaki fark nedir?",
@@ -225,8 +227,8 @@ export const tr = {
         "Telefonunu veya bilgisayarını VPN ile ev ağına bağla. Bağlantı kurulduğunda kayıtlı cihazlarını NEXUS’tan yönetebilirsin. Cihazlarının bağlantı noktalarını internete açmana gerek yok.",
       ],
       [
-        "iPhone’a yükleyebilir miyim?",
-        "NEXUS’un mobil uygulaması Android için indirilebilir. iPhone için App Store sürümü bulunmuyor. Geliştiriciler iOS projesini Mac üzerinde Xcode ile derleyebilir.",
+        "NEXUS’u iPhone’uma nasıl yüklerim?",
+        "IPA dosyasını indir. Mac veya Windows bilgisayarında Sideloadly’yi aç. Dosyayı Apple hesabınla imzalayıp iPhone’una yükle.",
       ],
       [
         "Neden hesap gerekiyor?",

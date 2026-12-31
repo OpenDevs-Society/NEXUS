@@ -37,7 +37,7 @@ export const hi = {
     "h1b": "चुपचाप आपके नियंत्रण में।",
     "lead": "लाइट, एसी, पर्दे और सेंसर एक ऐप में। आदेश घर के नेटवर्क से सीधे डिवाइस तक जाते हैं: तेज़ और बिना इंटरनेट के।",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const hi = {
     "trust": [
       "मुफ़्त, असीमित डिवाइस",
       "नियंत्रण के लिए क्लाउड की ज़रूरत नहीं",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const hi = {
           "100% निजी: कोई ट्रैकिंग नहीं, कोई डेटा संग्रह नहीं"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const hi = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian और Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const hi = {
         "Android 8.0+ · हस्ताक्षरित APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "हस्ताक्षर ज़रूरी है",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "संस्करण",
@@ -248,7 +264,7 @@ export const hi = {
       ],
       [
         "क्या NEXUS इंस्टॉल करना होगा, या यह ब्राउज़र में चलता है?",
-        "इंस्टॉल करना होता है: Windows, macOS और Linux के लिए प्रोग्राम या Android के लिए ऐप। ब्राउज़र संस्करण नहीं है।"
+        "इंस्टॉल करना होता है: Windows, macOS और Linux के लिए प्रोग्राम या Android / iOS के लिए ऐप। ब्राउज़र संस्करण नहीं है।"
       ],
       [
         "NEXUS+ प्लान में क्या अतिरिक्त मिलता है?",
@@ -276,7 +292,7 @@ export const hi = {
       ],
       [
         "क्या iPhone संस्करण उपलब्ध है?",
-        "Android ऐप घर के वही डिवाइस दिखाता है। App Store में iPhone ऐप नहीं है।"
+        "IPA फ़ाइल डाउनलोड करें। Mac या Windows पर Sideloadly से अपने Apple खाते का उपयोग करके फ़ाइल पर हस्ताक्षर करें और इसे iPhone पर इंस्टॉल करें।"
       ],
       [
         "क्या मुझे खाता चाहिए?",
@@ -329,7 +345,7 @@ export const hi = {
         {
           "icon": "wifi",
           "title": "फ़ोन",
-          "desc": "Android ऐप घर के वही डिवाइस दिखाता है। App Store में iPhone ऐप नहीं है।"
+          "desc": "IPA फ़ाइल डाउनलोड करें। Mac या Windows पर Sideloadly से अपने Apple खाते का उपयोग करके फ़ाइल पर हस्ताक्षर करें और इसे iPhone पर इंस्टॉल करें।"
         },
         {
           "icon": "lock",

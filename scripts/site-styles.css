@@ -28,12 +28,11 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
   .step:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
   .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
   .dl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--brand) 40%,transparent)}
-  .dl-web-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior: auto !important}
-  .card,.step,.plan,.dl-card,.dl-web-card,.phone-glow,.dot,.shot-slide,.nav a{animation:none;transition:none}
-  .card:hover,.step:hover,.plan:hover,.dl-card:hover,.dl-web-card:hover,.nav a:hover{transform:none}
+  .card,.step,.plan,.dl-card,.phone-glow,.dot,.shot-slide,.nav a{animation:none;transition:none}
+  .card:hover,.step:hover,.plan:hover,.dl-card:hover,.nav a:hover{transform:none}
 }
 @supports not (scrollbar-gutter: stable){
   html{overflow-y:scroll}
@@ -367,13 +366,11 @@ html[data-theme=dark] .theme-t .ic-moon{display:block}
 .btn.disabled{opacity:.55;pointer-events:none}
 .btn-platforms{flex-wrap:wrap;padding:6px 16px 6px 8px;gap:10px}
 .plat-marks{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:5px 8px;flex-shrink:0;box-shadow:0 1px 3px rgba(15,23,42,.08)}
-.plat-marks .brand-svg{width:18px;height:18px;display:block}
+.plat-marks svg{width:18px;height:18px;display:block}
 .btn-ghost .plat-marks{border:1px solid var(--border);box-shadow:none}
 /* Koyu temada koyu marka logoları: SVG fill özniteliğini CSS ile ez; açık tema değişmez. */
 html[data-theme=dark] .btn-ghost .plat-marks{background:#fff}
-html[data-theme=dark] .dl-chip svg[fill="#000000"]{fill:#F1F5F9}
 html[data-theme=dark] .chip .brand-svg path[fill="#000000"]{fill:#F1F5F9}
-html[data-theme=dark] .dl-ic .brand-svg path[fill="#2B2B2B"],
 html[data-theme=dark] .int-logo-row .brand-svg path[fill="#2B2B2B"]{fill:#CBD5E1}
 html[data-theme=dark] .int-bridge-points .brand-svg circle[fill="#4B5562"]{fill:#94A3B8}
 
@@ -403,7 +400,8 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.035em;margi
 .dot{width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 8px #10B981;animation:pulseDot 2s infinite;flex-shrink:0}
 @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
 .trust{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--text-2)}
-.trust li{display:flex;align-items:center;gap:8px}
+.trust li{display:flex;align-items:center;gap:8px;text-wrap:balance}
+@media(max-width:350px){.trust{font-size:12.5px}}
 .trust .icon{color:#10B981;width:16px;height:16px;flex-shrink:0}
 @media(min-width:960px){
   .hero{padding:20px 0 28px}
@@ -687,43 +685,79 @@ a.ft-star-pill svg{width:12px;height:12px;fill:currentColor}
 .cur-note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
 
 /* İndirilenler & Etiketler (Badges) */
-.dl-grid{display:grid;gap:18px}
-@media(min-width:768px){.dl-grid{grid-template-columns:repeat(3,1fr)}}
-.dl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;
+.dl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dl-card{--dl-link:#2551c2;--dl-primary:#2855d3;
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px 16px 10px;
+  min-width:0;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow-wrap:anywhere;
   transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.dl-top{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:18px}
-.dl-ic{width:46px;height:46px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+html[data-theme=dark] .dl-card{--dl-link:#a7c3ff;--dl-primary:#305bd5}
+.dl-card.dl-you{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 12px 32px rgba(48,91,213,.14)}
+.dl-top,.dl-title{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dl-top{margin-bottom:15px}
+.dl-you-badge{display:none;align-items:center;gap:4px;color:var(--dl-link);font-size:12px;font-weight:700;line-height:1.35}
+.dl-you .dl-you-badge{display:flex}
+.dl-you-badge svg,.dl-meta svg,.dl-sums svg{width:15px;height:15px;flex:none}
+.dl-ic{width:44px;height:44px;border-radius:13px;background:#f0f4ff;flex:none;display:grid;place-items:center}
 .dl-ic svg{width:26px;height:26px}
-.dl-top h3{margin:0;font-size:18px;font-weight:800}
-.plat{color:var(--muted);font-size:13px;font-weight:500}
-.dl-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
-.dl-meta span,.dl-sums{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;
-  font-size:12px;font-weight:600;color:var(--text-2);box-shadow:0 1px 3px rgba(0,0,0,.02)}
-/* Parmak hedefi: sağlama rozeti tıklanabilir, bu yüzden yüksekliği 28px'e çekiliyor. */
-.dl-sums{display:inline-flex;align-items:center;padding:7px 11px;min-height:28px;text-decoration:none;
-  transition:border-color .2s ease,color .2s ease}
-.dl-sums:hover{border-color:var(--brand);color:var(--brand)}
-.dl-card .btn{width:100%}
-.dl-note{font-size:13px;color:var(--muted);margin-top:20px;text-align:center}
-/* Parmak hedefi: "diğer indirmeler" notundaki satır içi linkler 24px altında kalıyordu
-   (verify-site kalıcı denetimi ölçüyor). Dolgu dokunma alanını büyütür, negatif kenar
-   boşluğu görsel düzeni aynı bırakır. */
-.dl-note a{display:inline-block;padding:5px 3px;margin:-5px -3px}
-/* "Diğer indirmeler" düz metin değil; resmi logo taşlı chip satırı. */
-.dl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
-.dl-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:13px;font-weight:600;box-shadow:var(--shadow);text-decoration:none;
-  transition:border-color .2s ease,color .2s ease,transform .2s ease}
-.dl-chip:hover{border-color:var(--brand);color:var(--brand)}
-.dl-chip svg{flex:none}
-.dl-web-card{margin-top:22px;padding:26px 28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
-  box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
-  background:linear-gradient(135deg,var(--surface) 0%,color-mix(in srgb,var(--brand) 6%,var(--surface)) 100%);
-  transition:transform .2s ease,box-shadow .2s ease}
-.dl-web-info{flex:1;min-width:0}
-.dl-web-info h3{margin:0 0 6px;font-size:18px;font-weight:800}
-.dl-web-info p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+[data-platform=android] .dl-ic{background:#e2f8ee}
+[data-platform=linux] .dl-ic{background:#fff4d8}
+[data-platform=macos] .dl-ic{background:#edf0f5}
+[data-platform=ios] .dl-ic{color:#284ed0}
+.dl-title h3{margin:0;font-size:19px;line-height:1.35;letter-spacing:-.02em}
+.dl-title span{font-size:12px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--muted)}
+.plat{color:var(--text-2);font-size:13px;line-height:1.45;margin:5px 0 18px;min-height:2.9em}
+.dl-card .btn{width:100%;padding:10px 6px;min-height:44px;border-radius:12px;gap:6px;font-size:13px;
+  line-height:1.3;text-align:center;background:var(--dl-primary);box-shadow:0 4px 10px rgba(37,81,194,.14)}
+.dl-card .btn .icon{width:16px;height:16px;flex:none}
+.dl-meta,.dl-meta a,.dl-sums,.dl-arch strong,.dl-arch a{display:flex;align-items:center;justify-content:center;gap:5px}
+.dl-meta,.dl-sums{font-size:12px;font-weight:600;color:var(--muted)}
+.dl-meta{min-height:40px;margin-top:6px;gap:14px}
+.dl-meta a,.dl-sums,.dl-arch a{min-height:36px;color:var(--dl-link)}
+.dl-meta a:hover,.dl-linux a:hover{text-decoration:underline;text-underline-offset:3px}
+.dl-alt{padding-inline-end:12px;position:relative}
+.dl-alt::after{content:"";position:absolute;inset-inline-end:-1px;height:14px;border-inline-end:1px solid var(--border)}
+.dl-linux summary{list-style:none}
+.dl-linux summary::-webkit-details-marker{display:none}
+.dl-linux summary::before{content:"";width:7px;height:7px;margin:0 3px 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);order:1}
+.dl-linux[open] summary::before{transform:rotate(225deg);margin-block:4px 0}
+.dl-linux[open] + .dl-meta{display:none}
+.dl-grid:has(.dl-linux[open]){align-items:start}
+.dl-arch{margin-top:14px;font-size:12px;text-align:center}
+.dl-arch strong{gap:4px;line-height:1.4}
+.dl-arch strong svg{flex:none}
+.dl-arch div{display:flex;justify-content:space-evenly;gap:6px;flex-wrap:wrap;margin-top:4px}
+.dl-arch + .dl-arch{padding-top:14px;border-top:1px solid var(--border)}
+.dl-arch div a{font-weight:700;min-width:34px;min-height:40px}
+.dl-note{font-size:13px;color:var(--text-2);margin:22px auto 0;text-align:center;max-width:90ch;line-height:1.65}
+.faq-a .dl-ipa{visibility:hidden;color:#2452c6;font-weight:700;display:inline-flex;gap:6px;align-items:center;min-height:40px;margin:-12px 0 12px}
+.faq-item.open .dl-ipa{visibility:visible}
+html[data-theme=dark] .dl-ipa{color:#a7c3ff}
+.dl-ipa:hover{text-decoration:underline}
+.dl-ipa svg{width:16px;height:16px}
+@media(min-width:1000px){
+  .dl-card{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+  .dl-grid:has(.dl-linux[open]) .dl-card{display:flex}
+}
+@media(max-width:999px){
+  .dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl-card{padding:18px 20px 10px}
+  .dl-card:first-child{grid-column:1/-1}
+  .dl-top{margin-bottom:8px}
+  .plat{min-height:0;margin-bottom:14px}
+  .dl-card .btn{font-size:14px}
+  .dl-meta{gap:16px}
+}
+@media(max-width:599px){
+  .dl-grid{grid-template-columns:1fr}
+  .dl-card{position:relative;padding:18px 18px 8px}
+  .dl-top{position:absolute;inset-inline-start:18px;top:18px}
+  .dl-title,.plat{margin-inline-start:56px}
+  .dl-title h3{font-size:18px}
+  .dl-you .dl-you-badge{position:absolute;inset-inline-start:56px;top:0;width:max-content;max-width:calc(100vw - 160px)}
+  .dl-you .dl-title{padding-top:19px}
+  .dl-you .dl-ic{margin-top:8px}
+  .plat{margin-top:3px}
+}
 
 /* SSS */
 .faq-list{display:grid;gap:14px;max-width:800px;margin:0 auto}
@@ -811,11 +845,6 @@ html.nx-io .rv.rv-in{opacity:1;transform:translateY(0)}
 .hd{transition:box-shadow .28s ease}
 html.nx-scrolled .hd{box-shadow:0 10px 30px rgba(2,6,23,.22)}
 /* İndirme kartı: ziyaretçinin platformu ("Sizin için" rozetiyle) vurgulanır */
-.dl-card.dl-you{border-color:color-mix(in srgb,var(--brand) 55%,transparent);
-  box-shadow:0 14px 38px rgba(76,125,255,.22)}
-.dl-you-badge{position:absolute;top:16px;right:16px;background:var(--brand-grad);color:#fff;
-  font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:4px 11px;border-radius:999px;
-  box-shadow:0 4px 14px rgba(76,125,255,.35)}
 /* Telefon maketi: 3B giriş animasyonu + fare takibi (vanilla-tilt örüntüsü).
    Yalnızca transform: düzen kayması yok; reduced-motion'da hepsi kapalı. */
 .phone-wrapper{perspective:1100px}

@@ -37,7 +37,7 @@ export const hy = {
     "h1b": "Հանգիստ՝ ձեր վերահսկողության տակ։",
     "lead": "Լույսերը, օդորակիչը, վարագույրներն ու սենսորները մեկ հավելվածում։ Հրամանները տան ցանցով ուղիղ են գնում՝ արագ և առանց ինտերնետի։",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const hy = {
     "trust": [
       "Անվճար, անսահմանափակ թվով սարքեր",
       "Կառավարման համար ամպ պարտադիր չէ",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const hy = {
           "100% գաղտնի. ոչ հետևում, ոչ տվյալների հավաքագրում"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const hy = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian և Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const hy = {
         "Android 8.0+ · ստորագրված APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Պահանջվում է ստորագրություն",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Տարբերակ",
@@ -248,7 +264,7 @@ export const hy = {
       ],
       [
         "Պե՞տք է տեղադրել NEXUS-ը, թե՞ այն աշխատում է դիտարկիչում։",
-        "Պետք է տեղադրել՝ ծրագիր Windows-ի, macOS-ի և Linux-ի համար կամ հավելված Android-ի համար։ Դիտարկիչի տարբերակ չկա։"
+        "Պետք է տեղադրել՝ ծրագիր Windows-ի, macOS-ի և Linux-ի համար կամ հավելված Android / iOS-ի համար։ Դիտարկիչի տարբերակ չկա։"
       ],
       [
         "Ի՞նչ է ավելացնում NEXUS+ պլանը։",
@@ -276,7 +292,7 @@ export const hy = {
       ],
       [
         "iPhone տարբերակ կա՞։",
-        "Android հավելվածը ցույց է տալիս տան նույն սարքերը։ App Store-ում iPhone հավելված չկա։"
+        "Ներբեռնեք IPA ֆայլը։ Mac կամ Windows համակարգչում Sideloadly-ի միջոցով ստորագրեք այն ձեր Apple հաշվով և տեղադրեք iPhone-ում։"
       ],
       [
         "Հաշիվ պե՞տք է։",
@@ -329,7 +345,7 @@ export const hy = {
         {
           "icon": "wifi",
           "title": "Հեռախոս",
-          "desc": "Android հավելվածը ցույց է տալիս տան նույն սարքերը։ App Store-ում iPhone հավելված չկա։"
+          "desc": "Ներբեռնեք IPA ֆայլը։ Mac կամ Windows համակարգչում Sideloadly-ի միջոցով ստորագրեք այն ձեր Apple հաշվով և տեղադրեք iPhone-ում։"
         },
         {
           "icon": "lock",

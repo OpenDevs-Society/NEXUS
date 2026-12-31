@@ -37,7 +37,7 @@ export const gl = {
     "h1b": "Baixo o teu control, en silencio.",
     "lead": "Luces, clima, cortinas e sensores nunha soa app. As ordes van directas aos dispositivos pola rede da casa: rápido e sen internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const gl = {
     "trust": [
       "Gratis, dispositivos ilimitados",
       "Non necesita a nube para o control",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const gl = {
           "100 % privado: sen rastrexo, sen recollida de datos"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const gl = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian e Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const gl = {
         "Android 8.0+ · APK asinado",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Require sinatura",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versión",
@@ -248,7 +264,7 @@ export const gl = {
       ],
       [
         "Teño que instalar NEXUS ou funciona no navegador?",
-        "Hai que instalalo: un programa para Windows, macOS e Linux, ou unha app para Android. Non hai versión de navegador."
+        "Hai que instalalo: un programa para Windows, macOS e Linux, ou unha app para Android / iOS. Non hai versión de navegador."
       ],
       [
         "Que engade o plan NEXUS+?",
@@ -276,7 +292,7 @@ export const gl = {
       ],
       [
         "Hai versión para iPhone?",
-        "A app de Android amosa os mesmos dispositivos da casa. Non hai app para iPhone na App Store."
+        "Descarga o ficheiro IPA. Usa Sideloadly en Mac ou Windows para asinalo coa túa conta de Apple e instalalo no iPhone."
       ],
       [
         "Necesito unha conta?",
@@ -329,7 +345,7 @@ export const gl = {
         {
           "icon": "wifi",
           "title": "Móbil",
-          "desc": "A app de Android amosa os mesmos dispositivos da casa. Non hai app para iPhone na App Store."
+          "desc": "Descarga o ficheiro IPA. Usa Sideloadly en Mac ou Windows para asinalo coa túa conta de Apple e instalalo no iPhone."
         },
         {
           "icon": "lock",

@@ -34,6 +34,8 @@ Połącz się z siecią domową przez VPN. Zobacz [instrukcję dostępu zdalnego
 
 Skorzystaj z [instrukcji weryfikacji](../VERIFY-DOWNLOAD.md). W systemie Windows możesz też zainstalować NEXUS z Microsoft Store.
 
-## Czy jest wersja na iPhone’a?
+## Czy istnieje wersja na iPhone?
 
-Aplikacja mobilna jest dostępna na Androida. Nie ma wydania w App Store. Na komputerze Mac można [zbudować projekt iOS w Xcode](../IOS-BUILD.md).
+Pobierz plik IPA. W aplikacji Sideloadly na Macu lub w systemie Windows podpisz go za pomocą konta Apple i zainstaluj na iPhonie.
+
+[Pobierz IPA](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · [Instrukcja instalacji](../IOS-BUILD.md)

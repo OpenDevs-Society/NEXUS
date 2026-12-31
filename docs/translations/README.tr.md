@@ -6,7 +6,7 @@
 
 # NEXUS — yerel öncelikli akıllı ev
 
-Işıkları, prizleri, perdeleri ve klimayı **ev ağınız üzerinden tek ekrandan** yönetin. Windows, Linux, macOS veya Android uygulamasında ücretsiz hesabınızla oturum açın. Yerel kontrol ve Home Assistant bağlantısı ücretsizdir. Bazı cihazlarda köprü kullanmanız veya üreticinin uygulamasından yerel erişimi açmanız gerekir.
+Işıkları, prizleri, perdeleri ve klimayı **ev ağınız üzerinden tek ekrandan** yönetin. Windows, macOS, Linux, Android veya iOS uygulamasında ücretsiz hesabınızla oturum açın. Yerel kontrol ve Home Assistant bağlantısı ücretsizdir. Bazı cihazlarda köprü kullanmanız veya üreticinin uygulamasından yerel erişimi açmanız gerekir.
 
 ### Diğer diller
 
@@ -49,12 +49,15 @@ Masaüstü uygulamasında geniş ekran düzeni ve yan gezinme menüsü bulunur. 
 
 | Platform | Kurulum |
 | --- | --- |
-| Windows x64 + arm64 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9nkf7sww5rsn) · [imzasız kurulum dosyası](https://github.com/Enard52/nexus-releases/releases/latest) |
-| Linux x64 + ARM64 (Raspberry Pi) | Aynı sürümler sayfasında AppImage + deb + rpm (`NEXUS-linux*`, `NEXUS-linux-arm64*`) |
-| Android | Aynı sürümler sayfasında imzalı APK |
-| macOS | [İmzasız .dmg ve .zip](https://github.com/Enard52/nexus-releases/releases/latest) |
-| iOS | [Xcode ile derleme](../IOS-BUILD.md). İmzasız IPA dosyasını kendi hesabınızla imzalamanız gerekir. Anlık bildirim desteklenmez. |
+| Windows 10/11 | [Microsoft Store (x64)](https://apps.microsoft.com/detail/9NKF7SWW5RSN) · [EXE (x64 + ARM64)](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe) |
+| macOS (Intel + Apple Silicon) | [DMG](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg) · [ZIP](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.zip) |
+| Linux x64 | [AppImage](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.AppImage) · [DEB](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb) · [RPM](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.rpm) |
+| Linux ARM64 (Raspberry Pi) | [AppImage](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.AppImage) · [DEB](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.deb) · [RPM](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux-arm64.rpm) |
+| Android 8.0+ | [APK](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk) |
+| iOS | [IPA indir](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · Kurulum için IPA dosyasını imzalayın. [Kurulum rehberi](../IOS-BUILD.md) |
 | Web | [nexus-smarthome.pages.dev](https://nexus-smarthome.pages.dev) — tanıtım sitesi, hesap, indirme ve faturalandırma |
+
+Windows ve macOS dosyaları imzasızdır. [SHA-256](https://github.com/Enard52/nexus-releases/releases/latest)
 
 ## Mimari (tek kaynak, üç kabuk)
 

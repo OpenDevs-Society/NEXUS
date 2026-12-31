@@ -37,7 +37,7 @@ export const et = {
     "h1b": "Vaikselt sinu kontrolli all.",
     "lead": "Valgustid, kliima, kardinad ja andurid ühes rakenduses. Käsud lähevad koduvõrgu kaudu otse seadmetesse: kiiresti ja internetita.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const et = {
     "trust": [
       "Tasuta, piiramatu arv seadmeid",
       "Juhtimiseks pole pilve vaja",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const et = {
           "100% privaatne: ei mingit jälgimist ega andmekogumist"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const et = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian ja Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const et = {
         "Android 8.0+ · allkirjastatud APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Vajab allkirjastamist",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versioon",
@@ -248,7 +264,7 @@ export const et = {
       ],
       [
         "Kas pean NEXUS-i paigaldama või töötab see brauseris?",
-        "See tuleb paigaldada: programm Windowsile, macOS-ile ja Linuxile või rakendus Androidile. Brauseriversiooni pole."
+        "Paigalda rakendus Windowsi, macOS-i, Linuxi, Androidi või iOS-i seadmesse. Seadmeid juhid rakenduses."
       ],
       [
         "Mida NEXUS+ plaan lisab?",
@@ -276,7 +292,7 @@ export const et = {
       ],
       [
         "Kas on olemas iPhone'i versioon?",
-        "Androidi rakendus näitab samu kodu seadmeid. App Store’is iPhone’i rakendust pole."
+        "Laadi IPA-fail alla. Allkirjasta see Macis või Windowsis Sideloadly abil oma Apple’i kontoga ja paigalda iPhone’i."
       ],
       [
         "Kas mul on kontot vaja?",
@@ -329,7 +345,7 @@ export const et = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Androidi rakendus näitab samu kodu seadmeid. App Store’is iPhone’i rakendust pole."
+          "desc": "Laadi IPA-fail alla. Allkirjasta see Macis või Windowsis Sideloadly abil oma Apple’i kontoga ja paigalda iPhone’i."
         },
         {
           "icon": "lock",

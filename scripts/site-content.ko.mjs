@@ -37,7 +37,7 @@ export const ko = {
     "h1b": "조용히, 당신의 손안에.",
     "lead": "조명, 냉난방, 커튼, 센서를 앱 하나에서. 명령이 집 네트워크로 기기에 바로 전달되어 빠르고, 인터넷이 필요 없습니다.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ko = {
     "trust": [
       "무료, 기기 수 무제한",
       "제어에 클라우드가 필요 없음",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ko = {
           "100% 프라이버시: 추적 없음, 데이터 수집 없음"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ko = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian 및 Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ko = {
         "Android 8.0+ · 서명된 APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "서명 필요",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "버전",
@@ -248,7 +264,7 @@ export const ko = {
       ],
       [
         "NEXUS를 설치해야 하나요, 아니면 브라우저에서 실행되나요?",
-        "설치가 필요합니다. Windows, macOS, Linux용 프로그램이나 Android 앱을 사용합니다. 브라우저 버전은 없습니다."
+        "설치가 필요합니다. Windows, macOS, Linux용 프로그램이나 Android / iOS 앱을 사용합니다. 브라우저 버전은 없습니다."
       ],
       [
         "NEXUS+ 요금제는 무엇을 더해 주나요?",
@@ -276,7 +292,7 @@ export const ko = {
       ],
       [
         "iPhone 버전이 있나요?",
-        "Android 앱은 집의 같은 기기를 보여줍니다. App Store에는 iPhone 앱이 없습니다."
+        "IPA 파일을 다운로드하세요. Mac 또는 Windows에서 Sideloadly를 사용해 Apple 계정으로 서명한 후 iPhone에 설치하세요."
       ],
       [
         "계정이 필요한가요?",
@@ -329,7 +345,7 @@ export const ko = {
         {
           "icon": "wifi",
           "title": "휴대폰",
-          "desc": "Android 앱은 집의 같은 기기를 보여줍니다. App Store에는 iPhone 앱이 없습니다."
+          "desc": "IPA 파일을 다운로드하세요. Mac 또는 Windows에서 Sideloadly를 사용해 Apple 계정으로 서명한 후 iPhone에 설치하세요."
         },
         {
           "icon": "lock",

@@ -37,7 +37,7 @@ export const th = {
     "h1b": "อยู่ภายใต้การควบคุมของคุณอย่างเงียบ ๆ",
     "lead": "ไฟ แอร์ ม่าน และเซนเซอร์ในแอปเดียว คำสั่งส่งตรงถึงอุปกรณ์ผ่านเครือข่ายในบ้าน รวดเร็วและไม่ต้องใช้อินเทอร์เน็ต",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const th = {
     "trust": [
       "อุปกรณ์ไม่จำกัด ฟรี",
       "ไม่ต้องใช้คลาวด์ในการควบคุม",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const th = {
           "ความเป็นส่วนตัว 100%: ไม่มีการติดตาม, ไม่มีการเก็บข้อมูล"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const th = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "ลินุกซ์",
-        "Debian และ Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const th = {
         "Android 8.0+ · APK ที่ลงนามแล้ว",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "ต้องลงนามก่อนติดตั้ง",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "เวอร์ชัน",
@@ -248,7 +264,7 @@ export const th = {
       ],
       [
         "ฉันจำเป็นต้องติดตั้ง NEXUS หรือมันรันในเบราว์เซอร์ได้?",
-        "ต้องติดตั้ง มีโปรแกรมสำหรับ Windows, macOS และ Linux หรือแอปสำหรับ Android ไม่มีรุ่นบนเบราว์เซอร์"
+        "ต้องติดตั้ง มีโปรแกรมสำหรับ Windows, macOS และ Linux หรือแอปสำหรับ Android / iOS ไม่มีรุ่นบนเบราว์เซอร์"
       ],
       [
         "แผน NEXUS+ เพิ่มอะไรให้บ้าง?",
@@ -276,7 +292,7 @@ export const th = {
       ],
       [
         "มีรุ่นสำหรับ iPhone หรือไม่?",
-        "แอป Android แสดงอุปกรณ์ชุดเดียวกันในบ้าน ไม่มีแอป iPhone ใน App Store"
+        "ดาวน์โหลดไฟล์ IPA แล้วใช้ Sideloadly บน Mac หรือ Windows เพื่อลงนามด้วยบัญชี Apple ของคุณและติดตั้งบน iPhone"
       ],
       [
         "ฉันจำเป็นต้องมีบัญชีหรือไม่?",
@@ -329,7 +345,7 @@ export const th = {
         {
           "icon": "wifi",
           "title": "โทรศัพท์",
-          "desc": "แอป Android แสดงอุปกรณ์ชุดเดียวกันในบ้าน ไม่มีแอป iPhone ใน App Store"
+          "desc": "ดาวน์โหลดไฟล์ IPA แล้วใช้ Sideloadly บน Mac หรือ Windows เพื่อลงนามด้วยบัญชี Apple ของคุณและติดตั้งบน iPhone"
         },
         {
           "icon": "lock",

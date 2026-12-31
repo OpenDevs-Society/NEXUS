@@ -46,7 +46,7 @@ export const te = {
     "trust": [
       "ఫ్రీ, పరిమితులేని డివైసులు",
       "కంట్రోల్ కోసం క్లౌడ్ రిక్వైర్ కాదు",
-      "విండోస్ · లినక్స్ · ఆండ్రాయిడ్"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const te = {
           "100% ప్రైవేట్: ట్రాకింగ్ లేదు, డేటా సేకరణ లేదు"
         ],
         "cta": {
-          "label": "విండోస్ · లినక్స్ · ఆండ్రాయిడ్",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const te = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "లినక్స్",
-        "డెబియాన్ మరియు ఉబుంతు · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const te = {
         "ఆండ్రాయిడ్ 8.0+ · సైన్ చేసిన APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "సంతకం అవసరం",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "సంస్కరణ",
@@ -248,7 +264,7 @@ export const te = {
       ],
       [
         "నేను NEXUS ను ఇన్‌స్టాల్ చేయాలా, లేక అది బ్రౌజర్‌లో నడుస్తుందా?",
-        "ఇన్‌స్టాల్ చేయాలి: Windows, macOS, Linux కు ప్రోగ్రామ్ లేదా Android యాప్. బ్రౌజర్ వెర్షన్ లేదు."
+        "ఇన్‌స్టాల్ చేయాలి: Windows, macOS, Linux కు ప్రోగ్రామ్ లేదా Android / iOS యాప్. బ్రౌజర్ వెర్షన్ లేదు."
       ],
       [
         "NEXUS+ పథకం ఏమి కలుపుతుంది?",
@@ -276,7 +292,7 @@ export const te = {
       ],
       [
         "ఒక ఐఫోన్ వెర్షన్ ఉందా?",
-        "Android యాప్ ఇంటిలోని అవే పరికరాలను చూపుతుంది. App Store లో iPhone యాప్ లేదు."
+        "IPA ఫైల్‌ను డౌన్‌లోడ్ చేయండి. Mac లేదా Windowsలో Sideloadly ద్వారా మీ Apple ఖాతాతో సంతకం చేసి iPhoneలో ఇన్‌స్టాల్ చేయండి."
       ],
       [
         "నాకు ఖాతా అవసరమా?",
@@ -329,7 +345,7 @@ export const te = {
         {
           "icon": "wifi",
           "title": "ఫోన్",
-          "desc": "Android యాప్ ఇంటిలోని అవే పరికరాలను చూపుతుంది. App Store లో iPhone యాప్ లేదు."
+          "desc": "IPA ఫైల్‌ను డౌన్‌లోడ్ చేయండి. Mac లేదా Windowsలో Sideloadly ద్వారా మీ Apple ఖాతాతో సంతకం చేసి iPhoneలో ఇన్‌స్టాల్ చేయండి."
         },
         {
           "icon": "lock",

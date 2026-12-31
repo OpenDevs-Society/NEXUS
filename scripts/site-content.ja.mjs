@@ -37,7 +37,7 @@ export const ja = {
     "h1b": "静かにあなたの制御下に。",
     "lead": "照明、エアコン、カーテン、センサーを1つのアプリに。命令は自宅のネットワークで機器に直接届くので、速く、インターネットも不要です。",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ja = {
     "trust": [
       "無料で無制限のデバイス対応",
       "制御にクラウドは不要",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ja = {
           "100% プライベート：追跡なし、データ収集なし"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ja = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian および Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ja = {
         "Android 8.0以降 · サイン済みAPK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "署名が必要です",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "バージョン",
@@ -248,7 +264,7 @@ export const ja = {
       ],
       [
         "NEXUSをインストールする必要がありますか、それともブラウザで動作しますか？",
-        "インストールが必要です。Windows・macOS・Linux版のソフトか、Android版のアプリを使います。ブラウザー版はありません。"
+        "インストールが必要です。Windows・macOS・Linux版のソフトか、Android / iOS版のアプリを使います。ブラウザー版はありません。"
       ],
       [
         "NEXUS+プランは何を追加していますか?",
@@ -276,7 +292,7 @@ export const ja = {
       ],
       [
         "iPhone版はありますか？",
-        "Androidアプリでも自宅の同じ機器が表示されます。App StoreにiPhone用アプリはありません。"
+        "IPA ファイルをダウンロードし、Mac または Windows の Sideloadly で Apple Account を使って署名してから、iPhone にインストールします。"
       ],
       [
         "アカウントは必要ですか？",
@@ -329,7 +345,7 @@ export const ja = {
         {
           "icon": "wifi",
           "title": "電話",
-          "desc": "Androidアプリでも自宅の同じ機器が表示されます。App StoreにiPhone用アプリはありません。"
+          "desc": "IPA ファイルをダウンロードし、Mac または Windows の Sideloadly で Apple Account を使って署名してから、iPhone にインストールします。"
         },
         {
           "icon": "lock",

@@ -8,7 +8,7 @@ Oturumun açıkken aynı ağdaki uyumlu cihazları kontrol edebilir, yerel sahne
 
 ## NEXUS’u hangi cihazlara kurabilirim?
 
-Windows, macOS, Linux ve Android için İndir bölümünden uygun paketi seç. Cihazlarını kurduğun uygulamadan yönetebilir, web sitesinden hesabına ve aboneliğine ulaşabilirsin.
+İndir bölümünde Windows, macOS, Linux, Android ve iOS paketlerini bulabilirsin. Cihazlarını uygulamadan, hesabını ve aboneliğini web sitesinden yönetebilirsin.
 
 ## Ücretsiz plan ile NEXUS+ arasındaki fark nedir?
 
@@ -42,11 +42,11 @@ Telefonunu veya bilgisayarını VPN ile ev ağına bağla. Bağlantı kurulduğu
 
 [Uzaktan erişim rehberi](../REMOTE-ACCESS.md)
 
-## iPhone’a yükleyebilir miyim?
+## NEXUS’u iPhone’uma nasıl yüklerim?
 
-NEXUS’un mobil uygulaması Android için indirilebilir. iPhone için App Store sürümü bulunmuyor. Geliştiriciler iOS projesini Mac üzerinde Xcode ile derleyebilir.
+IPA dosyasını indir. Mac veya Windows bilgisayarında Sideloadly’yi aç. Dosyayı Apple hesabınla imzalayıp iPhone’una yükle.
 
-[iOS derleme rehberi](../IOS-BUILD.md)
+[IPA indir](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · [Kurulum rehberi](../IOS-BUILD.md)
 
 ## Neden hesap gerekiyor?
 

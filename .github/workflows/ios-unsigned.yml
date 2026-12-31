@@ -1,6 +1,6 @@
 name: iOS imzasız IPA
 
-# Elle çalıştırılır (Actions → Run workflow). Apple Developer hesabı GEREKTİRMEZ:
+# Sürüm etiketiyle veya elle çalıştırılır. Apple Developer hesabı GEREKTİRMEZ:
 # imzasız bir .ipa üretir. Kullanıcı bunu kendi ücretsiz Apple ID'siyle AltStore / Sideloadly
 # ile yükler (7 günde bir yeniden imzalanır). Ürün özelliği olarak push bildirimi bu yolla
 # çalışmaz (APNs ücretli hesap ister); diğer her şey çalışır.
@@ -8,6 +8,8 @@ name: iOS imzasız IPA
 # çıkarsa sürüm notunda dürüstçe belirtilir.
 # "tag" verilirse IPA, nexus-releases deposundaki o sürüme eklenir (RELEASES_TOKEN gerekir).
 on:
+  push:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
@@ -25,7 +27,8 @@ permissions:
 
 jobs:
   ios:
-    runs-on: ${{ inputs.runner }}
+    if: github.repository == 'OpenDevs-Society/NEXUS'
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     steps:
       # Etiket verildiyse sürümdeki kod derlenir; diğer platformlarla aynı kaynaktan çıkar.
       - uses: actions/checkout@v7
@@ -74,10 +77,17 @@ jobs:
           shasum -a 256 NEXUS-ios-unsigned.ipa | tee SHA256SUMS-iOS.txt
 
       - name: Sürüme ekle
-        if: inputs.tag != ''
+        if: github.event_name == 'push' || inputs.tag != ''
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-        run: gh release upload "${{ inputs.tag }}" NEXUS-ios-unsigned.ipa SHA256SUMS-iOS.txt --clobber --repo Enard52/nexus-releases
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for attempt in {1..10}; do
+            gh release view "$TAG" --repo Enard52/nexus-releases >/dev/null && break
+            sleep 15
+          done
+          gh release upload "$TAG" NEXUS-ios-unsigned.ipa SHA256SUMS-iOS.txt --clobber --repo Enard52/nexus-releases
 
       - uses: actions/upload-artifact@v7
         continue-on-error: true

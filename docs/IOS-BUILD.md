@@ -1,13 +1,8 @@
-# Building NEXUS for your own iPhone (free Apple ID)
+# NEXUS for iPhone
 
-NEXUS does not use a paid Apple Developer account and will not be on the App Store. The Capacitor iOS shell lives in
-`ios/`, so anyone with a Mac can build it for their own iPhone with a free Apple ID.
+[Download the latest IPA](https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa) · [SHA-256](https://github.com/Enard52/nexus-releases/releases/latest/download/SHA256SUMS-iOS.txt)
 
-## Easiest: the unsigned IPA
-
-When a release has `NEXUS-ios-unsigned.ipa` attached (built by the manual `ios-unsigned.yml` workflow), install it with
-[AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) using your free Apple ID. The tool signs it for
-your device. This path has not been verified on a real iPhone yet; please report what you see.
+The IPA is unsigned. Use [Sideloadly](https://sideloadly.io/) on Windows or macOS to sign it with your Apple Account and install it on your iPhone. The app is distributed outside the App Store. Installation on a physical iPhone has not yet been verified.
 
 ## Build it yourself
 

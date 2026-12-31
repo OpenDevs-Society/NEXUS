@@ -37,7 +37,7 @@ export const ca = {
     "h1b": "Sota el teu control, en silenci.",
     "lead": "Llums, clima, cortines i sensors en una sola app. Les ordres van directes als dispositius per la xarxa de casa: ràpid i sense internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ca = {
     "trust": [
       "Gratuït, dispositius il·limitats",
       "Cap núvol necessari per al control",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ca = {
           "100% privat: sense seguiment ni recollida de dades"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ca = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian i Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ca = {
         "Android 8.0+ · APK signat",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Cal signar el fitxer",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versió",
@@ -248,7 +264,7 @@ export const ca = {
       ],
       [
         "Cal instal·lar NEXUS o funciona al navegador?",
-        "Cal instal·lar-lo: un programa per a Windows, macOS i Linux, o una app per a Android. No hi ha versió de navegador."
+        "Cal instal·lar-lo: un programa per a Windows, macOS i Linux, o una app per a Android / iOS. No hi ha versió de navegador."
       ],
       [
         "Què afegeix el pla NEXUS+?",
@@ -276,7 +292,7 @@ export const ca = {
       ],
       [
         "Hi ha una versió per a iPhone?",
-        "L’app d’Android mostra els mateixos dispositius de casa. No hi ha app per a iPhone a l’App Store."
+        "Baixa el fitxer IPA. Fes servir Sideloadly al Mac o al Windows per signar-lo amb el compte d’Apple i instal·lar-lo a l’iPhone."
       ],
       [
         "Necessito un compte?",
@@ -329,7 +345,7 @@ export const ca = {
         {
           "icon": "wifi",
           "title": "Mòbil",
-          "desc": "L’app d’Android mostra els mateixos dispositius de casa. No hi ha app per a iPhone a l’App Store."
+          "desc": "Baixa el fitxer IPA. Fes servir Sideloadly al Mac o al Windows per signar-lo amb el compte d’Apple i instal·lar-lo a l’iPhone."
         },
         {
           "icon": "lock",

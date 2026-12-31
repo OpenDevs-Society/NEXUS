@@ -37,7 +37,7 @@ export const ta = {
     "h1b": "அமைதியாக உங்கள் கட்டுப்பாட்டில்.",
     "lead": "விளக்குகள், குளிர்சாதனம், திரைச்சீலைகள், உணரிகள் ஒரே செயலியில். கட்டளைகள் வீட்டு நெட்வொர்க் வழியாக நேரடியாகச் செல்லும்: வேகம், இணையம் தேவையில்லை.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ta = {
     "trust": [
       "இலவசம், வரம்பற்ற சாதனங்கள்",
       "கட்டுப்பாட்டிற்கு கிளவுட் தேவையில்லை",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ta = {
           "100% தனிப்பட்டது: கண்காணிப்பு இல்லை, தரவு சேகரிப்பு இல்லை"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ta = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian மற்றும் Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ta = {
         "Android 8.0+ · கையொப்பமிட்ட APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "கையொப்பம் தேவை",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "பதிப்பு",
@@ -248,7 +264,7 @@ export const ta = {
       ],
       [
         "NEXUS-ஐ நிறுவ வேண்டுமா, அல்லது உலாவியில் இயங்குமா?",
-        "நிறுவ வேண்டும்: Windows, macOS, Linux-க்கு நிரல் அல்லது Android செயலி. உலாவிப் பதிப்பு இல்லை."
+        "நிறுவ வேண்டும்: Windows, macOS, Linux-க்கு நிரல் அல்லது Android / iOS செயலி. உலாவிப் பதிப்பு இல்லை."
       ],
       [
         "NEXUS+ திட்டம் என்ன சேர்க்கிறது?",
@@ -276,7 +292,7 @@ export const ta = {
       ],
       [
         "iPhone பதிப்பு உள்ளதா?",
-        "Android செயலி வீட்டின் அதே சாதனங்களைக் காட்டும். App Store-இல் iPhone செயலி இல்லை."
+        "IPA கோப்பைப் பதிவிறக்கவும். Mac அல்லது Windows இல் Sideloadly மூலம் உங்கள் Apple கணக்கைப் பயன்படுத்திக் கையொப்பமிட்டு iPhone இல் நிறுவவும்."
       ],
       [
         "எனக்குக் கணக்கு தேவையா?",
@@ -329,7 +345,7 @@ export const ta = {
         {
           "icon": "wifi",
           "title": "தொலைபேசி",
-          "desc": "Android செயலி வீட்டின் அதே சாதனங்களைக் காட்டும். App Store-இல் iPhone செயலி இல்லை."
+          "desc": "IPA கோப்பைப் பதிவிறக்கவும். Mac அல்லது Windows இல் Sideloadly மூலம் உங்கள் Apple கணக்கைப் பயன்படுத்திக் கையொப்பமிட்டு iPhone இல் நிறுவவும்."
         },
         {
           "icon": "lock",

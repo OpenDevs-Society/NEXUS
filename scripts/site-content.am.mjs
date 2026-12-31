@@ -37,7 +37,7 @@ export const am = {
     "h1b": "በጸጥታ በእጅዎ።",
     "lead": "መብራቶች፣ አየር ማቀዝቀዣ፣ መጋረጃዎችና ዳሳሾች በአንድ መተግበሪያ። ትዕዛዞች በቤት አውታረ መረብ በቀጥታ ይሄዳሉ፦ ፈጣን፣ ያለ ኢንተርኔት።",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const am = {
     "trust": [
       "ነፃ፣ ያልተገደበ መሣሪያዎች",
       "ለቁጥጥር ደመና አያስፈልግም",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const am = {
           "100% ግላዊ፦ ክትትል የለም፣ የውሂብ ማሰባሰብ የለም"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const am = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian እና Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const am = {
         "Android 8.0+ · የተፈረመ APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "ፊርማ ያስፈልጋል",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "ስሪት",
@@ -248,7 +264,7 @@ export const am = {
       ],
       [
         "NEXUSን መጫን አለብኝ ወይስ በአሳሽ ውስጥ ይሠራል?",
-        "መጫን ያስፈልጋል፦ ለ Windows፣ macOS እና Linux ፕሮግራም ወይም ለ Android መተግበሪያ። የአሳሽ ስሪት የለም።"
+        "መጫን ያስፈልጋል፦ ለ Windows፣ macOS እና Linux ፕሮግራም ወይም ለ Android / iOS መተግበሪያ። የአሳሽ ስሪት የለም።"
       ],
       [
         "የNEXUS+ እቅድ ምን ይጨምራል?",
@@ -276,7 +292,7 @@ export const am = {
       ],
       [
         "የiPhone ስሪት አለ?",
-        "የ Android መተግበሪያ የቤትዎን ተመሳሳይ መሣሪያዎች ያሳያል። በ App Store የ iPhone መተግበሪያ የለም።"
+        "የIPA ፋይሉን ያውርዱ። በMac ወይም Windows ላይ Sideloadly በመጠቀም በApple መለያዎ ይፈርሙና በiPhone ላይ ይጫኑ።"
       ],
       [
         "መለያ ያስፈልገኛል?",
@@ -329,7 +345,7 @@ export const am = {
         {
           "icon": "wifi",
           "title": "ስልክ",
-          "desc": "የ Android መተግበሪያ የቤትዎን ተመሳሳይ መሣሪያዎች ያሳያል። በ App Store የ iPhone መተግበሪያ የለም።"
+          "desc": "የIPA ፋይሉን ያውርዱ። በMac ወይም Windows ላይ Sideloadly በመጠቀም በApple መለያዎ ይፈርሙና በiPhone ላይ ይጫኑ።"
         },
         {
           "icon": "lock",

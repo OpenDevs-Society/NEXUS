@@ -127,9 +127,21 @@ function applyVersion(next) {
   const MIRROR_FILES = [
     "NEXUS-Setup.exe",
     "SHA256SUMS-Windows.txt",
+    "NEXUS-mac.dmg",
+    "NEXUS-mac.zip",
+    "SHA256SUMS-macOS.txt",
     "NEXUS-linux.deb",
+    "NEXUS-linux.rpm",
     "NEXUS-linux.AppImage",
     "SHA256SUMS-Linux.txt",
+    "NEXUS-linux-arm64.deb",
+    "NEXUS-linux-arm64.rpm",
+    "NEXUS-linux-arm64.AppImage",
+    "SHA256SUMS-Linux-arm64.txt",
+    "NEXUS-Android.apk",
+    "NEXUS-Android.apk.sha256.txt",
+    "NEXUS-ios-unsigned.ipa",
+    "SHA256SUMS-iOS.txt",
   ];
   const BASE = "https://github.com/Enard52/nexus-releases/releases/download/";
   const mirror = {

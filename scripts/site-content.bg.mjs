@@ -37,7 +37,7 @@ export const bg = {
     "h1b": "Тихо под ваш контрол.",
     "lead": "Лампи, климатик, завеси и сензори в едно приложение. Командите отиват директно до устройствата по домашната мрежа: бързо и без интернет.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const bg = {
     "trust": [
       "Безплатни, неограничени устройства",
       "Не е необходим облак за управление",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const bg = {
           "100% поверително: без проследяване, без събиране на данни"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const bg = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian и Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const bg = {
         "Android 8.0+ · подписан APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Изисква подпис",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Версия",
@@ -248,7 +264,7 @@ export const bg = {
       ],
       [
         "Трябва ли да инсталирам NEXUS, или тя работи в браузъра?",
-        "Трябва да се инсталира: програма за Windows, macOS и Linux или приложение за Android. Няма версия за браузър."
+        "Трябва да се инсталира: програма за Windows, macOS и Linux или приложение за Android / iOS. Няма версия за браузър."
       ],
       [
         "Какво добавя планът NEXUS+?",
@@ -276,7 +292,7 @@ export const bg = {
       ],
       [
         "Има ли версия за iPhone?",
-        "Приложението за Android показва същите устройства у дома. Няма приложение за iPhone в App Store."
+        "Изтеглете IPA файла. В Sideloadly на Mac или Windows го подпишете с вашия Apple акаунт и го инсталирайте на iPhone."
       ],
       [
         "Имам ли нужда от акаунт?",
@@ -329,7 +345,7 @@ export const bg = {
         {
           "icon": "wifi",
           "title": "Телефон",
-          "desc": "Приложението за Android показва същите устройства у дома. Няма приложение за iPhone в App Store."
+          "desc": "Изтеглете IPA файла. В Sideloadly на Mac или Windows го подпишете с вашия Apple акаунт и го инсталирайте на iPhone."
         },
         {
           "icon": "lock",

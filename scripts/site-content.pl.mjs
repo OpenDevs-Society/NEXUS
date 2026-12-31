@@ -37,7 +37,7 @@ export const pl = {
     "h1b": "Cicho pod Twoją kontrolą.",
     "lead": "Światła, klimat, zasłony i czujniki w jednej aplikacji. Polecenia idą prosto do urządzeń przez sieć domową: szybko i bez internetu.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const pl = {
     "trust": [
       "Bezpłatne, nieograniczone urządzenia",
       "Do kontroli nie jest potrzebna chmura",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const pl = {
           "100% prywatne: brak śledzenia, brak zbierania danych"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const pl = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian i Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const pl = {
         "Android 8.0+ · podpisany APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Wymaga podpisu",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Wersja",
@@ -248,7 +264,7 @@ export const pl = {
       ],
       [
         "Czy muszę instalować NEXUS, czy działa on w przeglądarce?",
-        "Trzeba zainstalować: program na Windows, macOS i Linux albo aplikację na Androida. Wersji w przeglądarce nie ma."
+        "Zainstaluj NEXUS na komputerze z systemem Windows, macOS lub Linux albo na telefonie z Androidem lub iOS. Urządzeniami sterujesz w aplikacji."
       ],
       [
         "Co dodaje plan NEXUS+?",
@@ -276,7 +292,7 @@ export const pl = {
       ],
       [
         "Czy istnieje wersja na iPhone?",
-        "Aplikacja na Androida pokazuje te same urządzenia w domu. Nie ma aplikacji na iPhone w App Store."
+        "Pobierz plik IPA. W aplikacji Sideloadly na Macu lub w systemie Windows podpisz go za pomocą konta Apple i zainstaluj na iPhonie."
       ],
       [
         "Czy potrzebuję konta?",
@@ -329,7 +345,7 @@ export const pl = {
         {
           "icon": "wifi",
           "title": "Telefon",
-          "desc": "Aplikacja na Androida pokazuje te same urządzenia w domu. Nie ma aplikacji na iPhone w App Store."
+          "desc": "Pobierz plik IPA. W aplikacji Sideloadly na Macu lub w systemie Windows podpisz go za pomocą konta Apple i zainstaluj na iPhonie."
         },
         {
           "icon": "lock",

@@ -37,7 +37,7 @@ export const he = {
     "h1b": "בשליטתכם, בשקט.",
     "lead": "תאורה, אקלים, וילונות וחיישנים באפליקציה אחת. הפקודות מגיעות למכשירים ישירות דרך הרשת הביתית: מהר ובלי אינטרנט.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const he = {
     "trust": [
       "חינם, מכשירים ללא הגבלה",
       "אין צורך בענן לשליטה",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const he = {
           "פרטי ב-100%: בלי מעקב, בלי איסוף נתונים"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const he = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian ו-Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const he = {
         "Android 8.0+ · APK חתום",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "נדרשת חתימה",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "גרסה",
@@ -248,7 +264,7 @@ export const he = {
       ],
       [
         "האם צריך להתקין את NEXUS, או שהוא פועל בדפדפן?",
-        "צריך להתקין: תוכנה ל-Windows, macOS ו-Linux או אפליקציה ל-Android. אין גרסת דפדפן."
+        "צריך להתקין: תוכנה ל-Windows, macOS ו-Linux או אפליקציה ל-Android / iOS. אין גרסת דפדפן."
       ],
       [
         "מה מוסיף מסלול NEXUS+?",
@@ -276,7 +292,7 @@ export const he = {
       ],
       [
         "האם יש גרסה ל-iPhone?",
-        "אפליקציית Android מציגה את אותם מכשירים בבית. אין אפליקציית iPhone ב-App Store."
+        "מורידים את קובץ ה־IPA. בעזרת Sideloadly ב־Mac או ב־Windows חותמים עליו עם חשבון Apple ומתקינים ב־iPhone."
       ],
       [
         "האם צריך חשבון?",
@@ -329,7 +345,7 @@ export const he = {
         {
           "icon": "wifi",
           "title": "טלפון",
-          "desc": "אפליקציית Android מציגה את אותם מכשירים בבית. אין אפליקציית iPhone ב-App Store."
+          "desc": "מורידים את קובץ ה־IPA. בעזרת Sideloadly ב־Mac או ב־Windows חותמים עליו עם חשבון Apple ומתקינים ב־iPhone."
         },
         {
           "icon": "lock",

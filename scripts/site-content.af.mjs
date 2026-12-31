@@ -37,7 +37,7 @@ export const af = {
     "h1b": "Stilweg onder jou beheer.",
     "lead": "Ligte, klimaat, gordyne en sensors in een app. Opdragte gaan regstreeks na die toestelle oor die huisnetwerk: vinnig en sonder internet.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const af = {
     "trust": [
       "Gratis, onbeperkte toestelle",
       "Geen wolk nodig vir beheer nie",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const af = {
           "100% privaat: geen opsporing, geen data-insameling nie"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const af = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian en Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const af = {
         "Android 8.0+ · onderteken APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Ondertekening nodig",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Weergawe",
@@ -248,7 +264,7 @@ export const af = {
       ],
       [
         "Moet ek NEXUS installeer, of loop dit in die blaaier?",
-        "Jy moet dit installeer: ’n program vir Windows, macOS en Linux, of ’n app vir Android. Daar is geen blaaierweergawe nie."
+        "Jy moet dit installeer: ’n program vir Windows, macOS en Linux, of ’n app vir Android / iOS. Daar is geen blaaierweergawe nie."
       ],
       [
         "Wat voeg die NEXUS+-plan by?",
@@ -276,7 +292,7 @@ export const af = {
       ],
       [
         "Is daar 'n iPhone-weergawe?",
-        "Die Android-app wys dieselfde toestelle in jou huis. Daar is geen iPhone-app in die App Store nie."
+        "Laai die IPA-lêer af. Gebruik Sideloadly op Mac of Windows om dit met jou Apple-rekening te onderteken en op jou iPhone te installeer."
       ],
       [
         "Het ek 'n rekening nodig?",
@@ -329,7 +345,7 @@ export const af = {
         {
           "icon": "wifi",
           "title": "Foon",
-          "desc": "Die Android-app wys dieselfde toestelle in jou huis. Daar is geen iPhone-app in die App Store nie."
+          "desc": "Laai die IPA-lêer af. Gebruik Sideloadly op Mac of Windows om dit met jou Apple-rekening te onderteken en op jou iPhone te installeer."
         },
         {
           "icon": "lock",

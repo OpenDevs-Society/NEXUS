@@ -46,7 +46,7 @@ export const mr = {
     "trust": [
       "मुफ्त, अनंत उपकरणे",
       "नियंत्रणासाठी कोणतीही क्लाउड आवश्यकता नाही",
-      "विंडोज · लिनक्स · अँड्रॉइड"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const mr = {
           "१००% खाजगी: कोणतीही ट्रॅकिंग नाही, कोणतेही डेटा संकलन नाही"
         ],
         "cta": {
-          "label": "विंडोज · लिनक्स · अँड्रॉइड",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const mr = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "लिनक्स",
-        "डेबियन आणि उबंटू · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const mr = {
         "अँड्रॉइड 8.0+ · साइन इन केलेले APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "स्वाक्षरी आवश्यक",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "आवृत्ती",
@@ -248,7 +264,7 @@ export const mr = {
       ],
       [
         "मला NEXUS स्थापित करणे आवश्यक आहे का, किंवा हे ब्राउझरमध्ये चालते का?",
-        "इन्स्टॉल करावे लागते: Windows, macOS आणि Linux साठी प्रोग्राम किंवा Android ॲप. ब्राउझर आवृत्ती नाही."
+        "इन्स्टॉल करावे लागते: Windows, macOS आणि Linux साठी प्रोग्राम किंवा Android / iOS ॲप. ब्राउझर आवृत्ती नाही."
       ],
       [
         "NEXUS+ योजनेत काय वाढ होते?",
@@ -276,7 +292,7 @@ export const mr = {
       ],
       [
         "iPhone आवृत्ती उपलब्ध आहे का?",
-        "Android ॲप घरातील तीच उपकरणे दाखवते. App Store मध्ये iPhone ॲप नाही."
+        "IPA फाइल डाउनलोड करा. Mac किंवा Windows वर Sideloadly वापरून तुमच्या Apple खात्याने फाइलवर स्वाक्षरी करा आणि iPhone वर इंस्टॉल करा."
       ],
       [
         "माझ्याकडे खाते असणे आवश्यक आहे का?",
@@ -329,7 +345,7 @@ export const mr = {
         {
           "icon": "wifi",
           "title": "फोन",
-          "desc": "Android ॲप घरातील तीच उपकरणे दाखवते. App Store मध्ये iPhone ॲप नाही."
+          "desc": "IPA फाइल डाउनलोड करा. Mac किंवा Windows वर Sideloadly वापरून तुमच्या Apple खात्याने फाइलवर स्वाक्षरी करा आणि iPhone वर इंस्टॉल करा."
         },
         {
           "icon": "lock",

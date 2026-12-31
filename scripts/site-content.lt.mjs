@@ -37,7 +37,7 @@ export const lt = {
     "h1b": "Ramiai jūsų rankose.",
     "lead": "Šviesos, klimatas, užuolaidos ir jutikliai vienoje programėlėje. Komandos eina tiesiai į įrenginius per namų tinklą: greitai ir be interneto.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const lt = {
     "trust": [
       "Nemokamai, neribotas įrenginių skaičius",
       "Valdymui debesies nereikia",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const lt = {
           "100 % privatu: jokio sekimo, jokio duomenų rinkimo"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const lt = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian ir Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const lt = {
         "Android 8.0+ · pasirašytas APK",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "Reikia pasirašyti",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "Versija",
@@ -248,7 +264,7 @@ export const lt = {
       ],
       [
         "Ar NEXUS reikia įdiegti, ar ji veikia naršyklėje?",
-        "Reikia įdiegti: programą Windows, macOS ir Linux arba programėlę Android. Naršyklės versijos nėra."
+        "Reikia įdiegti: programą Windows, macOS ir Linux arba programėlę Android / iOS. Naršyklės versijos nėra."
       ],
       [
         "Ką prideda NEXUS+ planas?",
@@ -276,7 +292,7 @@ export const lt = {
       ],
       [
         "Ar yra iPhone versija?",
-        "Android programėlė rodo tuos pačius namų įrenginius. App Store nėra iPhone programėlės."
+        "Atsisiųskite IPA failą. „Mac“ arba „Windows“ kompiuteryje naudokite „Sideloadly“, kad pasirašytumėte failą savo „Apple“ paskyra ir įdiegtumėte jį į „iPhone“."
       ],
       [
         "Ar man reikia paskyros?",
@@ -329,7 +345,7 @@ export const lt = {
         {
           "icon": "wifi",
           "title": "Telefonas",
-          "desc": "Android programėlė rodo tuos pačius namų įrenginius. App Store nėra iPhone programėlės."
+          "desc": "Atsisiųskite IPA failą. „Mac“ arba „Windows“ kompiuteryje naudokite „Sideloadly“, kad pasirašytumėte failą savo „Apple“ paskyra ir įdiegtumėte jį į „iPhone“."
         },
         {
           "icon": "lock",

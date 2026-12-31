@@ -37,7 +37,7 @@ export const fa = {
     "h1b": "آرام، در کنترل شما.",
     "lead": "چراغ‌ها، تهویه، پرده‌ها و حسگرها در یک برنامه. فرمان‌ها از شبکه خانه مستقیم به دستگاه‌ها می‌رسند: سریع و بدون اینترنت.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const fa = {
     "trust": [
       "رایگان، با دستگاه‌های نامحدود",
       "برای کنترل نیازی به فضای ابری نیست",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const fa = {
           "۱۰۰٪ خصوصی: بدون ردیابی و بدون جمع‌آوری داده"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const fa = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian و Ubuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const fa = {
         "Android 8.0+ · APK امضاشده",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "نیاز به امضا دارد",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "نسخه",
@@ -248,7 +264,7 @@ export const fa = {
       ],
       [
         "آیا باید NEXUS را نصب کنم یا در مرورگر اجرا می‌شود؟",
-        "باید نصب شود: برنامه برای Windows، macOS و Linux یا اپ برای Android. نسخه مرورگری وجود ندارد."
+        "باید نصب شود: برنامه برای Windows، macOS و Linux یا اپ برای Android / iOS. نسخه مرورگری وجود ندارد."
       ],
       [
         "طرح NEXUS+ چه چیزی اضافه می‌کند؟",
@@ -276,7 +292,7 @@ export const fa = {
       ],
       [
         "آیا نسخه iPhone وجود دارد؟",
-        "برنامه Android همان دستگاه‌های خانه را نشان می‌دهد. برنامه‌ای برای iPhone در App Store نیست."
+        "فایل IPA را دانلود کنید. با Sideloadly در مک یا ویندوز، فایل را با حساب Apple خود امضا و روی iPhone نصب کنید."
       ],
       [
         "آیا به حساب نیاز دارم؟",
@@ -329,7 +345,7 @@ export const fa = {
         {
           "icon": "wifi",
           "title": "تلفن",
-          "desc": "برنامه Android همان دستگاه‌های خانه را نشان می‌دهد. برنامه‌ای برای iPhone در App Store نیست."
+          "desc": "فایل IPA را دانلود کنید. با Sideloadly در مک یا ویندوز، فایل را با حساب Apple خود امضا و روی iPhone نصب کنید."
         },
         {
           "icon": "lock",

@@ -37,7 +37,7 @@ export const ar = {
     "h1b": "تحت سيطرتك بهدوء.",
     "lead": "الإضاءة والتكييف والستائر والمستشعرات في تطبيق واحد. تصل الأوامر إلى الأجهزة مباشرة عبر شبكة منزلك: بسرعة وبلا إنترنت.",
     "primary": {
-      "label": "Windows · macOS · Linux · Android",
+      "label": "Windows · macOS · Linux · Android · iOS",
       "href": "#downloads"
     },
     "secondary": null,
@@ -46,7 +46,7 @@ export const ar = {
     "trust": [
       "مجاني، أجهزة غير محدودة",
       "لا حاجة إلى السحابة للتحكم",
-      "Windows · macOS · Linux · Android"
+      "Windows · macOS · Linux · Android · iOS"
     ]
   },
   "features": {
@@ -152,7 +152,7 @@ export const ar = {
           "خصوصية 100%: لا تتبّع ولا جمع للبيانات"
         ],
         "cta": {
-          "label": "Windows · macOS · Linux · Android",
+          "label": "Windows · macOS · Linux · Android · iOS",
           "href": "#downloads"
         }
       },
@@ -211,10 +211,18 @@ export const ar = {
         ".exe"
       ],
       [
+        "macos",
+        "apple",
+        "macOS",
+        "Intel · Apple Silicon",
+        "NEXUS-mac.dmg",
+        ".dmg"
+      ],
+      [
         "linux",
         "terminal",
         "Linux",
-        "Debian وUbuntu · .deb",
+        "x64 · ARM64",
         "NEXUS-linux.deb",
         ".deb"
       ],
@@ -225,6 +233,14 @@ export const ar = {
         "Android 8.0+ · APK موقّع",
         "NEXUS-Android.apk",
         ".apk"
+      ],
+      [
+        "ios",
+        "smartphone",
+        "iOS",
+        "يلزم توقيع الملف",
+        "NEXUS-ios-unsigned.ipa",
+        ".ipa"
       ]
     ],
     "versionLabel": "الإصدار",
@@ -248,7 +264,7 @@ export const ar = {
       ],
       [
         "هل أحتاج إلى تثبيت NEXUS أم يعمل في المتصفح؟",
-        "يجب تثبيته: برنامج لـ Windows وmacOS وLinux، أو تطبيق لـ Android. لا توجد نسخة للمتصفح."
+        "يجب تثبيته: برنامج لـ Windows وmacOS وLinux، أو تطبيق لـ Android / iOS. لا توجد نسخة للمتصفح."
       ],
       [
         "ماذا تضيف خطة NEXUS+؟",
@@ -276,7 +292,7 @@ export const ar = {
       ],
       [
         "هل توجد نسخة لـ iPhone؟",
-        "يعرض تطبيق Android أجهزة منزلك نفسها. لا يوجد تطبيق iPhone في App Store."
+        "نزّل ملف IPA. استخدم Sideloadly على Mac أو Windows لتوقيع الملف بحساب Apple وتثبيته على iPhone."
       ],
       [
         "هل أحتاج إلى حساب؟",
@@ -329,7 +345,7 @@ export const ar = {
         {
           "icon": "wifi",
           "title": "الهاتف",
-          "desc": "يعرض تطبيق Android أجهزة منزلك نفسها. لا يوجد تطبيق iPhone في App Store."
+          "desc": "نزّل ملف IPA. استخدم Sideloadly على Mac أو Windows لتوقيع الملف بحساب Apple وتثبيته على iPhone."
         },
         {
           "icon": "lock",
