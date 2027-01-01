@@ -2,6 +2,16 @@
 
 _Bu dosya `node scripts/bump-version.mjs --changelog` ile Conventional Commits'ten üretilir; elle düzenlenmez._
 
+## v1.0.84
+
+### 🐛 Fixed
+- align device access, energy triggers and desktop setup in 1.0.84
+- mac: preserve universal app payloads and reject empty archives before publishing
+
+### 🛠 Maintenance
+- mac: validate universal builds on the Intel runner before tagging
+- auth: format OAuth regression tests and refresh the 1.0.83 changelog
+
 ## v1.0.83
 
 ### ✨ Added
