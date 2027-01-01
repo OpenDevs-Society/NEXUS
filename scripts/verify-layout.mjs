@@ -90,11 +90,21 @@ try {
     assert.equal(await page.locator("[data-energy-toggle]").count(),1);
     await page.locator("[data-energy-toggle]").click();
     await page.locator("#energy-devices-back").click();
-    await page.waitForSelector("#strategy-selected");
+    // Wait for hydration, not just the static checkbox in the incoming HTML.
+    await page.waitForURL("**/nexus-energy-strategy.html");
+    await page.locator("#strategy-selected").filter({hasText:"Test Priz"}).waitFor();
     await page.locator("#strategy-enabled").focus();
     await page.keyboard.press("Space");
     assert.equal(await page.locator("#strategy-enabled").isChecked(),true);
+    const isSaved = () => page.evaluate(() => {
+      const title = JSON.parse(window.nexusGetItem("nexusEnergyStrategy")).title;
+      const map = JSON.parse(window.nexusGetItem("nexusEnergyEnabledMap") || "{}");
+      return map[title] === true;
+    });
+    assert.equal(await isSaved(),true,strategy+" saved");
     await page.reload();
+    await page.locator("#strategy-selected").filter({hasText:"Test Priz"}).waitFor();
+    assert.equal(await isSaved(),true,strategy+" persisted");
     assert.equal(await page.locator("#strategy-enabled").isChecked(),true);
     assert.ok((await page.locator("#settings-status").textContent()).includes(value));
   }
