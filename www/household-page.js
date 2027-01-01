@@ -760,6 +760,8 @@
     // ---- izinler (yalnız bulut evlerinde ve yalnız ev sahibi; sunucu ayrıca doğrular) ---------
     var PERM_DEFS = [
       { key: "control", label: "Cihazları kontrol et" },
+      { key: "camera_view", label: "Kameraları izle" },
+      { key: "lock_control", label: "Kilitleri kontrol et" },
       { key: "invite", label: "Üye davet et" },
       { key: "settings", label: "Ev ayarlarını değiştir" }
     ];
@@ -788,7 +790,9 @@
       if (!home) return;
       document.getElementById("perm-list").innerHTML = home.members.map(function (member) {
         var locked = member.role === "Ev Sahibi";
-        var toggles = PERM_DEFS.map(function (perm) {
+        var toggles = PERM_DEFS.filter(function (perm) {
+          return member.separateDeviceAccess || (perm.key !== "camera_view" && perm.key !== "lock_control");
+        }).map(function (perm) {
           var enabled = locked ? true : !!(member.perms && member.perms[perm.key]);
           return '<div class="flex items-center justify-between gap-3 py-2.5"><span class="min-w-0 flex-1 text-sm font-medium text-slate-600 dark:text-slate-300">' + esc(perm.label) + '</span>' + permSwitch(member.userId, perm.key, enabled, locked) + '</div>';
         }).join("");

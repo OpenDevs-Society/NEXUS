@@ -14,16 +14,15 @@
 
     // ── Mevcut veriyi yükle ──────────────────────────────────────────────────
     let currentItem = scenarioId
-      ? (findItemById('nexusCustomAutomations', scenarioId) ||
-         findItemById('nexusCustomClickRun',    scenarioId))
+      ? findItemById(storageKey, scenarioId)
       : null;
 
     // URL'den fallback parametreler
     if (!currentItem) {
       currentItem = {
         id: scenarioId || null,
-        title: decodeURIComponent(urlParams.get('title') || 'Senaryo'),
-        desc:  decodeURIComponent(urlParams.get('desc')  || 'Açıklama'),
+        title: (urlParams.get('title') || 'Senaryo'),
+        desc:  (urlParams.get('desc')  || 'Açıklama'),
         icon:  urlParams.get('icon') || 'zap',
         bgClass:    urlParams.get('bgClass')    || 'bg-blue-100',
         colorClass: urlParams.get('colorClass') || 'text-[#4C7DFF]',

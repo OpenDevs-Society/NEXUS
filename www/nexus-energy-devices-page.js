@@ -11,24 +11,27 @@ lucide.createIcons();
     })();
 
     // --- Eşleştirilmiş cihazlar (nexus-pair.html kaydeder) ---
-    var paired = [];
-    try { paired = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]'); } catch (e) {}
-    var selected = [];
-    try { selected = JSON.parse(nexusGetItem('nexusEnergySelectedDevices') || '[]'); } catch (e) {}
-    // Kayıtlı seçimlerden artık mevcut olmayan cihazları ayıkla
-    selected = selected.filter(function (n) {
-      return paired.some(function (d) { return d.name === n; });
-    });
+    var ES = window.nexusEnergyStrategies;
+    var title = ES.read('nexusEnergyStrategy').title;
+    var strategy = ES.CATALOG.find(function (s) { return s.title === title; });
+    var limit = strategy?.id === 'power-limit-guard';
+    var paired = ES.runnable(strategy) ? ES.matches(strategy, NX.readDevices()) : [];
+    var selected = NX.energyTargets(ES.setting(title), limit).map(function (d) { return d.id; });
 
     function persist() {
-      nexusSetItem('nexusEnergySelectedDevices', JSON.stringify(selected));
-      nexusSetItem('nexusEnergyDeviceCount', String(selected.length));
+      if (!ES.runnable(strategy)) return;
+      var settings = ES.read('nexusEnergySettingsMap');
+      settings[title] = Object.assign({}, settings[title], { deviceIds: selected });
+      var enabled = ES.read('nexusEnergyEnabledMap');
+      enabled[title] = false;
+      nexusSetItem('nexusEnergyEnabledMap', JSON.stringify(enabled));
+      nexusSetItem('nexusEnergySettingsMap', JSON.stringify(settings));
       document.getElementById('device-count').textContent = String(selected.length);
     }
 
     // Satıra dokununca seçimi değiştirir
     function toggleDevice(row) {
-      var name = row.dataset.name;
+      var name = row.dataset.id;
       var idx = selected.indexOf(name);
       if (idx === -1) selected.push(name); else selected.splice(idx, 1);
       persist();
@@ -53,13 +56,13 @@ lucide.createIcons();
       var ordered = ES && stratTitle ? ES.sortDevicesFor(stratTitle, paired) : paired;
       listEl.innerHTML = ordered.map(function (d) {
         var fits = !!(ES && stratTitle && ES.isRelevant(stratTitle, d));
-        var isSel = selected.indexOf(d.name) !== -1;
+        var isSel = selected.indexOf(d.id) !== -1;
         var esc = window.NX ? NX.escapeHtml : function (v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
         var status = window.NX ? NX.statusOf(d).text : 'Bağlı';
         var thumb = window.NX
           ? '<img class="w-12 h-12 object-contain flex-shrink-0" src="' + NX.imageUrl(d) + '" alt="" loading="lazy" decoding="async">'
           : '<span class="w-12 h-12 rounded-xl bg-[#4C7DFF]/10 flex items-center justify-center flex-shrink-0"><i class="w-6 h-6 text-[#4C7DFF]" data-lucide="plug"></i></span>';
-        return '<button class="w-full bg-white rounded-3xl card-shadow p-4 flex items-center gap-4 text-left active:scale-[0.99] transition-transform" data-name="' + esc(d.name) + '" aria-pressed="' + isSel + '" data-energy-toggle="true">' +
+        return '<button class="w-full bg-white rounded-3xl card-shadow p-4 flex items-center gap-4 text-left active:scale-[0.99] transition-transform" data-id="' + esc(d.id) + '" aria-pressed="' + isSel + '" data-energy-toggle="true">' +
           thumb +
           '<span class="min-w-0 flex-grow"><span class="block font-bold break-words leading-snug">' + esc(d.name) + '</span><span class="block text-xs font-medium text-slate-500 dark:text-slate-300 mt-0.5">' + esc(status) + (d.room ? ' · ' + esc(d.room) : '') + '</span>' + (fits ? '<span class="block text-xs font-bold text-emerald-600 mt-0.5">' + (window.nexusT ? nexusT('Bu strateji için uygun', 'Fits this strategy') : 'Bu strateji için uygun') + '</span>' : '') + '</span>' +
           (isSel
@@ -87,5 +90,5 @@ lucide.createIcons();
       if (history.length > 1) history.back();
       else location.href = 'nexus-home.html';
     });
-    persist();
+    document.getElementById('device-count').textContent = String(selected.length);
     renderList();

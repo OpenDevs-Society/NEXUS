@@ -974,6 +974,16 @@ html.dark[data-nx-page="map"] .nx-notice--warn {
   backdrop-filter: blur(10px);
 }
 /* Keşfet kategori başlıkları: açık ve koyu temada belirgin hiyerarşi + dengeli kart aralığı */
+html[data-nx-page] :is(.nx-disc-cat, .nx-disc-row, .nx-disc-dots, .nx-disc-row > a, #discover-jump, #discover-search-clear).hidden {
+  display: none !important;
+}
+#ntfy-generate-topic { min-height: 44px; }
+#strategy-enabled:focus-visible + .toggle-track,
+#discover-search:focus-visible, #discover-search-clear:focus-visible, #strategy-trigger:focus-visible {
+  outline: 3px solid var(--nx-accent, #174d9c) !important;
+  outline-offset: 3px;
+}
+#strategy-enabled:disabled + .toggle-track { opacity: .55; }
 .nx-disc-cat {
   display: flex; align-items: center; gap: 10px;
   font-size: 13.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;

@@ -8,7 +8,25 @@
   var KEY = "nexusEnergyPlan";
   var HIST = "nexusEnergyHistory";
   var TARIFF = "nexusEnergyTariff";
-  var DEVICES = "nexusEnergySelectedDevices";
+  // A budget has its own targets and never changes a switching strategy.
+  function planSamples(p, history) {
+    if (!Array.isArray(history)) return [];
+    if (!p || !p.devices?.length) return history;
+    return history.map(function (s) {
+      if (!Array.isArray(s?.d)) return null;
+      var sum = 0, details = [];
+      for (var i = 0; i < p.devices.length; i++) {
+        var byId = Array.isArray(s.ids) && p.deviceIds?.[i];
+        var matches = s.d.filter(function (pair, j) {
+          return Array.isArray(pair) && (byId ? s.ids[j] === p.deviceIds[i] : pair[0] === p.devices[i]);
+        });
+        if (matches.length !== 1 || !Number.isFinite(matches[0][1]) || matches[0][1] < 0) return null;
+        sum += matches[0][1];
+        details.push(matches[0]);
+      }
+      return { t: s.t, w: sum, d: details };
+    });
+  }
 
   // İki dilli metin: sohbet sayfası ses modülüyle aynı desen (nxVoiceIsTr) —
   // dinamik kurulu cümleler kataloğa giremez, ikisi de burada taşınır.
@@ -37,13 +55,13 @@
     var p = load();
     if (!p) return null;
     var now = Date.now();
-    var samples = get(HIST, []);
+    var samples = planSamples(load(), get(HIST, []));
     var r = (typeof ehIntegrate === "function")
       ? ehIntegrate(samples, monthStart(now), now)
       : { kwh: 0, coveredMs: 0 };
-    var kwh = r.kwh || 0;
+    var kwh = r.coveredMs > 0 ? r.kwh : null;
     var price = tariffPrice();
-    var spent = p.unit === "cur" ? (price != null ? kwh * price : null) : kwh;
+    var spent = kwh == null ? null : p.unit === "cur" ? (price != null ? kwh * price : null) : kwh;
     var budget = typeof p.budget === "number" ? p.budget : null;
     var dayCap = budget != null ? budget / daysInMonth(now) : null; // kWh veya TL (aynı birim)
     var pct = (budget != null && budget > 0 && spent != null) ? Math.min(999, Math.round((spent / budget) * 100)) : null;
@@ -52,7 +70,7 @@
 
   // Dünkü gerçek tüketim (kWh) — günlük dikkat eşiğiyle karşılaştırılır.
   function yesterdayKwh(now) {
-    var samples = get(HIST, []);
+    var samples = planSamples(load(), get(HIST, []));
     if (typeof ehDaily !== "function") return null;
     var d = ehDaily(samples, now || Date.now(), 2);
     return d && d[0] ? d[0].kwh : null;
@@ -82,7 +100,7 @@
       if (p.unit === "kwh" && pr.dayCap != null && yKwh != null) {
         var over = yKwh > pr.dayCap;
         dayTxt = '<p class="mt-1 text-xs font-medium ' + (over ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400") + '">' +
-          (over ? tr("Dün hedefi aştın: ", "Yesterday was over: ") : tr("Dün hedef içinde: ", "Yesterday within goal: ")) + fmt(yKwh) + " / " + fmt(pr.dayCap) + " kWh</p>";
+          (over ? tr("Dün hedefi aştın: ", "Yesterday was over: ") : tr("Dün ölçülen ", "Measured yesterday ")) + fmt(yKwh) + " / " + fmt(pr.dayCap) + " kWh</p>";
       }
       var bar = pr.pct == null ? "" :
         '<div class="mt-3 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full ' + (pr.pct > 100 ? "bg-rose-500" : "bg-[#4C7DFF]") + '" data-nx-plan-width="' + Math.min(100, pr.pct) + '"></div></div>';
@@ -92,7 +110,7 @@
           '<p class="text-xs font-medium text-slate-400 mt-0.5">' + (p.devices && p.devices.length ? p.devices.length + " " + tr("cihaz izleniyor", "devices watched") : tr("cihaz seçilmedi", "no devices selected")) +
           " · " + tr("dikkat", "attention") + " " + pad2(p.hours.from) + ":00–" + pad2(p.hours.to) + ":00" +
           (p.unit === "cur" && pr.price == null ? " · " + tr("tarife fiyatı yok, kWh gösterilir", "no tariff price, showing kWh") : "") + "</p>" +
-          '<p class="text-xs font-medium text-slate-500 dark:text-slate-300 mt-1">' + tr("Bu ay:", "This month:") + " " + spentTxt + " " + esc(unit) + "</p>" +
+          '<p class="text-xs font-medium text-slate-500 dark:text-slate-300 mt-1">' + tr("Bu ay ölçülen (son 7 gün)", "Measured this month (last 7 days)") + " " + spentTxt + " " + esc(unit) + "</p>" +
           dayTxt + "</div>" +
         "</div>" + bar +
         '<div class="mt-3 flex flex-wrap gap-2">' +
@@ -124,7 +142,10 @@
     if (n === 3) fillSummary();
   }
 
-  function planDevices() { return get(DEVICES, []); }
+  function chosenMeters() {
+    return Array.from(document.querySelectorAll('#plan-devices input:checked'));
+  }
+  function planDevices() { return chosenMeters().map(function (input) { return input.dataset.name; }); }
 
   function fillSummary() {
     var box = document.getElementById("plan-summary");
@@ -156,6 +177,7 @@
       unit: document.getElementById("plan-unit").value,
       hours: { from: parseInt(document.getElementById("plan-from").value, 10) || 0, to: parseInt(document.getElementById("plan-to").value, 10) || 0 },
       devices: planDevices(),
+      deviceIds: chosenMeters().map(function (input) { return input.value; }),
       createdAt: Date.now(), updatedAt: Date.now(),
     };
   }
@@ -196,7 +218,7 @@
     location.href = "nexus-chat.html?promptText=" + encodeURIComponent(text);
   }
 
-  function pickDevices() { location.href = "nexus-energy-devices.html"; }
+  function pickDevices() { showStep(1); }
 
   // ---------- Dışa aktarım (CSV): gerçek ölçüm örnekleri, uydurma yok ----------
   function buildCsv(samples) {
@@ -219,7 +241,7 @@
   }
 
   function exportCsv() {
-    var samples = get(HIST, []);
+    var samples = planSamples(load(), get(HIST, [])).filter(Boolean);
     if (!samples.length) {
       if (window.nexusToast) window.nexusToast(tr("Dışa aktarılacak ölçüm yok; cihazlar ölçüm ürettikçe liste oluşur.", "No readings to export yet; readings appear as devices are measured."), { type: "info", duration: 2600, key: "plan" });
       return;
@@ -262,11 +284,14 @@
     } else {
       budget.value = ""; unit.value = "kwh"; from.value = 23; to.value = 7;
     }
-    var devs = planDevices();
     var chipBox = document.getElementById("plan-devices");
-    if (chipBox) chipBox.innerHTML = devs.length
-      ? devs.map(function (d) { return '<span class="px-3 py-1.5 rounded-full bg-[#4C7DFF]/10 text-[#4C7DFF] text-xs font-bold">' + esc(d) + "</span>"; }).join("")
-      : '<span class="text-xs font-medium text-slate-400">' + tr("Henüz cihaz seçilmedi.", "No devices selected yet.") + "</span>";
+    var meters = NX.readDevices().filter(function (d) { return d?.id && NX.availableForScene(d) && NX.hasCap(d, "energy"); });
+    if (chipBox) chipBox.innerHTML = meters.map(function (d) {
+      var checked = p && (p.deviceIds ? p.deviceIds.includes(d.id) : p.devices?.includes(d.name));
+      return '<label class="flex items-center gap-2 px-3 py-3 rounded-xl bg-white text-sm font-bold"><input type="checkbox" value="' +
+        esc(d.id) + '" data-name="' + esc(d.name) + '"' + (checked ? ' checked' : '') + '>' +
+        esc(d.name) + (d.room ? " · " + esc(d.room) : "") + "</label>";
+    }).join("") || '<a class="nx-linkbtn" href="nexus-pair.html">' + tr("Cihaz ekle", "Add device") + '</a>';
     showStep(1);
     if (typeof window.openSheet === "function") window.openSheet("plan");
   }

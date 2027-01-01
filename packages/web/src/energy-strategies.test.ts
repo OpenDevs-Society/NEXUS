@@ -4,20 +4,26 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Tasarruf stratejileri kullanıcının cihazlarına göre seçilir ve sıralanır. Cihaz türü (NX.kindOf) küçük bir taklitle
- * verilir, okunmuş güç değeri ise cihaz kaydındaki fields.power'dır; gerçek cihaz yetenek eşlemesini sınamaz, yalnızca
- * seçim/sıralama mantığını ve boş durumu sınar.
+ * verilir, okunmuş güç değeri ise yalnızca cihaz kaydındaki state.power'dır; HA komut durumu fields.power ölçüm sayılmaz.
+ * Gerçek cihaz yetenek eşlemesini sınamaz, yalnızca seçim/sıralama mantığını ve boş durumu sınar.
  */
 const SRC = readFileSync(resolve(__dirname, "../../../src/app/energy-strategies.js"), "utf8");
 
-type Dev = { name: string; kind: string; power?: boolean; fields?: { power: number } };
+type Dev = {
+  name: string;
+  kind: string;
+  state?: { power: number };
+  fields?: { power: number };
+};
 
-function load() {
+function load(store: Record<string, string> = {}, targets: Dev[] = []) {
   const win: any = {
     NX: {
       kindOf: (d: Dev) => d.kind,
+      energyTargets: () => targets,
     },
   };
-  new Function("window", SRC)(win);
+  new Function("window", "nexusGetItem", SRC)(win, (key: string) => store[key] ?? null);
   return win.nexusEnergyStrategies;
 }
 
@@ -37,8 +43,8 @@ describe("enerji stratejileri cihaza göre", () => {
     const out = S.rank([
       { name: "L1", kind: "light" },
       { name: "Klima", kind: "ac" },
-      { name: "Priz 1", kind: "switch", fields: { power: 12 } },
-      { name: "Priz 2", kind: "energy", fields: { power: 12 } },
+      { name: "Priz 1", kind: "switch", state: { power: 12 } },
+      { name: "Priz 2", kind: "energy", state: { power: 12 } },
     ]);
     // priz: 2 cihaz + 2 ölçüm (30) > güç sınırı (15) > klima (10 + 0 = 10) = ışık (10)
     expect(out.map((r: any) => r.strategy.id)).toEqual([
@@ -64,10 +70,20 @@ describe("enerji stratejileri cihaza göre", () => {
     const sorted = S.sortDevicesFor(title, [
       { name: "Lamba", kind: "light" },
       { name: "Priz A", kind: "switch" },
-      { name: "Priz B", kind: "switch", fields: { power: 12 } },
+      { name: "Priz B", kind: "switch", state: { power: 12 } },
     ]);
     expect(sorted.map((d: Dev) => d.name)).toEqual(["Priz B", "Priz A", "Lamba"]);
     expect(S.isRelevant(title, { name: "Lamba", kind: "light" })).toBe(false);
+  });
+
+  it("HA komut durumu fields.power ölçüm önceliği kazandırmaz", () => {
+    const S = load();
+    const sorted = S.sortDevicesFor("Gece bekleme tüketimini kes", [
+      { name: "Komut durumu", kind: "switch", fields: { power: 999 } },
+      { name: "Gerçek ölçüm", kind: "switch", state: { power: 12 } },
+      { name: "Ölçüm yok", kind: "switch" },
+    ]);
+    expect(sorted.map((d: Dev) => d.name)).toEqual(["Gerçek ölçüm", "Komut durumu", "Ölçüm yok"]);
   });
 
   it("boş durum dürüst: cihaz yokken örnek strateji çizilmez", () => {
@@ -76,6 +92,30 @@ describe("enerji stratejileri cihaza göre", () => {
     S.render(host, []);
     expect(host.innerHTML).toContain("nexus-pair.html");
     expect(host.innerHTML).not.toContain("data-strategy");
+  });
+
+  it("güç sınırı enabledAt olmadan etkin sayılmaz; eski gece seçimi korunur", () => {
+    const limit = "Yüksek tüketimde uyarı ver ve gücü kes";
+    const night = "Gece bekleme tüketimini kes";
+    const device = { name: "Priz", kind: "energy" };
+    const store = {
+      nexusEnergyEnabledMap: JSON.stringify({ [limit]: true, [night]: true }),
+      nexusEnergySettingsMap: JSON.stringify({
+        [limit]: { watts: 100, deviceIds: ["p"] },
+        [night]: { time: "22:30", deviceIds: ["p"] },
+      }),
+    };
+    const S = load(store, [device]);
+    expect(S.active(limit)).toBe(false);
+    expect(S.active(night)).toBe(true);
+
+    const current = {
+      ...store,
+      nexusEnergySettingsMap: JSON.stringify({
+        [limit]: { watts: 100, deviceIds: ["p"], enabledAt: 123 },
+      }),
+    };
+    expect(load(current, [device]).active(limit)).toBe(true);
   });
 
   it("başlıklar otomasyon motoruyla uyumlu kalır", () => {

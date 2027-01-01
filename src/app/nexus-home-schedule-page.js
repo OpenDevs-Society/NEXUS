@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2) Etkin enerji stratejileri
     var enabledMap = safe('nexusEnergyEnabledMap', {});
-    var titles = Object.keys(enabledMap).filter(function (t) { return enabledMap[t]; });
+    var titles = Object.keys(enabledMap).filter(function (t) { return enabledMap[t] && window.nexusEnergyStrategies.active(t); });
     var sWrap = document.getElementById('strategy-wrap');
     var sList = document.getElementById('strategy-list');
     if (titles.length) {

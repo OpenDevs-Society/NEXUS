@@ -29,7 +29,7 @@
     {
       id: "standby-night",
       title: "Gece bekleme tüketimini kes",
-      desc: "Gece belirlediğin saatte bekleme modundaki cihazların gücünü otomatik olarak kesin.",
+      desc: "Her gün seçtiğin saatte belirlediğin cihazlara kapatma komutu gönderir.",
       category: "Akıllı Priz",
       trigger: "Zamanlama tabanlı",
       icon: "plug-zap",
@@ -69,9 +69,9 @@
     {
       id: "power-limit-guard",
       title: "Yüksek tüketimde uyarı ver ve gücü kes",
-      desc: "Güç ölçen prizlerde beklenmedik yüksek çekiş olduğunda bildirim gönderip tasarruf sağlayın.",
+      desc: "Seçilen her prizin gücünü ayrı izler. Sınır aşıldığında uyarı kaydeder ve o prize kapatma komutu gönderir.",
       category: "Enerji",
-      trigger: "Zamanlama tabanlı",
+      trigger: "Güç eşiği",
       icon: "gauge",
       tint: "bg-rose-500/10 text-rose-500",
       kinds: ["energy"]
@@ -80,15 +80,17 @@
 
   function nx() { return window.NX || null; }
   function kindOf(d) { try { return nx().kindOf(d); } catch (e) { return "generic"; } }
-  // "Ölçülebilen": cihazdan gerçekten bir güç değeri okunmuş (fields.power sayı); yalnızca aç/kapa yeteneği yetmez
+  // "Ölçülebilen": cihazdan gerçekten bir güç değeri okunmuş (state.power sayı); yalnızca aç/kapa yeteneği yetmez
   function metered(d) {
-    var p = d && d.fields && d.fields.power;
+    var p = d?.state?.power;
     return typeof p === "number" && isFinite(p);
   }
 
   function matches(strategy, devices) {
     return (devices || []).filter(function (d) {
-      return d && d.name && strategy.kinds.indexOf(kindOf(d)) !== -1;
+      if (!d || !d.name || strategy.kinds.indexOf(kindOf(d)) === -1) return false;
+      if (runnable(strategy) && nx()?.energyEligible) return nx().energyEligible(d, strategy.id === "power-limit-guard");
+      return !nx()?.availableForScene || nx().availableForScene(d);
     });
   }
 
@@ -138,6 +140,25 @@
       '<a href="nexus-pair.html" class="mt-3 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#4C7DFF] px-4 text-sm font-bold text-white"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>' + esc(T("Cihaz ekle", "Add device")) + "</a></div>";
   }
 
+  function read(key) {
+    try { return JSON.parse(nexusGetItem(key) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function runnable(s) { return s && (s.id === "standby-night" || s.id === "power-limit-guard"); }
+  function setting(title) { return read("nexusEnergySettingsMap")[title] || {}; }
+  function active(title) {
+    var s = CATALOG.find(function (item) { return item.title === title; });
+    if (!runnable(s) || !read("nexusEnergyEnabledMap")[title]) return false;
+    var cfg = setting(title), limit = s.id === "power-limit-guard";
+    if (limit && (!(Number.isFinite(cfg.watts) && cfg.watts > 0) ||
+      !(Number.isFinite(cfg.enabledAt) && cfg.enabledAt > 0))) return false;
+    return !!nx()?.energyTargets(cfg, limit).length;
+  }
+  function summary(s) {
+    var cfg = setting(s.title);
+    if (s.id === "standby-night") return T("Her gün ", "Daily ") + (cfg.time || "23:00");
+    if (s.id === "power-limit-guard") return cfg.watts ? T("Güç sınırı ", "Power limit ") + cfg.watts + " W" : T("Güç eşiği", "Power threshold");
+    return T("Önizleme", "Preview") + " · " + (s.trigger === "Konum tabanlı" ? T("Konum", "Location") : T("Zamanlama", "Schedule"));
+  }
   function render(host, devices) {
     if (!host) return;
     var ranked = rank(devices);
@@ -145,16 +166,16 @@
     host.innerHTML = ranked.map(function (r) {
       var s = r.strategy;
       var meter = r.devices.filter(metered).length;
-      var sub = (s.trigger === "Konum tabanlı" ? T("Konum tabanlı", "Location-based") : T("Zamanlama tabanlı", "Schedule-based")) + " · " + names(r.devices) +
+      var sub = summary(s) + " · " + names(r.devices) +
         (meter ? " · " + T("güç okunuyor", "power readings available") : "");
       return '<a class="block bg-white rounded-3xl card-shadow p-5 flex items-center gap-4 active:scale-[0.99] transition-transform" href="nexus-energy-strategy.html"' +
         ' data-strategy="' + esc(s.id) + '" data-desc="' + esc(s.desc) + '" data-device="' + esc(s.category) + '" data-title="' + esc(s.title) + '">' +
         '<div class="w-12 h-12 rounded-2xl ' + s.tint + ' flex items-center justify-center flex-shrink-0"><i class="w-6 h-6" data-lucide="' + s.icon + '"></i></div>' +
         '<div class="min-w-0 flex-grow"><h3 class="font-bold leading-snug">' + esc(s.title) + '</h3>' +
-        '<p class="text-xs text-slate-400 mt-1"><span data-no-i18n>' + esc(sub) + '</span><span class="strategy-state hidden ml-2 text-emerald-600 font-bold">· Etkin</span></p></div>' +
+        '<p class="text-sm text-slate-600 mt-1"><span data-no-i18n>' + esc(sub) + '</span><span class="strategy-state hidden ml-2 text-emerald-600 font-bold">· Etkin</span></p></div>' +
         '<i class="w-5 h-5 text-slate-300 flex-shrink-0" data-lucide="chevron-right"></i></a>';
     }).join("");
   }
 
-  window.nexusEnergyStrategies = { CATALOG: CATALOG, matches: matches, rank: rank, sortDevicesFor: sortDevicesFor, isRelevant: isRelevant, render: render };
+  window.nexusEnergyStrategies = { read: read, active: active, setting: setting, summary: summary, runnable: runnable, CATALOG: CATALOG, matches: matches, rank: rank, sortDevicesFor: sortDevicesFor, isRelevant: isRelevant, render: render };
 })();

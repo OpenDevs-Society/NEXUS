@@ -8,7 +8,7 @@
   var eEl = document.getElementById('energy-today');
   if (eEl) {
     var map = {}; try { map = JSON.parse(g('nexusEnergyEnabledMap') || '{}'); } catch (e) {}
-    var n = 0; Object.keys(map).forEach(function (k) { if (map[k]) n++; });
+    var n = 0; Object.keys(map).forEach(function (k) { if (map[k] && window.nexusEnergyStrategies?.active(k)) n++; });
     eEl.textContent = n > 0 ? n + ' strateji etkin' : 'Strateji yok';
     eEl.classList.toggle('nx-fav-empty', !(n > 0));
   }

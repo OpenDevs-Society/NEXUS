@@ -55,6 +55,7 @@ try {
     "20261029_households",
     "20261030_households_activity",
     "20261220_household_transfer_creator",
+    "20261231_household_fine_perms",
   ])
     sql(migration(file));
   // pg_cron scheduling is hosted-only. Exercise the actual entitlement and quota RPCs.
@@ -107,6 +108,10 @@ try {
       assert exists(select from households where id=home);
       assert not is_household_owner(home);
       perform set_config('qa.uid',a::text,false);
+      perform set_household_member_access(home,b,'member','{"control":true,"camera_view":false,"lock_control":false}');
+      perform set_household_member_access(home,b,'member','{"control":true,"invite":true}');
+      assert (select perms @> '{"control":true,"invite":true,"camera_view":false,"lock_control":false}'
+              from household_members where household_id=home and user_id=b);
       perform transfer_household_ownership(home,b);
       assert not is_household_owner(home);
       perform set_config('qa.uid',b::text,false);

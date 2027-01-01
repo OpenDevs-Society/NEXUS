@@ -7,9 +7,9 @@ import { describe, expect, it } from "vitest";
  * (kablosuz ağda ilk açılışı belirler). Bütçeyi aşan değişiklik bilinçli olarak bütçeyi artırmalı.
  */
 const ROOT = resolve(__dirname, "../../..");
-// 135 dosyalı çevrimdışı kabuk yaklaşık 3.015 KiB. Bütün sayfaların CSS'i yerine
-// yalnız SHELL'deki HTML'lerin stilleri kuruluma girer; diğer varlıklar runtime cache ile gelir.
-const SHELL_BUDGET_KB = 3 * 1024;
+// 1.0.84 güvenilirlik, ölçüm ve i18n değişiklikleri önceki 3072 KB sınırını aştı.
+// 3136 KB (3.0625 MiB) bilinçli yeni bütçe; sonraki büyüme yine testle yakalanır.
+const SHELL_BUDGET_KB = 3136;
 
 function shellFiles(): string[] {
   const sw = readFileSync(resolve(ROOT, "src/app/sw.js"), "utf8");

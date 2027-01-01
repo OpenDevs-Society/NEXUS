@@ -6,6 +6,7 @@
     var total = 0, active = 0, waiting = 0, unknown = 0;
     forEachHomeDevice(function (device, index) {
       total++;
+      if (device.protocol === 'wol') { unknown++; return; }
       if (homeDeviceUnavailable(device, index)) { waiting++; return; }
       var state = window.NX.stateOf(device);
       if (state.switch === true) active++;
@@ -23,6 +24,7 @@
       var tt = window.nexusT || function (a) { return a; };
       sDot.className = 'nx-sdot' + (waiting ? ' is-warn' : active ? ' is-on' : '');
       if (!total) sTxt.textContent = tt('Henüz cihaz eklenmedi', 'No devices added yet');
+      else if (waiting === total) sTxt.textContent = tt('Bağlı cihaz yok', 'No devices connected');
       else if (waiting) sTxt.textContent = tt('{0} cihaz bağlı değil', '{0} not connected').replace('{0}', waiting);
       else if (active) sTxt.textContent = tt('Evde açık cihaz var', 'Devices are on at home');
       else if (unknown) sTxt.textContent = tt('Durum okunmadı', 'State not read');
@@ -78,6 +80,7 @@ document.addEventListener('click', function (event) {
       control.setAttribute('aria-expanded', String(!collapsed));
       var key = grid.id === 'favorites-grid' ? 'nexusFavoritesCollapsed' : 'nexusDevicesCollapsed';
       nexusSetItem(key, String(collapsed));
+      if (grid.id === 'dynamic-devices-grid') syncDeviceAddLink();
       break;
     }
   }
@@ -174,7 +177,7 @@ lucide.createIcons();
         try { enabledMap = JSON.parse(nexusGetItem('nexusEnergyEnabledMap') || '{}'); } catch(e) { enabledMap = {}; }
         var activeCount = 0;
         if (enabledMap && typeof enabledMap === 'object') {
-          Object.keys(enabledMap).forEach(function(k) { if (enabledMap[k]) activeCount++; });
+          Object.keys(enabledMap).forEach(function(k) { if (enabledMap[k] && window.nexusEnergyStrategies?.active(k)) activeCount++; });
         }
         if (activeCount > 0) {
           energyEl.textContent = activeCount + ' strateji etkin';
@@ -295,6 +298,7 @@ lucide.createIcons();
       var devToggleBtn = document.getElementById('devices-toggle-btn');
       if (devGrid && nexusGetItem('nexusDevicesCollapsed') === 'true') {
         devGrid.classList.add('hidden');
+        syncDeviceAddLink();
         if (devToggleBtn) { devToggleBtn.classList.add('-rotate-90'); devToggleBtn.setAttribute('aria-expanded', 'false'); }
       }
     })();

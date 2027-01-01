@@ -15,7 +15,7 @@ lucide.createIcons();
     (function () {
       var events = [];
       try { events = JSON.parse(nexusGetItem('nexusEvents') || '[]'); } catch (e) {}
-      if (!Array.isArray(events)) events = [];
+      events = uniqueNexusEvents(events);
       events.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
 
       var empty = document.getElementById('logs-empty');

@@ -12,6 +12,7 @@ const STORAGE_PREFIX = 'nexusInstantNotif:';
       document.getElementById('master-toggle').checked = enabled;
       document.querySelectorAll('.notification-row input[type="checkbox"]').forEach((input) => {
         input.disabled = !enabled;
+        input.removeAttribute('aria-busy');
         input.closest('.notification-row').classList.toggle('opacity-50', !enabled);
       });
       document.querySelectorAll('.channel-row').forEach((row) => {
@@ -19,6 +20,7 @@ const STORAGE_PREFIX = 'nexusInstantNotif:';
         row.classList.toggle('nx-pe-none', !enabled);
         row.querySelectorAll('input, button').forEach((el) => {
           el.disabled = !enabled;
+          el.removeAttribute('aria-busy');
         });
       });
       const offBanner = document.getElementById('master-off-banner');
@@ -60,17 +62,34 @@ const STORAGE_PREFIX = 'nexusInstantNotif:';
         if (/^(notif-|critical-override)/.test(key)) guardPermission(this, key);
       });
     });
-    /* Sayfa açılışında gerçek izin neyse anahtarlar onu yansıtsın: sistem izni reddedilmişse
-       ana anahtar kapalı gösterilir (kayıtlı değer de kapatılır). */
+    /* Sayfa açılışında anahtarlar gerçek durum gelene kadar kilitli (aria-busy) kalır;
+       sistem izni reddedilmişse ana anahtar kapalı gösterilir, okuma hatası sessizce
+       kapalı/açık gibi gösterilmez ve kullanıcıya dürüstçe bildirilir. */
+    const masterToggleEl = document.getElementById('master-toggle');
+    function unlockMasterToggle() {
+      if (!masterToggleEl) return;
+      masterToggleEl.disabled = false;
+      masterToggleEl.removeAttribute('aria-busy');
+    }
     if (window.nexusNotify) {
+      masterToggleEl.disabled = true;
+      masterToggleEl.setAttribute('aria-busy', 'true');
       nexusNotify.permission().then((p) => {
-        if (p !== 'denied' || nexusGetItem(STORAGE_PREFIX + 'master') === 'false') return;
-        nexusSetItem(STORAGE_PREFIX + 'master', 'false');
-        syncMaster();
-        showStatusNote(T('Sistem bildirim izni kapalı olduğu için bildirimler kapalı gösteriliyor. İzni açınca anahtarı yeniden açabilirsin.',
-          'Notifications are shown as off because system notification permission is off. Turn permission on, then switch this back on.'));
+        if (p === 'denied' && nexusGetItem(STORAGE_PREFIX + 'master') !== 'false') {
+          nexusSetItem(STORAGE_PREFIX + 'master', 'false');
+          syncMaster();
+          showStatusNote(T('Sistem bildirim izni kapalı olduğu için bildirimler kapalı gösteriliyor. İzni açınca anahtarı yeniden açabilirsin.',
+            'Notifications are shown as off because system notification permission is off. Turn permission on, then switch this back on.'));
+        }
+      }).catch(() => {
+        showStatusNote(T('Sistem bildirim izni okunamadı. Ayarlar bu cihazda kayıtlı haliyle gösteriliyor.',
+          'Could not read system notification permission. Showing saved settings from this device.'));
+      }).finally(() => {
+        unlockMasterToggle();
         refreshStatus();
       });
+    } else {
+      unlockMasterToggle();
     }
     document.getElementById('quiet-toggle').addEventListener('change', function () { nexusSetItem(STORAGE_PREFIX + 'quietEnabled', this.checked.toString()); syncQuietMode(); });
     document.getElementById('quiet-start').addEventListener('change', function () { nexusSetItem(STORAGE_PREFIX + 'quietStart', this.value); });
@@ -130,7 +149,7 @@ const STORAGE_PREFIX = 'nexusInstantNotif:';
       }
       const bits = [];
       bits.push(on.length
-        ? T('Bildirimler açık · Seçili kanallar: ', 'Notifications on · Active channels: ') + on.map(channelName).join(', ')
+        ? T('Etkin kanallar · ', 'Active channels · ') + on.map(channelName).join(', ')
         : T('Bildirimler açık · Uyarılar yalnızca uygulama içinde gösterilir.', 'Notifications on · Alerts appear inside the app only.'));
       if (notify.dndActive()) bits.push(T('Rahatsız Etmeyin modu etkin.', 'Do Not Disturb is active.'));
       else if (notify.quietHoursActive()) bits.push(T('Sessiz saatler etkin.', 'Quiet hours are active.'));
@@ -224,5 +243,25 @@ const STORAGE_PREFIX = 'nexusInstantNotif:';
           refreshStatus();
         });
       });
+      const genTopicBtn = document.getElementById('ntfy-generate-topic');
+      const ntfyTopicInput = document.getElementById('ntfy-topic');
+      if (genTopicBtn && ntfyTopicInput) {
+        genTopicBtn.addEventListener('click', function () {
+          let rnd = '';
+          if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            const bytes = new Uint8Array(12);
+            window.crypto.getRandomValues(bytes);
+            rnd = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+          } else {
+            rnd = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+          }
+          const topic = 'nexus-' + rnd;
+          ntfyTopicInput.value = topic;
+          notify.save({ ntfy: { topic: topic } });
+          showStatusNote(T('Rastgele ntfy konusu oluşturuldu. Bu adı yalnızca kendi cihazlarında kullan.',
+            'Random ntfy topic generated. Use this name only on your own devices.'));
+          refreshStatus();
+        });
+      }
     }
     refreshStatus();

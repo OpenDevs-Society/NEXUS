@@ -21,7 +21,8 @@
 
   function render() {
     var bodyEl = document.getElementById('room-scenes-body') || document.getElementById('room-scenes-main');
-    var devices = NX.readDevices();
+    var allDevices = NX.readDevices();
+    var devices = allDevices.filter(function (d) { return NX.availableForScene(d); });
     var rooms = {};
     devices.forEach(function (d) {
       var r = String((d && d.room) || '').trim();
@@ -49,7 +50,7 @@
         }).join('') + '</div></section>';
     });
     if (!html) {
-      var noDevices = !devices.length;
+      var noDevices = !allDevices.length;
       var previewScenes = SCENES.filter(function (s) {
         return ['movie-mode', 'reading', 'dinner', 'focus', 'sleep-mode', 'cool-down'].indexOf(s[0]) !== -1;
       });

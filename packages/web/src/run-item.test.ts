@@ -13,10 +13,17 @@ const a = controls.indexOf("var SECURITY_MODES");
 const b = controls.indexOf("function deviceUrl");
 const BLOCK = controls.slice(a, b);
 
-type Dev = { name: string; host?: string };
+type Dev = {
+  name: string;
+  host?: string;
+  id?: string;
+  protocol?: string;
+  mac?: string;
+  state?: { switch?: boolean };
+};
 function load(devices: Dev[]) {
   const store: Record<string, string> = {};
-  const setField = vi.fn();
+  const setField = vi.fn((index: number) => devices[index]);
   const runScene = vi.fn(() => ({ changed: 2, lanDevices: [], title: "Film modu" }));
   const fn = new Function(
     "SCENES",
@@ -26,7 +33,15 @@ function load(devices: Dev[]) {
     "setField",
     "isLan",
     "nexusSetItem",
-    BLOCK + "; return { runItem, itemRunnable };",
+    "window",
+    "hasCap",
+    "stateOf",
+    controls.slice(
+      controls.indexOf("function pendingSetup("),
+      controls.indexOf("function sendCommand("),
+    ) +
+      BLOCK +
+      "; return { runItem, itemRunnable };",
   );
   const api = fn(
     { "movie-mode": { title: "Film modu" } },
@@ -36,6 +51,9 @@ function load(devices: Dev[]) {
     setField,
     (d: Dev) => !!d.host,
     (k: string, v: string) => (store[k] = v),
+    {},
+    () => true,
+    (d: Dev) => d.state || {},
   );
   return { ...api, setField, runScene, store };
 }
@@ -43,6 +61,24 @@ function load(devices: Dev[]) {
 const devs: Dev[] = [{ name: "Salon Lambası", host: "192.168.1.20" }, { name: "Klima" }];
 
 describe("NX.runItem", () => {
+  it("keeps incomplete pairings out and resolves a verified device by ID", () => {
+    const { runItem, setField } = load([
+      { name: "PC", id: "pc", protocol: "wol", host: "192.0.2.1" },
+      { name: "Priz", id: "pending", protocol: "shelly", host: "192.0.2.2", state: {} },
+      { name: "Priz", id: "live", protocol: "shelly", host: "192.0.2.3", state: { switch: false } },
+    ]);
+    const result = runItem({
+      title: "Test",
+      actions: ["pc", "pending", "live", "gone"].map((deviceId) => ({
+        deviceId,
+        name: "Priz",
+        field: "switch",
+        value: true,
+      })),
+    });
+    expect(result.changed).toBe(1);
+    expect(setField).toHaveBeenCalledExactlyOnceWith(2, "switch", true);
+  });
   it("hazır senaryolu kaydı runScene ile çalıştırır", () => {
     const { runItem, runScene } = load(devs);
     const r = runItem({ title: "Film", sceneId: "movie-mode", actions: [] });

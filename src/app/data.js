@@ -628,7 +628,7 @@ function bindHomeLive() {
         if (document.hidden) return;
         forEachHomeDevice((d, i) => {
             if (NX.isLan(d) && d.protocol !== 'wol') NX.refreshFromDevice(i);
-        });
+        }, true);
     };
     refresh();
     window.addEventListener('offline', renderDevices);
@@ -684,6 +684,7 @@ function getLocalDevices() {
     }
     if (Array.isArray(paired)) {
         paired.forEach((d, i) => {
+            if (window.NX?.pendingSetup?.(d)) return;
             if (!d || !d.name || !d.host) return; // bağlanmamış cihaz hiçbir listede eklenmiş görünmez
             if (list.some(x => x.name === d.name && !x.linked)) return; // aynı cihazı iki kaynakta sayılmasın
             // Ağ yokken ya da cihaza ulaşılamadığı bilindiğinde "Bağlı" yazmak yanlış olur.
@@ -708,6 +709,23 @@ window.renameNexusDevice = function(id, newName) {
     return true;
 };
 
+function uniqueNexusEvents(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    return list.filter(event => {
+        if (!event || typeof event !== 'object') return false;
+        if (!event.id) return true;
+        if (seen.has(event.id)) return false;
+        seen.add(event.id);
+        return true;
+    });
+}
+
+function syncDeviceAddLink() {
+    const grid = document.getElementById('dynamic-devices-grid');
+    document.getElementById('home-devices-add-link')?.classList.toggle('hidden', grid?.dataset.empty === 'true' && !grid.classList.contains('hidden'));
+}
+
 function homeRoomGate() {
     try { return window.nexusHouseholdCloud?.roomGate?.(); } catch { return null; }
 }
@@ -715,9 +733,10 @@ function homeRoomVisible(device, gate) {
     return !Array.isArray(gate) || !device.room || gate.includes(device.room);
 }
 // Erişim filtresinden sonra da komut ve bağlantı bilgisi asıl dizinle eşleşmeli.
-function forEachHomeDevice(visit) {
+function forEachHomeDevice(visit, includePending = false) {
     const gate = homeRoomGate();
     (window.NX.readDevices() || []).forEach((device, index) => {
+        if (!includePending && window.NX.pendingSetup?.(device)) return;
         if (device && device.host && device.name && homeRoomVisible(device, gate)) visit(device, index);
     });
 }
@@ -1466,8 +1485,8 @@ function renderDevices() {
     const grids = document.querySelectorAll('[data-purpose="devices-grid"]');
     if (grids.length === 0) return;
 
-    const addLink = document.getElementById('home-devices-add-link');
-    if (addLink) addLink.classList.toggle('hidden', devices.length === 0);
+    grids.forEach(grid => { grid.dataset.empty = String(!devices.length); });
+    syncDeviceAddLink();
     
     let html = '';
     
@@ -1639,8 +1658,10 @@ function renderStatusStrip() {
     const NX = window.NX;
     if (!NX || typeof NX.readDevices !== 'function' || typeof NX.statusOf !== 'function') { host.hidden = true; return; }
     const T = window.nexusT || function (tr) { return tr; };
-    let lights = 0, lightsOn = 0, climate = null, waiting = 0;
+    let lights = 0, lightsOn = 0, climate = null, waiting = 0, total = 0;
     forEachHomeDevice((d, i) => {
+        total++;
+        if (d.protocol === 'wol') return;
         if (homeDeviceUnavailable(d, i)) { waiting++; return; }
         const kind = NX.kindOf(d);
         const s = NX.stateOf(d) || {};
@@ -1655,7 +1676,7 @@ function renderStatusStrip() {
         const t = typeof climate.target === 'number' && isFinite(climate.target) && NX.fmtTemp ? NX.fmtTemp(climate.target) : '';
         chips.push({ on, text: on ? (t ? T('İklim: {0}', 'Climate: {0}').split('{0}').join(t) : T('İklim açık', 'Climate on')) : T('İklim kapalı', 'Climate off') });
     }
-    if (waiting) chips.push({ warn: true, text: T('{0} cihaz bağlı değil', '{0} not connected').split('{0}').join(waiting) });
+    if (waiting) chips.push({ warn: true, text: waiting === total ? T('Bağlı cihaz yok', 'No devices connected') : T('{0} cihaz bağlı değil', '{0} not connected').split('{0}').join(waiting) });
     if (!chips.length) { host.hidden = true; host.innerHTML = ''; return; }
     host.hidden = false;
     host.innerHTML = chips.map(c => `<span class="nx-status-chip${c.on ? ' is-on' : ''}${c.warn ? ' is-warn' : ''}"><i aria-hidden="true"></i>${c.text}</span>`).join('');

@@ -9,9 +9,10 @@ lucide.createIcons();
       var devices = [];
       try { devices = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || []; } catch (e) {}
       var meterIdx = [];
-      devices.forEach(function (d, i) { if (NX.hasPower(d)) meterIdx.push(i); });
+      devices.forEach(function (d, i) { if (NX.availableForScene(d) && NX.hasCap(d, 'energy')) meterIdx.push(i); });
 
       function render(totalW, count) {
+        if (totalW === null) out.textContent = '—';
         if (count > 0 && totalW !== null) {
           out.textContent = String(Math.round(totalW));
           note.textContent = count + ' güç ölçümlü cihazdan gerçek okuma.';
@@ -23,32 +24,21 @@ lucide.createIcons();
       }
 
       if (!meterIdx.length) { render(null, 0); return; }
-      // Önce bilinen son değerle çiz, sonra yerel ağdan tazele
-      var lastSum = 0, haveAny = false;
-      meterIdx.forEach(function (i) {
-        var p = devices[i] && devices[i].fields && devices[i].fields.power;
-        if (typeof p === 'number') { lastSum += p; haveAny = true; }
-      });
-      render(haveAny ? lastSum : null, meterIdx.length);
-      Promise.all(meterIdx.map(function (i) { return NX.refreshFromDevice(i); }))
-        .then(function (results) {
-          var devices2 = [];
-          try { devices2 = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || []; } catch (e) {}
-          var sum = 0, ok = 0;
-          meterIdx.forEach(function (i) {
-            var p = devices2[i] && devices2[i].fields && devices2[i].fields.power;
-            if (typeof p === 'number') { sum += p; ok++; }
-          });
-          render(ok ? sum : null, meterIdx.length);
-          // Geçmişe yalnızca bu yenilemede gerçekten okunan cihazlar yazılır (eski değer örnek sayılmaz).
+      function sample() {
+        var current = NX.readDevices();
+        var indices = [];
+        current.forEach(function (d, i) { if (NX.availableForScene(d) && NX.hasCap(d, 'energy')) indices.push(i); });
+        Promise.all(indices.map(function (i) { return NX.refreshFromDevice(i, true); })).then(function (results) {
           var fresh = [];
-          meterIdx.forEach(function (i, j) {
-            var p = devices2[i] && devices2[i].fields && devices2[i].fields.power;
-            if (results && results[j] && typeof p === 'number') fresh.push({ name: devices2[i].name, w: p });
+          results.forEach(function (live, j) {
+            if (live && Number.isFinite(live.power) && live.power >= 0) fresh.push({ id: current[indices[j]].id, name: current[indices[j]].name, w: live.power });
           });
+          render(fresh.length ? fresh.reduce(function (sum, d) { return sum + d.w; }, 0) : null, fresh.length || indices.length);
           if (fresh.length && window.__ehRecord) { window.__ehRecord(fresh); window.__ehDraw(); }
-        })
-        .catch(function () { /* tazeleme başarısızsa son bilinen değer kalır */ });
+        }).catch(function () { render(null, indices.length); });
+      }
+      sample();
+      setInterval(function () { if (!document.hidden) sample(); }, 300000);
     })();
 
     // Tüketim geçmişi: yalnızca gerçek okumalardan örnek biriktirilir (5 dk'da en çok bir örnek, 7 gün sınırı).
@@ -71,7 +61,11 @@ lucide.createIcons();
       if (!d.length) return list;
       var last = list[list.length - 1];
       if (last && t - last.t < EH_BUCKET_MS) return list;
-      list.push({ t: t, w: total, d: d });
+      var sample = { t: t, w: total, d: d };
+      if (d.length === perDevice.length && perDevice.every(function (x) { return !!x.id; })) {
+        sample.ids = perDevice.map(function (x) { return x.id; });
+      }
+      list.push(sample);
       return ehTrim(list, t);
     }
     // [from, to] içindeki ölçülmüş enerji: { kwh, coveredMs }
@@ -79,6 +73,7 @@ lucide.createIcons();
       var kwh = 0, covered = 0;
       for (var i = 1; i < (samples || []).length; i++) {
         var a = samples[i - 1], b = samples[i];
+        if (!a || !b || !Number.isFinite(a.w) || !Number.isFinite(b.w)) continue;
         var gap = b.t - a.t;
         if (gap <= 0 || gap > EH_MAX_GAP_MS) continue;
         var t0 = Math.max(a.t, from), t1 = Math.min(b.t, to);
@@ -138,13 +133,21 @@ lucide.createIcons();
       function draw() {
         var now = Date.now(), samples = ehTrim(load(), now);
         var body = document.getElementById('eh-body'), empty = document.getElementById('eh-empty');
+        var coverage = document.getElementById('eh-coverage');
         if (!body || !empty) return;
-        if (!samples.length) { body.classList.add('hidden'); empty.classList.remove('hidden'); return; }
+        if (!samples.length) {
+          body.classList.add('hidden'); empty.classList.remove('hidden');
+          if (coverage) coverage.textContent = '';
+          return;
+        }
         empty.classList.add('hidden'); body.classList.remove('hidden');
         var daily = ehDaily(samples, now, 7);
         var labels = daily.map(function (x) { return new Date(x.start).toLocaleDateString(undefined, { weekday: 'short' }); });
         var today = daily[daily.length - 1].kwh;
         var wk = ehIntegrate(samples, now - 7 * 86400000, now);
+        if (coverage) coverage.textContent = samples.length + tr(' ölçüm') + ' · ' +
+          tr('Son 7 günde ölçülen süre') + ' ' + Math.floor(wk.coveredMs / 3600000) + tr(' sa ') + Math.floor(wk.coveredMs / 60000 % 60) +
+          tr(' dk. 30 dakikayı aşan boşluklar hesaba katılmaz.');
         var weekKwh = wk.coveredMs > 0 ? wk.kwh : null;
         document.getElementById('eh-chart').innerHTML = ehChartSvg(daily, labels, tr('Günlük tüketim, son 7 gün (kWh)') + ': ' + daily.map(function (x, i) { return labels[i] + ' ' + (x.kwh === null ? tr('ölçüm yok') : fmt(x.kwh)); }).join(', '));
         document.getElementById('eh-today').textContent = today === null ? '—' : fmt(today);
@@ -169,6 +172,10 @@ lucide.createIcons();
       window.__ehDraw = draw;
       window.__ehRecord = function (perDevice) {
         nexusSetItem(KEY, JSON.stringify(ehAppend(load(), Date.now(), perDevice)));
+        window.nexusEnergyPlan?.renderCard();
+        document.getElementById('export-row')?.classList.remove('hidden');
+        var hint = document.getElementById('export-note');
+        if (hint) hint.textContent = '';
       };
       draw();
     })();
@@ -176,11 +183,15 @@ lucide.createIcons();
     // geçmiş boşsa yalnızca son okumalar verilir, uydurma satır üretilmez. Veri cihazdan çıkmaz, dosya yerelde oluşur.
     // >>> energy-export
     function energyRows(devices) {
-      var at = new Date().toISOString();
       var rows = [];
       (devices || []).forEach(function (d) {
-        var p = d && d.fields && d.fields.power;
-        if (typeof p === 'number' && isFinite(p)) rows.push({ device: String(d.name || ''), power_w: p, read_at: at });
+        var st = d && d.state || {};
+        var p = st.power, at = typeof st.powerReadAt === 'string' ? Date.parse(st.powerReadAt) : NaN;
+        // Timestamp olmayan eski değer "az önce okundu" diye dışa aktarılmaz;
+        // fields HA komut durumudur, güç ölçümü değildir.
+        if (typeof p === 'number' && isFinite(p) && p >= 0 && isFinite(at)) {
+          rows.push({ device: String(d.name || ''), power_w: p, read_at: new Date(at).toISOString() });
+        }
       });
       return rows;
     }
@@ -233,7 +244,7 @@ lucide.createIcons();
       function current() {
         var devices = [];
         try { devices = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || []; } catch (e) {}
-        return energyRows(devices);
+        return energyRows(devices.filter(function (d) { return NX.availableForScene(d) && NX.hasCap(d, 'energy'); }));
       }
       function hist() {
         var s = []; try { s = JSON.parse(nexusGetItem('nexusEnergyHistory') || '[]') || []; } catch (e) {}
@@ -291,23 +302,14 @@ lucide.createIcons();
       });
       if (window.lucide) lucide.createIcons();
     })();
-    // Detay sayfasında etkinleştirilen stratejileri rozetle göster.
-    // Konum tabanlı stratejiler henüz otomatik çalışmadığı için rozet de
-    // bunu açıkça söyler (zamanlama tabanlı olan motorla gerçekten çalışır).
-    (function () {
-      var map = {};
-      try { map = JSON.parse(nexusGetItem('nexusEnergyEnabledMap') || '{}'); } catch (e) { map = {}; }
-      document.querySelectorAll('[data-title]').forEach(function (card) {
-        if (map[card.dataset.title]) {
-          var badge = card.querySelector('.strategy-state');
-          if (badge) {
-            var isNight = card.dataset.title.indexOf('Gece bekleme') !== -1;
-            badge.textContent = isNight ? '· Etkin (her gece 23:00)' : '· Etkin (konum tetiklemesi yakında)';
-            badge.classList.remove('hidden');
-          }
-        }
+    function updateBadges() {
+      document.querySelectorAll('[data-strategy]').forEach(function (card) {
+        var badge = card.querySelector('.strategy-state');
+        if (badge) badge.classList.toggle('hidden', !nexusEnergyStrategies.active(card.dataset.title));
       });
-    })();
+    }
+    updateBadges();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
     // Bottom sheet helpers
     function openSheet(name) {
       document.getElementById('sheet-backdrop').classList.remove('hidden');

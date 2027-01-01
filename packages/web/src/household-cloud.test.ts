@@ -942,3 +942,45 @@ describe("Sunucu bildirimi — istemci durumları (dürüst)", () => {
     expect(ev.find((e: any) => e.id === "hmsg-m2").pushed).toBe(false);
   });
 });
+
+describe("Aile — ince taneli izinler (camera_view / lock_control)", () => {
+  it("eski kayıtlarda control değerinden miras alır; açıkça false verilirse kapatır", () => {
+    const { hc } = load({});
+    const inherited = hc._internal.permsOf({ role: "member", perms: { control: true } });
+    expect(inherited.camera_view).toBe(true);
+    expect(inherited.lock_control).toBe(true);
+
+    const restricted = hc._internal.permsOf({
+      role: "member",
+      perms: { control: true, camera_view: false, lock_control: false },
+    });
+    expect(restricted.control).toBe(true);
+    expect(restricted.camera_view).toBe(false);
+    expect(restricted.lock_control).toBe(false);
+
+    const owner = hc._internal.permsOf({
+      role: "owner",
+      perms: { control: false, camera_view: false, lock_control: false },
+    });
+    expect(owner.camera_view).toBe(true);
+    expect(owner.lock_control).toBe(true);
+  });
+
+  it("canViewCamera ve canControlLock önbellekteki izinlere göre kısıtlar", () => {
+    const { hc, storage } = load({});
+    storage.setItem(
+      "nexusHousehold",
+      JSON.stringify([
+        {
+          id: "h-1",
+          cloud: true,
+          myRole: "member",
+          myPerms: { control: true, camera_view: false, lock_control: false },
+        },
+      ]),
+    );
+    expect(hc.canControl()).toBe(true);
+    expect(hc.canViewCamera()).toBe(false);
+    expect(hc.canControlLock()).toBe(false);
+  });
+});

@@ -23,6 +23,30 @@ function getPairedDevices() {
   return Array.isArray(devices) ? devices : [];
 }
 
+// Keep incomplete records accessible for repair/removal without counting them
+// as control targets. Never renumber links after filtering.
+(function pendingDevices() {
+  var main = document.querySelector("main");
+  if (!main || !window.NX?.pendingSetup) return;
+  var group = document.createElement("details");
+  var summary = document.createElement("summary");
+  group.className = "rounded-2xl bg-white p-4 shadow-sm";
+  summary.className = "text-sm font-semibold cursor-pointer";
+  summary.textContent = onvifText("Bağlantı bekleyen cihazlar", "Devices awaiting connection");
+  group.appendChild(summary);
+  var gate = window.nexusHouseholdCloud?.roomGate?.();
+  getPairedDevices().forEach(function (d, i) {
+    if (!d || !d.host || !d.name || !NX.pendingSetup(d)) return;
+    if (Array.isArray(gate) && d.room && !gate.includes(d.room)) return;
+    var link = document.createElement("a");
+    link.className = "block py-3 text-sm font-medium";
+    link.href = "nexus-device.html?i=" + i;
+    link.textContent = d.name;
+    group.appendChild(link);
+  });
+  if (group.childElementCount > 1) main.appendChild(group);
+})();
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -285,7 +309,14 @@ function storeFoundDevice(found) {
     )
       .replace(/[^a-z0-9]+/gi, "-")
       .toLowerCase();
-    window.nexusLan.secrets.set(secretId, secret);
+    if (!window.nexusLan.secrets.set(secretId, secret)) {
+      var target = document.getElementById("ha-status") || document.getElementById("ha-direct-status");
+      if (target) {
+        target.classList.remove("hidden");
+        setCardStatus(target, "Güvenli depoya erişilemedi. Cihaz eklenmedi.", "error");
+      }
+      return false;
+    }
   }
   if (
     !devices.some(function (d) {
@@ -474,7 +505,7 @@ function renderHaPairing(target, host) {
   target.innerHTML =
     '<div class="plain-card rounded-2xl border border-slate-100 bg-white p-4 dark:border-slate-800">' +
     '<p class="text-sm font-bold">Home Assistant bulundu</p>' +
-    '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Home Assistant\'ta Profil → Güvenlik → Uzun ömürlü erişim jetonları bölümünden bir jeton oluştur ve buraya yapıştır. Jeton yalnızca bu cihazda saklanır.</p>' +
+    '<p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-300">Home Assistant\'ta Profil → Güvenlik → Uzun ömürlü erişim jetonları bölümünden bir jeton oluştur ve buraya yapıştır. HTTPS önerilir. HTTP kullanırsan jeton ağda şifrelenmeden iletilir.</p>' +
     '<input id="ha-token" type="password" autocomplete="off" data-enter="connectHomeAssistant" enterkeyhint="go" class="mt-3 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-sm dark:bg-slate-900 dark:border-slate-700" placeholder="Erişim jetonu">' +
     '<button type="button" id="ha-connect-btn" data-pair-action="connect-home-assistant" class="mt-3 w-full min-h-[44px] rounded-full bg-[#4C7DFF] text-sm font-bold text-white active:scale-[0.98]">Bağlan</button>' +
     '<p id="ha-status" class="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-300"></p>' +
@@ -492,22 +523,35 @@ function connectHaDirect() {
     if (status) { status.classList.remove("hidden"); setCardStatus(status, "Home Assistant sunucu adresini gir.", "error"); }
     return;
   }
-  if (!/^https?:\/\//i.test(rawHost)) rawHost = "http://" + rawHost;
+  if (!/^https?:\/\//i.test(rawHost)) rawHost = "https://" + rawHost;
   rawHost = rawHost.replace(/\/+$/, "");
   if (!token) {
     if (status) { status.classList.remove("hidden"); setCardStatus(status, "Erişim jetonunu yapıştır.", "error"); }
+    return;
+  }
+  try {
+    var address = new URL(rawHost);
+    if (address.username || address.password || address.pathname !== "/" || address.search || address.hash) throw new Error();
+    rawHost = address.origin;
+  } catch (e) {
+    if (status) { status.classList.remove("hidden"); setCardStatus(status, "Yalnızca sunucu adresini gir. Jetonu ayrı alana yaz.", "error"); }
     return;
   }
   if (!window.nexusLan || !window.nexusLan.homeassistant || typeof window.nexusLan.homeassistant.entities !== "function") {
     if (status) { status.classList.remove("hidden"); setCardStatus(status, "Bu ortamda yerel bağlantı hazır değil.", "error"); }
     return;
   }
-  haConn = { host: rawHost, token: token };
+  haConn = { host: rawHost, token: null };
+  haEntities = [];
+  document.getElementById("ha-list").replaceChildren();
   if (btn) btn.disabled = true;
   if (status) { status.classList.remove("hidden"); setCardStatus(status, "Home Assistant'a bağlanılıyor…", "info"); }
   window.nexusLan.homeassistant
     .entities(rawHost, token)
     .then(function (list) {
+      if (!haConn || haConn.host !== rawHost) return;
+      haConn.token = token;
+      tokenInput.value = "";
       haEntities = Array.isArray(list) ? list : [];
       if (status) {
         setCardStatus(
@@ -661,6 +705,7 @@ function connectHomeAssistant() {
   window.nexusLan.homeassistant
     .entities(haConn.host, token)
     .then(function (list) {
+      document.getElementById("ha-token").value = "";
       haConn.token = token;
       haEntities = list;
       setCardStatus(

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 /**
  * Cihaz sırlarının (nexusLanSecrets) masaüstünde şifreli saklanması. Şifreleme burada tersine çevrilebilir bir
  * SAHTE işlemle (base64) taklit edilir; gerçek Electron safeStorage ile doğrulanmış DEĞİLDİR. Sınanan: önek,
- * eski düz kaydın taşınması, anahtarlık yokken düz kalma ve şifreli kaydın köprüsüz okunamaması.
+ * eski düz kaydın taşınması, anahtarlık yokken yazmanın engellenmesi ve şifreli kaydın köprüsüz okunamaması.
  */
 const CONNECTORS = readFileSync(resolve(__dirname, "../../../src/app/lan-connectors.js"), "utf8");
 
@@ -79,10 +79,22 @@ describe("cihaz sırları şifreli depo", () => {
     expect(seen).toEqual(["Bearer eski-jeton", "Bearer eski-jeton"]);
   });
 
-  it("anahtarlık yoksa düz JSON kalır", () => {
+  it("masaüstü anahtarlığı yoksa düz kayıt yapılmaz", () => {
     const { lan, store } = load(crypt(false));
-    lan.secrets.set("d1", { a: "b" });
-    expect(JSON.parse(store.get("nexusLanSecrets")!)).toEqual({ d1: { a: "b" } });
+    expect(lan.secrets.set("d1", { haToken: "demo" })).toBe(false);
+    expect(store.has("nexusLanSecrets")).toBe(false);
+  });
+
+  it("yerel kasa olmadan Home Assistant jetonu açık yazılmaz", () => {
+    const { lan, store } = load(undefined);
+    expect(lan.secrets.set("d1", { haToken: "demo" })).toBe(false);
+    expect(store.has("nexusLanSecrets")).toBe(false);
+  });
+
+  it("şifreleme çalışmadığında düz kayda dönmez", () => {
+    const { lan, store } = load({ ...crypt(), encrypt: () => null });
+    expect(lan.secrets.set("d1", { haToken: "demo" })).toBe(false);
+    expect(store.has("nexusLanSecrets")).toBe(false);
   });
 
   it("şifreli kayıt köprü olmadan okunamaz (boş döner, çökmez)", () => {
@@ -91,5 +103,7 @@ describe("cihaz sırları şifreli depo", () => {
     const b = load(undefined);
     b.store.set("nexusLanSecrets", a.store.get("nexusLanSecrets")!);
     expect(b.lan.secrets.get("d1")).toBeNull();
+    expect(b.lan.secrets.set("d2", { haToken: "demo" })).toBe(false);
+    expect(b.store.get("nexusLanSecrets")).toEqual(a.store.get("nexusLanSecrets"));
   });
 });

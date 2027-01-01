@@ -15,10 +15,10 @@ const PAGE =
 
 describe("kamera anlık görüntü", () => {
   it("gizli moddaki kameradan görüntü çekilmez (host gizlilikte null)", () => {
-    expect(PAGE).toContain("d.fields.privacy === true");
+    expect(PAGE).toContain("d?.state?.privacy ?? d?.fields?.privacy");
     expect(PAGE).toContain("snapHostOf");
     // snapAll gizlilik modunu atlar
-    expect(PAGE).toMatch(/privacy === true\)\) snapTick|privacy === true\) snapTick/s);
+    expect(PAGE).toContain("if (host && !privacy && allowed(d)) snapTick");
   });
 
   it("yollar sırayla denenir; masaüstünde ikili köprü, web'de img kullanılır", () => {
@@ -40,6 +40,7 @@ const PAGE_SCRIPT = readFileSync(resolve(APP, "nexus-multi-video-page.js"), "utf
 
 type CameraHarnessOptions = {
   privacy?: boolean;
+  livePrivacy?: boolean;
   host?: string;
   protocol?: string;
   fetchSnapshot?: (device: any, uri: string) => Promise<any>;
@@ -83,6 +84,7 @@ function loadCamera(options: CameraHarnessOptions = {}) {
     kind: "camera",
     caps: ["camera", "snapshot"],
     options: { snapshotUri: "http://192.168.1.34:8080/discovered.jpg" },
+    state: { privacy: options.livePrivacy },
     fields: { privacy: options.privacy === true },
   };
   const NX = {
@@ -193,6 +195,15 @@ describe("kamera ONVIF davranışları", () => {
     expect(camera.desktopCalls).toHaveLength(0);
     expect(camera.img.src).toBe("blob:camera-1");
     expect(camera.label.textContent).toBe("Canlı anlık görüntü");
+  });
+
+  it("güncel gizlilik durumu eski kaydın önüne geçer", async () => {
+    const camera = loadCamera({ livePrivacy: true, privacy: false });
+    await flushCamera();
+    expect(camera.urlCalls).toHaveLength(0);
+    expect(camera.fetchCalls).toHaveLength(0);
+    expect(camera.desktopCalls).toHaveLength(0);
+    expect(camera.imageCalls()).toBe(0);
   });
 
   it("gizlilik modunda URI çözmez ve hiçbir ağ transports kullanmaz", async () => {

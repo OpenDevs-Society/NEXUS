@@ -302,6 +302,19 @@
     }, 700);
   }
 
+  var aiShareEl = document.getElementById('ai-share-devices');
+  if (aiShareEl) {
+    try {
+      var sharePref = nexusGetItem('nexusAiShareDevices');
+      aiShareEl.checked = sharePref !== 'false';
+    } catch (e) {
+      aiShareEl.checked = true;
+    }
+    aiShareEl.addEventListener('change', function () {
+      try { nexusSetItem('nexusAiShareDevices', aiShareEl.checked ? 'true' : 'false'); } catch (e) {}
+    });
+  }
+
   function syncAttachMenuLang() {
     var menu = document.getElementById('attach-menu');
     if (!menu) return;

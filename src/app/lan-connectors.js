@@ -2165,9 +2165,7 @@
 
   // --- gizli bilgi deposu (bu cihaza özel, buluta gitmez) ----------------------------------------
   var SECRET_KEY = "nexusLanSecrets";
-  // Masaüstü uygulamasında kayıt işletim sistemi anahtarlığıyla şifrelenir ("enc1:" öneki); tarayıcı ve
-  // anahtarlığı olmayan ortamlarda düz JSON kalır (UI/belgeler bunu dürüstçe söyler). Eski düz kayıt ilk
-  // okumada şifrelenip yerine yazılır.
+  // Native vault failures must never downgrade an encrypted store to plaintext.
   var SECRET_ENC = "enc1:";
   function secretCrypt() {
     var d = desktopBridge(), c = (d && d.secretCrypt) || window.NexusSecure; // masaüstü safeStorage ya da Android Keystore
@@ -2175,26 +2173,29 @@
   }
   function rawGet() { return typeof window.nexusGetItem === "function" ? window.nexusGetItem(SECRET_KEY) : localStorage.getItem(SECRET_KEY); }
   function rawSet(v) { if (typeof window.nexusSetItem === "function") window.nexusSetItem(SECRET_KEY, v); else localStorage.setItem(SECRET_KEY, v); }
-  function readSecrets() {
+  function readSecrets(strict) {
     try {
       var raw = rawGet() || "{}", c = secretCrypt();
       if (raw.indexOf(SECRET_ENC) === 0) {
-        if (!c) return {};
+        if (!c) return strict ? null : {};
         var plain = c.decrypt(raw.slice(SECRET_ENC.length));
-        raw = plain == null ? "{}" : plain;
+        if (!plain) return strict ? null : {};
+        raw = plain;
       } else if (c && raw !== "{}") {
         var enc = c.encrypt(raw);
         if (enc) rawSet(SECRET_ENC + enc); // eski düz kaydı taşı
       }
       var all = JSON.parse(raw);
-      return all && typeof all === "object" ? all : {};
-    } catch (e) { return {}; }
+      return all && typeof all === "object" && !Array.isArray(all) ? all : (strict ? null : {});
+    } catch (e) { return strict ? null : {}; }
   }
   function writeSecrets(all) {
     try {
       var raw = JSON.stringify(all), c = secretCrypt(), enc = c ? c.encrypt(raw) : null;
-      rawSet(enc ? SECRET_ENC + enc : raw);
-      return true;
+      if (!enc && (Object.values(all).some(function (s) { return s?.haToken; }) || c || window.nexusDesktop?.secretCrypt || window.NexusSecure || (rawGet() || "").startsWith(SECRET_ENC))) return false;
+      var stored = enc ? SECRET_ENC + enc : raw;
+      rawSet(stored);
+      return rawGet() === stored;
     } catch (e) { return false; }
   }
   function secretsFor(device) {
@@ -2204,8 +2205,8 @@
   }
   var secrets = {
     get: function (id) { return readSecrets()[id] || null; },
-    set: function (id, obj) { var all = readSecrets(); all[id] = Object.assign({}, all[id] || {}, obj); return writeSecrets(all); },
-    remove: function (id) { var all = readSecrets(); delete all[id]; return writeSecrets(all); },
+    set: function (id, obj) { var all = readSecrets(true); if (!all) return false; all[id] = Object.assign({}, all[id] || {}, obj); return writeSecrets(all); },
+    remove: function (id) { var all = readSecrets(true); if (!all) return false; delete all[id]; return writeSecrets(all); },
   };
   // Home Assistant jetonu ve Hue kullanıcı anahtarı cihaz kaydında değil gizli depoda durur; protokole
   // verilen kopyaya burada eklenir.

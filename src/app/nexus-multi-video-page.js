@@ -2,9 +2,26 @@
   lucide.createIcons();
   var devices = [];
   try { devices = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || []; } catch (e) {}
-  var cams = devices.filter(function (d) { return window.NX && NX.kindOf(d) === 'camera'; });  var list = document.getElementById('camera-list');
+  function privateCamera(d) { return (d?.state?.privacy ?? d?.fields?.privacy) === true; }
+  function allowed(d) { return !NX.householdAllows || NX.householdAllows(d, 'camera_view'); }
+  var cams = devices.filter(function (d) { return window.NX && NX.kindOf(d) === 'camera' && allowed(d); });
+  var list = document.getElementById('camera-list');
   var empty = document.getElementById('camera-empty');
   var count = document.getElementById('camera-count');
+
+  if (
+    window.nexusHouseholdCloud &&
+    typeof window.nexusHouseholdCloud.canViewCamera === 'function' &&
+    !window.nexusHouseholdCloud.canViewCamera()
+  ) {
+    count.textContent = '';
+    list.innerHTML =
+      '<div class="nx-notice nx-notice--warn" role="status" aria-live="polite">' +
+      'Kamera izleme iznin yok. Ev sahibi izni açabilir.' +
+      '</div>';
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
 
   count.textContent = cams.length ? cams.length + ' cihaz' : '';
 
@@ -133,7 +150,7 @@
   list.innerHTML = cams.map(function (d) {
     var i = devices.indexOf(d);
     var status = NX.statusOf(d).text;
-    var privacy = d && d.fields && d.fields.privacy === true;
+    var privacy = privateCamera(d);
     var discovered = !privacy ? onvifUrlOf(d) : null;
     var host = !privacy ? snapHostOf(d) : null;
     if (!host && discovered) host = discovered.replace(/^https?:\/\//, '').split('/')[0];
@@ -167,13 +184,27 @@
   function snapAll() {
     cams.forEach(function (d) {
       var i = devices.indexOf(d);
-      var privacy = d.fields && d.fields.privacy === true;
+      var privacy = privateCamera(d);
       var host = !privacy ? snapHostOf(d) : null;
       var discovered = !privacy ? onvifUrlOf(d) : null;
       if (!host && discovered) host = discovered.replace(/^https?:\/\//, '').split('/')[0];
-      if (host && !(d.fields && d.fields.privacy === true)) snapTick(i, host);
+      if (host && !privacy && allowed(d)) snapTick(i, host);
     });
   }
+  function checkAccess() {
+    var current = NX.readDevices ? NX.readDevices() : devices;
+    if (!cams.some(function (d) {
+      var now = current[devices.indexOf(d)];
+      return !now || now.id !== d.id || !allowed(now) || privateCamera(now) !== privateCamera(d);
+    })) return;
+    clearInterval(snapTimer);
+    list.replaceChildren();
+    location.reload();
+  }
+  window.addEventListener('nexusHouseholdChanged', checkAccess);
+  window.addEventListener('storage', function (e) {
+    if (/nexus(Household|PairedDevices)$/.test(e.key || '')) checkAccess();
+  });
   snapAll();
   snapTimer = setInterval(snapAll, 3000);
   window.addEventListener('pagehide', function () { if (snapTimer) clearInterval(snapTimer); });

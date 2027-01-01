@@ -8,7 +8,9 @@
       var meters = false;
       try {
         var ds = JSON.parse(nexusGetItem('nexusPairedDevices') || '[]') || [];
-        meters = !!(window.NX && ds.some(function (d) { return NX.hasPower(d); }));
+        meters = !!(window.NX && ds.some(function (d) {
+          return NX.availableForScene(d) && NX.hasCap(d, 'energy');
+        }));
       } catch (e) {}
       // Düzen geçmiş varlığına göre seçilir (önceden !meters && !hasHistory idi; ölçer olup
       // geçmişi olmayan kullanıcıda sol kolon boş kalıp stratejiler sağ kolona sıkışıyordu).

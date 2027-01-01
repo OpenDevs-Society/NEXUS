@@ -206,16 +206,64 @@ lucide.createIcons();
       document.getElementById('timezone-value').textContent = countryName(code) + extra + (now ? ' · ' + now : '');
       renderTzList(document.getElementById('tz-search').value);
     }
+    /* Türkçe ve aksan normalizasyonu: "turkiye" -> "Türkiye", "istanbul" -> "İstanbul" eşleşir */
+    function foldTzSearch(value) {
+      return String(value || '')
+        .replace(/İ/g, 'i')
+        .replace(/I/g, 'i')
+        .replace(/ı/g, 'i')
+        .toLocaleLowerCase('tr')
+        .replace(/ğ/g, 'g')
+        .replace(/ş/g, 's')
+        .replace(/ç/g, 'c')
+        .replace(/ö/g, 'o')
+        .replace(/ü/g, 'u')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+    var tzSheetReadyAt = 0;
+    var tzUndoTimer = 0;
+    function showTzUndo(prevCode, prevTz, nextLabel) {
+      var existing = document.getElementById('tz-undo-bar');
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      clearTimeout(tzUndoTimer);
+      var bar = document.createElement('div');
+      bar.id = 'tz-undo-bar';
+      bar.setAttribute('role', 'status');
+      bar.setAttribute('aria-live', 'polite');
+      bar.className = 'fixed left-4 right-4 bottom-6 z-[90] mx-auto max-w-md flex items-center justify-between gap-3 rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-xl text-sm';
+      var txt = document.createElement('span');
+      txt.className = 'min-w-0 truncate';
+      txt.textContent = 'Saat dilimi değişti: ' + nextLabel;
+      var undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.className = 'shrink-0 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/25';
+      undoBtn.textContent = 'Geri al';
+      undoBtn.addEventListener('click', function () {
+        nexusSetItem('nexusTimezoneCountry', prevCode);
+        nexusSetItem('nexusTimezone', prevTz);
+        renderTimezone();
+        clearTimeout(tzUndoTimer);
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+      });
+      bar.appendChild(txt);
+      bar.appendChild(undoBtn);
+      document.body.appendChild(bar);
+      tzUndoTimer = setTimeout(function () {
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+      }, 6000);
+    }
     function renderTzList(filter) {
       var list = document.getElementById('tz-list');
-      var q = (filter || '').trim().toLocaleLowerCase('tr');
+      var q = foldTzSearch(filter);
       var sel = selectedCountry();
       var selTz = selectedTz();
       list.innerHTML = '';
       var shown = 0;
       COUNTRIES.forEach(function (c) {
         var cityTxt = c.cityOverride || cityLabel(c.tz);
-        var hay = (c.name + ' ' + cityTxt + ' ' + c.tz).toLocaleLowerCase('tr');
+        var hay = foldTzSearch(c.name + ' ' + cityTxt + ' ' + c.tz);
         if (q && hay.indexOf(q) === -1) return;
         shown++;
         var isSel = c.tz === selTz || (c.code === sel && !COUNTRIES.some(function (x) { return x.tz === selTz; }));
@@ -227,17 +275,26 @@ lucide.createIcons();
           (isSel
             ? '<svg class="w-5 h-5 text-[#4C7DFF] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
             : '');
-        btn.addEventListener('click', function () { pickCountry(c.code, c.tz); });
+        btn.addEventListener('click', function () {
+          if (Date.now() < tzSheetReadyAt) return;
+          pickCountry(c.code, c.tz);
+        });
         list.appendChild(btn);
       });
       document.getElementById('tz-empty').classList.toggle('hidden', shown > 0);
       list.classList.toggle('hidden', shown === 0);
     }
     function pickCountry(code, tz) {
+      var prevCode = selectedCountry();
+      var prevTz = selectedTz();
+      var nextTz = tz || COUNTRY_TZ[code];
       nexusSetItem('nexusTimezoneCountry', code);
-      nexusSetItem('nexusTimezone', tz || COUNTRY_TZ[code]);
+      nexusSetItem('nexusTimezone', nextTz);
       renderTimezone();
       closeSheets();
+      if (prevCode !== code || prevTz !== nextTz) {
+        showTzUndo(prevCode, prevTz, countryName(code) + ' · ' + cityLabel(nextTz));
+      }
     }
 
     /* ---------- Bottom sheets ---------- */
@@ -245,6 +302,7 @@ lucide.createIcons();
       document.getElementById('sheet-backdrop').classList.remove('hidden');
       document.getElementById('sheet-' + name).classList.add('open');
       if (name === 'name') setTimeout(function () { nameInput.focus(); }, 260);
+      if (name === 'tz') tzSheetReadyAt = Date.now() + 360;
       if (name === 'avatar') {
         updateAvatarSheet();
         if (window.lucide) lucide.createIcons();

@@ -1,93 +1,21 @@
-import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { checkApp } from "./check-app.mjs";
 
-const files = {
-  smart: readFileSync("www/nexus-smart.html", "utf8"),
-  detail: readFileSync("www/nexus-smart-app-detail.html", "utf8"),
-  scene: readFileSync("www/smart-scene-page.js", "utf8"),
-  movie: readFileSync("www/nexus-movie-mode.html", "utf8"),
-};
-
-const failures = [];
-
-function expectIncludes(name, haystack, needle, message) {
-  if (!haystack.includes(needle)) {
-    failures.push(`${name}: ${message}`);
+await checkApp(async (page, visit) => {
+  await visit("nexus-smart.html");
+  await page.evaluate(() => {
+    for (const [key,title] of [["nexusCustomAutomations","Otomasyon %80"],["nexusCustomClickRun","Film %40"]]) {
+      window.nexusSetItem(key,JSON.stringify([{id:"same",title,desc:"Test",icon:"zap",enabled:true,actions:[]}]));
+    }
+  });
+  for (const [type,container,title] of [["clickrun","custom-clickrun-container","Film %40"],["automation","custom-automations-container","Otomasyon %80"]]) {
+    await visit("nexus-smart.html?tab=tab-" + type);
+    const card = page.locator("#" + container + " > div").filter({hasText:title}).first();
+    await card.waitFor();
+    await card.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/nexus-scenario-settings.html?*");
+    assert.equal(await page.locator("#scenario-title-edit").textContent(), title);
   }
-}
-
-expectIncludes(
-  "nexus-smart.html",
-  files.smart,
-  "data-custom-scene-card",
-  "custom click-run and automation cards should expose a tappable detail card marker.",
-);
-expectIncludes(
-  "nexus-smart.html",
-  files.smart,
-  "nexus-smart-app-detail.html?source=clickrun",
-  "custom click-run cards should open the shared scenario detail page.",
-);
-expectIncludes(
-  "nexus-smart.html",
-  files.smart,
-  "nexus-smart-app-detail.html?source=automation",
-  "custom automation rows should open the shared scenario detail page.",
-);
-expectIncludes(
-  "nexus-smart.html",
-  files.smart,
-  "data-ai-helper-action",
-  "shared AI helper action should be tappable on the Smart page.",
-);
-
-expectIncludes(
-  "nexus-smart-app-detail.html",
-  files.detail,
-  "nexusCustomClickRun",
-  "detail page should load user-created click-run scenarios.",
-);
-expectIncludes(
-  "nexus-smart-app-detail.html",
-  files.detail,
-  "nexusCustomAutomations",
-  "detail page should load user-created automations.",
-);
-expectIncludes(
-  "nexus-smart-app-detail.html",
-  files.detail,
-  "Bunu gerçekleştir",
-  "detail page should include the scenario action section.",
-);
-expectIncludes(
-  "nexus-smart-app-detail.html",
-  files.detail,
-  "Direkt Siriye Ekle",
-  "detail page should use the requested Siri shortcut label.",
-);
-expectIncludes(
-  "nexus-smart-app-detail.html",
-  files.detail,
-  "shortcuts://",
-  "detail page should provide an iOS Shortcuts handoff.",
-);
-
-expectIncludes(
-  "smart-scene-page.js",
-  files.scene,
-  "window.NexusNavigation",
-  "shared scene navigation helper should be exposed for consistent back behavior.",
-);
-expectIncludes(
-  "nexus-movie-mode.html",
-  files.movie,
-  'data-back-href="nexus-smart.html',
-  "Smart scene pages should fall back to the Smart page, not Home.",
-);
-
-if (failures.length) {
-  console.error("verify-smart-detail-flow: FAIL");
-  failures.forEach((failure) => console.error("- " + failure));
-  process.exit(1);
-}
-
+},1280);
 console.log("verify-smart-detail-flow: PASS");

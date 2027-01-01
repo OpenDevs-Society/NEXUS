@@ -5,7 +5,7 @@ lucide.createIcons();
         var homes = JSON.parse(nexusGetItem('nexusHousehold') || '[]');
         var tot = document.getElementById('nx-msg-total');
         var mem = document.getElementById('nx-msg-members');
-        if (tot && Array.isArray(ev)) tot.textContent = String(ev.length);
+        if (tot && Array.isArray(ev)) tot.textContent = String(uniqueNexusEvents(ev).length);
         var count = (Array.isArray(homes) && homes[0] && Array.isArray(homes[0].members)) ? homes[0].members.length : 0;
         if (mem) mem.textContent = String(count);
       } catch (e) {}
@@ -15,7 +15,7 @@ lucide.createIcons();
     var EVENTS_KEY = 'nexusEvents';
     var READ_KEY = 'nexusReadNotifs';
     function loadEvents() {
-      try { var e = JSON.parse(nexusGetItem(EVENTS_KEY) || '[]'); return Array.isArray(e) ? e : []; } catch (err) { return []; }
+      try { var e = JSON.parse(nexusGetItem(EVENTS_KEY) || '[]'); return uniqueNexusEvents(e); } catch (err) { return []; }
     }
     function loadRead() {
       try { var r = JSON.parse(nexusGetItem(READ_KEY) || '[]'); return Array.isArray(r) ? r : []; } catch (err) { return []; }

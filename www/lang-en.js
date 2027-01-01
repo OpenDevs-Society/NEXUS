@@ -4727,6 +4727,38 @@ window.NEXUS_EN = {
     "Karartma": "Dimming",
     "Hızlı Sahne": "Quick scene",
     "Akşam ortamını kuran bir ışık sahnesi uygulaması oluştur. Oda bazlı sakin tonlar, karartma ve zamanlama aksiyonları olsun.": "Create a light scene app that sets the evening mood. Include calm room-based tones, dimming and scheduling actions.",
+    // Retain English lookup keys used by existing community packs.
+    "This month:": "This month:",
+    "Yesterday within goal: ": "Yesterday within goal: ",
+    "No devices selected yet.": "No devices selected yet.",
+    "Notifications on · Active channels: ": "Notifications on · Active channels: ",
+    "Seçim yapmazsan tüm sayaçların toplamı kullanılır. Bu plan cihazları açıp kapatmaz.": "Without a selection the plan uses all meters. This plan does not switch devices on or off.",
+    "Asistana bildirilecek dikkat saatleri": "Hours to highlight for the assistant",
+    "Son 7 günde ölçülen süre": "Time measured over the last seven days",
+    "Bu cihaz için yetkin yok.": "You do not have permission for this device.",
+    "Güvenli depoya erişilemedi. Cihaz eklenmedi.": "Secure storage unavailable. Device not added.",
+    // 1.0.84 inceleme düzeltmelerindeki yeni arayüz metinleri.
+    "Seçimi değiştirdikten sonra stratejiyi yeniden etkinleştir.": "Re-enable the strategy after changing the selection.",
+    "Uyumlu cihaz bulunamadı": "No compatible device found",
+    "Cihaz seç": "Select device",
+    "Henüz ölçüm yok. Bu ekran açıkken uyumlu cihazlardan beş dakikada bir güç okunur.": "No readings yet. While this screen is open, power is read from compatible devices every five minutes.",
+    "Mesajlar HTTPS (TLS) üzerinden iletilir ve sunucuda yalnızca bu evin üyelerine erişim veren kurallarla saklanır. İstemci taraflı uçtan uca şifreleme (E2EE) uygulanmaz; ev silindiğinde mesajlar sunucudan kaldırılır.":
+      "Messages are transmitted over HTTPS (TLS) and stored on the server under rules that grant access only to members of this home. Client-side end-to-end encryption (E2EE) is not applied; when the home is deleted, its messages are removed from the server.",
+    "Rastgele konu üret": "Generate random topic",
+    "Bildirimler ntfy.sh üzerinden gider; konu adını gizlemek tek başına kimlik doğrulama değildir ve konuyu tahmin eden/bilen herkes içeriği okuyabilir. Rastgele uzun bir konu üret; hassas uyarılar için mümkünse kimlik doğrulamalı özel bir ntfy sunucusu kullan.":
+      "Notifications are sent through ntfy.sh; hiding the topic name alone is not authentication, and anyone who guesses or knows the topic can read the content. Generate a long random topic; for sensitive alerts, use a private ntfy server with authentication if possible.",
+    "Rastgele uzun bir konu adı seç": "Choose a long random topic name",
+    "HTTPS önerilir. HTTP kullanırsan erişim jetonu ağda şifrelenmeden iletilir.": "HTTPS is recommended. If you use HTTP, your access token is transmitted over the network without encryption.",
+    "Her gün seçtiğin saatte belirlediğin cihazlara kapatma komutu gönderir.": "Sends an off command to the devices you choose every day at the time you set.",
+    "Seçilen her prizin gücünü ayrı izler. Sınır aşıldığında uyarı kaydeder ve o prize kapatma komutu gönderir.": "Monitors each selected plug separately. When the limit is exceeded, it logs an alert and sends an off command to that plug.",
+    "Rüzgâr": "Wind",
+    "Yerel komutlar bu cihazda çalışır. Çevrimiçi AI yanıtı kullanıldığında mesajın ve gerekli cihaz ad/durumları seçili AI servisine iletilir.":
+      "Local commands run on this device. When an online AI reply is used, your message and required device names/states are sent to the selected AI service.",
+    "Cihaz ad ve odalarını paylaş": "Share device names and rooms",
+    "Kameraları izle": "View cameras",
+    "Kilitleri kontrol et": "Control locks",
+    "Bu evde kilit kontrol iznin yok. Ev sahibi izni açabilir.": "You don't have permission to control locks in this home. The home owner can enable it.",
+    "Kamera izleme iznin yok. Ev sahibi izni açabilir.": "You don't have permission to view cameras in this home. The home owner can enable it.",
   },
   html: {},
   /* YALNIZCA {0}/{1} yer tutuculu ve satır içi etiket taşıyan cümleler buraya yazılır.

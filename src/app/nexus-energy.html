@@ -82,7 +82,8 @@
 <p class="text-xs text-slate-400">Son 7 gün · yalnızca bu cihazdaki gerçek ölçümlerden</p>
 </div>
 </div>
-<p class="text-sm text-slate-500" id="eh-empty">Henüz kayıtlı ölçüm yok. Güç ölçen bir cihaz ekleyip bu sayfayı açtığında okumalar burada birikir.</p>
+<p class="text-sm text-slate-500" id="eh-empty">Henüz ölçüm yok. Bu ekran açıkken uyumlu cihazlardan beş dakikada bir güç okunur.</p>
+<p id="eh-coverage" class="text-sm text-slate-600 mt-2" role="status"></p>
 <div id="eh-body" class="hidden">
 <div id="eh-chart" class="text-[#4C7DFF]"></div>
 <p class="text-sm mt-3"><span class="text-slate-500">Bugün</span> <b id="eh-today">—</b> <span class="text-slate-500">kWh</span> · <span class="text-slate-500">Son 7 gün</span> <b id="eh-week">—</b> <span class="text-slate-500">kWh</span></p>
@@ -176,7 +177,7 @@
     <!-- Adım 1: cihazlar (mevcut enerji cihazı seçimi) -->
     <div id="plan-step-1">
       <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1">Hangi cihazlar izlensin?</p>
-      <p class="text-xs text-slate-400 mb-3">Enerji Cihazları ekranındaki seçimin kullanılır.</p>
+      <p class="text-xs text-slate-400 mb-3">Seçim yapmazsan tüm sayaçların toplamı kullanılır. Bu plan cihazları açıp kapatmaz.</p>
       <div id="plan-devices" class="flex flex-wrap gap-2 mb-4"></div>
     </div>
 
@@ -190,7 +191,7 @@
           <option value="cur">TL</option>
         </select>
       </div>
-      <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Dikkat saatleri</p>
+      <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Asistana bildirilecek dikkat saatleri</p>
       <div class="flex items-center gap-2 mb-3">
         <select id="plan-from" aria-label="Başlangıç saati" class="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"></select>
         <span class="text-slate-400 font-bold">–</span>

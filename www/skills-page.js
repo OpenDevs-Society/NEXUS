@@ -19,9 +19,9 @@
     // Cihaz/sensör gerektiren kartlar, uygun cihaz yoksa hiç gösterilmez (basılamayan kart yok); Konum yalnız mobilde.
     (function bindTriggerTiles() {
       var all = [];
-      try { all = NX.readDevices().filter(function (d) { return NX.isLan(d); }); } catch (e) { all = []; }
+      try { all = readDevices(); } catch (e) { all = []; }
       var has = {
-        switch: all.some(function (d) { return NX.hasCap(d, 'switch'); }),
+        switch: all.some(function (d) { return d.protocol !== 'wol' && NX.hasCap(d, 'switch'); }),
         motion: all.some(function (d) { return NX.kindOf(d) === 'motion'; }),
         contact: all.some(function (d) { return NX.kindOf(d) === 'contact'; }),
         alarm: all.some(function (d) { return NX.kindOf(d) === 'alarm'; }),
@@ -53,7 +53,8 @@
     function toast(m, t) { if (window.nexusToast) window.nexusToast(m, { type: t || 'info' }); }
     function icons() { if (typeof lucide !== 'undefined') lucide.createIcons(); }
     function sensorKey(d) { return String(d.id || (d.host + '|' + d.name)); }
-    function readDevices() { try { return NX.readDevices(); } catch (e) { return []; } }
+    function readDevices() { try { return NX.readDevices().filter(NX.availableForScene); } catch (e) { return []; } }
+    function tr(t, e) { return window.nexusT ? window.nexusT(t, e) : t; }
     function chip(attr, val, label, on) {
       return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + '" ' + attr + '="' + esc(val) + '">' + label + '</button>';
     }
@@ -80,7 +81,15 @@
     function coords() {
       try { var c = JSON.parse(nexusGetItem('nexusWeatherCoords') || 'null'); return c && isFinite(c.lat) && isFinite(c.lon) ? c : null; } catch (e) { return null; }
     }
-    function switchable() { return devices.filter(function (d) { return NX.isLan(d) && NX.hasCap(d, 'switch'); }); }
+    function switchable() { return devices.filter(function (d) { return NX.hasCap(d, 'switch'); }); }
+    function observable() { return switchable().filter(function (d) { return d.protocol !== 'wol'; }); }
+    function selectedDevice() { return switchable().find(function (d) { return sensorKey(d) === S.dev.key; }); }
+    function deviceAction() {
+      var d = selectedDevice();
+      var action = { name: d.name, field: 'switch', value: d.protocol === 'wol' || S.dev.value };
+      if (d.id) action.deviceId = d.id;
+      return action;
+    }
     function sensors() {
       return devices.filter(function (d) { var k = NX.kindOf(d); return NX.isLan(d) && SENSOR_KINDS[k] && (!S.sensorKind || S.sensorKind === k); });
     }
@@ -89,6 +98,15 @@
     }
     function link(href, text) { return '<a href="' + href + '">' + text + '</a>'; }
 
+    var startup = '';
+    if (window.nexusDesktop?.getDesktopSettings) {
+      window.nexusDesktop.getDesktopSettings().then(function (prefs) {
+        startup = prefs.platform === 'linux' ? '' : (prefs.openAtLogin ? 'Oturum açıldığında NEXUS başlar.' : 'Otomatik başlatma kapalı. Yeniden başlattıktan sonra NEXUS’u aç.');
+        if (!prefs.backgroundRun) startup += ' Tepside çalışma kapalı.';
+        var note = document.getElementById('qs-startup');
+        if (note) note.textContent = startup;
+      }).catch(function () {});
+    }
     function triggerHtml() {
       var k = S.kind;
       if (k === 'security') return window.nexusSecurityMode.triggerHtml(S.secmode);
@@ -102,11 +120,11 @@
         if (isSun() && !coords()) h += '<div class="qs-note qs-mt10">Gün doğumu/batımı için ev konumu gerekir. ' + link('nexus-map.html?return=skills', 'Konum seç') + '</div>';
         if (S.timeMode === 'custom') h += '<div class="qs-row2"><input type="time" class="qs-input" id="qs-time" value="' + esc(S.customTime) + '"></div>';
         h += '<div class="qs-chips qs-mt10">' + REPEATS.map(function (r) { return chip('data-repeat', r[0], r[1], S.repeat === r[0]); }).join('') + '</div>' +
-          '<p class="qs-sub qs-sub--flush">Zamanlamalar uygulama açıkken (masaüstünde tepsideyken de) çalışır.</p>';
+          '<p class="qs-sub qs-sub--flush">NEXUS açıkken veya tepside çalışır. Aynı gün en fazla 90 dakika geciken görevler çalıştırılır. <span id="qs-startup">' + esc(startup) + '</span></p>';
         return h;
       }
       if (k === 'device') {
-        var sw = switchable();
+        var sw = observable();
         if (!sw.length) return '<div class="qs-note">Yerel ağa eşli, açılıp kapanabilen cihaz yok. Önce ' + link('nexus-pair.html', 'bir cihaz ekle') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
         return '<p class="qs-sub">Cihazın açık/kapalı durumu uygulama açıkken yaklaşık 30 sn\'de bir okunur; değişince çalışır.</p><div class="qs-chips">' +
           sw.map(function (d) { var key = sensorKey(d); return '<button type="button" class="qs-chip' + (S.device && S.device.key === key ? ' is-on' : '') + '" data-device="' + esc(key) + '" data-name="' + esc(d.name || 'Cihaz') + '">' + NX.thumbHtml(d) + esc(d.name || 'Cihaz') + '</button>'; }).join('') +
@@ -121,8 +139,14 @@
       }
       // weather
       if (!coords()) return '<div class="qs-note">Ev konumu seçilmedi, hava verisi okunamaz. Önce ' + link('nexus-map.html?return=skills', 'konum seç') + '; sonra bu tetikleyiciyi kurabilirsin.</div>';
-      var wxUnit = S.weather.metric === 'wind' ? 'km/sa' : S.weather.metric === 'rain' ? 'mm' : '°C';
-      var wxPh = S.weather.metric === 'wind' ? 'Örn. 25' : S.weather.metric === 'rain' ? 'Örn. 2' : 'Örn. 30';
+      var wxLimits = {
+        temp: { min: -60, max: 60, unit: '°C', ph: 'Örn. 30' },
+        wind: { min: 0, max: 300, unit: 'km/sa', ph: 'Örn. 25' },
+        rain: { min: 0, max: 500, unit: 'mm', ph: 'Örn. 2' }
+      };
+      var wxMeta = wxLimits[S.weather.metric] || wxLimits.temp;
+      var wxUnit = wxMeta.unit;
+      var wxPh = wxMeta.ph;
       var wxIco = {
         temp: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>',
         wind: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>',
@@ -132,7 +156,7 @@
         '<div class="qs-preview qs-preview--pad14">' +
           '<h5 class="qs-h5-mb8">Hava ölçümü</h5>' +
           '<div class="qs-grid3">' +
-            [['temp', 'Sıcaklık (°C)'], ['wind', 'Rüzgâr (km/sa)'], ['rain', 'Yağış (mm)']].map(function (m) {
+            [['temp', 'Sıcaklık (°C)'], ['wind', 'Rüzgâr (km/sa)'], ['rain', 'Yağış (mm / son saat)']].map(function (m) {
               var on = S.weather.metric === m[0];
               return '<button type="button" class="qs-chip' + (on ? ' is-on' : '') + ' qs-chip--metric" data-metric="' + m[0] + '">' + wxIco[m[0]] + '<span>' + m[1] + '</span></button>';
             }).join('') +
@@ -146,10 +170,13 @@
               }).join('') +
             '</div>' +
             '<div class="qs-valwrap">' +
-              '<input class="qs-input qs-input--unit" id="qs-wval" type="number" step="any" inputmode="decimal" placeholder="' + wxPh + '" value="' + esc(S.weather.value) + '">' +
+              '<input class="qs-input qs-input--unit" id="qs-wval" type="number" step="any" min="' + wxMeta.min + '" max="' + wxMeta.max + '" inputmode="decimal" placeholder="' + wxPh + '" value="' + esc(S.weather.value) + '">' +
               '<span class="qs-unit">' + wxUnit + '</span>' +
             '</div>' +
           '</div>' +
+          (S.weather.metric === 'rain' ? '<p class="qs-sub qs-sub--flush qs-mt10">Yağış ölçümü son 1 saatlik toplam miktarı (mm) ifade eder. Geçerli aralık: 0–500 mm.</p>'
+            : S.weather.metric === 'wind' ? '<p class="qs-sub qs-sub--flush qs-mt10">Geçerli aralık: 0–300 km/sa.</p>'
+            : '<p class="qs-sub qs-sub--flush qs-mt10">Geçerli aralık: -60–60 °C.</p>') +
         '</div>';
     }
 
@@ -161,16 +188,29 @@
       var on = S.scene === 'device';
       var h = '<button type="button" class="qs-choice' + (on ? ' is-on' : '') + '" data-scene="device">' +
         '<span class="qs-ico qs-ico--accent"><i data-lucide="power"></i></span>' +
-        '<span class="qs-body"><span class="qs-title">Bir cihazı aç ya da kapat</span><span class="qs-meta">Seçtiğin tek cihaza komut gönderir.</span></span><span class="qs-radio"></span></button>';
+        '<span class="qs-body"><span class="qs-title">' + tr('Bir cihazı kontrol et', 'Control a device') + '</span><span class="qs-meta">Seçtiğin tek cihaza komut gönderir.</span></span><span class="qs-radio"></span></button>';
       if (on) {
+        var selected = selectedDevice() || sw[0];
+        S.dev.key = sensorKey(selected);
+        S.dev.name = selected.name || 'Cihaz';
+        var wake = selected.protocol === 'wol';
+        if (wake) S.dev.value = true;
         h += '<div class="qs-preview"><h5>Hangi cihaz?</h5><div class="qs-chips">' +
-          sw.map(function (d) { return chip('data-devact', d.name || 'Cihaz', NX.thumbHtml(d) + esc(d.name || 'Cihaz'), S.dev.name === (d.name || 'Cihaz')); }).join('') +
+          sw.map(function (d) {
+            var duplicate = sw.some(function (other) { return other !== d && other.name === d.name; });
+            var label = (d.name || 'Cihaz') + (duplicate && d.room ? ' · ' + d.room : '');
+            return chip('data-devact', sensorKey(d), NX.thumbHtml(d) + esc(label), d === selected);
+          }).join('') +
           '</div><h5 class="qs-h5-mt12">Ne yapsın?</h5><div class="qs-chips">' +
-          chip('data-devval', 'on', 'Açılsın', S.dev.value === true) + chip('data-devval', 'off', 'Kapansın', S.dev.value === false) + '</div></div>';
+          (wake ? chip('data-devval', 'on', tr('Uyandır', 'Wake up'), true) :
+            chip('data-devval', 'on', 'Açılsın', S.dev.value === true) + chip('data-devval', 'off', 'Kapansın', S.dev.value === false)) + '</div></div>';
       }
       return h;
     }
-    function deviceActionTitle() { return S.dev.name + (S.dev.value ? ' açılsın' : ' kapansın'); }
+    function deviceActionTitle() {
+      if (selectedDevice()?.protocol === 'wol') return tr('Uyandır', 'Wake up') + ' · ' + S.dev.name;
+      return S.dev.name + (S.dev.value ? ' açılsın' : ' kapansın');
+    }
 
     function sceneHtml() {
       var avail = QS ? QS.available() : [];
@@ -203,24 +243,33 @@
     function problem() {
       if (TYPE === 'automation') {
         if (S.kind === 'location') { var lp = window.nexusLocationTrigger.problem(); if (lp) return lp; }
-        if (S.kind === 'device') { if (!switchable().length) return 'Bu tetikleyici için eşleşmiş cihaz yok.'; if (!S.device) return 'İzlenecek cihazı seç.'; }
+        if (S.kind === 'device') { if (!observable().length) return 'Bu tetikleyici için eşleşmiş cihaz yok.'; if (!S.device) return 'İzlenecek cihazı seç.'; }
         if (S.kind === 'sensor') { if (!sensors().length) return 'Bu tetikleyici için eşleşmiş sensör yok.'; if (!S.sensor) return 'Tetikleyen sensörü seç.'; }
         if (S.kind === 'weather') {
           if (!coords()) return 'Önce ev konumunu seç.';
           var v = S.weather.value;
-          if (v === '' || !isFinite(Number(v))) return 'Bir eşik değer gir.';
+          var num = Number(v);
+          if (v === '' || !isFinite(num)) return 'Bir eşik değer gir.';
+          var bounds = {
+            temp: { min: -60, max: 60, name: 'Sıcaklık', unit: '°C' },
+            wind: { min: 0, max: 300, name: 'Rüzgâr', unit: 'km/sa' },
+            rain: { min: 0, max: 500, name: 'Yağış', unit: 'mm' }
+          }[S.weather.metric] || { min: -60, max: 60, name: 'Sıcaklık', unit: '°C' };
+          if (num < bounds.min || num > bounds.max) {
+            return bounds.name + ' eşiği ' + bounds.min + '–' + bounds.max + ' ' + bounds.unit + ' arasında olmalı.';
+          }
         }
         if (isSun() && !coords()) return 'Önce ev konumunu seç.';
       }
       if (S.kind === 'security' && S.scene === 'secmode:' + S.secmode) return 'Tetikleyiciyle aynı güvenlik modu eylem olarak seçilemez.';
-      if (S.scene === 'device' && !S.dev.name) return 'Kontrol edilecek cihazı seç.';
+      if (S.scene === 'device' && !selectedDevice()) return 'Kontrol edilecek cihazı seç.';
       return S.scene ? '' : 'Ne yapacağını seç.';
     }
     // Tetikleyici bu cihazlarla hiç kurulamıyorsa (cihaz/sensör/konum yok) kaydet düğmesi gösterilmez;
     // boş durum notu bir sonraki adımı söyler.
     function impossible() {
       if (TYPE !== 'automation') return false;
-      if (S.kind === 'device') return !switchable().length;
+      if (S.kind === 'device') return !observable().length;
       if (S.kind === 'sensor') return !sensors().length;
       if (S.kind === 'weather') return !coords();
       if (S.sunOnly) return !coords();
@@ -282,7 +331,7 @@
       else if (t.hasAttribute('data-device')) S.device = { key: t.getAttribute('data-device'), name: t.getAttribute('data-name') };
       else if (t.hasAttribute('data-event')) S.event = t.getAttribute('data-event');
       else if (t.hasAttribute('data-sensor')) S.sensor = { key: t.getAttribute('data-sensor'), name: t.getAttribute('data-name') };
-      else if (t.hasAttribute('data-devact')) S.dev.name = t.getAttribute('data-devact');
+      else if (t.hasAttribute('data-devact')) S.dev.key = t.getAttribute('data-devact');
       else if (t.hasAttribute('data-devval')) S.dev.value = t.getAttribute('data-devval') === 'on';
       else if (t.hasAttribute('data-locev')) S.loc.event = t.getAttribute('data-locev');
       else if (t.hasAttribute('data-locrad')) S.loc.radius = Number(t.getAttribute('data-locrad'));
@@ -292,7 +341,13 @@
         if (S.kind === 'security' && S.scene === 'secmode:' + S.secmode) S.scene = null;
       }
       else if (t.hasAttribute('data-setmode')) window.nexusSecurityMode.set(t.getAttribute('data-setmode'));
-      else if (t.hasAttribute('data-metric')) S.weather.metric = t.getAttribute('data-metric');
+      else if (t.hasAttribute('data-metric')) {
+        var nextMetric = t.getAttribute('data-metric');
+        if (nextMetric !== S.weather.metric) {
+          S.weather.metric = nextMetric;
+          S.weather.value = '';
+        }
+      }
       else if (t.hasAttribute('data-op')) S.weather.op = t.getAttribute('data-op');
       else return;
       render();
@@ -329,7 +384,9 @@
       if (S.kind === 'sensor') return S.sensor.name + ' algılayınca';
       if (S.kind === 'security') return window.nexusSecurityMode.whenLabel(S.secmode);
       if (S.kind === 'location') return window.nexusLocationTrigger.summary(S.loc);
-      return ({ temp: 'Sıcaklık', wind: 'Rüzgâr', rain: 'Yağış' }[S.weather.metric]) + (S.weather.op === 'above' ? ' üstüne çıkınca' : ' altına inince');
+      var wxUnitLabel = S.weather.metric === 'wind' ? ' km/sa' : S.weather.metric === 'rain' ? ' mm (son saat)' : ' °C';
+      var wxValLabel = S.weather.value !== '' && isFinite(Number(S.weather.value)) ? ' ' + S.weather.value + wxUnitLabel : '';
+      return ({ temp: 'Sıcaklık', wind: 'Rüzgâr', rain: 'Yağış' }[S.weather.metric]) + wxValLabel + (S.weather.op === 'above' ? ' üstüne çıkınca' : ' altına inince');
     }
     window.confirmAddAutomation = function () {
       var p = problem();
@@ -342,7 +399,7 @@
       var what = scene ? scene.title : sm ? smLabel : dev ? deviceActionTitle() : 'bildirim';
       var desc = TYPE === 'automation' ? triggerSummary() + ' · ' + what : QS.descFor(sceneId);
       QS.save(TYPE, sceneId, {
-        actions: sm ? [{ kind: 'security-mode', value: sm[1] }] : dev ? [{ name: S.dev.name, field: 'switch', value: S.dev.value }] : [],
+        actions: sm ? [{ kind: 'security-mode', value: sm[1] }] : dev ? [deviceAction()] : [],
         title: scene ? scene.title : sm ? smLabel : dev ? deviceActionTitle() : pending.title,
         desc: desc,
         trigger: buildTrigger(),
@@ -434,7 +491,7 @@
         var t = ev.target.closest('[data-scene],[data-devact],[data-devval]');
         if (!t) return;
         if (t.hasAttribute('data-scene')) S.scene = t.getAttribute('data-scene');
-        else if (t.hasAttribute('data-devact')) S.dev.name = t.getAttribute('data-devact');
+        else if (t.hasAttribute('data-devact')) S.dev.key = t.getAttribute('data-devact');
         else S.dev.value = t.getAttribute('data-devval') === 'on';
         clickRender();
       });
@@ -447,7 +504,7 @@
         var title = (nameVal || '').trim() || clickTitle();
         if (S.scene === 'device') {
           QS.save('clickrun', null, { title: title, desc: deviceActionTitle() + '.', trigger: { type: 'manual' },
-            actions: [{ name: S.dev.name, field: 'switch', value: S.dev.value }], icon: 'power' });
+            actions: [deviceAction()], icon: 'power' });
         } else {
           QS.save('clickrun', S.scene, { title: title, desc: QS.descFor(S.scene), trigger: { type: 'manual' } });
         }

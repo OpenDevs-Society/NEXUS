@@ -319,6 +319,8 @@ unwired projector signature/guard/limits forwarding ve synchronized mirror'lard�
 tracked hash'ler reviewed A1 delta dışındaki live behavior değişimini makinece kontrol eder.
 Gitignored native mirror'lar CI baseline'ına değil, local five-mirror hash/no-live-call audit'e
 tabidir. Future approved changes require manifest and baseline review; hash mismatch fails closed.
+1.0.84 sürümünde macOS paketleme, cihazların bağlantı durumuna göre listelenmesi ve senaryo hedefleri güncellendi. Tabloda yalnızca uygulama sürümü değişti.
+
 1.0.83 incelemesi kapsamında GoTrue profilindeki telefon alanı ile MFA faktör dizilerini ayırdık. Hesap eşleşmesi, doğrulanmış faktör denetimleri ve oturumun depolama biçimi korunuyor. Aşağıdaki tabloda iki cloud-sync.js kopyası ve uygulama sürümü güncellendi.
 
 Reviewed 1.0.82 delta: Akıllı sekmeleri, sahne bilgileri ve sohbet kısayollarının görünümü güncellendi. Burada sadece uygulama sürümü değişti.
@@ -337,7 +339,7 @@ Geri alma işlemi diskteki değerleri aynen korur. Hesap anahtarları, owner-sch
 | `supabase/migrations/20261229_nexus_user_state_v2_namespace.sql` | `0bbad5589011c50f718f553bd7eca497af59dedc107df414d197644ff6d54d70` |
 | `supabase/functions/delete-account/logic.ts`                     | `19ddf2eb678019b411990d38ee962f401c562a840d0de2d8c8338593246f943f` |
 | `supabase/functions/delete-account/index.ts`                     | `59f4ff15bca17f3e2d390abd391dc1e85776cb97a10ddf2bc06e0ac5270e161a` |
-| `src/app/app-version.js`                                         | `e68759015a07e67e627b41b47877ad7efd5682bfa898a069028b4bb6a22f54fa` |
+| `src/app/app-version.js`                                         | `f9229a045a800a8361a143bd0775d4ab726086904727d0073a5628246d45d481` |
 | `src/app/cloud-sync.js`                                          | `34f009d13b22364d81ca7f28d28be6808129f62a8ebf18c7747f745c2bb04637` |
 | `www/cloud-sync.js`                                              | `34f009d13b22364d81ca7f28d28be6808129f62a8ebf18c7747f745c2bb04637` |
 

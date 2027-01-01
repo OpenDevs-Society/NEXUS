@@ -747,6 +747,45 @@
     return !!(device && device.host && device.protocol && device.protocol !== "unknown");
   }
 
+  // A synced WoL address alone cannot wake a device. A Shelly relay restored
+  // with no switch reading stays pending until its first successful read.
+  // Keep the raw list intact so device indices and saved settings stay stable.
+  function pendingSetup(device) {
+    if (!device) return true;
+    if (device.protocol === "wol") {
+      var mac = String(device.mac || device.host || "").replace(/[:.\-\s]/g, "");
+      return !/^[0-9a-f]{12}$/i.test(mac) || /^(0{12}|f{12})$/i.test(mac);
+    }
+    return device.protocol === "shelly" && hasCap(device, "switch") &&
+      typeof stateOf(device).switch !== "boolean";
+  }
+
+  function energyEligible(d, limit) {
+    if (!d || !d.id || !availableForScene(d) || d.protocol === "wol" || !hasCap(d, "switch")) return false;
+    return limit ? kindOf(d) === "energy" : ["switch", "energy", "media"].includes(kindOf(d));
+  }
+
+  // Stable IDs keep two plugs with the same display name separate. Legacy
+  // selections by name were only ever executed by the night strategy.
+  function energyTargets(settings, limit) {
+    var all = readDevices(), ids = settings && settings.deviceIds;
+    var names = [];
+    if (!limit && !Array.isArray(ids)) {
+      try { names = JSON.parse(nexusGetItem("nexusEnergySelectedDevices") || "[]"); } catch (e) {}
+    }
+    return all.filter(function (d) {
+      if (!energyEligible(d, limit) || all.filter(function (x) { return x && x.id === d.id; }).length !== 1) return false;
+      if (Array.isArray(ids)) return ids.includes(d.id);
+      return Array.isArray(names) && names.includes(d.name) && all.filter(function (x) { return x && x.name === d.name; }).length === 1;
+    });
+  }
+
+  function availableForScene(device) {
+    if (!isLan(device) || pendingSetup(device)) return false;
+    var gate = window.nexusHouseholdCloud?.roomGate?.();
+    return !Array.isArray(gate) || !device.room || gate.indexOf(device.room) !== -1;
+  }
+
   // Son komutun gerçek durumu: sohbet/ekranlar "gönderildi" ile "cihaza ulaştı"yı ayırabilsin.
   function lanStatus(index) {
     return LAN_STATUS[index] || null;
@@ -755,7 +794,24 @@
     return LAN_ERRORS[index] || null;
   }
 
+  // Also used before the household bridge loads and in the tray worker.
+  function householdAllows(d, permission) {
+    if (!d) return false;
+    var homes;
+    try { homes = JSON.parse(nexusGetItem("nexusHousehold") || "[]"); } catch (e) { return false; }
+    if (!Array.isArray(homes)) return false;
+    var h = homes.find(function (home) { return home && home.cloud; });
+    if (!h || h.myRole === "owner") return true;
+    var p = h.myPerms || {};
+    if (Array.isArray(p.rooms) && !p.rooms.includes(d.room)) return false;
+    var control = p.control === true;
+    if (permission === "camera_view") return (p.camera_view ?? control) === true;
+    if (!control) return false;
+    return (permission !== "lock" && permission !== "locked" && kindOf(d) !== "lock") || (p.lock_control ?? control) === true;
+  }
+
   function sendCommand(device, capability, value, index) {
+    if (!householdAllows(device, capability)) return;
     if (!isLan(device) || typeof window.nexusLan === "undefined") return;
     if (!window.nexusLan.supports(device, capability)) return;
     delete LAN_ERRORS[index];
@@ -781,7 +837,7 @@
   }
 
   // Yerel ağ cihazının gerçek durumunu okuyup kayda işler (açılışta / yenilemede).
-  function refreshFromDevice(index) {
+  function refreshFromDevice(index, freshOnly) {
     var devices = readDevices();
     var device = devices[index];
     if (!isLan(device) || typeof window.nexusLan === "undefined") return Promise.resolve(null);
@@ -789,17 +845,29 @@
       .read(device)
       .then(function (live) {
         var all = readDevices();
-        if (!all[index]) return null;
+        if (!all[index] || all[index].id !== device.id || all[index].host !== device.host ||
+            all[index].protocol !== device.protocol) return null;
+        // Yok/ulaşılamaz yanıt ölçüm değildir: önceki gerçek değeri ezme,
+        // geçersiz gücü kaydetme ve cihazı çevrimiçi sayma.
+        if (!live || typeof live !== "object" || live.reachable === false) {
+          LAN_ONLINE[index] = false;
+          notify(index);
+          return null;
+        }
         var st = all[index].state || {};
-        Object.keys(live || {}).forEach(function (k) {
+        var hasPower = typeof live.power === "number" && isFinite(live.power) && live.power >= 0;
+        Object.keys(live).forEach(function (k) {
+          // Geçersiz güç, önceki gerçek ölçümü ve okuma damgasını ezmesin.
+          if (k === "power" && !hasPower) return;
           if (live[k] != null && k !== "reachable") st[k] = live[k];
         });
+        if (hasPower) st.powerReadAt = new Date().toISOString();
         all[index].state = st;
         writeDevices(all);
-        LAN_ONLINE[index] = live && live.reachable === false ? false : true;
+        LAN_ONLINE[index] = true;
         delete LAN_ERRORS[index];
         notify(index);
-        return st;
+        return freshOnly ? live : st;
       })
       .catch(function () {
         LAN_ONLINE[index] = false;
@@ -852,8 +920,27 @@
     }
     var devices = readDevices();
     if (!devices[index]) return null;
+    if (!householdAllows(devices[index], field)) {
+      window.nexusToast?.("Bu cihaz için yetkin yok.");
+      return null;
+    }
+    if (
+      (field === "lock" || kindOf(devices[index]) === "lock") &&
+      window.nexusHouseholdCloud &&
+      typeof window.nexusHouseholdCloud.canControlLock === "function" &&
+      !window.nexusHouseholdCloud.canControlLock()
+    ) {
+      if (window.nexusDialog)
+        window.nexusDialog({
+          icon: "warning",
+          title: "İzin yok",
+          message: "Bu evde kilit kontrol iznin yok. Ev sahibi izni açabilir.",
+        });
+      return null;
+    }
     // Wake-on-LAN tek yönlüdür: açık/kapalı durumu yoktur, kayda "açık" yazılmaz; her basış yeni bir uyandırma paketi gönderir.
     if (devices[index].protocol === "wol" && field === "switch") {
+      if (value !== true || pendingSetup(devices[index])) return null;
       sendCommand(devices[index], "switch", true, index);
       return devices[index];
     }
@@ -933,7 +1020,7 @@
     var devices = readDevices();
     var touched = [];
     devices.forEach(function (device, index) {
-      if (panelOf(device).id !== panelId) return;
+      if (panelOf(device).id !== panelId || pendingSetup(device) || !householdAllows(device, action)) return;
       var kind = kindOf(device);
       var before = stateOf(device).switch;
       if (action === "on" || action === "off") {
@@ -967,7 +1054,7 @@
       sendCommand(devices[index], "switch", devices[index].state.switch, index);
     });
     devices.forEach(function (device, index) {
-      if (panelOf(device).id !== panelId) return;
+      if (panelOf(device).id !== panelId || pendingSetup(device) || !householdAllows(device, action)) return;
       var kind = kindOf(device);
       if ((action === "open" || action === "close") && kind === "cover")
         sendExtra(device, "position", index);
@@ -1229,6 +1316,7 @@
   // Senaryoyu uygular: { changed: kaç cihaz, lan: kaçına gerçek komut gitti, title }
   // Bir senaryonun bu cihazda gerçekten uygulayacağı alan/değer çiftleri (cihazda olmayan özellikler elenir).
   function sceneActs(scene, device) {
+    if (!availableForScene(device) || device.protocol === "wol" || !householdAllows(device, "control")) return [];
     var acts = scene.act(kindOf(device), device) || [];
     // Yalnızca cihaza GERÇEKTEN gönderilebilen alanlar senaryoya girer; yalnızca uygulamada saklanacak adımlar
     // (bildirim, gizlilik, uyku, profil…) "cihaz ayarlandı" gibi görünmesin diye elenir.
@@ -1365,9 +1453,11 @@
         if (SECURITY_MODES[a.value]) { try { nexusSetItem("nexusSecurityMode", a.value); mode = a.value; } catch (e) {} }
         return;
       }
-      var idx = typeof a.index === "number" ? a.index : devices.findIndex(function (d) { return d && d.name === a.name; });
-      if (idx < 0 || !devices[idx] || !a.field) return;
-      setField(idx, a.field, a.value);
+      var idx = a.deviceId ? devices.findIndex(function (d) { return d && d.id === a.deviceId; })
+        : typeof a.index === "number" ? a.index : devices.findIndex(function (d) { return d && d.name === a.name; });
+      if (idx < 0 || !devices[idx] || !a.field || pendingSetup(devices[idx])) return;
+      if (a.deviceId && !availableForScene(devices[idx])) return;
+      if (!setField(idx, a.field, a.value)) return;
       done += 1;
       if (isLan(devices[idx]) && !lanDevices.some(function (x) { return x.index === idx; })) lanDevices.push({ index: idx, name: devices[idx].name });
     });
@@ -1392,6 +1482,11 @@
     lanStatus: lanStatus,
     lanError: lanError,
     isLan: isLan,
+    pendingSetup: pendingSetup,
+    energyEligible: energyEligible,
+    energyTargets: energyTargets,
+    availableForScene: availableForScene,
+    householdAllows: householdAllows,
     refreshFromDevice: refreshFromDevice,
     readDevices: readDevices,
     writeDevices: writeDevices,

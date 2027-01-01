@@ -239,12 +239,21 @@
     var all = devices();
 
     if (!text) return { reply: help() };
-    // Senaryo/uygulama oluşturma isteği, "oluştur" cümlesindeki yan sözcüklere (komut, yardım, durum, rahatsız etme…) takılmasın.
+    // Açık oluşturma isteği kurulum intent'inden önce gelir: "paneli oluştur… özetleri ekle"
+    // cümlesindeki cihaz adı ve son "ekle" sözcüğü bunu cihaz kurulumuna dönüştürmemeli.
     var CREATE_VERB = /\b(olustur\w*|kur|kurun|ekle|create|make|build|add)\b/;
     var CREATE_NOUN = /\b(senaryo\w*|otomasyon\w*|rutin\w*|akis\w*|panel\w*|sahne\w*|merkez\w*|uygulama\w*|scenario|automation|routine|scene|panel|smart app|app)\b/;
     var wantsCreate = (CREATE_VERB.test(text) && CREATE_NOUN.test(text)) || /\byapay zeka ile olustur/.test(text) ||
       /\b(yeni bir akilli uygulama|yeni akilli uygulama|yeni otomasyon|yeni senaryo|create new automation|create new scenario)\b/.test(text);
     if (wantsCreate) { var made = create(text, all); made.action = "create"; return made; }
+    if (/\b(eslestir\w*|eslesme\w*|pairing|pair|hub|kopru|bridge)\b/.test(text) ||
+        (/\b(cihaz\w*|priz\w*|ampul\w*|lamba\w*|device\w*|plug|bulb)\b/.test(text) &&
+         /\b(ekle\w*|bagla\w*|kurulum\w*|tanit\w*|add|connect|setup)\b/.test(text) && !/\b(senaryo\w*|otomasyon\w*|scene|automation)\b/.test(text))) {
+      return { reply: T(
+        "Kurulum modele ve bağlantı türüne göre değişir. Cihaz Ekle ekranında yerel ağı tara veya cihaz destekliyorsa QR ya da kurulum kodunu kullan. Home Assistant üzerinden de uyumlu cihazları ekleyebilirsin. Bazı modeller üreticinin köprüsünü veya bir hub gerektirir.",
+        "Setup depends on the model and connection. In Add Device, scan the local network or use a QR or setup code if supported. You can also add compatible devices through Home Assistant. Some models require a bridge or hub."
+      ) };
+    }
     // SSS / destek: konuyu gerçekten yanıtlayan ekranı gösterir (genel komut listesi değil)
     if (/\b(sss|sikca sorulan|geri bildirim|sorun bildir|faq|feedback|destek ekib\w*|destek al\w*|destek istiyorum|musteri hizmetleri|customer support|contact support|contact us)\b/.test(text) || /\bsss ve destek\b/.test(text)) {
       return { reply: T("SSS ve Geri Bildirim ekranında sık sorulan soruların yanıtları ve geri bildirim formu var (Ayarlar'dan ya da Enerji ekranının altından ulaşabilirsin). Takıldığın konuyu buraya yazarsan bildiğim kadarıyla yardımcı olurum; çözemezsem formdan bize iletebilirsin.",
@@ -647,7 +656,14 @@
     if (window.nexusPreview) return Promise.resolve(null);
     var lang = (window.nexusLang === "tr" || (!window.nexusLang && /^tr/i.test(navigator.language || ""))) ? "tr" : "en";
     var devs = [];
-    try { devs = devices().map(function (d) { return { name: String(d.name || ""), type: String(d.type || d.kind || ""), room: String(d.room || "") }; }); } catch (e) {}
+    var shareDevices = true;
+    try {
+      var shareRaw = typeof window.nexusGetItem === "function" ? window.nexusGetItem("nexusAiShareDevices") : null;
+      if (shareRaw === "false") shareDevices = false;
+    } catch (e) {}
+    if (shareDevices) {
+      try { devs = devices().map(function (d) { return { name: String(d.name || ""), type: String(d.type || d.kind || ""), room: String(d.room || "") }; }); } catch (e) {}
+    }
     hist.push({ role: "user", content: String(raw).slice(0, 600) });
     hist = hist.slice(-8);
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;

@@ -213,8 +213,14 @@ function deleteStoredScenario(id, type) {
             }
             const div = document.createElement('div');
             div.className = "bg-white rounded-3xl p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-50 flex items-center justify-between gap-3 mt-4 cursor-pointer";
+            div.setAttribute('tabindex', '0');
+            div.setAttribute('role', 'group');
+            div.setAttribute('aria-label', auto.title);
+            div.addEventListener('keydown', (event) => {
+              if (event.target === div && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); div.click(); }
+            });
             div.addEventListener('click', () => {
-              window.location.href = `nexus-scenario-settings.html?id=${encodeURIComponent(auto.id)}&title=${encodeURIComponent(auto.title)}&desc=${encodeURIComponent(auto.desc)}&icon=${encodeURIComponent(auto.icon)}`;
+              window.location.href = `nexus-scenario-settings.html?type=automation&id=${encodeURIComponent(auto.id)}&title=${encodeURIComponent(auto.title)}&desc=${encodeURIComponent(auto.desc)}&icon=${encodeURIComponent(auto.icon)}`;
             });
             div.innerHTML = `
                 <div class="flex items-center gap-4 min-w-0">
@@ -232,7 +238,7 @@ function deleteStoredScenario(id, type) {
                   <i class="w-4 h-4" data-lucide="trash-2"></i>
                 </button>
                 <label class="relative inline-flex items-center cursor-pointer" data-smart-stop-propagation>
-                  <input type="checkbox" ${auto.enabled !== false ? 'checked' : ''} class="sr-only peer auto-toggle" data-id="${smartHtml(auto.id)}" data-smart-stop-propagation>
+                  <input type="checkbox" ${auto.enabled !== false ? 'checked' : ''} aria-label="${smartHtml(auto.title)}" class="sr-only peer auto-toggle" data-id="${smartHtml(auto.id)}" data-smart-stop-propagation>
                   <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4C7DFF]"></div>
                 </label>
                 </div>
@@ -269,10 +275,10 @@ function deleteStoredScenario(id, type) {
           btn.setAttribute('role', 'button');
           btn.setAttribute('tabindex', '0');
           btn.addEventListener('click', () => {
-            window.location.href = `nexus-scenario-settings.html?id=${encodeURIComponent(run.id)}&title=${encodeURIComponent(run.title)}&desc=${encodeURIComponent(run.desc)}&icon=${encodeURIComponent(run.icon)}`;
+            window.location.href = `nexus-scenario-settings.html?type=clickrun&id=${encodeURIComponent(run.id)}&title=${encodeURIComponent(run.title)}&desc=${encodeURIComponent(run.desc)}&icon=${encodeURIComponent(run.icon)}`;
           });
           btn.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') btn.click();
+            if (event.target === btn && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); btn.click(); }
           });
           btn.innerHTML = `
             <button type="button" aria-label="Senaryoyu sil" data-smart-action="delete-scenario" data-id="${smartHtml(run.id)}" data-scenario-type="clickrun" class="absolute right-3 top-3 w-8 h-8 rounded-full bg-white text-red-500 border border-red-100 shadow-sm flex items-center justify-center active:scale-95 transition-transform">

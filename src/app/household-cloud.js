@@ -113,6 +113,8 @@
     var owner = member && member.role === "owner";
     return {
       control: owner || p.control === true,
+      camera_view: owner || (typeof p.camera_view === "boolean" ? p.camera_view : p.control === true),
+      lock_control: owner || (typeof p.lock_control === "boolean" ? p.lock_control : p.control === true),
       invite: owner || p.invite === true,
       settings: owner || p.settings === true,
       // Oda erişimi: null = tüm odalar; dizi = yalnız bu odalar (sahipte hiç kısıt yok).
@@ -132,6 +134,7 @@
         roleKey: m.role,
         role: ROLE_TR[m.role] || "Üye",
         perms: permsOf(m),
+        separateDeviceAccess: typeof m.perms?.camera_view === "boolean" && typeof m.perms?.lock_control === "boolean",
       };
     });
     members.sort(function (a, b) { return (a.roleKey === "owner" ? 0 : 1) - (b.roleKey === "owner" ? 0 : 1); });
@@ -145,7 +148,7 @@
       members: members,
       myUserId: myId,
       myRole: me ? me.roleKey : "guest",
-      myPerms: me ? me.perms : { control: false, invite: false, settings: false },
+      myPerms: me ? me.perms : { control: false, camera_view: false, lock_control: false, invite: false, settings: false },
       createdAt: row.created_at || "",
       shareAlerts: row.share_alerts === true,
     };
@@ -754,15 +757,16 @@
     return !!(home.myPerms && home.myPerms[perm]) || home.myRole === "owner";
   }
 
-  // Cihaz kontrol izni: yalnızca TÜM bulut evlerinde üye olup hiçbirinde kontrol izni
-  // olmayan hesap kısıtlanır (ör. Misafir). Kendi evi olan ya da hiç bulut evi olmayan
-  // kullanıcı etkilenmez. Önbellekten okur, ağ gerektirmez; sunucu cihaz komutlarına hükmetmez
-  // (cihazlar her üyenin kendi cihazındadır) — bu, bu uygulama içinde komut yolunu kapatır.
-  function canControl() {
-    var homes = cachedHomes();
-    if (!homes.length) return true;
-    return homes.some(function (h) { return can(h, "control"); });
+  // A local or secondary home must not override a restriction on the active home.
+  function activeAccess(key) {
+    var home = cachedHomes().find(function (h) { return h && h.cloud; });
+    if (!home) return true;
+    if (key !== "control" && typeof home.myPerms?.[key] !== "boolean") return can(home, "control");
+    return can(home, key);
   }
+  function canControl() { return activeAccess("control"); }
+  function canViewCamera() { return activeAccess("camera_view"); }
+  function canControlLock() { return canControl() && activeAccess("lock_control"); }
 
   // --- sunucu bildirimi (FCM): kapalı uygulamaya aile mesajı / paylaşılan uyarı -----------------
   //
@@ -1033,6 +1037,8 @@
     catchUp: catchUp,
     can: can,
     canControl: canControl,
+    canViewCamera: canViewCamera,
+    canControlLock: canControlLock,
     presenceOf: presenceOf,
     memberById: memberById,
     setAvatar: setAvatar,

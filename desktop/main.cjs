@@ -67,7 +67,8 @@ app.setName("NEXUS");
 // yazdığı "Run" kaydı Windows açılışında çalışmaz ve uygulama kimliğini (AppUserModelID) paket verir.
 // Kimliği elle değiştirmek bildirimleri paketten koparır.
 const STORE_BUILD = !!process.windowsStore;
-if (process.platform === "win32" && !STORE_BUILD) app.setAppUserModelId(app.isPackaged ? "app.nexus.desktop" : "app.nexus.desktop.dev");
+const WINDOWS_APP_ID = app.isPackaged ? "app.nexus.desktop" : "app.nexus.desktop.dev";
+if (process.platform === "win32" && !STORE_BUILD) app.setAppUserModelId(WINDOWS_APP_ID);
 
 // Windows bildirimleri uygulama adını/simgesini AppUserModelID kaydından okur. Kısayol bu kimliği
 // taşımıyorsa (taşınmış/elle oluşturulmuş kısayol, portable çalıştırma) Windows varsayılan simge gösterir.
@@ -78,7 +79,7 @@ function registerWindowsToastIdentity() {
     const png = path.join(app.getPath("userData"), "toast-icon.png");
     const src = nativeImage.createFromPath(path.join(__dirname, "resources", "icon.png"));
     if (!src.isEmpty()) fs.writeFileSync(png, src.resize({ width: 128, height: 128 }).toPNG());
-    const key = "HKCU\\Software\\Classes\\AppUserModelId\\app.nexus.desktop";
+    const key = "HKCU\\Software\\Classes\\AppUserModelId\\" + WINDOWS_APP_ID;
     const add = (name, value) =>
       require("node:child_process").execFile(
         "reg",
@@ -670,14 +671,17 @@ ipcMain.handle("lan:tcp-exchange", (_e, opts) => new Promise((resolve, reject) =
 ipcMain.handle("lan:tcp-close", (_e, id) => { tuyaClose(Number(id)); return true; });
 
 // ---------- Cihaz sırları: işletim sistemi anahtarlığıyla şifreleme (safeStorage) ----------
-// Anahtarlık yoksa (ör. bazı Linux ortamları) available=false döner; web katmanı düz kayda döner ve bunu belgeler.
+function deviceVaultReady(storage) {
+  return storage.isEncryptionAvailable() && (process.platform !== "linux" ||
+    ["gnome_libsecret", "kwallet", "kwallet5", "kwallet6"].includes(storage.getSelectedStorageBackend()));
+}
 ipcMain.on("secret:available", (e) => {
-  try { e.returnValue = require("electron").safeStorage.isEncryptionAvailable() === true; } catch { e.returnValue = false; }
+  try { e.returnValue = deviceVaultReady(require("electron").safeStorage); } catch { e.returnValue = false; }
 });
 ipcMain.on("secret:encrypt", (e, text) => {
   try {
     const { safeStorage } = require("electron");
-    e.returnValue = safeStorage.isEncryptionAvailable() ? safeStorage.encryptString(String(text)).toString("base64") : null;
+    e.returnValue = deviceVaultReady(safeStorage) ? safeStorage.encryptString(String(text)).toString("base64") : null;
   } catch { e.returnValue = null; }
 });
 ipcMain.on("secret:decrypt", (e, b64) => {
@@ -1780,7 +1784,7 @@ function createWindow() {
             height: TITLEBAR_OVERLAY_HEIGHT,
           },
         }),
-    icon: path.join(__dirname, "resources", "icon.png"),
+    icon: path.join(__dirname, "resources", process.platform === "win32" ? "icon.ico" : "icon.png"),
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,

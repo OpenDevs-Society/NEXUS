@@ -110,9 +110,10 @@
           <span class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">Ücretsiz</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="ha-direct-host" type="url" autocomplete="off" placeholder="http://homeassistant.local:8123" aria-label="Home Assistant adresi" class="nx-pair-direct-input w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
+          <input id="ha-direct-host" type="url" aria-describedby="ha-transport-note" autocomplete="off" placeholder="https://homeassistant.local:8123" aria-label="Home Assistant adresi" class="nx-pair-direct-input w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
           <input id="ha-direct-token" type="password" autocomplete="off" placeholder="Erişim jetonu" aria-label="Home Assistant erişim jetonu" class="nx-pair-direct-input w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white" />
         </div>
+        <p id="ha-transport-note" class="text-sm text-slate-600 dark:text-slate-300">HTTPS önerilir. HTTP kullanırsan erişim jetonu ağda şifrelenmeden iletilir.</p>
         <button type="button" id="ha-direct-connect-btn" class="nx-ha-connect-btn active:scale-[0.98] transition-transform">Home Assistant'a Bağlan</button>
         <p id="ha-direct-status" class="hidden text-xs font-semibold"></p>
         <div id="ha-list" class="space-y-2"></div>

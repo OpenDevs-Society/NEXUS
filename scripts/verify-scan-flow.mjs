@@ -1,34 +1,14 @@
-import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { checkApp } from "./check-app.mjs";
 
-const BASE = process.env.SCAN_BASE || "http://127.0.0.1:8098";
-
-function assert(condition, message) {
-  if (!condition) throw new Error(message);
-}
-
-const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage();
-
-try {
-  await page.goto(`${BASE}/nexus-scan.html`, { waitUntil: "networkidle" });
-
-  const scanHtml = await page.content();
-  assert(scanHtml.includes('id="camera-preview"'), "scan page missing #camera-preview");
-  assert(
-    scanHtml.includes("nexus-setup-code.html"),
-    "scan page missing full-screen setup code link",
-  );
-  assert(!scanHtml.includes('id="code-sheet"'), "scan page still contains bottom sheet setup UI");
-  assert(scanHtml.includes("QR bulunamadıysa"), "scan page missing manual-add CTA copy");
-  assert(scanHtml.includes("navigator.mediaDevices.getUserMedia"), "scan page missing camera init");
-  assert(scanHtml.includes("BarcodeDetector"), "scan page missing QR detection hook");
-
-  await page.goto(`${BASE}/nexus-setup-code.html`, { waitUntil: "networkidle" });
-  const setupText = await page.locator("body").innerText();
-  assert(setupText.includes("Kodunu Girin"), "setup page missing full-screen heading");
-  assert(setupText.includes("Devam Et"), "setup page missing primary action");
-
-  console.log("verify-scan-flow: PASS");
-} finally {
-  await browser.close();
-}
+await checkApp(async (page, visit) => {
+  await visit("nexus-scan.html");
+  assert.equal(await page.locator("#camera-preview").count(), 1);
+  assert.equal(await page.locator("#code-sheet").count(), 0);
+  assert.ok(await page.evaluate(() => typeof window.jsQR === "function"));
+  await page.locator('a[href="nexus-setup-code.html"]').first().click();
+  await page.waitForURL("**/nexus-setup-code.html");
+  assert.ok(await page.locator("#verify-btn").isVisible());
+  assert.ok(await page.locator('a[href="nexus-scan.html"]').count());
+});
+console.log("verify-scan-flow: PASS");

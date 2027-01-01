@@ -46,6 +46,16 @@ describe("hazır istemler konuyla uyumlu yanıtlanır", () => {
     expect(a.reply("Wi-Fi bağlantı konusunda yardım istiyorum").reply).not.toMatch(HELP);
   });
 
+  it("kurulum intent'i cümle sonundaki 'ekle' yüzünden oluşturmayı ezmez", () => {
+    const setup = a.reply("Salon prizini Home Assistant'a ekle");
+    expect(setup.reply).toMatch(/Kurulum modele/);
+    expect(setup.action).not.toBe("create");
+    expect(
+      a.reply("Akıllı prizleri yöneten bir enerji tasarruf paneli oluştur. Tüketim özetleri ekle.")
+        .action,
+    ).toBe("create");
+  });
+
   it("gerçek cihaz komutları etkilenmez", () => {
     expect(a.reply("film modunu aç").action).not.toBe("create");
     expect(a.reply("rahatsız etme modunu aç").action).toBe("dnd-on");

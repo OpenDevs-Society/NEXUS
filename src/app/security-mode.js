@@ -50,14 +50,16 @@
     );
   }
 
-  // Tetikleyici bölümü: hangi moda geçince çalışsın + şimdiki modu elle değiştirme.
+  // Tetikleyici bölümü: hangi moda geçince çalışsın + şimdiki modu elle değiştirme (ayrı bölüm).
   function triggerHtml(selected) {
     var cur = get();
     return (
       '<p class="qs-sub">Mod değişince çalışır (uygulama açıkken). Bu mod NEXUS içinde bir anahtardır; gerçek bir alarm paneline bağlanmaz ve cihazları kendiliğinden kilitlemez.</p>' +
-      '<p class="qs-sub qs-sub--tight"><b>Şu moda geçince çalışsın:</b></p>' +
+      '<p class="qs-sub qs-sub--tight"><b>Tetikleyici — şu moda geçince çalışsın:</b></p>' +
       chips("data-secmode", selected) +
-      '<p class="qs-sub qs-sub--mode">Şimdiki mod: <b>' + esc(cur ? label(cur) : "seçilmemiş") + "</b></p>" +
+      '<hr class="my-3 border-slate-200 dark:border-slate-700"/>' +
+      '<p class="qs-sub qs-sub--mode"><b>Canlı mod (anında değiştirir):</b> Şimdiki mod: <b>' + esc(cur ? label(cur) : "seçilmemiş") + "</b></p>" +
+      '<p class="qs-sub qs-sub--flush">Aşağıdaki seçim otomasyon tetikleyicisinden bağımsızdır; dokununca NEXUS güvenlik modu hemen değişir (cihazlara dokunmaz).</p>' +
       chips("data-setmode", cur)
     );
   }

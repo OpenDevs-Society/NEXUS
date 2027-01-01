@@ -39,6 +39,99 @@ try {
     }, user);
     await page.goto(origin + "/nexus-settings.html");
   }
+  await account("setup@nexus.local");
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.evaluate(() => {
+    window.nexusSetItem("nexusPairedDevices", JSON.stringify([
+      {id:"pc", host:"http://192.0.2.1", protocol:"wol",name:"PC",caps:["switch","energy"],state:{}},
+      {id:"plug", host:"http://192.0.2.2", protocol:"shelly",name:"Test Priz",caps:["switch","energy","powerOn"],state:{}}
+    ]));
+    window.nexusSetItem("nexusDevicesCollapsed", "true");
+    window.nexusSetItem("nexusHousehold", JSON.stringify([{id:"home1",name:"Evim",rooms:["Salon"],members:[]},{id:"home2",name:"Other",rooms:["Ofis"],members:[]}]));
+  });
+  await page.goto(origin+"/nexus-home.html");
+  await page.waitForFunction(()=>document.querySelector("#nx-aside-dev-count")?.textContent==="0");
+  assert.equal(await page.locator("#nx-status-strip").isVisible(),false);
+  assert.equal(await page.locator("#nx-aside-status-text").textContent(),"Henüz cihaz eklenmedi");
+  assert.equal(await page.locator("[id^=dyn-card-paired]").count(),0);
+  assert.equal(await page.locator("#home-devices-add-link").isVisible(),true);
+  await page.goto(origin+"/nexus-household.html");
+  await page.waitForSelector(".nx-rail-stats");
+  assert.deepEqual(await page.locator(".nx-rail-stat b").allTextContents(), ["0","1","0"]);
+  await page.goto(origin+"/nexus-discover.html");
+  const search = page.locator("#discover-search");
+  await search.fill("qqqabc829");
+  assert.equal(await page.locator(".nx-disc-cat:visible").count(),0);
+  assert.equal(await page.locator("#discover-search-clear:visible").count(),1);
+  await search.press("Escape");
+  assert.ok(await page.locator(".nx-disc-cat:visible").count()>1);
+  await page.goto(origin+"/nexus-energy.html");
+  assert.equal(await page.locator("[data-strategy]").count(),0);
+  await page.evaluate(()=>{
+    const ds=window.NX.readDevices();
+    ds[1].state.switch=true;
+    window.nexusSetItem("nexusPairedDevices",JSON.stringify(ds));
+  });
+  for (const [strategy, type, value, width] of [["standby-night","time","21:35",390],["power-limit-guard","number","650",1366]]) {
+    await page.setViewportSize({width, height:850});
+    await page.goto(origin+"/nexus-energy.html");
+    await page.locator('[data-strategy="'+strategy+'"]').click();
+    await page.waitForURL("**/nexus-energy-strategy.html");
+    await page.locator('[data-strategy-action="settings"]').first().click();
+    await page.waitForSelector("#sheet-settings.open");
+    const field=page.locator("#strategy-trigger");
+    assert.equal(await field.getAttribute("type"),type);
+    await field.fill(value);
+    await page.locator("#save-settings-btn").click();
+    assert.ok((await page.locator("#settings-status").textContent()).includes(value));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    await page.locator('a[href="nexus-energy-devices.html"]').first().click();
+    await page.waitForSelector("[data-energy-toggle]");
+    assert.equal(await page.locator("[data-energy-toggle]").count(),1);
+    await page.locator("[data-energy-toggle]").click();
+    await page.locator("#energy-devices-back").click();
+    await page.waitForSelector("#strategy-selected");
+    await page.locator("#strategy-enabled").focus();
+    await page.keyboard.press("Space");
+    assert.equal(await page.locator("#strategy-enabled").isChecked(),true);
+    await page.reload();
+    assert.equal(await page.locator("#strategy-enabled").isChecked(),true);
+    assert.ok((await page.locator("#settings-status").textContent()).includes(value));
+  }
+  await page.setViewportSize({width:1440,height:900});
+  await page.evaluate(()=>{
+    const ds=window.NX.readDevices();
+    ds[1].state={};
+    window.nexusSetItem("nexusEnergyEnabledMap","{}");
+    window.nexusSetItem("nexusPairedDevices",JSON.stringify(ds));
+  });
+  console.log("PASS primary home, search, night and threshold settings");
+  await page.goto(origin+"/nexus-skills.html?type=clickrun");
+  assert.equal(await page.locator('[data-scene="device"]').count(),0);
+  assert.equal(await page.locator("#click-save").isVisible(),false);
+  await page.goto(origin+"/nexus-pair.html");
+  assert.equal(await page.locator('details a[href^="nexus-device.html?i="]').count(),2);
+  await page.evaluate(()=>{
+    const ds=window.NX.readDevices();
+    ds[0].mac="02:11:22:33:44:55";
+    ds[1].state.switch=false;
+    window.nexusSetItem("nexusPairedDevices",JSON.stringify(ds));
+  });
+  await page.goto(origin+"/nexus-skills.html?type=clickrun");
+  await page.locator('[data-scene="device"]').click();
+  assert.equal(await page.locator("[data-devact]").count(),2);
+  assert.equal(await page.locator("[data-devval=off]").count(),0);
+  await page.locator("[data-devact=plug]").click();
+  await page.locator("[data-devval=off]").click();
+  await page.locator("[data-devact=pc]").click();
+  assert.equal(await page.locator("[data-devval=off]").count(),0);
+  assert.equal(await page.locator("[data-devval=on].is-on").count(),1);
+  await page.locator("#click-save").click();
+  await page.waitForURL("**/nexus-smart.html?tab=tab-clickrun");
+  const action=await page.evaluate(()=>JSON.parse(window.nexusGetItem("nexusCustomClickRun"))[0].actions[0]);
+  assert.equal(action.deviceId,"pc");
+  assert.equal(action.value,true);
+  console.log("PASS home, pending, plug, wake, saved action");
   await account("rooms@nexus.local");
   await page.goto(origin + "/nexus-scenario-settings.html", { waitUntil: "commit" });
   await page.waitForURL(origin + "/nexus-smart.html");

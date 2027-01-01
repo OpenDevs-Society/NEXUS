@@ -30,7 +30,64 @@ const eh = new Function(
 };
 
 const MIN = 60000;
+it("plan seçilen sayaçları kimliğe göre ayırır, eksik okumayı sıfır saymaz", () => {
+  const src = readFileSync(resolve(REPO_ROOT, "src/app/nexus-energy-plan.js"), "utf8");
+  const planSamples = new Function(
+    src.slice(src.indexOf("function planSamples("), src.indexOf("function tr(")) +
+      "; return planSamples;",
+  )();
+  const reading = {
+    ids: ["a", "b"],
+    d: [
+      ["Priz", 100],
+      ["Priz", 400],
+    ],
+    w: 500,
+  };
+  const p = { devices: ["Priz"], deviceIds: ["b"] };
+  const samples = planSamples(p, [
+    { ...reading, t: 0 },
+    { ...reading, t: MIN * 15 },
+    { t: MIN * 20, ids: ["a"], d: [["Priz", 100]], w: 100 },
+    { ...reading, t: MIN * 25 },
+  ]);
+  expect(eh.ehIntegrate(samples, 0, MIN * 25)).toEqual({ kwh: 0.1, coveredMs: MIN * 15 });
+});
 const H = 3600000;
+const CONTROLS = readFileSync(resolve(REPO_ROOT, "src/app/device-controls.js"), "utf8");
+
+function loadRefresh(device: any, live: any) {
+  let stored = [device];
+  let writes = 0;
+  const online: Record<number, boolean> = {};
+  const win: any = { nexusLan: { read: () => Promise.resolve(live) } };
+  const source = CONTROLS.slice(
+    CONTROLS.indexOf("  function refreshFromDevice("),
+    CONTROLS.indexOf("  function applyField("),
+  );
+  const refresh = new Function(
+    "readDevices",
+    "writeDevices",
+    "isLan",
+    "window",
+    "LAN_ONLINE",
+    "LAN_ERRORS",
+    "notify",
+    `${source}; return refreshFromDevice;`,
+  )(
+    () => stored,
+    (all: any[]) => {
+      stored = all;
+      writes++;
+    },
+    (d: any) => !!(d && d.host && d.protocol && d.protocol !== "unknown"),
+    win,
+    online,
+    {},
+    () => {},
+  ) as (index: number, freshOnly?: boolean) => Promise<any>;
+  return { refresh, stored: () => stored, writes: () => writes, online };
+}
 
 describe("energy history", () => {
   it("appends a total + per-device sample only from real readings", () => {
@@ -146,5 +203,96 @@ describe("energy history", () => {
     expect(svg).toContain('aria-label="Daily &quot;x&quot;"');
     expect(svg.match(/<rect/g)).toHaveLength(2);
     expect(svg).toContain('height="1.5"');
+  });
+
+  it("stores a real live power reading in state.power and returns it to the sampler", async () => {
+    const t = loadRefresh(
+      { id: "p", host: "http://192.0.2.10", protocol: "shelly", state: { switch: true } },
+      { power: 42, switch: true },
+    );
+    await expect(t.refresh(0, true)).resolves.toMatchObject({ power: 42, switch: true });
+    expect(t.stored()[0].state).toMatchObject({
+      power: 42,
+      switch: true,
+      powerReadAt: expect.any(String),
+    });
+    expect(Number.isFinite(Date.parse(t.stored()[0].state.powerReadAt))).toBe(true);
+    expect(t.stored()[0].fields).toBeUndefined();
+    expect(t.writes()).toBe(1);
+    expect(t.online[0]).toBe(true);
+  });
+
+  it("does not persist or mark online a null/unreachable reading", async () => {
+    for (const live of [null, { reachable: false, power: 99, switch: true }]) {
+      const t = loadRefresh(
+        {
+          id: "p",
+          host: "http://192.0.2.10",
+          protocol: "shelly",
+          state: { switch: true, power: 10 },
+        },
+        live,
+      );
+      await expect(t.refresh(0, true)).resolves.toBeNull();
+      expect(t.stored()[0].state).toEqual({ switch: true, power: 10 });
+      expect(t.writes()).toBe(0);
+      expect(t.online[0]).toBe(false);
+    }
+  });
+
+  it("does not replace the last real measurement with an invalid power value", async () => {
+    const readAt = "2026-06-10T09:30:00.000Z";
+    const t = loadRefresh(
+      {
+        id: "p",
+        host: "http://192.0.2.10",
+        protocol: "shelly",
+        state: { switch: true, power: 10, powerReadAt: readAt },
+      },
+      { power: -5, switch: true },
+    );
+    await t.refresh(0, true);
+    expect(t.stored()[0].state).toMatchObject({ power: 10, powerReadAt: readAt, switch: true });
+  });
+
+  it("clears stale coverage text when the history becomes empty", () => {
+    const start = PAGE_SCRIPT.indexOf("    (function () {\n      var KEY = 'nexusEnergyHistory'");
+    const end = PAGE_SCRIPT.indexOf("    // Dışa aktarma", start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const classes = (hidden: boolean) => {
+      const values = new Set(hidden ? ["hidden"] : []);
+      return {
+        add: (name: string) => values.add(name),
+        remove: (name: string) => values.delete(name),
+        contains: (name: string) => values.has(name),
+      };
+    };
+    const elements: Record<string, any> = {
+      "eh-body": { classList: classes(true) },
+      "eh-empty": { classList: classes(false) },
+      "eh-coverage": { textContent: "eski kapsama metni" },
+    };
+    const document = {
+      activeElement: null,
+      getElementById: (id: string) => elements[id] ?? null,
+    };
+    new Function(
+      "window",
+      "document",
+      "nexusGetItem",
+      "nexusSetItem",
+      "ehTrim",
+      PAGE_SCRIPT.slice(start, end),
+    )(
+      {},
+      document,
+      () => "[]",
+      () => {},
+      () => [],
+    );
+    expect(elements["eh-coverage"].textContent).toBe("");
+    expect(elements["eh-body"].classList.contains("hidden")).toBe(true);
+    expect(elements["eh-empty"].classList.contains("hidden")).toBe(false);
   });
 });

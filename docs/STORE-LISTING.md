@@ -1,6 +1,6 @@
 # Store listing
 
-Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.83. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
+Ready-to-paste texts for Microsoft Store (Partner Center). Updated for 1.0.84. Re-check them when a feature, plan or connector changes. Nothing here is submitted automatically.
 
 Product ID: `9NKF7SWW5RSN` | Package Identity: `NEXUSSmartHome.NEXUSSmartHome`
 
@@ -125,7 +125,9 @@ esphome
 ### What's new (max 1,500 characters)
 
 ```
-• Fixed a sign-in error when checking two-step verification for accounts with a phone number or an empty phone field.
+• Fixed a sign-in error when checking two-step verification.
+• Incomplete device pairings now appear in Add Device, separate from home counts and scene choices.
+• Wake-on-LAN devices offer a wake action. Scenes distinguish devices with the same name in different rooms.
 • After signing in with Google, the browser directs you back to NEXUS and shows how to close the tab if it stays open.
 • Compact favorites leave more room for device controls on the home screen.
 • Devices keep their rooms, even when two lights have the same name.
@@ -211,6 +213,8 @@ esphome
 
 ```
 • Bazı hesaplarda iki adımlı doğrulama kontrolü sırasında girişi engelleyen hatayı düzelttik.
+• Bağlantı bekleyen cihazları Cihaz Ekle bölümünde görebilirsiniz. Bu kayıtlar ev özetine ve senaryo seçeneklerine dahil edilmez.
+• Wake-on-LAN cihazları için Uyandır seçeneği sunulur. Senaryolarda aynı adlı cihazları odalarına göre ayırt edebilirsiniz.
 • Google ile girişten sonra tarayıcı sizi NEXUS’a yönlendiriyor. Sekme açık kalırsa nasıl kapatacağınızı gösteriyor.
 • Favoriler daha az yer kaplıyor. Ana ekranda cihaz kontrollerine daha kolay ulaşabilirsiniz.
 • Aynı adlı lambalar kendi odalarında ayrı ayrı görünüyor.

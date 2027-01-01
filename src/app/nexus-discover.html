@@ -46,7 +46,7 @@
   <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
     <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
-  <input id="discover-search" type="search" enterkeyhint="search" autocomplete="off" placeholder="Keşfet'te ara" aria-label="Keşfet'te ara" class="w-full h-12 pl-11 pr-11 rounded-2xl border border-slate-200/80 bg-white text-slate-900 placeholder-slate-400 text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]/40">
+  <input id="discover-search" type="text" role="searchbox" enterkeyhint="search" autocomplete="off" placeholder="Keşfet'te ara" aria-label="Keşfet'te ara" class="w-full h-12 pl-11 pr-11 rounded-2xl border border-slate-200/80 bg-white text-slate-900 placeholder-slate-400 text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]/40">
   <button id="discover-search-clear" type="button" aria-label="Aramayı temizle" class="hidden absolute inset-y-0 right-0 pr-4 items-center text-slate-400 active:scale-90 transition-transform">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" stroke-linecap="round" stroke-linejoin="round"/><path d="m6 6 12 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
@@ -57,7 +57,7 @@
 <button type="button" data-jump="#disc-security">Güvenlik</button>
 <button type="button" data-jump="#disc-home">Ev ve Aile</button>
 </nav>
-<p id="discover-search-empty" class="hidden text-center text-sm text-slate-500 py-8">Bu aramayla eşleşen özellik bulunamadı.</p>
+<p id="discover-search-empty" role="status" class="hidden text-center text-sm text-slate-500 py-8">Bu aramayla eşleşen özellik bulunamadı.</p>
 <!-- Keşfet: yalnızca gerçek veriyle çalışan mini uygulamalar, konuya göre gruplu. Sabit/örnek içerik gösteren ekranlar buraya eklenmez. -->
 <h3 id="disc-energy" class="nx-disc-cat">Enerji ve Konfor</h3>
 <div class="nx-disc-row">

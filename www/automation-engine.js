@@ -15,8 +15,7 @@
  *  - Yürütme: nexusCustomAutomations[].sceneId → NX.runScene();
  *    actions[] → cihaz alanları; ikisi de yoksa dürüst olay kaydı
  *    "tanımlı eylem yok" ile yazılır.
- *  - Enerji: "Gece bekleme tüketimini kes" stratejisi etkinse 23:00'te
- *    seçili enerji cihazlarını kapatır (nexusEnergySelectedDevices).
+ *  - Enerji: cihaz bazında güç sınırı ve günlük kapatma saati.
  *
  * Sınırlar (dürüst): uygulama/sekme kapalıyken çalışmaz. Masaüstünde
  * tepsi modunda gizli çalışan pencere (automation-worker.html) sürdürür.
@@ -30,7 +29,7 @@
   var RUNS_KEY = "nexusAutomationRuns";
   var EVENTS_KEY = "nexusEvents";
   var ENERGY_ENABLED_KEY = "nexusEnergyEnabledMap";
-  var ENERGY_DEVICES_KEY = "nexusEnergySelectedDevices";
+  var ENERGY_LIMIT_TITLE = "Yüksek tüketimde uyarı ver ve gücü kes";
   var ENERGY_NIGHT_TITLE = "Gece bekleme tüketimini kes";
   var NIGHT_TIME = "23:00";
   var TICK_MS = 30000;
@@ -150,7 +149,7 @@
     var evs = get(EVENTS_KEY, []);
     if (!Array.isArray(evs)) evs = [];
     evs.push({
-      id: id || "auto-" + Date.now(),
+      id: id || "auto-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10),
       type: type,
       title: title,
       detail: detail,
@@ -191,10 +190,14 @@
     })();
   }
 
+  var RECENT_DEVICE_CMDS = {};
+  var CONFLICT_WINDOW_MS = 60 * 1000;
+
   // ---- yürütme ----
   function executeAutomation(item) {
     ensureEngine(function () {
       var summary;
+      var conflicts = [];
       if (item.sceneId && window.NX && NX.SCENES && NX.SCENES[item.sceneId]) {
         var r = NX.runScene(item.sceneId);
         summary = NX.sceneSummary(r);
@@ -202,6 +205,7 @@
         var devices = NX.readDevices();
         var done = 0;
         var modeSet = "";
+        var nowMs = Date.now();
         item.actions.forEach(function (a) {
           if (a && a.kind === "security-mode") {
             if (SECURITY_MODES.indexOf(a.value) !== -1) {
@@ -211,14 +215,42 @@
             return;
           }
           var idx =
-            typeof a.index === "number"
+            a.deviceId ? devices.findIndex(function (d) { return d && d.id === a.deviceId; })
+            : typeof a.index === "number"
               ? a.index
               : devices.findIndex(function (d) {
                   return d.name === a.name;
                 });
-          if (idx >= 0 && devices[idx] && a.field) {
-            NX.setField(idx, a.field, a.value);
-            done++;
+          if (idx >= 0 && devices[idx] && a.field && !NX.pendingSetup?.(devices[idx])) {
+            if (a.deviceId && !NX.availableForScene(devices[idx])) return;
+            var devKey = String(devices[idx].id || devices[idx].name || idx) + ":" + String(a.field);
+            var prevCmd = RECENT_DEVICE_CMDS[devKey];
+            if (
+              prevCmd &&
+              prevCmd.ruleId !== item.id &&
+              nowMs - prevCmd.ts <= CONFLICT_WINDOW_MS &&
+              prevCmd.value !== a.value
+            ) {
+              conflicts.push(
+                tr(
+                  "{0} için önceki \"{1}\" komutu üzerine yazıldı",
+                  "overrode earlier \"{1}\" command for {0}",
+                )
+                  .split("{0}")
+                  .join(devices[idx].name || "cihaz")
+                  .split("{1}")
+                  .join(prevCmd.title || prevCmd.ruleId),
+              );
+            }
+            if (NX.setField(idx, a.field, a.value) !== null) {
+              RECENT_DEVICE_CMDS[devKey] = {
+                ruleId: item.id,
+                title: item.title,
+                value: a.value,
+                ts: nowMs,
+              };
+              done++;
+            }
           }
         });
         if (modeSet && !done) {
@@ -230,6 +262,13 @@
           summary = tr("{0}: {1} cihaz güncellendi.", "{0}: {1} device(s) updated.")
             .split("{0}").join(item.title)
             .split("{1}").join(done);
+        }
+        if (conflicts.length) {
+          summary +=
+            " (" +
+            tr("Çakışma: ", "Conflict: ") +
+            conflicts.join("; ") +
+            ")";
         }
       } else {
         // Dürüst kayıt: eylem tanımlı değil; "çalıştı" sanılmasın
@@ -244,32 +283,85 @@
     });
   }
 
-  function executeEnergyNight() {
+  function energySettings(title) {
+    return get("nexusEnergySettingsMap", {})[title] || {};
+  }
+  function mayControl(d) {
+    if (!window.nexusLan?.supports(d, "switch")) return false;
+    // The tray worker runs without the household UI. Apply the cached
+    // permissions here too, including while the UI bridge is loading.
+    var homes = get("nexusHousehold", []);
+    if (!Array.isArray(homes)) return false;
+    var home = homes.find(function (h) { return h && h.cloud; });
+    if (home && home.myRole !== "owner") {
+      var perms = home.myPerms;
+      if (!perms?.control || (Array.isArray(perms.rooms) && !perms.rooms.includes(d.room))) return false;
+    }
+    return !window.nexusHouseholdCloud || window.nexusHouseholdCloud.canControl();
+  }
+  function stillSelected(title, d, cfg) {
+    var now = energySettings(title);
+    return get(ENERGY_ENABLED_KEY, {})[title] && now.enabledAt === cfg.enabledAt && now.watts === cfg.watts &&
+      NX.energyTargets(now, title === ENERGY_LIMIT_TITLE).some(function (x) {
+        return x.id === d.id && x.protocol === d.protocol && x.host === d.host && x.endpointId === d.endpointId && mayControl(x);
+      });
+  }
+
+  async function switchOff(title, d, cfg) {
+    if (!stillSelected(title, d, cfg)) return false;
+    try {
+      await window.nexusLan.write(d, "switch", false);
+      logEvent("energy", title, d.name + tr(" · Kapatma komutu gönderildi.", " · Off command sent."));
+      var index = NX.readDevices().findIndex(function (x) { return x && x.id === d.id && x.host === d.host; });
+      if (index >= 0) await NX.refreshFromDevice(index);
+      return true;
+    } catch (e) {
+      logEvent("energy", title, d.name + tr(" · Kapatma komutu başarısız.", " · Off command failed."));
+      return false;
+    }
+  }
+
+  function executeEnergyNight(cfg) {
+    markRun("energy-night");
     ensureEngine(function () {
-      var names = get(ENERGY_DEVICES_KEY, []);
-      var changed = 0;
-      if (window.NX && names.length) {
-        var devices = NX.readDevices();
-        names.forEach(function (n) {
-          var idx = devices.findIndex(function (d) {
-            return d.name === n;
-          });
-          if (idx >= 0) {
-            NX.setField(idx, "switch", false);
-            changed++;
-          }
-        });
-      }
-      var summary = changed
-        ? tr("Gece stratejisi: {0} cihazın gücü kesildi.", "Night strategy: {0} device(s) powered off.").split("{0}").join(changed)
-        : tr(
-            "Gece stratejisi tetiklendi; seçili enerji cihazı yok.",
-            "Night strategy triggered; no selected energy devices.",
-          );
-      logEvent("energy", tr("Enerji stratejisi çalıştı", "Energy strategy ran"), summary);
-      markRun("energy-night", { summary: summary });
-      if (changed) toast(summary);
+      var targets = window.NX?.energyTargets(cfg, false).filter(mayControl) || [];
+      if (!targets.length) logEvent("energy", ENERGY_NIGHT_TITLE, tr("Uygun cihaz yok.", "No eligible device."));
+      targets.forEach(function (d) { switchOff(ENERGY_NIGHT_TITLE, d, cfg); });
     });
+  }
+
+  var checkingPower = false;
+  async function checkPower() {
+    var cfg = energySettings(ENERGY_LIMIT_TITLE);
+    if (checkingPower || !Number.isFinite(cfg.watts) || cfg.watts <= 0 ||
+        !Number.isFinite(cfg.enabledAt) || cfg.enabledAt <= 0) return;
+    checkingPower = true;
+    try {
+      await new Promise(function (resolve) { ensureEngine(resolve); });
+      if (!window.NX?.energyTargets) return;
+      await Promise.all(NX.energyTargets(cfg, true).filter(mayControl).map(async function (d) {
+        var live;
+        try { live = await window.nexusLan.read(d); } catch (e) { return; }
+        if (!live || live.reachable === false || !Number.isFinite(live.power) || live.power < 0 ||
+            !stillSelected(ENERGY_LIMIT_TITLE, d, cfg)) return;
+        var key = "nexusEnergyTrip:" + d.id;
+        if (live.power <= cfg.watts || live.switch === false) {
+          if (get(key, null)) set(key, null);
+          return;
+        }
+        // Persist the crossing across navigation, sleep and worker restarts.
+        if (live.switch !== true || get(key, null) === cfg.enabledAt) return;
+        set(key, cfg.enabledAt);
+        var msg = d.name + " · " + live.power + " W > " + cfg.watts + " W";
+        logEvent("energy", tr("Güç sınırı aşıldı", "Power limit exceeded"), msg);
+        toast(msg);
+        var off = await switchOff(ENERGY_LIMIT_TITLE, d, cfg);
+        // Başarısız komut sonraki 30 sn turunda yeniden denenebilsin; yeni bir
+        // etkinleştirme yarışı olduysa onun trip kaydına dokunma.
+        if (!off && get(key, null) === cfg.enabledAt) set(key, null);
+      }));
+    } catch (e) { /* Missing bridge or invalid local data: do not send commands. */ }
+    finally { checkingPower = false; }
   }
 
   // ---- değerlendirme ----
@@ -354,15 +446,19 @@
 
     // 2) enerji gece stratejisi
     var enabledMap = get(ENERGY_ENABLED_KEY, {});
+    if (enabledMap[ENERGY_LIMIT_TITLE]) checkPower();
     if (enabledMap[ENERGY_NIGHT_TITLE]) {
-      var due = minutesOf(NIGHT_TIME);
-      if (
-        !runInfo("energy-night") &&
-        minutesNow >= due &&
-        (minutesNow - due) * 60000 <= LATE_LIMIT_MS
-      ) {
-        executeEnergyNight();
-      }
+      var cfg = energySettings(ENERGY_NIGHT_TITLE);
+      var time = cfg.time || NIGHT_TIME;
+      if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) return;
+      var due = minutesOf(time);
+      var at = new Date(now);
+      at.setHours(Math.floor(due / 60), due % 60, 0, 0);
+      if (runInfo("energy-night") || now < at || cfg.enabledAt > at.getTime()) return;
+      if (now - at > LATE_LIMIT_MS) {
+        markRun("energy-night", { missed: true });
+        logEvent("energy", ENERGY_NIGHT_TITLE, tr("Çalışma saati kaçırıldı.", "Scheduled time missed."));
+      } else executeEnergyNight(cfg);
     }
   }
 
@@ -523,17 +619,22 @@
   // ilk okuma yalnız başlangıç durumudur.
   var WEATHER_EVERY_MS = 10 * 60 * 1000;
   var WEATHER_FIELDS = { temp: "temperature_2m", wind: "wind_speed_10m", rain: "precipitation" };
+  // Histerezis (ölü bant): eşik çevresinde küçük dalgalanmaların (ör. 29.9 ↔ 30.1 °C)
+  // kuralı art arda tetiklemesini önler. Kural ancak değer eşiğin öbür tarafına
+  // bu pay kadar uzaklaşınca yeniden kurulur.
+  var WEATHER_DEADBAND = { temp: 1, wind: 2, rain: 0.2 };
   var weatherLast = {};
   var lastWeatherPoll = 0;
   var weatherBusy = false;
 
-  function weatherMet(t, reading) {
+  function weatherMet(t, reading, wasMet) {
     var f = WEATHER_FIELDS[t && t.metric];
     var v = f && reading ? Number(reading[f]) : NaN;
     var th = Number(t && t.value);
     if (!isFinite(v) || !isFinite(th) || t.value === "" || t.value === null) return null;
-    if (t.op === "above") return v > th;
-    if (t.op === "below") return v < th;
+    var db = wasMet === true ? WEATHER_DEADBAND[t.metric] || 0 : 0;
+    if (t.op === "above") return wasMet === true ? v > th - db : v > th;
+    if (t.op === "below") return wasMet === true ? v < th + db : v < th;
     return null;
   }
 
@@ -582,9 +683,9 @@
         var cur = data && data.current;
         var fired = 0;
         rules.forEach(function (a) {
-          var met = weatherMet(a.trigger, cur);
-          if (met === null) return;
           var before = weatherLast[a.id];
+          var met = weatherMet(a.trigger, cur, before);
+          if (met === null) return;
           weatherLast[a.id] = met;
           if (before === false && met === true) {
             executeAutomation(a);

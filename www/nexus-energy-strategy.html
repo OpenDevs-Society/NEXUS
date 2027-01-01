@@ -44,13 +44,13 @@
 <!-- Strategy title & description (listeden localStorage ile senkronize gelir; sayfa üstü başlık ortalanmış) -->
 <h1 class="text-[22px] font-bold leading-tight tracking-tight mb-2 text-center" id="strategy-title">Evden çıktıktan sonra ışığı otomatik olarak kapat</h1>
 <p class="text-slate-500 text-[15px] leading-relaxed mb-5 text-center" id="strategy-desc">Evden çıktıktan sonra ışığı otomatik olarak kapatın ve eve döndükten sonra açın.</p>
-<!-- Enable toggle (cihazı + ev konumu olmadan açılamaz: gerçek geofencing koşulu) -->
+<!-- Etkinleştirme koşulları seçilen stratejiye göre değişir. -->
 <label class="flex items-center justify-between gap-4 mb-4 cursor-pointer bg-white rounded-3xl card-shadow px-5 py-4" data-purpose="strategy-toggle">
 <span class="min-w-0 flex-1">
 <span class="block text-[15px] font-bold text-slate-900">Stratejiyi etkinleştir</span>
 <span class="hidden block text-xs font-medium text-slate-500 mt-1 leading-relaxed" id="strategy-run-note" data-purpose="strategy-run-note"></span>
 </span>
-<input class="toggle-input hidden" id="strategy-enabled" type="checkbox"/>
+<input class="toggle-input sr-only" id="strategy-enabled" type="checkbox"/>
 <span class="toggle-track block shrink-0 w-12 h-7 bg-slate-300/70 rounded-full p-1 transition-colors">
 <span class="toggle-thumb block w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
 </span>
@@ -70,10 +70,10 @@
 </div>
 <div class="min-w-0 flex-grow">
 <h3 class="font-bold" id="device-name">Aydınlatma</h3>
-<span class="inline-block text-xs font-semibold text-slate-600 bg-slate-100 rounded-md px-2 py-0.5 mt-1">Gerekli</span>
+<span id="strategy-selected" class="block text-sm text-slate-600 mt-1">Cihaz seç</span>
 </div>
 <!-- Cihaz ekleme QR akışına gider -->
-<a class="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#4C7DFF] text-white text-sm font-bold px-5 py-2.5 rounded-full active:scale-95 transition-transform" href="nexus-scan.html"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Ekle</a>
+<a class="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#4C7DFF] text-white text-sm font-bold px-5 py-2.5 rounded-full active:scale-95 transition-transform" href="nexus-energy-devices.html"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Ekle</a>
 </div>
 <a class="nx-linkbtn nx-linkbtn--center mt-4" href="nexus-energy-devices.html">Düzenle</a>
 </section>
@@ -100,22 +100,12 @@
 <div class="sheet nx-full fixed bottom-0 inset-x-0 bg-slate-50 z-50 flex flex-col" data-purpose="settings-sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
 <div class="nx-full-head"><button type="button" class="nx-full-back" id="strategy-sheet-back" aria-label="Geri" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="settings-sheet-title">Ayarlar</h2></div>
 <p class="nx-full-lead" id="sheet-title"></p>
-<div>
-<!-- Ev Konumu: mevcut harita seçicisine gider, dönüşte senkronize olur -->
-<a class="bg-white rounded-2xl card-shadow px-5 py-4 flex items-center justify-between active:bg-slate-100 transition-colors" href="nexus-map.html?return=energy">
-<div class="flex items-center gap-3 min-w-0">
-<span class="w-10 h-10 rounded-xl bg-[#4C7DFF]/10 text-[#4C7DFF] flex items-center justify-center flex-shrink-0"><i class="w-5 h-5" data-lucide="map-pin"></i></span>
-<div class="min-w-0">
-<span class="text-[17px] font-medium block">Ev Konumu</span>
-<span class="hidden text-sm text-slate-400 mt-0.5 block truncate" id="home-location-value"></span>
+<div class="bg-white rounded-2xl card-shadow p-5">
+<label class="block font-bold mb-2" id="trigger-label" for="strategy-trigger">Saat</label>
+<input data-native required id="strategy-trigger" type="time" class="w-full min-h-[48px] rounded-xl border border-slate-300 bg-slate-50 px-4 text-base text-slate-900" aria-describedby="save-settings-hint"/>
+<p class="text-sm text-slate-600 mt-3" id="save-settings-hint"></p>
 </div>
-</div>
-<i class="w-5 h-5 text-slate-300 flex-shrink-0" data-lucide="chevron-right"></i>
-</a>
-</div>
-<p class="text-sm text-slate-400 text-center mt-4" id="save-settings-hint">Kaydetmek için önce ev konumunu seç.</p>
-<!-- Konum seçilmeden kaydedilecek ayar yok: düğme gri/pasif görünmez, konum seçilince belirir. -->
-<div class="nx-full-foot"><button class="hidden w-full bg-[#4C7DFF] text-white rounded-2xl py-4 font-bold active:scale-[0.98] transition-transform" id="save-settings-btn" >Ayarları Kaydet</button></div>
+<div class="nx-full-foot"><button class="w-full bg-[#4C7DFF] text-white rounded-2xl py-4 font-bold active:scale-[0.98] transition-transform" id="save-settings-btn" >Ayarları Kaydet</button></div>
 </div>
 <!-- END: Settings Sheet -->
 <!-- BEGIN: MiniApp Menu Sheet (••• menüsü) -->

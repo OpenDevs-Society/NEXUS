@@ -45,7 +45,7 @@
       <p id="notif-search-empty" class="hidden text-center text-sm text-slate-500 py-6">Bu aramayla eşleşen bildirim ayarı yok.</p>
       <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100/50 flex items-center justify-between">
         <div><h2 class="text-lg font-bold">Bildirimlere İzin Ver</h2><p class="text-sm text-slate-500 font-medium">Tüm uyarıları tek bir yerden yönetin</p></div>
-        <label class="switch"><input type="checkbox" id="master-toggle"><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="master-toggle" disabled aria-busy="true"><span class="slider"></span></label>
       </section>
       <div id="master-off-banner" role="status" aria-live="polite" class="nx-notice nx-notice--warn hidden">
         <span>Tüm anlık bildirimler kapalı. Ana anahtarı açmadıkça yangın, su baskını ve güvenlik dahil kritik uyarılar gönderilmez.</span>
@@ -61,21 +61,21 @@
       <div id="notif-sec-critical" class="space-y-3">
         <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">Acil ve Güvenlik</h3>
         <section class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100/50">
-          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-red-50 flex items-center justify-center text-red-500"><i data-lucide="shield-alert" class="w-6 h-6"></i></div><div><p class="font-semibold">Güvenlik İhlalleri</p><p class="text-xs text-slate-500 font-medium">Kapı, pencere, hareket sensörü</p></div></div><label class="switch"><input type="checkbox" data-key="notif-security"><span class="slider"></span></label></div>
+          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-red-50 flex items-center justify-center text-red-500"><i data-lucide="shield-alert" class="w-6 h-6"></i></div><div><p class="font-semibold">Güvenlik İhlalleri</p><p class="text-xs text-slate-500 font-medium">Kapı, pencere, hareket sensörü</p></div></div><label class="switch"><input type="checkbox" data-key="notif-security" disabled aria-busy="true"><span class="slider"></span></label></div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
-          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-500"><i data-lucide="flame" class="w-6 h-6"></i></div><div><p class="font-semibold">Acil Durumlar</p><p class="text-xs text-slate-500 font-medium">Yangın, su baskını tespiti</p></div></div><label class="switch"><input type="checkbox" data-key="notif-emergency"><span class="slider"></span></label></div>
+          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center text-orange-500"><i data-lucide="flame" class="w-6 h-6"></i></div><div><p class="font-semibold">Acil Durumlar</p><p class="text-xs text-slate-500 font-medium">Yangın, su baskını tespiti</p></div></div><label class="switch"><input type="checkbox" data-key="notif-emergency" disabled aria-busy="true"><span class="slider"></span></label></div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
-          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500"><i data-lucide="wifi-off" class="w-6 h-6"></i></div><div><p class="font-semibold">Cihaz ve Bağlantı</p><p class="text-xs text-slate-500 font-medium">Çevrimdışı cihaz ve alarm uyarıları</p></div></div><label class="switch"><input type="checkbox" data-key="notif-device"><span class="slider"></span></label></div>
+          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500"><i data-lucide="wifi-off" class="w-6 h-6"></i></div><div><p class="font-semibold">Cihaz ve Bağlantı</p><p class="text-xs text-slate-500 font-medium">Çevrimdışı cihaz ve alarm uyarıları</p></div></div><label class="switch"><input type="checkbox" data-key="notif-device" disabled aria-busy="true"><span class="slider"></span></label></div>
         </section>
       </div>
       <div id="notif-sec-daily" class="space-y-3">
         <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">Günlük Bilgilendirme</h3>
         <section class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100/50">
-          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-500"><i data-lucide="zap" class="w-6 h-6"></i></div><div><p class="font-semibold">Enerji Raporları</p><p class="text-xs text-slate-500 font-medium">Haftalık tasarruf özetleri</p></div></div><label class="switch"><input type="checkbox" data-key="notif-energy"><span class="slider"></span></label></div>
+          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-500"><i data-lucide="zap" class="w-6 h-6"></i></div><div><p class="font-semibold">Enerji Raporları</p><p class="text-xs text-slate-500 font-medium">Haftalık tasarruf özetleri</p></div></div><label class="switch"><input type="checkbox" data-key="notif-energy" disabled aria-busy="true"><span class="slider"></span></label></div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
-          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center text-[#4C7DFF]"><i data-lucide="bot" class="w-6 h-6"></i></div><div><p class="font-semibold">AI Önerileri</p><p class="text-xs text-slate-500 font-medium">Yeni senaryo tavsiyeleri</p></div></div><label class="switch"><input type="checkbox" data-key="notif-ai"><span class="slider"></span></label></div>
+          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center text-[#4C7DFF]"><i data-lucide="bot" class="w-6 h-6"></i></div><div><p class="font-semibold">AI Önerileri</p><p class="text-xs text-slate-500 font-medium">Yeni senaryo tavsiyeleri</p></div></div><label class="switch"><input type="checkbox" data-key="notif-ai" disabled aria-busy="true"><span class="slider"></span></label></div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
-          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-violet-50 flex items-center justify-center text-violet-500"><i data-lucide="message-circle" class="w-6 h-6"></i></div><div><p class="font-semibold">Aile Mesajları</p><p class="text-xs text-slate-500 font-medium">Ev üyelerinden yeni mesaj</p></div></div><label class="switch"><input type="checkbox" data-key="notif-family"><span class="slider"></span></label></div>
+          <div class="p-5 flex items-center justify-between notification-row"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-violet-50 flex items-center justify-center text-violet-500"><i data-lucide="message-circle" class="w-6 h-6"></i></div><div><p class="font-semibold">Aile Mesajları</p><p class="text-xs text-slate-500 font-medium">Ev üyelerinden yeni mesaj</p></div></div><label class="switch"><input type="checkbox" data-key="notif-family" disabled aria-busy="true"><span class="slider"></span></label></div>
         </section>
       </div>
       <div id="notif-sec-quiet" class="space-y-3">
@@ -89,7 +89,7 @@
           <p class="text-xs text-slate-400 mt-3 italic">Sessiz saatlerde dışa dönük kanallar durur; uyarılar uygulama içinde birikmeye devam eder.</p>
           <div class="flex items-center justify-between gap-3 mt-4 notification-row">
             <div><p class="font-semibold text-sm">Kritik uyarılar sessiz saatleri aşsın</p><p class="text-xs text-slate-400 font-medium">Güvenlik, acil durum ve alarm olayları bu saatlerde de bildirilir.</p></div>
-            <label class="switch shrink-0"><input type="checkbox" data-key="critical-override"><span class="slider"></span></label>
+            <label class="switch shrink-0"><input type="checkbox" data-key="critical-override" disabled aria-busy="true"><span class="slider"></span></label>
           </div>
           <a href="nexus-dnd.html" class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#4C7DFF]">
             <span>Geçici Rahatsız Etme modunu aç</span>
@@ -100,13 +100,13 @@
       <div id="notif-sec-sound" class="space-y-3">
         <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">Ses ve Titreşim</h3>
         <section class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100/50">
-          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">Güvenlik</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-security" aria-label="Güvenlik sesi ve titreşimi"><span class="slider"></span></label></div>
+          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">Güvenlik</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-security" aria-label="Güvenlik sesi ve titreşimi" disabled aria-busy="true"><span class="slider"></span></label></div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
-          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">Acil Durumlar</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-emergency" aria-label="Acil durum sesi ve titreşimi"><span class="slider"></span></label></div>
+          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">Acil Durumlar</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-emergency" aria-label="Acil durum sesi ve titreşimi" disabled aria-busy="true"><span class="slider"></span></label></div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
-          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">Enerji</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-energy" aria-label="Enerji sesi ve titreşimi"><span class="slider"></span></label></div>
+          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">Enerji</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-energy" aria-label="Enerji sesi ve titreşimi" disabled aria-busy="true"><span class="slider"></span></label></div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
-          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">AI Önerileri</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-ai" aria-label="AI önerileri sesi ve titreşimi"><span class="slider"></span></label></div>
+          <div class="px-5 py-3 flex items-center justify-between notification-row"><p class="font-semibold text-sm">AI Önerileri</p><label class="switch shrink-0"><input type="checkbox" data-key="sound-ai" aria-label="AI önerileri sesi ve titreşimi" disabled aria-busy="true"><span class="slider"></span></label></div>
           <p class="nx-notification-sound-note text-[11.5px] text-slate-400 leading-relaxed px-5 py-3" data-purpose="sound-note">Kritik uyarılar her zaman sesli gelir.</p>
         </section>
       </div>
@@ -115,20 +115,23 @@
         <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">Dışa Dönük Kanallar</h3>
         <section class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100/50">
           <div class="p-5 channel-row" data-channel-card="system">
-            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-violet-50 flex items-center justify-center text-violet-600"><i data-lucide="bell-ring" class="w-6 h-6"></i></div><div><p class="font-semibold">Sistem Bildirimleri</p><p class="text-xs text-slate-500 font-medium">Bu cihazın ve tarayıcının bildirim merkezi</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="system"><span class="slider"></span></label></div>
+            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-violet-50 flex items-center justify-center text-violet-600"><i data-lucide="bell-ring" class="w-6 h-6"></i></div><div><p class="font-semibold">Sistem Bildirimleri</p><p class="text-xs text-slate-500 font-medium">Bu cihazın ve tarayıcının bildirim merkezi</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="system" disabled aria-busy="true"><span class="slider"></span></label></div>
           </div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
           <div class="p-5 channel-row" data-channel-card="ntfy">
-            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600"><i data-lucide="antenna" class="w-6 h-6"></i></div><div><p class="font-semibold">ntfy</p><p class="text-xs text-slate-500 font-medium">Konu adı yaz, hesap gerekmez</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="ntfy"><span class="slider"></span></label></div>
+            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600"><i data-lucide="antenna" class="w-6 h-6"></i></div><div><p class="font-semibold">ntfy</p><p class="text-xs text-slate-500 font-medium">Konu adı yaz, hesap gerekmez</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="ntfy" disabled aria-busy="true"><span class="slider"></span></label></div>
             <div class="mt-4" data-fields="ntfy">
-              <label for="ntfy-topic" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Konu (topic)</label>
-              <input id="ntfy-topic" type="text" data-field="ntfy.topic" autocomplete="off" spellcheck="false" placeholder="nexus-ev-123" class="mt-2 w-full nx-field rounded-2xl bg-slate-50 border border-slate-100 px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]/30">
+              <div class="flex items-center justify-between gap-2">
+                <label for="ntfy-topic" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Konu (topic)</label>
+                <button type="button" id="ntfy-generate-topic" class="min-h-[44px] px-3 text-sm font-bold text-[#4C7DFF] active:scale-95 transition-transform">Rastgele konu üret</button>
+              </div>
+              <input id="ntfy-topic" type="text" data-field="ntfy.topic" autocomplete="off" spellcheck="false" placeholder="Rastgele uzun bir konu adı seç" class="mt-2 w-full nx-field rounded-2xl bg-slate-50 border border-slate-100 px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]/30">
             </div>
-            <p class="text-xs text-slate-400 mt-2">Bildirimler ntfy.sh üzerinde bu konuya gönderilir; konu adını sadece sen biliyorsan bildirimi sadece sen alırsın.</p>
+            <p class="text-xs text-slate-400 mt-2">Bildirimler ntfy.sh üzerinden gider; konu adını gizlemek tek başına kimlik doğrulama değildir ve konuyu tahmin eden/bilen herkes içeriği okuyabilir. Rastgele uzun bir konu üret; hassas uyarılar için mümkünse kimlik doğrulamalı özel bir ntfy sunucusu kullan.</p>
           </div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
           <div class="p-5 channel-row" data-channel-card="telegram">
-            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-sky-50 flex items-center justify-center text-sky-600"><i data-lucide="send" class="w-6 h-6"></i></div><div><p class="font-semibold">Telegram</p><p class="text-xs text-slate-500 font-medium">Bot anahtarı yalnızca bu cihazda kalır</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="telegram"><span class="slider"></span></label></div>
+            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-sky-50 flex items-center justify-center text-sky-600"><i data-lucide="send" class="w-6 h-6"></i></div><div><p class="font-semibold">Telegram</p><p class="text-xs text-slate-500 font-medium">Bot anahtarı yalnızca bu cihazda kalır</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="telegram" disabled aria-busy="true"><span class="slider"></span></label></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4" data-fields="telegram">
               <div><label for="telegram-token" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Bot anahtarı</label><input id="telegram-token" type="password" data-field="telegram.token" autocomplete="off" spellcheck="false" placeholder="123456:ABC..." class="mt-2 w-full nx-field rounded-2xl bg-slate-50 border border-slate-100 px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]/30"></div>
               <div><label for="telegram-chat" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sohbet ID</label><input id="telegram-chat" type="text" data-field="telegram.chat" autocomplete="off" spellcheck="false" placeholder="123456789" class="mt-2 w-full nx-field rounded-2xl bg-slate-50 border border-slate-100 px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]/30"></div>
@@ -137,17 +140,17 @@
           </div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
           <div class="p-5 channel-row" data-channel-card="email">
-            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center text-rose-500"><i data-lucide="mail" class="w-6 h-6"></i></div><div><p class="font-semibold">E-posta</p><p class="text-xs text-slate-500 font-medium">Uyarılar hesabının e-posta adresine gider</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="email"><span class="slider"></span></label></div>
+            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center text-rose-500"><i data-lucide="mail" class="w-6 h-6"></i></div><div><p class="font-semibold">E-posta</p><p class="text-xs text-slate-500 font-medium">Uyarılar hesabının e-posta adresine gider</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="email" disabled aria-busy="true"><span class="slider"></span></label></div>
             <p class="text-xs text-slate-400 mt-2" data-purpose="email-target">Bulut oturumu açıkken kendi adresine gönderilir; saklanacak anahtar yok.</p>
           </div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
           <div class="p-5 channel-row" data-channel-card="push">
-            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-600"><i data-lucide="smartphone" class="w-6 h-6"></i></div><div><p class="font-semibold">Cihazlar Arası Bildirim</p><p class="text-xs text-slate-500 font-medium">Aile üyesinin uyarısı, uygulaması kapalıyken de ulaşır</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="push"><span class="slider"></span></label></div>
+            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-600"><i data-lucide="smartphone" class="w-6 h-6"></i></div><div><p class="font-semibold">Cihazlar Arası Bildirim</p><p class="text-xs text-slate-500 font-medium">Aile üyesinin uyarısı, uygulaması kapalıyken de ulaşır</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="push" disabled aria-busy="true"><span class="slider"></span></label></div>
             <p class="text-xs text-slate-400 mt-2">Diğer üyelerin ve kendi diğer cihazlarının bildirim merkezine gider; alıcı bu kanalı kendi cihazında açmış olmalı.</p>
           </div>
           <div class="h-[1px] bg-slate-50 mx-5"></div>
           <div class="p-5 channel-row" data-channel-card="webhook">
-            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500"><i data-lucide="webhook" class="w-6 h-6"></i></div><div><p class="font-semibold">Webhook</p><p class="text-xs text-slate-500 font-medium">Kendi adresine otomatik bildirim — gelişmiş</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="webhook"><span class="slider"></span></label></div>
+            <div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500"><i data-lucide="webhook" class="w-6 h-6"></i></div><div><p class="font-semibold">Webhook</p><p class="text-xs text-slate-500 font-medium">Kendi adresine otomatik bildirim — gelişmiş</p></div></div><label class="switch shrink-0"><input type="checkbox" data-channel="webhook" disabled aria-busy="true"><span class="slider"></span></label></div>
             <div class="mt-4" data-fields="webhook">
               <label for="webhook-url" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">HTTPS adresi</label>
               <input id="webhook-url" type="url" inputmode="url" data-field="webhook.url" autocomplete="off" spellcheck="false" placeholder="https://example.com/nexus" class="mt-2 w-full nx-field rounded-2xl bg-slate-50 border border-slate-100 px-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#4C7DFF]/30">
@@ -155,7 +158,7 @@
             <p class="text-xs text-slate-400 mt-2">Yalnızca güvenli (HTTPS) adresler kabul edilir.</p>
           </div>
         </section>
-        <p id="notify-status" class="text-xs text-slate-500 text-center leading-relaxed px-4 py-3 rounded-2xl bg-white/70 border border-slate-200/70">Değişiklikler otomatik kaydedilir.</p>
+        <p id="notify-status" role="status" class="text-xs text-slate-500 text-center leading-relaxed px-4 py-3 rounded-2xl bg-white/70 border border-slate-200/70">Değişiklikler otomatik kaydedilir.</p>
       </div>
     </main>
   </div>

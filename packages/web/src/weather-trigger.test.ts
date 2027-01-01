@@ -144,4 +144,13 @@ describe("hava durumu tetikleyicisi", () => {
     await t.engine.watchWeather(true);
     expect(t.ranScenes).toEqual([]);
   });
+
+  it("histerezis eşik çevresindeki küçük dalgalanmalarda yeniden tetiklemez", async () => {
+    const t = setup({
+      trigger: above30,
+      readings: [cur(25), cur(31), cur(29.5), cur(30.2), cur(28.5), cur(31)],
+    });
+    for (let i = 0; i < 6; i++) await t.engine.watchWeather(true);
+    expect(t.ranScenes).toEqual(["evde", "evde"]);
+  });
 });

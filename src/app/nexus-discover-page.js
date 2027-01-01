@@ -63,6 +63,7 @@ if (window.NexusSheetGestures) {
       clearBtn.classList.toggle('hidden', !q);
       clearBtn.classList.toggle('flex', !!q);
     }
+    document.getElementById('discover-jump')?.classList.toggle('hidden', !!q);
     var totalShown = 0;
     document.querySelectorAll('.nx-disc-row').forEach(function (row) {
       var shown = 0;
@@ -82,6 +83,9 @@ if (window.NexusSheetGestures) {
     });
   }
   input.addEventListener('input', apply);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && input.value) { e.preventDefault?.(); e.stopPropagation?.(); input.value = ''; apply(); }
+  });
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
       input.value = '';
@@ -89,6 +93,8 @@ if (window.NexusSheetGestures) {
       input.focus();
     });
   }
+  // bfcache/form restore dolu bir arama bıraktıysa ilk boyada da aynı filtreyi uygula.
+  apply();
 })();
 
 // Telefonda Discover kartları gerçek bir carousel olarak çalışır: tam genişlik,

@@ -148,14 +148,19 @@
   function build(cfg) {
     var rail = el("aside", "nx-rail");
     rail.setAttribute("aria-label", T("Yardımcı bilgiler", "Helpful info"));
-    var devices = readList("nexusPairedDevices");
-    var scenes = readList("nexusQuickScenes").length + readList("nexusAutomations").length;
-    var roomSet = {};
-    devices.forEach(function (d) { if (d && d.room) roomSet[String(d.room)] = true; });
-    readList("nexusHousehold").forEach(function (h) { if (h && Array.isArray(h.rooms)) h.rooms.forEach(function (r) { if (r) roomSet[String(r)] = true; }); });
-    var rooms = Object.keys(roomSet).length;
+    var devices = readList("nexusPairedDevices").filter(function (device) {
+      if (!device || !device.host || !device.name || window.NX?.pendingSetup?.(device)) return false;
+      var rooms = window.nexusHouseholdCloud?.roomGate?.();
+      return !Array.isArray(rooms) || !device.room || rooms.indexOf(device.room) !== -1;
+    });
+    var scenes = readList("nexusCustomClickRun").length;
+    var home = readList("nexusHousehold")[0];
+    var gate = window.nexusHouseholdCloud?.roomGate?.();
+    var rooms = (Array.isArray(home?.rooms) ? home.rooms : []).filter(function (room) {
+      return room && (!Array.isArray(gate) || gate.includes(room));
+    }).length;
 
-    if (devices.length > 0 || rooms > 0 || scenes > 0) {
+    if (home || devices.length > 0 || rooms > 0 || scenes > 0) {
       var st = el("section", "nx-rail-card");
       var stH = el("h3", "nx-rail-h", "");
       stH.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--nx-accent,#4C7DFF)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span></span>';
@@ -255,9 +260,30 @@
     if (!cfg || (!isDesk && !isTab) || root.classList.contains("nx-desk-auth")) return;
     var main = document.querySelector("body main");
     if (!main || main.querySelector(":scope > .nx-rail")) return;
+    // Pages without device controls still need the same setup checks as Home.
+    if (!window.NX?.pendingSetup && readList("nexusPairedDevices").length) {
+      if (!document.querySelector('script[src="device-controls.js"]')) {
+        var controls = document.createElement("script");
+        controls.src = "device-controls.js";
+        controls.onload = mount;
+        document.head.appendChild(controls);
+      }
+      return;
+    }
     main.classList.add("nx-has-rail");
     main.appendChild(build(cfg));
   }
+  function refreshRail() {
+    var rail = document.querySelector("body main > .nx-rail");
+    // build() NX hazır varsayımıyla çalışır; yenileme de mount() guard'ından geçsin.
+    if (rail) rail.remove();
+    mount();
+  }
+  window.addEventListener("nexusHouseholdChanged", refreshRail);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) refreshRail(); });
+  window.addEventListener("storage", function (e) {
+    if (/nexus(Household|PairedDevices|CustomClickRun)$/.test(e.key || "")) refreshRail();
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
   window.addEventListener("load", function () { setTimeout(mount, 450); });
 })();
