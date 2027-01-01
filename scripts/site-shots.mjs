@@ -164,7 +164,13 @@ async function shoot(context, p, outDir, tag) {
       const r = img.getBoundingClientRect();
       return r.width && r.height && r.bottom > 0 && r.top < innerHeight;
     });
-    await Promise.all(visible.map((img) => img.decode()));
+    await Promise.all(visible.map(async (img) => {
+      try {
+        await img.decode();
+      } catch {
+        throw new Error("Image decode failed: " + (img.currentSrc || img.src).slice(0, 180) + " " + img.className);
+      }
+    }));
   });
   if (errors.length || new URL(pg.url()).pathname !== "/" + p.path) {
     throw new Error(`${tag}/${p.name} ${pg.url()} ${errors.join(", ")}`);

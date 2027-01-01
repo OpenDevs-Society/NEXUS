@@ -102,6 +102,7 @@ const host = sample ? "http://127.0.0.1:8123" : HA;
 const browser = await chromium.launch();
 for (const lang of ["en", "tr"]) {
   const out = join(ROOT, sample ? ".shot-store-sample" : "store-out", lang);
+  // Keep the demo authorization in this runner. The page only handles a fixture.
   mkdirSync(out, { recursive: true });
   const ctx = await browser.newContext({
     // 1440×810 × 4/3 = 1920×1080: içerik kareyi doldurur, mağazanın küçük önizlemesinde de okunur.
@@ -111,6 +112,18 @@ for (const lang of ["en", "tr"]) {
     locale: lang === "tr" ? "tr-TR" : "en-US",
   });
   await ctx.addInitScript((lang) => {
+    // Simulate the native vault only inside this isolated screenshot context.
+    // No Home Assistant credential is persisted in the browser.
+    const memory = new Map();
+    window.NexusSecure = {
+      available: () => true,
+      encrypt: (text) => {
+        const key = crypto.randomUUID();
+        memory.set(key, text);
+        return key;
+      },
+      decrypt: (key) => memory.get(key) || null,
+    };
     const u = "store@nexus.local";
     localStorage.setItem("nexusLanguage", lang);
     localStorage.setItem("nexusLanguageManual", "1");
@@ -122,6 +135,13 @@ for (const lang of ["en", "tr"]) {
   }, lang);
   // Yalnız yerel sunucu ve Home Assistant: hiçbir dış servise gidilmez.
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  if (!sample) await ctx.route(host + "/api/**", async (route) => {
+    const response = await route.fetch({
+      headers: { ...route.request().headers(), authorization: "Bearer " + token },
+      maxRedirects: 0,
+    });
+    await route.fulfill({ response });
+  });
   if (sample) await ctx.route(host + "/**", (r) => {
     const path = new URL(r.request().url()).pathname;
     const json = path === "/api/states" ? sampleStates :
@@ -139,7 +159,7 @@ for (const lang of ["en", "tr"]) {
 
   await page.goto(base + "nexus-pair.html");
   await page.fill("#ha-direct-host", host);
-  await page.fill("#ha-direct-token", token);
+  await page.fill("#ha-direct-token", "nexus-local-shot-fixture");
   await page.click("#ha-direct-connect-btn");
   await page.waitForSelector("#ha-list button", { timeout: 30000 });
   const added = await page.evaluate((wanted) => {
@@ -170,6 +190,7 @@ for (const lang of ["en", "tr"]) {
     },
     { pick: PICK, rooms: ROOMS[lang], names: NAMES[lang] },
   );
+  if (order.length < 8) throw new Error("Demo devices not saved");
   const at = (id) => order.indexOf(id);
 
   for (const [name, path, opts] of SHOTS) {
