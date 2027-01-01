@@ -91,7 +91,7 @@ export const af = {
       [
         "1",
         "Installeer en maak oop",
-        "Laai die inheemse installeerder vir jou platform af (Windows, Linux of Android). Meld dan aan — 'n rekening is nodig om NEXUS te gebruik, en dit sinkroniseer ook die opstelling oor jou skerms."
+        "Laai die inheemse installeerder vir jou platform af (Windows, macOS, Linux of Android). Meld dan aan — 'n rekening is nodig om NEXUS te gebruik, en dit sinkroniseer ook die opstelling oor jou skerms."
       ],
       [
         "2",

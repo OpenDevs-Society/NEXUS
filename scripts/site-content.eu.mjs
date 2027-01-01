@@ -91,7 +91,7 @@ export const eu = {
       [
         "1",
         "Instalatu eta ireki",
-        "Deskargatu zure plataformarako instalatzaile natiboa (Windows, Linux edo Android). Gero hasi saioa — NEXUS erabiltzeko kontu bat behar da, eta konfigurazioa zure pantailen artean sinkronizatzen ere du."
+        "Deskargatu zure plataformarako instalatzaile natiboa (Windows, macOS, Linux edo Android). Gero hasi saioa — NEXUS erabiltzeko kontu bat behar da, eta konfigurazioa zure pantailen artean sinkronizatzen ere du."
       ],
       [
         "2",

@@ -91,7 +91,7 @@ export const de = {
       [
         "1",
         "Installieren & öffnen",
-        "Lade das native Installationsprogramm für deine Plattform herunter (Windows, Linux oder Android). Melde dich dann an — für NEXUS ist ein Konto erforderlich, und es synchronisiert deine Einrichtung außerdem auf allen deinen Bildschirmen."
+        "Lade das native Installationsprogramm für deine Plattform herunter (Windows, macOS, Linux oder Android). Melde dich dann an — für NEXUS ist ein Konto erforderlich, und es synchronisiert deine Einrichtung außerdem auf allen deinen Bildschirmen."
       ],
       [
         "2",

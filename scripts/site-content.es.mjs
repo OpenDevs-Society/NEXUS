@@ -91,7 +91,7 @@ export const es = {
       [
         "1",
         "Instalar y abrir",
-        "Descarga el instalador nativo para tu plataforma (Windows, Linux o Android). Luego inicia sesión: se requiere una cuenta para usar NEXUS, y también sincroniza la configuración entre tus pantallas."
+        "Descarga el instalador nativo para tu plataforma (Windows, macOS, Linux o Android). Luego inicia sesión: se requiere una cuenta para usar NEXUS, y también sincroniza la configuración entre tus pantallas."
       ],
       [
         "2",

@@ -91,7 +91,7 @@ export const sv = {
       [
         "1",
         "Installera och öppna",
-        "Ladda ner det inbyggda installationsprogrammet för din plattform (Windows, Linux eller Android). Logga sedan in — ett konto krävs för att använda NEXUS, och det synkroniserar även din installation mellan dina skärmar."
+        "Ladda ner det inbyggda installationsprogrammet för din plattform (Windows, macOS, Linux eller Android). Logga sedan in — ett konto krävs för att använda NEXUS, och det synkroniserar även din installation mellan dina skärmar."
       ],
       [
         "2",

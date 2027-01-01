@@ -91,7 +91,7 @@ export const nb = {
       [
         "1",
         "Installer og åpne",
-        "Last ned det innebygde installasjonsprogrammet for plattformen din (Windows, Linux eller Android). Logg deretter inn — du trenger en konto for å bruke NEXUS, og den synkroniserer også oppsettet på tvers av skjermene dine."
+        "Last ned det innebygde installasjonsprogrammet for plattformen din (Windows, macOS, Linux eller Android). Logg deretter inn — du trenger en konto for å bruke NEXUS, og den synkroniserer også oppsettet på tvers av skjermene dine."
       ],
       [
         "2",

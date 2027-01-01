@@ -91,7 +91,7 @@ export const ms = {
       [
         "1",
         "Pasang & buka",
-        "Muat turun pemasang asli untuk platform anda (Windows, Linux, atau Android). Kemudian log masuk — akaun diperlukan untuk menggunakan NEXUS, dan ia juga menyegerakkan tetapan merentasi skrin anda."
+        "Muat turun pemasang asli untuk platform anda (Windows, macOS, Linux, atau Android). Kemudian log masuk — akaun diperlukan untuk menggunakan NEXUS, dan ia juga menyegerakkan tetapan merentasi skrin anda."
       ],
       [
         "2",

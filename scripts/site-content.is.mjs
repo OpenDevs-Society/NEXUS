@@ -91,7 +91,7 @@ export const is = {
       [
         "1",
         "Settu upp & opnaðu",
-        "Sæktu innfædda uppsetningarforritið fyrir þinn vettvang (Windows, Linux eða Android). Skráðu þig síðan inn — reikningur er nauðsynlegur til að nota NEXUS, og hann samstillir líka uppsetningu yfir skjái þína."
+        "Sæktu innfædda uppsetningarforritið fyrir þinn vettvang (Windows, macOS, Linux eða Android). Skráðu þig síðan inn — reikningur er nauðsynlegur til að nota NEXUS, og hann samstillir líka uppsetningu yfir skjái þína."
       ],
       [
         "2",

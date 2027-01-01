@@ -96,7 +96,7 @@
 <meta name="twitter:image" content="https://nexus-smarthome.pages.dev/og-cover-en.jpg"/>
 <link href="/fonts/inter/inter.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/pt-BR/","logo":"https://nexus-smarthome.pages.dev/icon.svg","email":"nexus.smarthome.app@gmail.com"},{"@type":"WebSite","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/pt-BR/","inLanguage":"pt-BR"},{"@type":"SoftwareApplication","name":"NEXUS — Windows","applicationCategory":"HomeApplication","operatingSystem":"Windows","url":"https://apps.microsoft.com/detail/9NKF7SWW5RSN","downloadUrl":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — macOS","applicationCategory":"HomeApplication","operatingSystem":"macOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Linux","applicationCategory":"HomeApplication","operatingSystem":"Linux","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Android","applicationCategory":"HomeApplication","operatingSystem":"Android","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — iOS","applicationCategory":"HomeApplication","operatingSystem":"iOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Minha casa funciona sem internet?","acceptedAnswer":{"@type":"Answer","text":"Sim. Luzes, cenas e tarefas agendadas continuam funcionando na rede de casa. Só a sincronização da conta e a IA precisam de internet."}},{"@type":"Question","name":"Preciso instalar o NEXUS ou ele roda no navegador?","acceptedAnswer":{"@type":"Answer","text":"É preciso instalar: um programa para Windows, macOS e Linux, ou um app para Android / iOS. Não há versão no navegador."}},{"@type":"Question","name":"O que o plano NEXUS+ acrescenta?","acceptedAnswer":{"@type":"Answer","text":"2.000 respostas do NEXUS AI por mês em vez de 30 por dia. Teste grátis — 3 dias no mensal, 7 dias no anual; cancele ao fim do período."}},{"@type":"Question","name":"A qual conta pertence a minha assinatura NEXUS+?","acceptedAnswer":{"@type":"Answer","text":"Ao e-mail usado no checkout. Entre neste site ou no app antes de pagar: o checkout abre então com o e-mail da sua conta já preenchido, e a assinatura aparece em todos os dispositivos em que você entrar. O NEXUS+ não pode ser comprado sem uma conta. Se você pagar com outro e-mail, a assinatura fica guardada nesse e-mail e não aparecerá na sua conta até que você entre com ele."}},{"@type":"Question","name":"Quais dispositivos e ecossistemas são compatíveis?","acceptedAnswer":{"@type":"Answer","text":"Shelly, Tasmota, WLED, ESPHome, Philips Hue e Home Assistant; no computador também TP-Link Kasa, Yeelight, WiZ e Wake-on-LAN. Aparelhos Matter e Zigbee conectam pelo Home Assistant. Nem todos os modelos foram testados."}},{"@type":"Question","name":"Como as câmeras de segurança e os sensores são integrados?","acceptedAnswer":{"@type":"Answer","text":"Sensores de movimento e de porta compatíveis podem enviar notificações. Ainda não há imagem de câmera ao vivo."}},{"@type":"Question","name":"Posso cancelar o NEXUS+ a qualquer momento?","acceptedAnswer":{"@type":"Answer","text":"Sim, sem complicação e sem compromisso. Você pode cancelar com um único clique a qualquer momento: nas configurações de Conta e cobrança do app, pelo nosso site ou direto pelo link do pedido no recibo enviado por e-mail. Seus benefícios premium continuam ativos até o fim do ciclo de cobrança, sem novas cobranças."}},{"@type":"Question","name":"Posso controlar minha casa quando estou fora?","acceptedAnswer":{"@type":"Answer","text":"Não diretamente: o NEXUS funciona na rede de casa. Para conectar de fora é preciso uma VPN. Nunca abra seus aparelhos direto para a internet."}},{"@type":"Question","name":"Existe uma versão para iPhone?","acceptedAnswer":{"@type":"Answer","text":"Baixe o arquivo IPA. No Mac ou Windows, use o Sideloadly para assinar o arquivo com sua Conta Apple e instalá-lo no iPhone."}},{"@type":"Question","name":"Preciso de uma conta?","acceptedAnswer":{"@type":"Answer","text":"Uma conta é necessária para que cômodos, dispositivos e cenas sejam os mesmos em todas as telas. Os comandos dos dispositivos não saem da sua rede doméstica."}},{"@type":"Question","name":"Posso fazer backup das minhas configurações e levá-las para outro dispositivo?","acceptedAnswer":{"@type":"Answer","text":"Sim. Salve um arquivo de backup em Ajustes e carregue no outro aparelho. As senhas dos aparelhos não vão no arquivo, então você digita de novo."}},{"@type":"Question","name":"Por que o Windows me avisa ao executar o instalador?","acceptedAnswer":{"@type":"Answer","text":"Os arquivos baixados diretamente para Windows e macOS não têm assinatura digital. No Windows, use a Microsoft Store."}}]}]}</script>
-<link rel="stylesheet" href="/assets/site.css?v=c4e7cb53b7"/>
+<link rel="stylesheet" href="/assets/site.css?v=e64f09f8aa"/>
 <script src="/assets/site-boot.js?v=0f0141c7bd"></script>
 </head>
 <body>
@@ -173,7 +173,7 @@
     
     <div class="phone-wrapper rv">
       <div class="phone-glow" aria-hidden="true"></div>
-      <div class="phone-case" id="phoneMockup" title="Telas do NEXUS">
+      <div class="phone-case" id="phoneMockup" role="button" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" title="Telas do NEXUS">
         <div class="phone-inner-screen">
           <div class="phone-screen-content">
             <div class="shot-slide active" data-shot="home" data-label="Tela inicial"><img src="/images/shots/en/home.png?v=054ea1f7d1" data-light="/images/shots/en/home.png?v=054ea1f7d1" data-dark="/images/shots/en/dark/home.png?v=c8775c14dd" alt="Interface e central de controle do NEXUS — Tela inicial" width="390" height="844" fetchpriority="high"></div>
@@ -207,22 +207,20 @@
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Do download à conexão em minutos.</h2><p></p></div>
+    <div class="sec-head rv"><h2>Do download à conexão em minutos.</h2></div>
     <div class="steps">
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">1</span>
-          <span class="step-micro-pill">01 • ACHAR APARELHOS</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
         </div>
         <h3>Instale e abra</h3>
-        <p>Baixe o instalador nativo para a sua plataforma (Windows, Linux ou Android). Depois, entre na sua conta — ela é necessária para usar o NEXUS e também sincroniza a configuração entre as suas telas.</p>
+        <p>Baixe o instalador nativo para a sua plataforma (Windows, macOS, Linux ou Android). Depois, entre na sua conta — ela é necessária para usar o NEXUS e também sincroniza a configuração entre as suas telas.</p>
       </div>
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">2</span>
-          <span class="step-micro-pill">02 • PAREAMENTO INSTANTÂNEO</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
         </div>
         <h3>Adicione seus dispositivos</h3>
         <p>Escolha a marca, escaneie a rede local ou digite um IP. As marcas com conector direto falam o próprio protocolo — sem nuvem do fabricante nesse caminho.</p>
@@ -230,7 +228,6 @@
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">3</span>
-          <span class="step-micro-pill">03 • EXECUÇÃO LOCAL</span>
           <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
         </div>
         <h3>Viva a sua casa</h3>
@@ -717,6 +714,6 @@
   </div>
 </div>
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=657951a6bd"></script>
+<script src="/assets/site.js?v=3098f2e620"></script>
 </body>
 </html>

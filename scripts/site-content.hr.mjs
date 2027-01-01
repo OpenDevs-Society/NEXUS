@@ -91,7 +91,7 @@ export const hr = {
       [
         "1",
         "Instalirajte i otvorite",
-        "Preuzmite izvorni instalacijski program za svoju platformu (Windows, Linux ili Android). Zatim se prijavite — za korištenje NEXUS-a potreban je račun, a on i usklađuje postavke na svim vašim zaslonima."
+        "Preuzmite izvorni instalacijski program za svoju platformu (Windows, macOS, Linux ili Android). Zatim se prijavite — za korištenje NEXUS-a potreban je račun, a on i usklađuje postavke na svim vašim zaslonima."
       ],
       [
         "2",

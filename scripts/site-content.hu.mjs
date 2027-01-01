@@ -91,7 +91,7 @@ export const hu = {
       [
         "1",
         "Telepítés és megnyitás",
-        "Töltsd le a platformodnak megfelelő natív telepítőt (Windows, Linux vagy Android). Ezután jelentkezz be — a NEXUS használatához fiók szükséges, ez szinkronizálja a beállításaidat a képernyőid között is."
+        "Töltsd le a platformodnak megfelelő natív telepítőt (Windows, macOS, Linux vagy Android). Ezután jelentkezz be — a NEXUS használatához fiók szükséges, ez szinkronizálja a beállításaidat a képernyőid között is."
       ],
       [
         "2",

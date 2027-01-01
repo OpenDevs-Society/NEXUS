@@ -91,7 +91,7 @@ export const lv = {
       [
         "1",
         "Instalējiet un atveriet",
-        "Lejupielādējiet savai platformai paredzēto instalētāju (Windows, Linux vai Android). Pēc tam pierakstieties — NEXUS lietošanai nepieciešams konts, kas arī sinhronizē iestatījumus starp jūsu ekrāniem."
+        "Lejupielādējiet savai platformai paredzēto instalētāju (Windows, macOS, Linux vai Android). Pēc tam pierakstieties — NEXUS lietošanai nepieciešams konts, kas arī sinhronizē iestatījumus starp jūsu ekrāniem."
       ],
       [
         "2",

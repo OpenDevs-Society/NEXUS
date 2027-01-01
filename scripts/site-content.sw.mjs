@@ -91,7 +91,7 @@ export const sw = {
       [
         "1",
         "Sakinisha na ufungue",
-        "Pakua kisakinishi asilia cha jukwaa lako (Windows, Linux au Android). Kisha ingia — akaunti inahitajika ili kutumia NEXUS, na pia husawazisha mipangilio kwenye skrini zako zote."
+        "Pakua kisakinishi asilia cha jukwaa lako (Windows, macOS, Linux au Android). Kisha ingia — akaunti inahitajika ili kutumia NEXUS, na pia husawazisha mipangilio kwenye skrini zako zote."
       ],
       [
         "2",

@@ -91,7 +91,7 @@ export const zh_Hant = {
       [
         "1",
         "安裝並打開",
-        "下載適用於您的平台（Windows、Linux 或 Android）的原生安裝程式。然後登入 — 使用 NEXUS 需要帳戶，且它也會同步您的設定到各個螢幕。"
+        "下載適用於您的平台（Windows、macOS、Linux 或 Android）的原生安裝程式。然後登入 — 使用 NEXUS 需要帳戶，且它也會同步您的設定到各個螢幕。"
       ],
       [
         "2",

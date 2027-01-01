@@ -91,7 +91,7 @@ export const ptBR = {
       [
         "1",
         "Instale e abra",
-        "Baixe o instalador nativo para a sua plataforma (Windows, Linux ou Android). Depois, entre na sua conta — ela é necessária para usar o NEXUS e também sincroniza a configuração entre as suas telas."
+        "Baixe o instalador nativo para a sua plataforma (Windows, macOS, Linux ou Android). Depois, entre na sua conta — ela é necessária para usar o NEXUS e também sincroniza a configuração entre as suas telas."
       ],
       [
         "2",

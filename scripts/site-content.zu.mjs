@@ -91,7 +91,7 @@ export const zu = {
       [
         "1",
         "Faka futhi uvule",
-        "Landa ifayili lofakelo lwesikhulumi sakho (Windows, Linux, noma Android). Bese ungene ngemvume — kudingeka i-akhawunti ukuze usebenzise i-NEXUS, futhi futhi ihambisana nokusetha kuzo zonke izikrini zakho."
+        "Landa ifayili lofakelo lwesikhulumi sakho (Windows, macOS, Linux, noma Android). Bese ungene ngemvume — kudingeka i-akhawunti ukuze usebenzise i-NEXUS, futhi futhi ihambisana nokusetha kuzo zonke izikrini zakho."
       ],
       [
         "2",

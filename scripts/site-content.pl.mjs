@@ -91,7 +91,7 @@ export const pl = {
       [
         "1",
         "Zainstaluj i otwórz",
-        "Pobierz rodzimy instalator dla swojej platformy (Windows, Linux lub Android). Następnie zaloguj się — konto jest wymagane do korzystania z NEXUS, a także synchronizuje ustawienia między twoimi ekranami."
+        "Pobierz rodzimy instalator dla swojej platformy (Windows, macOS, Linux lub Android). Następnie zaloguj się — konto jest wymagane do korzystania z NEXUS, a także synchronizuje ustawienia między twoimi ekranami."
       ],
       [
         "2",

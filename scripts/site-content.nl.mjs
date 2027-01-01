@@ -91,7 +91,7 @@ export const nl = {
       [
         "1",
         "Installeren en openen",
-        "Download het native installatieprogramma voor jouw platform (Windows, Linux of Android). Log daarna in — voor NEXUS is een account nodig, en daarmee synchroniseer je ook je configuratie tussen je schermen."
+        "Download het native installatieprogramma voor jouw platform (Windows, macOS, Linux of Android). Log daarna in — voor NEXUS is een account nodig, en daarmee synchroniseer je ook je configuratie tussen je schermen."
       ],
       [
         "2",

@@ -745,26 +745,39 @@ for (const [label, url, lang, price, saveText] of [
   });
   check(`${label} render: görünen görseller yüklü`, broken.length === 0, broken.slice(0, 2).join(","));
 
-  // Hero sekmeleri: her sekme gerçekten bir ekran görüntüsünü gösteriyor mu?
-  const shotTabs = await pg.locator(".phone-dot").count();
-  if (shotTabs > 1) {
-    await pg.click(".phone-dot:nth-of-type(2)");
-    await pg.waitForTimeout(700);
-    const shot = await pg.evaluate(() => {
-      const slide = document.querySelector(".shot-slide.active");
-      const img = slide && slide.querySelector("img");
-      return {
-        label: slide ? slide.getAttribute("data-shot") : null,
-        loaded: !!img && img.complete && img.naturalWidth > 0,
-        src: img ? img.getAttribute("src") : null,
-      };
-    });
-    check(
-      `${label} render: ikinci sekme ekran görüntüsünü yüklüyor (${shot.label})`,
-      shot.loaded,
-      shot.src
-    );
-  } else info(`${label}: hero sekmesi yok (${shotTabs})`);
+  // Exercise the actual preview, including one-step swipes and vertical scrolling.
+  const phone = pg.locator("#phoneMockup");
+  const slides = phone.locator(".shot-slide");
+  const size = await slides.count();
+  check(label + " phone preview", size === 8);
+  if (size > 1) {
+    await phone.focus();
+    const index = () => slides.evaluateAll((nodes) => nodes.findIndex((el) => el.classList.contains("active")));
+    const first = await index();
+    const swipe = (dx, dy) => phone.evaluate((el, [dx, dy]) => {
+      function send(type, x, y) {
+        const point = new Touch({ identifier: 1, target: el, clientX: x, clientY: y, screenX: x, screenY: y });
+        el.dispatchEvent(new TouchEvent(type, {
+          bubbles: true, changedTouches: [point], touches: type === "touchend" ? [] : [point],
+        }));
+      }
+      send("touchstart", 120, 200);
+      send("touchend", 120 + dx, 200 + dy);
+    }, [dx, dy]);
+    await swipe(-80, 0);
+    check(label + " one swipe advances one screen", await index() === (first + 1) % size);
+    await swipe(60, 160);
+    check(label + " vertical scroll keeps the screen", await index() === (first + 1) % size);
+    await swipe(80, 0);
+    check(label + " reverse swipe", await index() === first);
+    for (let i = 1; i <= size; i++) {
+      await phone.press("ArrowRight");
+      const current = phone.locator(".shot-slide.active img");
+      await current.evaluate((img) => img.decode());
+      check(label + " keyboard slide " + i, await index() === (first + i) % size);
+    }
+    await phone.evaluate((el) => el.blur());
+  }
 
   // Bulut ayarı gerçekten yükleniyor mu (site.js nxCloudConfig() üzerinden okuyor).
   const cloud = await pg.evaluate(() => {

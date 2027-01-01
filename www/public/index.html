@@ -96,7 +96,7 @@
 <meta name="twitter:image" content="https://nexus-smarthome.pages.dev/og-cover-en.jpg"/>
 <link href="/fonts/inter/inter.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/","logo":"https://nexus-smarthome.pages.dev/icon.svg","email":"nexus.smarthome.app@gmail.com"},{"@type":"WebSite","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/","inLanguage":"en"},{"@type":"SoftwareApplication","name":"NEXUS — Windows","applicationCategory":"HomeApplication","operatingSystem":"Windows","url":"https://apps.microsoft.com/detail/9NKF7SWW5RSN","downloadUrl":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — macOS","applicationCategory":"HomeApplication","operatingSystem":"macOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Linux","applicationCategory":"HomeApplication","operatingSystem":"Linux","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Android","applicationCategory":"HomeApplication","operatingSystem":"Android","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — iOS","applicationCategory":"HomeApplication","operatingSystem":"iOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What works if my internet goes down?","acceptedAnswer":{"@type":"Answer","text":"Once signed in, you can control compatible devices on your home network and run local scenes. For schedules, keep NEXUS running in the background on desktop or open on screen on Android. Sync, weather and cloud AI replies require internet access."}},{"@type":"Question","name":"Where can I use NEXUS?","acceptedAnswer":{"@type":"Answer","text":"Choose Windows, macOS, Linux, Android or iOS under Downloads. Use the app to control devices and the website to manage your account and subscription."}},{"@type":"Question","name":"What’s included for free, and what does NEXUS+ add?","acceptedAnswer":{"@type":"Answer","text":"The free plan includes unlimited devices and rooms, local Home Assistant connections and 30 NEXUS AI replies per day. NEXUS+ includes 2,000 replies per month and access to supported cloud integrations."}},{"@type":"Question","name":"How do I find my subscription in the app?","acceptedAnswer":{"@type":"Answer","text":"Sign in with the email address you used at checkout. If your subscription is missing, compare the address in Profile with the one on your receipt."}},{"@type":"Question","name":"How do I check if my device is compatible?","acceptedAnswer":{"@type":"Answer","text":"Look for your brand and platform under Devices. Some models require you to enable local access in the manufacturer’s app. You can also add Matter and Zigbee devices connected to Home Assistant through that integration."}},{"@type":"Question","name":"Can I view camera images?","acceptedAnswer":{"@type":"Answer","text":"Add a compatible ONVIF camera manually to take snapshots. Live video streaming is unavailable. You can also set up alerts from supported motion and door sensors."}},{"@type":"Question","name":"How do I cancel NEXUS+?","acceptedAnswer":{"@type":"Answer","text":"Open Billing in the app or your account on this site and turn off renewal. You keep access to NEXUS+ through the end of your paid period."}},{"@type":"Question","name":"How do I control devices while away from home?","acceptedAnswer":{"@type":"Answer","text":"Connect your phone or computer to your home network through a VPN. You can then control your saved devices in NEXUS without exposing their ports to the internet."}},{"@type":"Question","name":"How do I install NEXUS on my iPhone?","acceptedAnswer":{"@type":"Answer","text":"Download the IPA file. Use Sideloadly on a Mac or Windows PC to sign it with your Apple Account and install it on your iPhone."}},{"@type":"Question","name":"Why do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Your free account keeps rooms, devices and scenes in sync across your screens. To share control of your home, invite members and choose their permissions under Family."}},{"@type":"Question","name":"How do I move to a new phone or computer?","acceptedAnswer":{"@type":"Answer","text":"Sign in with the same NEXUS account. To transfer settings by file, save a backup in Settings on your old device and restore it on the new one. Enter device passwords again because backups exclude them."}},{"@type":"Question","name":"Which Windows installer should I use?","acceptedAnswer":{"@type":"Answer","text":"On Windows, Download opens the Microsoft Store. Use the EXE link to get the installer directly. Windows may show a publisher warning because the EXE is unsigned. You can optionally check the file’s integrity using the SHA-256 link."}}]}]}</script>
-<link rel="stylesheet" href="/assets/site.css?v=c4e7cb53b7"/>
+<link rel="stylesheet" href="/assets/site.css?v=e64f09f8aa"/>
 <script src="/assets/site-boot.js?v=0f0141c7bd"></script>
 </head>
 <body>
@@ -173,7 +173,7 @@
     
     <div class="phone-wrapper rv">
       <div class="phone-glow" aria-hidden="true"></div>
-      <div class="phone-case" id="phoneMockup" title="NEXUS screens">
+      <div class="phone-case" id="phoneMockup" role="button" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" title="NEXUS screens">
         <div class="phone-inner-screen">
           <div class="phone-screen-content">
             <div class="shot-slide active" data-shot="home" data-label="Home Screen"><img src="/images/shots/en/home.png?v=054ea1f7d1" data-light="/images/shots/en/home.png?v=054ea1f7d1" data-dark="/images/shots/en/dark/home.png?v=c8775c14dd" alt="The home screen of the NEXUS app — Home Screen" width="390" height="844" fetchpriority="high"></div>
@@ -207,13 +207,12 @@
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Start in three steps.</h2><p></p></div>
+    <div class="sec-head rv"><h2>Start in three steps.</h2></div>
     <div class="steps">
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">1</span>
-          <span class="step-micro-pill">01 • FIND DEVICES</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
         </div>
         <h3>Install and open</h3>
         <p>Download the file for your computer or phone, install it and sign in with a free account.</p>
@@ -221,8 +220,7 @@
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">2</span>
-          <span class="step-micro-pill">02 • INSTANT PAIR</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
         </div>
         <h3>Add your devices</h3>
         <p>Scan your network under Add device. If your device is missing, choose its model in the catalog and enter the connection details.</p>
@@ -230,7 +228,6 @@
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">3</span>
-          <span class="step-micro-pill">03 • LOCAL RUN</span>
           <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
         </div>
         <h3>Create your first scene</h3>
@@ -717,6 +714,6 @@
   </div>
 </div>
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=657951a6bd"></script>
+<script src="/assets/site.js?v=3098f2e620"></script>
 </body>
 </html>

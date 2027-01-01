@@ -91,7 +91,7 @@ export const vi = {
       [
         "1",
         "Cài đặt và mở",
-        "Tải trình cài đặt gốc cho nền tảng của bạn (Windows, Linux hoặc Android). Sau đó đăng nhập — cần có tài khoản để dùng NEXUS, và tài khoản cũng đồng bộ thiết lập giữa các màn hình của bạn."
+        "Tải trình cài đặt gốc cho nền tảng của bạn (Windows, macOS, Linux hoặc Android). Sau đó đăng nhập — cần có tài khoản để dùng NEXUS, và tài khoản cũng đồng bộ thiết lập giữa các màn hình của bạn."
       ],
       [
         "2",

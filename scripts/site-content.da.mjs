@@ -91,7 +91,7 @@ export const da = {
       [
         "1",
         "Installér og åbn",
-        "Download det native installationsprogram til din platform (Windows, Linux eller Android). Log derefter ind — du skal have en konto for at bruge NEXUS, og den synkroniserer også din opsætning på tværs af dine skærme."
+        "Download det native installationsprogram til din platform (Windows, macOS, Linux eller Android). Log derefter ind — du skal have en konto for at bruge NEXUS, og den synkroniserer også din opsætning på tværs af dine skærme."
       ],
       [
         "2",

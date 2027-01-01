@@ -96,7 +96,7 @@
 <meta name="twitter:image" content="https://nexus-smarthome.pages.dev/og-cover-en.jpg"/>
 <link href="/fonts/inter/inter.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/sv/","logo":"https://nexus-smarthome.pages.dev/icon.svg","email":"nexus.smarthome.app@gmail.com"},{"@type":"WebSite","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/sv/","inLanguage":"sv"},{"@type":"SoftwareApplication","name":"NEXUS — Windows","applicationCategory":"HomeApplication","operatingSystem":"Windows","url":"https://apps.microsoft.com/detail/9NKF7SWW5RSN","downloadUrl":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — macOS","applicationCategory":"HomeApplication","operatingSystem":"macOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Linux","applicationCategory":"HomeApplication","operatingSystem":"Linux","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Android","applicationCategory":"HomeApplication","operatingSystem":"Android","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — iOS","applicationCategory":"HomeApplication","operatingSystem":"iOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Fungerar hemmet utan internet?","acceptedAnswer":{"@type":"Answer","text":"Ja. Lampor, scener och schemalagda uppgifter fortsätter i hemnätverket. Bara kontosynkningen och AI behöver internet."}},{"@type":"Question","name":"Måste jag installera NEXUS, eller körs det i webbläsaren?","acceptedAnswer":{"@type":"Answer","text":"Du installerar det: ett program för Windows, macOS och Linux eller en app för Android / iOS. Det finns ingen webbversion."}},{"@type":"Question","name":"Vad tillför NEXUS+-abonnemanget?","acceptedAnswer":{"@type":"Answer","text":"2 000 NEXUS AI-svar i månaden i stället för 30 om dagen. Gratis provperiod — 3 dagar månadsvis, 7 dagar årsvis; avsluta vid periodens slut."}},{"@type":"Question","name":"Vilket konto tillhör mitt NEXUS+-abonnemang?","acceptedAnswer":{"@type":"Answer","text":"E-postadressen som användes vid betalningen. Logga in på den här webbplatsen eller i appen innan du betalar: kassan öppnas då med ditt kontos e-postadress ifylld, och abonnemanget visas på varje enhet du loggar in på. NEXUS+ kan inte köpas utan konto. Om du betalar med en annan e-postadress sparas abonnemanget under den adressen och visas inte på ditt konto förrän du loggar in med den."}},{"@type":"Question","name":"Vilka enheter och ekosystem stöds?","acceptedAnswer":{"@type":"Answer","text":"Shelly, Tasmota, WLED, ESPHome, Philips Hue och Home Assistant; på dator även TP-Link Kasa, Yeelight, WiZ och Wake-on-LAN. Matter- och Zigbee-enheter ansluter via Home Assistant. Alla modeller är inte testade."}},{"@type":"Question","name":"Hur integreras säkerhetskameror och sensorer?","acceptedAnswer":{"@type":"Answer","text":"Rörelse- och dörrsensorer som stöds kan skicka aviseringar. Livebild från kameror finns inte än."}},{"@type":"Question","name":"Kan jag avsluta NEXUS+ när som helst?","acceptedAnswer":{"@type":"Answer","text":"Ja, helt smidigt och utan bindningstid. Du kan avsluta med ett enda klick när som helst: från inställningarna Konto och fakturering i appen, via vår webbplats eller direkt från orderlänken i kvittot i ditt faktureringsmejl. Dina premiumförmåner är aktiva till slutet av faktureringsperioden, utan fler debiteringar."}},{"@type":"Question","name":"Kan jag styra mitt hem när jag är borta?","acceptedAnswer":{"@type":"Answer","text":"Inte direkt: NEXUS fungerar i hemnätverket. För att ansluta utifrån behöver du en VPN. Öppna aldrig enheterna direkt mot internet."}},{"@type":"Question","name":"Finns det en iPhone-version?","acceptedAnswer":{"@type":"Answer","text":"Hämta IPA-filen. Använd Sideloadly på Mac eller Windows för att signera den med ditt Apple-konto och installera den på din iPhone."}},{"@type":"Question","name":"Behöver jag ett konto?","acceptedAnswer":{"@type":"Answer","text":"Ett konto krävs så att rum, enheter och scener stämmer överens på varje skärm. Enhetskommandon lämnar inte ditt hemmanätverk."}},{"@type":"Question","name":"Kan jag säkerhetskopiera mina inställningar och flytta dem till en annan enhet?","acceptedAnswer":{"@type":"Answer","text":"Ja. Spara en säkerhetskopia i Inställningar och läs in den på den andra enheten. Enheternas lösenord finns inte i filen, så du anger dem igen."}},{"@type":"Question","name":"Varför varnar Windows mig när jag kör installationsprogrammet?","acceptedAnswer":{"@type":"Answer","text":"Direktnedladdningar för Windows och macOS saknar digital signatur. Använd Microsoft Store i Windows."}}]}]}</script>
-<link rel="stylesheet" href="/assets/site.css?v=c4e7cb53b7"/>
+<link rel="stylesheet" href="/assets/site.css?v=e64f09f8aa"/>
 <script src="/assets/site-boot.js?v=0f0141c7bd"></script>
 </head>
 <body>
@@ -173,7 +173,7 @@
     
     <div class="phone-wrapper rv">
       <div class="phone-glow" aria-hidden="true"></div>
-      <div class="phone-case" id="phoneMockup" title="NEXUS-vyer">
+      <div class="phone-case" id="phoneMockup" role="button" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" title="NEXUS-vyer">
         <div class="phone-inner-screen">
           <div class="phone-screen-content">
             <div class="shot-slide active" data-shot="home" data-label="Startskärm"><img src="/images/shots/en/home.png?v=054ea1f7d1" data-light="/images/shots/en/home.png?v=054ea1f7d1" data-dark="/images/shots/en/dark/home.png?v=c8775c14dd" alt="NEXUS gränssnitt och kontrollcenter — Startskärm" width="390" height="844" fetchpriority="high"></div>
@@ -207,22 +207,20 @@
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Från nedladdning till uppkopplad på några minuter.</h2><p></p></div>
+    <div class="sec-head rv"><h2>Från nedladdning till uppkopplad på några minuter.</h2></div>
     <div class="steps">
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">1</span>
-          <span class="step-micro-pill">01 • HITTA ENHETER</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
         </div>
         <h3>Installera och öppna</h3>
-        <p>Ladda ner det inbyggda installationsprogrammet för din plattform (Windows, Linux eller Android). Logga sedan in — ett konto krävs för att använda NEXUS, och det synkroniserar även din installation mellan dina skärmar.</p>
+        <p>Ladda ner det inbyggda installationsprogrammet för din plattform (Windows, macOS, Linux eller Android). Logga sedan in — ett konto krävs för att använda NEXUS, och det synkroniserar även din installation mellan dina skärmar.</p>
       </div>
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">2</span>
-          <span class="step-micro-pill">02 • DIREKTPARNING</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
         </div>
         <h3>Lägg till dina enheter</h3>
         <p>Välj märke, skanna det lokala nätverket eller ange en IP-adress. Märken med direkt anslutning talar sitt eget protokoll — ingen tillverkarmoln på den vägen.</p>
@@ -230,7 +228,6 @@
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">3</span>
-          <span class="step-micro-pill">03 • LOKAL KÖRNING</span>
           <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
         </div>
         <h3>Lev i ditt hem</h3>
@@ -717,6 +714,6 @@
   </div>
 </div>
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=657951a6bd"></script>
+<script src="/assets/site.js?v=3098f2e620"></script>
 </body>
 </html>

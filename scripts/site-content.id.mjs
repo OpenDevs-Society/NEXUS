@@ -91,7 +91,7 @@ export const id = {
       [
         "1",
         "Instal & buka",
-        "Unduh penginstal native untuk platform Anda (Windows, Linux, atau Android). Lalu masuk — akun diperlukan untuk menggunakan NEXUS, dan juga menyinkronkan pengaturan di semua layar Anda."
+        "Unduh penginstal native untuk platform Anda (Windows, macOS, Linux, atau Android). Lalu masuk — akun diperlukan untuk menggunakan NEXUS, dan juga menyinkronkan pengaturan di semua layar Anda."
       ],
       [
         "2",

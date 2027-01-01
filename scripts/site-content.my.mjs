@@ -91,7 +91,7 @@ export const my = {
       [
         "1",
         "တပ်ဆင်ပြီး ဖွင့်ပါ",
-        "သင့် platform (Windows, Linux, သို့မဟုတ် Android) အတွက် native installer ကိုဒေါင်းလုပ်လုပ်ပါ။  ထို့နောက် ဆိုင်းအင်လုပ်ပါ — NEXUS ကို အသုံးပြုရန် အကောင့်လိုအပ်ပြီး၊ ဒါက သင့် screen များအတွင်း setup ကို sync လုပ်ပေးပါလိမ့်မယ်။"
+        "သင့် platform (Windows, macOS, Linux, သို့မဟုတ် Android) အတွက် native installer ကိုဒေါင်းလုပ်လုပ်ပါ။  ထို့နောက် ဆိုင်းအင်လုပ်ပါ — NEXUS ကို အသုံးပြုရန် အကောင့်လိုအပ်ပြီး၊ ဒါက သင့် screen များအတွင်း setup ကို sync လုပ်ပေးပါလိမ့်မယ်။"
       ],
       [
         "2",

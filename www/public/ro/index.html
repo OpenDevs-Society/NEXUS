@@ -96,7 +96,7 @@
 <meta name="twitter:image" content="https://nexus-smarthome.pages.dev/og-cover-en.jpg"/>
 <link href="/fonts/inter/inter.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/ro/","logo":"https://nexus-smarthome.pages.dev/icon.svg","email":"nexus.smarthome.app@gmail.com"},{"@type":"WebSite","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/ro/","inLanguage":"ro"},{"@type":"SoftwareApplication","name":"NEXUS — Windows","applicationCategory":"HomeApplication","operatingSystem":"Windows","url":"https://apps.microsoft.com/detail/9NKF7SWW5RSN","downloadUrl":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — macOS","applicationCategory":"HomeApplication","operatingSystem":"macOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Linux","applicationCategory":"HomeApplication","operatingSystem":"Linux","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Android","applicationCategory":"HomeApplication","operatingSystem":"Android","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — iOS","applicationCategory":"HomeApplication","operatingSystem":"iOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Casa mea funcționează fără internet?","acceptedAnswer":{"@type":"Answer","text":"Da. Luminile, scenele și sarcinile programate continuă să funcționeze în rețeaua de acasă. Doar sincronizarea contului și AI au nevoie de internet."}},{"@type":"Question","name":"Trebuie să instalez NEXUS sau rulează în browser?","acceptedAnswer":{"@type":"Answer","text":"Trebuie instalat: un program pentru Windows, macOS și Linux sau o aplicație pentru Android / iOS. Nu există versiune în browser."}},{"@type":"Question","name":"Ce adaugă planul NEXUS+?","acceptedAnswer":{"@type":"Answer","text":"2.000 de răspunsuri NEXUS AI pe lună, în loc de 30 pe zi. Probă gratuită — 3 zile pentru planul lunar, 7 zile pentru cel anual; anulezi la sfârșitul perioadei."}},{"@type":"Question","name":"Cărui cont îi aparține abonamentul meu NEXUS+?","acceptedAnswer":{"@type":"Answer","text":"Adresei de e-mail folosite la plată. Autentifică-te pe acest site sau în aplicație înainte să plătești: plata se deschide apoi cu e-mailul contului tău completat, iar abonamentul apare pe fiecare dispozitiv pe care te autentifici. NEXUS+ nu poate fi cumpărat fără un cont. Dacă plătești cu un alt e-mail, abonamentul este păstrat sub acel e-mail și nu va apărea în contul tău până când nu te autentifici cu el."}},{"@type":"Question","name":"Ce dispozitive și ecosisteme sunt acceptate?","acceptedAnswer":{"@type":"Answer","text":"Shelly, Tasmota, WLED, ESPHome, Philips Hue și Home Assistant; pe calculator și TP-Link Kasa, Yeelight, WiZ și Wake-on-LAN. Dispozitivele Matter și Zigbee se conectează prin Home Assistant. Nu toate modelele au fost testate."}},{"@type":"Question","name":"Cum sunt integrate camerele de supraveghere și senzorii?","acceptedAnswer":{"@type":"Answer","text":"Senzorii de mișcare și de ușă acceptați pot trimite notificări. Încă nu există imagine live de la camere."}},{"@type":"Question","name":"Pot anula NEXUS+ oricând?","acceptedAnswer":{"@type":"Answer","text":"Da, fără bătăi de cap și fără angajamente. Poți anula cu un singur clic oricând: din setările Cont și facturare din aplicație, prin site-ul nostru sau direct din linkul comenzii din e-mailul cu chitanța de facturare. Beneficiile premium rămân active până la sfârșitul ciclului de facturare, fără alte plăți viitoare."}},{"@type":"Question","name":"Pot controla casa când sunt plecat?","acceptedAnswer":{"@type":"Answer","text":"Nu direct: NEXUS funcționează în rețeaua de acasă. Pentru acces din afară ai nevoie de un VPN. Nu deschide niciodată dispozitivele direct spre internet."}},{"@type":"Question","name":"Există o versiune pentru iPhone?","acceptedAnswer":{"@type":"Answer","text":"Descarcă fișierul IPA. Folosește Sideloadly pe Mac sau Windows pentru a-l semna cu contul Apple și a-l instala pe iPhone."}},{"@type":"Question","name":"Am nevoie de un cont?","acceptedAnswer":{"@type":"Answer","text":"Este necesar un cont pentru ca încăperile, dispozitivele și scenele să coincidă pe fiecare ecran. Comenzile către dispozitive nu părăsesc rețeaua ta de acasă."}},{"@type":"Question","name":"Pot face o copie de rezervă a setărilor și să le mut pe alt dispozitiv?","acceptedAnswer":{"@type":"Answer","text":"Da. Salvează un fișier de rezervă din Setări și încarcă-l pe celălalt dispozitiv. Parolele dispozitivelor nu sunt în fișier, așa că le introduci din nou."}},{"@type":"Question","name":"De ce mă avertizează Windows când rulez programul de instalare?","acceptedAnswer":{"@type":"Answer","text":"Fișierele descărcate direct pentru Windows și macOS nu au semnătură digitală. Pe Windows, folosește Microsoft Store."}}]}]}</script>
-<link rel="stylesheet" href="/assets/site.css?v=c4e7cb53b7"/>
+<link rel="stylesheet" href="/assets/site.css?v=e64f09f8aa"/>
 <script src="/assets/site-boot.js?v=0f0141c7bd"></script>
 </head>
 <body>
@@ -173,7 +173,7 @@
     
     <div class="phone-wrapper rv">
       <div class="phone-glow" aria-hidden="true"></div>
-      <div class="phone-case" id="phoneMockup" title="Ecranele NEXUS">
+      <div class="phone-case" id="phoneMockup" role="button" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" title="Ecranele NEXUS">
         <div class="phone-inner-screen">
           <div class="phone-screen-content">
             <div class="shot-slide active" data-shot="home" data-label="Ecran principal"><img src="/images/shots/en/home.png?v=054ea1f7d1" data-light="/images/shots/en/home.png?v=054ea1f7d1" data-dark="/images/shots/en/dark/home.png?v=c8775c14dd" alt="Interfața NEXUS și centrul de control — Ecran principal" width="390" height="844" fetchpriority="high"></div>
@@ -207,22 +207,20 @@
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="sec-head rv"><h2>De la descărcare la conectat în câteva minute.</h2><p></p></div>
+    <div class="sec-head rv"><h2>De la descărcare la conectat în câteva minute.</h2></div>
     <div class="steps">
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">1</span>
-          <span class="step-micro-pill">01 • GĂSEȘTE DISPOZITIVE</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
         </div>
         <h3>Instalează și deschide</h3>
-        <p>Descarcă programul de instalare nativ pentru platforma ta (Windows, Linux sau Android). Apoi autentifică-te — pentru a folosi NEXUS este necesar un cont, care sincronizează și configurația între ecranele tale.</p>
+        <p>Descarcă programul de instalare nativ pentru platforma ta (Windows, macOS, Linux sau Android). Apoi autentifică-te — pentru a folosi NEXUS este necesar un cont, care sincronizează și configurația între ecranele tale.</p>
       </div>
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">2</span>
-          <span class="step-micro-pill">02 • ASOCIERE INSTANT</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
         </div>
         <h3>Adaugă-ți dispozitivele</h3>
         <p>Alege marca, scanează rețeaua locală sau introdu o adresă IP. Mărcile cu conector direct folosesc propriul protocol — fără cloudul producătorului pe acea cale.</p>
@@ -230,7 +228,6 @@
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">3</span>
-          <span class="step-micro-pill">03 • RULARE LOCALĂ</span>
           <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
         </div>
         <h3>Trăiește-ți casa</h3>
@@ -717,6 +714,6 @@
   </div>
 </div>
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=657951a6bd"></script>
+<script src="/assets/site.js?v=3098f2e620"></script>
 </body>
 </html>

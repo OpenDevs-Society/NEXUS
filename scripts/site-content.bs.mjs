@@ -91,7 +91,7 @@ export const bs = {
       [
         "1",
         "Instalirajte i otvorite",
-        "Preuzmite izvorni instalater za vašu platformu (Windows, Linux ili Android). Zatim se prijavite — za korištenje NEXUS-a je potreban račun, koji također sinhronizuje postavke na svim vašim ekranima."
+        "Preuzmite izvorni instalater za vašu platformu (Windows, macOS, Linux ili Android). Zatim se prijavite — za korištenje NEXUS-a je potreban račun, koji također sinhronizuje postavke na svim vašim ekranima."
       ],
       [
         "2",

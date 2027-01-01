@@ -91,7 +91,7 @@ export const fi = {
       [
         "1",
         "Asenna ja avaa",
-        "Lataa oma asennusohjelma alustallesi (Windows, Linux tai Android). Kirjaudu sitten sisään — tili tarvitaan NEXUSin käyttöön, ja se myös synkronoi asetukset laitteidesi välillä."
+        "Lataa oma asennusohjelma alustallesi (Windows, macOS, Linux tai Android). Kirjaudu sitten sisään — tili tarvitaan NEXUSin käyttöön, ja se myös synkronoi asetukset laitteidesi välillä."
       ],
       [
         "2",

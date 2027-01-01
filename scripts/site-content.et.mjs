@@ -91,7 +91,7 @@ export const et = {
       [
         "1",
         "Paigalda ja ava",
-        "Laadi alla oma platvormi natiivne paigaldaja (Windows, Linux või Android). Seejärel logi sisse — NEXUS-i kasutamiseks on vaja kontot ja see sünkroonib seadistuse ka sinu ekraanide vahel."
+        "Laadi alla oma platvormi natiivne paigaldaja (Windows, macOS, Linux või Android). Seejärel logi sisse — NEXUS-i kasutamiseks on vaja kontot ja see sünkroonib seadistuse ka sinu ekraanide vahel."
       ],
       [
         "2",

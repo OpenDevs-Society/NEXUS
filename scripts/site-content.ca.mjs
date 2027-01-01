@@ -91,7 +91,7 @@ export const ca = {
       [
         "1",
         "Instal·la i obre",
-        "Descarrega l'instal·lador natiu per a la teva plataforma (Windows, Linux o Android). Després inicia la sessió: cal un compte per utilitzar NEXUS, i també sincronitza la configuració entre les teves pantalles."
+        "Descarrega l'instal·lador natiu per a la teva plataforma (Windows, macOS, Linux o Android). Després inicia la sessió: cal un compte per utilitzar NEXUS, i també sincronitza la configuració entre les teves pantalles."
       ],
       [
         "2",

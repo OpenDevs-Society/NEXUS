@@ -91,7 +91,7 @@ export const sq = {
       [
         "1",
         "Instalo & hap",
-        "Shkarko instaluesin vendas për platformën tënde (Windows, Linux, ose Android). Pastaj identifiko veten — kërkohet një llogari për të përdorur NEXUS, dhe gjithashtu sinkronizon konfigurimin në të gjitha ekranet tuaja."
+        "Shkarko instaluesin vendas për platformën tënde (Windows, macOS, Linux, ose Android). Pastaj identifiko veten — kërkohet një llogari për të përdorur NEXUS, dhe gjithashtu sinkronizon konfigurimin në të gjitha ekranet tuaja."
       ],
       [
         "2",

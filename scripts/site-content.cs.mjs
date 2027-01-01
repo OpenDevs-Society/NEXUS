@@ -91,7 +91,7 @@ export const cs = {
       [
         "1",
         "Nainstalujte a otevřete",
-        "Stáhněte si nativní instalátor pro svou platformu (Windows, Linux nebo Android). Poté se přihlaste — k používání NEXUS je potřeba účet, který zároveň synchronizuje nastavení mezi vašimi obrazovkami."
+        "Stáhněte si nativní instalátor pro svou platformu (Windows, macOS, Linux nebo Android). Poté se přihlaste — k používání NEXUS je potřeba účet, který zároveň synchronizuje nastavení mezi vašimi obrazovkami."
       ],
       [
         "2",

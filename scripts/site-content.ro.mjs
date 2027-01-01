@@ -91,7 +91,7 @@ export const ro = {
       [
         "1",
         "Instalează și deschide",
-        "Descarcă programul de instalare nativ pentru platforma ta (Windows, Linux sau Android). Apoi autentifică-te — pentru a folosi NEXUS este necesar un cont, care sincronizează și configurația între ecranele tale."
+        "Descarcă programul de instalare nativ pentru platforma ta (Windows, macOS, Linux sau Android). Apoi autentifică-te — pentru a folosi NEXUS este necesar un cont, care sincronizează și configurația între ecranele tale."
       ],
       [
         "2",

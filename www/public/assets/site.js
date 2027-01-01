@@ -1562,7 +1562,6 @@ var nxShotTimer=null;
 
 function nxShowShot(idx){
   var slides=document.querySelectorAll('.shot-slide');
-  var dots=document.querySelectorAll('.phone-dot');
   if(!slides.length)return;
   if(idx<0)idx=slides.length-1;
   if(idx>=slides.length)idx=0;
@@ -1570,20 +1569,10 @@ function nxShowShot(idx){
 
   slides.forEach(function(s,i){
     s.classList.toggle('active',i===idx);
+    s.setAttribute('aria-hidden',i===idx?'false':'true');
   });
-  dots.forEach(function(d,i){
-    d.classList.toggle('active',i===idx);
-    d.setAttribute('aria-selected',i===idx?'true':'false');
-  });
-
-  var titleEl=document.getElementById('phoneSlideTitle');
-  var numEl=document.getElementById('phoneSlideNum');
-  var activeSlide=slides[idx];
-  if(activeSlide){
-    var label=activeSlide.getAttribute('data-label')||activeSlide.getAttribute('data-shot')||'';
-    if(titleEl)titleEl.textContent=label;
-    if(numEl)numEl.textContent=(idx+1)+'/'+slides.length;
-  }
+  var mockup=document.getElementById('phoneMockup');
+  if(mockup)mockup.setAttribute('aria-label',slides[idx].querySelector('img').alt+' ('+(idx+1)+'/'+slides.length+')');
 }
 
 function nxNextShot(){
@@ -1606,7 +1595,7 @@ function nxResetShotTimer(){
 var nxShotHold=null;
 var nxPhoneInView=true;
 function nxShotTick(){
-  if(document.hidden || !nxPhoneInView || nxPreviewOn) return;
+  if(document.hidden || !nxPhoneInView || nxPreviewOn || document.activeElement===document.getElementById('phoneMockup')) return;
   nxShowShot(nxCurrentShot+1);
 }
 function nxStartShotTimer(){
@@ -1696,12 +1685,20 @@ document.addEventListener('DOMContentLoaded',nxBootPreview);
 document.addEventListener('DOMContentLoaded',function(){
   var mockup=document.getElementById('phoneMockup');
   if(mockup){
+    nxShowShot(0);
+    mockup.addEventListener('keydown',function(e){
+      if(e.altKey||e.ctrlKey||e.metaKey||nxPreviewOn)return;
+      if(e.key==='ArrowLeft') nxPrevShot();
+      else if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' ') nxNextShot();
+      else return;
+      e.preventDefault();
+    });
     mockup.addEventListener('mouseenter',function(){if(nxPreviewOn)return;nxResetShotTimer();if(nxShotHold){clearTimeout(nxShotHold);nxShotHold=null;}});
     mockup.addEventListener('mouseleave',function(){if(nxPreviewOn)return;nxHoldShotTimer(3000);});
 
     mockup.addEventListener('click',function(e){
       if(nxPreviewOn)return;
-      if(e.target.closest('.phone-arrow')) return;
+      if(e.detail===0){ nxNextShot(); return; }
       var rect=mockup.getBoundingClientRect();
       var x=e.clientX-rect.left;
       if(x<rect.width*0.35){
@@ -1711,22 +1708,27 @@ document.addEventListener('DOMContentLoaded',function(){
       }
     });
 
-    var touchStartX=0;
-    var touchEndX=0;
+    var start=null;
     mockup.addEventListener('touchstart',function(e){
       if(nxPreviewOn)return;
-      touchStartX=e.changedTouches[0].screenX;
+      start=e.touches.length===1?e.touches[0]:null;
       nxResetShotTimer();
       if(nxShotHold){clearTimeout(nxShotHold);nxShotHold=null;}
     },{passive:true});
     mockup.addEventListener('touchend',function(e){
       if(nxPreviewOn)return;
-      touchEndX=e.changedTouches[0].screenX;
-      var diff=touchEndX-touchStartX;
-      if(diff>40) nxPrevShot();
-      else if(diff<-40) nxNextShot();
+      var end=e.changedTouches[0];
+      if(start && end && start.identifier===end.identifier){
+        var dx=end.clientX-start.clientX;
+        var dy=end.clientY-start.clientY;
+        if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){
+          if(dx<0) nxNextShot(); else nxPrevShot();
+        }
+      }
+      start=null;
       nxHoldShotTimer(8000);
     },{passive:true});
+    mockup.addEventListener('touchcancel',function(){start=null;nxHoldShotTimer(3000);},{passive:true});
   }
 
   /* Sekme gizliyken sayma, maket görünmezken de durur; geri gelince kısa bir
@@ -1749,16 +1751,6 @@ document.addEventListener('DOMContentLoaded',function(){
   /* Koşulsuz başlangıç: IO arka plan sekmesinde ertelenirse bile tanıtım kalksın.
      nxShotTick zaten document.hidden ve görünüm kontrolü yapıyor. */
   nxSyncPhoneTheme();
-  var phoneCaseEl=document.getElementById('phoneMockup');
-  if(phoneCaseEl){
-    var touchX0=null;
-    phoneCaseEl.addEventListener('touchstart',function(e){ if(e.touches&&e.touches.length===1) touchX0=e.touches[0].clientX; },{passive:true});
-    phoneCaseEl.addEventListener('touchend',function(e){
-      if(touchX0===null||!e.changedTouches||!e.changedTouches.length)return;
-      var dx=e.changedTouches[0].clientX-touchX0; touchX0=null;
-      if(Math.abs(dx)>36){ if(dx<0) nxNextShot(); else nxPrevShot(); }
-    },{passive:true});
-  }
   nxStartShotTimer();
 
   /* OAuth / Google, e-posta, davet ve kurtarma dönüşleri.

@@ -91,7 +91,7 @@ export const sl = {
       [
         "1",
         "Namesti in odpri",
-        "Prenesite lasten namestitveni program za vašo platformo (Windows, Linux ali Android). Nato se prijavite — za uporabo NEXUS-a je potreben račun, ki prav tako sinhronizira nastavitve med vašo zasloni."
+        "Prenesite lasten namestitveni program za vašo platformo (Windows, macOS, Linux ali Android). Nato se prijavite — za uporabo NEXUS-a je potreben račun, ki prav tako sinhronizira nastavitve med vašo zasloni."
       ],
       [
         "2",

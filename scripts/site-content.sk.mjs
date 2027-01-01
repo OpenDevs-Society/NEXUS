@@ -91,7 +91,7 @@ export const sk = {
       [
         "1",
         "Nainštalujte a otvorte",
-        "Stiahnite si natívny inštalátor pre vašu platformu (Windows, Linux alebo Android). Potom sa prihláste — na používanie NEXUS je potrebný účet, ktorý tiež synchronizuje nastavenia naprieč vašimi obrazovkami."
+        "Stiahnite si natívny inštalátor pre vašu platformu (Windows, macOS, Linux alebo Android). Potom sa prihláste — na používanie NEXUS je potrebný účet, ktorý tiež synchronizuje nastavenia naprieč vašimi obrazovkami."
       ],
       [
         "2",

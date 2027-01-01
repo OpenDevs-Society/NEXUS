@@ -91,7 +91,7 @@ export const ga = {
       [
         "1",
         "Suiteáil & oscail",
-        "Íoslódáil an suiteálaí dúchais do do ardán (Windows, Linux, nó Android). Ansin síniú isteach — teastaíonn cuntas chun NEXUS a úsáid, agus cóipeálann sé socrú trasna do scáileáin freisin."
+        "Íoslódáil an suiteálaí dúchais do do ardán (Windows, macOS, Linux, nó Android). Ansin síniú isteach — teastaíonn cuntas chun NEXUS a úsáid, agus cóipeálann sé socrú trasna do scáileáin freisin."
       ],
       [
         "2",

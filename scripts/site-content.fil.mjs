@@ -91,7 +91,7 @@ export const fil = {
       [
         "1",
         "I-install at buksan",
-        "I-download ang native installer para sa iyong platform (Windows, Linux, o Android). Pagkatapos ay mag-sign in — kinakailangan ang isang account para magamit ang NEXUS, at pinagsasabay din nito ang setup sa iyong mga screen."
+        "I-download ang native installer para sa iyong platform (Windows, macOS, Linux, o Android). Pagkatapos ay mag-sign in — kinakailangan ang isang account para magamit ang NEXUS, at pinagsasabay din nito ang setup sa iyong mga screen."
       ],
       [
         "2",

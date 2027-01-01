@@ -91,7 +91,7 @@ export const gl = {
       [
         "1",
         "Instala e abre",
-        "Descarga o instalador nativo para a túa plataforma (Windows, Linux ou Android). Despois inicia sesión — para usar NEXUS fai falta unha conta, que ademais sincroniza a configuración nas túas pantallas."
+        "Descarga o instalador nativo para a túa plataforma (Windows, macOS, Linux ou Android). Despois inicia sesión — para usar NEXUS fai falta unha conta, que ademais sincroniza a configuración nas túas pantallas."
       ],
       [
         "2",

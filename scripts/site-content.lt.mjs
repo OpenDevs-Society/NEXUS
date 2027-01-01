@@ -91,7 +91,7 @@ export const lt = {
       [
         "1",
         "Įdiekite ir atidarykite",
-        "Atsisiųskite savo platformai skirtą diegimo programą (Windows, Linux ar Android). Tada prisijunkite — NEXUS naudoti reikia paskyros, o ji taip pat sinchronizuoja sąranką tarp jūsų ekranų."
+        "Atsisiųskite savo platformai skirtą diegimo programą (Windows, macOS, Linux ar Android). Tada prisijunkite — NEXUS naudoti reikia paskyros, o ji taip pat sinchronizuoja sąranką tarp jūsų ekranų."
       ],
       [
         "2",

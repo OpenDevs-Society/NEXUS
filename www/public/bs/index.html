@@ -96,7 +96,7 @@
 <meta name="twitter:image" content="https://nexus-smarthome.pages.dev/og-cover-en.jpg"/>
 <link href="/fonts/inter/inter.css" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/bs/","logo":"https://nexus-smarthome.pages.dev/icon.svg","email":"nexus.smarthome.app@gmail.com"},{"@type":"WebSite","name":"NEXUS","url":"https://nexus-smarthome.pages.dev/bs/","inLanguage":"bs"},{"@type":"SoftwareApplication","name":"NEXUS — Windows","applicationCategory":"HomeApplication","operatingSystem":"Windows","url":"https://apps.microsoft.com/detail/9NKF7SWW5RSN","downloadUrl":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — macOS","applicationCategory":"HomeApplication","operatingSystem":"macOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-mac.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Linux","applicationCategory":"HomeApplication","operatingSystem":"Linux","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-linux.deb","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — Android","applicationCategory":"HomeApplication","operatingSystem":"Android","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-Android.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"NEXUS — iOS","applicationCategory":"HomeApplication","operatingSystem":"iOS","url":"https://github.com/Enard52/nexus-releases/releases/latest/download/NEXUS-ios-unsigned.ipa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Radi li moj dom bez interneta?","acceptedAnswer":{"@type":"Answer","text":"Da. Svjetla, scene i zakazani zadaci nastavljaju raditi na kućnoj mreži. Internet treba samo za sinhronizaciju računa i AI."}},{"@type":"Question","name":"Da li trebam instalirati NEXUS ili on radi u pregledniku?","acceptedAnswer":{"@type":"Answer","text":"Treba instalirati: program za Windows, macOS i Linux ili aplikaciju za Android / iOS. Nema verzije za preglednik."}},{"@type":"Question","name":"Šta NEXUS+ plan dodaje?","acceptedAnswer":{"@type":"Answer","text":"2.000 NEXUS AI odgovora mjesečno umjesto 30 dnevno. Besplatna proba — 3 dana mjesečno, 7 dana godišnje; otkažite na kraju perioda."}},{"@type":"Question","name":"Koji račun pripada mojoj NEXUS+ pretplati?","acceptedAnswer":{"@type":"Answer","text":"Email adresa korištena pri plaćanju. Prijavite se na ovom sajtu ili u aplikaciji prije nego što platite: tada se checkout otvara sa popunjenom email adresom vašeg naloga, a pretplata se prikazuje na svakom uređaju na kojem se prijavite. NEXUS+ se ne može kupiti bez naloga. Ako plaćate s drugom email adresom, pretplata se pohranjuje pod tom email adresom i neće se pojaviti na vašem nalogu dok se ne prijavite koristeći tu adresu."}},{"@type":"Question","name":"Koji uređaji i ekosistemi su podržani?","acceptedAnswer":{"@type":"Answer","text":"Shelly, Tasmota, WLED, ESPHome, Philips Hue i Home Assistant; na računaru i TP-Link Kasa, Yeelight, WiZ i Wake-on-LAN. Matter i Zigbee uređaji povezuju se preko Home Assistanta. Nisu isprobani svi modeli."}},{"@type":"Question","name":"Kako se integrišu sigurnosne kamere i senzori?","acceptedAnswer":{"@type":"Answer","text":"Podržani senzori pokreta i vrata mogu slati obavještenja. Prijenosa s kamera uživo još nema."}},{"@type":"Question","name":"Mogu li otkazati NEXUS+ u bilo kojem trenutku?","acceptedAnswer":{"@type":"Answer","text":"Da, potpuno bez problema i bez ikakvih obaveza. Možete otkazati jednim klikom u bilo kojem trenutku: iz postavki Računa i Naplate u aplikaciji, putem naše web stranice ili direktno putem linka za narudžbu u vašem emailu s računom. Vaše premium pogodnosti ostaju aktivne do kraja vašeg obračunskog perioda bez dodatnih budućih naplata."}},{"@type":"Question","name":"Mogu li kontrolisati svoj dom kada nisam kod kuće?","acceptedAnswer":{"@type":"Answer","text":"Ne direktno: NEXUS radi na kućnoj mreži. Za pristup izvana treba VPN. Nikada ne otvarajte uređaje direktno prema internetu."}},{"@type":"Question","name":"Postoji li verzija za iPhone?","acceptedAnswer":{"@type":"Answer","text":"Preuzmite IPA datoteku. U programu Sideloadly na Macu ili Windowsu potpišite je svojim Apple računom i instalirajte na iPhone."}},{"@type":"Question","name":"Da li mi je potreban račun?","acceptedAnswer":{"@type":"Answer","text":"Račun je potreban kako bi sobe, uređaji i scene bili usklađeni na svakom ekranu. Komande uređaja ne napuštaju vašu kućnu mrežu."}},{"@type":"Question","name":"Mogu li napraviti sigurnosnu kopiju svojih postavki i premjestiti ih na drugi uređaj?","acceptedAnswer":{"@type":"Answer","text":"Da. U Postavkama sačuvajte rezervnu kopiju i učitajte je na drugom uređaju. Lozinke uređaja nisu u datoteci pa ih unesite ponovo."}},{"@type":"Question","name":"Zašto me Windows upozorava kada pokrenem instalater?","acceptedAnswer":{"@type":"Answer","text":"Datoteke za direktno preuzimanje za Windows i macOS nemaju digitalni potpis. Na Windowsu koristite Microsoft Store."}}]}]}</script>
-<link rel="stylesheet" href="/assets/site.css?v=c4e7cb53b7"/>
+<link rel="stylesheet" href="/assets/site.css?v=e64f09f8aa"/>
 <script src="/assets/site-boot.js?v=0f0141c7bd"></script>
 </head>
 <body>
@@ -173,7 +173,7 @@
     
     <div class="phone-wrapper rv">
       <div class="phone-glow" aria-hidden="true"></div>
-      <div class="phone-case" id="phoneMockup" title="NEXUS ekrani">
+      <div class="phone-case" id="phoneMockup" role="button" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight" title="NEXUS ekrani">
         <div class="phone-inner-screen">
           <div class="phone-screen-content">
             <div class="shot-slide active" data-shot="home" data-label="Početni ekran"><img src="/images/shots/en/home.png?v=054ea1f7d1" data-light="/images/shots/en/home.png?v=054ea1f7d1" data-dark="/images/shots/en/dark/home.png?v=c8775c14dd" alt="NEXUS interfejs i kontrolni centar — Početni ekran" width="390" height="844" fetchpriority="high"></div>
@@ -207,22 +207,20 @@
 </section>
 <section id="how">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Od preuzimanja do povezivanja u nekoliko minuta.</h2><p></p></div>
+    <div class="sec-head rv"><h2>Od preuzimanja do povezivanja u nekoliko minuta.</h2></div>
     <div class="steps">
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">1</span>
-          <span class="step-micro-pill">01 • PRONAĐI UREĐAJE</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
         </div>
         <h3>Instalirajte i otvorite</h3>
-        <p>Preuzmite izvorni instalater za vašu platformu (Windows, Linux ili Android). Zatim se prijavite — za korištenje NEXUS-a je potreban račun, koji također sinhronizuje postavke na svim vašim ekranima.</p>
+        <p>Preuzmite izvorni instalater za vašu platformu (Windows, macOS, Linux ili Android). Zatim se prijavite — za korištenje NEXUS-a je potreban račun, koji također sinhronizuje postavke na svim vašim ekranima.</p>
       </div>
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">2</span>
-          <span class="step-micro-pill">02 • TRENUTNO PARIRANJE</span>
-          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
         </div>
         <h3>Dodajte svoje uređaje</h3>
         <p>Odaberite svoj brend, skenirajte lokalnu mrežu ili unesite IP. Brendovi s direktnim konektorom koriste vlastiti protokol — bez cloud servisa proizvođača u tom putu.</p>
@@ -230,7 +228,6 @@
       <div class="step rv">
         <div class="step-top-row">
           <span class="step-n">3</span>
-          <span class="step-micro-pill">03 • LOKALNO POKRETANJE</span>
           <div class="step-icon-bubble"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
         </div>
         <h3>Doživite svoj dom</h3>
@@ -717,6 +714,6 @@
   </div>
 </div>
 <script src="/assets/cloud-config.js"></script>
-<script src="/assets/site.js?v=657951a6bd"></script>
+<script src="/assets/site.js?v=3098f2e620"></script>
 </body>
 </html>

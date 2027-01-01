@@ -91,7 +91,7 @@ export const zh_Hans = {
       [
         "1",
         "安装并打开",
-        "下载适用于您平台（Windows、Linux 或 Android）的本地安装程序。然后登录——使用 NEXUS 需要一个账户，同时它还会在您的各个屏幕间同步设置。"
+        "下载适用于您平台（Windows、macOS、Linux 或 Android）的本地安装程序。然后登录——使用 NEXUS 需要一个账户，同时它还会在您的各个屏幕间同步设置。"
       ],
       [
         "2",
