@@ -1,11 +1,26 @@
 # NEXUS — QA Ladder
 
 What is verified automatically, on which channel, and what still needs a
-human with hardware. Local checks on **2026-12-25** used Windows and Node 24.
+human with hardware. The latest local checks used Windows.
 The suite itself is the source of truth (`pnpm test`). Historical CI results
 below do not imply that a release or hosted workflow ran locally.
 
 ## Local release checks
+
+### 1.0.84
+
+Type checking, 3,324 tests in 184 files, the desktop payload check and the site
+smoke suite passed. All 68 live landing pages matched the generated link and
+asset references. The deployed phone screenshot files matched the local build.
+The Turkish and English Store upload sets matched the 20 repository screenshots.
+This comparison covers the files prepared for upload. Store publication remains
+subject to Microsoft certification.
+
+The public release exposed all 25 expected assets. GitHub's recorded digests
+matched the checksums for all 11 packages. All four desktop updater manifests
+reported 1.0.84. These checks cover distribution metadata and availability.
+Physical device pairing, live payments and installation on every supported
+operating system require separate verification.
 
 ### 1.0.78 · 2026-12-30
 

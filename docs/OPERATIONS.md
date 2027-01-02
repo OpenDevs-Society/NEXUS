@@ -25,8 +25,10 @@ Local-first rule: device control and automations never depend on any of these se
 node scripts/check-health.mjs
 ```
 
-It prints whether the site, the AI worker, Supabase and the latest release assets answer, and exits non-zero if any
-check fails. The same checks run hourly in the `daily-stats` Edge Function, which posts to Discord only on problems.
+Run this on the released version. It checks site, AI and Supabase reachability, all five platforms'
+downloads, GitHub asset digests against the published checksums, and each desktop updater version.
+It exits non-zero on failure. The post-release workflow runs it after the desktop, Android and iOS
+jobs finish. The hourly `daily-stats` service checks are independent.
 ## Rollback plan
 
 - **Web / site** (`web-deploy.yml`): revert the faulty commit on `main` (`git revert <sha>`); the push redeploys. Service-worker cache name (`CACHE` in `src/app/sw.js`) is bumped on every shell change, so clients pick up the revert on next load.

@@ -1,6 +1,14 @@
-# Supabase'de Yapılacaklar (elle, ~5 dakika)
+# Supabase ve Family yayın kontrolleri
 
-_Son güncelleme: 2026-12-22._
+## 1.0.84 için doğrulama durumu
+
+- Kamera ve kilit izinleri için `20261231_household_fine_perms.sql` depoda.
+  Geçişi `pnpm verify:family-db` ile geçici PostgreSQL üzerinde sınayın.
+  Canlı veritabanına uygulandığı henüz doğrulanmadı. Canlıda
+  `household_device_access_defaults` tetikleyicisini ve
+  `set_household_member_access` işlevinin iki izni ayrı ayrı koruduğunu kontrol edin.
+- V2 ad alanı geçişi bu sürümün parçası değil. [Geçiş planı](docs/OWNER-SCHEMA-CUTOVER.md)
+  etkinleştirme koşullarını açıklıyor.
 
 ## Yapıldı (tekrar çalıştırmayın)
 
@@ -15,11 +23,9 @@ _Son güncelleme: 2026-12-22._
 - `whop-webhook` ve `whop-account` Family plan kimliklerini tanıyacak şekilde yayınlandı.
   Plan kimlikleri kodda yazılı olduğu için secret eklemek gerekmiyor.
 
-- Family düzeltmelerini içeren uygulama sürümü 1.0.69 yayında (1.0.68'in masaüstü derlemesi düştü).
 - `whop-checkout` Family planlarıyla yayınlandı: uygulama içinden satış açık.
 
-## Family için kalan (elle)
+## Family satış doğrulaması
 
-1. Whop paneli → Ürünler → **NEXUS Family** → "Mağaza sayfanda görünür" anahtarını açın.
-2. Family'yi bir kez kendi hesabınızla satın alın (7 gün deneme); yetkinin uygulamaya yansıdığını kontrol
-   edin. Gerçek bir ödemeyle henüz denenmedi.
+1. Whop mağazasında **NEXUS Family** görünürlüğünü kontrol edin.
+2. Satın alma sonrasında yetkinin uygulamaya yansıması gerçek ödemeyle doğrulanmadı.
