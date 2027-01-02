@@ -7,7 +7,7 @@
  *  - API/lambilgi (supabase, open-meteo, whop, workers): asla önbelleklenmez
  * Cihaz kontrolü yerel ağa gider; SW bu isteklere dokunmaz (aynı-origin değil).
  */
-var CACHE = 'nexus-shell-c77682208887'; // Sürüm elle yazılmaz: scripts/sync-www.mjs SHELL içeriğinin SHA-256'sını buraya damgalar (src/app ile www aynı damgayı taşır; bayat kabuk riski yok).
+var CACHE = 'nexus-shell-1d7b5b0a3986'; // Sürüm elle yazılmaz: scripts/sync-www.mjs SHELL içeriğinin SHA-256'sını buraya damgalar (src/app ile www aynı damgayı taşır; bayat kabuk riski yok).
 var SHELL = [
   'css/tailwind.css', 'css/nexus-ui.css', 'css/nexus-controls.css', 'css/nexus-desktop.css', 'css/quick-scenes.css', 'quick-scenes.js',
   'css/pages/nexus-home-1.css', 'css/pages/nexus-home-2.css', 'css/pages/nexus-home-3.css',

@@ -45,4 +45,5 @@ jobs:
       - name: Check keyboard navigation, undo and automation flows
         run: |
           node scripts/verify-a11y.mjs
+          node scripts/verify-smart-detail-flow.mjs
           node scripts/verify-automation-live.mjs

@@ -90,13 +90,7 @@ document.addEventListener('click', function (event) {
   }
 }, true);
 
-document.addEventListener('keydown', function (event) {
-  if (event.target instanceof HTMLElement && event.target.matches('[data-ai-smart-input]') && (event.key === 'Enter' || event.key === ' ')) {
-    event.preventDefault();
-    if (typeof window.openSmartAiChat === 'function') window.openSmartAiChat('');
-  }
-});
-
+// theme.js already activates role="button" controls on Enter and Space.
 if (typeof lucide !== 'undefined') lucide.createIcons();
 
 function switchTab(tabId, btnElement) {
@@ -276,9 +270,6 @@ function deleteStoredScenario(id, type) {
           btn.setAttribute('tabindex', '0');
           btn.addEventListener('click', () => {
             window.location.href = `nexus-scenario-settings.html?type=clickrun&id=${encodeURIComponent(run.id)}&title=${encodeURIComponent(run.title)}&desc=${encodeURIComponent(run.desc)}&icon=${encodeURIComponent(run.icon)}`;
-          });
-          btn.addEventListener('keydown', (event) => {
-            if (event.target === btn && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); btn.click(); }
           });
           btn.innerHTML = `
             <button type="button" aria-label="Senaryoyu sil" data-smart-action="delete-scenario" data-id="${smartHtml(run.id)}" data-scenario-type="clickrun" class="absolute right-3 top-3 w-8 h-8 rounded-full bg-white text-red-500 border border-red-100 shadow-sm flex items-center justify-center active:scale-95 transition-transform">
