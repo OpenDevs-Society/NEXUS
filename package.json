@@ -40,7 +40,7 @@
     "verify:site": "node scripts/verify-site.mjs",
     "verify:site:smoke": "node scripts/verify-site.mjs --smoke",
     "verify:site-header": "node scripts/verify-site-header.mjs",
-    "build:static": "pnpm --filter @nexus/web build:site && node scripts/fix-review-avatars.mjs && node scripts/copy-static.mjs",
+    "build:static": "node scripts/site-build.mjs && node scripts/copy-static.mjs",
     "build": "pnpm build:static",
     "release:manifest": "node scripts/release-manifest.mjs",
     "release:mobile": "node scripts/publish-mobile-artifact.mjs",

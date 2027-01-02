@@ -58,6 +58,10 @@ tw-missing/
 nul
 .superdesign/tmp
 # Türetilmiş mobil/derleme çıktıları — repoda durmaz, release hattı üretir
+/public/
+/NEXUS-Android.apk
+/NEXUS-Android.apk.sha256.txt
+/SHA256SUMS-Android.txt
 public/downloads/*.apk
 public/downloads/*.aab
 public/downloads/SHA256SUMS.txt
