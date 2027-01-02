@@ -409,14 +409,6 @@ export const bs = {
       [
         "Povrati",
         "/refund"
-      ],
-      [
-        "Potpisivanje koda",
-        "/code-signing"
-      ],
-      [
-        "Doprinesi",
-        "/contribute"
       ]
     ],
     "rights": "Sva prava pridržana.",

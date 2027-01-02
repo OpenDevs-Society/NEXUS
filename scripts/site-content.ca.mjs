@@ -409,14 +409,6 @@ export const ca = {
       [
         "Reemborsaments",
         "/refund"
-      ],
-      [
-        "Signatura de codi",
-        "/code-signing"
-      ],
-      [
-        "Contribueix",
-        "/contribute"
       ]
     ],
     "rights": "Tots els drets reservats.",

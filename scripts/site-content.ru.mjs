@@ -409,14 +409,6 @@ export const ru = {
       [
         "Возвраты",
         "/refund"
-      ],
-      [
-        "Подпись кода",
-        "/code-signing"
-      ],
-      [
-        "Участие",
-        "/contribute"
       ]
     ],
     "rights": "Все права защищены.",

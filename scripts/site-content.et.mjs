@@ -409,14 +409,6 @@ export const et = {
       [
         "Tagasimaksed",
         "/refund"
-      ],
-      [
-        "Koodi allkirjastamine",
-        "/code-signing"
-      ],
-      [
-        "Panusta",
-        "/contribute"
       ]
     ],
     "rights": "Kõik õigused kaitstud.",

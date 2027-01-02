@@ -409,14 +409,6 @@ export const pa = {
       [
         "ਰਿਫੰਡ",
         "/refund"
-      ],
-      [
-        "ਕੋਡ ਸਾਈਨਿੰਗ",
-        "/code-signing"
-      ],
-      [
-        "ਯੋਗਦਾਨ ਪਾਉ",
-        "/contribute"
       ]
     ],
     "rights": "ਸਭ ਅਧਿਕਾਰ ਸੁਰੱਖਿਅਤ ਹਨ।",

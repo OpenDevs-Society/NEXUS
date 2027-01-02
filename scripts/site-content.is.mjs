@@ -409,14 +409,6 @@ export const is = {
       [
         "Endurgreiðslur",
         "/refund"
-      ],
-      [
-        "Kóða undirritun",
-        "/code-signing"
-      ],
-      [
-        "Leggðu til",
-        "/contribute"
       ]
     ],
     "rights": "Öll réttindi áskilin.",

@@ -2918,6 +2918,7 @@ function renderFooter(c) {
       const category = footerContactCategory(h);
       let href = category === null ? h : '#nxContactModal';
       if (category === null && href.startsWith('#')) href = c.canonical + href;
+      if (['/about', '/privacy', '/terms', '/refund'].includes(href)) href = c.canonical + href.slice(1);
       const contactAttribute = category === null ? '' : ` data-nx-contact-category="${esc(category)}"`;
       return `<a href="${href}"${contactAttribute}${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(l)}</a>`;
     }).join('')}</div>`;

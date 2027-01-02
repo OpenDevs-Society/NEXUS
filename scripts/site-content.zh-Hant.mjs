@@ -409,14 +409,6 @@ export const zh_Hant = {
       [
         "退款",
         "/refund"
-      ],
-      [
-        "程式碼簽署",
-        "/code-signing"
-      ],
-      [
-        "貢獻",
-        "/contribute"
       ]
     ],
     "rights": "版權所有",

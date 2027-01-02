@@ -409,14 +409,6 @@ export const lt = {
       [
         "Grąžinimai",
         "/refund"
-      ],
-      [
-        "Kodo pasirašymas",
-        "/code-signing"
-      ],
-      [
-        "Prisidėkite",
-        "/contribute"
       ]
     ],
     "rights": "Visos teisės saugomos.",

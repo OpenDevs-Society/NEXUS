@@ -409,14 +409,6 @@ export const vi = {
       [
         "Hoàn tiền",
         "/refund"
-      ],
-      [
-        "Ký mã",
-        "/code-signing"
-      ],
-      [
-        "Đóng góp",
-        "/contribute"
       ]
     ],
     "rights": "Bảo lưu mọi quyền.",

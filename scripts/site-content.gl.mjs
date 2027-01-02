@@ -409,14 +409,6 @@ export const gl = {
       [
         "Reembolsos",
         "/refund"
-      ],
-      [
-        "Sinatura de código",
-        "/code-signing"
-      ],
-      [
-        "Contribúe",
-        "/contribute"
       ]
     ],
     "rights": "Todos os dereitos reservados.",

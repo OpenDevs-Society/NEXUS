@@ -409,14 +409,6 @@ export const nb = {
       [
         "Refusjoner",
         "/refund"
-      ],
-      [
-        "Kodesignering",
-        "/code-signing"
-      ],
-      [
-        "Bidra",
-        "/contribute"
       ]
     ],
     "rights": "Alle rettigheter forbeholdt.",

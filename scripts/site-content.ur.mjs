@@ -409,14 +409,6 @@ export const ur = {
       [
         "رقم کی واپسی",
         "/refund"
-      ],
-      [
-        "کوڈ سائننگ",
-        "/code-signing"
-      ],
-      [
-        "حصہ ڈالیں",
-        "/contribute"
       ]
     ],
     "rights": "جملہ حقوق محفوظ ہیں۔",

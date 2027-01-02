@@ -409,14 +409,6 @@ export const sv = {
       [
         "Återbetalningar",
         "/refund"
-      ],
-      [
-        "Kodsignering",
-        "/code-signing"
-      ],
-      [
-        "Bidra",
-        "/contribute"
       ]
     ],
     "rights": "Alla rättigheter förbehållna.",

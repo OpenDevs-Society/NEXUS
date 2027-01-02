@@ -409,14 +409,6 @@ export const ko = {
       [
         "환불",
         "/refund"
-      ],
-      [
-        "코드 서명",
-        "/code-signing"
-      ],
-      [
-        "기여하기",
-        "/contribute"
       ]
     ],
     "rights": "모든 권리 보유.",

@@ -409,14 +409,6 @@ export const fr = {
       [
         "Remboursements",
         "/refund"
-      ],
-      [
-        "Signature de code",
-        "/code-signing"
-      ],
-      [
-        "Contribuer",
-        "/contribute"
       ]
     ],
     "rights": "Tous droits réservés.",

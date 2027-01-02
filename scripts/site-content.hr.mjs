@@ -409,14 +409,6 @@ export const hr = {
       [
         "Povrati",
         "/refund"
-      ],
-      [
-        "Potpisivanje koda",
-        "/code-signing"
-      ],
-      [
-        "Doprinesite",
-        "/contribute"
       ]
     ],
     "rights": "Sva prava pridržana.",

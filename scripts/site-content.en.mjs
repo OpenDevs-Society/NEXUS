@@ -314,8 +314,6 @@ export const en = {
       ["Privacy", "/privacy"],
       ["Terms", "/terms"],
       ["Refunds", "/refund"],
-      ["Code signing", "/code-signing"],
-      ["Contribute", "/contribute"],
     ],
     rights: "All rights reserved.",
     langSwitchLabel: "Türkçe",

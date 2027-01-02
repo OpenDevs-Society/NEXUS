@@ -409,14 +409,6 @@ export const eu = {
       [
         "Itzulketak",
         "/refund"
-      ],
-      [
-        "Kode-sinadura",
-        "/code-signing"
-      ],
-      [
-        "Lagundu",
-        "/contribute"
       ]
     ],
     "rights": "Eskubide guztiak erreserbatuta.",

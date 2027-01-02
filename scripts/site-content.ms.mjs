@@ -409,14 +409,6 @@ export const ms = {
       [
         "Bayaran Balik",
         "/refund"
-      ],
-      [
-        "Tandatangan Kod",
-        "/code-signing"
-      ],
-      [
-        "Sumbang",
-        "/contribute"
       ]
     ],
     "rights": "Hak cipta terpelihara.",

@@ -409,14 +409,6 @@ export const sq = {
       [
         "Rimbursime",
         "/refund"
-      ],
-      [
-        "Nënshkrimi i Kodit",
-        "/code-signing"
-      ],
-      [
-        "Kontribuoni",
-        "/contribute"
       ]
     ],
     "rights": "Të gjitha të drejtat e rezervuara.",

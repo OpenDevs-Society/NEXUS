@@ -409,14 +409,6 @@ export const ptBR = {
       [
         "Reembolsos",
         "/refund"
-      ],
-      [
-        "Assinatura de código",
-        "/code-signing"
-      ],
-      [
-        "Contribuir",
-        "/contribute"
       ]
     ],
     "rights": "Todos os direitos reservados.",

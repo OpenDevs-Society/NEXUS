@@ -409,14 +409,6 @@ export const da = {
       [
         "Refusioner",
         "/refund"
-      ],
-      [
-        "Kodesignering",
-        "/code-signing"
-      ],
-      [
-        "Bidrag",
-        "/contribute"
       ]
     ],
     "rights": "Alle rettigheder forbeholdes.",

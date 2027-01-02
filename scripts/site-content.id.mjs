@@ -409,14 +409,6 @@ export const id = {
       [
         "Pengembalian dana",
         "/refund"
-      ],
-      [
-        "Penandatanganan kode",
-        "/code-signing"
-      ],
-      [
-        "Berkontribusi",
-        "/contribute"
       ]
     ],
     "rights": "Hak cipta dilindungi.",

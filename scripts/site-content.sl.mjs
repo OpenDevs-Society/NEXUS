@@ -409,14 +409,6 @@ export const sl = {
       [
         "Vračila",
         "/refund"
-      ],
-      [
-        "Podpisovanje kode",
-        "/code-signing"
-      ],
-      [
-        "Prispevaj",
-        "/contribute"
       ]
     ],
     "rights": "Vse pravice pridržane.",

@@ -409,14 +409,6 @@ export const fa = {
       [
         "بازپرداخت",
         "/refund"
-      ],
-      [
-        "امضای کد",
-        "/code-signing"
-      ],
-      [
-        "مشارکت",
-        "/contribute"
       ]
     ],
     "rights": "تمامی حقوق محفوظ است.",

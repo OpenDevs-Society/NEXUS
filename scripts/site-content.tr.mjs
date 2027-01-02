@@ -314,8 +314,6 @@ export const tr = {
       ["Gizlilik", "/tr/privacy"],
       ["Şartlar", "/tr/terms"],
       ["İade", "/tr/refund"],
-      ["Kod imzalama", "/tr/code-signing"],
-      ["Katkı verin", "/tr/contribute"],
     ],
     rights: "Tüm hakları saklıdır.",
     langSwitchLabel: "English",

@@ -409,14 +409,6 @@ export const hu = {
       [
         "Visszatérítések",
         "/refund"
-      ],
-      [
-        "Kódaláírás",
-        "/code-signing"
-      ],
-      [
-        "Közreműködés",
-        "/contribute"
       ]
     ],
     "rights": "Minden jog fenntartva.",

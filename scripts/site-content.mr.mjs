@@ -409,14 +409,6 @@ export const mr = {
       [
         "परतावे",
         "/refund"
-      ],
-      [
-        "कोड साइनिंग",
-        "/code-signing"
-      ],
-      [
-        "योगदान द्या",
-        "/contribute"
       ]
     ],
     "rights": "सर्व हक्क राखीव आहेत.",

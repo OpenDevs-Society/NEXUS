@@ -409,14 +409,6 @@ export const fi = {
       [
         "Hyvitykset",
         "/refund"
-      ],
-      [
-        "Koodin allekirjoitus",
-        "/code-signing"
-      ],
-      [
-        "Osallistu",
-        "/contribute"
       ]
     ],
     "rights": "Kaikki oikeudet pidätetään.",

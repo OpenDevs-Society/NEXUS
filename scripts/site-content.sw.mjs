@@ -409,14 +409,6 @@ export const sw = {
       [
         "Marejesho",
         "/refund"
-      ],
-      [
-        "Utiaji saini wa msimbo",
-        "/code-signing"
-      ],
-      [
-        "Changia",
-        "/contribute"
       ]
     ],
     "rights": "Haki zote zimehifadhiwa.",

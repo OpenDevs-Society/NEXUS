@@ -409,14 +409,6 @@ export const gu = {
       [
         "રિફંડ્સ",
         "/refund"
-      ],
-      [
-        "કોડ સાઇનિંગ",
-        "/code-signing"
-      ],
-      [
-        "દાન કરો",
-        "/contribute"
       ]
     ],
     "rights": "સર્વહક્ક આરક્ષિત છે.",

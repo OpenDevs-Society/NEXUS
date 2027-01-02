@@ -409,14 +409,6 @@ export const he = {
       [
         "החזרים",
         "/refund"
-      ],
-      [
-        "חתימת קוד",
-        "/code-signing"
-      ],
-      [
-        "תרומה לפרויקט",
-        "/contribute"
       ]
     ],
     "rights": "כל הזכויות שמורות.",

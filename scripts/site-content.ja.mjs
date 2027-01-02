@@ -409,14 +409,6 @@ export const ja = {
       [
         "返金",
         "/refund"
-      ],
-      [
-        "コード署名",
-        "/code-signing"
-      ],
-      [
-        "貢献",
-        "/contribute"
       ]
     ],
     "rights": "全著作権所有。",

@@ -409,14 +409,6 @@ export const ga = {
       [
         "Aisíocaíochtaí",
         "/refund"
-      ],
-      [
-        "Síniú cód",
-        "/code-signing"
-      ],
-      [
-        "Cuir le chéile",
-        "/contribute"
       ]
     ],
     "rights": "Gach cearta ar cosaint.",

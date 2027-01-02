@@ -409,14 +409,6 @@ export const am = {
       [
         "ገንዘብ ተመላሽ",
         "/refund"
-      ],
-      [
-        "የኮድ ፊርማ",
-        "/code-signing"
-      ],
-      [
-        "አስተዋጽዖ ያድርጉ",
-        "/contribute"
       ]
     ],
     "rights": "ሁሉም መብቶች የተጠበቁ ናቸው።",

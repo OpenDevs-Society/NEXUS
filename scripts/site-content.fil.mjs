@@ -409,14 +409,6 @@ export const fil = {
       [
         "Mga Pagbabalik ng Pondo",
         "/refund"
-      ],
-      [
-        "Pagpirma ng Code",
-        "/code-signing"
-      ],
-      [
-        "Magtulungan",
-        "/contribute"
       ]
     ],
     "rights": "Lahat ng karapatan ay nakalaan.",

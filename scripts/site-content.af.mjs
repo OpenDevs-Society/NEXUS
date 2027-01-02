@@ -409,14 +409,6 @@ export const af = {
       [
         "Terugbetalings",
         "/refund"
-      ],
-      [
-        "Kodeondertekening",
-        "/code-signing"
-      ],
-      [
-        "Dra by",
-        "/contribute"
       ]
     ],
     "rights": "Alle regte voorbehou.",

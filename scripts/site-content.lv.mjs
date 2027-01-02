@@ -409,14 +409,6 @@ export const lv = {
       [
         "Atmaksas",
         "/refund"
-      ],
-      [
-        "Koda parakstīšana",
-        "/code-signing"
-      ],
-      [
-        "Piedalieties",
-        "/contribute"
       ]
     ],
     "rights": "Visas tiesības aizsargātas.",

@@ -409,14 +409,6 @@ export const de = {
       [
         "Rückerstattungen",
         "/refund"
-      ],
-      [
-        "Codesignierung",
-        "/code-signing"
-      ],
-      [
-        "Mitwirken",
-        "/contribute"
       ]
     ],
     "rights": "Alle Rechte vorbehalten.",

@@ -409,14 +409,6 @@ export const cs = {
       [
         "Vrácení peněz",
         "/refund"
-      ],
-      [
-        "Podepisování kódu",
-        "/code-signing"
-      ],
-      [
-        "Přispějte",
-        "/contribute"
       ]
     ],
     "rights": "Všechna práva vyhrazena.",

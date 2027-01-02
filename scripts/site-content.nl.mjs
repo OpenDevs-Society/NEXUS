@@ -409,14 +409,6 @@ export const nl = {
       [
         "Terugbetalingen",
         "/refund"
-      ],
-      [
-        "Codeondertekening",
-        "/code-signing"
-      ],
-      [
-        "Bijdragen",
-        "/contribute"
       ]
     ],
     "rights": "Alle rechten voorbehouden.",

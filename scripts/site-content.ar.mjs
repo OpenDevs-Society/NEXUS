@@ -409,14 +409,6 @@ export const ar = {
       [
         "الاسترداد",
         "/refund"
-      ],
-      [
-        "توقيع الشيفرة",
-        "/code-signing"
-      ],
-      [
-        "ساهم",
-        "/contribute"
       ]
     ],
     "rights": "جميع الحقوق محفوظة.",

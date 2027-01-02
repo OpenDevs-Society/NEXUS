@@ -409,14 +409,6 @@ export const zh_Hans = {
       [
         "退款",
         "/refund"
-      ],
-      [
-        "代码签名",
-        "/code-signing"
-      ],
-      [
-        "贡献",
-        "/contribute"
       ]
     ],
     "rights": "版权所有。",

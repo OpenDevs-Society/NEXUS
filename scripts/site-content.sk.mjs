@@ -409,14 +409,6 @@ export const sk = {
       [
         "Vrátenie peňazí",
         "/refund"
-      ],
-      [
-        "Podpisovanie kódu",
-        "/code-signing"
-      ],
-      [
-        "Prispieť",
-        "/contribute"
       ]
     ],
     "rights": "Všetky práva vyhradené.",

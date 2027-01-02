@@ -409,14 +409,6 @@ export const zu = {
       [
         "Izikhokhelo",
         "/refund"
-      ],
-      [
-        "Ukusayina Ikhodi",
-        "/code-signing"
-      ],
-      [
-        "Faka Isandla",
-        "/contribute"
       ]
     ],
     "rights": "Bonke amalungelo agodliwe.",

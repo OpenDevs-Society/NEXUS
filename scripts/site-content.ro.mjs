@@ -409,14 +409,6 @@ export const ro = {
       [
         "Rambursări",
         "/refund"
-      ],
-      [
-        "Semnarea codului",
-        "/code-signing"
-      ],
-      [
-        "Contribuie",
-        "/contribute"
       ]
     ],
     "rights": "Toate drepturile rezervate.",
