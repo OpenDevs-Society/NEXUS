@@ -3,3 +3,10 @@
     .nexus-gradient-text { background: linear-gradient(135deg, var(--nx-accent,#4C7DFF) 0%, #22D3EE 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .nexus-card-shadow { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
     .active-scale:active { transform: scale(0.96); }
+
+    .nx-scene-preview { container-type: inline-size; }
+    .nx-scene-preview > div { padding: 12px 9px; gap: 8px; }
+    .nx-scene-preview > div > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    @container (max-width: 18rem) {
+      .nx-scene-preview > div { flex-direction: column; justify-content: center; text-align: center; }
+    }

@@ -2400,6 +2400,50 @@ button.nx-reset.nx-accent-reset {
 .ai-dot--d2 { animation-delay: 0.2s; }
 .nx-minw-0 { min-width: 0; }
 .nx-fab-logo { width: 100%; height: 100%; display: block; }
+
+/* Keep both quick-action sheets above the fixed tab bar. */
+#quick-add-backdrop { z-index: 70; }
+#quick-add-menu {
+  z-index: 71;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  border-radius: 32px 32px 0 0;
+}
+#quick-add-menu > * { flex-shrink: 0; }
+#quick-add-menu #quick-add-handle { margin: -12px 0 14px; }
+#quick-add-menu > .justify-end {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 14px;
+  width: auto;
+}
+#quick-add-menu > .justify-end button { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+#quick-add-menu > .drop-shadow-md { width: 56px; height: 56px; margin-bottom: 12px; }
+#quick-add-menu h2 { font-size: 1.375rem; line-height: 1.25; text-align: center; margin-bottom: 20px; }
+#quick-add-menu > .max-w-xl { padding: 10px; border-radius: 24px; }
+#quick-add-menu a { padding: 10px; gap: 14px; }
+#quick-add-menu a > div { width: 40px; height: 40px; }
+#quick-add-menu a > span { margin: 0 !important; font-size: 1rem; line-height: 1.35; }
+#quick-add-menu:not(.open) { visibility: hidden; }
+
+/* These search fields already have a labelled clear button. */
+:is(#picker-search, #notif-search)::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+:is(#picker-search-clear, #notif-search-clear) {
+  width: 44px;
+  justify-content: center;
+  padding-inline: 0;
+}
+#chat-input:placeholder-shown { text-overflow: ellipsis; }
+@media (max-height: 500px) {
+  #quick-add-menu > .drop-shadow-md { display: none; }
+  #quick-add-menu h2 { padding-inline: 46px; margin-bottom: 12px; }
+  #quick-add-menu a { padding-block: 5px; }
+}
 /* room-scenes sabit SCENES katalog renkleri (nexus-room-scenes-page.js; hex 18 = %9.4 alfa) */
 .nx-rs-c-e11d48 { color: #e11d48; }
 .nx-rs-c-0ea5e9 { color: #0ea5e9; }

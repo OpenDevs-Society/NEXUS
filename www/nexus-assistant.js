@@ -753,8 +753,8 @@
   var MODES = [
     { id: "chat", tr: "Sohbet", en: "Chat", hintTr: "Nasıl yardımcı olabilirim?", hintEn: "How can I help you?" },
     { id: "device", tr: "Cihaz kontrolü", en: "Device control", hintTr: "Örn. salon ışığını kapat", hintEn: "e.g. turn off the living room light" },
-    { id: "scenario", tr: "Senaryo oluştur", en: "Create scenario", hintTr: "Tek dokunuşla ne olsun? Örn. film modu", hintEn: "What should one tap do? e.g. movie mode" },
-    { id: "automation", tr: "Otomasyon oluştur", en: "Create automation", hintTr: "Ne zaman ne olsun? Örn. her gece ışıkları kapat", hintEn: "When should what happen? e.g. lights off every night" }
+    { id: "scenario", tr: "Senaryo oluştur", en: "Create scenario", hintTr: "Örn. film modu", hintEn: "e.g. movie mode" },
+    { id: "automation", tr: "Otomasyon oluştur", en: "Create automation", hintTr: "Ne zaman, ne olsun?", hintEn: "What happens when?" }
   ];
   var mode = "chat";
   function modeInfo(id) { return MODES.filter(function (m) { return m.id === id; })[0] || MODES[0]; }

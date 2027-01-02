@@ -81,6 +81,7 @@ try {
     await page.waitForSelector("#sheet-settings.open");
     const field=page.locator("#strategy-trigger");
     assert.equal(await field.getAttribute("type"),type);
+    assert.ok((await field.boundingBox()).height >= 48, "Energy settings input is too short");
     await field.fill(value);
     await page.locator("#save-settings-btn").click();
     assert.ok((await page.locator("#settings-status").textContent()).includes(value));
@@ -142,6 +143,41 @@ try {
   assert.equal(action.deviceId,"pc");
   assert.equal(action.value,true);
   console.log("PASS home, pending, plug, wake, saved action");
+  await account("panels@nexus.local");
+  for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    for (const name of ["home", "smart"]) {
+      await page.goto(origin + "/nexus-" + name + ".html");
+      await page.getByRole("button", { name: "Hızlı ekle", exact: true }).click();
+      const sheet = page.locator("#quick-add-menu.open");
+      await sheet.waitFor();
+      // A link must accept a tap, even where the fixed tab bar used to cover it.
+      await sheet.locator("a").last().click({ trial: true, timeout: 5000 });
+      await sheet.getByRole("button", { name: "Kapat" }).click();
+      await sheet.waitFor({ state: "hidden" });
+    }
+    await page.goto(origin + "/nexus-room-scenes.html");
+    const label = page.locator(".nx-scene-preview").getByText("Odaklanma", { exact: true });
+    await label.waitFor();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    assert.ok(await label.evaluate(el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))));
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + "/nexus-household.html");
+  await page.getByRole("button", { name: "Yeni Ev Oluştur" }).first().click();
+  await page.locator("#sheet-input").waitFor();
+  assert.equal(await page.locator(".nexus-ai-fab:visible").count(), 0);
+  await page.goto(origin + "/nexus-device.html");
+  await page.locator(".nx-dev-notfound").waitFor();
+  assert.equal(await page.locator("#info-btn").isVisible(), false);
+  for (const [name, field] of [["cards", "picker"], ["instant-notifications", "notif"]]) {
+    await page.goto(origin + "/nexus-" + name + ".html");
+    const input = page.locator("#" + field + "-search");
+    await input.fill("zzxx");
+    await page.locator("#" + field + "-search-clear").click();
+    assert.equal(await input.inputValue(), "");
+  }
+  console.log("PASS quick actions, room labels, household dialog, missing device and search controls");
   await account("rooms@nexus.local");
   await page.goto(origin + "/nexus-scenario-settings.html", { waitUntil: "commit" });
   await page.waitForURL(origin + "/nexus-smart.html");

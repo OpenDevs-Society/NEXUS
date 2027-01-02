@@ -63,7 +63,7 @@
             '<div><h3 class="text-base font-bold text-slate-900 dark:text-white">Desteklenen Oda Sahneleri</h3>' +
             '<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Odaya uyumlu cihaz eklendiğinde tek dokunuşla çalışır.</p></div>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' +
+          '<div class="nx-scene-preview grid grid-cols-2 sm:grid-cols-3 gap-3">' +
             previewScenes.map(function (s) {
               return '<div class="rounded-2xl p-3.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/50 flex items-center gap-3">' +
                 '<span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 nx-rs-c-' + rsHexCls(s[3]) + ' nx-rs-chip--' + rsHexCls(s[3]) + '"><i data-lucide="' + s[2] + '" class="w-5 h-5"></i></span>' +

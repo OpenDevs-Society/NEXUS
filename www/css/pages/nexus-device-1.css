@@ -28,6 +28,17 @@
       }
       .nx-info { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
       .nx-info.hidden { display: none; }
+      #info-body { padding-block: 6px; }
+      #info-body > .nx-row { padding-block: 13px; }
+      #info-body .nx-row > div { min-width: 0; }
+      #info-body .nx-row .d { margin: 0 0 4px; }
+      #info-body .nx-row .t { overflow-wrap: anywhere; }
+      #info-body .nx-row:has(#photo-input) { flex-wrap: wrap; }
+      #info-body .nx-row:has(#photo-input) > div:first-child { flex: 1 1 12rem; }
+      #info-body .nx-row:has(#photo-input) > div:last-child { flex-wrap: wrap; max-width: 100%; }
+      #info-body #rename-input { min-width: 0; }
+      #info-body [data-device-action="ask-remove"] .nx-danger { color: #be123c; }
+      html.dark #info-body [data-device-action="ask-remove"] .nx-danger { color: #fda4af; }
       .nx-info-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); }
       .nx-info-panel {
         position: relative; width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;

@@ -1227,7 +1227,7 @@ var params = new URLSearchParams(location.search);
           '<div class="nx-row"><div><p class="d">Oda</p><p class="t">' +
           esc(d.room || "Seçilmedi") +
           "</p></div></div>" +
-          '<div class="nx-row"><div><p class="d">Bağlantı</p><p class="t truncate">' +
+          '<div class="nx-row"><div><p class="d">Bağlantı</p><p class="t">' +
           esc(conn) +
           "</p></div></div>" +
           '<div class="nx-row"><div class="min-w-0"><p class="d">Fabrika sıfırlama</p><p class="t">' +
@@ -1247,6 +1247,7 @@ var params = new URLSearchParams(location.search);
         if (typeof lucide !== "undefined") lucide.createIcons();
       }
       function openInfo() {
+        if (!current()) return;
         fillInfo();
         document.getElementById("info-sheet").classList.remove("hidden");
         var c = document.querySelector("#info-sheet .nx-full-back");
@@ -1352,7 +1353,13 @@ var params = new URLSearchParams(location.search);
         var main = document.getElementById("device-main");
         var bar = document.getElementById("device-actionbar");
         var d = current();
+        var info = document.getElementById("info-btn");
+        if (info) {
+          info.disabled = !d;
+          info.classList.toggle("invisible", !d);
+        }
         if (!d) {
+          if (infoOpen()) closeInfo();
           document.getElementById("device-title").textContent = "Cihaz";
           main.innerHTML =
             '<div class="nx-dev-notfound space-y-5">' +
@@ -1362,7 +1369,6 @@ var params = new URLSearchParams(location.search);
                 '<p class="nx-empty__text">Kaldırılmış ya da başka bir hesapta olabilir. Ana sayfaya dönebilir veya yeni cihaz ekleyebilirsin.</p>' +
                 '<div class="nx-empty__actions">' +
                   '<a href="nexus-home.html" class="nx-empty__cta inline-flex items-center gap-1.5"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfaya dön</a>' +
-                  '<a href="nexus-pair.html" class="nx-empty__secondary inline-flex items-center gap-1.5"><i class="w-4 h-4 shrink-0" data-lucide="plus"></i>Cihaz Ekle</a>' +
                 '</div>' +
               '</div>' +
               '<div class="nx-dev-notfound-grid">' +

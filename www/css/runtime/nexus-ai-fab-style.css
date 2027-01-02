@@ -1,3 +1,6 @@
+body:has([data-household-overlay]:not(.hidden), #checkout-sheet:not(.hidden), #checkout-embed:not(.hidden), dialog[open]) .nexus-ai-fab {
+  display: none !important;
+}
 .nexus-ai-fab {
   position: fixed;
   right: max(12px, calc(env(safe-area-inset-right) + 12px));
